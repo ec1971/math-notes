@@ -43,6 +43,18 @@ Chapter files include a root directive so they build the whole subject too.
 
 ## Daily workflow
 
+Open `putnam/progress.html` in your browser for a single-page tracker of the
+935 Putnam problems. It includes the book's section hierarchy and a link to
+`putnam/build/main.pdf` (build the PDF with `make putnam`). Click a problem to
+mark it Done or Not done, set its section, or add a quick note; assign section ranges using your copy
+of the book. Only Problems 1 and 2 are initially assigned to Section 1.1, with
+Problem 1 marked Done based on its complete written solution in the current notes.
+Progress is saved in that browser, separately from the LaTeX files; export
+and import JSON backups to move it between browsers or preserve it. Status
+changes do not happen automatically when you edit the notes.
+Older saved progress and backups are converted automatically: written or
+reviewed solutions become Done; other statuses become Not done.
+
 Run `push` from this repository or any of its subdirectories to stage all
 changes, commit with a summary of the subjects and supporting files changed,
 and push to the branch's configured remote. Generated PDFs and build files
