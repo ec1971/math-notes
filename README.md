@@ -8,6 +8,12 @@ LaTeX + VS Code + Git, one document per subject, starting with topology.
 The initial topology material is a worked example of the format, not a record
 of completed study. Revise it as your own understanding develops.
 
+Formatting uses [Dexter Chua's actual shared header](vendor/cam-notes/README.md),
+pinned and copied without changes: A4, 10-point Computer Modern, unnumbered
+upright theorem environments, running headers, and a new page for each section.
+The title block uses personal-study wording and accurate author/source metadata.
+This matches the full A4 source of the linked Analysis I notes.
+
 ## Start here
 
 Open this folder in VS Code and install the recommended **LaTeX Workshop**
@@ -47,7 +53,8 @@ beyond the textbook's chapter order.
 ## Layout
 
 ```text
-preamble.tex                Shared theorem environments and notation
+preamble.tex                Personal metadata and capture helpers
+vendor/cam-notes/header.tex  Dexter Chua's unchanged formatting and notation
 topology/main.tex           Subject entry point and contents
 topology/chapters/           Coherent mathematical exposition
 topology/scratch.md          Capture queue and review log
@@ -76,3 +83,7 @@ cp templates/chapter.tex topology/chapters/04-connectedness.tex
 Subject directories must sit at the repository root. Keep the shared preamble
 small; introduce notation only as it becomes useful. PDFs and build files are
 ignored by Git; the LaTeX sources are the durable record.
+
+Use Dexter's environment names (`defi`, `thm`, `prop`, `lemma`, `cor`, `eg`,
+`remark`); the VS Code snippets insert these automatically. Preserve the
+vendored header and put personal additions in `preamble.tex`.
