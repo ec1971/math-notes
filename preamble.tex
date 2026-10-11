@@ -5,7 +5,9 @@
 \def\nyear{}
 % Skip the upstream lecture disclaimer; our title block describes self-study.
 \def\nisofficial{}
-\input{../vendor/cam-notes/header}
+\IfFileExists{../vendor/cam-notes/header.tex}
+  {\input{../vendor/cam-notes/header}}
+  {\input{../../vendor/cam-notes/header}}
 
 % Change factual metadata only; retain the upstream title typography and layout.
 \title{\ncourse}
@@ -30,3 +32,14 @@
 % Capture helpers; these do not override upstream mathematical environments.
 \newcommand{\source}[1]{\par\smallskip\noindent{\small\textit{Source: #1}}\par}
 \newcommand{\todo}[1]{\par\smallskip\noindent{\color{red!70!black}\textbf{TODO:} #1}\par}
+
+% Box a problem's heading and statement; leave its solution free to span pages.
+\newcommand{\problemstatement}[2]{%
+  \par\bigskip\begingroup
+  \setlength{\fboxsep}{8pt}%
+  \noindent\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+    \textbf{#1}\par\medskip
+    #2
+  \end{minipage}}\par
+  \endgroup\medskip
+}

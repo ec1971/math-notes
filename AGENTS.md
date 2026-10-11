@@ -1,5 +1,7 @@
 # Editing these notes
 
+Always use the owner's full name, Jingchao Liu, in author metadata and credits.
+
 This repository curates the owner's understanding, including insights from
 exercises. Preserve a coherent exposition and write precise mathematical
 statements with explicit hypotheses. Keep useful counterexamples and the

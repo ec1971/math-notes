@@ -5,6 +5,14 @@ proofs, and the insights from exercises that would otherwise be easy to forget.
 
 The workflow follows [this planning conversation](https://chatgpt.com/share/6acbb5dd-7030-83ea-b59a-941025ccad73):
 LaTeX + VS Code + Git, one document per subject, starting with topology.
+The subjects are topology (Munkres), algebra (Paolo Aluffi's *Algebra: Chapter 0*),
+and problem solving (Răzvan Gelca and Titu Andreescu's
+[*Putnam and Beyond*](https://link.springer.com/book/10.1007/978-0-387-68445-1)).
+The algebra document starts with prompts for study. The Putnam document follows
+the book's sections, boxing each problem's heading and statement with separate solution
+and observations blocks. Solutions address the specific question; observations
+capture reusable ideas for future synthesis.
+Section 1.1 starts with Problems 1 and 2, awaiting solutions.
 The initial topology material is a worked example of the format, not a record
 of completed study. Revise it as your own understanding develops.
 
@@ -23,6 +31,8 @@ VS Code so it sees the new executables.
 
 ```sh
 make topology             # produces topology/build/main.pdf
+make algebra              # produces algebra/build/main.pdf
+make putnam               # produces putnam/build/main.pdf
 make                     # builds every subject
 make clean               # removes auxiliary files; preserves PDFs
 ```
@@ -32,6 +42,13 @@ project**, then **View LaTeX PDF file**. Saving a source file rebuilds the PDF.
 Chapter files include a root directive so they build the whole subject too.
 
 ## Daily workflow
+
+Run `push` from this repository or any of its subdirectories to stage all
+changes, commit with a summary of the subjects and supporting files changed,
+and push to the branch's configured remote. Generated PDFs and build files
+remain ignored. Use `push "Your commit message"` to supply a custom message.
+If there are no changes, the command still pushes existing commits.
+The script can also be run directly with `bash scripts/push.sh` from the root.
 
 1. **Morning: study.** Read and solve exercises normally. Capture only useful
    discoveries, questions, and source locations in `topology/scratch.md`.
@@ -58,6 +75,8 @@ vendor/cam-notes/header.tex  Dexter Chua's unchanged formatting and notation
 topology/main.tex           Subject entry point and contents
 topology/chapters/           Coherent mathematical exposition
 topology/scratch.md          Capture queue and review log
+algebra/                    Algebra: Chapter 0 notes, chapters, and scratch.md
+putnam/                     Putnam and Beyond notes, chapters, and scratch.md
 templates/chapter.tex       Prompts for a new chapter
 templates/subject/          Starter for another subject
 .vscode/                    Build recipe and writing snippets
@@ -83,6 +102,9 @@ cp templates/chapter.tex topology/chapters/04-connectedness.tex
 Subject directories must sit at the repository root. Keep the shared preamble
 small; introduce notation only as it becomes useful. PDFs and build files are
 ignored by Git; the LaTeX sources are the durable record.
+
+You can also preview `templates/subject/main.tex` directly in LaTeX Workshop;
+its input paths work both in the template directory and in a new subject folder.
 
 Use Dexter's environment names (`defi`, `thm`, `prop`, `lemma`, `cor`, `eg`,
 `remark`); the VS Code snippets insert these automatically. Preserve the
