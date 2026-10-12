@@ -4,25 +4,11 @@
 \label{sec:connected-spaces}
 \source{James R. Munkres, \emph{Topology}, Section 23.}
 
-\paragraph*{Connections to Analysis.}
-\begin{itemize}
-    \item \textbf{Intermediate Value Theorem.}
-    Connectedness of real intervals and preservation
-    of connectedness under continuous maps explain why
-    a continuous real-valued function on an interval
-    takes every value between any two of its values.
-
-    \item \textbf{Mean Value Theorem.}
-    For a real-valued function continuous on $[a,b]$
-    and differentiable on $(a,b)$, where $a<b$,
-    compactness enters the standard proof
-    through the Extreme Value Theorem.
-
-    \item \textbf{Uniform Continuity.}
-    Every continuous function from a compact
-    metric space to a metric space is
-    uniformly continuous.
-\end{itemize}
+\paragraph*{Connection to Analysis (Intermediate Value Theorem).}
+Once real intervals are shown to be connected, the fact that
+continuous images preserve connectedness implies that a
+continuous real-valued function on an interval takes every
+value between any two of its values.
 
 \begin{defi}[Separation]
 A \emph{separation} of a topological space $X$ is a pair
@@ -49,34 +35,6 @@ open sets of $X$. In particular, it is preserved
 under homeomorphisms.
 \end{remark}
 
-\begin{prop}
-Every space homeomorphic to a connected space
-is connected.
-\end{prop}
-
-\begin{proof}
-Let $X$ be connected and let $f:X\to Y$ be
-a homeomorphism. Suppose, to the contrary,
-that $(U,V)$ is a separation of $Y$.
-
-Then $f^{-1}(U)$ and $f^{-1}(V)$ are open in
-$X$, since $f$ is continuous. Moreover,
-\[
-    f^{-1}(U) \cap f^{-1}(V)
-        = f^{-1}(U \cap V)
-        = \varnothing,
-\]
-and
-\[
-    f^{-1}(U) \cup f^{-1}(V)
-        = f^{-1}(U \cup V)
-        = X.
-\]
-Both preimages are nonempty, since $f$ is
-surjective. Thus they form a separation
-of $X$, contradicting its connectedness.
-\end{proof}
-
 \paragraph*{Equivalent characterization.}
 A space $X$ is connected if and only if the only subsets of $X$
 that are both open and closed are $\varnothing$ and $X$.
@@ -91,16 +49,43 @@ both open and closed, then $A$ and $X\setminus A$ form a
 separation of $X$.
 \end{proof}
 
-\begin{eg}[Indiscrete topology]
-If $X$ is equipped with the indiscrete topology
-$\mathcal{T}=\{\varnothing,X\}$, then $X$ is connected:
-there is no nonempty proper subset that is both open and
-closed.
+\paragraph*{Exercise 1 (Finer and coarser topologies).}
+If $\mathcal T\subseteq\mathcal T'$ are topologies on $X$, then
+\[
+    (X,\mathcal T')\text{ connected}
+    \quad\Longrightarrow\quad
+    (X,\mathcal T)\text{ connected}.
+\]
+Indeed, a separation by $\mathcal T$-open sets would also be
+a separation by $\mathcal T'$-open sets. The converse need not
+hold: on $X=\{0,1\}$, the indiscrete topology is connected,
+whereas the finer discrete topology is disconnected.
+
+\begin{eg}[Indiscrete and cofinite topologies; Exercise 4]
+An indiscrete space, with
+$\mathcal T=\{\varnothing,X\}$, is connected because it has
+no nonempty proper clopen subset.
+
+If $X$ is infinite with the \emph{cofinite topology}
+\[
+    \mathcal T=\{\varnothing\}\cup
+    \{U\subseteq X:X\setminus U\text{ is finite}\},
+\]
+then any two nonempty open sets $U,V$ intersect. Otherwise,
+\[
+    X=(X\setminus U)\cup(X\setminus V)
+\]
+would be finite, a contradiction. In particular, no
+separation exists and $X$ is connected.
 \end{eg}
 
 \paragraph*{Separations of subspaces.}
 For a subspace $Y$ of $X$, the sets forming a separation of $Y$
 are open in the \emph{subspace topology}, not necessarily in $X$.
+Recall that for $A\subseteq Y\subseteq X$,
+\[
+    \overline{A}^{\,Y}=\overline{A}^{\,X}\cap Y.
+\]
 The following gives a limit-point characterization of separation.
 
 \begin{lemma}[Munkres 23.1]\label{lem:separation-limit-points}
@@ -149,6 +134,29 @@ Thus $(C\cap Y,D\cap Y)$ is a separation of $Y$,
 contradicting its connectedness.
 \end{proof}
 
+\begin{defi}[Totally disconnected spaces]
+A space $X$ is \emph{totally disconnected} if every connected
+subspace has at most one point. Equivalently, every subspace
+with at least two points is disconnected.
+\end{defi}
+
+\paragraph*{Exercise 5 (Discrete versus totally disconnected).}
+Every discrete space is totally disconnected: if $Y\subseteq X$
+contains distinct points and $y\in Y$, then
+$\{y\}$ and $Y\setminus\{y\}$ are nonempty disjoint open
+subsets of $Y$ and form a separation.
+
+The converse fails. The rational numbers $\mathbb Q$ with the
+usual subspace topology are totally disconnected but not
+discrete. Indeed, for any $Y\subseteq\mathbb Q$ containing
+$p<q$, choose an irrational $a$ with $p<a<q$. Then
+\[
+    Y\cap(-\infty,a),\qquad Y\cap(a,\infty)
+\]
+form a separation of $Y$: both are nonempty and open in $Y$,
+and $a\notin Y$ makes their union all of $Y$. But no
+singleton is open in $\mathbb Q$.
+
 \subsection*{Operations Preserving Connectedness}
 
 \paragraph*{Central question.}
@@ -171,14 +179,26 @@ in the same member of the separation, say $U$. Then $V$ is
 empty, a contradiction.
 \end{proof}
 
-\paragraph*{Observation (Overlapping chains).}
-The theorem requires a common point, but it may be applied
-repeatedly when the shared points differ. For example, if
-$A_1\cap A_2\neq\varnothing$ and
-$A_2\cap A_3\neq\varnothing$, then $A_1\cup A_2$ is
-connected, and so is $(A_1\cup A_2)\cup A_3$.
-The same argument extends to a chain of connected sets with
-successive nonempty intersections.
+\paragraph*{Generalizations (Exercises 2--3).}
+\textbf{Overlapping chains.} Suppose each $A_n$ is connected
+and $A_n\cap A_{n+1}\neq\varnothing$. Define
+\[
+    B_n=\bigcup_{k=1}^{n}A_k.
+\]
+Each $B_n$ is connected by induction: $B_n$ meets $A_{n+1}$
+because it contains $A_n$. As all $B_n$ contain $A_1$,
+Theorem~23.3 gives connectedness of
+$\bigcup_{n\geq1}A_n=\bigcup_{n\geq1}B_n$.
+
+\smallskip
+\noindent\textbf{Common connected hub.}
+If $A$ and all $A_\alpha$ are connected with
+$A\cap A_\alpha\neq\varnothing$ for every $\alpha$, then
+$B_\alpha=A\cup A_\alpha$ is connected. All $B_\alpha$
+contain the same connected, nonempty set $A$, so their union
+$A\cup\bigcup_\alpha A_\alpha$ is connected (for an empty
+index family the conclusion is immediate). Thus the original
+sets need not all share one point.
 
 \paragraph*{Theorem 23.4 (Intermediate subspaces).}
 Let $A$ be a connected subspace of $X$. If
@@ -216,6 +236,11 @@ $X$, and their union is $X$. Both are nonempty because $f$
 is surjective onto $f(X)$. Thus they form a separation of
 $X$, a contradiction.
 \end{proof}
+
+\paragraph*{Homeomorphism invariance.}
+Connectedness is preserved by homeomorphisms, since a
+homeomorphism is continuous. In particular, connectedness
+is a topological property.
 
 \paragraph*{Theorem 23.6 (Finite Cartesian products).}
 A finite Cartesian product of connected spaces is connected.
