@@ -14,7 +14,7 @@ their lasting ideas have been integrated into a chapter.
 
 ## Next synthesis
 
-- [ ] Review the starter chapters and rewrite explanations in my own words.
+- [ ] Add Chapters 1--3 when ready; only Chapter 4 currently contains notes.
 - [ ] Capture one insight from an exercise I am currently studying.
 - [ ] Decide which theorem needs a full proof and which needs only a proof idea.
 

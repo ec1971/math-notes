@@ -16,8 +16,10 @@ Distinguish illustrative content from the owner's demonstrated knowledge.
 Match Dexter Chua's Analysis I formatting. Preserve the unmodified header in
 `vendor/cam-notes/header.tex`, A4 article defaults, and upstream environments
 (`defi`, `thm`, `prop`, `lemma`, `cor`, `eg`, `remark`). Put personal helpers
-and accurate metadata in `preamble.tex`; do not override fonts, margins,
-statement styles, running headers, or section page breaks.
+and accurate metadata in `preamble.tex`. Use the owner's preferred 25 mm
+margins on all four sides via the shared preamble, including headers and
+footers in the layout. Do not override fonts, statement styles, running
+headers, or section page breaks.
 
 Build changed subjects with `make <subject>` when a TeX distribution is present.
 Do not commit generated PDFs or auxiliary files. Avoid adding infrastructure

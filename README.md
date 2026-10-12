@@ -13,14 +13,16 @@ the book's sections, boxing each problem's heading and statement with separate s
 and observations blocks. Solutions address the specific question; observations
 capture reusable ideas for future synthesis.
 Section 1.1 starts with Problems 1 and 2, awaiting solutions.
-The initial topology material is a worked example of the format, not a record
-of completed study. Revise it as your own understanding develops.
+Topology currently contains personal notes for Chapter 4, Connected Spaces.
+Chapters 1--3 will be added later; their illustrative starter content has been removed.
 
 Formatting uses [Dexter Chua's actual shared header](vendor/cam-notes/README.md),
 pinned and copied without changes: A4, 10-point Computer Modern, unnumbered
 upright theorem environments, running headers, and a new page for each section.
 The title block uses personal-study wording and accurate author/source metadata.
-This matches the full A4 source of the linked Analysis I notes.
+The typography follows the full A4 source of the linked Analysis I notes.
+The shared preamble sets the owner's preferred 25 mm margins on all four sides,
+with headers and footers included in the layout.
 
 ## Start here
 
@@ -95,9 +97,7 @@ templates/subject/          Starter for another subject
 Makefile                    Builds one PDF per subject
 ```
 
-The seed chapters cover foundations, product versus uniform topology, and
-quotient maps. Their recall questions illustrate how to review without rereading
-the whole source. Detailed exercise solutions can live in a subject's
+Detailed exercise solutions can live in a subject's
 `exercises/` directory when needed; integrate their lasting insights into chapters.
 
 ## Add a subject or chapter
