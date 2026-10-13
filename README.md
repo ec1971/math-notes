@@ -13,8 +13,9 @@ the book's sections, boxing each problem's heading and statement with separate s
 and observations blocks. Solutions address the specific question; observations
 capture reusable ideas for future synthesis.
 Section 1.1 starts with Problems 1 and 2, awaiting solutions.
-Topology currently contains personal notes for Chapter 4, Connected Spaces.
-Chapters 1--3 will be added later; their illustrative starter content has been removed.
+Topology currently contains notes on topological spaces and bases, closed sets
+and limit points, and Chapter 4, Connected Spaces. Chapter 3 is reserved for
+notes to be added later.
 
 Formatting uses [Dexter Chua's actual shared header](vendor/cam-notes/README.md),
 pinned and copied without changes: A4, 10-point Computer Modern, unnumbered
