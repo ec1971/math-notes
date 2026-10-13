@@ -6,6 +6,8 @@ proofs, and the insights from exercises that would otherwise be easy to forget.
 The workflow follows [this planning conversation](https://chatgpt.com/share/6acbb5dd-7030-83ea-b59a-941025ccad73):
 LaTeX + VS Code + Git, one document per subject, starting with topology.
 The subjects are topology (Munkres), algebra (Paolo Aluffi's *Algebra: Chapter 0*),
+number theory (Ivan Niven, Herbert S. Zuckerman, and Hugh L. Montgomery's
+*An Introduction to the Theory of Numbers*, fifth edition),
 and problem solving (Răzvan Gelca and Titu Andreescu's
 [*Putnam and Beyond*](https://link.springer.com/book/10.1007/978-0-387-68445-1)).
 The algebra document starts with prompts for study. The Putnam document follows
@@ -16,6 +18,7 @@ Section 1.1 starts with Problems 1 and 2, awaiting solutions.
 Topology currently contains notes on topological spaces and bases, closed sets
 and limit points, and Chapter 4, Connected Spaces. Chapter 3 is reserved for
 notes to be added later.
+Number theory starts with Section 1.2, Divisibility, through Theorem 1.1.
 
 Formatting uses [Dexter Chua's actual shared header](vendor/cam-notes/README.md),
 pinned and copied without changes: A4, 10-point Computer Modern, unnumbered
@@ -36,6 +39,7 @@ VS Code so it sees the new executables.
 make topology             # produces topology/build/main.pdf
 make algebra              # produces algebra/build/main.pdf
 make putnam               # produces putnam/build/main.pdf
+make number-theory        # produces number-theory/build/main.pdf
 make                     # builds every subject
 make clean               # removes auxiliary files; preserves PDFs
 ```
@@ -91,6 +95,7 @@ topology/main.tex           Subject entry point and contents
 topology/chapters/           Coherent mathematical exposition
 topology/scratch.md          Capture queue and review log
 algebra/                    Algebra: Chapter 0 notes, chapters, and scratch.md
+number-theory/              Niven--Zuckerman--Montgomery notes and scratch.md
 putnam/                     Putnam and Beyond notes, chapters, and scratch.md
 templates/chapter.tex       Prompts for a new chapter
 templates/subject/          Starter for another subject
