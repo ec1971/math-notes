@@ -69,6 +69,11 @@ remain ignored. Use `push "Your commit message"` to supply a custom message.
 If there are no changes, the command still pushes existing commits.
 The script can also be run directly with `bash scripts/push.sh` from the root.
 
+Run `pull` from this repository or any of its subdirectories to pull from the
+branch's configured remote and then run `make` to build every subject. The pull
+uses `--ff-only`; if Git cannot fast-forward or the pull fails, the build does
+not run. The script can also be run directly with `bash scripts/pull.sh`.
+
 1. **Morning: study.** Read and solve exercises normally. Capture only useful
    discoveries, questions, and source locations in `topology/scratch.md`.
 2. **Afternoon: recall and synthesize.** Revisit material from a few days ago.
