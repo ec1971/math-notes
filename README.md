@@ -15,9 +15,12 @@ the book's sections, boxing each problem's heading and statement with separate s
 and observations blocks. Solutions address the specific question; observations
 capture reusable ideas for future synthesis.
 Section 1.1 starts with Problems 1 and 2, awaiting solutions.
-Topology currently contains notes on topological spaces and bases, closed sets
-and limit points, and Chapter 4, Connected Spaces. Chapter 3 is reserved for
-notes to be added later.
+Topology covers Munkres Sections 12--29 in 11 concept chapters, ordered by
+each concept's first appearance. Product topology, metric topology,
+connectedness, and compactness each have a single chapter.
+Existing notes cover bases, subspaces, closed sets, products, and connected
+spaces; the remaining sections have study placeholders. Source references
+retain the book's original section and theorem numbers.
 Number theory starts with Section 1.2, Divisibility, through Theorem 1.1.
 
 Formatting uses [Dexter Chua's actual shared header](vendor/cam-notes/README.md),
@@ -118,8 +121,8 @@ cp -R templates/subject analysis
 # Set the title in analysis/main.tex and replace its starter chapter.
 make analysis
 
-cp templates/chapter.tex topology/chapters/04-connectedness.tex
-# Add an \input{chapters/04-connectedness} line to topology/main.tex.
+cp templates/chapter.tex topology/chapters/12-next-topic.tex
+# Set the title and add \input{chapters/12-next-topic} to topology/main.tex.
 ```
 
 Subject directories must sit at the repository root. Keep the shared preamble

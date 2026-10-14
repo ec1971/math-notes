@@ -14,7 +14,8 @@ their lasting ideas have been integrated into a chapter.
 
 ## Next synthesis
 
-- [ ] Add Chapters 1--3 when ready; only Chapter 4 currently contains notes.
+- [ ] Fill the study placeholders in the 11 concept chapters covering Munkres
+      Sections 12--29; integrate related topics into their existing chapter.
 - [ ] Capture one insight from an exercise I am currently studying.
 - [ ] Decide which theorem needs a full proof and which needs only a proof idea.
 
