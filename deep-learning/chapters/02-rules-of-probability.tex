@@ -3,7 +3,103 @@
 \label{sec:rules-of-probability}
 \source{Christopher M. Bishop and Hugh Bishop,
 \emph{Deep Learning: Foundations and Concepts}, Chapter 2,
-discussion of the sum rule.}
+discussion of the sum rule, product rule, and Bayes' theorem.}
+
+\subsection{Random Variables and Probability Notation}
+\label{subsec:probability-notation}
+
+\paragraph*{From outcomes to random variables.}
+A probability space $(\Omega,\mathcal F,P)$ consists of possible
+outcomes $\omega\in\Omega$, a collection $\mathcal F$ of
+\emph{events} (subsets of $\Omega$), and a probability measure $P$
+assigning probabilities to events. A real-valued random variable
+is a measurable function
+\[
+    X:\Omega\longrightarrow\mathbb R,
+    \qquad \omega\longmapsto X(\omega).
+\]
+Thus $X$ is the function, $x$ is a possible (fixed) numerical
+value, and
+\[
+    \{X=x\}=\{\omega\in\Omega:X(\omega)=x\}
+\]
+is an event. The expression $P(X=x)$ abbreviates
+$P(\{\omega:X(\omega)=x\})$, which is a number.
+
+\paragraph*{Distributions and probability mass functions.}
+The \emph{distribution} (law) of $X$ assigns to each suitable set
+$A\subseteq\mathbb R$ the probability
+\[
+    P_X(A):=P(X\in A).
+\]
+For a discrete $X$, the \emph{probability mass function} (PMF) is
+\[
+    p_X(x):=P(X=x),\qquad
+    \sum_{x\in\mathcal X}p_X(x)=1,
+\]
+where $\mathcal X$ is the set of possible values of $X$.
+The distribution $P_X$, the function $p_X$, and the
+number $p_X(x)$ are distinct objects: the PMF describes the
+distribution, while $p_X(x)$ evaluates it at one value.
+
+\begin{eg}[A biased coin]
+Let $\Omega=\{H,T\}$ with $P(\{H\})=0.6$ and
+$P(\{T\})=0.4$. Define $X(H)=1$ and $X(T)=0$.
+Then $X$ is a random variable, $\{X=1\}=\{H\}$ is
+an event, and $P(X=1)=p_X(1)=0.6$ is a number.
+The full PMF is
+\[
+    p_X(x)=
+    \begin{cases}
+        0.6,&x=1,\\
+        0.4,&x=0,\\
+        0,&\text{otherwise}.
+    \end{cases}
+\]
+\end{eg}
+
+\paragraph*{Two variables: joint and conditional distributions.}
+Let $X,Y$ be discrete random variables on the same probability
+space, taking values in $\mathcal X,\mathcal Y$. Write
+\[
+\begin{aligned}
+    p_{X,Y}(x,y)&:=P(X=x,\;Y=y),\\
+    p_{Y\mid X}(y\mid x)
+        &:=P(Y=y\mid X=x)
+          =\frac{p_{X,Y}(x,y)}{p_X(x)}
+          \qquad\text{if }p_X(x)>0.
+\end{aligned}
+\]
+Here $\{X=x,Y=y\}=\{X=x\}\cap\{Y=y\}$.
+For each fixed $x$ with $p_X(x)>0$, the conditional PMF
+$y\mapsto p_{Y\mid X}(y\mid x)$ sums to $1$.
+The notation $P(A\mid B)=P(A\cap B)/P(B)$ for events
+requires $P(B)>0$.
+
+\begin{remark}[Bishop's compact notation]
+Bishop often uses $p(X)$ for the \emph{distribution of} $X$,
+$p(x)$ for its PMF evaluated at a value $x$,
+$p(X,Y)$ for a joint distribution, and $p(Y\mid X)$ for
+a conditional distribution. These are contextual shorthand,
+not literal evaluations of functions at random variables.
+In particular, the mathematically literal expression
+$p_X(X)$ denotes another random variable,
+$\omega\mapsto p_X(X(\omega))$, whereas Bishop's $p(X)$
+usually denotes the whole probability distribution.
+Subscripts such as $p_X$, $p_{X,Y}$, and $p_{Y\mid X}$
+make the underlying objects explicit.
+\end{remark}
+
+\begin{remark}[Continuous random variables]
+When $X$ has a density, $p_X(x)$ denotes its
+\emph{probability density}, not $P(X=x)$: the latter is
+zero for every individual $x$. For intervals,
+\[
+    P(a\leq X\leq b)=\int_a^b p_X(x)\,dx.
+\]
+Likewise, summing a discrete joint PMF over $y$ is
+replaced by integrating a joint density over $y$.
+\end{remark}
 
 \subsection{Sum Rule (Marginalization)}
 
@@ -81,4 +177,47 @@ alone requires accounting for possible values of $X_2$.
 For continuous variables, marginalization uses an integral
 in place of a sum. Conditional versions of the rule will be
 useful when conditional probability is introduced.
+\end{remark}
+
+
+\subsection{Product Rule and Bayes' Theorem}
+
+For discrete $X,Y$, the definition of conditional probability
+gives the \emph{product rule}, whenever $p_X(x)>0$:
+\[
+    \underbrace{p_{X,Y}(x,y)}_{\text{joint mass}}
+    =\underbrace{p_{Y\mid X}(y\mid x)}_{\text{conditional mass}}
+     \underbrace{p_X(x)}_{\text{marginal mass}}.
+\]
+By symmetry of the joint probability, the same quantity is
+$p_{X\mid Y}(x\mid y)p_Y(y)$. Hence for $p_X(x)>0$,
+\emph{Bayes' theorem} gives
+\[
+    p_{Y\mid X}(y\mid x)
+      =\frac{p_{X\mid Y}(x\mid y)\,p_Y(y)}
+             {p_X(x)},\qquad
+    p_X(x)=\sum_{y\in\mathcal Y}
+             p_{X\mid Y}(x\mid y)\,p_Y(y),
+\]
+where the conditional terms in the sum are defined for
+values with $p_Y(y)>0$ (zero-mass values contribute zero).
+The denominator is the marginal probability that normalizes
+the conditional distribution.
+
+\begin{remark}[Reading Bishop's symbolic identities]
+For discrete variables, his three formulas
+\[
+\begin{aligned}
+    p(X)&=\sum_Y p(X,Y),\\
+    p(X,Y)&=p(Y\mid X)\,p(X),\\
+    p(Y\mid X)&=\frac{p(X\mid Y)\,p(Y)}{p(X)}
+\end{aligned}
+\]
+are shorthand for \emph{pointwise identities}: fix
+$x\in\mathcal X$ (and $y\in\mathcal Y$ as needed),
+replace $p(X)$ by $p_X(x)$, $p(X,Y)$ by
+$p_{X,Y}(x,y)$, and so on. In particular, the symbol
+$\sum_Y$ means summing over all \emph{values} $y\in\mathcal Y$,
+not adding up a random variable. Conditioning events used
+in the quotients must have positive probability.
 \end{remark}
