@@ -1,0 +1,275 @@
+% !TeX root = ../main.tex
+\section{Probability and Inference}
+\label{sec:rules-of-probability}
+\source{Christopher M. Bishop and Hugh Bishop,
+\emph{Deep Learning: Foundations and Concepts}, Chapter 2,
+discussion of the sum rule, product rule, and Bayes' theorem.}
+
+\subsection{Random Variables and Probability Notation}
+\label{subsec:probability-notation}
+
+\paragraph*{From outcomes to random variables.}
+A probability space $(\Omega,\mathcal F,P)$ consists of possible
+outcomes $\omega\in\Omega$, a collection $\mathcal F$ of
+\emph{events} (subsets of $\Omega$), and a probability measure $P$
+assigning probabilities to events. A real-valued random variable
+is a measurable function
+\[
+    X:\Omega\longrightarrow\mathbb R,
+    \qquad \omega\longmapsto X(\omega).
+\]
+Thus $X$ is the function, $x$ is a possible (fixed) numerical
+value, and
+\[
+    \{X=x\}=\{\omega\in\Omega:X(\omega)=x\}
+\]
+is an event. The expression $P(X=x)$ abbreviates
+$P(\{\omega:X(\omega)=x\})$, which is a number.
+
+\paragraph*{Distributions and probability mass functions.}
+The \emph{distribution} (law) of $X$ assigns to each suitable set
+$A\subseteq\mathbb R$ the probability
+\[
+    P_X(A):=P(X\in A).
+\]
+For a discrete $X$, the \emph{probability mass function} (PMF) is
+\[
+    p_X(x):=P(X=x),\qquad
+    \sum_{x\in\mathcal X}p_X(x)=1,
+\]
+where $\mathcal X$ is the set of possible values of $X$.
+The distribution $P_X$, the function $p_X$, and the
+number $p_X(x)$ are distinct objects: the PMF describes the
+distribution, while $p_X(x)$ evaluates it at one value.
+
+\begin{eg}[A biased coin]
+Let $\Omega=\{H,T\}$ with $P(\{H\})=0.6$ and
+$P(\{T\})=0.4$. Define $X(H)=1$ and $X(T)=0$.
+Then $X$ is a random variable, $\{X=1\}=\{H\}$ is
+an event, and $P(X=1)=p_X(1)=0.6$ is a number.
+The full PMF is
+\[
+    p_X(x)=
+    \begin{cases}
+        0.6,&x=1,\\
+        0.4,&x=0,\\
+        0,&\text{otherwise}.
+    \end{cases}
+\]
+\end{eg}
+
+\paragraph*{Two variables: joint and conditional distributions.}
+Let $X,Y$ be discrete random variables on the same probability
+space, taking values in $\mathcal X,\mathcal Y$. Write
+\[
+\begin{aligned}
+    p_{X,Y}(x,y)&:=P(X=x,\;Y=y),\\
+    p_{Y\mid X}(y\mid x)
+        &:=P(Y=y\mid X=x)
+          =\frac{p_{X,Y}(x,y)}{p_X(x)}
+          \qquad\text{if }p_X(x)>0.
+\end{aligned}
+\]
+Here $\{X=x,Y=y\}=\{X=x\}\cap\{Y=y\}$.
+For each fixed $x$ with $p_X(x)>0$, the conditional PMF
+$y\mapsto p_{Y\mid X}(y\mid x)$ sums to $1$.
+The notation $P(A\mid B)=P(A\cap B)/P(B)$ for events
+requires $P(B)>0$.
+
+\begin{remark}[Bishop's compact notation]
+Bishop often uses $p(X)$ for the \emph{distribution of} $X$,
+$p(x)$ for its PMF evaluated at a value $x$,
+$p(X,Y)$ for a joint distribution, and $p(Y\mid X)$ for
+a conditional distribution. These are contextual shorthand,
+not literal evaluations of functions at random variables.
+In particular, the mathematically literal expression
+$p_X(X)$ denotes another random variable,
+$\omega\mapsto p_X(X(\omega))$, whereas Bishop's $p(X)$
+usually denotes the whole probability distribution.
+Subscripts such as $p_X$, $p_{X,Y}$, and $p_{Y\mid X}$
+make the underlying objects explicit.
+\end{remark}
+
+\begin{remark}[Continuous random variables]
+When $X$ has a density, $p_X(x)$ denotes its
+\emph{probability density}, not $P(X=x)$: the latter is
+zero for every individual $x$. For intervals,
+\[
+    P(a\leq X\leq b)=\int_a^b p_X(x)\,dx.
+\]
+Likewise, summing a discrete joint PMF over $y$ is
+replaced by integrating a joint density over $y$.
+\end{remark}
+
+\subsection{Sum Rule (Marginalization)}
+
+Let the discrete random variables $X$ and $Y$ take values
+$x_1,\ldots,x_L$ and $y_1,\ldots,y_M$, respectively.
+In $N$ trials, write
+\begin{itemize}
+    \item $n_{ij}$ for the number of trials with both
+    $X=x_i$ and $Y=y_j$;
+    \item $c_i$ for the number of trials with $X=x_i$,
+    irrespective of $Y$;
+    \item $r_j$ for the number of trials with $Y=y_j$,
+    irrespective of $X$.
+\end{itemize}
+Every trial counted by $c_i$ has exactly one value of $Y$,
+so the counts partition by $j$:
+\[
+    c_i=\sum_{j=1}^M n_{ij},
+    \qquad
+    r_j=\sum_{i=1}^L n_{ij},
+    \qquad
+    N=\sum_{i=1}^L\sum_{j=1}^M n_{ij}.
+\]
+The empirical joint and marginal frequencies therefore satisfy
+\[
+    \widehat p(x_i,y_j)=\frac{n_{ij}}{N},
+    \qquad
+    \widehat p_X(x_i)=\frac{c_i}{N}
+      =\sum_{j=1}^M\frac{n_{ij}}{N}
+      =\sum_{j=1}^M\widehat p(x_i,y_j).
+\]
+This identity is exact for the observed counts. Empirical
+frequencies estimate population probabilities; the probability
+sum rule itself follows directly from additivity.
+
+\begin{prop}[Sum rule for discrete random variables]
+For any $i$,
+\[
+    P(X=x_i)=\sum_{j=1}^M P(X=x_i,Y=y_j).
+\]
+No independence assumption is required.
+\end{prop}
+
+\begin{proof}
+The values $y_1,\ldots,y_M$ are mutually exclusive and exhaustive,
+so the event $\{X=x_i\}$ is the disjoint union
+\[
+    \{X=x_i\}
+      =\bigsqcup_{j=1}^M\{X=x_i,\;Y=y_j\}.
+\]
+Additivity of probability across disjoint events gives the result.
+\end{proof}
+
+\begin{eg}[Counting all cases]
+For ten trials, suppose the joint counts are
+\[
+\begin{array}{c|cc|c}
+ &Y=y_1&Y=y_2&\text{Total}\\ \hline
+ X=x_1&2&4&6\\
+ X=x_2&3&1&4\\ \hline
+ \text{Total}&5&5&10
+\end{array}
+\]
+Then $\widehat p_X(x_1)=6/10=2/10+4/10$. To determine
+the frequency of $X=x_1$, we include \emph{all} possible
+values of $Y$, counting each trial exactly once.
+\end{eg}
+
+\begin{remark}[Marginalizing an unobserved variable]
+The sum rule removes a variable by summing over its possible
+values, rather than choosing any one value. This connects to
+the unobserved input $X_2$ in Bishop's sine example
+(Section~\ref{sec:uncertainty}): describing $Y$ from $X_1$
+alone requires accounting for possible values of $X_2$.
+For continuous variables, marginalization uses an integral
+in place of a sum. Conditional versions of the rule will be
+useful when conditional probability is introduced.
+\end{remark}
+
+
+\subsection{Product Rule and Bayes' Theorem}
+
+For discrete $X,Y$, the definition of conditional probability
+gives the \emph{product rule}, whenever $p_X(x)>0$:
+\[
+    \underbrace{p_{X,Y}(x,y)}_{\text{joint mass}}
+    =\underbrace{p_{Y\mid X}(y\mid x)}_{\text{conditional mass}}
+     \underbrace{p_X(x)}_{\text{marginal mass}}.
+\]
+By symmetry of the joint probability, the same quantity is
+$p_{X\mid Y}(x\mid y)p_Y(y)$. Hence, for $p_X(x)>0$ and $p_Y(y)>0$,
+\emph{Bayes' theorem} gives
+\[
+    p_{Y\mid X}(y\mid x)
+      =\frac{p_{X\mid Y}(x\mid y)\,p_Y(y)}
+             {p_X(x)}.
+\]
+Writing $\mathcal Y_+=\{y\in\mathcal Y:p_Y(y)>0\}$,
+the sum and product rules also give
+\[
+    p_X(x)=\sum_{y\in\mathcal Y_+}
+             p_{X\mid Y}(x\mid y)\,p_Y(y).
+\]
+Zero-probability values of $Y$ contribute nothing to this
+marginal: indeed,
+$0\leq p_{X,Y}(x,y)\leq p_Y(y)=0$. Although
+$p_{X\mid Y}(x\mid y)$ is not defined by the usual ratio
+when $p_Y(y)=0$, the posterior $p_{Y\mid X}(y\mid x)$
+is zero at such $y$ whenever $p_X(x)>0$.
+
+\begin{remark}[The marginal probability as normalization constant]
+Fix an observed $x$ with $p_X(x)>0$. For each $y\in\mathcal Y_+$,
+the \emph{unnormalized weight} for $y$ is
+\[
+    w(y)=p_{X\mid Y}(x\mid y)p_Y(y)=p_{X,Y}(x,y).
+\]
+The sum rule identifies the sum of these weights:
+\[
+    Z(x):=\sum_{y\in\mathcal Y_+}w(y)=p_X(x).
+\]
+Dividing each weight by the same $Z(x)$ makes the
+conditional probabilities sum to one:
+\[
+\begin{aligned}
+    p_{Y\mid X}(y\mid x)&=\frac{w(y)}{Z(x)}
+       &&(y\in\mathcal Y_+),\\
+    \sum_{y\in\mathcal Y_+}p_{Y\mid X}(y\mid x)
+      &=\frac{\sum_{y\in\mathcal Y_+}w(y)}{Z(x)}
+       =1.
+\end{aligned}
+\]
+The relative weights are unchanged; the division merely
+turns them into a probability distribution. Equivalently,
+for fixed $x$, the posterior is proportional to likelihood
+times prior:
+\[
+    p_{Y\mid X}(y\mid x)\propto
+        p_{X\mid Y}(x\mid y)p_Y(y).
+\]
+
+For example, suppose $Y$ selects machine $A$ with probability
+$0.3$ or $B$ with probability $0.7$, and $X=1$ indicates
+a positive test with respective likelihoods $0.8$ and $0.2$.
+The weights are $0.8(0.3)=0.24$ and $0.2(0.7)=0.14$;
+their sum is $Z(1)=0.38$. Thus
+\[
+    P(Y=A\mid X=1)=\frac{0.24}{0.38}=\frac{12}{19},
+    \qquad
+    P(Y=B\mid X=1)=\frac{0.14}{0.38}=\frac{7}{19}.
+\]
+Their sum is one, whereas the unnormalized weights sum to
+$0.38$. A machine with zero prior probability would
+contribute no weight and would not require a likelihood
+conditional on its impossible selection event.
+\end{remark}
+
+\begin{remark}[Reading Bishop's symbolic identities]
+For discrete variables, his three formulas
+\[
+\begin{aligned}
+    p(X)&=\sum_Y p(X,Y),\\
+    p(X,Y)&=p(Y\mid X)\,p(X),\\
+    p(Y\mid X)&=\frac{p(X\mid Y)\,p(Y)}{p(X)}
+\end{aligned}
+\]
+are shorthand for \emph{pointwise identities}: fix
+$x\in\mathcal X$ (and $y\in\mathcal Y$ as needed),
+replace $p(X)$ by $p_X(x)$, $p(X,Y)$ by
+$p_{X,Y}(x,y)$, and so on. In particular, the symbol
+$\sum_Y$ means summing over all \emph{values} $y\in\mathcal Y$,
+not adding up a random variable. Conditioning events used
+in the quotients must have positive probability.
+\end{remark}
