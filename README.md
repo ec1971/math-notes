@@ -51,51 +51,6 @@ In VS Code, open `topology/main.tex` and run **LaTeX Workshop: Build LaTeX
 project**, then **View LaTeX PDF file**. Saving a source file rebuilds the PDF.
 Chapter files include a root directive so they build the whole subject too.
 
-## Daily workflow
-
-Open `putnam/progress.html` in your browser for a single-page tracker of the
-935 Putnam problems, with a link to `putnam/build/main.pdf` (build the PDF with
-`make putnam`). A compact contribution-style graph shows one square per
-problem, filled green when Done. Problems run left to right, 55 per row. Hover or focus a square to see its number;
-click to toggle completion, with an Undo action for mistakes. Use Find problem
-to highlight a number, or navigate the squares with arrow keys. The graph
-scrolls horizontally on small screens. Problem 1 starts
-marked Done based on its complete written solution in the current notes.
-Progress is saved in that browser, separately from the LaTeX files; export
-and import JSON backups to move it between browsers or preserve it. Status
-changes do not happen automatically when you edit the notes.
-Older saved progress and backups are converted automatically: written or
-reviewed solutions become Done; other statuses become Not done.
-
-Run `push` from this repository or any of its subdirectories to stage all
-changes, commit with a summary of the subjects and supporting files changed,
-and push to the branch's configured remote. Generated PDFs and build files
-remain ignored. Use `push "Your commit message"` to supply a custom message.
-If there are no changes, the command still pushes existing commits.
-The script can also be run directly with `bash scripts/push.sh` from the root.
-
-Run `pull` from this repository or any of its subdirectories to pull from the
-branch's configured remote and then run `make` to build every subject. The pull
-uses `--ff-only`; if Git cannot fast-forward or the pull fails, the build does
-not run. The script can also be run directly with `bash scripts/pull.sh`.
-
-1. **Morning: study.** Read and solve exercises normally. Capture only useful
-   discoveries, questions, and source locations in `topology/scratch.md`.
-2. **Afternoon: recall and synthesize.** Revisit material from a few days ago.
-   Close the book, reconstruct the main ideas, then check the text for accuracy.
-3. **Integrate.** Promote useful exercise results into propositions, examples,
-   counterexamples, or remarks alongside the relevant theory. Keep routine
-   calculations out of the exposition.
-4. **Mark gaps.** Use `\todo{...}` for unresolved questions and return to hard
-   proofs during a morning session. Commit a coherent increment.
-5. **Review.** Answer the recall questions before looking at the proofs. Update
-   the notes wherever you could not recover an argument independently.
-
-Write complete hypotheses and conclusions. Preserve the nontrivial proof steps,
-why assumptions matter, and reusable techniques. Add short source references
-(book, section, exercise number when verified). Let the organization evolve
-beyond the textbook's chapter order.
-
 ## Layout
 
 ```text
