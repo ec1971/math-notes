@@ -10,4 +10,4 @@ part of the permanent LaTeX reference.
   Revisit the distinction between information unavailable at prediction
   time and a model that unnecessarily omits an available feature,
   after conditional and marginal probability. Preliminary note:
-  `chapters/01-uncertainty.tex`.
+  `chapters/01-introduction.tex`.
