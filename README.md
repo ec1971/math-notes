@@ -18,6 +18,10 @@ the book's sections, boxing each problem's heading and statement with separate s
 and observations blocks. Solutions address the specific question; observations
 capture reusable ideas for future synthesis.
 Section 1.1 starts with Problems 1 and 2, awaiting solutions.
+The **AI and machine learning** notes in `ai/` combine multiple books, papers,
+courses, and experiments into one concept-organized PDF. Bishop's *Deep
+Learning: Foundations and Concepts* is the initial source, not the document's
+organizing structure.
 Topology covers Munkres Sections 12--29 in 11 concept chapters, ordered by
 each concept's first appearance. Product topology, metric topology,
 connectedness, and compactness each have a single chapter.
@@ -46,6 +50,7 @@ make topology             # produces topology/build/main.pdf
 make algebra              # produces algebra/build/main.pdf
 make putnam               # produces putnam/build/main.pdf
 make number-theory        # produces number-theory/build/main.pdf
+make ai                   # produces ai/build/main.pdf (all AI/ML notes)
 make                     # builds every subject
 make clean               # removes auxiliary files; preserves PDFs
 ```
@@ -65,6 +70,7 @@ topology/scratch.md          Capture queue and review log
 algebra/                    Algebra: Chapter 0 notes, chapters, and scratch.md
 number-theory/              Niven--Zuckerman--Montgomery notes and scratch.md
 putnam/                     Putnam and Beyond notes, chapters, and scratch.md
+ai/                         One AI/ML reference, organized by concept across sources
 templates/chapter.tex       Prompts for a new chapter
 templates/subject/          Starter for another subject
 .vscode/                    Build recipe and writing snippets
