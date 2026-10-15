@@ -1,0 +1,84 @@
+% !TeX root = ../main.tex
+\section{Rules of Probability}
+\label{sec:rules-of-probability}
+\source{Christopher M. Bishop and Hugh Bishop,
+\emph{Deep Learning: Foundations and Concepts}, Chapter 2,
+discussion of the sum rule.}
+
+\subsection{Sum Rule (Marginalization)}
+
+Let the discrete random variables $X$ and $Y$ take values
+$x_1,\ldots,x_L$ and $y_1,\ldots,y_M$, respectively.
+In $N$ trials, write
+\begin{itemize}
+    \item $n_{ij}$ for the number of trials with both
+    $X=x_i$ and $Y=y_j$;
+    \item $c_i$ for the number of trials with $X=x_i$,
+    irrespective of $Y$;
+    \item $r_j$ for the number of trials with $Y=y_j$,
+    irrespective of $X$.
+\end{itemize}
+Every trial counted by $c_i$ has exactly one value of $Y$,
+so the counts partition by $j$:
+\[
+    c_i=\sum_{j=1}^M n_{ij},
+    \qquad
+    r_j=\sum_{i=1}^L n_{ij},
+    \qquad
+    N=\sum_{i=1}^L\sum_{j=1}^M n_{ij}.
+\]
+The empirical joint and marginal frequencies therefore satisfy
+\[
+    \widehat p(x_i,y_j)=\frac{n_{ij}}{N},
+    \qquad
+    \widehat p_X(x_i)=\frac{c_i}{N}
+      =\sum_{j=1}^M\frac{n_{ij}}{N}
+      =\sum_{j=1}^M\widehat p(x_i,y_j).
+\]
+This identity is exact for the observed counts. Empirical
+frequencies estimate population probabilities; the probability
+sum rule itself follows directly from additivity.
+
+\begin{prop}[Sum rule for discrete random variables]
+For any $i$,
+\[
+    P(X=x_i)=\sum_{j=1}^M P(X=x_i,Y=y_j).
+\]
+No independence assumption is required.
+\end{prop}
+
+\begin{proof}
+The values $y_1,\ldots,y_M$ are mutually exclusive and exhaustive,
+so the event $\{X=x_i\}$ is the disjoint union
+\[
+    \{X=x_i\}
+      =\bigsqcup_{j=1}^M\{X=x_i,\;Y=y_j\}.
+\]
+Additivity of probability across disjoint events gives the result.
+\end{proof}
+
+\begin{eg}[Counting all cases]
+For ten trials, suppose the joint counts are
+\[
+\begin{array}{c|cc|c}
+ &Y=y_1&Y=y_2&\text{Total}\\ \hline
+ X=x_1&2&4&6\\
+ X=x_2&3&1&4\\ \hline
+ \text{Total}&5&5&10
+\end{array}
+\]
+Then $\widehat p_X(x_1)=6/10=2/10+4/10$. To determine
+the frequency of $X=x_1$, we include \emph{all} possible
+values of $Y$, counting each trial exactly once.
+\end{eg}
+
+\begin{remark}[Marginalizing an unobserved variable]
+The sum rule removes a variable by summing over its possible
+values, rather than choosing any one value. This connects to
+the unobserved input $X_2$ in Bishop's sine example
+(Section~\ref{sec:uncertainty}): describing $Y$ from $X_1$
+alone requires accounting for possible values of $X_2$.
+For continuous variables, marginalization uses an integral
+in place of a sum. Conditional versions of the rule will be
+useful when conditional probability is introduced.
+\end{remark}
