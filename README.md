@@ -54,11 +54,13 @@ Chapter files include a root directive so they build the whole subject too.
 ## Daily workflow
 
 Open `putnam/progress.html` in your browser for a single-page tracker of the
-935 Putnam problems. It includes the book's section hierarchy and a link to
-`putnam/build/main.pdf` (build the PDF with `make putnam`). Click a problem to
-mark it Done or Not done, set its section, or add a quick note; assign section ranges using your copy
-of the book. Only Problems 1 and 2 are initially assigned to Section 1.1, with
-Problem 1 marked Done based on its complete written solution in the current notes.
+935 Putnam problems, with a link to `putnam/build/main.pdf` (build the PDF with
+`make putnam`). A compact contribution-style graph shows one square per
+problem, filled green when Done. Problems run left to right, 55 per row. Hover or focus a square to see its number;
+click to toggle completion, with an Undo action for mistakes. Use Find problem
+to highlight a number, or navigate the squares with arrow keys. The graph
+scrolls horizontally on small screens. Problem 1 starts
+marked Done based on its complete written solution in the current notes.
 Progress is saved in that browser, separately from the LaTeX files; export
 and import JSON backups to move it between browsers or preserve it. Status
 changes do not happen automatically when you edit the notes.
