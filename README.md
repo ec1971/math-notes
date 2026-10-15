@@ -3,6 +3,9 @@
 A growing personal mathematics reference: precise statements, reconstructible
 proofs, and the insights from exercises that would otherwise be easy to forget.
 
+The [guiding principles in AGENTS.md](AGENTS.md#guiding-principle) define how
+source material and personal insights become rigorous, compact notes.
+
 The workflow follows [this planning conversation](https://chatgpt.com/share/6acbb5dd-7030-83ea-b59a-941025ccad73):
 LaTeX + VS Code + Git, one document per subject, starting with topology.
 The subjects are topology (Munkres), algebra (Paolo Aluffi's *Algebra: Chapter 0*),

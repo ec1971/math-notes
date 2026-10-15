@@ -2,10 +2,31 @@
 
 Always use the owner's full name, Jingchao Liu, in author metadata and credits.
 
-This repository curates the owner's understanding, including insights from
-exercises. Preserve a coherent exposition and write precise mathematical
-statements with explicit hypotheses. Keep useful counterexamples and the
-nontrivial steps needed to reconstruct proofs.
+## Guiding principle
+
+Build a rigorous, compact mathematics reference that preserves both the
+subject's logical structure and Jingchao Liu's developing understanding.
+Synthesize authoritative sources with personal insights so the notes explain
+what is true, why it is true, and how one might discover the argument.
+
+1. **Anchor the mathematics in reliable sources.** Preserve precise definitions,
+   hypotheses, conclusions, and the essential structure of proofs. Keep source
+   references accurate.
+2. **Preserve personal understanding.** Retain useful questions, intuitions,
+   alternative arguments, counterexamples, and connections. A question that
+   exposes a logical gap may be as valuable as its answer.
+3. **Synthesize into a coherent exposition.** Organize by mathematical concept,
+   combining sources and personal observations rather than transcribing either.
+4. **Explain the mechanism.** Include the nontrivial steps that make an argument
+   reconstructible: why a construction helps, where an assumption enters, and
+   how local observations establish the full conclusion.
+5. **Be compact without hiding difficulty.** Remove repetition and conversational
+   scaffolding; keep the details needed to understand and recover the mathematics.
+6. **Distinguish knowledge from exploration.** Check reasoning, separate intuition
+   from proof, and mark unresolved questions explicitly. Never imply mastery or
+   completed review without evidence.
+
+## Repository conventions
 
 Start with topology. Add subjects when requested. Use the shared preamble and
 one root-level subject document per PDF. Keep quick capture in `scratch.md`.
