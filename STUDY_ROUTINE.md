@@ -59,7 +59,7 @@ For applied learning, connect theory notes to code and reproducible
 experiments when useful. Capture rough questions first; synthesize later.
 Do not let meticulous note-taking displace actual learning.
 
-See the repository-root \`AGENTS.md\` and \`deep-learning/AGENTS.md\` for
+See the repository-root `AGENTS.md` and `deep-learning/AGENTS.md` for
 editing and implementation conventions.
 
 ## Daily 6 AM reflection
