@@ -11,11 +11,15 @@ The owner is transitioning from senior software engineering toward possible
 AI / ML research engineering. The long-term goal is to combine rigorous
 mathematical understanding, programming, and empirical investigation.
 
-Study is deliberately parallel:
-- **Morning:** pure mathematics (analysis, linear algebra, topology, algebra).
-- **Noon / afternoon:** deep learning, from mathematical theory to implementations
-  and experiments; this is the primary career-related study track.
-- **Evening, when energy allows:** Putnam-style problem solving.
+Study follows the repository-wide `STUDY_ROUTINE.md`:
+- **Morning:** TWO protected deep-focus sessions of pure mathematics (analysis,
+  linear algebra, topology, algebra), independent of applied learning.
+- **Noon / afternoon, optionally evening:** AI and applied mathematics, from
+  theory to implementations and experiments; learn missing prerequisite
+  mathematics just in time within this session, not by abandoning the
+  applied subject.
+- **Evening, when energy allows:** one Putnam-style problem attempt for fun,
+  with no requirement to solve one every day.
 
 Do not turn unfinished pure-math topics into prerequisites for beginning deep
 learning. Learn missing probability, statistics, matrix calculus, numerical
