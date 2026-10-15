@@ -22,9 +22,10 @@ and exact start time can evolve; the independent two-session commitment stays.
 ### 2. AI / applied mathematics — noon through afternoon, optionally evening
 
 The applied track complements, rather than replaces, the abstract-math track.
-Current main text: Christopher M. Bishop and Hugh Bishop, *Deep Learning:
-Foundations and Concepts*. Use *Dive into Deep Learning* / PyTorch selectively
-as practical companions.
+Currently reading Christopher M. Bishop and Hugh Bishop, *Deep Learning:
+Foundations and Concepts*. Switch freely to other books, papers, courses,
+and PyTorch experiments when useful. Keep all AI/ML notes in one
+concept-organized reference under `ai/`, independent of source.
 
 Choose the form of study that advances the topic: reading theory, deriving
 results, implementing a model, debugging, reproducing examples, or running
@@ -59,7 +60,7 @@ For applied learning, connect theory notes to code and reproducible
 experiments when useful. Capture rough questions first; synthesize later.
 Do not let meticulous note-taking displace actual learning.
 
-See the repository-root `AGENTS.md` and `deep-learning/AGENTS.md` for
+See the repository-root `AGENTS.md` and `ai/AGENTS.md` for
 editing and implementation conventions.
 
 ## Daily 6 AM reflection
