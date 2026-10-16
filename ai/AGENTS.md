@@ -48,8 +48,10 @@ courses, or papers.
   PyTorch notebooks; Goodfellow, Bengio, and Courville, *Deep Learning*;
   Hastie, Tibshirani, and Friedman, *The Elements of Statistical Learning*;
   and other suitable sources. None needs to be read cover to cover.
-- **Further sources:** research papers, courses, official PyTorch
-  documentation, implementations, and experiments as useful.
+- **Further sources:** course-assigned blog posts, explanatory web articles,
+  research papers, official PyTorch documentation, implementations, and
+  experiments as useful. A curated web reading may be the best source for
+  intuition, but is not automatically authoritative for formal claims.
 
 Switch sources freely and synthesize complementary explanations of one
 concept into one coherent treatment; do not make source-specific chapters
@@ -62,6 +64,20 @@ initial source.
 Verify source chapter/section numbers, equation numbers, and attributions
 against the actual material before recording them. Do not fabricate citations
 or present a coding exercise as completed when it has not been run.
+
+
+When following Princeton or any other curated course schedule, treat each
+assigned web article or blog post as a **source for the relevant concept**,
+not as a note or chapter heading in itself. Distinguish explanatory
+intuition, formal results, and empirical claims, and verify the source
+being cited.
+
+Use `ai/exercises/README.md` as a topic-based pool of candidate practice
+from publicly accessible course homework, textbook exercises, and
+self-contained derivations. Select a few worthwhile problems instead of
+completing multiple overlapping curricula. Discuss attempts before
+revealing solutions, do not record unsolved exercises as solved, and
+synthesize enduring mathematical ideas into the single PDF.
 
 ## What belongs in the permanent notes
 
