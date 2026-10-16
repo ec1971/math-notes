@@ -1,8 +1,11 @@
-# Princeton COS 324 study track (Fall 2026)
+# AI and machine learning: study guide
 
-This is the **active course curriculum** for the unified AI and machine learning
-notes. The permanent mathematical reference remains `ai/main.tex` (one PDF,
-organized **by concept**, not by course chapter or by source).
+The permanent reference is [`main.tex`](main.tex): **one PDF organized by
+mathematical concept**, never by textbook, lecture, or blog post.
+Princeton COS 324 (Fall 2026) is the current **reading and discovery
+curriculum**, not the taxonomy of the notes. Its curated blog posts, web
+articles, and papers can be incorporated alongside textbook explanations,
+with precise citations where each idea is used.
 
 ## Course resources
 
@@ -19,9 +22,39 @@ for Fall 2026, but the freely available complete course notes were updated in
 chapters coincide exactly with every week of the current course. Some course
 materials require Princeton enrollment.
 
+## Concept-first study map
+
+Use this growing map to **combine explanations, not accumulate sources**:
+
+| Concept | Current permanent notes | Practice |
+| --- | --- | --- |
+| Problem setup, uncertainty, model assumptions | [Introduction and preliminaries](chapters/01-introduction.tex) | [Exercise index](exercises/README.md) |
+| Probability, conditional inference, Bayes' theorem | [Probability and inference](chapters/02-probability-and-inference.tex) | [Exercise index](exercises/README.md) |
+| Linear models, loss functions, and generalization | Concept chapter to be written after study | [First exercise sequence](exercises/README.md#linear-models-and-least-squares) |
+| Optimization and training | Add when ideas are understood | [Exercise index](exercises/README.md) |
+| Classification, representation, deep learning, RL | Add as each concept is studied | [Exercise index](exercises/README.md) |
+
+For each topic, read the Princeton material and **select** other resources
+(such as a course-assigned web article, a blog post, Bishop, or a research
+paper) only when they add a missing explanation or a useful perspective.
+Record durable insights once, in the concept chapter; cite each verified
+source near the relevant claim. The external readings do not dictate the
+order or names of chapters.
+
+## Exercise strategy
+
+Princeton's public textbook includes some embedded problems, but the Fall
+2026 class assignments are largely behind student systems. Keep an
+[exercise index by concept](exercises/README.md) drawing on Princeton's
+archived 2019 assignments, Berkeley CS189, Stanford CS229, and textbook
+problems. Favor a small number of substantial derivations, examples or
+counterexamples, and optional numerical experiments. Attempt problems
+before viewing posted solutions; never mark one solved until verified.
+
 ## Working method
 
-1. Follow the public curriculum as a reading and exercise guide; ignore
+1. Follow the public curriculum as a reading guide; use the concept-based
+   exercise index for practice; ignore
    semester deadlines for self-study.
 2. Discuss definitions, derivations, examples, and questions *before* writing
    polished notes. Fill in missing mathematics as needed rather than
