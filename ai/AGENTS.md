@@ -35,7 +35,12 @@ durable concepts (such as probability and inference, optimization,
 neural networks, training, evaluation, or architectures), not by books,
 courses, or papers.
 
-- **Currently reading:** Christopher M. Bishop and Hugh Bishop,
+- **Current course guide:** Princeton University's COS 324,
+  *Introduction to Machine Learning* (Fall 2026). Find its course website,
+  syllabus, reading schedule, and the publicly available textbook (last
+  updated September 2024) in `ai/README.md`. This determines a useful
+  sequence of study, **not** a course-specific structure for the notes.
+- **Initial and ongoing reference:** Christopher M. Bishop and Hugh Bishop,
   *Deep Learning: Foundations and Concepts*. It is the source of the
   existing notes but does not determine the document structure or future
   reading order.
