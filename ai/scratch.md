@@ -3,6 +3,16 @@
 Use this file for questions and rough ideas before they become
 part of the permanent LaTeX reference.
 
+## Starting Princeton COS 324 — Chapter 1 (not yet reviewed)
+
+Source: [COS 324 Chapter 1, Linear Regression](https://princeton-introml.github.io/files/ch1.pdf);
+see [study track and syllabus links](README.md).
+
+- [ ] What do the model class, its parameters, and its predictions each represent?
+- [ ] Work out Problem 1.1.3 (least-squares slope/intercept) carefully, including degenerate data.
+- [ ] Why is a small training loss not sufficient evidence of accurate predictions on new data?
+- [ ] What insight deserves a lasting place in a concept-based section on linear models?
+
 ## Questions to revisit
 
 - [ ] Bishop, Chapter 2, Figure 2.1: Why is the variation from hidden
