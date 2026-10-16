@@ -47,48 +47,130 @@ they are not generally equal. The following calculation uses
 only the observed sample means, with no sampling assumptions.
 \end{remark}
 
+\subsection{Deriving the Least-Squares Line}
+\label{subsec:least-squares-solution}
+
+The parameters $a_0$ and $a_1$ can be found together by
+solving the two first-order conditions. This gives a system
+of \emph{linear} equations, despite the quadratic loss.
+Write $\sum_i$ for $\sum_{i=1}^n$ in the following calculation.
+
+\begin{tcolorbox}[
+    enhanced,breakable,colback=black!3,colframe=black!15,
+    boxrule=0.3pt,arc=2pt,left=11pt,right=11pt,
+    top=10pt,bottom=10pt,before skip=14pt,after skip=16pt]
+\noindent\textbf{Derivation: simultaneous first-order conditions.}
+
+\smallskip
+\noindent\textbf{1. Differentiate both parameters.}
+Writing $r_i=w_i-a_0-a_1h_i$ for the residuals,
+\[
+    \frac{\partial L}{\partial a_0}
+      =-\frac2n\sum_i r_i,
+    \qquad
+    \frac{\partial L}{\partial a_1}
+      =-\frac2n\sum_i h_i r_i.
+\]
+At a stationary point both vanish. Expanding gives the
+\emph{normal equations} for simple linear regression:
+\[
+\begin{aligned}
+    na_0+a_1\sum_i h_i
+      &=\sum_i w_i, &&\text{(I)}\\
+    a_0\sum_i h_i+a_1\sum_i h_i^2
+      &=\sum_i h_iw_i. &&\text{(II)}
+\end{aligned}
+\]
+
+\noindent\textbf{2. Eliminate the intercept.}
+Equation (I), divided by $n$, gives
+\[
+    a_0=\bar w-a_1\bar h.
+\]
+Multiplying (I) by $\bar h$ and using
+$\sum_i h_i=n\bar h$ yields
+\[
+    a_0\sum_i h_i+na_1\bar h^2=n\bar h\bar w.
+\]
+Subtracting this from (II) cancels $a_0$:
+\[
+    a_1\left(\sum_i h_i^2-n\bar h^2\right)
+       =\sum_i h_iw_i-n\bar h\bar w.
+\]
+
+\noindent\textbf{3. Solve and recover the intercept.}
+If the heights are not all equal, then
+$\sum_i h_i^2-n\bar h^2>0$, and hence
+\[
+    \boxed{\begin{aligned}
+       \hat a_1&=\frac{\sum_i h_iw_i-n\bar h\bar w}
+                          {\sum_i h_i^2-n\bar h^2},\\[5pt]
+       \hat a_0&=\bar w-\hat a_1\bar h.
+    \end{aligned}}
+\]
+\end{tcolorbox}
+
+\paragraph*{Centered form.}
+The formulas have another useful expression. Expanding
+and using $\sum_i h_i=n\bar h$ and
+$\sum_i w_i=n\bar w$ shows
+\[
+\begin{aligned}
+ \sum_i(h_i-\bar h)(w_i-\bar w)
+   &=\sum_i h_iw_i-n\bar h\bar w,\\
+ \sum_i(h_i-\bar h)^2
+   &=\sum_i h_i^2-n\bar h^2.
+\end{aligned}
+\]
+Therefore,
+\[
+    \boxed{\hat a_1=
+      \frac{\sum_i(h_i-\bar h)(w_i-\bar w)}
+           {\sum_i(h_i-\bar h)^2}.}
+\]
+The numerator measures how height and weight vary together;
+the denominator measures the variation in height. We will
+return to this connection when studying covariance and variance.
+
+\paragraph*{Why this is a global minimum.}
+The two first-order equations are necessary for a minimum,
+but on their own do not prove that the solution minimizes
+$L$. Let $(\hat a_0,\hat a_1)$ satisfy them, and put
+$\hat r_i=w_i-\hat a_0-\hat a_1h_i$. For arbitrary changes
+$u,v\in\mathbb R$, expanding the squares gives
+\[
+\begin{aligned}
+ &L(\hat a_0+u,\hat a_1+v)-L(\hat a_0,\hat a_1)\\
+ &\quad=\frac1n\sum_i\left[(\hat r_i-u-vh_i)^2-\hat r_i^2\right]\\
+ &\quad=\frac1n\sum_i(u+vh_i)^2
+     -\frac2n\left(u\sum_i\hat r_i+v\sum_i h_i\hat r_i\right)\\
+ &\quad=\frac1n\sum_i(u+vh_i)^2\geq0.
+\end{aligned}
+\]
+The two residual sums vanish by the first-order conditions,
+so the fit is a \emph{global} minimum. If at least two heights
+differ, equality forces $u=v=0$, making the minimizer unique.
+If all heights equal $c$, any pair satisfying
+$a_0+a_1c=\bar w$ is optimal: the data determine the
+prediction at $c$ but not a unique slope and intercept.
+
 \subsection{The Optimal Intercept for a Fixed Slope}
 \label{subsec:least-squares-intercept}
 
-\begin{prop}
-For every fixed slope $a_1$, the unique value of $a_0$ minimizing
-$L(a_0,a_1)$ is
+The first normal equation also has a separate interpretation.
+\emph{Before} choosing an optimal slope, fixing \emph{any}
+$a_1$ and minimizing just over $a_0$ gives
 \[
     \boxed{a_0^*(a_1)=\bar w-a_1\bar h.}
 \]
-\end{prop}
-
-\begin{proof}
-Holding $a_1$ constant and differentiating with respect to $a_0$
-gives
+This is the unique global minimum in $a_0$ for the chosen
+slope, since
 \[
-    \frac{\partial L}{\partial a_0}
-       =-\frac2n\sum_{i=1}^n(w_i-a_0-a_1h_i).
+    \frac{\partial^2 L}{\partial a_0^2}=2>0.
 \]
-At a stationary point this derivative vanishes, so the
-residuals sum to zero:
-\[
-    \sum_{i=1}^n(w_i-a_0-a_1h_i)=0.
-\]
-Rearranging,
-\[
-\begin{aligned}
-    na_0
-       &=\sum_{i=1}^n w_i-a_1\sum_{i=1}^n h_i,\\
-    a_0
-       &=\frac1n\sum_{i=1}^n w_i
-           -a_1\frac1n\sum_{i=1}^n h_i
-        =\bar w-a_1\bar h.
-\end{aligned}
-\]
-This stationary point is indeed the \emph{unique global}
-minimum in $a_0$, since
-\[
-    \frac{\partial^2 L}{\partial a_0^2}=2>0
-\]
-everywhere: for fixed $a_1$, the loss is a strictly convex
-quadratic in $a_0$.
-\end{proof}
+Thus it is valid either to eliminate $a_0$ first and then
+minimize over $a_1$, or to solve both first-order equations
+simultaneously as above. Both produce the same solution.
 
 \begin{remark}[A family of lines through the sample-mean point]
 The sample means $\bar h$ and $\bar w$ are fixed by the data.
@@ -152,6 +234,61 @@ slope that minimizes the total squared residuals (or to
 identify all minimizing slopes if the solution is not unique).
 \end{remark}
 
-\todo{Next derive the optimal slope by substituting
-$a_0^*(a_1)=\bar w-a_1\bar h$ into $L$, and examine
-what happens when all observed heights are equal.}
+\subsection{Numerical Verification}
+\label{subsec:least-squares-example}
+\source{Princeton COS 324, \emph{Introduction to Machine Learning},
+Chapter 1, Example 1.1.1.}
+
+For the three observed pairs
+\[
+    (h_1,w_1)=(65,130),\quad
+    (h_2,w_2)=(58,120),\quad
+    (h_3,w_3)=(73,160),
+\]
+we calculate
+\[
+\begin{gathered}
+    \sum_i h_i=196,\qquad \sum_i w_i=410,\\
+    \sum_i h_i^2=12918,\qquad
+    \sum_i h_iw_i=27090.
+\end{gathered}
+\]
+The two normal equations become
+\[
+\begin{aligned}
+    3a_0+196a_1&=410,\\
+    196a_0+12918a_1&=27090.
+\end{aligned}
+\]
+Eliminating $a_0$ gives
+\[
+\begin{aligned}
+    \hat a_1
+       &=\frac{27090-196(410)/3}{12918-196^2/3}\\
+       &=\frac{910/3}{338/3}=\frac{35}{13},\\
+    \hat a_0
+       &=\frac{410}{3}-\frac{35}{13}\frac{196}{3}
+         =-\frac{510}{13}.
+\end{aligned}
+\]
+These agree with the values printed in Example 1.1.1.
+The fitted line is therefore
+\[
+    \widehat w(h)=-\frac{510}{13}+\frac{35}{13}h.
+\]
+Its three residuals are $-75/13$, $40/13$, and $35/13$.
+We can check both stationarity conditions directly:
+\[
+\begin{aligned}
+    \sum_i r_i&=\frac{-75+40+35}{13}=0,\\
+    \sum_i h_i r_i
+      &=\frac{65(-75)+58(40)+73(35)}{13}=0.
+\end{aligned}
+\]
+Finally, the mean squared error is
+\[
+    L(\hat a_0,\hat a_1)
+      =\frac13\frac{75^2+40^2+35^2}{13^2}
+      =\boxed{\frac{50}{3}}.
+\]
+
