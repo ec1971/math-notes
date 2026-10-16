@@ -166,6 +166,88 @@ If all heights equal $c$, any pair satisfying
 $a_0+a_1c=\bar w$ is optimal: the data determine the
 prediction at $c$ but not a unique slope and intercept.
 
+
+\subsection{Geometric Meaning of the Normal Equations}
+\label{subsec:normal-equations-geometry}
+
+The word \emph{normal} refers to perpendicularity.
+Write the observed outputs, inputs, and residuals as vectors in
+$\mathbb R^n$:
+\[
+ \mathbf w=(w_1,\ldots,w_n),\quad
+ \mathbf h=(h_1,\ldots,h_n),\quad
+ \mathbf r=(r_1,\ldots,r_n),\quad
+ \mathbf 1=(1,\ldots,1).
+\]
+The possible prediction vectors form the \emph{prediction subspace}
+\[
+ V=\operatorname{span}\{\mathbf 1,\mathbf h\},
+ \qquad
+ \widehat{\mathbf w}=a_0\mathbf 1+a_1\mathbf h\in V.
+\]
+The two first-order conditions become dot products:
+\[
+ \underbrace{\mathbf 1\cdot\mathbf r=0}
+     _{\text{residuals sum to zero}},
+ \qquad
+ \underbrace{\mathbf h\cdot\mathbf r=0}
+     _{\text{height-weighted residuals sum to zero}}.
+\]
+Thus $\mathbf r$ is orthogonal to both spanning vectors,
+and hence to every vector in $V$:
+\[
+ \boxed{\mathbf r\perp V.}
+\]
+In other words, the residual is \emph{normal} to the subspace
+of possible predictions. The normal equations are the algebraic
+expression of this orthogonality condition.
+
+\begin{remark}[Why can we always find a perpendicular residual?]
+The \emph{orthogonal projection theorem} states that for every
+subspace $V\subseteq\mathbb R^n$ and every
+$\mathbf w\in\mathbb R^n$, there is a unique decomposition
+\[
+ \boxed{\mathbf w=\widehat{\mathbf w}+\mathbf r,\qquad
+        \widehat{\mathbf w}\in V,\quad \mathbf r\in V^\perp.}
+\]
+So the desired perpendicular residual always exists; we are
+not merely hoping that the normal equations have a solution.
+
+Why does this decomposition minimize squared error?
+For any other candidate $\mathbf v\in V$, we have
+$\widehat{\mathbf w}-\mathbf v\in V$ and therefore
+$\mathbf r\perp(\widehat{\mathbf w}-\mathbf v)$.
+By the Pythagorean theorem,
+\[
+\begin{aligned}
+ \|\mathbf w-\mathbf v\|^2
+ &=\|\mathbf r+(\widehat{\mathbf w}-\mathbf v)\|^2\\
+ &=\|\mathbf r\|^2+\|\widehat{\mathbf w}-\mathbf v\|^2\\
+ &\geq\|\mathbf r\|^2.
+\end{aligned}
+\]
+Equality holds precisely when
+$\mathbf v=\widehat{\mathbf w}$. Thus orthogonal projection
+is exactly the unique closest prediction vector.
+
+\emph{Uniqueness of predictions is not uniqueness of parameters.}
+If all $h_i=c$, then $\mathbf h=c\mathbf 1$; every pair
+satisfying $a_0+ca_1=\bar w$ represents the same optimal
+prediction vector $\bar w\mathbf 1$.
+\end{remark}
+
+For multiple linear regression, with design matrix $X$,
+parameter vector $\boldsymbol\beta$, and output vector
+$\mathbf y$, the same condition reads
+\[
+ X^{\mathsf T}(\mathbf y-X\boldsymbol\beta)=0,
+ \qquad\text{or}\qquad
+ \boxed{X^{\mathsf T}X\boldsymbol\beta=X^{\mathsf T}\mathbf y}.
+\]
+This says that the residual is orthogonal to every column
+of $X$. We will develop the matrix formulation more fully
+when studying multiple linear regression.
+
 \subsection{The Optimal Intercept for a Fixed Slope}
 \label{subsec:least-squares-intercept}
 
