@@ -28,8 +28,11 @@ should be cited accurately when chosen.
 
 **First session — proposed, not completed**
 
-- [ ] Princeton [Introduction to Machine Learning, Ch. 1](https://princeton-introml.github.io/files/ch1.pdf),
-  Problem 1.1.3: obtain the least-squares slope and intercept by calculus.
+The derivation of the fixed-slope optimal intercept from Princeton's
+Problem 1.1.3 now belongs to the
+[main linear-models chapter](../chapters/03-linear-models.tex), not a
+separate exercise solution. The slope derivation will be added to that
+chapter after discussion. The following are optional extensions:
 - [ ] Investigate uniqueness: what if every input value is identical? Does
   the model still have a uniquely determined prediction at that input?
 - [ ] Derive what happens to the optimal line if every target value is
