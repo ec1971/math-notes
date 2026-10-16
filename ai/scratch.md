@@ -9,7 +9,7 @@ Source: [COS 324 Chapter 1, Linear Regression](https://princeton-introml.github.
 see [study track and syllabus links](README.md).
 
 - [ ] What do the model class, its parameters, and its predictions each represent?
-- [ ] Work out Problem 1.1.3 (least-squares slope/intercept) carefully, including degenerate data.
+- [ ] Continue Problem 1.1.3 from the now-recorded fixed-slope intercept derivation: obtain the optimal slope and examine degenerate data. See `chapters/03-linear-models.tex`.
 - [ ] Why is a small training loss not sufficient evidence of accurate predictions on new data?
 - [ ] What insight deserves a lasting place in a concept-based section on linear models?
 
