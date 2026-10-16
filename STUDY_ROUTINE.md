@@ -22,10 +22,14 @@ and exact start time can evolve; the independent two-session commitment stays.
 ### 2. AI / applied mathematics — noon through afternoon, optionally evening
 
 The applied track complements, rather than replaces, the abstract-math track.
-Currently reading Christopher M. Bishop and Hugh Bishop, *Deep Learning:
-Foundations and Concepts*. Switch freely to other books, papers, courses,
-and PyTorch experiments when useful. Keep all AI/ML notes in one
-concept-organized reference under `ai/`, independent of source.
+**Current primary course:** Princeton COS 324, *Introduction to Machine
+Learning* (Fall 2026); follow its public course schedule and textbook-style
+notes (https://princeton-introml.github.io/) as a reading and exercise guide.
+Christopher M. Bishop and Hugh Bishop, *Deep Learning: Foundations and
+Concepts*, is a supplementary reference, not the main curriculum.
+Switch freely to other books, papers, and PyTorch experiments when useful.
+Keep all AI/ML notes in one concept-organized reference under `ai/`,
+independent of source.
 
 Choose the form of study that advances the topic: reading theory, deriving
 results, implementing a model, debugging, reproducing examples, or running
@@ -71,7 +75,7 @@ Use the check-in to calibrate the routine rather than rigidly enforce it.
 Useful rotating prompts:
 - What from yesterday was interesting, surprising, or difficult?
 - What's worth focusing on in the two protected math sessions today?
-- What should the applied session explore, implement, or test next?
+- Which Princeton COS 324 idea, exercise, or experiment is worth exploring next?
 - Did the balance of theory, coding, and recovery serve actual understanding?
 - Is any small adjustment needed? (Keep the pure-math sessions protected.)
 - Is there a Putnam problem I'd *enjoy* tackling, or would I rather rest?
