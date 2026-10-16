@@ -30,7 +30,7 @@ Use this growing map to **combine explanations, not accumulate sources**:
 | --- | --- | --- |
 | Problem setup, uncertainty, model assumptions | [Introduction and preliminaries](chapters/01-introduction.tex) | [Exercise index](exercises/README.md) |
 | Probability, conditional inference, Bayes' theorem | [Probability and inference](chapters/02-probability-and-inference.tex) | [Exercise index](exercises/README.md) |
-| Linear models, loss functions, and generalization | Concept chapter to be written after study | [First exercise sequence](exercises/README.md#linear-models-and-least-squares) |
+| Linear models and least squares | [Linear models: sample means and the fixed-slope optimal intercept](chapters/03-linear-models.tex) | [Further exercises](exercises/README.md#linear-models-and-least-squares) |
 | Optimization and training | Add when ideas are understood | [Exercise index](exercises/README.md) |
 | Classification, representation, deep learning, RL | Add as each concept is studied | [Exercise index](exercises/README.md) |
 
