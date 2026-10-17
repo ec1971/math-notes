@@ -17,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / 'LEARNING_ROADMAP.html'
 ZONE = ZoneInfo('America/New_York')
 REPOSITORY = 'https://github.com/ec1971/math-notes'
+# Editorial coverage; advance only after reviewing the milestone catalog.
+REVIEWED_THROUGH = '2026-10-17'
 # track, title, editorial description, evidence commits
 MILESTONES = [
  ('putnam', 'A first argument worth keeping', 'Problem 1’s radical argument was written out with observations about reducing a sum to a familiar irrationality obstruction.', ['ee5a0f0']),
@@ -42,6 +44,75 @@ MILESTONES = [
  ('topology', 'Connected order reveals both cuts and jumps', 'The converse for connected ordered spaces was completed with order density and the least-upper-bound argument, tying the two obstructions together.', ['f66b7e7','245aede']),
 ]
 
+
+# Exact source locations and optional recall questions, keyed by first evidence ref.
+# A PDF link opens the relevant destination; the source link remains usable
+# without a TeX installation. No recall attempts or review scores are recorded.
+REVISIT = {
+ 'ee5a0f0': ('putnam/chapters/01-methods-of-proof.tex', r'\label{prob:irrational-sum-of-square-roots}', 'How does rearranging before squaring reduce the sum to a single irrationality obstruction?'),
+ 'f04b66b': ('topology/chapters/10-connectedness.tex', r'\subsection{Constructing Connected Spaces}', 'Why does a common point prevent a family of connected subspaces from splitting across a separation?'),
+ '343dcea': ('putnam/chapters/01-methods-of-proof.tex', r'\label{prob:nine-consecutive-integers}', 'Which divisibility or size obstruction rules out equal products of the two groups?'),
+ '9b830f2': ('topology/chapters/10-connectedness.tex', r'\begin{prop}[Connected sets crossing a set meet its boundary]', 'If a connected set avoids the boundary, how would meeting both sides create a separation?'),
+ '3f9d48b': ('number-theory/chapters/01-divisibility.tex', r'\begin{thm}[Theorem 1.1:', 'How does writing each divisible integer as a multiple explain preservation under integer linear combinations?'),
+ 'fad4280': ('number-theory/chapters/01-divisibility.tex', r'\begin{thm}[Theorem 1.2:', 'Why does the least nonnegative value of b − qa have to be smaller than a?'),
+ 'a8f6ef6': ('number-theory/chapters/01-divisibility.tex', r'\begin{defi}[Greatest common divisor', 'Why should the least positive integer linear combination divide both original integers?'),
+ '67a3b9e': ('putnam/chapters/01-methods-of-proof.tex', r'\label{prob:pairwise-relatively-prime-composites}', 'What arithmetic obstruction makes the prime-square argument work, and where does coprimality enter?'),
+ '3f26de9': ('topology/chapters/04-product-topology.tex', r'\paragraph*{Theorem 19.6', 'Why do tests on individual coordinates suffice for continuity into the product topology, but fail for the box topology?'),
+ '1f986a0': ('topology/chapters/06-closed-sets-and-limit-points.tex', r'\paragraph*{Closure and finite unions.}', 'Exactly where does the proof use finiteness, and what point is missing in the infinite-union counterexample?'),
+ '255d143': ('topology/chapters/10-connectedness.tex', r'\subsection{Connectedness in Ordered Spaces}', 'What contradiction arises on each side of the proposed supremum, and where is order density needed?'),
+ '555ce91': ('putnam/chapters/01-methods-of-proof.tex', r'\label{prob:nine-planar-surfaces}', 'How can an area comparison force an overlap without locating the overlap explicitly?'),
+ '4116510': ('topology/chapters/10-connectedness.tex', r'\subsection{Path Connectedness}', 'Why is one connected path image insufficient, while the existence of a path between every pair of points settles connectedness?'),
+ '9561f59': ('ai/chapters/02-probability-and-inference.tex', r'\subsection{Product Rule', 'Why is the denominator in Bayes’ rule a sum over the alternative hypotheses?'),
+ 'da8b95c': ('putnam/chapters/01-methods-of-proof.tex', r'\label{prob:integer-coloring-distances-235}', 'Which forced colors create the contradiction, and what assumption makes the forcing possible?'),
+ '0f47174': ('topology/chapters/10-connectedness.tex', r'\subsection{Distinguishing Spaces by Connectedness}', 'Why does removing a point reveal a homeomorphism obstruction that mutual embeddings can miss?'),
+ '06b7b5a': ('topology/chapters/10-connectedness.tex', r'\paragraph*{Proof idea: turn equality into a sign change.}', 'How does antipodal symmetry produce opposite signs so that the Intermediate Value Theorem applies?'),
+ 'bfd6df8': ('ai/chapters/03-linear-models.tex', r'\label{subsec:least-squares-intercept}', 'Why does the optimal intercept for any fixed slope force the line to pass through the sample-mean point?'),
+ 'd318b63': ('ai/chapters/03-linear-models.tex', r'\label{subsec:normal-equations-geometry}', 'Can I explain why the residual is perpendicular to the column space, and why the fitted vector is unique even when the coefficients are not?'),
+ '23448c1': ('putnam/chapters/01-methods-of-proof.tex', r'\label{prob:increasing-multiplicative-f2-3}', 'Can I independently discover the two power comparisons that pin down the multiplicative function?'),
+ 'f66b7e7': ('topology/chapters/10-connectedness.tex', r'\paragraph*{Missing cuts versus jumps.}', 'How would a missing supremum or an order jump separate the space?'),
+}
+
+def brace_groups(text):
+    """Read the top-level groups in a LaTeX auxiliary record."""
+    groups, depth, start = [], 0, 0
+    for i, char in enumerate(text):
+        if char == '{':
+            if depth == 0:
+                start = i + 1
+            depth += 1
+        elif char == '}':
+            depth -= 1
+            if depth == 0:
+                groups.append(text[start:i])
+    return groups
+
+def note_link(path, marker, head):
+    source = (ROOT / path).read_text()
+    if marker not in source:
+        raise ValueError(f'Review the milestone link: {marker!r} is missing from {path}')
+    position = source.index(marker)
+    line = source[:position].count('\n') + 1
+    subject = path.split('/')[0]
+    inputs = re.findall(r'\\input\{(chapters/[^}]+)\}', (ROOT / subject / 'main.tex').read_text())
+    chapter = inputs.index(str(Path(path).relative_to(subject).with_suffix(''))) + 1
+    subsection = len(re.findall(r'\\subsection\{', source[:position + len(marker)]))
+    destination = f'subsection.{chapter}.{subsection}' if subsection else f'section.{chapter}'
+    # A built label can identify a problem or other destination more precisely.
+    label = re.search(r'\\label\{([^}]+)\}', marker)
+    aux = ROOT / subject / 'build/main.aux'
+    if label and aux.exists():
+        for record in aux.read_text().splitlines():
+            if record.startswith('\\newlabel{' + label[1] + '}'):
+                outer = brace_groups(record[len('\\newlabel'):])
+                fields = brace_groups(outer[1]) if len(outer) > 1 else []
+                if len(fields) > 3 and fields[3]:
+                    destination = fields[3]
+                    break
+    pdf = f'{subject}/build/main.pdf#nameddest={destination}'
+    source_url = f"{REPOSITORY}/blob/{head['sha']}/{path}#L{line}"
+    return {'href': pdf if (ROOT / subject / 'build/main.pdf').exists() else source_url,
+            'pdf': pdf, 'source': source_url, 'path': path, 'line': line}
+
 def git(*args):
     return subprocess.check_output(['git', '-C', str(ROOT), *args], text=True).strip()
 
@@ -59,21 +130,26 @@ def snapshot():
         for entry in evidence:
             subprocess.run(['git','-C',str(ROOT),'merge-base','--is-ancestor',entry['sha'],'HEAD'], check=True)
         # Group a multi-commit insight on the latest date supported by its evidence.
-        milestones.append({'track':track,'title':title,'description':description,
-                           'date':max(c['date'] for c in evidence),'evidence':evidence})
+        path, marker, recall = REVISIT[refs[0]]
+        milestones.append({'id':refs[0], 'track':track,'title':title,'description':description,
+                           'date':max(c['date'] for c in evidence),'evidence':evidence,
+                           'note':note_link(path, marker, head), 'recall':recall})
     milestones.sort(key=lambda m:max(c['timestamp'] for c in m['evidence']))
     paths = ['topology/chapters','number-theory/chapters','ai/chapters',
              'deep-learning/chapters','putnam/chapters']
     history = []
-    seen = set()
+    grouped = {}
     refs = git('log','--no-merges','--format=%H','--',*paths).splitlines()
     for ref in refs:
         item = commit(ref)
-        if item['title'] in seen:
-            continue
-        seen.add(item['title'])
-        history.append(item)
-    return {'version':1,'timezone':str(ZONE),'head':head,'repository':REPOSITORY,
+        if item['title'] not in grouped:
+            group = {'title':item['title'], 'date':item['date'], 'commits':[]}
+            grouped[item['title']] = group
+            history.append(group)
+        grouped[item['title']]['commits'].append(item)
+    return {'version':2,'timezone':str(ZONE),'head':head,'repository':REPOSITORY,
+            'reviewedThrough':REVIEWED_THROUGH,
+            'refreshedAt':dt.datetime.now(ZONE).isoformat(timespec='seconds'),
             'milestones':milestones,'history':history}
 
 if __name__ == '__main__':
@@ -85,4 +161,4 @@ if __name__ == '__main__':
         raise SystemExit('Progress data placeholder not found; no files changed.')
     updated = re.sub(pattern,lambda match:match[1]+'\n'+encoded+'\n'+match[2],html,count=1)
     PAGE.write_text(updated)
-    print(f"Embedded {len(data['milestones'])} reviewed milestones and {len(data['history'])} note-history entries through {data['head']['sha'][:7]}.")
+    print(f"Embedded {len(data['milestones'])} reviewed milestones and {sum(len(g['commits']) for g in data['history'])} note-history commits through {data['head']['sha'][:7]}.")

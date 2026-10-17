@@ -9,10 +9,16 @@ source material and personal insights become rigorous, compact notes.
 Open [LEARNING_ROADMAP.html](LEARNING_ROADMAP.html) in your browser for the
 learning queue and AI capability roadmap. Edit cards as your direction changes;
 browser edits can be exported and imported as JSON backups.
-The Progress tab shows reviewed milestones from Git history, with subject filters
-and links to the supporting commits. Refresh its offline snapshot with
-`python3 scripts/update-roadmap-progress.py`; the script also contains the
-reviewed milestone summaries. It records work preserved in notes, not mastery.
+The Progress tab shows reviewed milestones from Git history, with direct note
+links, optional recall questions, and subject/month filters. Ideas are grouped
+under Sunday–Saturday week headings, with individual idea cards. It opens on the
+latest 30 days of curated material. PDF links use local builds; the source-section
+links remain available on GitHub. Refresh its offline history with
+`python3 scripts/update-roadmap-progress.py`; the script contains the reviewed
+summaries, note locations, recall prompts, and explicit editorial coverage date.
+Refreshing history does not add milestones or advance that review date. Repeated
+commit messages are grouped with every distinct commit retained. Roadmap backups
+contain browser edits and transitions, while the Git snapshot lives in the HTML.
 
 The workflow follows [this planning conversation](https://chatgpt.com/share/6acbb5dd-7030-83ea-b59a-941025ccad73):
 LaTeX + VS Code + Git, one document per subject, starting with topology.
