@@ -2,6 +2,89 @@
 \section{Introduction and Preliminaries}
 \label{sec:introduction}
 
+\subsection{The Supervised Learning Setup}
+\label{subsec:supervised-learning-setup}
+\source{Cornell CS 4780, Spring 2024, Lecture 1,
+\emph{Supervised Learning},
+\href{https://www.cs.cornell.edu/courses/cs4780/2024sp/lectures/lecturenote01_MLsetup.html}{lecture notes}.}
+
+In \emph{supervised learning}, labeled examples are used to
+learn a rule for predicting the output of a new input.
+The training dataset is
+\[
+ D=\{(\mathbf x_i,y_i):i=1,\ldots,n\}
+    \subseteq\mathcal X\times\mathcal Y.
+\]
+Here $\mathcal X$ is the \emph{input (feature) space},
+$\mathcal Y$ the \emph{output (label) space},
+$\mathbf x_i$ the input of example $i$, and $y_i$ its
+observed label. A \emph{data point} or \emph{observation}
+is the entire pair $(\mathbf x_i,y_i)$, not just its label.
+
+\paragraph*{The data-generating distribution.}
+We model the examples as independent draws from an unknown
+joint probability distribution $\mathcal P$ on
+$\mathcal X\times\mathcal Y$:
+\[
+ (X_i,Y_i)\overset{\mathrm{i.i.d.}}{\sim}\mathcal P,
+ \qquad i=1,\ldots,n.
+\]
+Thus each pair has the same distribution, and different
+pairs are independent. Capital letters denote random
+variables before observation; $(\mathbf x_i,y_i)$ denotes
+the values recorded in $D$. We observe a finite sample,
+\emph{not} $\mathcal P$ itself. The i.i.d.\ condition is
+a modeling assumption, not a guarantee for every dataset.
+
+\begin{eg}[Email spam detection]
+A labeled example is an email paired with its known
+spam/non-spam label. We learn from such examples and
+predict the label of a new email. During training the
+labels are known; for a new email they are not.
+\end{eg}
+
+\paragraph*{Feature representation.}
+Often $\mathcal X=\mathbb R^d$, with input
+$\mathbf x=(x_1,\ldots,x_d)$ a $d$-dimensional
+\emph{feature vector}. The original object need not be
+numerical. For instance, a map
+\[
+ \phi:\{\text{emails}\}\longrightarrow\mathbb R^d
+\]
+can encode an email by the counts of $d$ vocabulary
+words. This \emph{bag-of-words} representation discards
+word order but retains word multiplicities. A weight
+vector $\mathbf w$ then gives the linear score
+$\mathbf w\cdot\phi(\text{email})$.
+
+\paragraph*{Classification and regression.}
+The choice of label space distinguishes the tasks:
+\[
+\begin{array}{ll}
+ \text{Binary classification:}
+    &\mathcal Y=\{0,1\}\ \text{or}\ \{-1,+1\},\\
+ \text{Multiclass classification:}
+    &\mathcal Y=\{1,\ldots,K\},\\
+ \text{Regression:}
+    &\mathcal Y=\mathbb R\quad\text{(commonly)}.
+\end{array}
+\]
+Spam detection is binary classification; sorting
+articles into sports, news, or entertainment is
+multiclass classification. Category numbers are
+labels, not necessarily numerical quantities.
+Regression predicts numerical outputs, such as a price.
+
+\begin{remark}[Why is it called regression?]
+The name is historical, originating in studies of
+regression toward the mean; it does not require a
+straight-line prediction rule. Conversely, a linear
+real-valued score can be used for classification by
+converting it to a category, as in sentiment analysis.
+The mathematical form of a score and the type of
+prediction task are distinct choices.
+\end{remark}
+
 \subsection{Uncertainty in Prediction}
 \label{sec:uncertainty}
 \source{Christopher M. Bishop and Hugh Bishop,
