@@ -393,3 +393,84 @@ Finally, the mean squared error is
       =\boxed{\frac{50}{3}}.
 \]
 
+
+\subsection{Multiple Linear Regression: Model and Loss}
+\label{subsec:multiple-linear-regression-setup}
+
+We now generalize from one input (height) to $k\geq 1$
+input features. For a \emph{single} input, let
+\[
+  \mathbf x=(x_1,\ldots,x_k)\in\mathbb R^k
+\]
+be its feature vector. With an intercept $a_0$, the model's
+\emph{predicted output} is
+\[
+  \widehat y_{\mathbf a}(\mathbf x)
+    =a_0+a_1x_1+\cdots+a_kx_k.
+\]
+The hat distinguishes a prediction from an observed output
+$y$. To express the intercept in the same dot product, set
+\[
+ \widetilde{\mathbf x}=(1,x_1,\ldots,x_k)\in\mathbb R^{k+1},
+ \qquad
+ \mathbf a=(a_0,a_1,\ldots,a_k)\in\mathbb R^{k+1}.
+\]
+The leading $1$ is an \emph{added intercept coordinate}, not
+a measured feature. The prediction rule becomes
+\[
+ \boxed{\widehat y_{\mathbf a}(\mathbf x)
+       =\mathbf a\cdot\widetilde{\mathbf x}.}
+\]
+
+\paragraph*{Observed data versus model predictions.}
+Suppose we have collected $n$ observations
+\[
+ \bigl(\mathbf x^{(i)},y^{(i)}\bigr),
+ \qquad i=1,\ldots,n,
+\]
+where $\mathbf x^{(i)}=(x_1^{(i)},\ldots,x_k^{(i)})$
+contains the \emph{measured input features} for observation
+$i$, and $y^{(i)}$ is its \emph{measured output}.
+The superscript $(i)$ labels the observation; it is
+\emph{not an exponent}. In contrast, the subscript $j$ in
+$x_j^{(i)}$ identifies feature $j$ of observation $i$.
+
+For that observation, augment its input to
+$\widetilde{\mathbf x}^{(i)}=(1,x_1^{(i)},\ldots,x_k^{(i)})$
+and compute the model's prediction
+\[
+ \underbrace{\widehat y^{(i)}_{\mathbf a}}
+            _{\text{predicted output}}
+   :=\widehat y_{\mathbf a}(\mathbf x^{(i)})
+    =\mathbf a\cdot\widetilde{\mathbf x}^{(i)}.
+\]
+The \emph{residual} is the observed output minus the
+predicted output:
+\[
+ r^{(i)}_{\mathbf a}
+   =\underbrace{y^{(i)}}_{\text{observed output}}
+    -\underbrace{\widehat y^{(i)}_{\mathbf a}}
+                _{\text{predicted output}}.
+\]
+
+\paragraph*{Least-squares objective.}
+We seek a parameter vector $\mathbf a\in\mathbb R^{k+1}$
+that minimizes the \emph{mean squared prediction error}
+over the collected data:
+\[
+ \boxed{
+ L(\mathbf a)
+   =\frac1n\sum_{i=1}^n
+      \left(y^{(i)}
+            -\mathbf a\cdot\widetilde{\mathbf x}^{(i)}\right)^2
+   =\frac1n\sum_{i=1}^n(r^{(i)}_{\mathbf a})^2.
+ }
+\]
+The $n$ observations are fixed; it is the coefficients
+$a_0,\ldots,a_k$ that we are free to vary. This is the
+same least-squares principle as in simple linear regression,
+but with several input features rather than just one.
+
+We record only the \emph{model and optimization problem}
+here. The solution for the multivariable case will be
+developed later.
