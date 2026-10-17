@@ -58,7 +58,7 @@ or another source of pressure.
 
 ## Direction without deadlines
 
-Use [LEARNING_ROADMAP.md](LEARNING_ROADMAP.md) for a small pure-math
+Open [LEARNING_ROADMAP.html](LEARNING_ROADMAP.html) in your browser for a small pure-math
 subject queue (currently Munkres compactness, then advanced analysis and
 linear algebra) and a flexible Princeton COS 324 capability roadmap.
 Revisit it occasionally rather than auditing progress each morning.
