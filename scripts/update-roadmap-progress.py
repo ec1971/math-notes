@@ -72,45 +72,26 @@ REVISIT = {
  'f66b7e7': ('topology/chapters/10-connectedness.tex', r'\paragraph*{Missing cuts versus jumps.}', 'How would a missing supremum or an order jump separate the space?'),
 }
 
-def brace_groups(text):
-    """Read the top-level groups in a LaTeX auxiliary record."""
-    groups, depth, start = [], 0, 0
-    for i, char in enumerate(text):
-        if char == '{':
-            if depth == 0:
-                start = i + 1
-            depth += 1
-        elif char == '}':
-            depth -= 1
-            if depth == 0:
-                groups.append(text[start:i])
-    return groups
-
-def note_link(path, marker, head):
-    source = (ROOT / path).read_text()
+def note_link(path, marker, head, milestone_id):
+    source_path = ROOT / path
+    source = source_path.read_text()
     if marker not in source:
         raise ValueError(f'Review the milestone link: {marker!r} is missing from {path}')
     position = source.index(marker)
     line = source[:position].count('\n') + 1
     subject = path.split('/')[0]
-    inputs = re.findall(r'\\input\{(chapters/[^}]+)\}', (ROOT / subject / 'main.tex').read_text())
-    chapter = inputs.index(str(Path(path).relative_to(subject).with_suffix(''))) + 1
-    subsection = len(re.findall(r'\\subsection\{', source[:position + len(marker)]))
-    destination = f'subsection.{chapter}.{subsection}' if subsection else f'section.{chapter}'
-    # A built label can identify a problem or other destination more precisely.
-    label = re.search(r'\\label\{([^}]+)\}', marker)
-    aux = ROOT / subject / 'build/main.aux'
-    if label and aux.exists():
-        for record in aux.read_text().splitlines():
-            if record.startswith('\\newlabel{' + label[1] + '}'):
-                outer = brace_groups(record[len('\\newlabel'):])
-                fields = brace_groups(outer[1]) if len(outer) > 1 else []
-                if len(fields) > 3 and fields[3]:
-                    destination = fields[3]
-                    break
+    # Explicit destinations stay stable when sections are inserted or reordered.
+    destination = 'roadmap-' + milestone_id
+    anchor = r'\hypertarget{' + destination + '}{}'
+    if anchor not in source:
+        raise ValueError(f'Missing PDF destination {destination!r} in {path}')
     pdf = f'{subject}/build/main.pdf#nameddest={destination}'
     source_url = f"{REPOSITORY}/blob/{head['sha']}/{path}#L{line}"
-    return {'href': pdf if (ROOT / subject / 'build/main.pdf').exists() else source_url,
+    pdf_path = ROOT / subject / 'build/main.pdf'
+    # An older PDF does not contain newly added destinations; use the source
+    # until the notes have been rebuilt and this snapshot refreshed.
+    pdf_current = pdf_path.exists() and pdf_path.stat().st_mtime >= source_path.stat().st_mtime
+    return {'href': pdf if pdf_current else source_url,
             'pdf': pdf, 'source': source_url, 'path': path, 'line': line}
 
 def git(*args):
@@ -133,7 +114,7 @@ def snapshot():
         path, marker, recall = REVISIT[refs[0]]
         milestones.append({'id':refs[0], 'track':track,'title':title,'description':description,
                            'date':max(c['date'] for c in evidence),'evidence':evidence,
-                           'note':note_link(path, marker, head), 'recall':recall})
+                           'note':note_link(path, marker, head, refs[0]), 'recall':recall})
     milestones.sort(key=lambda m:max(c['timestamp'] for c in m['evidence']))
     paths = ['topology/chapters','number-theory/chapters','ai/chapters',
              'deep-learning/chapters','putnam/chapters']
