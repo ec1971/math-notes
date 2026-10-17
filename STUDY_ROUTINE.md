@@ -56,6 +56,14 @@ studying an elegant solution all count as worthwhile engagement.
 Skip or shorten it when tired. Avoid turning the target into a streak
 or another source of pressure.
 
+## Direction without deadlines
+
+Use [LEARNING_ROADMAP.md](LEARNING_ROADMAP.md) for a small pure-math
+subject queue (currently Munkres compactness, then advanced analysis and
+linear algebra) and a flexible Princeton COS 324 capability roadmap.
+Revisit it occasionally rather than auditing progress each morning.
+Avoid percentages, artificial completion dates, and rushing to clear a queue.
+
 ## Notes as a supporting practice
 
 Keep the existing subject-based LaTeX notes. Distill definitions, precise
