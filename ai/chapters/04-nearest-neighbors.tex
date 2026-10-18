@@ -91,11 +91,64 @@ so the sum counts the votes for class $c$.
 Thus $\arg\max$ selects exactly the mode; the
 membership symbol allows for tied modes.
 
-\begin{remark}[Distance and ties]
-The nearest neighbors are defined using distance between
-\emph{inputs}, not between their labels. The chosen distance
-should reflect meaningful similarity for the prediction task.
+\begin{remark}[Tie-breaking]
 Equal distances can leave several valid neighbor sets,
 and equal vote counts can leave several winning labels;
 a tie-breaking rule makes the classifier well-defined.
 \end{remark}
+
+\subsection{Choosing a Distance Metric}
+\label{subsec:knn-distance-metric}
+\source{Cornell CS 4780, Spring 2023, \emph{k-nearest neighbors},
+section \emph{What distance function should we use?},
+\href{https://www.cs.cornell.edu/courses/cs4780/2023sp/lectures/lecturenote02_kNN.html}{lecture notes}.}
+
+The $k$-NN rule relies on a notion of similarity between
+\emph{inputs}. Different distances can select different
+neighbors and therefore yield different predictions.
+The better the distance reflects similarity relevant to
+the labels, the more useful the nearest-neighbor rule can be.
+The distance metric is thus a central modeling choice.
+
+\paragraph*{Minkowski distances.}
+For $\mathbf x,\mathbf z\in\mathbb R^d$ and $p\geq1$,
+the Minkowski (or $L^p$) distance is
+\[
+ d_p(\mathbf x,\mathbf z)
+ =\left(\sum_{r=1}^d|x_r-z_r|^p\right)^{1/p}.
+\]
+Three important cases are
+\[
+\begin{aligned}
+ d_1(\mathbf x,\mathbf z)
+  &=\sum_{r=1}^d|x_r-z_r|
+   &&\text{(Manhattan distance)},\\
+ d_2(\mathbf x,\mathbf z)
+  &=\left(\sum_{r=1}^d(x_r-z_r)^2\right)^{1/2}
+   &&\text{(Euclidean distance)},\\
+ d_\infty(\mathbf x,\mathbf z)
+  &=\max_{1\leq r\leq d}|x_r-z_r|
+   &&\text{(Chebyshev distance)}.
+\end{aligned}
+\]
+The third case is the limit as $p\to\infty$:
+the largest coordinate difference dominates the sum.
+To see this, put $M=\max_r|x_r-z_r|$. Then
+\[
+ M\leq d_p(\mathbf x,\mathbf z)\leq d^{1/p}M,
+ \qquad d^{1/p}\longrightarrow1.
+\]
+Hence $d_p(\mathbf x,\mathbf z)\to M$.
+
+\begin{eg}[Three distances between the same two points]
+For $\mathbf x=(1,2)$ and $\mathbf z=(4,6)$,
+the absolute coordinate differences are $3$ and $4$:
+\[
+ d_1=3+4=7,\qquad
+ d_2=\sqrt{3^2+4^2}=5,\qquad
+ d_\infty=\max\{3,4\}=4.
+\]
+Manhattan distance sums the differences, Euclidean distance
+measures straight-line separation, and Chebyshev distance
+measures the single largest coordinate difference.
+\end{eg}
