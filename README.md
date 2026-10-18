@@ -36,6 +36,11 @@ The **AI and machine learning** notes in `ai/` combine multiple books, papers,
 courses, and experiments into one concept-organized PDF. Bishop's *Deep
 Learning: Foundations and Concepts* is the initial source, not the document's
 organizing structure.
+Cornell CS 4780 is the current course guide; Princeton's open notes and Bishop
+provide supplementary explanations. The AI reference includes supervised
+learning and empirical risk, probability and Bayes, and simple least-squares
+derivations and geometry; multiple regression currently has its model and loss
+formulation. These describe material in the notes, not completed coursework.
 Topology covers Munkres Sections 12--29 in 11 concept chapters, ordered by
 each concept's first appearance. Product topology, metric topology,
 connectedness, and compactness each have a single chapter.

@@ -26,15 +26,18 @@ should be cited accurately when chosen.
 
 ## Linear models and least squares
 
-**First session — proposed, not completed**
+**Recorded exposition and optional practice**
 
-The derivation of the fixed-slope optimal intercept from Princeton's
-Problem 1.1.3 now belongs to the
+The intercept and slope derivation associated with Princeton's
+Problem 1.1.3 belongs to the
 [main linear-models chapter](../chapters/03-linear-models.tex), not a
-separate exercise solution. The slope derivation will be added to that
-chapter after discussion. The following are optional extensions:
-- [ ] Investigate uniqueness: what if every input value is identical? Does
-  the model still have a uniquely determined prediction at that input?
+separate exercise solution. That chapter also records equal-input
+degeneracy, the projection interpretation, and a worked numerical check.
+The multiple-regression model and loss are present, while its full solution
+remains to be developed. These are descriptions of written notes, not
+claims of independent exercise completion. Optional practice:
+- [ ] Reconstruct the recorded uniqueness argument: what if every input value
+  is identical? Why is the fitted prediction still unique at that input?
 - [ ] Derive what happens to the optimal line if every target value is
   increased by the same constant.
 - [ ] Optional computational check: implement least squares with a tiny
@@ -91,7 +94,8 @@ then implementing a minimal version from scratch.
 
 ## Reinforcement learning
 
-Start from the relevant Princeton COS324 notes and its assigned readings.
+Use the relevant Princeton COS324 notes as a supplementary reference when
+extending beyond the current Cornell study sequence.
 Choose a small MDP that can be solved by hand before implementing value
 iteration or a related algorithm. Add exact exercise references when vetted.
 
@@ -105,6 +109,6 @@ These are **exercise pools**, not additional courses to complete:
 - [Mathematics for Machine Learning: end-of-chapter exercises](https://mml-book.com/)
 - [An Introduction to Statistical Learning with Applications in Python: labs and exercises](https://www.statlearning.com/)
 
-Do not infer that the older Princeton or Stanford syllabi match the 2026
-Princeton reading sequence. Match practice to the *concept*, then verify
+Do not infer that archived Princeton or Stanford syllabi match the Cornell
+study sequence. Match practice to the *concept*, then verify
 the specific assignment, problem number, and availability before using it.

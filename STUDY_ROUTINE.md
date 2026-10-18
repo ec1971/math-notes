@@ -22,11 +22,13 @@ and exact start time can evolve; the independent two-session commitment stays.
 ### 2. AI / applied mathematics — noon through afternoon, optionally evening
 
 The applied track complements, rather than replaces, the abstract-math track.
-**Current primary course:** Princeton COS 324, *Introduction to Machine
-Learning* (Fall 2026); follow its public course schedule and textbook-style
-notes (https://princeton-introml.github.io/) as a reading and exercise guide.
-Christopher M. Bishop and Hugh Bishop, *Deep Learning: Foundations and
-Concepts*, is a supplementary reference, not the main curriculum.
+**Current primary course:** Cornell CS 4780, following the Spring 2024
+topic sequence with Fall 2018 notes and linked recordings. Use the
+[combined Cornell schedule](LEARNING_ROADMAP.html#cornell) as the self-study
+guide; its archived course dates are not personal deadlines.
+Princeton's [open notes](https://princeton-introml.github.io/) and
+Christopher M. Bishop and Hugh Bishop's *Deep Learning: Foundations and
+Concepts* are supplementary references, rather than the main curriculum.
 Switch freely to other books, papers, and PyTorch experiments when useful.
 Keep all AI/ML notes in one concept-organized reference under `ai/`,
 independent of source.
@@ -60,7 +62,7 @@ or another source of pressure.
 
 Open [LEARNING_ROADMAP.html](LEARNING_ROADMAP.html) in your browser for a small pure-math
 subject queue (currently Munkres compactness, then advanced analysis and
-linear algebra) and a flexible Princeton COS 324 capability roadmap.
+linear algebra) and a flexible AI capability roadmap guided by Cornell CS 4780.
 Revisit it occasionally rather than auditing progress each morning.
 Avoid percentages, artificial completion dates, and rushing to clear a queue.
 
@@ -83,7 +85,7 @@ Use the check-in to calibrate the routine rather than rigidly enforce it.
 Useful rotating prompts:
 - What from yesterday was interesting, surprising, or difficult?
 - What's worth focusing on in the two protected math sessions today?
-- Which Princeton COS 324 idea, exercise, or experiment is worth exploring next?
+- Which Cornell CS 4780 idea, exercise, or experiment is worth exploring next?
 - Did the balance of theory, coding, and recovery serve actual understanding?
 - Is any small adjustment needed? (Keep the pure-math sessions protected.)
 - Is there a Putnam problem I'd *enjoy* tackling, or would I rather rest?

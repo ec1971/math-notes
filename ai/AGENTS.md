@@ -35,15 +35,18 @@ durable concepts (such as probability and inference, optimization,
 neural networks, training, evaluation, or architectures), not by books,
 courses, or papers.
 
-- **Current course guide:** Princeton University's COS 324,
-  *Introduction to Machine Learning* (Fall 2026). Find its course website,
-  syllabus, reading schedule, and the publicly available textbook (last
-  updated September 2024) in `ai/README.md`. This determines a useful
-  sequence of study, **not** a course-specific structure for the notes.
+- **Current course guide:** Cornell CS 4780, using the Spring 2024 topic
+  sequence with Fall 2018 notes and linked recordings. The combined self-study
+  schedule is the Cornell tab in `LEARNING_ROADMAP.html`; source links are in
+  `ai/README.md`. Archived course dates are source context, not personal
+  deadlines. The course guides study, **not** the structure of the notes.
+- **Supplementary course reference:** Princeton COS 324's open notes,
+  including the linear-regression derivations already incorporated here.
+  Retain their original source attributions when using this material.
 - **Initial and ongoing reference:** Christopher M. Bishop and Hugh Bishop,
-  *Deep Learning: Foundations and Concepts*. It is the source of the
-  existing notes but does not determine the document structure or future
-  reading order.
+  *Deep Learning: Foundations and Concepts*. It supplied the initial
+  uncertainty and probability material, but does not determine the document
+  structure or future reading order.
 - **Other books:** *Dive into Deep Learning* (D2L), especially its runnable
   PyTorch notebooks; Goodfellow, Bengio, and Courville, *Deep Learning*;
   Hastie, Tibshirani, and Friedman, *The Elements of Statistical Learning*;
