@@ -444,6 +444,60 @@ does not ensure small population risk. This motivates
 held-out evaluation and methods to control overfitting.
 \end{remark}
 
+\subsection{Train--Test Splitting and Evaluation}
+\label{subsec:train-test-evaluation}
+
+\paragraph*{Held-out evaluation.}
+Because $\mathcal P$ is unknown, population risk
+cannot usually be computed directly. Split the
+available data into a training sample
+$D_{\mathrm{tr}}$ and a held-out test sample
+$D_{\mathrm{te}}$. Fit
+$\widehat h=\mathcal A(D_{\mathrm{tr}})$
+using the training sample, then estimate its
+population risk with
+\[
+ \widehat R_{\mathrm{te}}(\widehat h)
+ =\frac1m\sum_{i=1}^m
+ \ell(\widehat h(X_i^{\mathrm{te}}),Y_i^{\mathrm{te}}).
+\]
+
+\paragraph*{Unbiasedness.}
+If the test examples are independent of the
+training sample and i.i.d.\ from $\mathcal P$,
+then, assuming finite expected loss,
+\[
+ \mathbb E[\widehat R_{\mathrm{te}}(\widehat h)
+ \mid D_{\mathrm{tr}}]
+ =\frac1m\sum_{i=1}^m
+ \mathbb E[\ell(\widehat h(X_i^{\mathrm{te}}),
+ Y_i^{\mathrm{te}})\mid D_{\mathrm{tr}}]
+ =R_{\mathcal P}(\widehat h).
+\]
+Conditional on training data, $\widehat h$ is
+fixed, and each test term has the same expected
+loss. Thus the test average is an unbiased
+estimate of the risk of the trained hypothesis,
+but it is not necessarily exact.
+
+\begin{eg}[Spam filtering]
+A random split can place nearly identical spam
+messages in training and testing, making the
+test score overly optimistic for future emails.
+A chronological split may better reflect actual
+deployment, though changes over time can violate
+the same-distribution assumption above.
+\end{eg}
+
+\begin{remark}[Data leakage and model selection]
+Test observations should reflect the intended
+prediction setting and not influence training.
+Repeatedly selecting models using test results
+can bias the reported score downward. Use a
+validation set for selection and keep the test
+set for final evaluation.
+\end{remark}
+
 \subsection{Uncertainty in Prediction}
 \label{sec:uncertainty}
 \source{Christopher M. Bishop and Hugh Bishop,
