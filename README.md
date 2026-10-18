@@ -8,7 +8,9 @@ source material and personal insights become rigorous, compact notes.
 
 Open [LEARNING_ROADMAP.html](LEARNING_ROADMAP.html) in your browser for the
 learning queue and AI capability roadmap. Edit cards as your direction changes;
-browser edits can be exported and imported as JSON backups.
+browser edits can be exported and imported as JSON backups. In the Cornell
+schedule, check a topic to mark it complete and uncheck it to revisit. Completion
+marks are saved in this browser and included in those backups.
 The Progress tab shows reviewed milestones from Git history, with direct note
 links, optional recall questions, and subject/month filters. Ideas are grouped
 under Sunday–Saturday week headings, with individual idea cards. It opens on the
@@ -18,7 +20,8 @@ links remain available on GitHub. Refresh its offline history with
 summaries, note locations, recall prompts, and explicit editorial coverage date.
 Refreshing history does not add milestones or advance that review date. Repeated
 commit messages are grouped with every distinct commit retained. Roadmap backups
-contain browser edits and transitions, while the Git snapshot lives in the HTML.
+contain browser edits, Cornell completion marks, and transitions, while the Git
+snapshot lives in the HTML.
 
 The workflow follows [this planning conversation](https://chatgpt.com/share/6acbb5dd-7030-83ea-b59a-941025ccad73):
 LaTeX + VS Code + Git, one document per subject, starting with topology.
