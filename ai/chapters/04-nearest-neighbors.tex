@@ -1,0 +1,58 @@
+% !TeX root = ../main.tex
+\section{k-Nearest Neighbors}
+\label{sec:k-nearest-neighbors}
+\source{Cornell CS 4780, Spring 2023,
+\emph{k-nearest neighbors}, \emph{The k-NN algorithm},
+\href{https://www.cs.cornell.edu/courses/cs4780/2023sp/lectures/lecturenote02_kNN.html}{lecture notes}.}
+
+\paragraph*{Intuition: nearby points vote.}
+The guiding assumption of \emph{$k$-nearest neighbors} ($k$-NN)
+is that inputs that are similar tend to have similar labels.
+For a new point $\mathbf x$, find the $k$ closest labeled
+training examples under a chosen distance function, then
+predict their most frequent label. Thus the prediction depends
+on the \emph{local} training examples around $\mathbf x$.
+
+\begin{eg}[Classifying a new point]
+In a two-dimensional scatterplot with crosses and circles,
+a new dot surrounded by crosses would naturally be predicted
+to be a cross. For $k=3$, suppose its three nearest neighbors
+have labels $+1,+1,-1$. Two of the three vote for $+1$, so
+the predicted label is $+1$, as in Cornell's example.
+\end{eg}
+
+\paragraph*{Formal classification rule.}
+Let $D=\{(\mathbf x_i,y_i)\}_{i=1}^n$ and fix a
+distance function $\operatorname{dist}$ and $1\leq k\leq n$.
+For a test input $\mathbf x$, let $S_{\mathbf x}\subseteq D$
+be a collection of its $k$ nearest labeled examples:
+\[
+ |S_{\mathbf x}|=k,\qquad
+ \operatorname{dist}(\mathbf x,\mathbf x')
+ \geq
+ \max_{(\mathbf x'',y'')\in S_{\mathbf x}}
+   \operatorname{dist}(\mathbf x,\mathbf x'')
+ \quad
+ \text{for every }(\mathbf x',y')\in D\setminus S_{\mathbf x}.
+\]
+In words, \emph{every excluded point is at least as far
+from $\mathbf x$ as the farthest selected neighbor}.
+The classifier returns the most common label among the
+selected examples:
+\[
+ h_k(\mathbf x)\in
+ \underset{c\in\mathcal Y}{\arg\max}
+ \sum_{(\mathbf x',y')\in S_{\mathbf x}}
+   \mathbf 1_{\{y'=c\}}.
+\]
+The sum counts votes for each label; in particular, repeated
+labels must not be discarded when counting a majority.
+
+\begin{remark}[Distance and ties]
+The nearest neighbors are defined using distance between
+\emph{inputs}, not between their labels. The chosen distance
+should reflect meaningful similarity for the prediction task.
+Equal distances can leave several valid neighbor sets,
+and equal vote counts can leave several winning labels;
+a tie-breaking rule makes the classifier well-defined.
+\end{remark}
