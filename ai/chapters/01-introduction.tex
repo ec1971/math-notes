@@ -472,6 +472,73 @@ context-dependent: more training data can improve
 fitting, whereas more evaluation data can reduce
 uncertainty in the estimated risk.
 
+\begin{eg}[Worked example: training, selecting, and testing a spam filter]
+Suppose we have $10{,}000$ labeled emails. For
+illustration, reserve $7{,}000$ for training,
+$1{,}500$ for validation, and $1{,}500$ for testing.
+The percentages are not universal rules.
+
+\emph{Step 1: Train candidate models.}
+Using only $D_{\mathrm{tr}}$, fit three hypotheses:
+$h_1$ (logistic regression), $h_2$ (a decision tree),
+and $h_3$ (a neural network). Each learns its
+parameters from the training emails. Suppose their
+zero-one error rates are as follows:
+\[
+\begin{array}{lcc}
+ \text{Model} & \text{Training error}
+              & \text{Validation error}\\ \hline
+ h_1:\ \text{logistic regression} &5\%&6\%\\
+ h_2:\ \text{decision tree}       &0\%&12\%\\
+ h_3:\ \text{neural network}      &2\%&4\%
+\end{array}
+\]
+These figures are hypothetical, not experimental
+results. In particular, the tree's perfect training
+fit does not make it the best choice.
+
+\emph{Step 2: Select using validation.}
+Evaluate the three fitted models on $D_{\mathrm{va}}$
+and choose the lowest validation error. Formally,
+with a fixed tie-breaking rule,
+\[
+ j^*=\arg\min_{j\in\{1,2,3\}}
+       \widehat R_{\mathrm{va}}(h_j).
+\]
+Here $j^*=3$, so we select the neural network.
+Although its weights were not fitted on validation
+emails, the validation results \emph{influenced the
+choice of model}; they therefore participate in
+the overall learning procedure.
+
+\emph{Step 3: Test the final choice.}
+Only after selection, evaluate $h_3$ on
+$D_{\mathrm{te}}$. Suppose its test error is $5\%$.
+Report this as an estimate of its generalization
+error under the evaluation assumptions. Do not
+switch back to another model because the test
+score is less favorable: doing so would turn
+the test set into another validation set.
+\end{eg}
+
+\begin{remark}[Why validation and testing are different]
+Both sets are evaluated in the same way: make
+predictions and compare them with known labels.
+\emph{The fundamental distinction is not how we
+calculate the losses. It is whether the results
+are allowed to influence our decisions.}
+
+\emph{Training learns model parameters; validation
+chooses the model or its hyperparameters; testing
+evaluates the choice already made.}
+Even without fitting parameters on validation
+examples, trying many candidates and choosing
+the smallest validation error can exploit lucky
+sampling fluctuations. Hence the winning
+validation score can be optimistic; an untouched
+test set provides a separate assessment.
+\end{remark}
+
 \paragraph*{Estimating population risk.}
 For a fitted hypothesis $\widehat h$ and test sample
 $D_{\mathrm{te}}=\{(X_i^{\mathrm{te}},
