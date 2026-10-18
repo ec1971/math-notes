@@ -358,6 +358,75 @@ median of $Y$.
 
 \todo{Derive the mean and median minimization properties
 of squared and absolute loss when revisiting optimization.}
+
+\subsection{Empirical Risk Minimization and Generalization}
+\label{subsec:erm-generalization}
+\source{Cornell CS 4780, Spring 2024, Lecture 1,
+\emph{Supervised Learning},
+\href{https://www.cs.cornell.edu/courses/cs4780/2024sp/lectures/lecturenote01_MLsetup.html}{lecture notes}.}
+
+Once a hypothesis class $\mathcal H$ and a loss
+$\ell$ have been chosen, a standard learning strategy
+is \emph{empirical risk minimization} (ERM):
+\[
+ \widehat h\in\arg\min_{h\in\mathcal H}
+ \widehat R_D(h),
+ \qquad
+ \widehat R_D(h)=\frac1n\sum_{i=1}^n
+ \ell(h(\mathbf x_i),y_i).
+\]
+Thus the algorithm chooses a function from $\mathcal H$
+that minimizes average loss on the observed sample.
+An empirical minimizer need not be unique, and its
+existence depends on the class and loss.
+
+\begin{eg}[Memorization can achieve zero training loss]
+Suppose the training inputs $\mathbf x_1,\ldots,
+\mathbf x_n$ are distinct, and choose a default
+label $y_0\in\mathcal Y$. Define
+\[
+ h_D(\mathbf x)=
+ \begin{cases}
+   y_i,&\mathbf x=\mathbf x_i\text{ for some }i,\\
+   y_0,&\text{otherwise}.
+ \end{cases}
+\]
+Then $h_D(\mathbf x_i)=y_i$ for every training
+example, so its empirical risk is zero under
+zero-one or squared loss. Yet on an unseen input
+it simply returns $y_0$, without having learned
+a predictive relationship. This construction
+illustrates why perfect training fit alone is
+not the goal.
+\end{eg}
+
+\paragraph*{Population risk.}
+What we actually want to control is the expected
+loss on a fresh observation from the unknown
+distribution $\mathcal P$:
+\[
+ R_{\mathcal P}(h)=
+ \mathbb E_{(X,Y)\sim\mathcal P}
+ [\ell(h(X),Y)].
+\]
+The empirical risk $\widehat R_D(h)$ is computed
+from the finite dataset; population risk averages
+over the data-generating distribution itself.
+Because $\mathcal P$ is unknown, we generally
+cannot evaluate the latter exactly.
+Training seeks small empirical risk, but
+\emph{generalization} concerns small population risk.
+
+\begin{remark}[Training loss is not the ultimate objective]
+A sufficiently flexible hypothesis class may
+contain functions that memorize every training
+example yet behave badly elsewhere. The challenge
+is not merely to minimize $\widehat R_D(h)$,
+but to select a hypothesis whose performance
+extends beyond the sample. This motivates
+held-out evaluation and, later, methods to
+control overfitting.
+\end{remark}
 \subsection{Uncertainty in Prediction}
 \label{sec:uncertainty}
 \source{Christopher M. Bishop and Hugh Bishop,
