@@ -26,6 +26,22 @@
 #cornell-tab[aria-selected="true"]{color:#91383c}#cornell-tab[aria-selected="true"]::after{background:#a63f43}#cornell-course>.section-head{border-left:3px solid #a63f43;padding-left:16px}#cornell-course>.section-description{padding-left:19px;color:#796a69}.cornell-details{border-color:#e7dcd9;overflow:hidden;background:#fff}.cornell-details>summary{background:#faf1ef;color:#763538;padding:18px 20px;margin:0 -20px}.cornell-details>summary::after{color:#a36b69}.cornell-details[open]>summary{border-bottom:1px solid #eadbd7}.cornell-content{padding-top:20px;color:#534e4c}.cornell-table-wrap{border:1px solid #e6e1dc;border-radius:10px;scrollbar-width:thin;scrollbar-color:#d5c5c0 #faf7f4}.cornell-table th{font-size:11px;letter-spacing:.02em;border-bottom:2px solid #e6d6d0;color:#55433d;background:#f1eae5}.cornell-table th:nth-child(2){background:#eaf1f8;color:#355b7a}.cornell-table th:nth-child(3){background:#f0edf7;color:#66547e}.cornell-table th:nth-child(4){background:#edf3ec;color:#4e6c4b}.cornell-table th:nth-child(5){background:#faf1e5;color:#86613c}.cornell-table td{border-color:#eee9e4;color:#57524e;padding:16px 13px}.cornell-table td:first-child{background:#faf6f2;color:#493a33;font-weight:600}.cornell-table tr:nth-child(odd) td:not(:first-child){background:#fdfcfb}.cornell-table tr:hover td{background:#f8f0ec}.cornell-table td:nth-child(2) a{color:#2e6189}.cornell-table td:nth-child(3) a{color:#71558c}.cornell-table td:nth-child(4) a{color:#456b48}.cornell-table a{display:inline-block;border-radius:4px;padding:1px 3px;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:3px}.cornell-table a:hover{background:#eae6e1}.cornell-table a[href*="youtube.com"],.cornell-table a[href*="youtu.be"]{color:#a34441}.cornell-content>p>a{color:#7b4945}.cornell-table th p{margin:0}
 .cornell-completion-summary{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px}.cornell-completion-summary strong{color:#456b48}.cornell-completion-summary span{color:var(--muted)}.cornell-complete{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;font-weight:400;cursor:pointer;width:fit-content;min-height:28px}.cornell-complete input{display:inline-block;width:17px;height:17px;margin:0;padding:0;accent-color:#4d7957;cursor:pointer}.cornell-complete input:focus-visible{outline:2px solid #456b48;outline-offset:3px}.cornell-table tr.is-complete td:first-child{background:#edf4ed;color:#36593e}.cornell-table tr.is-complete .cornell-complete{color:#36593e;font-weight:600}
 @media print{.cornell-details>summary{background:white}.cornell-table th,.cornell-table td,.cornell-table td:first-child{background:white!important;color:black!important}}
+#applied>h2{margin-bottom:16px}
+/* A compact subject queue; descriptions and editing stay within each row. */
+#pure-math .section-description{margin-bottom:16px}
+#pure-math .math-queue{padding:0 20px;border-radius:16px}
+#pure-math .queue-row{display:grid;grid-template-columns:72px minmax(0,1fr) 30px;column-gap:14px;row-gap:3px;padding:15px 0;margin:0;border:0;border-radius:0}
+#pure-math .card-head{display:contents}
+#pure-math .queue-row .kicker{grid-column:1;grid-row:1 / span 2;padding-top:3px;font-size:10px}
+#pure-math .queue-row .edit{grid-column:3;grid-row:1 / span 2;align-self:start}
+#pure-math .queue-row h3{grid-column:2;grid-row:1;font-size:16px;line-height:1.4;margin:0}
+#pure-math .queue-row .scope{grid-column:2;grid-row:2;font-size:13px;line-height:1.55;color:var(--muted);margin:0}
+#pure-math #math-next .queue-row,#pure-math #math-parked{border-top:1px solid var(--line)}
+#pure-math #math-current h3{color:#365e4b}
+#pure-math .panel-note{font-size:12px;margin:0;padding:11px 0;border-top:1px solid var(--line)}
+#pure-math .handoff{font-size:13px;margin-top:14px}
+#pure-math .details{margin-top:14px}
+@media(max-width:700px){#pure-math .math-queue{padding:0 14px}#pure-math .queue-row{grid-template-columns:51px minmax(0,1fr) 28px;column-gap:8px;padding:13px 0}#pure-math .queue-row h3{font-size:15px}}
 </style>
 </head>
 <body>
@@ -43,13 +59,11 @@
 <section id="pure-math" class="section" aria-labelledby="math-title">
 <div class="section-head"><h2 id="math-title">Pure mathematics: a queue, not a schedule</h2></div>
 <p class="section-description">Know what comes next, without rushing what you’re studying now.</p>
-<div class="panel">
-<div class="panel-title"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5.5C8 3 5 3 2 4.5V20c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1V4.5C19 3 16 3 12 5.5Z"/><path d="M12 5.5V21"/></svg>Your pure mathematics queue</div>
+<div class="panel math-queue">
 <div id="math-current"></div>
-<div class="arrow" aria-hidden="true">↓</div>
-<div class="pair" id="math-next"></div>
-<p class="panel-note">The two next subjects can occupy your two morning sessions, or you can alternate them. No completion dates required.</p>
-<div id="math-parked" class="parked"></div>
+<div id="math-next"></div>
+<p class="panel-note">Choose from the queue for your two morning sessions, or alternate subjects. No completion dates required.</p>
+<div id="math-parked"></div>
 </div>
 <p class="handoff"><strong>The handoff question.</strong> <span id="handoff-text"></span> <button class="edit" id="edit-handoff" aria-label="Edit the handoff question"></button></p>
 <div class="details"><details><summary>How to use this queue</summary><div class="detail-body">
@@ -59,27 +73,8 @@
 </div></details></div>
 </section>
 <section id="applied" class="section" aria-labelledby="ai-title">
-<h2 id="ai-title">AI &amp; applied mathematics: a capability roadmap</h2>
-<p class="section-description">Follow the ideas until you can explain, derive, implement, and evaluate them.</p>
-<p class="course">Main course: <a href="#cornell-course">Cornell CS 4780 · combined schedule ↓</a> · <a href="https://www.cs.cornell.edu/courses/cs4780/2018fa/" target="_blank" rel="noopener">2018 course ↗</a> · <a href="https://www.cs.cornell.edu/courses/cs4780/2024sp/#Schedule" target="_blank" rel="noopener">2024 course ↗</a><br><a href="https://princeton-introml.github.io/" target="_blank" rel="noopener">Princeton notes</a> and Bishop remain supplementary references. Keep permanent notes organized by concept in <a href="ai/main.tex">ai/</a>.</p>
-<div id="ai-current"></div><div id="ai-next" class="later-stages"></div>
-<p class="small-note">The <a href="ai/chapters/03-linear-models.tex">linear-models notes</a> develop least squares and the geometry of the normal equations. This records material developed in notes, not completion of a chapter, assignment, or project. Confirm understanding before changing status.</p>
-<div class="details">
-<details><summary>A flexible horizon, not a promise</summary><div class="detail-body">
-<p>These are calibration points if applied study remains regular, not required completion dates.</p>
-<div class="horizon"><div><h3>Next 1–2 months</h3><p>Supervised-learning foundations and a small working implementation.</p></div><div><h3>Roughly 3–4 months</h3><p>Compare supervised and unsupervised methods; begin neural-network material.</p></div><div><h3>Roughly 6 months</h3><p>Neural networks and a few well-understood experimental notebooks would be meaningful progress.</p></div></div>
-<p>Earlier reinforcement learning is possible; slower, deeper study is acceptable. Revise the horizon from observed learning, exercises, interest, coding, and difficulty.</p>
-</div></details>
-<details><summary>Course structure &amp; just-in-time mathematics</summary><div class="detail-body">
-<p>The open textbook covers supervised learning (Chs. 1–5), unsupervised learning (6–9), deep learning (10–12), reinforcement learning (13–15), and advanced topics (16–17). The mathematics appendices (18–20) are references to use just in time, not a prerequisite curriculum.</p>
-<p>Check the live Fall 2026 syllabus and reading assignments when appropriate; they may differ from the older textbook’s sequence.</p>
-<p>Learning an unfamiliar mathematical tool inside the applied session is AI progress. Learn what the current question needs, then return to it. Keep the two protected pure-mathematics sessions independent.</p>
-</div></details>
-<details><summary>A small note for the current idea</summary><div class="detail-body">
-<p>Optionally record one question, evidence of what you actually did, and one useful next action. This is a browser-local jotting space; promote lasting insights to <a href="ai/scratch.md">ai/scratch.md</a>.</p>
-<form id="focus-form" class="focus-form"><label>Question or concept<textarea id="focus-question" maxlength="8000" placeholder="What am I trying to understand?"></textarea></label><label>Evidence<textarea id="focus-evidence" maxlength="8000" placeholder="What could I explain, derive, implement, or evaluate? What did I actually do?"></textarea></label><label>Open gap or next action<textarea id="focus-next" maxlength="8000" placeholder="One next question, derivation, exercise, or experiment."></textarea></label><button class="primary" type="submit">Save note</button></form>
-</div></details>
-</div>
+<h2 id="ai-title">AI &amp; applied mathematics</h2>
+<div id="ai-current"></div>
 </section>
 
 <section id="reflection" class="reflection" aria-labelledby="reflection-title"><h2 id="reflection-title">Reflection without pressure</h2>
@@ -369,15 +364,15 @@
   "version": 2,
   "timezone": "America/New_York",
   "head": {
-    "sha": "b1091e8e3e253cd72eb504ba42651496307afec2",
-    "date": "2026-10-17",
-    "timestamp": "2026-10-17T09:46:20-04:00",
-    "title": "Add stable PDF destinations for learning milestones",
-    "url": "https://github.com/ec1971/math-notes/commit/b1091e8e3e253cd72eb504ba42651496307afec2"
+    "sha": "1a594d3a87e1da25fdb095f6420b846bf5b514fe",
+    "date": "2026-10-18",
+    "timestamp": "2026-10-18T14:19:21-04:00",
+    "title": "Add concise k-nearest neighbors introduction from Cornell notes",
+    "url": "https://github.com/ec1971/math-notes/commit/1a594d3a87e1da25fdb095f6420b846bf5b514fe"
   },
   "repository": "https://github.com/ec1971/math-notes",
-  "reviewedThrough": "2026-10-17",
-  "refreshedAt": "2026-10-17T09:46:21-04:00",
+  "reviewedThrough": "2026-10-18",
+  "refreshedAt": "2026-10-18T14:25:18-04:00",
   "milestones": [
     {
       "id": "ee5a0f0",
@@ -395,9 +390,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/putnam/chapters/01-methods-of-proof.tex#L13",
+        "href": "putnam/build/main.pdf#nameddest=roadmap-ee5a0f0",
         "pdf": "putnam/build/main.pdf#nameddest=roadmap-ee5a0f0",
-        "source": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/putnam/chapters/01-methods-of-proof.tex#L13",
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/putnam/chapters/01-methods-of-proof.tex#L13",
         "path": "putnam/chapters/01-methods-of-proof.tex",
         "line": 13
       },
@@ -419,11 +414,11 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/topology/chapters/10-connectedness.tex#L211",
+        "href": "topology/build/main.pdf#nameddest=roadmap-f04b66b",
         "pdf": "topology/build/main.pdf#nameddest=roadmap-f04b66b",
-        "source": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/topology/chapters/10-connectedness.tex#L211",
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L271",
         "path": "topology/chapters/10-connectedness.tex",
-        "line": 211
+        "line": 271
       },
       "recall": "Why does a common point prevent a family of connected subspaces from splitting across a separation?"
     },
@@ -443,9 +438,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/putnam/chapters/01-methods-of-proof.tex#L83",
+        "href": "putnam/build/main.pdf#nameddest=roadmap-343dcea",
         "pdf": "putnam/build/main.pdf#nameddest=roadmap-343dcea",
-        "source": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/putnam/chapters/01-methods-of-proof.tex#L83",
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/putnam/chapters/01-methods-of-proof.tex#L83",
         "path": "putnam/chapters/01-methods-of-proof.tex",
         "line": 83
       },
@@ -467,9 +462,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/topology/chapters/10-connectedness.tex#L149",
+        "href": "topology/build/main.pdf#nameddest=roadmap-9b830f2",
         "pdf": "topology/build/main.pdf#nameddest=roadmap-9b830f2",
-        "source": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/topology/chapters/10-connectedness.tex#L149",
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L149",
         "path": "topology/chapters/10-connectedness.tex",
         "line": 149
       },
@@ -491,9 +486,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/number-theory/chapters/01-divisibility.tex#L24",
+        "href": "number-theory/build/main.pdf#nameddest=roadmap-3f9d48b",
         "pdf": "number-theory/build/main.pdf#nameddest=roadmap-3f9d48b",
-        "source": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/number-theory/chapters/01-divisibility.tex#L24",
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/number-theory/chapters/01-divisibility.tex#L24",
         "path": "number-theory/chapters/01-divisibility.tex",
         "line": 24
       },
@@ -515,9 +510,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/number-theory/chapters/01-divisibility.tex#L128",
+        "href": "number-theory/build/main.pdf#nameddest=roadmap-fad4280",
         "pdf": "number-theory/build/main.pdf#nameddest=roadmap-fad4280",
-        "source": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/number-theory/chapters/01-divisibility.tex#L128",
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/number-theory/chapters/01-divisibility.tex#L128",
         "path": "number-theory/chapters/01-divisibility.tex",
         "line": 128
       },
@@ -546,9 +541,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/number-theory/chapters/01-divisibility.tex#L196",
+        "href": "number-theory/build/main.pdf#nameddest=roadmap-a8f6ef6",
         "pdf": "number-theory/build/main.pdf#nameddest=roadmap-a8f6ef6",
-        "source": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/number-theory/chapters/01-divisibility.tex#L196",
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/number-theory/chapters/01-divisibility.tex#L196",
         "path": "number-theory/chapters/01-divisibility.tex",
         "line": 196
       },
@@ -577,9 +572,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/putnam/chapters/01-methods-of-proof.tex#L198",
+        "href": "putnam/build/main.pdf#nameddest=roadmap-67a3b9e",
         "pdf": "putnam/build/main.pdf#nameddest=roadmap-67a3b9e",
-        "source": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/putnam/chapters/01-methods-of-proof.tex#L198",
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/putnam/chapters/01-methods-of-proof.tex#L198",
         "path": "putnam/chapters/01-methods-of-proof.tex",
         "line": 198
       },
@@ -615,9 +610,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/topology/chapters/04-product-topology.tex#L21",
+        "href": "topology/build/main.pdf#nameddest=roadmap-3f26de9",
         "pdf": "topology/build/main.pdf#nameddest=roadmap-3f26de9",
-        "source": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/topology/chapters/04-product-topology.tex#L21",
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/04-product-topology.tex#L21",
         "path": "topology/chapters/04-product-topology.tex",
         "line": 21
       },
@@ -639,9 +634,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/topology/chapters/06-closed-sets-and-limit-points.tex#L38",
+        "href": "topology/build/main.pdf#nameddest=roadmap-1f986a0",
         "pdf": "topology/build/main.pdf#nameddest=roadmap-1f986a0",
-        "source": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/topology/chapters/06-closed-sets-and-limit-points.tex#L38",
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/06-closed-sets-and-limit-points.tex#L38",
         "path": "topology/chapters/06-closed-sets-and-limit-points.tex",
         "line": 38
       },
@@ -670,11 +665,11 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/topology/chapters/10-connectedness.tex#L497",
+        "href": "topology/build/main.pdf#nameddest=roadmap-255d143",
         "pdf": "topology/build/main.pdf#nameddest=roadmap-255d143",
-        "source": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/topology/chapters/10-connectedness.tex#L497",
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L557",
         "path": "topology/chapters/10-connectedness.tex",
-        "line": 497
+        "line": 557
       },
       "recall": "What contradiction arises on each side of the proposed supremum, and where is order density needed?"
     },
@@ -694,9 +689,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/putnam/chapters/01-methods-of-proof.tex#L338",
+        "href": "putnam/build/main.pdf#nameddest=roadmap-555ce91",
         "pdf": "putnam/build/main.pdf#nameddest=roadmap-555ce91",
-        "source": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/putnam/chapters/01-methods-of-proof.tex#L338",
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/putnam/chapters/01-methods-of-proof.tex#L338",
         "path": "putnam/chapters/01-methods-of-proof.tex",
         "line": 338
       },
@@ -732,11 +727,11 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/topology/chapters/10-connectedness.tex#L930",
+        "href": "topology/build/main.pdf#nameddest=roadmap-4116510",
         "pdf": "topology/build/main.pdf#nameddest=roadmap-4116510",
-        "source": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/topology/chapters/10-connectedness.tex#L930",
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L990",
         "path": "topology/chapters/10-connectedness.tex",
-        "line": 930
+        "line": 990
       },
       "recall": "Why is one connected path image insufficient, while the existence of a path between every pair of points settles connectedness?"
     },
@@ -770,9 +765,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/ai/chapters/02-probability-and-inference.tex#L184",
+        "href": "ai/build/main.pdf#nameddest=roadmap-9561f59",
         "pdf": "ai/build/main.pdf#nameddest=roadmap-9561f59",
-        "source": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/ai/chapters/02-probability-and-inference.tex#L184",
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/02-probability-and-inference.tex#L184",
         "path": "ai/chapters/02-probability-and-inference.tex",
         "line": 184
       },
@@ -794,9 +789,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/putnam/chapters/01-methods-of-proof.tex#L398",
+        "href": "putnam/build/main.pdf#nameddest=roadmap-da8b95c",
         "pdf": "putnam/build/main.pdf#nameddest=roadmap-da8b95c",
-        "source": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/putnam/chapters/01-methods-of-proof.tex#L398",
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/putnam/chapters/01-methods-of-proof.tex#L398",
         "path": "putnam/chapters/01-methods-of-proof.tex",
         "line": 398
       },
@@ -832,11 +827,11 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/topology/chapters/10-connectedness.tex#L842",
+        "href": "topology/build/main.pdf#nameddest=roadmap-0f47174",
         "pdf": "topology/build/main.pdf#nameddest=roadmap-0f47174",
-        "source": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/topology/chapters/10-connectedness.tex#L842",
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L902",
         "path": "topology/chapters/10-connectedness.tex",
-        "line": 842
+        "line": 902
       },
       "recall": "Why does removing a point reveal a homeomorphism obstruction that mutual embeddings can miss?"
     },
@@ -856,11 +851,11 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/topology/chapters/10-connectedness.tex#L829",
+        "href": "topology/build/main.pdf#nameddest=roadmap-06b7b5a",
         "pdf": "topology/build/main.pdf#nameddest=roadmap-06b7b5a",
-        "source": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/topology/chapters/10-connectedness.tex#L829",
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L889",
         "path": "topology/chapters/10-connectedness.tex",
-        "line": 829
+        "line": 889
       },
       "recall": "How does antipodal symmetry produce opposite signs so that the Intermediate Value Theorem applies?"
     },
@@ -887,9 +882,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/ai/chapters/03-linear-models.tex#L254",
+        "href": "ai/build/main.pdf#nameddest=roadmap-bfd6df8",
         "pdf": "ai/build/main.pdf#nameddest=roadmap-bfd6df8",
-        "source": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/ai/chapters/03-linear-models.tex#L254",
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/03-linear-models.tex#L254",
         "path": "ai/chapters/03-linear-models.tex",
         "line": 254
       },
@@ -925,9 +920,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/ai/chapters/03-linear-models.tex#L172",
+        "href": "ai/build/main.pdf#nameddest=roadmap-d318b63",
         "pdf": "ai/build/main.pdf#nameddest=roadmap-d318b63",
-        "source": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/ai/chapters/03-linear-models.tex#L172",
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/03-linear-models.tex#L172",
         "path": "ai/chapters/03-linear-models.tex",
         "line": 172
       },
@@ -949,9 +944,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/putnam/chapters/01-methods-of-proof.tex#L441",
+        "href": "putnam/build/main.pdf#nameddest=roadmap-23448c1",
         "pdf": "putnam/build/main.pdf#nameddest=roadmap-23448c1",
-        "source": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/putnam/chapters/01-methods-of-proof.tex#L441",
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/putnam/chapters/01-methods-of-proof.tex#L441",
         "path": "putnam/chapters/01-methods-of-proof.tex",
         "line": 441
       },
@@ -980,16 +975,817 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/topology/chapters/10-connectedness.tex#L654",
+        "href": "topology/build/main.pdf#nameddest=roadmap-f66b7e7",
         "pdf": "topology/build/main.pdf#nameddest=roadmap-f66b7e7",
-        "source": "https://github.com/ec1971/math-notes/blob/b1091e8e3e253cd72eb504ba42651496307afec2/topology/chapters/10-connectedness.tex#L654",
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L714",
         "path": "topology/chapters/10-connectedness.tex",
-        "line": 654
+        "line": 714
       },
       "recall": "How would a missing supremum or an order jump separate the space?"
+    },
+    {
+      "id": "5101c7b",
+      "track": "ai",
+      "title": "Feature maps decide what a model can see",
+      "description": "Patient, text, and image examples distinguish raw inputs from feature vectors. Sparse versus dense describes nonzero coordinates, while a representation can discard information before learning begins.",
+      "date": "2026-10-17",
+      "evidence": [
+        {
+          "sha": "5101c7b33acc0a333df8917cabe6687acaad3acf",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T19:14:42-04:00",
+          "title": "ai: add patient and text feature vector examples from Cornell notes",
+          "url": "https://github.com/ec1971/math-notes/commit/5101c7b33acc0a333df8917cabe6687acaad3acf"
+        },
+        {
+          "sha": "4471199fb6c1bcf1f0f625bfb67efe90dc0fd87e",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T19:05:14-04:00",
+          "title": "ai: highlight distinction between raw inputs and feature vectors",
+          "url": "https://github.com/ec1971/math-notes/commit/4471199fb6c1bcf1f0f625bfb67efe90dc0fd87e"
+        },
+        {
+          "sha": "c2f6e67cfc9d6932e54600cdd88331b1c54074b5",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T19:17:50-04:00",
+          "title": "ai: clarify feature dimension and sparsity; add image vector example",
+          "url": "https://github.com/ec1971/math-notes/commit/c2f6e67cfc9d6932e54600cdd88331b1c54074b5"
+        },
+        {
+          "sha": "e4ce3ae81bba274735e60745ef94819e716f9c64",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T19:32:36-04:00",
+          "title": "Clarify dense and sparse features",
+          "url": "https://github.com/ec1971/math-notes/commit/e4ce3ae81bba274735e60745ef94819e716f9c64"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/01-introduction.tex#L46",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/01-introduction.tex#L46",
+        "path": "ai/chapters/01-introduction.tex",
+        "line": 46
+      },
+      "recall": "What information does a bag-of-words map discard, and can a model recover it from the feature vector?"
+    },
+    {
+      "id": "958134e",
+      "track": "ai",
+      "title": "Training chooses a function from a hypothesis class",
+      "description": "The notes separate the learning algorithm from its prediction function and compare affine, quadratic, and tree hypotheses. The same input and output spaces can support different restrictions on what can be learned.",
+      "date": "2026-10-17",
+      "evidence": [
+        {
+          "sha": "958134ead0321e1d907f636d0611abc4c2754e7e",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T19:54:04-04:00",
+          "title": "Add training, prediction, and generalization exposition",
+          "url": "https://github.com/ec1971/math-notes/commit/958134ead0321e1d907f636d0611abc4c2754e7e"
+        },
+        {
+          "sha": "9a7c133a3ce252ac7bd9e53e612d55de725a5b00",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T19:56:07-04:00",
+          "title": "Add hypothesis classes to AI introduction",
+          "url": "https://github.com/ec1971/math-notes/commit/9a7c133a3ce252ac7bd9e53e612d55de725a5b00"
+        },
+        {
+          "sha": "01722c8b65a795ee4f675deb0c4a920a404308bc",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T20:02:32-04:00",
+          "title": "Expand hypothesis class examples",
+          "url": "https://github.com/ec1971/math-notes/commit/01722c8b65a795ee4f675deb0c4a920a404308bc"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/01-introduction.tex#L169",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/01-introduction.tex#L169",
+        "path": "ai/chapters/01-introduction.tex",
+        "line": 169
+      },
+      "recall": "How do a hypothesis class, a learning algorithm, and a fitted hypothesis differ?"
+    },
+    {
+      "id": "a6fc1db",
+      "track": "ai",
+      "title": "Perfect training fit does not ensure generalization",
+      "description": "Loss, empirical risk, and ERM are connected to population risk. A memorization counterexample shows why zero training error is insufficient, and argmin is unpacked as a set of minimizing functions.",
+      "date": "2026-10-17",
+      "evidence": [
+        {
+          "sha": "a6fc1db427ed3cf94588cb694a4b2ae1884229b1",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T20:30:11-04:00",
+          "title": "Add loss functions and empirical risk to AI notes",
+          "url": "https://github.com/ec1971/math-notes/commit/a6fc1db427ed3cf94588cb694a4b2ae1884229b1"
+        },
+        {
+          "sha": "2d75ef2a8b77a65a0fd2814358feee4de469e354",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T20:46:51-04:00",
+          "title": "ai: add ERM memorization counterexample and population risk",
+          "url": "https://github.com/ec1971/math-notes/commit/2d75ef2a8b77a65a0fd2814358feee4de469e354"
+        },
+        {
+          "sha": "6084e8d8cb763f89c8de4598ce1f97ae826855bc",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T20:48:07-04:00",
+          "title": "ai: consolidate loss empirical risk ERM and population risk",
+          "url": "https://github.com/ec1971/math-notes/commit/6084e8d8cb763f89c8de4598ce1f97ae826855bc"
+        },
+        {
+          "sha": "f1c85243ef53fbdb4717bf12ed56b9b56a0cbdbf",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T20:50:49-04:00",
+          "title": "ai: explain argmin notation with examples in ERM section",
+          "url": "https://github.com/ec1971/math-notes/commit/f1c85243ef53fbdb4717bf12ed56b9b56a0cbdbf"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/01-introduction.tex#L306",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/01-introduction.tex#L306",
+        "path": "ai/chapters/01-introduction.tex",
+        "line": 306
+      },
+      "recall": "Why can a memorizing function minimize empirical risk without predicting well on fresh inputs?"
+    },
+    {
+      "id": "af0246f",
+      "track": "topology",
+      "title": "Closure gives approximation without a path",
+      "description": "The topologist’s sine curve gains a path obstruction: oscillation near the added vertical segment contradicts continuity of a proposed path. Closure preserves connectedness while path connectedness can fail.",
+      "date": "2026-10-18",
+      "evidence": [
+        {
+          "sha": "af0246fa5c1b1c83fa38ae3aa48bdf8da92d92af",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T06:42:20-04:00",
+          "title": "Record sine-curve closure counterexample and path obstruction",
+          "url": "https://github.com/ec1971/math-notes/commit/af0246fa5c1b1c83fa38ae3aa48bdf8da92d92af"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L1225",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L1225",
+        "path": "topology/chapters/10-connectedness.tex",
+        "line": 1225
+      },
+      "recall": "How would a path leaving the vertical segment force both sine values arbitrarily close to one time?"
+    },
+    {
+      "id": "02553b1",
+      "track": "topology",
+      "title": "Coordinate paths and composition preserve path connectedness",
+      "description": "Products use coordinatewise paths in the product topology; continuous images use composition. Choosing two preimages is distinguished from choosing representatives for every fiber at once.",
+      "date": "2026-10-18",
+      "evidence": [
+        {
+          "sha": "02553b1c703068463774b3418d20c988b780df4b",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T06:21:10-04:00",
+          "title": "Add path-connected product preservation theorem and insight",
+          "url": "https://github.com/ec1971/math-notes/commit/02553b1c703068463774b3418d20c988b780df4b"
+        },
+        {
+          "sha": "227fefde9f39c3d771efceb110ee88f8e6e11ebc",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T06:51:30-04:00",
+          "title": "Record path-connected image theorem and finite choice versus AC insight",
+          "url": "https://github.com/ec1971/math-notes/commit/227fefde9f39c3d771efceb110ee88f8e6e11ebc"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L1183",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L1183",
+        "path": "topology/chapters/10-connectedness.tex",
+        "line": 1183
+      },
+      "recall": "Why do coordinatewise paths give a continuous product path, and why does the topology matter?"
+    },
+    {
+      "id": "524602f",
+      "track": "topology",
+      "title": "Pasting turns local paths into a route through a union",
+      "description": "A closed-set proof of the pasting lemma supports path concatenation. Joining through a common point then gives path-connected unions and explains transitivity of path components.",
+      "date": "2026-10-18",
+      "evidence": [
+        {
+          "sha": "524602fb339949bf2c54ffe2978e2d9c6baf147b",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T06:33:29-04:00",
+          "title": "Add pasting lemma with closed-set proof to continuity notes",
+          "url": "https://github.com/ec1971/math-notes/commit/524602fb339949bf2c54ffe2978e2d9c6baf147b"
+        },
+        {
+          "sha": "a24d48956fe74d90cee5432ea0a394539b5d1d2f",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T06:33:48-04:00",
+          "title": "Add path concatenation and path components to path-connectedness results",
+          "url": "https://github.com/ec1971/math-notes/commit/a24d48956fe74d90cee5432ea0a394539b5d1d2f"
+        },
+        {
+          "sha": "4e96d46dd1b23b58b987879ddaf1aaa431aeb443",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T06:54:59-04:00",
+          "title": "Add path-connected union theorem using concatenation",
+          "url": "https://github.com/ec1971/math-notes/commit/4e96d46dd1b23b58b987879ddaf1aaa431aeb443"
+        },
+        {
+          "sha": "355c66630b622de546c657995eef53bcb7de7129",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T06:59:34-04:00",
+          "title": "Update topology notes",
+          "url": "https://github.com/ec1971/math-notes/commit/355c66630b622de546c657995eef53bcb7de7129"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L1126",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L1126",
+        "path": "topology/chapters/10-connectedness.tex",
+        "line": 1126
+      },
+      "recall": "Where does the pasting lemma enter, and why does a common-point union need only two paths at a time?"
+    },
+    {
+      "id": "48d88d1",
+      "track": "topology",
+      "title": "Interior and boundary do not determine connectedness",
+      "description": "Joined disks and an interval show that connectedness need not pass to interior or boundary. Rational-set counterexamples show the converse fails too: boundary points can connect the boundary while remaining absent from the set.",
+      "date": "2026-10-18",
+      "evidence": [
+        {
+          "sha": "48d88d1bb6c98e03c80a4265de5f81669ea9882e",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T07:46:55-04:00",
+          "title": "Add Exercise 11 interior and boundary counterexamples",
+          "url": "https://github.com/ec1971/math-notes/commit/48d88d1bb6c98e03c80a4265de5f81669ea9882e"
+        },
+        {
+          "sha": "72900451c4bd5515fc7d2dafc0eee557da904937",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T07:48:41-04:00",
+          "title": "Complete Exercise 11 with converse counterexamples and insight",
+          "url": "https://github.com/ec1971/math-notes/commit/72900451c4bd5515fc7d2dafc0eee557da904937"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L169",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L169",
+        "path": "topology/chapters/10-connectedness.tex",
+        "line": 169
+      },
+      "recall": "How can points missing from a set connect its boundary without connecting the set itself?"
+    },
+    {
+      "id": "54e5b37",
+      "track": "ai",
+      "title": "Validation selects; an untouched test set evaluates",
+      "description": "A worked spam-filter example separates fitting, model selection, and testing. The risk calculation explains unbiased test loss, distinguishes random losses from realizations, and identifies independence and distribution assumptions.",
+      "date": "2026-10-18",
+      "evidence": [
+        {
+          "sha": "54e5b37ab7ec04063ab9019e0c9b76f59097fedb",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T08:30:50-04:00",
+          "title": "Add held-out evaluation and train-test splitting notes",
+          "url": "https://github.com/ec1971/math-notes/commit/54e5b37ab7ec04063ab9019e0c9b76f59097fedb"
+        },
+        {
+          "sha": "a3d36c7d5a2d1257d7930b3ddaf47e14abaabe00",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T08:33:50-04:00",
+          "title": "ai: align held-out evaluation with Cornell training validation testing",
+          "url": "https://github.com/ec1971/math-notes/commit/a3d36c7d5a2d1257d7930b3ddaf47e14abaabe00"
+        },
+        {
+          "sha": "ce8e99909f5cd7766e7af587a1de66b3b286722c",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T08:43:36-04:00",
+          "title": "ai: add worked train-validation-test spam example and key insights",
+          "url": "https://github.com/ec1971/math-notes/commit/ce8e99909f5cd7766e7af587a1de66b3b286722c"
+        },
+        {
+          "sha": "c63fef3fda09ee3795df54a7aa2c203236412e6a",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T09:10:03-04:00",
+          "title": "Explain empirical test-risk expectation step by step",
+          "url": "https://github.com/ec1971/math-notes/commit/c63fef3fda09ee3795df54a7aa2c203236412e6a"
+        },
+        {
+          "sha": "22da7e490e8200bb7749922c71eefa6a9db98c9b",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T09:16:04-04:00",
+          "title": "Expand risk section as probability refresher with full derivation",
+          "url": "https://github.com/ec1971/math-notes/commit/22da7e490e8200bb7749922c71eefa6a9db98c9b"
+        },
+        {
+          "sha": "354988ba7d09fde39df79bc0e113b59aeeeb0d1d",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T09:29:20-04:00",
+          "title": "Clarify random loss variables and realized observations",
+          "url": "https://github.com/ec1971/math-notes/commit/354988ba7d09fde39df79bc0e113b59aeeeb0d1d"
+        },
+        {
+          "sha": "cd5be12a4840a08819f0d49304b006f710d80ab7",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T12:31:44-04:00",
+          "title": "Simplify evaluation notes",
+          "url": "https://github.com/ec1971/math-notes/commit/cd5be12a4840a08819f0d49304b006f710d80ab7"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/01-introduction.tex#L447",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/01-introduction.tex#L447",
+        "path": "ai/chapters/01-introduction.tex",
+        "line": 447
+      },
+      "recall": "Why does selecting a model using validation results make an untouched test set necessary?"
+    },
+    {
+      "id": "1a594d3",
+      "track": "ai",
+      "title": "Nearest neighbors turn local similarity into a vote",
+      "description": "The first k-NN notes connect the geometric intuition to a formal neighbor set and majority vote. Distance ties, voting ties, and repeated labels are made explicit; the example is illustrative rather than an experiment.",
+      "date": "2026-10-18",
+      "evidence": [
+        {
+          "sha": "1a594d3a87e1da25fdb095f6420b846bf5b514fe",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T14:19:21-04:00",
+          "title": "Add concise k-nearest neighbors introduction from Cornell notes",
+          "url": "https://github.com/ec1971/math-notes/commit/1a594d3a87e1da25fdb095f6420b846bf5b514fe"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/04-nearest-neighbors.tex#L24",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/04-nearest-neighbors.tex#L24",
+        "path": "ai/chapters/04-nearest-neighbors.tex",
+        "line": 24
+      },
+      "recall": "How do distance ties differ from voting ties, and why must repeated labels count separately?"
     }
   ],
   "history": [
+    {
+      "title": "Add concise k-nearest neighbors introduction from Cornell notes",
+      "date": "2026-10-18",
+      "commits": [
+        {
+          "sha": "1a594d3a87e1da25fdb095f6420b846bf5b514fe",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T14:19:21-04:00",
+          "title": "Add concise k-nearest neighbors introduction from Cornell notes",
+          "url": "https://github.com/ec1971/math-notes/commit/1a594d3a87e1da25fdb095f6420b846bf5b514fe"
+        }
+      ]
+    },
+    {
+      "title": "Simplify evaluation notes",
+      "date": "2026-10-18",
+      "commits": [
+        {
+          "sha": "cd5be12a4840a08819f0d49304b006f710d80ab7",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T12:31:44-04:00",
+          "title": "Simplify evaluation notes",
+          "url": "https://github.com/ec1971/math-notes/commit/cd5be12a4840a08819f0d49304b006f710d80ab7"
+        }
+      ]
+    },
+    {
+      "title": "Clarify random loss variables and realized observations",
+      "date": "2026-10-18",
+      "commits": [
+        {
+          "sha": "354988ba7d09fde39df79bc0e113b59aeeeb0d1d",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T09:29:20-04:00",
+          "title": "Clarify random loss variables and realized observations",
+          "url": "https://github.com/ec1971/math-notes/commit/354988ba7d09fde39df79bc0e113b59aeeeb0d1d"
+        }
+      ]
+    },
+    {
+      "title": "Expand risk section as probability refresher with full derivation",
+      "date": "2026-10-18",
+      "commits": [
+        {
+          "sha": "22da7e490e8200bb7749922c71eefa6a9db98c9b",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T09:16:04-04:00",
+          "title": "Expand risk section as probability refresher with full derivation",
+          "url": "https://github.com/ec1971/math-notes/commit/22da7e490e8200bb7749922c71eefa6a9db98c9b"
+        }
+      ]
+    },
+    {
+      "title": "Explain empirical test-risk expectation step by step",
+      "date": "2026-10-18",
+      "commits": [
+        {
+          "sha": "c63fef3fda09ee3795df54a7aa2c203236412e6a",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T09:10:03-04:00",
+          "title": "Explain empirical test-risk expectation step by step",
+          "url": "https://github.com/ec1971/math-notes/commit/c63fef3fda09ee3795df54a7aa2c203236412e6a"
+        }
+      ]
+    },
+    {
+      "title": "ai: add worked train-validation-test spam example and key insights",
+      "date": "2026-10-18",
+      "commits": [
+        {
+          "sha": "ce8e99909f5cd7766e7af587a1de66b3b286722c",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T08:43:36-04:00",
+          "title": "ai: add worked train-validation-test spam example and key insights",
+          "url": "https://github.com/ec1971/math-notes/commit/ce8e99909f5cd7766e7af587a1de66b3b286722c"
+        }
+      ]
+    },
+    {
+      "title": "ai: align held-out evaluation with Cornell training validation testing",
+      "date": "2026-10-18",
+      "commits": [
+        {
+          "sha": "a3d36c7d5a2d1257d7930b3ddaf47e14abaabe00",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T08:33:50-04:00",
+          "title": "ai: align held-out evaluation with Cornell training validation testing",
+          "url": "https://github.com/ec1971/math-notes/commit/a3d36c7d5a2d1257d7930b3ddaf47e14abaabe00"
+        }
+      ]
+    },
+    {
+      "title": "Add held-out evaluation and train-test splitting notes",
+      "date": "2026-10-18",
+      "commits": [
+        {
+          "sha": "54e5b37ab7ec04063ab9019e0c9b76f59097fedb",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T08:30:50-04:00",
+          "title": "Add held-out evaluation and train-test splitting notes",
+          "url": "https://github.com/ec1971/math-notes/commit/54e5b37ab7ec04063ab9019e0c9b76f59097fedb"
+        }
+      ]
+    },
+    {
+      "title": "Complete Exercise 11 with converse counterexamples and insight",
+      "date": "2026-10-18",
+      "commits": [
+        {
+          "sha": "72900451c4bd5515fc7d2dafc0eee557da904937",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T07:48:41-04:00",
+          "title": "Complete Exercise 11 with converse counterexamples and insight",
+          "url": "https://github.com/ec1971/math-notes/commit/72900451c4bd5515fc7d2dafc0eee557da904937"
+        }
+      ]
+    },
+    {
+      "title": "Add Exercise 11 interior and boundary counterexamples",
+      "date": "2026-10-18",
+      "commits": [
+        {
+          "sha": "48d88d1bb6c98e03c80a4265de5f81669ea9882e",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T07:46:55-04:00",
+          "title": "Add Exercise 11 interior and boundary counterexamples",
+          "url": "https://github.com/ec1971/math-notes/commit/48d88d1bb6c98e03c80a4265de5f81669ea9882e"
+        }
+      ]
+    },
+    {
+      "title": "Update topology notes",
+      "date": "2026-10-18",
+      "commits": [
+        {
+          "sha": "355c66630b622de546c657995eef53bcb7de7129",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T06:59:34-04:00",
+          "title": "Update topology notes",
+          "url": "https://github.com/ec1971/math-notes/commit/355c66630b622de546c657995eef53bcb7de7129"
+        },
+        {
+          "sha": "c0d06135edeea1aa1b1d1a2a60e12112ca1581ca",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T06:48:01-04:00",
+          "title": "Update topology notes",
+          "url": "https://github.com/ec1971/math-notes/commit/c0d06135edeea1aa1b1d1a2a60e12112ca1581ca"
+        },
+        {
+          "sha": "2a2d690a222c1df2047c1538e4affb48400a479e",
+          "date": "2026-10-15",
+          "timestamp": "2026-10-15T06:52:31-04:00",
+          "title": "Update topology notes",
+          "url": "https://github.com/ec1971/math-notes/commit/2a2d690a222c1df2047c1538e4affb48400a479e"
+        },
+        {
+          "sha": "42057b9d5df4ffb92ada01c7b7a6162417920cb1",
+          "date": "2026-10-14",
+          "timestamp": "2026-10-14T17:33:27-04:00",
+          "title": "Update topology notes",
+          "url": "https://github.com/ec1971/math-notes/commit/42057b9d5df4ffb92ada01c7b7a6162417920cb1"
+        },
+        {
+          "sha": "590cc21530b256d4f0114ba18bfbbe5a91317764",
+          "date": "2026-10-14",
+          "timestamp": "2026-10-14T12:00:22-04:00",
+          "title": "Update topology notes",
+          "url": "https://github.com/ec1971/math-notes/commit/590cc21530b256d4f0114ba18bfbbe5a91317764"
+        },
+        {
+          "sha": "02f6163da6d230bc1e4b5260e06a2d8d0e2555cb",
+          "date": "2026-10-14",
+          "timestamp": "2026-10-14T11:13:03-04:00",
+          "title": "Update topology notes",
+          "url": "https://github.com/ec1971/math-notes/commit/02f6163da6d230bc1e4b5260e06a2d8d0e2555cb"
+        },
+        {
+          "sha": "6cdad9de7f65dd2316deb238edce47f26c516845",
+          "date": "2026-10-14",
+          "timestamp": "2026-10-14T07:39:06-04:00",
+          "title": "Update topology notes",
+          "url": "https://github.com/ec1971/math-notes/commit/6cdad9de7f65dd2316deb238edce47f26c516845"
+        },
+        {
+          "sha": "e0b39c2bf2579094992909bb06b5059458ae5a5b",
+          "date": "2026-10-12",
+          "timestamp": "2026-10-12T17:02:42-04:00",
+          "title": "Update topology notes",
+          "url": "https://github.com/ec1971/math-notes/commit/e0b39c2bf2579094992909bb06b5059458ae5a5b"
+        }
+      ]
+    },
+    {
+      "title": "Add path-connected union theorem using concatenation",
+      "date": "2026-10-18",
+      "commits": [
+        {
+          "sha": "4e96d46dd1b23b58b987879ddaf1aaa431aeb443",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T06:54:59-04:00",
+          "title": "Add path-connected union theorem using concatenation",
+          "url": "https://github.com/ec1971/math-notes/commit/4e96d46dd1b23b58b987879ddaf1aaa431aeb443"
+        }
+      ]
+    },
+    {
+      "title": "Record path-connected image theorem and finite choice versus AC insight",
+      "date": "2026-10-18",
+      "commits": [
+        {
+          "sha": "227fefde9f39c3d771efceb110ee88f8e6e11ebc",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T06:51:30-04:00",
+          "title": "Record path-connected image theorem and finite choice versus AC insight",
+          "url": "https://github.com/ec1971/math-notes/commit/227fefde9f39c3d771efceb110ee88f8e6e11ebc"
+        }
+      ]
+    },
+    {
+      "title": "Record sine-curve closure counterexample and path obstruction",
+      "date": "2026-10-18",
+      "commits": [
+        {
+          "sha": "af0246fa5c1b1c83fa38ae3aa48bdf8da92d92af",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T06:42:20-04:00",
+          "title": "Record sine-curve closure counterexample and path obstruction",
+          "url": "https://github.com/ec1971/math-notes/commit/af0246fa5c1b1c83fa38ae3aa48bdf8da92d92af"
+        }
+      ]
+    },
+    {
+      "title": "Add path concatenation and path components to path-connectedness results",
+      "date": "2026-10-18",
+      "commits": [
+        {
+          "sha": "a24d48956fe74d90cee5432ea0a394539b5d1d2f",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T06:33:48-04:00",
+          "title": "Add path concatenation and path components to path-connectedness results",
+          "url": "https://github.com/ec1971/math-notes/commit/a24d48956fe74d90cee5432ea0a394539b5d1d2f"
+        }
+      ]
+    },
+    {
+      "title": "Add pasting lemma with closed-set proof to continuity notes",
+      "date": "2026-10-18",
+      "commits": [
+        {
+          "sha": "524602fb339949bf2c54ffe2978e2d9c6baf147b",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T06:33:29-04:00",
+          "title": "Add pasting lemma with closed-set proof to continuity notes",
+          "url": "https://github.com/ec1971/math-notes/commit/524602fb339949bf2c54ffe2978e2d9c6baf147b"
+        }
+      ]
+    },
+    {
+      "title": "Add path-connected product preservation theorem and insight",
+      "date": "2026-10-18",
+      "commits": [
+        {
+          "sha": "02553b1c703068463774b3418d20c988b780df4b",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T06:21:10-04:00",
+          "title": "Add path-connected product preservation theorem and insight",
+          "url": "https://github.com/ec1971/math-notes/commit/02553b1c703068463774b3418d20c988b780df4b"
+        }
+      ]
+    },
+    {
+      "title": "Clarify rational time argument and review insight in ordered square",
+      "date": "2026-10-18",
+      "commits": [
+        {
+          "sha": "e07d70b9f1f10f64f9992f3aae76cd1b710846ac",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T06:10:56-04:00",
+          "title": "Clarify rational time argument and review insight in ordered square",
+          "url": "https://github.com/ec1971/math-notes/commit/e07d70b9f1f10f64f9992f3aae76cd1b710846ac"
+        }
+      ]
+    },
+    {
+      "title": "ai: explain argmin notation with examples in ERM section",
+      "date": "2026-10-17",
+      "commits": [
+        {
+          "sha": "f1c85243ef53fbdb4717bf12ed56b9b56a0cbdbf",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T20:50:49-04:00",
+          "title": "ai: explain argmin notation with examples in ERM section",
+          "url": "https://github.com/ec1971/math-notes/commit/f1c85243ef53fbdb4717bf12ed56b9b56a0cbdbf"
+        }
+      ]
+    },
+    {
+      "title": "ai: consolidate loss empirical risk ERM and population risk",
+      "date": "2026-10-17",
+      "commits": [
+        {
+          "sha": "6084e8d8cb763f89c8de4598ce1f97ae826855bc",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T20:48:07-04:00",
+          "title": "ai: consolidate loss empirical risk ERM and population risk",
+          "url": "https://github.com/ec1971/math-notes/commit/6084e8d8cb763f89c8de4598ce1f97ae826855bc"
+        }
+      ]
+    },
+    {
+      "title": "ai: add ERM memorization counterexample and population risk",
+      "date": "2026-10-17",
+      "commits": [
+        {
+          "sha": "2d75ef2a8b77a65a0fd2814358feee4de469e354",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T20:46:51-04:00",
+          "title": "ai: add ERM memorization counterexample and population risk",
+          "url": "https://github.com/ec1971/math-notes/commit/2d75ef2a8b77a65a0fd2814358feee4de469e354"
+        }
+      ]
+    },
+    {
+      "title": "Add loss functions and empirical risk to AI notes",
+      "date": "2026-10-17",
+      "commits": [
+        {
+          "sha": "a6fc1db427ed3cf94588cb694a4b2ae1884229b1",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T20:30:11-04:00",
+          "title": "Add loss functions and empirical risk to AI notes",
+          "url": "https://github.com/ec1971/math-notes/commit/a6fc1db427ed3cf94588cb694a4b2ae1884229b1"
+        }
+      ]
+    },
+    {
+      "title": "Expand hypothesis class examples",
+      "date": "2026-10-17",
+      "commits": [
+        {
+          "sha": "01722c8b65a795ee4f675deb0c4a920a404308bc",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T20:02:32-04:00",
+          "title": "Expand hypothesis class examples",
+          "url": "https://github.com/ec1971/math-notes/commit/01722c8b65a795ee4f675deb0c4a920a404308bc"
+        }
+      ]
+    },
+    {
+      "title": "Add hypothesis classes to AI introduction",
+      "date": "2026-10-17",
+      "commits": [
+        {
+          "sha": "9a7c133a3ce252ac7bd9e53e612d55de725a5b00",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T19:56:07-04:00",
+          "title": "Add hypothesis classes to AI introduction",
+          "url": "https://github.com/ec1971/math-notes/commit/9a7c133a3ce252ac7bd9e53e612d55de725a5b00"
+        }
+      ]
+    },
+    {
+      "title": "Add training, prediction, and generalization exposition",
+      "date": "2026-10-17",
+      "commits": [
+        {
+          "sha": "958134ead0321e1d907f636d0611abc4c2754e7e",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T19:54:04-04:00",
+          "title": "Add training, prediction, and generalization exposition",
+          "url": "https://github.com/ec1971/math-notes/commit/958134ead0321e1d907f636d0611abc4c2754e7e"
+        }
+      ]
+    },
+    {
+      "title": "Clarify dense and sparse features",
+      "date": "2026-10-17",
+      "commits": [
+        {
+          "sha": "e4ce3ae81bba274735e60745ef94819e716f9c64",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T19:32:36-04:00",
+          "title": "Clarify dense and sparse features",
+          "url": "https://github.com/ec1971/math-notes/commit/e4ce3ae81bba274735e60745ef94819e716f9c64"
+        }
+      ]
+    },
+    {
+      "title": "ai: clarify feature dimension and sparsity; add image vector example",
+      "date": "2026-10-17",
+      "commits": [
+        {
+          "sha": "c2f6e67cfc9d6932e54600cdd88331b1c54074b5",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T19:17:50-04:00",
+          "title": "ai: clarify feature dimension and sparsity; add image vector example",
+          "url": "https://github.com/ec1971/math-notes/commit/c2f6e67cfc9d6932e54600cdd88331b1c54074b5"
+        }
+      ]
+    },
+    {
+      "title": "ai: add patient and text feature vector examples from Cornell notes",
+      "date": "2026-10-17",
+      "commits": [
+        {
+          "sha": "5101c7b33acc0a333df8917cabe6687acaad3acf",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T19:14:42-04:00",
+          "title": "ai: add patient and text feature vector examples from Cornell notes",
+          "url": "https://github.com/ec1971/math-notes/commit/5101c7b33acc0a333df8917cabe6687acaad3acf"
+        }
+      ]
+    },
+    {
+      "title": "ai: highlight distinction between raw inputs and feature vectors",
+      "date": "2026-10-17",
+      "commits": [
+        {
+          "sha": "4471199fb6c1bcf1f0f625bfb67efe90dc0fd87e",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T19:05:14-04:00",
+          "title": "ai: highlight distinction between raw inputs and feature vectors",
+          "url": "https://github.com/ec1971/math-notes/commit/4471199fb6c1bcf1f0f625bfb67efe90dc0fd87e"
+        }
+      ]
+    },
+    {
+      "title": "ai: add Cornell supervised learning foundations from handwritten notes",
+      "date": "2026-10-17",
+      "commits": [
+        {
+          "sha": "c16eee099bc98f7c03472aadea40337c8e2e23bc",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T18:58:05-04:00",
+          "title": "ai: add Cornell supervised learning foundations from handwritten notes",
+          "url": "https://github.com/ec1971/math-notes/commit/c16eee099bc98f7c03472aadea40337c8e2e23bc"
+        }
+      ]
+    },
+    {
+      "title": "Set up multivariable regression with explicit observed and predicted notation",
+      "date": "2026-10-17",
+      "commits": [
+        {
+          "sha": "0d70db51af43ceec8b684a537c788290927cb3ce",
+          "date": "2026-10-17",
+          "timestamp": "2026-10-17T10:57:17-04:00",
+          "title": "Set up multivariable regression with explicit observed and predicted notation",
+          "url": "https://github.com/ec1971/math-notes/commit/0d70db51af43ceec8b684a537c788290927cb3ce"
+        }
+      ]
+    },
     {
       "title": "Add stable PDF destinations for learning milestones",
       "date": "2026-10-17",
@@ -1486,54 +2282,6 @@
       ]
     },
     {
-      "title": "Update topology notes",
-      "date": "2026-10-15",
-      "commits": [
-        {
-          "sha": "2a2d690a222c1df2047c1538e4affb48400a479e",
-          "date": "2026-10-15",
-          "timestamp": "2026-10-15T06:52:31-04:00",
-          "title": "Update topology notes",
-          "url": "https://github.com/ec1971/math-notes/commit/2a2d690a222c1df2047c1538e4affb48400a479e"
-        },
-        {
-          "sha": "42057b9d5df4ffb92ada01c7b7a6162417920cb1",
-          "date": "2026-10-14",
-          "timestamp": "2026-10-14T17:33:27-04:00",
-          "title": "Update topology notes",
-          "url": "https://github.com/ec1971/math-notes/commit/42057b9d5df4ffb92ada01c7b7a6162417920cb1"
-        },
-        {
-          "sha": "590cc21530b256d4f0114ba18bfbbe5a91317764",
-          "date": "2026-10-14",
-          "timestamp": "2026-10-14T12:00:22-04:00",
-          "title": "Update topology notes",
-          "url": "https://github.com/ec1971/math-notes/commit/590cc21530b256d4f0114ba18bfbbe5a91317764"
-        },
-        {
-          "sha": "02f6163da6d230bc1e4b5260e06a2d8d0e2555cb",
-          "date": "2026-10-14",
-          "timestamp": "2026-10-14T11:13:03-04:00",
-          "title": "Update topology notes",
-          "url": "https://github.com/ec1971/math-notes/commit/02f6163da6d230bc1e4b5260e06a2d8d0e2555cb"
-        },
-        {
-          "sha": "6cdad9de7f65dd2316deb238edce47f26c516845",
-          "date": "2026-10-14",
-          "timestamp": "2026-10-14T07:39:06-04:00",
-          "title": "Update topology notes",
-          "url": "https://github.com/ec1971/math-notes/commit/6cdad9de7f65dd2316deb238edce47f26c516845"
-        },
-        {
-          "sha": "e0b39c2bf2579094992909bb06b5059458ae5a5b",
-          "date": "2026-10-12",
-          "timestamp": "2026-10-12T17:02:42-04:00",
-          "title": "Update topology notes",
-          "url": "https://github.com/ec1971/math-notes/commit/e0b39c2bf2579094992909bb06b5059458ae5a5b"
-        }
-      ]
-    },
-    {
       "title": "Add ordered continuum examples and path connectedness insights",
       "date": "2026-10-15",
       "commits": [
@@ -1943,15 +2691,17 @@
 <script>
 'use strict';
 const KEY='jingchao-liu-learning-roadmap-v1';
-const DEFAULT={version:2,cornell:{completed:[]},math:{current:{title:'Munkres — Topology',scope:'Work through compactness carefully, preserving key definitions, theorems, proof mechanisms, and exercise insights.'},next:[{title:'Advanced analysis',scope:'Choose the text and opening topic when ready. Study for its own mathematical depth, not merely as ML preparation.'},{title:'Linear algebra',scope:'Choose the text and opening topic when ready. Abstract vector spaces, linear maps, and structure.'}],parked:{title:'Further topology & other pure mathematics',scope:'Return when interesting. Parking a subject is not abandonment or failure.'},handoff:'What would make compactness feel understood well enough to choose to move on?'},ai:{stages:[{title:'Linear models & learning foundations',scope:'Linear regression, learning assumptions, least squares, and generalization; then gradient descent and linear classification.',evidence:'Derive a core method and explain its assumptions; implement a small example; distinguish fitting training data from evaluating on unseen data.'},{title:'Broader methods & model comparison',scope:'Supervised and unsupervised methods, clustering, and low-dimensional representations.',evidence:'Apply several methods to a small dataset, justify evaluation choices, and explain where each method fails.'},{title:'Neural networks & backpropagation',scope:'Neural networks, backpropagation, and CNNs.',evidence:'Implement and train a network, trace gradients, and investigate a design or training choice with an experiment.'},{title:'RL, advanced topics & research',scope:'Reinforcement learning, selected NLP and advanced subjects, and paper reproduction.',evidence:'Explain and implement a basic RL algorithm or reproduce a manageable research result with caveats.'}],question:'',evidence:'',nextAction:''},transitions:[],updatedAt:null};
+const CLT_TOPIC={title:'Central limit theorem',scope:'Geoffrey Grimmett & Dominic Welsh — Probability: An Introduction. Read the central limit theorem chapter.'};
+const DEFAULT={version:3,cornell:{completed:[]},math:{current:{title:'Munkres — Topology',scope:'Work through compactness carefully, preserving key definitions, theorems, proof mechanisms, and exercise insights.'},next:[{title:'Advanced analysis',scope:'Choose the text and opening topic when ready. Study for its own mathematical depth, not merely as ML preparation.'},{title:'Linear algebra',scope:'Choose the text and opening topic when ready. Abstract vector spaces, linear maps, and structure.'},CLT_TOPIC],parked:{title:'Further topology & other pure mathematics',scope:'Return when interesting. Parking a subject is not abandonment or failure.'},handoff:'What would make compactness feel understood well enough to choose to move on?'},ai:{stages:[{title:'Linear models & learning foundations',scope:'Linear regression, learning assumptions, least squares, and generalization; then gradient descent and linear classification.',evidence:'Derive a core method and explain its assumptions; implement a small example; distinguish fitting training data from evaluating on unseen data.'},{title:'Broader methods & model comparison',scope:'Supervised and unsupervised methods, clustering, and low-dimensional representations.',evidence:'Apply several methods to a small dataset, justify evaluation choices, and explain where each method fails.'},{title:'Neural networks & backpropagation',scope:'Neural networks, backpropagation, and CNNs.',evidence:'Implement and train a network, trace gradients, and investigate a design or training choice with an experiment.'},{title:'RL, advanced topics & research',scope:'Reinforcement learning, selected NLP and advanced subjects, and paper reproduction.',evidence:'Explain and implement a basic RL algorithm or reproduce a manageable research result with caveats.'}],question:'',evidence:'',nextAction:''},transitions:[],updatedAt:null};
 const $=id=>document.getElementById(id);
 function el(tag,text,cls){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node;}
 function checkText(value,max=8000){if(typeof value!=='string'||value.length>max)throw Error('The backup contains invalid text.');return value;}
 function cardData(c,evidence=false){if(!c||typeof c!=='object')throw Error('The backup contains an invalid card.');const result={title:checkText(c.title,500),scope:checkText(c.scope)};if(evidence)result.evidence=checkText(c.evidence);return result;}
 function validState(data){
- if(!data||![1,2].includes(data.version)||!data.math||!data.ai||!Array.isArray(data.math.next)||data.math.next.length!==2||!Array.isArray(data.ai.stages)||data.ai.stages.length!==4||!Array.isArray(data.transitions)||data.transitions.length>1000)throw Error('This is not a compatible learning-roadmap backup.');
- const clean={version:2,cornell:{completed:[]},math:{current:cardData(data.math.current),next:data.math.next.map(c=>cardData(c)),parked:cardData(data.math.parked),handoff:checkText(data.math.handoff)},ai:{stages:data.ai.stages.map(c=>cardData(c,true)),question:checkText(data.ai.question),evidence:checkText(data.ai.evidence),nextAction:checkText(data.ai.nextAction)},transitions:[],updatedAt:null};
- if(data.version===2){const completed=data.cornell?.completed;if(!Array.isArray(completed)||completed.length>30||completed.some(id=>typeof id!=='string'||! /^(0[1-9]|[12][0-9]|30)$/.test(id))||new Set(completed).size!==completed.length)throw Error('The backup contains invalid Cornell completion data.');clean.cornell.completed=[...completed];}
+ if(!data||![1,2,3].includes(data.version)||!data.math||!data.ai||!Array.isArray(data.math.next)||data.math.next.length<1||data.math.next.length>20||!Array.isArray(data.ai.stages)||data.ai.stages.length!==4||!Array.isArray(data.transitions)||data.transitions.length>1000)throw Error('This is not a compatible learning-roadmap backup.');
+ const clean={version:3,cornell:{completed:[]},math:{current:cardData(data.math.current),next:data.math.next.map(c=>cardData(c)),parked:cardData(data.math.parked),handoff:checkText(data.math.handoff)},ai:{stages:data.ai.stages.map(c=>cardData(c,true)),question:checkText(data.ai.question),evidence:checkText(data.ai.evidence),nextAction:checkText(data.ai.nextAction)},transitions:[],updatedAt:null};
+ if(data.version<3)clean.math.next.push({...CLT_TOPIC});
+ if(data.version>=2){const completed=data.cornell?.completed;if(!Array.isArray(completed)||completed.length>30||completed.some(id=>typeof id!=='string'||! /^(0[1-9]|[12][0-9]|30)$/.test(id))||new Set(completed).size!==completed.length)throw Error('The backup contains invalid Cornell completion data.');clean.cornell.completed=[...completed];}
  for(const t of data.transitions){if(!t||!/^\d{4}-\d{2}-\d{2}$/.test(t.date)||!Number.isFinite(Date.parse(t.date))||!['Pure mathematics','AI & applied mathematics'].includes(t.track))throw Error('The backup contains an invalid transition.');clean.transitions.push({date:t.date,track:t.track,from:checkText(t.from,500),to:checkText(t.to,500),why:checkText(t.why)});}
  if(data.updatedAt!==null){if(typeof data.updatedAt!=='string'||!Number.isFinite(Date.parse(data.updatedAt)))throw Error('The backup has an invalid save date.');clean.updatedAt=data.updatedAt;}
  return clean;
@@ -1978,19 +2728,16 @@ function openEditor(title,object,fields){editor={object,fields};$('edit-title').
 function card(data,position,cls,editLabel,isAI=false){const node=el('article',undefined,cls),head=el('div',undefined,'card-head');head.append(el('span',position,'kicker'),editButton(editLabel,()=>openEditor(editLabel,data,isAI?[['title','Focus'],['scope','What to explore',true],['evidence','Evidence that the idea is usable',true]]:[['title','Subject'],['scope','Scope / handoff',true]])));node.append(head,el('h3',data.title),el('p',data.scope,'scope'));if(isAI){const evidence=el('div',undefined,'evidence');evidence.append(el('span','Evidence that the idea is usable','evidence-label'),el('div',data.evidence,'scope'));node.append(evidence);}return node;}
 function render(syncFocus=true){
  renderCornellCompletion();
- $('math-current').replaceChildren(card(state.math.current,'Current','current','Edit current math subject'));
- $('math-next').replaceChildren(...state.math.next.map((c,i)=>card(c,'Next','subject','Edit next math subject '+(i+1))));
- $('math-parked').replaceChildren(card(state.math.parked,'Parked / return when interesting','','Edit parked subjects'));
+ $('math-current').replaceChildren(card(state.math.current,'Current','current queue-row','Edit current math subject'));
+ $('math-next').replaceChildren(...state.math.next.map((c,i)=>card(c,i<2?'Next':'Queued','subject queue-row','Edit next math subject '+(i+1))));
+ $('math-parked').replaceChildren(card(state.math.parked,'Parked','queue-row','Edit parked subjects'));
  $('handoff-text').textContent=state.math.handoff;
  const handoff=$('edit-handoff');handoff.replaceChildren(pencil());handoff.onclick=()=>openEditor('Edit the handoff question',state.math,[['handoff','Handoff question',true]]);
  $('ai-current').replaceChildren(card(state.ai.stages[0],'Current / near-term','stage-current','Edit current AI focus',true));
- $('ai-next').replaceChildren(...state.ai.stages.slice(1).map((c,i)=>card(c,['Next','Then','Later'][i],'subject','Edit '+['next','then','later'][i]+' AI focus',true)));
- if(syncFocus){$('focus-question').value=state.ai.question;$('focus-evidence').value=state.ai.evidence;$('focus-next').value=state.ai.nextAction;}
  $('transition-empty').hidden=state.transitions.length>0;$('transition-list').replaceChildren();for(const t of [...state.transitions].reverse()){const item=el('li');item.append(el('span',t.date+' · '+t.track,'kicker'),el('h3',t.from+' → '+t.to),el('p',t.why,'scope'));$('transition-list').append(item);}
  document.dispatchEvent(new Event('roadmap-rendered'));
 }
 $('edit-form').onsubmit=event=>{event.preventDefault();for(const [key]of editor.fields)editor.object[key]=$('edit-field-'+key).value.trim();save();$('edit-dialog').close();render(false);toast('Queue updated.');};
-$('focus-form').onsubmit=event=>{event.preventDefault();state.ai.question=$('focus-question').value;state.ai.evidence=$('focus-evidence').value;state.ai.nextAction=$('focus-next').value;save();toast('Note saved.');};
 for(const button of document.querySelectorAll('[data-close]'))button.onclick=()=>button.closest('dialog').close();
 $('add-transition').onclick=()=>{$('transition-form').reset();const now=new Date();$('transition-date').value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');$('transition-dialog').showModal();};
 $('transition-form').onsubmit=event=>{event.preventDefault();state.transitions.push({date:$('transition-date').value,track:$('transition-track').value,from:$('transition-from').value.trim(),to:$('transition-to').value.trim(),why:$('transition-why').value.trim()});save();$('transition-dialog').close();render(false);toast('Transition recorded.');};
@@ -2004,10 +2751,10 @@ render();if(state.updatedAt)$('save-status').textContent='Last saved · '+new Da
 const PROGRESS=JSON.parse($('progress-data').textContent);
 const TRACKS={topology:{name:'Topology',color:'#4b7c68'},number:{name:'Number theory',color:'#a47d43'},ai:{name:'AI & ML',color:'#657fa5'},putnam:{name:'Putnam',color:'#9273a0'}};
 const THREADS={
- all:{title:'From definitions to the mechanisms behind them.',description:'Connectedness grew into cuts, paths, and product spaces. Divisibility led to Bézout. Probability led into least squares and orthogonal projection. Alongside them, Putnam problems became a place to collect reusable proof ideas.'},
- topology:{title:'Connectedness → paths → order → cuts',description:'Separation arguments became a common language: build connected spaces, understand intervals and paths, then distinguish spaces by the cuts they admit.'},
+ all:{title:'From definitions to the mechanisms behind them.',description:'Connectedness grew into cuts, path constructions, and counterexamples. Divisibility led to Bézout. AI notes now connect feature representations, fitting, held-out evaluation, and nearest-neighbor prediction with the earlier least-squares geometry. Alongside them, Putnam problems became a place to collect reusable proof ideas.'},
+ topology:{title:'Connectedness → paths → constructions → counterexamples',description:'Order and cuts distinguish spaces; pasting and concatenation construct paths. The sine curve and interior/boundary examples show which preservation claims fail.'},
  number:{title:'Divisibility → remainders → integer combinations',description:'Writing integers as multiples leads from divisibility to the division algorithm, then to the structure behind the gcd and Bézout identity.'},
- ai:{title:'Probability → least squares → projection',description:'Normalization and sample means lead into fitting a line; residual balancing turns the normal equations into a geometric projection.'},
+ ai:{title:'Representation → learning → evaluation → neighbors',description:'Feature maps determine available information; loss and hypothesis classes define fitting. Held-out evaluation separates fitting from generalization, and k-nearest neighbors gives a local voting rule.'},
  putnam:{title:'Obstructions → constructions → reusable proof ideas',description:'Radicals, divisibility, coloring, area, and power comparisons become a collection of mechanisms to recognize in unfamiliar problems.'}
 };
 let progressTrack='all',progressDate=null,historyWindow='recent';

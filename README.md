@@ -7,7 +7,7 @@ The [guiding principles in AGENTS.md](AGENTS.md#guiding-principle) define how
 source material and personal insights become rigorous, compact notes.
 
 Open [LEARNING_ROADMAP.html](LEARNING_ROADMAP.html) in your browser for the
-learning queue and AI capability roadmap. Edit cards as your direction changes;
+learning queue and current AI focus. Edit cards as your direction changes;
 browser edits can be exported and imported as JSON backups. In the Cornell
 schedule, check a topic to mark it complete and uncheck it to revisit. Completion
 marks are saved in this browser and included in those backups.
