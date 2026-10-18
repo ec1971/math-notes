@@ -12,14 +12,17 @@ AI / ML research engineering. The long-term goal is to combine rigorous
 mathematical understanding, programming, and empirical investigation.
 
 Study follows the repository-wide `STUDY_ROUTINE.md`:
-- **Morning:** TWO protected deep-focus sessions of pure mathematics (analysis,
-  linear algebra, topology, algebra), independent of applied learning.
-- **Noon / afternoon, optionally evening:** AI and applied mathematics, from
-  theory to implementations and experiments; learn missing prerequisite
-  mathematics just in time within this session, not by abandoning the
-  applied subject.
-- **Evening, when energy allows:** one Putnam-style problem attempt for fun,
-  with no requirement to solve one every day.
+- **Morning:** TWO protected deep-focus sessions of systematic pure
+  mathematics (currently Munkres compactness; next advanced analysis and
+  linear algebra). This develops mathematical depth for its own sake **and**
+  strengthens the foundation needed for more advanced AI. These sessions are
+  not available for ad hoc applied work, even during an AI sprint.
+- **Noon / afternoon, optionally evening:** career-focused AI/ML sprint
+  centered on Cornell CS 4780, from theory to exercises, implementations,
+  and experiments. Learn missing prerequisites just in time in this session,
+  rather than interrupting the protected systematic mathematics study.
+- **Putnam:** temporarily on hold to prioritize near-term AI job preparation.
+  Do not assume daily problem-solving or prompt for it as an obligation.
 
 Do not turn unfinished pure-math topics into prerequisites for beginning
 AI or machine learning. Learn missing probability, statistics, matrix calculus, numerical
