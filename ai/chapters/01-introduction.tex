@@ -539,113 +539,195 @@ validation score can be optimistic; an untouched
 test set provides a separate assessment.
 \end{remark}
 
-\paragraph*{Estimating population risk.}
-First fix a hypothesis $h$. A fresh pair $(X,Y)\sim\mathcal P$
-is random, so its loss $L=\ell(h(X),Y)$ is random too.
-Its population mean is the risk:
+\paragraph*{Probability refresher: why is loss random?}
+Fix a prediction rule $h$ and a loss function $\ell$.
+The random experiment is to draw a new email together
+with its true label: $(X,Y)\sim\mathcal P$.
+A random variable assigns a number to each possible
+outcome. The map
 \[
- R_{\mathcal P}(h)=\mathbb E[L]
- =\mathbb E_{(X,Y)\sim\mathcal P}[\ell(h(X),Y)].
+ (x,y)\longmapsto \ell(h(x),y)
 \]
-For zero-one loss, if $p=\mathbb P(h(X)\ne Y)$,
-then $\mathbb E[L]=0(1-p)+1p=p$: risk is the
-probability of an incorrect prediction.
+assigns a numerical loss to every possible email-label
+pair. Applying it to the random pair gives the
+\emph{loss random variable}
+\[
+ L=\ell(h(X),Y).
+\]
+The functions $h$ and $\ell$ are fixed; the example
+$(X,Y)$ is random, so the numerical loss varies
+with the example. Once $(\mathbf x,y)$ is observed,
+$\ell(h(\mathbf x),y)$ is a realized number.
 
-For independent test examples, write
-$L_i=\ell(h(X_i^{\mathrm{te}}),Y_i^{\mathrm{te}})$.
-Every $L_i$ has expectation $R_{\mathcal P}(h)$.
-Thus the test risk is a sample mean and
+\begin{eg}[Loss as a Bernoulli random variable]
+Under zero-one loss, $L=0$ if the prediction is
+correct and $L=1$ otherwise. Suppose a spam filter
+is correct with probability $0.9$. Then
+\[
+ \mathbb P(L=0)=0.9,\qquad
+ \mathbb P(L=1)=0.1.
+\]
+This distribution of $L$ is induced by the
+distribution $\mathcal P$ of emails and their labels,
+together with the fixed model $h$.
+\end{eg}
+
+\paragraph*{Why is population risk an expectation?}
+For a discrete random variable, expectation is its
+probability-weighted average:
+\[
+ \mathbb E[L]=\sum_l l\,\mathbb P(L=l).
+\]
+For the spam filter above,
+\[
+ \mathbb E[L]=0(0.9)+1(0.1)=0.1.
+\]
+This is the average loss across the distribution
+of \emph{possible new examples}, not across a
+particular dataset. We \emph{define} population
+risk to be this expected loss:
+\[
+ R_{\mathcal P}(h)
+ =\mathbb E_{(X,Y)\sim\mathcal P}
+    [\ell(h(X),Y)]
+ =\mathbb E[L].
+\]
+For discrete pairs, expanding the expectation gives
+\[
+ R_{\mathcal P}(h)
+ =\sum_{x,y}\ell(h(x),y)\,
+                  \mathbb P(X=x,Y=y).
+\]
+For general distributions this is an integral with
+respect to $\mathcal P$. Thus population mean is
+a \emph{probability-weighted} mean, not an equally
+weighted average of every imaginable input.
+In particular, for zero-one loss, writing
+$p=\mathbb P(h(X)\ne Y)$ yields
+\[
+ R_{\mathcal P}(h)=0(1-p)+1p=p.
+\]
+Risk is the error probability in this setting.
+For regression with squared loss, it is instead
+$\mathbb E[(h(X)-Y)^2]$, the mean squared error.
+
+\paragraph*{From population mean to sample mean.}
+We generally cannot calculate the expectation
+because $\mathcal P$ is unknown. Instead, draw
+$m$ independent test pairs
+$(X_i^{\mathrm{te}},Y_i^{\mathrm{te}})$, each with
+distribution $\mathcal P$, and define
+\[
+ L_i=\ell(h(X_i^{\mathrm{te}}),Y_i^{\mathrm{te}}).
+\]
+Each $L_i$ has the same distribution as $L$, so
+$\mathbb E[L_i]=R_{\mathcal P}(h)$. The
+\emph{empirical test risk} is their sample mean:
+\[
+ \widehat R_{\mathrm{te}}(h)
+ =\frac1m\sum_{i=1}^m L_i.
+\]
+Before observing the test data, this sample mean
+is random; after observing them, it is a number.
+The hat distinguishes the sample estimate from
+the unknown population mean.
+
+\paragraph*{Why is the test estimate unbiased?}
+Assuming finite expected loss, take expectation
+over possible test samples:
 \[
  \begin{aligned}
  \mathbb E[\widehat R_{\mathrm{te}}(h)]
  &=\mathbb E\left[\frac1m\sum_{i=1}^m L_i\right]\\
  &=\frac1m\sum_{i=1}^m\mathbb E[L_i]
-       &&\text{(linearity)}\\
+     &&\text{(linearity)}\\
  &=\frac1m\sum_{i=1}^m R_{\mathcal P}(h)
-       &&\text{(same distribution)}\\
+     &&\text{(same distribution)}\\
  &=R_{\mathcal P}(h).
  \end{aligned}
 \]
-This is unbiasedness: the estimate is correct
+Unbiasedness means the estimate is correct
 \emph{on average over possible test samples},
-not necessarily on any particular test sample.
-Independence is not needed for linearity, but is
-needed for the standard law-of-large-numbers
-argument below.
+not that any one sample gives the exact risk.
+Linearity itself does not require independence.
 
-\paragraph*{Why conditional expectation?}
-A trained and validated model $\widehat h$ depends
-on random training and validation datasets. Given
-those datasets, however, $\widehat h$ is fixed.
-If the test examples are independent of them and
-i.i.d.\ from $\mathcal P$, the same sample-mean
-argument applies conditionally:
+\paragraph*{Why conditional expectation for a learned model?}
+The previous argument treats $h$ as fixed.
+In practice, the selected $\widehat h$ depends
+on training and validation datasets. Before
+observing them, $\widehat h$ is random.
+Write $S=(D_{\mathrm{tr}},D_{\mathrm{va}})$.
+\emph{Conditioning on $S$} means that these
+datasets, and hence the selected model, are
+held fixed. The test examples are still random.
+If they are i.i.d.\ from $\mathcal P$ and
+independent of $S$, each conditional mean is
+\[
+ \mathbb E[
+  \ell(\widehat h(X_i^{\mathrm{te}}),
+       Y_i^{\mathrm{te}})\mid S]
+ =R_{\mathcal P}(\widehat h).
+\]
+Indeed, conditioning does not change the
+distribution of the independent test pair.
+Applying linearity again gives every step:
 \[
  \begin{aligned}
- &\mathbb E[\widehat R_{\mathrm{te}}(\widehat h)
-       \mid D_{\mathrm{tr}},D_{\mathrm{va}}]\\
+ &\mathbb E[\widehat R_{\mathrm{te}}
+                   (\widehat h)\mid S]\\
  &\quad=\mathbb E\left[
-       \frac1m\sum_{i=1}^m
-       \ell(\widehat h(X_i^{\mathrm{te}}),
-       Y_i^{\mathrm{te}})
-       \,\middle|\,D_{\mathrm{tr}},D_{\mathrm{va}}
-       \right]\\
+   \frac1m\sum_{i=1}^m
+   \ell(\widehat h(X_i^{\mathrm{te}}),
+        Y_i^{\mathrm{te}})\,\middle|\,S\right]\\
  &\quad=\frac1m\sum_{i=1}^m
-       \mathbb E[\ell(\widehat h(X_i^{\mathrm{te}}),
-       Y_i^{\mathrm{te}})
-       \mid D_{\mathrm{tr}},D_{\mathrm{va}}]\\
- &\quad=\frac1m\sum_{i=1}^m R_{\mathcal P}(\widehat h)
-       =R_{\mathcal P}(\widehat h).
- \end{aligned}
-\]
-The second equality is linearity; the third uses
-the independent, same-distribution test draws.
-By the tower property,
-$\mathbb E[\widehat R_{\mathrm{te}}(\widehat h)]
-=\mathbb E[R_{\mathcal P}(\widehat h)]$,
-where this outer expectation also averages over
-possible training and validation datasets.
-In contrast, training loss is evaluated on the
-very examples that influenced $\widehat h$.
-
-For a fitted hypothesis $\widehat h$ and test sample
-$D_{\mathrm{te}}=\{(X_i^{\mathrm{te}},
-Y_i^{\mathrm{te}})\}_{i=1}^m$, the \emph{test risk} is
-\[
- \widehat R_{\mathrm{te}}(\widehat h)
- =\frac1m\sum_{i=1}^m
- \ell(\widehat h(X_i^{\mathrm{te}}),Y_i^{\mathrm{te}}).
-\]
-Assume the test pairs are i.i.d.\ from $\mathcal P$,
-independent of all data used to choose $\widehat h$,
-and have finite expected loss. Conditional on the
-training and model-selection data, $\widehat h$ is
-fixed. By linearity of expectation,
-\[
- \begin{aligned}
- \mathbb E[\widehat R_{\mathrm{te}}(\widehat h)
-  \mid D_{\mathrm{tr}},D_{\mathrm{va}}]
- &=\frac1m\sum_{i=1}^m
    \mathbb E[\ell(\widehat h(X_i^{\mathrm{te}}),
-   Y_i^{\mathrm{te}})
-   \mid D_{\mathrm{tr}},D_{\mathrm{va}}]\\
- &=R_{\mathcal P}(\widehat h).
+                 Y_i^{\mathrm{te}})\mid S]\\
+ &\quad=\frac1m\sum_{i=1}^m
+                 R_{\mathcal P}(\widehat h)\\
+ &\quad=R_{\mathcal P}(\widehat h).
  \end{aligned}
 \]
-Thus the test average is an \emph{unbiased} estimate
-of the population risk of the selected hypothesis.
-It is not exact for a finite test set: it still has
-sampling variability. Moreover, conditional on the
-selected $\widehat h$, the weak law of large numbers
-gives
+The second equality is conditional linearity;
+the third uses independence of the test data.
+The right side is fixed \emph{given $S$}, but
+can vary with the training and validation data.
+The tower property also gives
+\[
+ \mathbb E[\widehat R_{\mathrm{te}}(\widehat h)]
+ =\mathbb E[R_{\mathcal P}(\widehat h)],
+\]
+where the outer expectation averages over
+possible training and validation datasets too.
+This argument cannot be copied directly for
+training risk, since $\widehat h$ depends on
+the examples being evaluated.
+
+\paragraph*{Unbiasedness versus consistency.}
+Unbiasedness concerns the expectation of an
+estimate across possible samples. Consistency
+concerns what happens when the test sample grows.
+Conditional on $S$, the test losses are i.i.d.\
+with finite mean $R_{\mathcal P}(\widehat h)$.
+The weak law of large numbers therefore gives
 \[
  \widehat R_{\mathrm{te}}(\widehat h)
  \xrightarrow[m\to\infty]{\mathbb P}
- R_{\mathcal P}(\widehat h),
+ R_{\mathcal P}(\widehat h).
 \]
-under the same i.i.d.\ and integrability assumptions.
-This is consistency of the estimate, not a guarantee
-that the learned hypothesis has low population risk.
+Equivalently, for each $\varepsilon>0$, the
+conditional probability that the estimate differs
+from the true risk by more than $\varepsilon$
+tends to zero. Neither property guarantees
+that the model itself has low population risk.
+
+\begin{remark}[The underlying probability idea]
+For a fixed model, evaluation on independent test
+examples is simply estimation of the mean of
+$L=\ell(h(X),Y)$. Population risk is $\mathbb E[L]$;
+empirical risk is a sample mean of realized losses.
+Conditioning on training and validation data lets
+us apply the same reasoning to a learned model.
+\end{remark}
 
 \begin{eg}[Spam filtering: choosing the split]
 A random split may place duplicate or near-duplicate
