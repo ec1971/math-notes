@@ -540,6 +540,74 @@ test set provides a separate assessment.
 \end{remark}
 
 \paragraph*{Estimating population risk.}
+First fix a hypothesis $h$. A fresh pair $(X,Y)\sim\mathcal P$
+is random, so its loss $L=\ell(h(X),Y)$ is random too.
+Its population mean is the risk:
+\[
+ R_{\mathcal P}(h)=\mathbb E[L]
+ =\mathbb E_{(X,Y)\sim\mathcal P}[\ell(h(X),Y)].
+\]
+For zero-one loss, if $p=\mathbb P(h(X)\ne Y)$,
+then $\mathbb E[L]=0(1-p)+1p=p$: risk is the
+probability of an incorrect prediction.
+
+For independent test examples, write
+$L_i=\ell(h(X_i^{\mathrm{te}}),Y_i^{\mathrm{te}})$.
+Every $L_i$ has expectation $R_{\mathcal P}(h)$.
+Thus the test risk is a sample mean and
+\[
+ \begin{aligned}
+ \mathbb E[\widehat R_{\mathrm{te}}(h)]
+ &=\mathbb E\left[\frac1m\sum_{i=1}^m L_i\right]\\
+ &=\frac1m\sum_{i=1}^m\mathbb E[L_i]
+       &&\text{(linearity)}\\
+ &=\frac1m\sum_{i=1}^m R_{\mathcal P}(h)
+       &&\text{(same distribution)}\\
+ &=R_{\mathcal P}(h).
+ \end{aligned}
+\]
+This is unbiasedness: the estimate is correct
+\emph{on average over possible test samples},
+not necessarily on any particular test sample.
+Independence is not needed for linearity, but is
+needed for the standard law-of-large-numbers
+argument below.
+
+\paragraph*{Why conditional expectation?}
+A trained and validated model $\widehat h$ depends
+on random training and validation datasets. Given
+those datasets, however, $\widehat h$ is fixed.
+If the test examples are independent of them and
+i.i.d.\ from $\mathcal P$, the same sample-mean
+argument applies conditionally:
+\[
+ \begin{aligned}
+ &\mathbb E[\widehat R_{\mathrm{te}}(\widehat h)
+       \mid D_{\mathrm{tr}},D_{\mathrm{va}}]\\
+ &\quad=\mathbb E\left[
+       \frac1m\sum_{i=1}^m
+       \ell(\widehat h(X_i^{\mathrm{te}}),
+       Y_i^{\mathrm{te}})
+       \,\middle|\,D_{\mathrm{tr}},D_{\mathrm{va}}
+       \right]\\
+ &\quad=\frac1m\sum_{i=1}^m
+       \mathbb E[\ell(\widehat h(X_i^{\mathrm{te}}),
+       Y_i^{\mathrm{te}})
+       \mid D_{\mathrm{tr}},D_{\mathrm{va}}]\\
+ &\quad=\frac1m\sum_{i=1}^m R_{\mathcal P}(\widehat h)
+       =R_{\mathcal P}(\widehat h).
+ \end{aligned}
+\]
+The second equality is linearity; the third uses
+the independent, same-distribution test draws.
+By the tower property,
+$\mathbb E[\widehat R_{\mathrm{te}}(\widehat h)]
+=\mathbb E[R_{\mathcal P}(\widehat h)]$,
+where this outer expectation also averages over
+possible training and validation datasets.
+In contrast, training loss is evaluated on the
+very examples that influenced $\widehat h$.
+
 For a fitted hypothesis $\widehat h$ and test sample
 $D_{\mathrm{te}}=\{(X_i^{\mathrm{te}},
 Y_i^{\mathrm{te}})\}_{i=1}^m$, the \emph{test risk} is
