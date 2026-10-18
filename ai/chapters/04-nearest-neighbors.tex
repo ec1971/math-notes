@@ -70,16 +70,26 @@ be a collection of its $k$ nearest labeled examples:
 \]
 In words, \emph{every excluded point is at least as far
 from $\mathbf x$ as the farthest selected neighbor}.
-The classifier returns the most common label among the
-selected examples:
+For classification, the classifier predicts the
+\emph{mode} (most frequent label) of the $k$ neighbors:
+\[
+ h_k(\mathbf x)=
+ \operatorname{mode}
+ \bigl(\{y':(\mathbf x',y')\in S_{\mathbf x}\}\bigr).
+\]
+Here the braces denote a collection of labels \emph{with
+multiplicity}: repeated labels count as separate votes.
+Equivalently, we can write the voting rule explicitly:
 \[
  h_k(\mathbf x)\in
  \underset{c\in\mathcal Y}{\arg\max}
  \sum_{(\mathbf x',y')\in S_{\mathbf x}}
    \mathbf 1_{\{y'=c\}}.
 \]
-The sum counts votes for each label; in particular, repeated
-labels must not be discarded when counting a majority.
+The indicator is $1$ if $y'=c$ and $0$ otherwise,
+so the sum counts the votes for class $c$.
+Thus $\arg\max$ selects exactly the mode; the
+membership symbol allows for tied modes.
 
 \begin{remark}[Distance and ties]
 The nearest neighbors are defined using distance between
