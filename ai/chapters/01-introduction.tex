@@ -444,58 +444,96 @@ does not ensure small population risk. This motivates
 held-out evaluation and methods to control overfitting.
 \end{remark}
 
-\subsection{Train--Test Splitting and Evaluation}
+\subsection{Training, Validation, and Test Splits}
 \label{subsec:train-test-evaluation}
+\source{Cornell CS 4780, Spring 2024, Lecture 1,
+\emph{Supervised Learning},
+\href{https://www.cs.cornell.edu/courses/cs4780/2024sp/lectures/lecturenote01_MLsetup.html}{lecture notes}.}
 
-\paragraph*{Held-out evaluation.}
-Because $\mathcal P$ is unknown, population risk
-cannot usually be computed directly. Split the
-available data into a training sample
-$D_{\mathrm{tr}}$ and a held-out test sample
-$D_{\mathrm{te}}$. Fit
-$\widehat h=\mathcal A(D_{\mathrm{tr}})$
-using the training sample, then estimate its
-population risk with
+\paragraph*{Three roles for the data.}
+Since the distribution $\mathcal P$ is unknown, we
+generally cannot calculate population risk directly.
+Instead, divide the available labeled data into
+$D_{\mathrm{tr}}$, $D_{\mathrm{va}}$, and
+$D_{\mathrm{te}}$:
+\begin{itemize}
+ \item \emph{Training:} fit a hypothesis
+ $\widehat h=\mathcal A(D_{\mathrm{tr}})$.
+ \item \emph{Validation:} compare models, tune
+ hyperparameters, and decide which training procedure
+ to use, without consulting the test set.
+ \item \emph{Testing:} estimate the selected model's
+ predictive performance on held-out observations.
+\end{itemize}
+The test set must not influence fitting or model
+selection; otherwise its reported performance may
+be optimistically biased. Split proportions are
+context-dependent: more training data can improve
+fitting, whereas more evaluation data can reduce
+uncertainty in the estimated risk.
+
+\paragraph*{Estimating population risk.}
+For a fitted hypothesis $\widehat h$ and test sample
+$D_{\mathrm{te}}=\{(X_i^{\mathrm{te}},
+Y_i^{\mathrm{te}})\}_{i=1}^m$, the \emph{test risk} is
 \[
  \widehat R_{\mathrm{te}}(\widehat h)
  =\frac1m\sum_{i=1}^m
  \ell(\widehat h(X_i^{\mathrm{te}}),Y_i^{\mathrm{te}}).
 \]
-
-\paragraph*{Unbiasedness.}
-If the test examples are independent of the
-training sample and i.i.d.\ from $\mathcal P$,
-then, assuming finite expected loss,
+Assume the test pairs are i.i.d.\ from $\mathcal P$,
+independent of all data used to choose $\widehat h$,
+and have finite expected loss. Conditional on the
+training and model-selection data, $\widehat h$ is
+fixed. By linearity of expectation,
 \[
+ \begin{aligned}
  \mathbb E[\widehat R_{\mathrm{te}}(\widehat h)
- \mid D_{\mathrm{tr}}]
- =\frac1m\sum_{i=1}^m
- \mathbb E[\ell(\widehat h(X_i^{\mathrm{te}}),
- Y_i^{\mathrm{te}})\mid D_{\mathrm{tr}}]
- =R_{\mathcal P}(\widehat h).
+  \mid D_{\mathrm{tr}},D_{\mathrm{va}}]
+ &=\frac1m\sum_{i=1}^m
+   \mathbb E[\ell(\widehat h(X_i^{\mathrm{te}}),
+   Y_i^{\mathrm{te}})
+   \mid D_{\mathrm{tr}},D_{\mathrm{va}}]\\
+ &=R_{\mathcal P}(\widehat h).
+ \end{aligned}
 \]
-Conditional on training data, $\widehat h$ is
-fixed, and each test term has the same expected
-loss. Thus the test average is an unbiased
-estimate of the risk of the trained hypothesis,
-but it is not necessarily exact.
+Thus the test average is an \emph{unbiased} estimate
+of the population risk of the selected hypothesis.
+It is not exact for a finite test set: it still has
+sampling variability. Moreover, conditional on the
+selected $\widehat h$, the weak law of large numbers
+gives
+\[
+ \widehat R_{\mathrm{te}}(\widehat h)
+ \xrightarrow[m\to\infty]{\mathbb P}
+ R_{\mathcal P}(\widehat h),
+\]
+under the same i.i.d.\ and integrability assumptions.
+This is consistency of the estimate, not a guarantee
+that the learned hypothesis has low population risk.
 
-\begin{eg}[Spam filtering]
-A random split can place nearly identical spam
-messages in training and testing, making the
-test score overly optimistic for future emails.
-A chronological split may better reflect actual
-deployment, though changes over time can violate
-the same-distribution assumption above.
+\begin{eg}[Spam filtering: choosing the split]
+A random split may place duplicate or near-duplicate
+emails in training and testing, yielding an overly
+optimistic estimate of performance on genuinely new
+messages. If the intended task is filtering
+\emph{future} emails, training on earlier messages
+and testing on later ones may better simulate
+deployment. However, spam patterns can change over
+time, so the future distribution need not equal the
+training distribution; the i.i.d.\ unbiasedness
+argument above then does not apply unchanged.
 \end{eg}
 
-\begin{remark}[Data leakage and model selection]
-Test observations should reflect the intended
-prediction setting and not influence training.
-Repeatedly selecting models using test results
-can bias the reported score downward. Use a
-validation set for selection and keep the test
-set for final evaluation.
+\begin{remark}[Evaluate the intended prediction task]
+When observations are appropriately independent and
+identically distributed, a random split is often
+suitable. With temporal structure, related records,
+or repeated observations, choose a split that reflects
+how predictions will be made in practice. Validation
+results may guide model selection, but the final test
+set should remain untouched until that selection is
+complete.
 \end{remark}
 
 \subsection{Uncertainty in Prediction}
