@@ -11,6 +11,8 @@ learning queue and current AI focus. Edit cards as your direction changes;
 browser edits can be exported and imported as JSON backups. In the Cornell
 schedule, check a topic to mark it complete and uncheck it to revisit. Completion
 marks are saved in this browser and included in those backups.
+The adjacent Stanford schedule tab preserves STATS 315a's Winter 2026 topics,
+course dates, and reading links from the saved syllabus.
 The Progress tab shows reviewed milestones from Git history, with direct note
 links, optional recall questions, and subject/month filters. Ideas are grouped
 under Sunday–Saturday week headings, with individual idea cards. It opens on the
