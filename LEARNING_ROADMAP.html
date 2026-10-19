@@ -63,12 +63,12 @@
 <div class="panel math-queue">
 <div id="math-current"></div>
 <div id="math-next"></div>
-<p class="panel-note">Choose from the queue for your two morning sessions, or alternate subjects. No completion dates required.</p>
+<p class="panel-note">Current plan: 45–60 minutes each for topology and analysis. Both sessions remain protected; no completion dates required.</p>
 <div id="math-parked"></div>
 </div>
 <p class="handoff"><strong>The handoff question.</strong> <span id="handoff-text"></span> <button class="edit" id="edit-handoff" aria-label="Edit the handoff question"></button></p>
 <div class="details"><details><summary>How to use this queue</summary><div class="detail-body">
-<p>Compactness is a planned <strong>switching point</strong>, not a demand to finish all of topology. Understanding might mean stating the definition clearly, reconstructing important arguments, and learning from selected exercises. It does not mean solving every exercise or perfecting the LaTeX notes.</p>
+<p>Compactness is a natural <strong>transition point</strong>. Analysis on Manifolds has already begun in the second protected morning session; there is no need to finish every part of topology first. Understanding might mean stating the definition clearly, reconstructing important arguments, and learning from selected exercises. It does not mean solving every exercise or perfecting the LaTeX notes.</p>
 <p>When switching, put remaining questions in <a href="topology/scratch.md">topology/scratch.md</a>. The root queue tracks <strong>subjects</strong>; subject scratch files track <strong>problems and insights</strong>.</p>
 <ul><li>Keep one current subject or pair, a small next queue, and a parked section.</li><li>On a meaningful transition, update the queue, leave a short handoff, and name the first topic to explore next.</li><li>The notes are evidence of learning. Avoid duplicate chapter checklists and never infer progress from placeholders.</li><li>A change in interest is an acceptable reason to reorder or park a subject.</li></ul>
 </div></details></div>
@@ -2701,7 +2701,7 @@
 'use strict';
 const KEY='jingchao-liu-learning-roadmap-v1';
 const CLT_TOPIC={title:'Central limit theorem',scope:'Geoffrey Grimmett & Dominic Welsh — Probability: An Introduction. Read the central limit theorem chapter.'};
-const DEFAULT={version:3,cornell:{completed:[]},math:{current:{title:'Munkres — Topology',scope:'Work through compactness carefully, preserving key definitions, theorems, proof mechanisms, and exercise insights.'},next:[{title:'Advanced analysis',scope:'Choose the text and opening topic when ready. Study for its own mathematical depth, not merely as ML preparation.'},{title:'Linear algebra',scope:'Choose the text and opening topic when ready. Abstract vector spaces, linear maps, and structure.'},CLT_TOPIC],parked:{title:'Further topology & other pure mathematics',scope:'Return when interesting. Parking a subject is not abandonment or failure.'},handoff:'What would make compactness feel understood well enough to choose to move on?'},ai:{stages:[{title:'Linear models & learning foundations',scope:'Linear regression, learning assumptions, least squares, and generalization; then gradient descent and linear classification.',evidence:'Derive a core method and explain its assumptions; implement a small example; distinguish fitting training data from evaluating on unseen data.'},{title:'Broader methods & model comparison',scope:'Supervised and unsupervised methods, clustering, and low-dimensional representations.',evidence:'Apply several methods to a small dataset, justify evaluation choices, and explain where each method fails.'},{title:'Neural networks & backpropagation',scope:'Neural networks, backpropagation, and CNNs.',evidence:'Implement and train a network, trace gradients, and investigate a design or training choice with an experiment.'},{title:'RL, advanced topics & research',scope:'Reinforcement learning, selected NLP and advanced subjects, and paper reproduction.',evidence:'Explain and implement a basic RL algorithm or reproduce a manageable research result with caveats.'}],question:'',evidence:'',nextAction:''},transitions:[],updatedAt:null};
+const DEFAULT={version:3,cornell:{completed:[]},math:{current:{title:'Topology + Analysis on Manifolds',scope:'Morning session 1 (45–60 min): Munkres Topology, approaching the end of the current material.\nMorning session 2 (45–60 min): Munkres Analysis on Manifolds, newly begun.\nBoth are protected; let the subjects overlap without rushing.'},next:[{title:'Linear algebra',scope:'Choose the text and opening topic when ready. Abstract vector spaces, linear maps, and structure.'},CLT_TOPIC],parked:{title:'Further topology & other pure mathematics',scope:'Return when interesting. Parking a subject is not abandonment or failure.'},handoff:'As topology winds down, continue analysis steadily; linear algebra remains queued for later.'},ai:{stages:[{title:'Linear models & learning foundations',scope:'Linear regression, learning assumptions, least squares, and generalization; then gradient descent and linear classification.',evidence:'Derive a core method and explain its assumptions; implement a small example; distinguish fitting training data from evaluating on unseen data.'},{title:'Broader methods & model comparison',scope:'Supervised and unsupervised methods, clustering, and low-dimensional representations.',evidence:'Apply several methods to a small dataset, justify evaluation choices, and explain where each method fails.'},{title:'Neural networks & backpropagation',scope:'Neural networks, backpropagation, and CNNs.',evidence:'Implement and train a network, trace gradients, and investigate a design or training choice with an experiment.'},{title:'RL, advanced topics & research',scope:'Reinforcement learning, selected NLP and advanced subjects, and paper reproduction.',evidence:'Explain and implement a basic RL algorithm or reproduce a manageable research result with caveats.'}],question:'',evidence:'',nextAction:''},transitions:[],updatedAt:null};
 const $=id=>document.getElementById(id);
 function el(tag,text,cls){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node;}
 function checkText(value,max=8000){if(typeof value!=='string'||value.length>max)throw Error('The backup contains invalid text.');return value;}
@@ -2717,6 +2717,22 @@ function validState(data){
 }
 let state=JSON.parse(JSON.stringify(DEFAULT)),blockSave=false,toastTimer,editor=null;
 try{const saved=localStorage.getItem(KEY);if(saved)state=validState(JSON.parse(saved));}catch(error){blockSave=true;$('storage-notice').hidden=false;$('storage-notice').textContent='Saved edits could not be loaded. Existing browser data will not be overwritten. You can still edit this page and export a backup.';}
+/* Upgrade an untouched former default math queue without clobbering any
+   personal edits to the browser-saved roadmap. */
+const oldDefaultCurrent={title:'Munkres — Topology',scope:'Work through compactness carefully, preserving key definitions, theorems, proof mechanisms, and exercise insights.'};
+const oldDefaultNext={title:'Advanced analysis',scope:'Choose the text and opening topic when ready. Study for its own mathematical depth, not merely as ML preparation.'};
+if(!blockSave &&
+ state.math.current.title===oldDefaultCurrent.title &&
+ state.math.current.scope===oldDefaultCurrent.scope &&
+ state.math.next[0]?.title===oldDefaultNext.title &&
+ state.math.next[0]?.scope===oldDefaultNext.scope){
+ state.math.current={...DEFAULT.math.current};
+ state.math.next=state.math.next.slice(1);
+ if(state.math.handoff==='What would make compactness feel understood well enough to choose to move on?')
+   state.math.handoff=DEFAULT.math.handoff;
+ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(error){/* retain session-only state */}
+}
+
 function toast(text){clearTimeout(toastTimer);$('toast').textContent=text;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,4500);}
 function save(){state.updatedAt=new Date().toISOString();let persisted=false;if(!blockSave){try{localStorage.setItem(KEY,JSON.stringify(state));persisted=true;}catch(error){$('storage-notice').hidden=false;$('storage-notice').textContent='Browser storage is unavailable or full. Export a backup before closing this page.';}}$('save-status').textContent=(persisted?'Saved in this browser':'Updated in this session')+' · '+new Date(state.updatedAt).toLocaleString();return persisted;}
 const cornellTopics=[...document.querySelectorAll('.cornell-table tr')].filter(row=>row.cells[0].tagName==='TD').map(row=>{
