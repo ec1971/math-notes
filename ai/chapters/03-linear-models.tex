@@ -394,83 +394,129 @@ Finally, the mean squared error is
 \]
 
 
-\subsection{Multiple Linear Regression: Model and Loss}
+\subsection{Multiple Linear Regression: Model and Least Squares}
 \label{subsec:multiple-linear-regression-setup}
+\source{Hastie, Tibshirani, and Friedman,
+\emph{The Elements of Statistical Learning}, Section 2.3.1,
+equations (2.1)--(2.7).}
 
-We now generalize from one input (height) to $k\geq 1$
-input features. For a \emph{single} input, let
+\paragraph*{Model and notation.}
+Generalize the earlier height--weight example to $p$ predictors
+$X_1,\ldots,X_p$ and a numerical response $Y$.
+Following \emph{The Elements of Statistical Learning} (ESL),
+write the linear prediction rule as
 \[
-  \mathbf x=(x_1,\ldots,x_k)\in\mathbb R^k
+ \widehat Y=\widehat\beta_0+
+   \sum_{j=1}^{p}X_j\widehat\beta_j.
 \]
-be its feature vector. With an intercept $a_0$, the model's
-\emph{predicted output} is
+Here $\widehat\beta_0$ is the \emph{intercept} (or bias),
+and the hats indicate fitted coefficients and predictions.
+For an individual input, adjoin the constant coordinate $1$:
 \[
-  \widehat y_{\mathbf a}(\mathbf x)
-    =a_0+a_1x_1+\cdots+a_kx_k.
-\]
-The hat distinguishes a prediction from an observed output
-$y$. To express the intercept in the same dot product, set
-\[
- \widetilde{\mathbf x}=(1,x_1,\ldots,x_k)\in\mathbb R^{k+1},
+ \widetilde{\mathbf x}=(1,x_1,\ldots,x_p)^{\mathsf T},
  \qquad
- \mathbf a=(a_0,a_1,\ldots,a_k)\in\mathbb R^{k+1}.
+ \boldsymbol\beta=(\beta_0,\ldots,\beta_p)^{\mathsf T}
+ \in\mathbb R^{p+1}.
 \]
-The leading $1$ is an \emph{added intercept coordinate}, not
-a measured feature. The prediction rule becomes
-\[
- \boxed{\widehat y_{\mathbf a}(\mathbf x)
-       =\mathbf a\cdot\widetilde{\mathbf x}.}
-\]
+Then $\widehat y(\mathbf x)
+=\widetilde{\mathbf x}^{\mathsf T}\widehat{\boldsymbol\beta}$.
+This is exactly our earlier model
+$\widehat y_{\mathbf a}(\mathbf x)
+=\mathbf a\cdot\widetilde{\mathbf x}$:
+ESL uses $\boldsymbol\beta$ where we used $\mathbf a$,
+and $p$ where we used $k$.
 
-\paragraph*{Observed data versus model predictions.}
-Suppose we have collected $n$ observations
+\paragraph*{From individual predictions to the design matrix.}
+Given $N$ observed pairs $(\mathbf x_i,y_i)$, form
 \[
- \bigl(\mathbf x^{(i)},y^{(i)}\bigr),
- \qquad i=1,\ldots,n,
+ X=
+ \begin{pmatrix}
+  \widetilde{\mathbf x}_1^{\mathsf T}\\
+  \vdots\\
+  \widetilde{\mathbf x}_N^{\mathsf T}
+ \end{pmatrix}\in\mathbb R^{N\times(p+1)},
+ \qquad
+ \mathbf y=(y_1,\ldots,y_N)^{\mathsf T}\in\mathbb R^N.
 \]
-where $\mathbf x^{(i)}=(x_1^{(i)},\ldots,x_k^{(i)})$
-contains the \emph{measured input features} for observation
-$i$, and $y^{(i)}$ is its \emph{measured output}.
-The superscript $(i)$ labels the observation; it is
-\emph{not an exponent}. In contrast, the subscript $j$ in
-$x_j^{(i)}$ identifies feature $j$ of observation $i$.
-
-For that observation, augment its input to
-$\widetilde{\mathbf x}^{(i)}=(1,x_1^{(i)},\ldots,x_k^{(i)})$
-and compute the model's prediction
-\[
- \underbrace{\widehat y^{(i)}_{\mathbf a}}
-            _{\text{predicted output}}
-   :=\widehat y_{\mathbf a}(\mathbf x^{(i)})
-    =\mathbf a\cdot\widetilde{\mathbf x}^{(i)}.
-\]
-The \emph{residual} is the observed output minus the
-predicted output:
-\[
- r^{(i)}_{\mathbf a}
-   =\underbrace{y^{(i)}}_{\text{observed output}}
-    -\underbrace{\widehat y^{(i)}_{\mathbf a}}
-                _{\text{predicted output}}.
-\]
+Thus each \emph{row} of $X$ represents one observation,
+and each \emph{column} represents one feature (including
+the intercept column of ones). The predictions for all
+observations form the vector $X\boldsymbol\beta$.
+ESL uses $X$ both for a single input vector and, later,
+for the design matrix; here the context and dimensions
+distinguish the two uses.
 
 \paragraph*{Least-squares objective.}
-We seek a parameter vector $\mathbf a\in\mathbb R^{k+1}$
-that minimizes the \emph{mean squared prediction error}
-over the collected data:
+Choose the coefficients to minimize the
+\emph{residual sum of squares}:
 \[
- \boxed{
- L(\mathbf a)
-   =\frac1n\sum_{i=1}^n
-      \left(y^{(i)}
-            -\mathbf a\cdot\widetilde{\mathbf x}^{(i)}\right)^2
-   =\frac1n\sum_{i=1}^n(r^{(i)}_{\mathbf a})^2.
- }
+ \boxed{\operatorname{RSS}(\boldsymbol\beta)
+ =\sum_{i=1}^N
+  (y_i-\widetilde{\mathbf x}_i^{\mathsf T}
+          \boldsymbol\beta)^2
+ =(\mathbf y-X\boldsymbol\beta)^{\mathsf T}
+  (\mathbf y-X\boldsymbol\beta).}
 \]
-The $n$ observations are fixed; it is the coefficients
-$a_0,\ldots,a_k$ that we are free to vary. This is the
-same least-squares principle as in simple linear regression,
-but with several input features rather than just one.
+Our earlier mean squared error was
+$L(\boldsymbol\beta)=\operatorname{RSS}(\boldsymbol\beta)/N$.
+The factor $1/N$ does not depend on the parameters,
+so both objectives have exactly the same minimizers.
 
-We record only the \emph{model and optimization problem}
-here. The solution for the multivariable case will be
-developed later.
+\paragraph*{Normal equations and solution.}
+Differentiating the quadratic objective with respect
+to the coefficient vector gives
+\[
+ \nabla_{\boldsymbol\beta}\operatorname{RSS}
+ =-2X^{\mathsf T}(\mathbf y-X\boldsymbol\beta).
+\]
+Setting the gradient to zero yields the
+\emph{normal equations}
+\[
+ \boxed{X^{\mathsf T}(\mathbf y-X\boldsymbol\beta)=0,
+ \qquad
+ X^{\mathsf T}X\boldsymbol\beta=X^{\mathsf T}\mathbf y.}
+\]
+These are the matrix version of the two first-order
+conditions derived for simple linear regression.
+Geometrically, the residual vector is orthogonal to
+every column of $X$, hence to the space of possible
+prediction vectors (see the preceding subsection on
+the geometry of the normal equations).
+
+If $X^{\mathsf T}X$ is nonsingular, the unique fitted
+coefficient vector is
+\[
+ \boxed{\widehat{\boldsymbol\beta}
+ =(X^{\mathsf T}X)^{-1}X^{\mathsf T}\mathbf y.}
+\]
+Nonsingularity is equivalent to the columns of $X$
+being linearly independent. If they are dependent,
+a least-squares minimizer still exists, but the
+coefficient vector need not be unique: different
+coefficients can give the same fitted predictions.
+The RSS is a nonnegative quadratic function;
+the orthogonal projection argument explains why
+a minimum exists even in the singular case.
+
+\begin{remark}[Geometry of the fitted rule]
+As a function of the original $p$ predictors,
+$y=\beta_0+\sum_{j=1}^p x_j\beta_j$ is an
+\emph{affine} hyperplane in the $(p+1)$-dimensional
+input--output space. If the intercept is absorbed
+into the extra constant coordinate, the formula
+becomes a linear dot product in the augmented input.
+This is a different geometric viewpoint from the
+projection of the $N$-dimensional output vector
+onto the column space of the design matrix.
+\end{remark}
+
+\begin{remark}[Linear regression used for classification]
+For two classes encoded as $Y\in\{0,1\}$, ESL also
+illustrates fitting a numerical prediction
+$\widehat Y$ and then predicting class $1$ when
+$\widehat Y>0.5$, and class $0$ otherwise.
+This uses the same least-squares fit but changes
+how the output is interpreted. An ordinary linear
+least-squares prediction is not constrained to
+lie in $[0,1]$.
+\end{remark}
