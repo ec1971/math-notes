@@ -17,6 +17,71 @@ See [STUDY_ROUTINE.md](STUDY_ROUTINE.md) for the actual daily commitment,
 the [Cornell tab](LEARNING_ROADMAP.html#cornell) for the current ML course, and
 [AI notes](ai/README.md) for the concept-organized permanent reference.
 
+## Career preferences and actual starting point (updated October 2026)
+
+**Preferred destination:** NYC-based, industry-funded research in a sizable
+technology company or research organization, with intellectually demanding
+individual-contributor work. **Do not assume a new PhD is the preferred
+route.** A PhD could be reconsidered only if the benefits clearly outweigh
+the years, geography, and academic-culture tradeoffs.
+
+**Scientific interests:** intelligence, cognition, human reasoning, learning,
+and the mathematical/computational explanations of intelligent behavior;
+not necessarily legal technology, governance, or product deployment.
+Cognitive psychology and cognitive science were studied extensively in
+undergraduate education. A year-long undergraduate thesis involved research
+with human participants and statistical analysis (possibly logistic
+regression—the method should be verified rather than presumed). This is
+meaningful **prior** empirical research experience, but not evidence of
+recent ML research.
+
+**Other distinctive experience:** Harvard Law School JD, substantial
+professional software engineering, and independent mathematical study.
+The JD can reinforce the case for structured reasoning, careful argument,
+research communication, and cross-disciplinary work. It does **not**
+substitute for demonstrated mathematical, statistical, or ML research
+ability; **do not steer the plan toward law, policy, or legal-AI roles
+solely because of the degree**.
+
+**Practical strategy:** Retain two parallel industry entry tracks:
+1. Technical Research Engineer / combined RE–RS work close to actual
+   model experiments, interpretability, generalization, reasoning, or
+   evaluations; use engineering experience as an entry advantage.
+2. Empirical/cognitive AI research work, where prior participant-based
+   research and experimental design can be directly relevant, after
+   refreshing statistics, causal inference, and modern AI evaluation.
+
+Neither requires a blanket commitment to a PhD, but research scientist
+posts remain exceptionally selective. Google DeepMind says its research
+scientists *normally* have a PhD while research engineers are
+experimentalists who can co-author papers. Treat team remit and research
+autonomy as more important than the title alone.
+
+**NYC research examples, as of October 2026 (not guaranteed future openings):**
+- [Anthropic research roles](https://www.anthropic.com/careers/jobs?team=4002065008)
+  include some NYC-eligible RE and mixed RE/RS positions, especially RL,
+  model evaluation, and pretraining; some interpretability scientist roles
+  remain San Francisco-only.
+- [Google DeepMind careers](https://deepmind.google/careers/) includes New
+  York as a research location;
+  [Google Research Learning Theory](https://research.google/teams/learning-theory/)
+  lists New York explicitly.
+- [OpenAI Research Scientist, Learning & Cognitive Outcomes](https://jobs.ashbyhq.com/openai/05bea751-62ab-43d9-a5bb-77f385920af0)
+  is/was advertised for NYC and London. It combines cognitive/learning
+  science, behavioral studies and randomized experiments, statistical
+  methodology, model-based evaluations, and translation to AI outcomes.
+  This is **applied human-outcomes research**, not the same as devising
+  novel frontier-model learning algorithms. Verify current availability.
+- [IBM Research Yorktown Heights](https://research.ibm.com/labs/yorktown-heights)
+  is in the NY region, though commuting and team fit need consideration.
+
+**Important filter:** A respected company with a research division is not
+automatically a research job. Assess whether the actual team lets someone
+formulate hypotheses, run experiments, interpret evidence, and publish or
+otherwise build a meaningful research record. Some industry roles are
+primarily product-delivery or engineering roles, and company priorities can
+restrict research autonomy.
+
 ## What the target roles ask you to demonstrate
 
 | Path | Recurring requirements | Evidence to build |
@@ -58,9 +123,16 @@ There is no guaranteed Research Engineer → Research Scientist promotion path.
 ## Existing strengths and missing evidence
 
 **Existing strengths to leverage:**
+- Substantial undergraduate cognitive science and psychology training, plus
+  a one-year empirical thesis using human participants and statistical
+  analyses. Specific methods and findings should be recovered from the
+  thesis if it is available.
 - Experienced software engineer comfortable with complex software and
   independent study; likely able to ramp up programming faster than a
   complete beginner.
+- Harvard Law School JD: additional training in analytic argumentation,
+  evidence evaluation, and clear writing, but not a proxy for current
+  ML research expertise.
 - Serious self-directed mathematical study and proof-writing; willingness to
   chase assumptions, edge cases, and derivations.
 - A reusable Git/LaTeX note-taking workflow that can support careful
@@ -238,10 +310,10 @@ for strong candidates. Avoid promising a 6-, 12-, or 18-month conversion.
   — includes interpretability, RL, pretraining, model evaluations, and
   research infrastructure. Not every role has the same requirements.
 
-Some OpenAI roles are based in San Francisco; several Anthropic roles list
-New York City or remote-friendly arrangements. Evaluate relocation and
-in-office expectations *before* investing heavily in a role-specific
-application strategy.
+A **NYC-first** search is a deliberate constraint, not an afterthought:
+check the exact team location for each opening, and prioritize genuine
+research exposure over company prestige or job title. San Francisco-only
+roles should remain optional, not the baseline assumption.
 
 ## A lightweight recurring review
 
