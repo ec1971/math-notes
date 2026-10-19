@@ -401,16 +401,20 @@ Finally, the mean squared error is
 equations (2.1)--(2.7).}
 
 \paragraph*{Model and notation.}
-Generalize the earlier height--weight example to $p$ predictors
-$X_1,\ldots,X_p$ and a numerical response $Y$.
-Following \emph{The Elements of Statistical Learning} (ESL),
-write the linear prediction rule as
+For one observation, let $p\geq1$ be the number of features.
+Each feature $x_j\in\mathbb R$ is a scalar; together they
+form the input column vector
+$\mathbf x=(x_1,\ldots,x_p)^{\mathsf T}\in\mathbb R^p$.
+The observed output $y\in\mathbb R$ is also a scalar.
+The linear prediction rule is
 \[
- \widehat Y=\widehat\beta_0+
-   \sum_{j=1}^{p}X_j\widehat\beta_j.
+ \widehat y(\mathbf x)=\widehat\beta_0+
+   \sum_{j=1}^{p}x_j\widehat\beta_j\in\mathbb R.
 \]
-Here $\widehat\beta_0$ is the \emph{intercept} (or bias),
-and the hats indicate fitted coefficients and predictions.
+Every $\widehat\beta_j\in\mathbb R$ is a fitted scalar
+coefficient, with $\widehat\beta_0$ the \emph{intercept}
+(or bias). The hat denotes a fitted parameter or prediction,
+as opposed to a candidate parameter or observed output.
 For an individual input, adjoin the constant coordinate $1$:
 \[
  \widetilde{\mathbf x}=(1,x_1,\ldots,x_p)^{\mathsf T},
@@ -418,9 +422,16 @@ For an individual input, adjoin the constant coordinate $1$:
  \boldsymbol\beta=(\beta_0,\ldots,\beta_p)^{\mathsf T}
  \in\mathbb R^{p+1}.
 \]
+Both are $(p+1)\times1$ column vectors. One prediction is
+$\widehat y(\mathbf x)=\widetilde{\mathbf x}^{\mathsf T}
+\widehat{\boldsymbol\beta}\in\mathbb R$: the product of
+a $1\times(p+1)$ row and a $(p+1)\times1$ column.
 
 \paragraph*{From individual predictions to the design matrix.}
-Given $N$ observed pairs $(\mathbf x_i,y_i)$, form
+For $N$ observations, the subscript $i$ identifies the
+observation: $\mathbf x_i\in\mathbb R^p$ is one input
+vector, $y_i\in\mathbb R$ is its scalar output, and
+$x_{ij}$ is feature $j$ of observation $i$. Form
 \[
  X=
  \begin{pmatrix}
@@ -431,17 +442,21 @@ Given $N$ observed pairs $(\mathbf x_i,y_i)$, form
  \qquad
  \mathbf y=(y_1,\ldots,y_N)^{\mathsf T}\in\mathbb R^N.
 \]
-Thus each \emph{row} of $X$ represents one observation,
-and each \emph{column} represents one feature (including
-the intercept column of ones). The predictions for all
-observations form the vector $X\boldsymbol\beta$.
-ESL uses $X$ both for a single input vector and, later,
-for the design matrix; here the context and dimensions
-distinguish the two uses.
+The matrix $X$ has $N$ rows (observations) and $p+1$
+columns (features plus a leading column of ones).
+The vector $\mathbf y$ has shape $N\times1$.
+The product $X\boldsymbol\beta\in\mathbb R^N$ is the
+$N\times1$ vector of predictions for \emph{all}
+observations; $\widetilde{\mathbf x}_i^{\mathsf T}
+\boldsymbol\beta\in\mathbb R$ is one scalar prediction.
+Here $X$ denotes the design matrix, not a single input.
 
 \paragraph*{Least-squares objective.}
-Choose the coefficients to minimize the
-\emph{residual sum of squares}:
+The residual for observation $i$ is the scalar
+$y_i-\widetilde{\mathbf x}_i^{\mathsf T}\boldsymbol\beta$.
+The residual vector $\mathbf y-X\boldsymbol\beta$
+has shape $N\times1$. Choose the coefficients to
+minimize the scalar \emph{residual sum of squares}:
 \[
  \boxed{\operatorname{RSS}(\boldsymbol\beta)
  =\sum_{i=1}^N
@@ -450,14 +465,16 @@ Choose the coefficients to minimize the
  =(\mathbf y-X\boldsymbol\beta)^{\mathsf T}
   (\mathbf y-X\boldsymbol\beta).}
 \]
-Our earlier mean squared error was
+The mean squared error is
 $L(\boldsymbol\beta)=\operatorname{RSS}(\boldsymbol\beta)/N$.
 The factor $1/N$ does not depend on the parameters,
 so both objectives have exactly the same minimizers.
 
 \paragraph*{Normal equations and solution.}
-Differentiating the quadratic objective with respect
-to the coefficient vector gives
+The data $X$ and $\mathbf y$ are fixed; the variable
+is the $(p+1)\times1$ coefficient vector
+$\boldsymbol\beta$. Differentiating the quadratic
+objective gives a $(p+1)\times1$ gradient vector:
 \[
  \nabla_{\boldsymbol\beta}\operatorname{RSS}
  =-2X^{\mathsf T}(\mathbf y-X\boldsymbol\beta).
@@ -469,8 +486,9 @@ Setting the gradient to zero yields the
  \qquad
  X^{\mathsf T}X\boldsymbol\beta=X^{\mathsf T}\mathbf y.}
 \]
-These are the matrix version of the two first-order
-conditions derived for simple linear regression.
+This is a system of $p+1$ scalar first-order conditions:
+$X^{\mathsf T}X$ has shape $(p+1)\times(p+1)$,
+and $X^{\mathsf T}\mathbf y$ has shape $(p+1)\times1$.
 Geometrically, the residual vector is orthogonal to
 every column of $X$, hence to the space of possible
 prediction vectors (see the preceding subsection on
@@ -482,6 +500,8 @@ coefficient vector is
  \boxed{\widehat{\boldsymbol\beta}
  =(X^{\mathsf T}X)^{-1}X^{\mathsf T}\mathbf y.}
 \]
+The inverse is a $(p+1)\times(p+1)$ matrix, and
+$\widehat{\boldsymbol\beta}\in\mathbb R^{p+1}$.
 Nonsingularity is equivalent to the columns of $X$
 being linearly independent. If they are dependent,
 a least-squares minimizer still exists, but the
@@ -490,6 +510,12 @@ coefficients can give the same fitted predictions.
 The RSS is a nonnegative quadratic function;
 the orthogonal projection argument explains why
 a minimum exists even in the singular case.
+
+For a new input $\mathbf x_0\in\mathbb R^p$, the
+scalar prediction is $\widehat y(\mathbf x_0)
+=\widetilde{\mathbf x}_0^{\mathsf T}
+\widehat{\boldsymbol\beta}$, where the augmented input
+has a leading coordinate $1$.
 
 \begin{remark}[Geometry of the fitted rule]
 As a function of the original $p$ predictors,
@@ -504,8 +530,8 @@ onto the column space of the design matrix.
 \end{remark}
 
 \begin{remark}[Linear regression used for classification]
-For two classes encoded as $Y\in\{0,1\}$, ESL also
-illustrates fitting a numerical prediction
+For two classes encoded as $y\in\{0,1\}$, one can fit
+a numerical prediction
 $\widehat Y$ and then predicting class $1$ when
 $\widehat Y>0.5$, and class $0$ otherwise.
 This uses the same least-squares fit but changes
