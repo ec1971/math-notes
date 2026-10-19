@@ -80,6 +80,11 @@ advanced linear algebra remains queued) and a flexible AI capability roadmap gui
 Revisit it occasionally rather than auditing progress each morning.
 Avoid percentages, artificial completion dates, and rushing to clear a queue.
 
+For the longer-term goal of frontier AI research, see the
+[Research Engineer / Research Scientist career roadmap](AI_RESEARCH_CAREER_ROADMAP.md).
+It identifies evidence to build for OpenAI/Anthropic roles, without
+changing the protected math sessions or imposing application deadlines.
+
 ## Notes as a supporting practice
 
 Keep the existing subject-based LaTeX notes. Distill definitions, precise
