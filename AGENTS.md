@@ -12,6 +12,9 @@ what is true, why it is true, and how one might discover the argument.
 1. **Anchor the mathematics in reliable sources.** Preserve precise definitions,
    hypotheses, conclusions, and the essential structure of proofs. Keep source
    references accurate.
+   Do not append routine source citations after every definition or theorem;
+   use explicit attributions only when genuinely needed (e.g., distinctive
+   external arguments, nonstandard material, or ambiguous provenance).
 2. **Preserve personal understanding.** Retain useful questions, intuitions,
    alternative arguments, counterexamples, and connections. A question that
    exposes a logical gap may be as valuable as its answer.
