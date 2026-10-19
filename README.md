@@ -12,7 +12,8 @@ browser edits can be exported and imported as JSON backups. In the Cornell
 schedule, check a topic to mark it complete and uncheck it to revisit. Completion
 marks are saved in this browser and included in those backups.
 The adjacent Stanford schedule tab preserves STATS 315a's Winter 2026 topics,
-course dates, and reading links from the saved syllabus.
+course dates, and reading links from the saved syllabus. Its 18 lectures can
+also be marked complete, with marks saved in the browser and roadmap backups.
 The Progress tab shows reviewed milestones from Git history, with direct note
 links, optional recall questions, and subject/month filters. Ideas are grouped
 under Sunday–Saturday week headings, with individual idea cards. It opens on the
@@ -22,7 +23,7 @@ links remain available on GitHub. Refresh its offline history with
 summaries, note locations, recall prompts, and explicit editorial coverage date.
 Refreshing history does not add milestones or advance that review date. Repeated
 commit messages are grouped with every distinct commit retained. Roadmap backups
-contain browser edits, Cornell completion marks, and transitions, while the Git
+contain browser edits, course completion marks, and transitions, while the Git
 snapshot lives in the HTML.
 
 The workflow follows [this planning conversation](https://chatgpt.com/share/6acbb5dd-7030-83ea-b59a-941025ccad73):
