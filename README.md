@@ -71,7 +71,7 @@ VS Code so it sees the new executables.
 
 ```sh
 make topology             # produces topology/build/main.pdf
-make analysis             # produces analysis/build/analysis.pdf
+make analysis             # produces analysis/build/main.pdf
 make putnam               # produces putnam/build/main.pdf
 make number-theory        # produces number-theory/build/main.pdf
 make ai                   # produces ai/build/main.pdf (all AI/ML notes)
@@ -130,10 +130,9 @@ vendored header and put personal additions in `preamble.tex`.
 
 Keep one knowledge base, with concept-based chapters and a standalone PDF per
 major subject. Every subject uses `preamble.tex`; each `main.tex` contains its
-own metadata and includes its chapter sources. Analysis uses a local
-`.latexmkrc` to name its output `build/analysis.pdf`, including when built in
-LaTeX Workshop; existing subjects retain `build/main.pdf`. Generated files
-remain ignored. Add `linear-algebra/` when study begins.
+own metadata and includes its chapter sources. All subjects produce
+`build/main.pdf`, matching LaTeX Workshop's preview and SyncTeX paths.
+Generated files remain ignored. Add `linear-algebra/` when study begins.
 
 Within a subject, use ordinary labels and references. Across subjects, start
 with a readable reference such as “See Topology, Compactness,” adding a short
