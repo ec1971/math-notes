@@ -34,6 +34,13 @@ Mark unresolved mathematics with `\todo{...}` rather than asserting a result.
 Never invent exercise numbers, source attributions, or completed review history.
 Distinguish illustrative content from the owner's demonstrated knowledge.
 
+Keep one knowledge base with separate subject PDFs and concept-based chapters.
+Use broad subject directories (for example, `analysis/`), with shared styling
+in `preamble.tex`. Cross-subject references should name the subject and concept
+in plain text; include short local recaps only when needed. Prefix new analysis
+labels with `ana:` to keep future combined compilation possible. Reuse chapter
+sources if a master PDF is requested later; do not add that build now.
+
 Match Dexter Chua's Analysis I formatting. Preserve the unmodified header in
 `vendor/cam-notes/header.tex`, A4 article defaults, and upstream environments
 (`defi`, `thm`, `prop`, `lemma`, `cor`, `eg`, `remark`). Put personal helpers

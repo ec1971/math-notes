@@ -25,12 +25,14 @@ snapshot lives in the HTML.
 
 The workflow follows [this planning conversation](https://chatgpt.com/share/6acbb5dd-7030-83ea-b59a-941025ccad73):
 LaTeX + VS Code + Git, one document per subject, starting with topology.
-The subjects are topology (Munkres), algebra (Paolo Aluffi's *Algebra: Chapter 0*),
+The subjects are topology (Munkres), analysis (initially Munkres's
+*Analysis on Manifolds*),
 number theory (Ivan Niven, Herbert S. Zuckerman, and Hugh L. Montgomery's
 *An Introduction to the Theory of Numbers*, fifth edition),
 and problem solving (Răzvan Gelca and Titu Andreescu's
 [*Putnam and Beyond*](https://link.springer.com/book/10.1007/978-0-387-68445-1)).
-The algebra document starts with prompts for study. The Putnam document follows
+The analysis document starts with a lightweight Euclidean-spaces outline;
+it does not record completed study. The Putnam document follows
 the book's sections, boxing each problem's heading and statement with separate solution
 and observations blocks. Solutions address the specific question; observations
 capture reusable ideas for future synthesis.
@@ -69,7 +71,7 @@ VS Code so it sees the new executables.
 
 ```sh
 make topology             # produces topology/build/main.pdf
-make algebra              # produces algebra/build/main.pdf
+make analysis             # produces analysis/build/analysis.pdf
 make putnam               # produces putnam/build/main.pdf
 make number-theory        # produces number-theory/build/main.pdf
 make ai                   # produces ai/build/main.pdf (all AI/ML notes)
@@ -89,7 +91,8 @@ vendor/cam-notes/header.tex  Dexter Chua's unchanged formatting and notation
 topology/main.tex           Subject entry point and contents
 topology/chapters/           Coherent mathematical exposition
 topology/scratch.md          Capture queue and review log
-algebra/                    Algebra: Chapter 0 notes, chapters, and scratch.md
+analysis/                   Analysis notes, initially Analysis on Manifolds
+algebra/                    Unused starter prompts; no mathematical notes yet
 number-theory/              Niven--Zuckerman--Montgomery notes and scratch.md
 putnam/                     Putnam and Beyond notes, chapters, and scratch.md
 ai/                         One AI/ML reference, organized by concept across sources
@@ -105,9 +108,9 @@ Detailed exercise solutions can live in a subject's
 ## Add a subject or chapter
 
 ```sh
-cp -R templates/subject analysis
-# Set the title in analysis/main.tex and replace its starter chapter.
-make analysis
+cp -R templates/subject new-subject
+# Set the title in new-subject/main.tex and replace its starter chapter.
+make new-subject
 
 cp templates/chapter.tex topology/chapters/12-next-topic.tex
 # Set the title and add \input{chapters/12-next-topic} to topology/main.tex.
@@ -123,3 +126,18 @@ its input paths work both in the template directory and in a new subject folder.
 Use Dexter's environment names (`defi`, `thm`, `prop`, `lemma`, `cor`, `eg`,
 `remark`); the VS Code snippets insert these automatically. Preserve the
 vendored header and put personal additions in `preamble.tex`.
+
+## Modular subjects and cross-references
+
+Keep one knowledge base, with concept-based chapters and a standalone PDF per
+major subject. Every subject uses `preamble.tex`; each `main.tex` contains its
+own metadata and includes its chapter sources. Analysis uses a local
+`.latexmkrc` to name its output `build/analysis.pdf`, including when built in
+LaTeX Workshop; existing subjects retain `build/main.pdf`. Generated files
+remain ignored. Add `linear-algebra/` when study begins.
+
+Within a subject, use ordinary labels and references. Across subjects, start
+with a readable reference such as “See Topology, Compactness,” adding a short
+recap when helpful. New analysis labels use the `ana:` prefix. External-label
+imports and an optional master PDF can wait until needed; a master should reuse
+the same chapter files rather than duplicate mathematical content.
