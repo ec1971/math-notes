@@ -92,7 +92,6 @@ topology/main.tex           Subject entry point and contents
 topology/chapters/           Coherent mathematical exposition
 topology/scratch.md          Capture queue and review log
 analysis/                   Analysis notes, initially Analysis on Manifolds
-algebra/                    Unused starter prompts; no mathematical notes yet
 number-theory/              Niven--Zuckerman--Montgomery notes and scratch.md
 putnam/                     Putnam and Beyond notes, chapters, and scratch.md
 ai/                         One AI/ML reference, organized by concept across sources
