@@ -452,63 +452,172 @@ observations; $\widetilde{\mathbf x}_i^{\mathsf T}
 Here $X$ denotes the design matrix, not a single input.
 
 \begin{eg}[Shapes in a complete regression example]
-Suppose there are $N=3$ observations, each with $p=2$
-features and one scalar output:
+Consider the following illustrative dataset, with $N=4$
+observations, $p=2$ features per observation, and one scalar
+output per observation:
 \[
 \begin{array}{c|cc|c}
  i & x_{i1} & x_{i2} & y_i\\ \hline
  1 & 1 & 2 & 6\\
  2 & 2 & 0 & 5\\
- 3 & 0 & 1 & 4
+ 3 & 0 & 1 & 4\\
+ 4 & 1 & 1 & 3
 \end{array}
 \]
-For instance, the first input is the $2\times1$ vector
-$\mathbf x_1=(1,2)^{\mathsf T}$, and its observed output
-$y_1=6$ is a scalar. After adjoining a leading $1$,
-$\widetilde{\mathbf x}_1=(1,1,2)^{\mathsf T}$
-has shape $3\times1$. For the full dataset,
+The features describe an input; the output is the value to
+predict. These numbers are chosen to illustrate the notation,
+not measurements from an experiment.
+
+\medskip\noindent\textbf{1. One observation becomes one row.}
+The first input and its augmented version are column vectors:
 \[
-\underbrace{X}_{3\times3}
-=\begin{pmatrix}
- 1&1&2\\
- 1&2&0\\
- 1&0&1
+ \underbrace{\mathbf x_1}_{2\times1}
+ =\begin{pmatrix}1\\2\end{pmatrix},
+ \qquad
+ \underbrace{\widetilde{\mathbf x}_1}_{3\times1}
+ =\begin{pmatrix}1\\1\\2\end{pmatrix}.
+\]
+The added leading $1$ multiplies the intercept. Transposing
+this augmented vector gives the first \emph{row} of $X$:
+$\widetilde{\mathbf x}_1^{\mathsf T}=(1,1,2)$.
+Stacking the four rows gives
+\[
+ \underbrace{X}_{4\times3}
+ =\begin{pmatrix}
+  1&1&2\\
+  1&2&0\\
+  1&0&1\\
+  1&1&1
  \end{pmatrix},
-\qquad
-\underbrace{\mathbf y}_{3\times1}
-=\begin{pmatrix}6\\5\\4\end{pmatrix}.
+ \qquad
+ \underbrace{\mathbf y}_{4\times1}
+ =\begin{pmatrix}6\\5\\4\\3\end{pmatrix}.
 \]
-The first column of $X$ consists of ones for the
-intercept; the other columns hold the two features.
-Take, for illustration, the \emph{candidate}
-coefficient vector
+The columns of $X$ contain, respectively, the intercept
+feature, the first feature, and the second feature.
+Adding an observation adds a \emph{row}; adding a feature
+adds a \emph{column}. There is no requirement that $X$ be square.
+
+\medskip\noindent\textbf{2. Fix coefficients and make predictions.}
+Take the candidate coefficient vector
 \[
-\underbrace{\boldsymbol\beta}_{3\times1}
-=\begin{pmatrix}1\\2\\1\end{pmatrix}
-\quad
-(\beta_0=1,\ \beta_1=2,\ \beta_2=1).
+ \underbrace{\boldsymbol\beta}_{3\times1}
+ =\begin{pmatrix}1\\2\\1\end{pmatrix},
+ \qquad
+ \widehat y(\mathbf x)=1+2x_1+x_2.
 \]
-For the first observation, the predicted output is
-the scalar
-$\widetilde{\mathbf x}_1^{\mathsf T}
-\boldsymbol\beta=1+2+2=5$.
-All three predictions are obtained simultaneously:
+The three entries are $\beta_0=1$ (intercept), $\beta_1=2$,
+and $\beta_2=1$. For one observation, a row times the
+coefficient column gives a scalar:
 \[
-\underbrace{X\boldsymbol\beta}_{3\times1}
-=\begin{pmatrix}5\\5\\2\end{pmatrix},
-\qquad
-\underbrace{\mathbf y-X\boldsymbol\beta}_{3\times1}
-=\begin{pmatrix}1\\0\\2\end{pmatrix}.
+ \underbrace{\widetilde{\mathbf x}_1^{\mathsf T}}_{1\times3}
+ \underbrace{\boldsymbol\beta}_{3\times1}
+ =1\cdot1+1\cdot2+2\cdot1=5.
 \]
-Thus the residual sum of squares is the \emph{scalar}
-$\operatorname{RSS}(\boldsymbol\beta)
-=1^2+0^2+2^2=5$.
-These coefficients are only an example, not
-necessarily the least-squares minimizer.
-For a new input $\mathbf x_0=(3,1)^{\mathsf T}$,
-the same coefficients predict the scalar
-$\widetilde{\mathbf x}_0^{\mathsf T}
-\boldsymbol\beta=1+2(3)+1=8$.
+For all observations, the same multiplication is performed
+once per row:
+\[
+ \underbrace{X}_{4\times3}
+ \underbrace{\boldsymbol\beta}_{3\times1}
+ =\underbrace{\widehat{\mathbf y}}_{4\times1}
+ =\begin{pmatrix}
+  1+2(1)+2\\
+  1+2(2)+0\\
+  1+2(0)+1\\
+  1+2(1)+1
+ \end{pmatrix}
+ =\begin{pmatrix}5\\5\\2\\4\end{pmatrix}.
+\]
+The vector $\mathbf y$ contains \emph{observed} outputs;
+$\widehat{\mathbf y}=X\boldsymbol\beta$ contains
+\emph{predicted} outputs. They have the same shape, so they
+can be compared entry by entry.
+
+\medskip\noindent\textbf{3. Turn prediction errors into one loss.}
+The residual vector is
+\[
+ \underbrace{\mathbf r}_{4\times1}
+ =\mathbf y-X\boldsymbol\beta
+ =\begin{pmatrix}6-5\\5-5\\4-2\\3-4\end{pmatrix}
+ =\begin{pmatrix}1\\0\\2\\-1\end{pmatrix}.
+\]
+A positive residual means underprediction; a negative one
+means overprediction. In particular, the fourth prediction
+is one unit too high. The signed errors could cancel,
+but squared errors cannot:
+\[
+ \underbrace{\operatorname{RSS}(\boldsymbol\beta)}_{\text{scalar}}
+ =\underbrace{\mathbf r^{\mathsf T}}_{1\times4}
+  \underbrace{\mathbf r}_{4\times1}
+ =1^2+0^2+2^2+(-1)^2=6,
+ \qquad
+ L(\boldsymbol\beta)=\frac{6}{4}=1.5.
+\]
+Thus four scalar residuals yield one scalar RSS (or one
+scalar mean squared error).
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.43cm]
+ \definecolor{observedBlue}{HTML}{47799A}
+ \definecolor{predictedCoral}{HTML}{BD6A59}
+ \draw[->,black!45] (-.5,0)--(3.65,0)
+     node[right,font=\small] {observation $i$};
+ \draw[->,black!45] (-.5,0)--(-.5,7)
+     node[above,font=\small] {output};
+ \foreach \v in {2,4,6}{
+  \draw[black!30] (-.55,\v)--(-.45,\v);
+  \node[left,font=\scriptsize,black!65] at (-.55,\v) {$\v$};
+ }
+ \foreach \x/\i/\obs/\pred/\res in {0/1/6/5/1,1/2/5/5/0,2/3/4/2/2,3/4/3/4/-1}{
+  \node[below,font=\small] at (\x,0) {$\i$};
+  \draw[dashed,black!50] (\x,\pred)--(\x,\obs);
+  \draw[predictedCoral,fill=white,line width=1pt]
+      (\x,\pred) circle[x radius=.075,y radius=.19];
+  \fill[observedBlue] (\x,\obs) circle[x radius=.04,y radius=.10];
+  \node[right,font=\scriptsize,black!65] at (\x+.1,{(\obs+\pred)/2})
+      {$r_{\i}=\res$};
+ }
+ \fill[observedBlue] (4.6,6) circle[x radius=.04,y radius=.10];
+ \node[right,font=\small] at (4.8,6) {observed $y_i$};
+ \draw[predictedCoral,fill=white,line width=1pt]
+     (4.6,4.8) circle[x radius=.075,y radius=.19];
+ \node[right,font=\small] at (4.8,4.8) {predicted $\widehat y_i$};
+\end{tikzpicture}
+
+{\small Vertical gaps are residuals. The horizontal axis indexes
+observations; it is not either input feature.}
+\end{center}
+
+\medskip\noindent\textbf{4. Fitting changes coefficients, not the data.}
+The chosen $\boldsymbol\beta$ is a candidate, not a fitted
+least-squares solution. For comparison, change only the
+intercept to $1.5$:
+\[
+ \boldsymbol\beta^{\mathrm{new}}
+ =\begin{pmatrix}1.5\\2\\1\end{pmatrix},
+ \qquad
+ \mathbf y-X\boldsymbol\beta^{\mathrm{new}}
+ =\begin{pmatrix}.5\\-.5\\1.5\\-1.5\end{pmatrix}.
+\]
+Its RSS is $.25+.25+2.25+2.25=5$, smaller than $6$.
+Some individual predictions became worse, but the
+\emph{total} squared error decreased. This comparison
+illustrates the objective; it does not establish that the
+new coefficients minimize RSS over all three parameters.
+
+\medskip\noindent\textbf{5. Predict a new input without its output.}
+Using the \emph{original candidate} coefficients, a new
+input $\mathbf x_0=(3,1)^{\mathsf T}$ is augmented to
+$\widetilde{\mathbf x}_0=(1,3,1)^{\mathsf T}$ and gives
+\[
+ \underbrace{\widetilde{\mathbf x}_0^{\mathsf T}}_{1\times3}
+ \underbrace{\boldsymbol\beta}_{3\times1}
+ =1+2(3)+1=8.
+\]
+No observed $y_0$ is needed to make this prediction.
+If $y_0$ later becomes available, it can be used to evaluate
+the prediction error. A new input need not be added to the
+training matrix or trigger a refit merely to obtain its prediction.
 \end{eg}
 
 \paragraph*{Least-squares objective.}
