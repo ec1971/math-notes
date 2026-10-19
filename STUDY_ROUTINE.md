@@ -12,7 +12,17 @@ own sake and to build the rigorous foundation needed for increasingly advanced
 AI work. Systematic study here also addresses known gaps in mathematical
 knowledge; it is not dictated by the topic of today's AI lesson.
 
-Examples: real analysis, linear algebra, topology, abstract algebra.
+**Current two-session arrangement (began October 19, 2026):**
+- **Session 1: Munkres, *Topology* (about 45–60 minutes).** Continue the
+  remaining topology material at a comfortable pace, currently near the end
+  of the planned topics.
+- **Session 2: Munkres, *Analysis on Manifolds* (about 45–60 minutes).**
+  Start advanced analysis alongside the final topology material. This is
+  now an active subject, not merely a future plan.
+
+This is an intentional overlap between subjects, not a requirement to finish
+all of topology before beginning analysis. Advanced linear algebra remains
+in the future subject queue. Session lengths are approximate, not quotas.
 Read carefully, work through proofs and exercises, and build concise personal
 notes when an insight is worth keeping.
 
@@ -65,8 +75,8 @@ special milestone.
 ## Direction without deadlines
 
 Open [LEARNING_ROADMAP.html](LEARNING_ROADMAP.html) in your browser for a small pure-math
-subject queue (currently Munkres compactness, then advanced analysis and
-linear algebra) and a flexible AI capability roadmap guided by Cornell CS 4780.
+subject queue (currently topology **and** *Analysis on Manifolds* in parallel;
+advanced linear algebra remains queued) and a flexible AI capability roadmap guided by Cornell CS 4780.
 Revisit it occasionally rather than auditing progress each morning.
 Avoid percentages, artificial completion dates, and rushing to clear a queue.
 
@@ -88,7 +98,8 @@ Use the check-in to calibrate the routine rather than rigidly enforce it.
 
 Useful rotating prompts:
 - What from yesterday was interesting, surprising, or difficult?
-- What's worth focusing on in the two protected math sessions today?
+- Did topology or *Analysis on Manifolds* raise a particularly interesting
+  question or connection worth continuing in one of the two morning sessions?
 - Which Cornell CS 4780 idea, exercise, or experiment is worth exploring next?
 - Did the balance of theory, coding, and recovery serve actual understanding?
 - Is any small adjustment needed? (Keep the pure-math sessions protected.)
