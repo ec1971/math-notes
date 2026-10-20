@@ -622,17 +622,17 @@ pp.~23--24 and Figure 2.1; Kevin P. Murphy,
 \emph{Probabilistic Machine Learning: An Introduction},
 p.~34 (online version, April 18, 2025).}
 
-Uncertainty in a prediction can arise for two different reasons:
-we may not know the predictive relationship well enough, or
-the outcome may remain unpredictable even if we know that
-relationship perfectly. These are \emph{epistemic} and
-\emph{aleatoric} uncertainty, respectively.
+When a prediction is uncertain, we should ask what we do
+not know. Are we unsure about the relationship between
+inputs and outcomes, or does the outcome remain unpredictable
+even if we know that relationship? The first is \emph{epistemic}
+uncertainty; the second is \emph{aleatoric} uncertainty.
 
 \begin{defi}[Epistemic uncertainty (model uncertainty)]
-Uncertainty arising from incomplete knowledge of the
-data-generating relationship or its parameters. It can
-often be reduced by collecting more relevant data or
-improving the model.
+Epistemic uncertainty arises because our knowledge of the
+data-generating process or its parameters is incomplete.
+It reflects what we have yet to learn, and can often be
+reduced with more informative data or a better model.
 \end{defi}
 
 \begin{eg}[Limited training data]
@@ -643,38 +643,37 @@ Additional representative examples may help.
 \end{eg}
 
 \begin{defi}[Aleatoric uncertainty (data uncertainty)]
-Variability in the outcome that remains \emph{even if
-the true conditional distribution given the available
-inputs is known}. Unlike uncertainty about that
-distribution, this residual randomness cannot be
-eliminated merely by collecting more observations
-of the same variables.
+Aleatoric uncertainty is the uncertainty about an outcome
+that remains even when its true probability distribution,
+conditional on the available inputs, is known. More
+observations may help us estimate that distribution,
+but they cannot eliminate the variability it describes.
 \end{defi}
 
-\begin{eg}[A fair coin: knowing the probability is not
-knowing the outcome]
+\begin{eg}[A fair coin]
 Suppose we know with certainty that a coin is fair:
 \[
  P(Y=H)=P(Y=T)=\tfrac12.
 \]
-There is no uncertainty about the coin's bias (no
-epistemic uncertainty concerning this parameter).
-Nevertheless, we cannot predict the outcome of the
-next toss with certainty: its randomness is aleatoric.
-If the bias were \emph{unknown} and estimated from
-only a few tosses, uncertainty about that bias would
-instead be epistemic. More tosses could reduce
-uncertainty about the bias without removing the
-randomness of the next toss.
+We know the probabilities exactly, yet cannot predict
+the next toss with certainty. This is aleatoric
+uncertainty. If instead the coin's bias were unknown,
+we would also have epistemic uncertainty about that
+parameter. More tosses could help us learn the bias,
+but knowing it perfectly would still not determine
+the next outcome.
 \end{eg}
 
-\begin{remark}[What additional data can and cannot do]
-More data can help us learn a probability distribution
-more accurately; it does not make an inherently random
-draw from that distribution deterministic. Thus
-\emph{knowing the probability of an outcome} and
-\emph{knowing which outcome will occur} are different.
-\end{remark}
+The essential distinction is between \emph{not knowing
+the probabilities} and \emph{not knowing which outcome
+will occur even when the probabilities are known}.
+Both kinds of uncertainty may be present at once.
+
+\paragraph*{Uncertainty depends on the available inputs.}
+The uncertainty remaining after observing one set of
+features may be reduced by observing additional relevant
+features. This differs from collecting more examples
+with the same limited features.
 
 \begin{eg}[Incomplete observations]
 An image alone may not distinguish benign from malignant
@@ -705,15 +704,17 @@ $X_2$ across observations, leaving a simple sine
 relationship with only the added noise.
 \end{eg}
 
-\begin{remark}[Irreducible relative to which inputs?]
-Aleatoric uncertainty is relative to the information
-available at prediction time, not necessarily intrinsic
-randomness in the underlying process. A perfect model
-of $p(y\mid x_1)$ need not predict each $y$ exactly.
-If $X_2$ can be measured, adding it to the inputs may
-reduce the residual uncertainty; if it was already
-available but omitted from the model, that omission
-is a remediable modeling choice.
+\begin{remark}[What is irreducible?]
+Aleatoric uncertainty is irreducible \emph{relative to
+the information used for prediction}; it need not be
+intrinsic randomness in the underlying process. Even
+a perfect model of $p(y\mid x_1)$ cannot always predict
+each outcome exactly. Measuring $X_2$ may reduce the
+remaining uncertainty, while omitting an already
+available feature is a remediable modeling choice.
+This is also why the Bayes optimal classifier can still
+make mistakes: knowing the true conditional probabilities
+does not make an individual label certain.
 \end{remark}
 
 \todo{Revisit the distinction between unobserved variables,
