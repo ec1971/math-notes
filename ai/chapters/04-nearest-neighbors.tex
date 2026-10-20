@@ -100,73 +100,76 @@ a tie-breaking rule makes the classifier well-defined.
 \subsection{Bayes Optimal Classification}
 \label{subsec:bayes-optimal-classification}
 
-The ideal benchmark for classification assumes that the
-true conditional class probabilities are known. Let
-$X$ be a random input vector, $Y$ a class label taking
-values in a finite set $\mathcal Y$, and $\mathbf x$
-a fixed observed input. Under ordinary $0$--$1$ loss
-(one unit for a wrong label, zero for a correct one),
-the \emph{Bayes optimal classifier} is
-\[
- \boxed{h_{\mathrm{opt}}(\mathbf x)
- \in\underset{c\in\mathcal Y}{\arg\max}\,
-       P(Y=c\mid X=\mathbf x).}
-\]
-The symbol $c$ ranges over candidate labels, while
-$Y$ is the random label. The $\max$ gives the largest
-probability; $\arg\max$ gives the \emph{label} attaining
-it. A tie-breaking rule makes the classifier
-single-valued. The notation $g^*$ is also commonly
-used for the same optimal decision rule.
-
-\begin{eg}[Spam classification]
-Let $\mathcal Y=\{+1,-1\}$, where $+1$ denotes spam.
-If, for an email with features $\mathbf x$,
+\paragraph*{Intuition: choose the most likely label.}
+Suppose an email is either spam ($Y=+1$) or not
+spam ($Y=-1$). For an email with input features
+$\mathbf x$, imagine we know the true probabilities
 \[
  P(Y=+1\mid X=\mathbf x)=0.8,\qquad
- P(Y=-1\mid X=\mathbf x)=0.2,
+ P(Y=-1\mid X=\mathbf x)=0.2.
 \]
-then $h_{\mathrm{opt}}(\mathbf x)=+1$.
-The largest conditional probability is $0.8$,
-but the predicted \emph{label} is $+1$.
-\end{eg}
+We should predict spam, because it is more likely
+given this email. The \emph{Bayes optimal classifier}
+formalizes this intuitive choice.
 
-\paragraph*{Why is this rule optimal?}
-Fix an input $\mathbf x$ and suppose we predict
-a candidate class $c$. Its conditional error
-probability is
+\paragraph*{Formalization.}
+Let $X$ be a random input vector, $Y$ a random class
+label in a finite set $\mathcal Y$, and $\mathbf x$
+a particular input. The ideal classifier is
+\[
+ \boxed{h_{\mathrm{opt}}(\mathbf x)
+ \in\underset{y\in\mathcal Y}{\arg\max}
+ P(Y=y\mid X=\mathbf x).}
+\]
+Here $h_{\mathrm{opt}}$ (also written $g^*$) is a
+function, while $h_{\mathrm{opt}}(\mathbf x)$ is
+its predicted label. Uppercase $Y$ is the random
+label; lowercase $y$ is a candidate label over
+which we optimize. Similarly, $X$ is random and
+$\mathbf x$ is fixed.
+
+For fixed $\mathbf x$, regard
+$f(y)=P(Y=y\mid X=\mathbf x)$ as a function
+of the candidate label $y$. The operation
+$\max$ returns the largest \emph{probability};
+$\arg\max$ returns the \emph{label} that
+achieves it. In our example,
+\[
+ \max_{y\in\{-1,+1\}}f(y)=0.8,
+ \qquad
+ \underset{y\in\{-1,+1\}}{\arg\max}f(y)=\{+1\}.
+\]
+Hence $h_{\mathrm{opt}}(\mathbf x)=+1$.
+If several labels attain the maximum,
+a tie-breaking rule selects one.
+
+\paragraph*{Why is this optimal?}
+Fix $\mathbf x$ and suppose we predict class $c$.
+Our prediction is wrong exactly when $Y\ne c$.
+Consequently,
 \[
  \begin{aligned}
- P(\text{error}\mid X=\mathbf x,\text{ predict }c)
+ P(\text{wrong}\mid X=\mathbf x,\text{ predict }c)
  &=P(Y\ne c\mid X=\mathbf x)\\
  &=1-P(Y=c\mid X=\mathbf x).
  \end{aligned}
 \]
-Thus minimizing the probability of a mistake is
-equivalent to maximizing the probability of the
-chosen class. The smallest possible conditional
-error is
-\[
- 1-\max_{c\in\mathcal Y}P(Y=c\mid X=\mathbf x),
-\]
-and averaging over inputs gives the \emph{Bayes
-error rate}
-\[
- R^*=\mathbb E_X\!\left[
-   1-\max_{c\in\mathcal Y}P(Y=c\mid X)
- \right].
-\]
-Even the optimal rule can err when class
-distributions overlap: in the spam example,
-its conditional error probability is $0.2$.
+To minimize this error probability, we must
+maximize $P(Y=c\mid X=\mathbf x)$: precisely
+the Bayes rule. For the email, predicting
+spam has error probability $0.2$, versus
+$0.8$ if we predict not spam. The rule is
+optimal for equal-cost classification errors,
+but even its best prediction can be wrong.
 
-This is an ideal \emph{decision rule}, not a
-learning algorithm: in practice the conditional
-probabilities are unknown and must be learned or
-approximated from data. The Bayes error is the
-benchmark for classification error under $0$--$1$
-loss, not a promise that any fitted classifier
-will attain it.
+\paragraph*{An ideal rule, not a learning algorithm.}
+The crucial assumption is knowledge of
+$P(Y=y\mid X=\mathbf x)$. In practice these
+probabilities are unknown; learning methods
+use training data to approximate a good
+decision rule. The Bayes classifier is a
+theoretical benchmark, not a method that
+estimates the probabilities for us.
 
 \subsection{Choosing a Distance Metric}
 \label{subsec:knn-distance-metric}
