@@ -97,6 +97,77 @@ and equal vote counts can leave several winning labels;
 a tie-breaking rule makes the classifier well-defined.
 \end{remark}
 
+\subsection{Bayes Optimal Classification}
+\label{subsec:bayes-optimal-classification}
+
+The ideal benchmark for classification assumes that the
+true conditional class probabilities are known. Let
+$X$ be a random input vector, $Y$ a class label taking
+values in a finite set $\mathcal Y$, and $\mathbf x$
+a fixed observed input. Under ordinary $0$--$1$ loss
+(one unit for a wrong label, zero for a correct one),
+the \emph{Bayes optimal classifier} is
+\[
+ \boxed{h_{\mathrm{opt}}(\mathbf x)
+ \in\underset{c\in\mathcal Y}{\arg\max}\,
+       P(Y=c\mid X=\mathbf x).}
+\]
+The symbol $c$ ranges over candidate labels, while
+$Y$ is the random label. The $\max$ gives the largest
+probability; $\arg\max$ gives the \emph{label} attaining
+it. A tie-breaking rule makes the classifier
+single-valued. The notation $g^*$ is also commonly
+used for the same optimal decision rule.
+
+\begin{eg}[Spam classification]
+Let $\mathcal Y=\{+1,-1\}$, where $+1$ denotes spam.
+If, for an email with features $\mathbf x$,
+\[
+ P(Y=+1\mid X=\mathbf x)=0.8,\qquad
+ P(Y=-1\mid X=\mathbf x)=0.2,
+\]
+then $h_{\mathrm{opt}}(\mathbf x)=+1$.
+The largest conditional probability is $0.8$,
+but the predicted \emph{label} is $+1$.
+\end{eg}
+
+\paragraph*{Why is this rule optimal?}
+Fix an input $\mathbf x$ and suppose we predict
+a candidate class $c$. Its conditional error
+probability is
+\[
+ \begin{aligned}
+ P(\text{error}\mid X=\mathbf x,\text{ predict }c)
+ &=P(Y\ne c\mid X=\mathbf x)\\
+ &=1-P(Y=c\mid X=\mathbf x).
+ \end{aligned}
+\]
+Thus minimizing the probability of a mistake is
+equivalent to maximizing the probability of the
+chosen class. The smallest possible conditional
+error is
+\[
+ 1-\max_{c\in\mathcal Y}P(Y=c\mid X=\mathbf x),
+\]
+and averaging over inputs gives the \emph{Bayes
+error rate}
+\[
+ R^*=\mathbb E_X\!\left[
+   1-\max_{c\in\mathcal Y}P(Y=c\mid X)
+ \right].
+\]
+Even the optimal rule can err when class
+distributions overlap: in the spam example,
+its conditional error probability is $0.2$.
+
+This is an ideal \emph{decision rule}, not a
+learning algorithm: in practice the conditional
+probabilities are unknown and must be learned or
+approximated from data. The Bayes error is the
+benchmark for classification error under $0$--$1$
+loss, not a promise that any fitted classifier
+will attain it.
+
 \subsection{Choosing a Distance Metric}
 \label{subsec:knn-distance-metric}
 \source{Cornell CS 4780, Spring 2023, \emph{k-nearest neighbors},
