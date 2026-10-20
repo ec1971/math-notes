@@ -448,5 +448,142 @@ Munkres's tube argument in Theorem~26.7 is
 designed to keep track of the original cover.
 \end{remark}
 
-\todo{Continue Section 26 with the remaining results
-after studying them.}
+\begin{lemma}[The tube lemma, Munkres 26.8]\label{lem:compact-tube}
+Let $X\times Y$ have the product topology, with $Y$
+compact. If an open set $N\subseteq X\times Y$
+contains the slice $\{x_0\}\times Y$, then there
+is an open neighborhood $W$ of $x_0$ in $X$ such
+that
+\[
+    \{x_0\}\times Y\subseteq W\times Y\subseteq N.
+\]
+\end{lemma}
+
+\begin{proof}
+For each $y\in Y$, choose a basic open rectangle
+\[
+    (x_0,y)\in U_y\times V_y\subseteq N.
+\]
+The $V_y$ cover $Y$, so compactness provides
+$V_{y_1},\ldots,V_{y_n}$ covering $Y$. Set
+\[
+    W=U_{y_1}\cap\cdots\cap U_{y_n}.
+\]
+This is an open neighborhood of $x_0$.
+For any $(x,y)\in W\times Y$, some $i$ has
+$y\in V_{y_i}$, while $x\in W\subseteq U_{y_i}$.
+Thus $(x,y)\in U_{y_i}\times V_{y_i}\subseteq N$.
+(The case $Y=\varnothing$ is immediate.)
+\end{proof}
+\source{Munkres, \emph{Topology}, Section 26,
+Lemma 26.8 (proved in Theorem 26.7, Step 1).}
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.75cm]
+    \definecolor{tubeblue}{HTML}{47799A}
+    \definecolor{tubecoral}{HTML}{BD6A59}
+    % A schematic irregular open neighbourhood N of the full slice.
+    \filldraw[fill=tubecoral!9,draw=tubecoral!75,
+              line width=.8pt,rounded corners=10pt]
+        (-1.22,-.20)--(1.23,-.20)--(1.05,1.05)
+        --(1.35,2.1)--(.95,3.28)--(-1.15,3.28)
+        --(-1.35,2.36)--(-1.02,1.18)--cycle;
+    % Three basic rectangles covering the central slice.
+    \draw[tubecoral!70,densely dashed]
+        (-.85,-.12) rectangle (.77,1.45);
+    \draw[tubecoral!70,densely dashed]
+        (-.62,.96) rectangle (1.0,2.34);
+    \draw[tubecoral!70,densely dashed]
+        (-.76,1.92) rectangle (.73,3.20);
+    % Their common x-neighbourhood extends to a full tube.
+    \fill[tubeblue!22] (-.62,0) rectangle (.73,3.07);
+    \draw[tubeblue!80,thick,dashed]
+        (-.62,0) rectangle (.73,3.07);
+    \draw[tubeblue!90,thick] (0,0)--(0,3.07);
+    \draw[->,black!60] (-2,0)--(2.65,0)
+        node[right] {$X$};
+    \draw[->,black!60] (-1.95,0)--(-1.95,3.48)
+        node[above] {$Y$};
+    \node[above] at (0,3.32) {$\{x_0\}\times Y$};
+    \node[below] at (0,-.08) {$x_0$};
+    \node[below,tubeblue!80!black] at (0,-.58) {$W$};
+    \node[right,tubecoral!85!black] at (1.4,2.64) {$N$};
+    \node[right,tubeblue!85!black] at (.81,.55) {$W\times Y$};
+\end{tikzpicture}
+
+{\small\emph{Schematic: finitely many product rectangles
+inside $N$ cover the slice; intersecting their
+horizontal neighborhoods yields the full tube.}}
+\end{center}
+
+\begin{remark}[What compactness accomplishes]
+Openness gives a horizontal neighborhood $U_y$
+for \emph{each} $y$; compactness lets us replace
+these infinitely many local requirements by
+finitely many, so their intersection $W$ remains
+open. In quantifiers, $\forall y\,\exists U_y$
+becomes $\exists W\,\forall y$.
+This is the same finite-intersection mechanism
+as the point--compact-set separation argument
+in Theorem~26.3.
+\end{remark}
+
+\begin{thm}[Finite products of compact spaces, Munkres 26.7]
+A product of finitely many compact spaces is compact.
+\end{thm}
+
+\begin{proof}
+It suffices to prove the case of two compact
+spaces $X,Y$; the general case follows by induction.
+Let $\mathcal A$ be an \emph{arbitrary} open cover
+of $X\times Y$.
+
+\textbf{Compactness of $Y$: finitely cover a slice.}
+For any $x\in X$, the slice
+$S_x=\{x\}\times Y$ is compact: it is the image
+of $Y$ under the continuous map
+\[
+    e_x:Y\to X\times Y,\qquad y\mapsto(x,y),
+\]
+whose coordinate maps are constant and identity.
+Indeed, $e_x$ is a homeomorphism onto $S_x$,
+with inverse the restricted projection
+$\pi_Y|_{S_x}$; no compactness of $X\times Y$
+is being assumed.
+
+Consequently, finitely many members
+$A_{x,1},\ldots,A_{x,m_x}$ of $\mathcal A$ cover
+$S_x$. Their union $N_x$ is open and contains
+the slice. By the tube lemma, some open
+neighborhood $W_x$ of $x$ satisfies
+\[
+    W_x\times Y\subseteq N_x
+       =A_{x,1}\cup\cdots\cup A_{x,m_x}.
+\]
+
+\textbf{Compactness of $X$: finitely cover by tubes.}
+The neighborhoods $W_x$ cover $X$, so finitely
+many $W_{x_1},\ldots,W_{x_k}$ cover $X$.
+Their tubes cover the product:
+\[
+    X\times Y
+       =\bigcup_{i=1}^{k}(W_{x_i}\times Y).
+\]
+Each tube is covered by finitely many
+\emph{members of the original cover} $\mathcal A$.
+The union of these finitely many finite collections
+is a finite subcover of $X\times Y$.
+\end{proof}
+\source{Munkres, \emph{Topology}, Section 26, Theorem 26.7.}
+
+\begin{remark}[Two applications of compactness]
+First compactness of $Y$ turns local rectangles
+around the vertical slice into a \emph{tube}.
+Then compactness of $X$ selects finitely many
+such tubes. Unlike merely constructing a finite
+rectangular cover, this argument extracts a finite
+\emph{subcover of the given arbitrary cover}.
+\end{remark}
+
+\todo{Continue Section 26 with Example 7 and subsequent
+results after studying them.}
