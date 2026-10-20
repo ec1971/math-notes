@@ -317,3 +317,96 @@ error comes from copying one random
 neighbor's label instead of choosing the
 most probable label.
 \end{remark}
+
+\subsection{The Curse of Dimensionality}
+\label{subsec:knn-curse-dimensionality}
+\source{Cornell CS 4780, \emph{k-nearest neighbors / Curse of
+Dimensionality}, lecture material; Hastie, Tibshirani, and
+Friedman, \emph{The Elements of Statistical Learning},
+Section 2.5.}
+
+\paragraph*{Why local learning becomes difficult.}
+The $k$-NN rule assumes that nearby inputs tend to have
+similar labels. In high dimensions, however, data become
+sparse: finding even a few neighbors may require searching
+a large region, whose points are not necessarily similar
+to the test input.
+
+\paragraph*{A neighborhood-volume calculation.}
+Suppose $n$ training inputs are sampled independently and
+uniformly from $[0,1]^d$. A fixed subcube of side length
+$\ell$ has volume $\ell^d$, so any one observation falls
+inside it with probability $\ell^d$. The expected number
+of observations inside is therefore $n\ell^d$. To collect
+roughly $k$ observations, we set
+\[
+n\ell^d\approx k,
+\qquad
+\boxed{\ell\approx(k/n)^{1/d}}.
+\]
+This is a volume-scale approximation, not an exact
+formula for the random smallest neighborhood around a
+test point; boundaries and neighborhood geometry matter.
+
+For $n=1000$ and $k=10$, the desired volume fraction is
+$k/n=0.01$, but the side length increases sharply with
+dimension:
+\[
+\begin{array}{c|cccc}
+d&2&10&100&1000\\ \hline
+\ell\text{ (approximately)}&0.100&0.631&0.955&0.995
+\end{array}
+\]
+In $100$ dimensions, a subcube occupying only $1\%$
+of the volume spans about $95.5\%$ of each coordinate's
+range. Thus a small volume fraction need not imply
+a small extent along individual coordinates.
+
+\paragraph*{An equivalent view: exponentially many cells.}
+Partition each coordinate into $m$ intervals. The unit
+cube then contains $m^d$ cells, with an expected
+$n/m^d$ uniformly sampled observations per cell.
+As $d$ increases with $n$ fixed, local counts fall
+exponentially. This is the same statistical sparsity
+seen in the neighborhood-volume calculation.
+
+\paragraph*{Observed and intrinsic dimensionality.}
+The ambient dimension counts the coordinates in the
+representation; the intrinsic dimension describes
+how many independent degrees of freedom are needed
+to capture the data's underlying variation. Features
+may be redundant or correlated, or depend on a
+smaller number of latent factors (for example,
+several weather-related measurements affected by
+temperature).
+
+A $20\times20$ handwritten-digit image has $400$
+pixel coordinates, but most arbitrary configurations
+of these pixels are not recognizable digits. Plausible
+digits vary in more structured ways, including stroke
+shape, position, slant, and thickness. This motivates
+the hypothesis that the observations concentrate
+near a lower-dimensional manifold. Such structure
+is a hypothesis about the distribution, not something
+guaranteed by the number of pixels.
+
+\paragraph*{Why dimensionality reduction may help.}
+If data concentrate near a lower-dimensional structure,
+a representation capturing that structure may make
+local neighborhoods more informative and reduce the
+effective sparsity faced by a learning algorithm.
+The goal is not merely to discard coordinates, but
+to preserve distinctions relevant to prediction.
+Intrinsic variation and predictive relevance need
+not coincide: a feature may vary considerably
+without helping to predict the label.
+
+\begin{remark}[The central insight]
+The curse of dimensionality arises because the amount
+of data needed to populate high-dimensional local
+regions grows rapidly with dimension. Real-world data
+may occupy only a structured subset of the ambient
+space; dimensionality reduction seeks to exploit
+that structure, provided it preserves the information
+needed for the learning task.
+\end{remark}
