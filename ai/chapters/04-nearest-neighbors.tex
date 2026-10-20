@@ -226,3 +226,94 @@ Manhattan distance sums the differences, Euclidean distance
 measures straight-line separation, and Chebyshev distance
 measures the single largest coordinate difference.
 \end{eg}
+
+\subsection{The Asymptotic Error of 1-NN}
+\label{subsec:one-nn-error}
+
+\paragraph*{Why study $1$-NN?}
+The $1$-nearest-neighbor classifier copies the label of
+the single closest training observation. How close can
+its error come to the Bayes optimal error as the number
+of training observations tends to infinity?
+
+\paragraph*{First, the inputs get close.}
+Fix a test input $\mathbf x$ in the support of the
+input distribution. For independent training inputs
+drawn from that distribution, the distance from
+$\mathbf x$ to its nearest training input tends to
+zero almost surely. The reason is that every ball
+around a support point has positive sampling
+probability: the probability that \emph{all} $n$
+training inputs miss any fixed ball tends to zero.
+
+This does not imply that the nearest neighbor and
+test observation have the same \emph{label}. Under
+the usual regularity assumptions on the conditional
+class probabilities, their label distributions
+approach the same distribution, but the labels
+remain independent random draws.
+
+\paragraph*{The limiting error at a fixed input.}
+Consider binary labels $Y\in\{+1,-1\}$ and write
+\[
+ p=P(Y=+1\mid X=\mathbf x),\qquad
+ 1-p=P(Y=-1\mid X=\mathbf x).
+\]
+The Bayes classifier chooses the more probable
+label, so its conditional error is
+\[
+ \epsilon_{\mathrm{Bayes}}(\mathbf x)
+   =\min\{p,1-p\}.
+\]
+In the limit, $1$-NN makes a mistake precisely
+when the neighbor's label differs from the
+test observation's label. There are two
+mutually exclusive ways this happens:
+the neighbor is $+1$ and the test label is
+$-1$, or vice versa. Independence gives
+\[
+ \begin{aligned}
+ \epsilon_{1\text{-NN},\infty}(\mathbf x)
+   &=p(1-p)+(1-p)p\\
+   &=2p(1-p).
+ \end{aligned}
+\]
+For instance, if $p=0.8$, the Bayes error
+at $\mathbf x$ is $0.2$, whereas the limiting
+$1$-NN error is $2(0.8)(0.2)=0.32$.
+
+\paragraph*{The factor-of-two bound.}
+Because
+\[
+ \begin{aligned}
+ 2p(1-p)
+ &=2\min\{p,1-p\}\max\{p,1-p\}\\
+ &\leq2\min\{p,1-p\},
+ \end{aligned}
+\]
+and the Bayes rule has the smallest possible
+conditional classification error, we obtain
+\[
+ \boxed{
+ \epsilon_{\mathrm{Bayes}}(\mathbf x)
+ \leq\epsilon_{1\text{-NN},\infty}(\mathbf x)
+ \leq2\epsilon_{\mathrm{Bayes}}(\mathbf x).
+ }
+\]
+Averaging the pointwise inequality over test
+inputs yields the corresponding overall
+bound $R^*\leq R_{1\text{-NN},\infty}\leq2R^*$,
+under the stated sampling and regularity
+assumptions.
+
+\begin{remark}[The key insight]
+Even infinitely many training observations
+need not make $1$-NN Bayes optimal. More
+data make the nearest neighbor's \emph{input}
+arbitrarily close to the test input, but
+cannot eliminate randomness in their
+\emph{labels}. The remaining classification
+error comes from copying one random
+neighbor's label instead of choosing the
+most probable label.
+\end{remark}
