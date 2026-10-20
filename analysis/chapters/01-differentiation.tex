@@ -32,17 +32,11 @@ For $t\neq0$,
         _{\longrightarrow\,\phi'(a)}
      \underbrace{t}_{\longrightarrow\,0}.
 \]
-Both factors have limits, so their product tends
-to $\phi'(a)\cdot0=0$, as required.
+The key is to factor the output difference into the known
+difference quotient and the vanishing increment. A finite
+derivative makes the first factor converge, so the product
+tends to $\phi'(a)\cdot0=0$.
 \end{proof}
-
-\begin{remark}[Proof idea]
-To establish continuity, factor the difference
-$\phi(a+t)-\phi(a)$ into the \emph{known difference
-quotient} and the \emph{vanishing increment} $t$.
-The existence of a finite derivative is exactly
-what makes the first factor converge.
-\end{remark}
 
 \begin{thm}[Chain rule]
 Let $f:A\to B$ and $g:B\to\mathbb R$, where
@@ -85,17 +79,11 @@ $G(h)\to g'(b)$; also $h/t\to f'(a)$.
 Taking the product limit proves the claim.
 \end{proof}
 
-\begin{remark}[Why extend the difference quotient?]
-The tempting factorization divides by the inner
-increment $h$, which may vanish even when
-$t\neq0$ (for instance, if $f$ is locally
-constant). Defining $G(0)$ by the derivative
-turns the quotient's removable singularity
-into a continuous function. This lets the
-factorization and the limit argument work
-\emph{without splitting into cases}.
-See also Spivak, Chapter~10, for a detailed proof
-of the chain rule.
+\begin{remark}[The zero-increment obstruction]
+The inner increment can vanish for nonzero $t$; a locally
+constant $f$ is one example. Extending the quotient at its
+removable singularity makes one formula work in all cases.
+See also Spivak, Chapter~10, for a detailed proof of the chain rule.
 \end{remark}
 
 \begin{remark}[Alternative chain-rule proof via little-$o$]
@@ -130,14 +118,10 @@ small $h$ (including $h=0$), we have
 $r_g(h)=o(|t|)$. Thus the linear coefficient is
 $(g\circ f)'(a)=g'(f(a))f'(a)$.
 
-\textbf{Why the zero-increment issue disappears.}
-Even when $t\neq0$ but $h=0$, the identity
-$g(b+h)-g(b)=g'(b)h+r_g(h)$ remains valid:
-both sides are $0$. We never divide by the
-intermediate increment $h$.
-The chain rule composes \emph{local linear
-approximations}, rather than merely multiplying
-two potentially undefined ratios.
+This proof never divides by $h$: when $h=0$, the expansion
+for $g$ still holds because $r_g(0)=0$. The chain rule
+composes \emph{local linear approximations}, rather than
+multiplying potentially undefined ratios.
 \end{remark}
 
 \subsection{Directional Derivatives: A First Attempt}
@@ -164,19 +148,30 @@ and the quotient divides a vector in $\mathbb R^n$
 by the nonzero \emph{scalar} $t$.
 \end{defi}
 
-\begin{remark}[What type of object is the directional derivative?]
-Fixing $a$ and $u$ gives a one-variable, vector-valued curve
+\begin{remark}[Restricting to a line: domain and output type]
+The neighbourhood assumption makes the definition legal.
+Choose $\varepsilon>0$ with $B_\varepsilon(a)\subseteq A$.
+For fixed $u\neq0$, put $\delta=\varepsilon/\|u\|$. Then
+\[
+    \|(a+tu)-a\|=|t|\|u\|<\varepsilon
+    \qquad (|t|<\delta),
+\]
+so we obtain a one-variable, vector-valued curve
 \[
     g_u:(-\delta,\delta)\longrightarrow\mathbb R^n,
-    \qquad g_u(t)=f(a+tu),
+    \qquad g_u(t)=f(a+tu).
 \]
-for sufficiently small $\delta>0$. Thus
+Consequently,
 \[
     \underbrace{u\in\mathbb R^m}_{\text{input direction}},
     \qquad
     \underbrace{f'(a;u)=g_u'(0)\in\mathbb R^n}
         _{\text{output velocity}}.
 \]
+We move along one fixed line through $a$, not through every
+point of the neighbourhood. The direction need not be a unit
+vector; the derivative is a vector in the output space
+(a scalar when $n=1$).
 \end{remark}
 
 \begin{center}
@@ -215,21 +210,7 @@ produces an output curve. The red arrow is its velocity at $t=0$
 (shown nonzero).}
 \end{center}
 
-\begin{remark}[Why is $f(a+tu)$ defined near $t=0$?]
-Since $A$ contains a neighbourhood of $a$, some
-$\varepsilon>0$ satisfies $B_\varepsilon(a)\subseteq A$.
-For any fixed $u\neq0$,
-\[
-    \|(a+tu)-a\|=|t|\|u\|<\varepsilon
-    \qquad\text{if } |t|<\frac{\varepsilon}{\|u\|}.
-\]
-Hence $a+tu\in A$ for sufficiently small $t$.
-We move along the \emph{line through $a$ in direction $u$},
-not through every point in the neighbourhood.
-The direction need not be a unit vector.
-\end{remark}
-
-\begin{remark}[Why directional derivatives alone are too weak]
+\paragraph*{Why directional derivatives alone are too weak.}
 Even if $f'(a;u)$ exists for \emph{every} $u\neq0$,
 two familiar consequences of differentiability can fail:
 \begin{enumerate}
@@ -241,6 +222,7 @@ Thus existence of all directional derivatives is too weak
 to serve as a definition of differentiability. This does not
 contradict the chain rule for genuinely differentiable maps.
 
+\begin{eg}[A curved approach defeats every straight-line test]
 Munkres's Example 3 considers $f:\mathbb R^2\to\mathbb R$:
 \[
  f(x,y)=
@@ -270,31 +252,30 @@ Then
  0,&t=0.
  \end{cases}
 \]
-As $\gamma$ is continuous but $f\circ\gamma$ is not,
-$f$ cannot be continuous at the origin. Moreover,
-if we \emph{defined} multivariable differentiability
-merely by the existence of every directional derivative,
-$f$ would qualify, yet its composition with the
-differentiable curve $\gamma$ would not be differentiable.
-Thus both the failure of continuity and the failure of
-composition are witnessed by the \emph{same} calculation.
+The composition is discontinuous at $0$, hence not
+differentiable there. Since $\gamma$ is continuous,
+continuity of $f$ at the origin would force continuity of
+$f\circ\gamma$. Thus $f$ is also discontinuous: the same
+calculation proves both failures.
+\end{eg}
 
-\textbf{Why Section 7, Exercise 4 uses a different map.}
-The preceding $\gamma$ has domain $\mathbb R$, whereas
-the exercise asks for $g:\mathbb R^2\to\mathbb R^2$.
-Its choice $g(x,y)=(x,y+x^2)$ extends our curve in
-the sense that $g(t,0)=\gamma(t)$. Writing $H=f\circ g$,
+\begin{remark}[The same obstruction under composition in $\mathbb R^2$]
+Munkres, Section~7, Exercise~4 asks instead for a map
+$g:\mathbb R^2\to\mathbb R^2$, whereas $\gamma$ has domain
+$\mathbb R$. Its choice $g(x,y)=(x,y+x^2)$ extends the
+curve: $g(t,0)=\gamma(t)$. Writing $H=f\circ g$,
 \[
     \frac{H((0,0)+t(1,0))-H(0,0)}{t}
     =\frac{1}{2t}\qquad(t\neq0),
 \]
-so even the directional derivative $H'(0;(1,0))$
-fails to exist. Both constructions exploit the
-same parabola; the exercise additionally shows
-failure of \emph{directional differentiability}
-under composition, despite both $f$ and $g$
-having directional derivatives everywhere.
-A smooth map can send a straight line to a
-curve that the outer directional derivatives
-do not control.
+so $H'(0;(1,0))$ fails to exist. Both $f$ and $g$ have
+directional derivatives everywhere: the calculation above
+handles $f$ at the origin, $f$ is smooth elsewhere, and
+$g$ is polynomial. The exercise therefore shows that even
+\emph{existence of all directional derivatives} need not
+survive composition.
+
+The mechanism is the same in both constructions: a smooth
+map sends a straight line to a curve that the outer
+function's fixed-direction limits do not control.
 \end{remark}
