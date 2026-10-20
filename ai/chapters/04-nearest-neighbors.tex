@@ -333,20 +333,108 @@ a large region, whose points are not necessarily similar
 to the test input.
 
 \paragraph*{A neighborhood-volume calculation.}
-Suppose $n$ training inputs are sampled independently and
-uniformly from $[0,1]^d$. A fixed subcube of side length
-$\ell$ has volume $\ell^d$, so any one observation falls
-inside it with probability $\ell^d$. The expected number
-of observations inside is therefore $n\ell^d$. To collect
-roughly $k$ observations, we set
+We want to understand how large a neighborhood must be
+to contain roughly $k$ training observations. The
+key step is to connect the \emph{fraction of observations}
+we want, $k/n$, to the \emph{fraction of space} occupied
+by a neighborhood.
+
+\paragraph*{Step 1: Probability for one observation.}
+Suppose $X_1,\ldots,X_n$ are independent and uniformly
+distributed on the unit cube $[0,1]^d$. Choose a
+\emph{fixed} axis-aligned subcube $C\subseteq[0,1]^d$
+with side length $\ell$. The full cube has volume $1$,
+while $C$ has volume $\ell^d$. Uniform sampling means
+that probability equals relative volume, so
 \[
-n\ell^d\approx k,
-\qquad
-\boxed{\ell\approx(k/n)^{1/d}}.
+\begin{aligned}
+P(X_i\in C)
+ &=\frac{\operatorname{Vol}(C)}
+         {\operatorname{Vol}([0,1]^d)}\\
+ &=\frac{\ell^d}{1}=\ell^d.
+\end{aligned}
 \]
-This is a volume-scale approximation, not an exact
-formula for the random smallest neighborhood around a
-test point; boundaries and neighborhood geometry matter.
+This is an \emph{exact} probability for any single
+training observation. For example, in two dimensions,
+a square of side length $0.2$ occupies $0.2^2=0.04$
+of the unit square; a uniformly sampled point has
+probability $0.04$ of falling inside it.
+
+\paragraph*{Step 2: Count the observations using indicators.}
+For each $i$, define the indicator random variable
+\[
+I_i=\mathbf 1_{\{X_i\in C\}}
+=\begin{cases}
+1,&X_i\in C,\\
+0,&X_i\notin C.
+\end{cases}
+\]
+Its expectation follows directly from the definition
+of expectation for a discrete random variable:
+\[
+\begin{aligned}
+\mathbb E[I_i]
+ &=1\cdot P(I_i=1)+0\cdot P(I_i=0)\\
+ &=P(X_i\in C)=\ell^d.
+\end{aligned}
+\]
+Let $N_C$ denote the \emph{random number} of training
+observations inside $C$. Since each indicator records
+whether one point lies inside,
+\[
+N_C=\sum_{i=1}^{n}I_i.
+\]
+By linearity of expectation,
+\[
+\begin{aligned}
+\mathbb E[N_C]
+ &=\mathbb E\left[\sum_{i=1}^{n}I_i\right]\\
+ &=\sum_{i=1}^{n}\mathbb E[I_i]\\
+ &=\underbrace{\ell^d+\cdots+\ell^d}_{n\text{ terms}}\\
+ &=\boxed{n\ell^d}.
+\end{aligned}
+\]
+Linearity of expectation does \emph{not} require
+independence. Independence is part of our sampling
+setup, but it is not needed for this particular step.
+
+For example, if $n=1000$ and $C$ occupies $10\%$ of
+the total volume, then $\mathbb E[N_C]=100$. A
+particular dataset may contain $94$ or $107$ points
+inside; $100$ is the average count over repeated
+samples, not the count guaranteed in each sample.
+
+\paragraph*{Step 3: Relate the expected count to $k$.}
+To find a neighborhood with roughly $k$ observations,
+we use the size of a fixed cube whose \emph{expected}
+count is $k$ as a guide:
+\[
+\mathbb E[N_C]=n\ell^d\approx k.
+\]
+Rearranging yields the lecture's approximation:
+\[
+\boxed{\ell^d\approx\frac{k}{n}},
+\qquad
+\boxed{\ell\approx\left(\frac{k}{n}\right)^{1/d}}.
+\]
+The quantity $k/n$ is the desired fraction of the
+$n$ observations; $\ell^d$ is the fraction of the
+unit cube's volume. Uniform sampling is what connects
+these fractions.
+
+\begin{remark}[Where the approximation enters]
+The probability $P(X_i\in C)=\ell^d$ and the expected
+count $\mathbb E[N_C]=n\ell^d$ are exact for a
+\emph{fixed} subcube. The approximation enters when
+we use that expected count to estimate the size of
+the \emph{random} neighborhood containing the $k$
+nearest neighbors of a test point. Its realized count
+and size depend on the sample; the neighborhood's
+shape and possible truncation at the boundary of
+$[0,1]^d$ also matter. Thus $k/n$ is a useful
+volume-scale heuristic, not an exact identity for
+the $k$-NN neighborhood.
+\end{remark}
 
 For $n=1000$ and $k=10$, the desired volume fraction is
 $k/n=0.01$, but the side length increases sharply with
