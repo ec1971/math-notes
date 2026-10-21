@@ -47,6 +47,9 @@
 #stanford-course>.section-head{border-left:3px solid #8c1515;padding-left:16px}
 .stanford-table{min-width:720px}.stanford-table td:first-child{width:8%;text-align:center}.stanford-table td:nth-child(2){width:12%;white-space:nowrap}.stanford-table td:nth-child(3){width:36%}.stanford-table td:nth-child(4){width:44%}.stanford-table td{font-size:13px}.stanford-table br{display:block;content:"";margin-top:8px}.stanford-reading-key{margin-top:12px}.stanford-reading-key ul{margin-bottom:0}
 .stanford-table tr.is-complete td:nth-child(3){background:#edf4ed;color:#36593e}
+.gantt-card{border:1px solid #e1e4e0;border-radius:20px;padding:24px 24px 16px;margin-bottom:24px;background:linear-gradient(140deg,#f6f8f3 0%,#fffdfa 60%)}.gantt-heading{display:flex;justify-content:space-between;align-items:center;gap:16px}.gantt-heading h3{font-size:22px;margin:5px 0 0;letter-spacing:-.5px}.gantt-heading .kicker{font-size:10px;color:#6b7b64}.gantt-badge{font-size:11px;border:1px solid #dce4d6;color:#5f7056;border-radius:20px;padding:4px 10px;white-space:nowrap;background:#f2f6ee}.gantt-description{font-size:12px;line-height:1.65;color:var(--muted);max-width:730px;margin:13px 0 24px}.gantt-scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#cdd4c7 transparent}.gantt-inner{min-width:720px}.gantt-axis,.gantt-row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:18px}.gantt-axis{height:34px;font-size:10px;color:var(--muted)}.gantt-calendar{position:relative;margin:0 12px}.gantt-tick{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:10px}.gantt-row{min-height:65px;border-top:1px solid #e9eae5;transition:opacity .15s}.gantt-row.dimmed{opacity:.28}.gantt-subject{border:0;text-align:left;padding:12px 0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;border-radius:6px;line-height:1.5}.gantt-subject:hover{background:#eaf0e54d}.gantt-subject strong{font-size:13px;font-weight:500;display:flex;align-items:center;gap:7px}.gantt-subject small{font-size:10px;color:var(--muted);margin-left:15px}.gantt-lane{position:relative;margin:0 12px;background-image:linear-gradient(to right,#e8ebe5 1px,transparent 1px);background-size:var(--day-width) 100%;background-position:0 0}.gantt-span{position:absolute;top:20px;height:24px;border-radius:8px;background:color-mix(in srgb,var(--track) 20%,white);border:1px solid color-mix(in srgb,var(--track) 45%,white);box-shadow:0 2px 4px #00000005}.gantt-dot{position:absolute;top:24px;width:16px;height:16px;min-width:16px;padding:0;transform:translateX(-50%);border:3px solid white;border-radius:50%;background:var(--track);box-shadow:0 0 0 1px color-mix(in srgb,var(--track) 50%,white)}.gantt-dot:hover{background:var(--track);box-shadow:0 0 0 4px color-mix(in srgb,var(--track) 18%,transparent);z-index:2}.gantt-dot[aria-pressed="true"]{outline:2px solid var(--track);outline-offset:3px}.gantt-dot:focus-visible{outline:2px solid var(--track);outline-offset:4px;z-index:3}.gantt-no-record{position:absolute;top:24px;font-size:11px;color:var(--muted)}
+@media(max-width:700px){.gantt-card{padding:20px 16px 12px}.gantt-heading h3{font-size:20px}.gantt-description{margin-bottom:20px}.gantt-badge{display:none}}
+@media print{.gantt-card{background:white;break-inside:avoid}.gantt-subject{display:flex!important}.gantt-dot{display:block!important}.gantt-scroll{overflow:visible}.gantt-inner{min-width:0!important}}
 </style>
 </head>
 <body>
@@ -396,6 +399,11 @@
 <div class="progress-hero"><span class="kicker">A thread that’s taking shape</span><h3 id="thread-title"></h3><p id="thread-description"></p><div class="progress-links" id="thread-links"></div></div>
 <div class="history-controls"><label for="history-window">History window</label><select id="history-window"><option value="recent">Latest 30 days recorded</option><option value="all">All history</option></select><span id="window-coverage" class="muted"></span></div>
 <div class="track-filters" id="progress-filters" role="group" aria-label="Filter milestones by subject"></div>
+<section class="gantt-card" aria-labelledby="gantt-title">
+<div class="gantt-heading"><div><span class="kicker">A second way to see the trail</span><h3 id="gantt-title">Learning threads over time</h3></div><span class="gantt-badge">Span view</span></div>
+<p class="gantt-description">Bars span the first and latest supporting commits in this window. Dots mark reviewed milestones; select a dot to revisit the ideas. Spans show dated evidence, not hours or continuous study.</p>
+<div class="gantt-scroll" role="region" aria-label="Learning threads by calendar date; scroll horizontally on small screens" tabindex="0"><div id="progress-gantt" class="gantt-inner"></div></div>
+</section>
 <div class="progress-trail" tabindex="0" role="region" aria-label="Recorded milestones by subject and date; scroll horizontally on small screens"><div id="progress-trail" class="trail-inner"></div></div>
 <p class="progress-caption">A colored dot marks a day with a reviewed milestone in the notes. Select one to explore it. No dots measure hours, streaks, or mastery.</p>
 <div class="timeline-heading"><h3 id="timeline-title" tabindex="-1">Your trail of ideas</h3><button id="clear-progress-date" hidden>Show all dates</button></div>
@@ -416,15 +424,15 @@
   "version": 2,
   "timezone": "America/New_York",
   "head": {
-    "sha": "1a594d3a87e1da25fdb095f6420b846bf5b514fe",
-    "date": "2026-10-18",
-    "timestamp": "2026-10-18T14:19:21-04:00",
-    "title": "Add concise k-nearest neighbors introduction from Cornell notes",
-    "url": "https://github.com/ec1971/math-notes/commit/1a594d3a87e1da25fdb095f6420b846bf5b514fe"
+    "sha": "227ef064553dd4ea06b014172c74631f9d8d4a2d",
+    "date": "2026-10-21",
+    "timestamp": "2026-10-21T08:18:59-04:00",
+    "title": "Clarify input and output indexing before Jacobian theorems",
+    "url": "https://github.com/ec1971/math-notes/commit/227ef064553dd4ea06b014172c74631f9d8d4a2d"
   },
   "repository": "https://github.com/ec1971/math-notes",
-  "reviewedThrough": "2026-10-18",
-  "refreshedAt": "2026-10-18T14:25:18-04:00",
+  "reviewedThrough": "2026-10-21",
+  "refreshedAt": "2026-10-21T08:34:15-04:00",
   "milestones": [
     {
       "id": "ee5a0f0",
@@ -432,6 +440,7 @@
       "title": "A first argument worth keeping",
       "description": "Problem 1’s radical argument was written out with observations about reducing a sum to a familiar irrationality obstruction.",
       "date": "2026-10-11",
+      "firstRecorded": "2026-10-11",
       "evidence": [
         {
           "sha": "ee5a0f001fb9820cd9bfb3efe0f79569a23fe417",
@@ -444,7 +453,7 @@
       "note": {
         "href": "putnam/build/main.pdf#nameddest=roadmap-ee5a0f0",
         "pdf": "putnam/build/main.pdf#nameddest=roadmap-ee5a0f0",
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/putnam/chapters/01-methods-of-proof.tex#L13",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/putnam/chapters/01-methods-of-proof.tex#L13",
         "path": "putnam/chapters/01-methods-of-proof.tex",
         "line": 13
       },
@@ -456,6 +465,7 @@
       "title": "Connectedness gets a working foundation",
       "description": "Definitions, separation arguments, and preservation under unions, closure, continuous images, and finite products were assembled into personal notes.",
       "date": "2026-10-12",
+      "firstRecorded": "2026-10-12",
       "evidence": [
         {
           "sha": "f04b66b5d9aff375e1f192d13aaf7ef09cbd312b",
@@ -468,7 +478,7 @@
       "note": {
         "href": "topology/build/main.pdf#nameddest=roadmap-f04b66b",
         "pdf": "topology/build/main.pdf#nameddest=roadmap-f04b66b",
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L271",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/10-connectedness.tex#L271",
         "path": "topology/chapters/10-connectedness.tex",
         "line": 271
       },
@@ -480,6 +490,7 @@
       "title": "Contradiction arguments become reusable ideas",
       "description": "The notes on Problems 1 and 2 were expanded, preserving both the arguments and observations about how to find them.",
       "date": "2026-10-12",
+      "firstRecorded": "2026-10-12",
       "evidence": [
         {
           "sha": "343dceae2327b713ad02991bacc8cac90f12d5bb",
@@ -492,7 +503,7 @@
       "note": {
         "href": "putnam/build/main.pdf#nameddest=roadmap-343dcea",
         "pdf": "putnam/build/main.pdf#nameddest=roadmap-343dcea",
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/putnam/chapters/01-methods-of-proof.tex#L83",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/putnam/chapters/01-methods-of-proof.tex#L83",
         "path": "putnam/chapters/01-methods-of-proof.tex",
         "line": 83
       },
@@ -504,6 +515,7 @@
       "title": "Boundaries and counterexamples sharpen the picture",
       "description": "Exercise insights connected boundary crossing, total disconnectedness, and the behavior of different topologies on sequence spaces.",
       "date": "2026-10-13",
+      "firstRecorded": "2026-10-13",
       "evidence": [
         {
           "sha": "9b830f2e00aca4ae7b60ee41fa419c1addb96de2",
@@ -516,7 +528,7 @@
       "note": {
         "href": "topology/build/main.pdf#nameddest=roadmap-9b830f2",
         "pdf": "topology/build/main.pdf#nameddest=roadmap-9b830f2",
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L149",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/10-connectedness.tex#L149",
         "path": "topology/chapters/10-connectedness.tex",
         "line": 149
       },
@@ -528,6 +540,7 @@
       "title": "Divisibility becomes a new thread",
       "description": "Basic divisibility properties were recorded with proofs and the integer-multiplier mechanism that makes them work.",
       "date": "2026-10-13",
+      "firstRecorded": "2026-10-13",
       "evidence": [
         {
           "sha": "3f9d48b351be76321b98c646de0cee46400f4166",
@@ -540,7 +553,7 @@
       "note": {
         "href": "number-theory/build/main.pdf#nameddest=roadmap-3f9d48b",
         "pdf": "number-theory/build/main.pdf#nameddest=roadmap-3f9d48b",
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/number-theory/chapters/01-divisibility.tex#L24",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/number-theory/chapters/01-divisibility.tex#L24",
         "path": "number-theory/chapters/01-divisibility.tex",
         "line": 24
       },
@@ -552,6 +565,7 @@
       "title": "Division with a controlled remainder",
       "description": "The division algorithm and its proof were added to the number-theory reference.",
       "date": "2026-10-13",
+      "firstRecorded": "2026-10-13",
       "evidence": [
         {
           "sha": "fad42807b3cb9224dc7f83d9c2521466a9b74155",
@@ -564,7 +578,7 @@
       "note": {
         "href": "number-theory/build/main.pdf#nameddest=roadmap-fad4280",
         "pdf": "number-theory/build/main.pdf#nameddest=roadmap-fad4280",
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/number-theory/chapters/01-divisibility.tex#L128",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/number-theory/chapters/01-divisibility.tex#L128",
         "path": "number-theory/chapters/01-divisibility.tex",
         "line": 128
       },
@@ -576,6 +590,7 @@
       "title": "Bézout through integer linear combinations",
       "description": "The gcd and Bézout identity gained examples and a proof organized around the structure of integer linear combinations.",
       "date": "2026-10-13",
+      "firstRecorded": "2026-10-13",
       "evidence": [
         {
           "sha": "a8f6ef6a0053e6d7dc13c6b39c4d7eb19e4cac4a",
@@ -595,7 +610,7 @@
       "note": {
         "href": "number-theory/build/main.pdf#nameddest=roadmap-a8f6ef6",
         "pdf": "number-theory/build/main.pdf#nameddest=roadmap-a8f6ef6",
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/number-theory/chapters/01-divisibility.tex#L196",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/number-theory/chapters/01-divisibility.tex#L196",
         "path": "number-theory/chapters/01-divisibility.tex",
         "line": 196
       },
@@ -607,6 +622,7 @@
       "title": "Number theory meets geometric coloring",
       "description": "Problems 3 and 4 added prime-square reasoning and a three-color distance argument, including the role of quantifiers.",
       "date": "2026-10-13",
+      "firstRecorded": "2026-10-13",
       "evidence": [
         {
           "sha": "67a3b9eb33ab4ba9fec61efaf3d005a6b87a202b",
@@ -626,7 +642,7 @@
       "note": {
         "href": "putnam/build/main.pdf#nameddest=roadmap-67a3b9e",
         "pdf": "putnam/build/main.pdf#nameddest=roadmap-67a3b9e",
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/putnam/chapters/01-methods-of-proof.tex#L198",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/putnam/chapters/01-methods-of-proof.tex#L198",
         "path": "putnam/chapters/01-methods-of-proof.tex",
         "line": 198
       },
@@ -638,6 +654,7 @@
       "title": "From coordinate tests to arbitrary products",
       "description": "The continuity criterion for maps into products and the finite-coordinate connectedness argument were developed, with the generalization made explicit.",
       "date": "2026-10-14",
+      "firstRecorded": "2026-10-14",
       "evidence": [
         {
           "sha": "3f26de9a1caeaef533023406c1a73f5b9827e0e1",
@@ -664,7 +681,7 @@
       "note": {
         "href": "topology/build/main.pdf#nameddest=roadmap-3f26de9",
         "pdf": "topology/build/main.pdf#nameddest=roadmap-3f26de9",
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/04-product-topology.tex#L21",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/04-product-topology.tex#L21",
         "path": "topology/chapters/04-product-topology.tex",
         "line": 21
       },
@@ -676,6 +693,7 @@
       "title": "A useful limit to a closure identity",
       "description": "The finite-union closure identity was paired with an infinite-union counterexample, preserving why the hypothesis matters.",
       "date": "2026-10-14",
+      "firstRecorded": "2026-10-14",
       "evidence": [
         {
           "sha": "1f986a025217de12da99825812683d8a695649a8",
@@ -688,7 +706,7 @@
       "note": {
         "href": "topology/build/main.pdf#nameddest=roadmap-1f986a0",
         "pdf": "topology/build/main.pdf#nameddest=roadmap-1f986a0",
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/06-closed-sets-and-limit-points.tex#L38",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/06-closed-sets-and-limit-points.tex#L38",
         "path": "topology/chapters/06-closed-sets-and-limit-points.tex",
         "line": 38
       },
@@ -700,6 +718,7 @@
       "title": "The supremum argument opens the way to IVT",
       "description": "Linear continua and the supremum proof led to connected real intervals and a generalized Intermediate Value Theorem.",
       "date": "2026-10-14",
+      "firstRecorded": "2026-10-14",
       "evidence": [
         {
           "sha": "255d143aed89f7c4dffe9befe8274c9d2521d926",
@@ -719,7 +738,7 @@
       "note": {
         "href": "topology/build/main.pdf#nameddest=roadmap-255d143",
         "pdf": "topology/build/main.pdf#nameddest=roadmap-255d143",
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L557",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/10-connectedness.tex#L557",
         "path": "topology/chapters/10-connectedness.tex",
         "line": 557
       },
@@ -731,6 +750,7 @@
       "title": "Area overlap becomes a proof tool",
       "description": "Problem 5 added an area-overlap argument and observations that can be reused beyond the particular problem.",
       "date": "2026-10-14",
+      "firstRecorded": "2026-10-14",
       "evidence": [
         {
           "sha": "555ce913b18f8590328580fa23723a50c0e94f2e",
@@ -743,7 +763,7 @@
       "note": {
         "href": "putnam/build/main.pdf#nameddest=roadmap-555ce91",
         "pdf": "putnam/build/main.pdf#nameddest=roadmap-555ce91",
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/putnam/chapters/01-methods-of-proof.tex#L338",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/putnam/chapters/01-methods-of-proof.tex#L338",
         "path": "putnam/chapters/01-methods-of-proof.tex",
         "line": 338
       },
@@ -755,6 +775,7 @@
       "title": "Paths expose a subtle logical bridge",
       "description": "The path-connectedness argument distinguishes a connected path image from connectedness of the whole space. The ordered-square example develops the obstruction in the converse direction.",
       "date": "2026-10-15",
+      "firstRecorded": "2026-10-15",
       "evidence": [
         {
           "sha": "4116510d09dcf5543754170eff7419bc8af494c7",
@@ -781,7 +802,7 @@
       "note": {
         "href": "topology/build/main.pdf#nameddest=roadmap-4116510",
         "pdf": "topology/build/main.pdf#nameddest=roadmap-4116510",
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L990",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/10-connectedness.tex#L990",
         "path": "topology/chapters/10-connectedness.tex",
         "line": 990
       },
@@ -793,6 +814,7 @@
       "title": "Uncertainty, probability, and normalization",
       "description": "Notes distinguished uncertainty types, developed the probability sum rule, and unpacked the normalizing constant in Bayes’ rule. These notes were later brought into the shared AI reference.",
       "date": "2026-10-15",
+      "firstRecorded": "2026-10-15",
       "evidence": [
         {
           "sha": "9561f595d9c6317fdb307693df7fced86f96adce",
@@ -819,7 +841,7 @@
       "note": {
         "href": "ai/build/main.pdf#nameddest=roadmap-9561f59",
         "pdf": "ai/build/main.pdf#nameddest=roadmap-9561f59",
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/02-probability-and-inference.tex#L184",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/02-probability-and-inference.tex#L184",
         "path": "ai/chapters/02-probability-and-inference.tex",
         "line": 184
       },
@@ -831,6 +853,7 @@
       "title": "A concise contradiction for a coloring problem",
       "description": "Problem 6 gained a written contradiction argument for three-coloring the integers.",
       "date": "2026-10-15",
+      "firstRecorded": "2026-10-15",
       "evidence": [
         {
           "sha": "da8b95ca62a82373337a51ae8e5d1abe341660bb",
@@ -843,7 +866,7 @@
       "note": {
         "href": "putnam/build/main.pdf#nameddest=roadmap-da8b95c",
         "pdf": "putnam/build/main.pdf#nameddest=roadmap-da8b95c",
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/putnam/chapters/01-methods-of-proof.tex#L398",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/putnam/chapters/01-methods-of-proof.tex#L398",
         "path": "putnam/chapters/01-methods-of-proof.tex",
         "line": 398
       },
@@ -855,6 +878,7 @@
       "title": "Cut points distinguish spaces",
       "description": "Mutual embeddings, homeomorphism obstructions, and cut-point reasoning were connected across examples and exercises.",
       "date": "2026-10-16",
+      "firstRecorded": "2026-10-16",
       "evidence": [
         {
           "sha": "0f47174bf70a7c0a0666f485f710682b7a6c3d6c",
@@ -881,7 +905,7 @@
       "note": {
         "href": "topology/build/main.pdf#nameddest=roadmap-0f47174",
         "pdf": "topology/build/main.pdf#nameddest=roadmap-0f47174",
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L902",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/10-connectedness.tex#L902",
         "path": "topology/chapters/10-connectedness.tex",
         "line": 902
       },
@@ -893,6 +917,7 @@
       "title": "Symmetry turns into an IVT argument",
       "description": "An antipodal-symmetry observation was preserved alongside its connection to the Intermediate Value Theorem.",
       "date": "2026-10-16",
+      "firstRecorded": "2026-10-16",
       "evidence": [
         {
           "sha": "06b7b5a52d5c57a1fadd448d09b3bff785927755",
@@ -905,7 +930,7 @@
       "note": {
         "href": "topology/build/main.pdf#nameddest=roadmap-06b7b5a",
         "pdf": "topology/build/main.pdf#nameddest=roadmap-06b7b5a",
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L889",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/10-connectedness.tex#L889",
         "path": "topology/chapters/10-connectedness.tex",
         "line": 889
       },
@@ -917,6 +942,7 @@
       "title": "Least squares acquires a geometric picture",
       "description": "The sample-mean intercept derivation became a family of lines rotating about the mean point, with a schematic connecting data space and parameter space.",
       "date": "2026-10-16",
+      "firstRecorded": "2026-10-16",
       "evidence": [
         {
           "sha": "bfd6df80d8b20ebb33107fbb4b616910cfdf7e8f",
@@ -936,7 +962,7 @@
       "note": {
         "href": "ai/build/main.pdf#nameddest=roadmap-bfd6df8",
         "pdf": "ai/build/main.pdf#nameddest=roadmap-bfd6df8",
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/03-linear-models.tex#L254",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/03-linear-models.tex#L254",
         "path": "ai/chapters/03-linear-models.tex",
         "line": 254
       },
@@ -948,6 +974,7 @@
       "title": "Normal equations become orthogonal projection",
       "description": "Simultaneous first-order conditions were interpreted as residual balancing and orthogonal projection, with an explanation of why a least-squares fit exists.",
       "date": "2026-10-16",
+      "firstRecorded": "2026-10-16",
       "evidence": [
         {
           "sha": "d318b635d828703345f3333bacdf6cbfc83fe97e",
@@ -974,7 +1001,7 @@
       "note": {
         "href": "ai/build/main.pdf#nameddest=roadmap-d318b63",
         "pdf": "ai/build/main.pdf#nameddest=roadmap-d318b63",
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/03-linear-models.tex#L172",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/03-linear-models.tex#L172",
         "path": "ai/chapters/03-linear-models.tex",
         "line": 172
       },
@@ -986,6 +1013,7 @@
       "title": "Two routes through a multiplicative-function problem",
       "description": "Problem 7 gained elementary power-comparison and logarithmic arguments. A remaining prompt explicitly asks for independent rediscovery of the comparisons.",
       "date": "2026-10-16",
+      "firstRecorded": "2026-10-16",
       "evidence": [
         {
           "sha": "23448c1bdcc8308c929473815bcf22a7fc52b35c",
@@ -998,7 +1026,7 @@
       "note": {
         "href": "putnam/build/main.pdf#nameddest=roadmap-23448c1",
         "pdf": "putnam/build/main.pdf#nameddest=roadmap-23448c1",
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/putnam/chapters/01-methods-of-proof.tex#L441",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/putnam/chapters/01-methods-of-proof.tex#L441",
         "path": "putnam/chapters/01-methods-of-proof.tex",
         "line": 441
       },
@@ -1010,6 +1038,7 @@
       "title": "Connected order reveals both cuts and jumps",
       "description": "The converse for connected ordered spaces was completed with order density and the least-upper-bound argument, tying the two obstructions together.",
       "date": "2026-10-17",
+      "firstRecorded": "2026-10-17",
       "evidence": [
         {
           "sha": "f66b7e790b18a0d671c566179dea32ca855b4140",
@@ -1029,7 +1058,7 @@
       "note": {
         "href": "topology/build/main.pdf#nameddest=roadmap-f66b7e7",
         "pdf": "topology/build/main.pdf#nameddest=roadmap-f66b7e7",
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L714",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/10-connectedness.tex#L714",
         "path": "topology/chapters/10-connectedness.tex",
         "line": 714
       },
@@ -1041,6 +1070,7 @@
       "title": "Feature maps decide what a model can see",
       "description": "Patient, text, and image examples distinguish raw inputs from feature vectors. Sparse versus dense describes nonzero coordinates, while a representation can discard information before learning begins.",
       "date": "2026-10-17",
+      "firstRecorded": "2026-10-17",
       "evidence": [
         {
           "sha": "5101c7b33acc0a333df8917cabe6687acaad3acf",
@@ -1072,9 +1102,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/01-introduction.tex#L46",
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/01-introduction.tex#L46",
         "pdf": null,
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/01-introduction.tex#L46",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/01-introduction.tex#L46",
         "path": "ai/chapters/01-introduction.tex",
         "line": 46
       },
@@ -1086,6 +1116,7 @@
       "title": "Training chooses a function from a hypothesis class",
       "description": "The notes separate the learning algorithm from its prediction function and compare affine, quadratic, and tree hypotheses. The same input and output spaces can support different restrictions on what can be learned.",
       "date": "2026-10-17",
+      "firstRecorded": "2026-10-17",
       "evidence": [
         {
           "sha": "958134ead0321e1d907f636d0611abc4c2754e7e",
@@ -1110,9 +1141,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/01-introduction.tex#L169",
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/01-introduction.tex#L169",
         "pdf": null,
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/01-introduction.tex#L169",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/01-introduction.tex#L169",
         "path": "ai/chapters/01-introduction.tex",
         "line": 169
       },
@@ -1124,6 +1155,7 @@
       "title": "Perfect training fit does not ensure generalization",
       "description": "Loss, empirical risk, and ERM are connected to population risk. A memorization counterexample shows why zero training error is insufficient, and argmin is unpacked as a set of minimizing functions.",
       "date": "2026-10-17",
+      "firstRecorded": "2026-10-17",
       "evidence": [
         {
           "sha": "a6fc1db427ed3cf94588cb694a4b2ae1884229b1",
@@ -1155,9 +1187,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/01-introduction.tex#L306",
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/01-introduction.tex#L306",
         "pdf": null,
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/01-introduction.tex#L306",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/01-introduction.tex#L306",
         "path": "ai/chapters/01-introduction.tex",
         "line": 306
       },
@@ -1169,6 +1201,7 @@
       "title": "Closure gives approximation without a path",
       "description": "The topologist’s sine curve gains a path obstruction: oscillation near the added vertical segment contradicts continuity of a proposed path. Closure preserves connectedness while path connectedness can fail.",
       "date": "2026-10-18",
+      "firstRecorded": "2026-10-18",
       "evidence": [
         {
           "sha": "af0246fa5c1b1c83fa38ae3aa48bdf8da92d92af",
@@ -1179,9 +1212,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L1225",
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/10-connectedness.tex#L1225",
         "pdf": null,
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L1225",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/10-connectedness.tex#L1225",
         "path": "topology/chapters/10-connectedness.tex",
         "line": 1225
       },
@@ -1193,6 +1226,7 @@
       "title": "Coordinate paths and composition preserve path connectedness",
       "description": "Products use coordinatewise paths in the product topology; continuous images use composition. Choosing two preimages is distinguished from choosing representatives for every fiber at once.",
       "date": "2026-10-18",
+      "firstRecorded": "2026-10-18",
       "evidence": [
         {
           "sha": "02553b1c703068463774b3418d20c988b780df4b",
@@ -1210,9 +1244,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L1183",
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/10-connectedness.tex#L1183",
         "pdf": null,
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L1183",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/10-connectedness.tex#L1183",
         "path": "topology/chapters/10-connectedness.tex",
         "line": 1183
       },
@@ -1224,6 +1258,7 @@
       "title": "Pasting turns local paths into a route through a union",
       "description": "A closed-set proof of the pasting lemma supports path concatenation. Joining through a common point then gives path-connected unions and explains transitivity of path components.",
       "date": "2026-10-18",
+      "firstRecorded": "2026-10-18",
       "evidence": [
         {
           "sha": "524602fb339949bf2c54ffe2978e2d9c6baf147b",
@@ -1255,9 +1290,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L1126",
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/10-connectedness.tex#L1126",
         "pdf": null,
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L1126",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/10-connectedness.tex#L1126",
         "path": "topology/chapters/10-connectedness.tex",
         "line": 1126
       },
@@ -1269,6 +1304,7 @@
       "title": "Interior and boundary do not determine connectedness",
       "description": "Joined disks and an interval show that connectedness need not pass to interior or boundary. Rational-set counterexamples show the converse fails too: boundary points can connect the boundary while remaining absent from the set.",
       "date": "2026-10-18",
+      "firstRecorded": "2026-10-18",
       "evidence": [
         {
           "sha": "48d88d1bb6c98e03c80a4265de5f81669ea9882e",
@@ -1286,9 +1322,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L169",
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/10-connectedness.tex#L169",
         "pdf": null,
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/topology/chapters/10-connectedness.tex#L169",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/10-connectedness.tex#L169",
         "path": "topology/chapters/10-connectedness.tex",
         "line": 169
       },
@@ -1300,6 +1336,7 @@
       "title": "Validation selects; an untouched test set evaluates",
       "description": "A worked spam-filter example separates fitting, model selection, and testing. The risk calculation explains unbiased test loss, distinguishes random losses from realizations, and identifies independence and distribution assumptions.",
       "date": "2026-10-18",
+      "firstRecorded": "2026-10-18",
       "evidence": [
         {
           "sha": "54e5b37ab7ec04063ab9019e0c9b76f59097fedb",
@@ -1352,9 +1389,9 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/01-introduction.tex#L447",
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/01-introduction.tex#L447",
         "pdf": null,
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/01-introduction.tex#L447",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/01-introduction.tex#L447",
         "path": "ai/chapters/01-introduction.tex",
         "line": 447
       },
@@ -1366,6 +1403,7 @@
       "title": "Nearest neighbors turn local similarity into a vote",
       "description": "The first k-NN notes connect the geometric intuition to a formal neighbor set and majority vote. Distance ties, voting ties, and repeated labels are made explicit; the example is illustrative rather than an experiment.",
       "date": "2026-10-18",
+      "firstRecorded": "2026-10-18",
       "evidence": [
         {
           "sha": "1a594d3a87e1da25fdb095f6420b846bf5b514fe",
@@ -1376,16 +1414,1859 @@
         }
       ],
       "note": {
-        "href": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/04-nearest-neighbors.tex#L24",
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/04-nearest-neighbors.tex#L57",
         "pdf": null,
-        "source": "https://github.com/ec1971/math-notes/blob/1a594d3a87e1da25fdb095f6420b846bf5b514fe/ai/chapters/04-nearest-neighbors.tex#L24",
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/04-nearest-neighbors.tex#L57",
         "path": "ai/chapters/04-nearest-neighbors.tex",
-        "line": 24
+        "line": 57
       },
       "recall": "How do distance ties differ from voting ties, and why must repeated labels count separately?"
+    },
+    {
+      "id": "dcff2d6",
+      "track": "ai",
+      "title": "Choosing a distance defines which neighbors count",
+      "description": "Minkowski distance choices, including the infinity norm, make the neighborhood geometry explicit. The discussion ties distance to the representation and to meaningful similarity for prediction.",
+      "date": "2026-10-18",
+      "firstRecorded": "2026-10-18",
+      "evidence": [
+        {
+          "sha": "dcff2d6af6ae895fb1ad47188bc65138f39b7567",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T18:50:07-04:00",
+          "title": "Add Minkowski distance choices and infinity norm to KNN notes",
+          "url": "https://github.com/ec1971/math-notes/commit/dcff2d6af6ae895fb1ad47188bc65138f39b7567"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/04-nearest-neighbors.tex#L174",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/04-nearest-neighbors.tex#L174",
+        "path": "ai/chapters/04-nearest-neighbors.tex",
+        "line": 174
+      },
+      "recall": "How do Euclidean and infinity-norm neighborhoods differ geometrically?"
+    },
+    {
+      "id": "11bcf95",
+      "track": "topology",
+      "title": "Compactness turns arbitrary covers into finite choices",
+      "description": "The opening examples distinguish infinite from noncompact and bounded from compact. The ambient-cover criterion lifts subspace-open covers and restricts the selected finite cover back to the original family.",
+      "date": "2026-10-19",
+      "firstRecorded": "2026-10-19",
+      "evidence": [
+        {
+          "sha": "11bcf95ac97cc4dc7ba1e05d65078a436c82b287",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T07:22:20-04:00",
+          "title": "Begin compactness notes with Munkres open covers and personal proof checks",
+          "url": "https://github.com/ec1971/math-notes/commit/11bcf95ac97cc4dc7ba1e05d65078a436c82b287"
+        },
+        {
+          "sha": "61989288d3be400e3564cd3f141dc38f09787eb0",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T07:42:46-04:00",
+          "title": "Consolidate Munkres compactness examples and emphasize every open cover",
+          "url": "https://github.com/ec1971/math-notes/commit/61989288d3be400e3564cd3f141dc38f09787eb0"
+        },
+        {
+          "sha": "98500008c39aa89b1f28fc945904e168c45ec02b",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T07:43:31-04:00",
+          "title": "Keep compactness examples as comparison table with grouped review insights",
+          "url": "https://github.com/ec1971/math-notes/commit/98500008c39aa89b1f28fc945904e168c45ec02b"
+        },
+        {
+          "sha": "ae62a00482cdf8f7fe2df9d323aca620ba95c5ae",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T08:10:50-04:00",
+          "title": "Record Lemma 26.1 and reverse-cover proof insight",
+          "url": "https://github.com/ec1971/math-notes/commit/ae62a00482cdf8f7fe2df9d323aca620ba95c5ae"
+        },
+        {
+          "sha": "067fd476a1b1121530c45a7b636d905dd49073af",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T08:33:55-04:00",
+          "title": "Add Munkres Theorem 26.2 compact closed subspaces",
+          "url": "https://github.com/ec1971/math-notes/commit/067fd476a1b1121530c45a7b636d905dd49073af"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/11-compactness.tex#L7",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/11-compactness.tex#L7",
+        "path": "topology/chapters/11-compactness.tex",
+        "line": 7
+      },
+      "recall": "Why must a compactness proof extract sets from the given arbitrary cover?"
+    },
+    {
+      "id": "4fa201f",
+      "track": "ai",
+      "title": "Matrix shapes make least squares concrete",
+      "description": "A worked rectangular design matrix connects feature augmentation, predictions, residuals, RSS, and prediction on new inputs. The normal equations are derived from scalar conditions; a residual plot makes the errors visible.",
+      "date": "2026-10-19",
+      "firstRecorded": "2026-10-19",
+      "evidence": [
+        {
+          "sha": "4fa201f7b60e4d73aa3f65e740afa2db713e5a20",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T15:58:28-04:00",
+          "title": "Align multiple linear regression notes with ESL matrix notation and normal equations",
+          "url": "https://github.com/ec1971/math-notes/commit/4fa201f7b60e4d73aa3f65e740afa2db713e5a20"
+        },
+        {
+          "sha": "3dbfa0e0d32eed740db94bab6b1b34ebd4d5d697",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T16:32:01-04:00",
+          "title": "Add worked matrix-shape example for multiple linear regression",
+          "url": "https://github.com/ec1971/math-notes/commit/3dbfa0e0d32eed740db94bab6b1b34ebd4d5d697"
+        },
+        {
+          "sha": "e10680a19483d5f97d57815a0ca19c8cc233266b",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T16:36:57-04:00",
+          "title": "Expand regression shape example with residual plot and loss comparison",
+          "url": "https://github.com/ec1971/math-notes/commit/e10680a19483d5f97d57815a0ca19c8cc233266b"
+        },
+        {
+          "sha": "4db2a9829148b76817de6ababdbc32911eeac4d1",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T16:57:48-04:00",
+          "title": "Derive multiple-regression normal equations from scalar conditions",
+          "url": "https://github.com/ec1971/math-notes/commit/4db2a9829148b76817de6ababdbc32911eeac4d1"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/03-linear-models.tex#L397",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/03-linear-models.tex#L397",
+        "path": "ai/chapters/03-linear-models.tex",
+        "line": 397
+      },
+      "recall": "How does each matrix dimension follow from the number of observations and features?"
+    },
+    {
+      "id": "99f2e76",
+      "track": "analysis",
+      "title": "The chain rule survives a vanishing inner increment",
+      "description": "The first analysis notes prove continuity from differentiability and develop two chain-rule proofs. Extending the difference quotient and using little-o both address the case where the inner increment is zero.",
+      "date": "2026-10-19",
+      "firstRecorded": "2026-10-19",
+      "evidence": [
+        {
+          "sha": "99f2e763bd2b18a3de246fa6aef25f6cbc23c1d6",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T09:52:36-04:00",
+          "title": "Begin differentiation notes with one-variable derivative and continuity proof",
+          "url": "https://github.com/ec1971/math-notes/commit/99f2e763bd2b18a3de246fa6aef25f6cbc23c1d6"
+        },
+        {
+          "sha": "a1ba0555849030b429be5fa264ef94630c162743",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T10:24:19-04:00",
+          "title": "Preserve chain rule proof with zero inner-increment case",
+          "url": "https://github.com/ec1971/math-notes/commit/a1ba0555849030b429be5fa264ef94630c162743"
+        },
+        {
+          "sha": "a9445910442b15d50e0eb4a9077bff11931f9676",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T19:42:31-04:00",
+          "title": "Add little-o chain rule proof and zero-increment intuition",
+          "url": "https://github.com/ec1971/math-notes/commit/a9445910442b15d50e0eb4a9077bff11931f9676"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/analysis/chapters/01-differentiation.tex#L41",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/analysis/chapters/01-differentiation.tex#L41",
+        "path": "analysis/chapters/01-differentiation.tex",
+        "line": 41
+      },
+      "recall": "Why can the inner increment vanish for nonzero t, and how do both proofs handle it?"
+    },
+    {
+      "id": "0cc3a38",
+      "track": "ai",
+      "title": "Closer inputs still leave random labels",
+      "description": "The Bayes rule chooses the most probable label; the asymptotic binary 1-NN calculation gives error 2p(1-p) and its factor-two bound. More data bring inputs close without eliminating label randomness.",
+      "date": "2026-10-19",
+      "firstRecorded": "2026-10-19",
+      "evidence": [
+        {
+          "sha": "0cc3a38dd2c5d48e5f975be921b3647f477f2218",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T20:05:52-04:00",
+          "title": "Add Bayes optimal classifier definition, argmax intuition, and proof of optimality",
+          "url": "https://github.com/ec1971/math-notes/commit/0cc3a38dd2c5d48e5f975be921b3647f477f2218"
+        },
+        {
+          "sha": "b2cebcaa388c5f31361a22c5b1b76ed1394602e6",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T20:10:55-04:00",
+          "title": "Make Bayes classifier notes more explanatory and remove expectation formula",
+          "url": "https://github.com/ec1971/math-notes/commit/b2cebcaa388c5f31361a22c5b1b76ed1394602e6"
+        },
+        {
+          "sha": "c42da9f5bfd546d867c244f0eb5ea1cce7b9b61c",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T20:37:00-04:00",
+          "title": "Summarize 1-NN asymptotic error proof and factor-two bound",
+          "url": "https://github.com/ec1971/math-notes/commit/c42da9f5bfd546d867c244f0eb5ea1cce7b9b61c"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/04-nearest-neighbors.tex#L230",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/04-nearest-neighbors.tex#L230",
+        "path": "ai/chapters/04-nearest-neighbors.tex",
+        "line": 230
+      },
+      "recall": "Why can 1-NN have higher limiting error than the Bayes rule even when the input distance tends to zero?"
+    },
+    {
+      "id": "83c44e6",
+      "track": "topology",
+      "title": "A tube bridges slices and finite products",
+      "description": "The tube lemma packages a compact vertical slice inside one neighborhood. Compactness is applied first to the slice and then to the other factor, producing a finite subcover of the original cover.",
+      "date": "2026-10-20",
+      "firstRecorded": "2026-10-20",
+      "evidence": [
+        {
+          "sha": "83c44e64db1e42c2d331ba46e75ecf3c5b88b32e",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T08:04:34-04:00",
+          "title": "Record finite-product cover quantifier pitfall before Munkres 26.7",
+          "url": "https://github.com/ec1971/math-notes/commit/83c44e64db1e42c2d331ba46e75ecf3c5b88b32e"
+        },
+        {
+          "sha": "d1e248a4ba125df05160c3caa1296980c38e2979",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T08:18:31-04:00",
+          "title": "Add tube lemma and finite-product compactness proof with slice explanation",
+          "url": "https://github.com/ec1971/math-notes/commit/d1e248a4ba125df05160c3caa1296980c38e2979"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/11-compactness.tex#L467",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/11-compactness.tex#L467",
+        "path": "topology/chapters/11-compactness.tex",
+        "line": 467
+      },
+      "recall": "Why is covering a vertical slice insufficient until we obtain a tube?"
+    },
+    {
+      "id": "925a8d9",
+      "track": "analysis",
+      "title": "Straight-line derivatives miss a curved obstruction",
+      "description": "Directional derivatives are typed as output velocities. The parabola example has every directional derivative but fails continuity and composition; the exercise map sends a straight line into the same parabola.",
+      "date": "2026-10-20",
+      "firstRecorded": "2026-10-19",
+      "evidence": [
+        {
+          "sha": "925a8d93c612b0324df51c9d1c8c13ea04b60ef7",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T10:43:42-04:00",
+          "title": "Record directional derivative and why line increments stay in domain",
+          "url": "https://github.com/ec1971/math-notes/commit/925a8d93c612b0324df51c9d1c8c13ea04b60ef7"
+        },
+        {
+          "sha": "41696bb64c0fd33800c3700b18c038535eac6fbf",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T10:52:00-04:00",
+          "title": "Clarify directional derivative types and illustrate output velocity",
+          "url": "https://github.com/ec1971/math-notes/commit/41696bb64c0fd33800c3700b18c038535eac6fbf"
+        },
+        {
+          "sha": "b0520468a6859d3216c66e7f2ea3c55c2719be30",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T09:15:12-04:00",
+          "title": "Explain directional-derivative limitations using Munkres Example 3",
+          "url": "https://github.com/ec1971/math-notes/commit/b0520468a6859d3216c66e7f2ea3c55c2719be30"
+        },
+        {
+          "sha": "5ea36eea02c41f85b42e7ab7bd472e28e5a07ffe",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T09:31:45-04:00",
+          "title": "Unify curved-path counterexample for continuity and composition",
+          "url": "https://github.com/ec1971/math-notes/commit/5ea36eea02c41f85b42e7ab7bd472e28e5a07ffe"
+        },
+        {
+          "sha": "e45a057d3aeb5e27484778c5ec3deb81d9c1b018",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T09:38:57-04:00",
+          "title": "Relate Exercise 7.4 composition counterexample to the parabola curve",
+          "url": "https://github.com/ec1971/math-notes/commit/e45a057d3aeb5e27484778c5ec3deb81d9c1b018"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/analysis/chapters/01-differentiation.tex#L127",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/analysis/chapters/01-differentiation.tex#L127",
+        "path": "analysis/chapters/01-differentiation.tex",
+        "line": 127
+      },
+      "recall": "Why does knowing the limit on every fixed line fail to control approach along a parabola?"
+    },
+    {
+      "id": "39c4696",
+      "track": "ai",
+      "title": "A regression score can become a classification rule",
+      "description": "The notes distinguish a fitted real-valued score from its thresholded label, explain the input-output hyperplane, and separate sources of classification error.",
+      "date": "2026-10-20",
+      "firstRecorded": "2026-10-19",
+      "evidence": [
+        {
+          "sha": "39c46963683799a9b6ea53b6adc996e652d2b9d8",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T16:31:18-04:00",
+          "title": "Clarify geometric meaning and limits of regression hyperplane",
+          "url": "https://github.com/ec1971/math-notes/commit/39c46963683799a9b6ea53b6adc996e652d2b9d8"
+        },
+        {
+          "sha": "9e2c95b02c38867a66058bae118dd00c77569599",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T17:22:53-04:00",
+          "title": "Explain binary linear classification and sources of error",
+          "url": "https://github.com/ec1971/math-notes/commit/9e2c95b02c38867a66058bae118dd00c77569599"
+        },
+        {
+          "sha": "776a873f9209701d8fb1fffc8070ebb641061a70",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T13:41:48-04:00",
+          "title": "Consolidate and clarify ESL linear model classification notes",
+          "url": "https://github.com/ec1971/math-notes/commit/776a873f9209701d8fb1fffc8070ebb641061a70"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/03-linear-models.tex#L762",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/03-linear-models.tex#L762",
+        "path": "ai/chapters/03-linear-models.tex",
+        "line": 762
+      },
+      "recall": "What changes when we threshold a real-valued regression prediction to obtain a class?"
+    },
+    {
+      "id": "0424d25",
+      "track": "ai",
+      "title": "Uncertainty distinguishes the model from the outcome",
+      "description": "The fair-coin example sharpens epistemic versus aleatoric uncertainty: knowing the data-generating probability does not remove randomness in the next outcome.",
+      "date": "2026-10-20",
+      "firstRecorded": "2026-10-20",
+      "evidence": [
+        {
+          "sha": "0424d25ee79fe356dc30cfb0cf1be83ab0638c81",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T16:17:43-04:00",
+          "title": "Clarify epistemic and aleatoric uncertainty using PML fair-coin example",
+          "url": "https://github.com/ec1971/math-notes/commit/0424d25ee79fe356dc30cfb0cf1be83ab0638c81"
+        },
+        {
+          "sha": "931a6e0516d81ff78ee514d0eb0045d08f368064",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T16:22:47-04:00",
+          "title": "Polish uncertainty definitions and section flow",
+          "url": "https://github.com/ec1971/math-notes/commit/931a6e0516d81ff78ee514d0eb0045d08f368064"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/01-introduction.tex#L617",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/01-introduction.tex#L617",
+        "path": "ai/chapters/01-introduction.tex",
+        "line": 617
+      },
+      "recall": "How can a coin’s probability be known while its next outcome remains uncertain?"
+    },
+    {
+      "id": "02e2f33",
+      "track": "ai",
+      "title": "Conditioning changes what another event tells us",
+      "description": "Conditional independence is developed from the conditional-probability definitions, including the positivity assumptions needed to divide. The common-cause example separates an intuitive explanation from an automatic guarantee.",
+      "date": "2026-10-20",
+      "firstRecorded": "2026-10-20",
+      "evidence": [
+        {
+          "sha": "02e2f333818a3e75fe1dad96010bfa698cfca136",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T16:41:32-04:00",
+          "title": "Explain conditional independence with full derivation",
+          "url": "https://github.com/ec1971/math-notes/commit/02e2f333818a3e75fe1dad96010bfa698cfca136"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/02-probability-and-inference.tex#L279",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/02-probability-and-inference.tex#L279",
+        "path": "ai/chapters/02-probability-and-inference.tex",
+        "line": 279
+      },
+      "recall": "Under which positivity assumptions is conditional independence equivalent to P(A given B and C) = P(A given C)?"
+    },
+    {
+      "id": "eb1fcae",
+      "track": "ai",
+      "title": "Locality has an exponential sample-size cost",
+      "description": "The volume argument derives expected local counts with indicators, distinguishes coordinate width from probability mass, and visualizes 0.9 to the d. Intrinsic-dimensional structure explains when the uniform ambient-space model can overstate the difficulty.",
+      "date": "2026-10-20",
+      "firstRecorded": "2026-10-20",
+      "evidence": [
+        {
+          "sha": "eb1fcaeee456047b41e444a849495aab69f741b8",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T19:23:20-04:00",
+          "title": "Explain curse of dimensionality and intrinsic dimension in k-NN notes",
+          "url": "https://github.com/ec1971/math-notes/commit/eb1fcaeee456047b41e444a849495aab69f741b8"
+        },
+        {
+          "sha": "0ebef7aa83f2390891fde08586ba7524d11b05d9",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T19:30:28-04:00",
+          "title": "Expand k-NN volume heuristic with indicator expectation derivation",
+          "url": "https://github.com/ec1971/math-notes/commit/0ebef7aa83f2390891fde08586ba7524d11b05d9"
+        },
+        {
+          "sha": "7a911b653c249cd39730a588eb08e21d6bc34f48",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T20:26:05-04:00",
+          "title": "Clarify coordinate extent versus probability mass in high dimensions",
+          "url": "https://github.com/ec1971/math-notes/commit/7a911b653c249cd39730a588eb08e21d6bc34f48"
+        },
+        {
+          "sha": "ab2854a704d44828968c83267ef28dc78e01fa64",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T20:28:57-04:00",
+          "title": "Illustrate coordinate widths and high-dimensional volume decay",
+          "url": "https://github.com/ec1971/math-notes/commit/ab2854a704d44828968c83267ef28dc78e01fa64"
+        },
+        {
+          "sha": "1b9731fc2cc1ee3f9390dc7f4a50b2f677681840",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T20:52:26-04:00",
+          "title": "Expand intrinsic dimension discussion with subspaces, manifolds, and k-NN implications",
+          "url": "https://github.com/ec1971/math-notes/commit/1b9731fc2cc1ee3f9390dc7f4a50b2f677681840"
+        },
+        {
+          "sha": "092847e963e65e68b668e0c5f7aadfdf993b277e",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T21:00:25-04:00",
+          "title": "Rewrite dimensionality section around locality, sample size, and intrinsic structure",
+          "url": "https://github.com/ec1971/math-notes/commit/092847e963e65e68b668e0c5f7aadfdf993b277e"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/04-nearest-neighbors.tex#L321",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/ai/chapters/04-nearest-neighbors.tex#L321",
+        "path": "ai/chapters/04-nearest-neighbors.tex",
+        "line": 321
+      },
+      "recall": "With fixed sample size, why can collecting more neighbors sacrifice the locality needed for similar labels?"
+    },
+    {
+      "id": "0f0d085",
+      "track": "topology",
+      "title": "Complements connect open covers with finite intersections",
+      "description": "The closed-set compactness criterion is proved in both directions using De Morgan’s laws. Its quantifiers distinguish finite selections from the entire collection; nested nonempty closed sets follow as a corollary.",
+      "date": "2026-10-21",
+      "firstRecorded": "2026-10-21",
+      "evidence": [
+        {
+          "sha": "0f0d0856db4ee1df73cddb0bc33a1ef85de3017e",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T05:40:26-04:00",
+          "title": "Introduce finite intersection property and clarify compactness quantifiers",
+          "url": "https://github.com/ec1971/math-notes/commit/0f0d0856db4ee1df73cddb0bc33a1ef85de3017e"
+        },
+        {
+          "sha": "d99773529e1fbc1f25bc8e6e5d59287f839f3620",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T06:12:07-04:00",
+          "title": "Preserve FIP theorem forward proof and De Morgan setup",
+          "url": "https://github.com/ec1971/math-notes/commit/d99773529e1fbc1f25bc8e6e5d59287f839f3620"
+        },
+        {
+          "sha": "887f293ba77a815893af793c911967287f88624b",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T06:14:25-04:00",
+          "title": "Complete Munkres Theorem 26.9 proof in both directions",
+          "url": "https://github.com/ec1971/math-notes/commit/887f293ba77a815893af793c911967287f88624b"
+        },
+        {
+          "sha": "85952f5cf2e41df7898172a1679bf36b84507884",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T06:16:19-04:00",
+          "title": "Record nested closed sets corollary of compactness criterion",
+          "url": "https://github.com/ec1971/math-notes/commit/85952f5cf2e41df7898172a1679bf36b84507884"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/11-compactness.tex#L601",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/11-compactness.tex#L601",
+        "path": "topology/chapters/11-compactness.tex",
+        "line": 601
+      },
+      "recall": "How does failure of a finite subcover become the finite intersection property of the complements?"
+    },
+    {
+      "id": "90b1f83",
+      "track": "topology",
+      "title": "Compact sets interact with separation and continuous maps",
+      "description": "Closed-subspace compactness is joined by Hausdorff closedness, point-versus-compact-set separation, preservation by continuous images, and the compact-to-Hausdorff bijection criterion. Coarser topologies preserve compactness.",
+      "date": "2026-10-21",
+      "firstRecorded": "2026-10-20",
+      "evidence": [
+        {
+          "sha": "90b1f83b33361ec7d1f3e731a7a774156645e094",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T06:58:21-04:00",
+          "title": "Add compact Hausdorff closedness theorem with schematic TikZ proof",
+          "url": "https://github.com/ec1971/math-notes/commit/90b1f83b33361ec7d1f3e731a7a774156645e094"
+        },
+        {
+          "sha": "680aeb26a292d6e68dd2b850c83d897a1f2c7861",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T07:01:33-04:00",
+          "title": "Add Munkres Lemma 26.4 and interval and cofinite examples",
+          "url": "https://github.com/ec1971/math-notes/commit/680aeb26a292d6e68dd2b850c83d897a1f2c7861"
+        },
+        {
+          "sha": "0759524a155573aa92b6efa600f79d2772e6815a",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T07:24:22-04:00",
+          "title": "Add concise proofs of Munkres compactness Theorems 26.5 and 26.6",
+          "url": "https://github.com/ec1971/math-notes/commit/0759524a155573aa92b6efa600f79d2772e6815a"
+        },
+        {
+          "sha": "c80a215cd4fe9df2f077932802a0bdb4528c0954",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T06:38:31-04:00",
+          "title": "Record compactness preservation under coarser topologies",
+          "url": "https://github.com/ec1971/math-notes/commit/c80a215cd4fe9df2f077932802a0bdb4528c0954"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/11-compactness.tex#L260",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/topology/chapters/11-compactness.tex#L260",
+        "path": "topology/chapters/11-compactness.tex",
+        "line": 260
+      },
+      "recall": "Where does compactness turn the many Hausdorff neighborhoods into finitely many?"
+    },
+    {
+      "id": "4533924",
+      "track": "analysis",
+      "title": "A derivative controls all small increments at once",
+      "description": "Vector convergence and function limits lead to the normalized-error definition of a multivariable derivative. Basis vectors prove uniqueness; directional derivatives become a linear function of direction, and removing the normalization proves continuity.",
+      "date": "2026-10-21",
+      "firstRecorded": "2026-10-20",
+      "evidence": [
+        {
+          "sha": "45339242f5555159047b01d618c5bb2e0671a533",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T10:13:04-04:00",
+          "title": "Add concise one-variable linear-approximation reformulation",
+          "url": "https://github.com/ec1971/math-notes/commit/45339242f5555159047b01d618c5bb2e0671a533"
+        },
+        {
+          "sha": "33c99e7a34991ddd4aedd4e7510367b97e3c4eec",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T10:31:06-04:00",
+          "title": "Connect vector limits to Euclidean topology and coordinatewise convergence",
+          "url": "https://github.com/ec1971/math-notes/commit/33c99e7a34991ddd4aedd4e7510367b97e3c4eec"
+        },
+        {
+          "sha": "a197aa7cdac12b61f6d668e3755536d8a9f78788",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T10:42:48-04:00",
+          "title": "Add multivariable derivative definition using linear approximation",
+          "url": "https://github.com/ec1971/math-notes/commit/a197aa7cdac12b61f6d668e3755536d8a9f78788"
+        },
+        {
+          "sha": "c41914df42d34aaf3f047870b043120450cccec9",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T10:44:22-04:00",
+          "title": "Prove uniqueness of the multivariable derivative via basis vectors",
+          "url": "https://github.com/ec1971/math-notes/commit/c41914df42d34aaf3f047870b043120450cccec9"
+        },
+        {
+          "sha": "2f2dbcd1cd344e43a42f04f984396d79136a2686",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T07:28:29-04:00",
+          "title": "Add Theorem 5.1 on directional derivatives of differentiable maps",
+          "url": "https://github.com/ec1971/math-notes/commit/2f2dbcd1cd344e43a42f04f984396d79136a2686"
+        },
+        {
+          "sha": "9e9daf796a78a5d6987aa1b0bd2afa8f3b8a77bc",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T08:09:18-04:00",
+          "title": "Add continuity theorem with normalized-error proof insight",
+          "url": "https://github.com/ec1971/math-notes/commit/9e9daf796a78a5d6987aa1b0bd2afa8f3b8a77bc"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/analysis/chapters/01-differentiation.tex#L291",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/analysis/chapters/01-differentiation.tex#L291",
+        "path": "analysis/chapters/01-differentiation.tex",
+        "line": 291
+      },
+      "recall": "Why multiply the normalized error by the increment norm before proving continuity?"
+    },
+    {
+      "id": "024b006",
+      "track": "analysis",
+      "title": "The Jacobian separates input directions from output components",
+      "description": "The new overview distinguishes a scalar partial derivative, a component function’s full derivative, and the Jacobian. Rows index outputs and columns index inputs; the implications to be established are stated separately from completed proofs.",
+      "date": "2026-10-21",
+      "firstRecorded": "2026-10-21",
+      "evidence": [
+        {
+          "sha": "024b006f8f26ebe67211e6eddb9e3d0d956e6d4f",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T08:11:44-04:00",
+          "title": "Introduce partial derivatives and Jacobian with conceptual overview",
+          "url": "https://github.com/ec1971/math-notes/commit/024b006f8f26ebe67211e6eddb9e3d0d956e6d4f"
+        },
+        {
+          "sha": "31be595b4eb0e95068fbaae69b61c9bd8a0566d3",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T08:16:59-04:00",
+          "title": "Clarify component differentiability versus partial derivatives",
+          "url": "https://github.com/ec1971/math-notes/commit/31be595b4eb0e95068fbaae69b61c9bd8a0566d3"
+        },
+        {
+          "sha": "227ef064553dd4ea06b014172c74631f9d8d4a2d",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T08:18:59-04:00",
+          "title": "Clarify input and output indexing before Jacobian theorems",
+          "url": "https://github.com/ec1971/math-notes/commit/227ef064553dd4ea06b014172c74631f9d8d4a2d"
+        }
+      ],
+      "note": {
+        "href": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/analysis/chapters/01-differentiation.tex#L498",
+        "pdf": null,
+        "source": "https://github.com/ec1971/math-notes/blob/227ef064553dd4ea06b014172c74631f9d8d4a2d/analysis/chapters/01-differentiation.tex#L498",
+        "path": "analysis/chapters/01-differentiation.tex",
+        "line": 498
+      },
+      "recall": "What are the types of a partial derivative, a component derivative, and the full Jacobian?"
     }
   ],
   "history": [
+    {
+      "title": "Clarify input and output indexing before Jacobian theorems",
+      "date": "2026-10-21",
+      "commits": [
+        {
+          "sha": "227ef064553dd4ea06b014172c74631f9d8d4a2d",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T08:18:59-04:00",
+          "title": "Clarify input and output indexing before Jacobian theorems",
+          "url": "https://github.com/ec1971/math-notes/commit/227ef064553dd4ea06b014172c74631f9d8d4a2d"
+        }
+      ]
+    },
+    {
+      "title": "Clarify component differentiability versus partial derivatives",
+      "date": "2026-10-21",
+      "commits": [
+        {
+          "sha": "31be595b4eb0e95068fbaae69b61c9bd8a0566d3",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T08:16:59-04:00",
+          "title": "Clarify component differentiability versus partial derivatives",
+          "url": "https://github.com/ec1971/math-notes/commit/31be595b4eb0e95068fbaae69b61c9bd8a0566d3"
+        }
+      ]
+    },
+    {
+      "title": "Introduce partial derivatives and Jacobian with conceptual overview",
+      "date": "2026-10-21",
+      "commits": [
+        {
+          "sha": "024b006f8f26ebe67211e6eddb9e3d0d956e6d4f",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T08:11:44-04:00",
+          "title": "Introduce partial derivatives and Jacobian with conceptual overview",
+          "url": "https://github.com/ec1971/math-notes/commit/024b006f8f26ebe67211e6eddb9e3d0d956e6d4f"
+        }
+      ]
+    },
+    {
+      "title": "Add continuity theorem with normalized-error proof insight",
+      "date": "2026-10-21",
+      "commits": [
+        {
+          "sha": "9e9daf796a78a5d6987aa1b0bd2afa8f3b8a77bc",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T08:09:18-04:00",
+          "title": "Add continuity theorem with normalized-error proof insight",
+          "url": "https://github.com/ec1971/math-notes/commit/9e9daf796a78a5d6987aa1b0bd2afa8f3b8a77bc"
+        }
+      ]
+    },
+    {
+      "title": "Clarify differentiability along each line through the origin",
+      "date": "2026-10-21",
+      "commits": [
+        {
+          "sha": "a13ffe433fd8f68bfdfe8c481ec67b50b95b110c",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T07:40:32-04:00",
+          "title": "Clarify differentiability along each line through the origin",
+          "url": "https://github.com/ec1971/math-notes/commit/a13ffe433fd8f68bfdfe8c481ec67b50b95b110c"
+        }
+      ]
+    },
+    {
+      "title": "Use Theorem 5.1 to rule out differentiability in Example 3",
+      "date": "2026-10-21",
+      "commits": [
+        {
+          "sha": "54a96df9f20b48e6548b6f9bbee54dc22016ceb8",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T07:37:20-04:00",
+          "title": "Use Theorem 5.1 to rule out differentiability in Example 3",
+          "url": "https://github.com/ec1971/math-notes/commit/54a96df9f20b48e6548b6f9bbee54dc22016ceb8"
+        }
+      ]
+    },
+    {
+      "title": "Add Theorem 5.1 on directional derivatives of differentiable maps",
+      "date": "2026-10-21",
+      "commits": [
+        {
+          "sha": "2f2dbcd1cd344e43a42f04f984396d79136a2686",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T07:28:29-04:00",
+          "title": "Add Theorem 5.1 on directional derivatives of differentiable maps",
+          "url": "https://github.com/ec1971/math-notes/commit/2f2dbcd1cd344e43a42f04f984396d79136a2686"
+        }
+      ]
+    },
+    {
+      "title": "Define multivariable function limits before derivative",
+      "date": "2026-10-21",
+      "commits": [
+        {
+          "sha": "a1a33d500fff0fccdb9c26dd81e379e762067a6d",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T07:19:26-04:00",
+          "title": "Define multivariable function limits before derivative",
+          "url": "https://github.com/ec1971/math-notes/commit/a1a33d500fff0fccdb9c26dd81e379e762067a6d"
+        }
+      ]
+    },
+    {
+      "title": "Remove repetitive Munkres source lines from compactness chapter",
+      "date": "2026-10-21",
+      "commits": [
+        {
+          "sha": "f9bd8e2bcfd3e29a613933de16fef7de778ea1cf",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T06:40:35-04:00",
+          "title": "Remove repetitive Munkres source lines from compactness chapter",
+          "url": "https://github.com/ec1971/math-notes/commit/f9bd8e2bcfd3e29a613933de16fef7de778ea1cf"
+        }
+      ]
+    },
+    {
+      "title": "Record compactness preservation under coarser topologies",
+      "date": "2026-10-21",
+      "commits": [
+        {
+          "sha": "c80a215cd4fe9df2f077932802a0bdb4528c0954",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T06:38:31-04:00",
+          "title": "Record compactness preservation under coarser topologies",
+          "url": "https://github.com/ec1971/math-notes/commit/c80a215cd4fe9df2f077932802a0bdb4528c0954"
+        }
+      ]
+    },
+    {
+      "title": "Record nested closed sets corollary of compactness criterion",
+      "date": "2026-10-21",
+      "commits": [
+        {
+          "sha": "85952f5cf2e41df7898172a1679bf36b84507884",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T06:16:19-04:00",
+          "title": "Record nested closed sets corollary of compactness criterion",
+          "url": "https://github.com/ec1971/math-notes/commit/85952f5cf2e41df7898172a1679bf36b84507884"
+        }
+      ]
+    },
+    {
+      "title": "Complete Munkres Theorem 26.9 proof in both directions",
+      "date": "2026-10-21",
+      "commits": [
+        {
+          "sha": "887f293ba77a815893af793c911967287f88624b",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T06:14:25-04:00",
+          "title": "Complete Munkres Theorem 26.9 proof in both directions",
+          "url": "https://github.com/ec1971/math-notes/commit/887f293ba77a815893af793c911967287f88624b"
+        }
+      ]
+    },
+    {
+      "title": "Preserve FIP theorem forward proof and De Morgan setup",
+      "date": "2026-10-21",
+      "commits": [
+        {
+          "sha": "d99773529e1fbc1f25bc8e6e5d59287f839f3620",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T06:12:07-04:00",
+          "title": "Preserve FIP theorem forward proof and De Morgan setup",
+          "url": "https://github.com/ec1971/math-notes/commit/d99773529e1fbc1f25bc8e6e5d59287f839f3620"
+        }
+      ]
+    },
+    {
+      "title": "Unpack FIP versus compactness theorem with side-by-side quantifiers",
+      "date": "2026-10-21",
+      "commits": [
+        {
+          "sha": "f2cbbe143556056831993475e1c1e392cdaf26f6",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T05:55:38-04:00",
+          "title": "Unpack FIP versus compactness theorem with side-by-side quantifiers",
+          "url": "https://github.com/ec1971/math-notes/commit/f2cbbe143556056831993475e1c1e392cdaf26f6"
+        }
+      ]
+    },
+    {
+      "title": "Sharpen FIP remark to contrast finite and total intersections",
+      "date": "2026-10-21",
+      "commits": [
+        {
+          "sha": "2c0b3ca12a6b3b71b9d981155b701dfa36b397d6",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T05:52:31-04:00",
+          "title": "Sharpen FIP remark to contrast finite and total intersections",
+          "url": "https://github.com/ec1971/math-notes/commit/2c0b3ca12a6b3b71b9d981155b701dfa36b397d6"
+        }
+      ]
+    },
+    {
+      "title": "Keep FIP clarification to finite versus entire intersections",
+      "date": "2026-10-21",
+      "commits": [
+        {
+          "sha": "16961e8f29ca39e02a4df87a89854734dfe7d9c0",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T05:49:03-04:00",
+          "title": "Keep FIP clarification to finite versus entire intersections",
+          "url": "https://github.com/ec1971/math-notes/commit/16961e8f29ca39e02a4df87a89854734dfe7d9c0"
+        }
+      ]
+    },
+    {
+      "title": "Clarify how compactness theorem strengthens the FIP definition",
+      "date": "2026-10-21",
+      "commits": [
+        {
+          "sha": "2f410e75e98d597ebd43eefe036da02441f677be",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T05:47:41-04:00",
+          "title": "Clarify how compactness theorem strengthens the FIP definition",
+          "url": "https://github.com/ec1971/math-notes/commit/2f410e75e98d597ebd43eefe036da02441f677be"
+        }
+      ]
+    },
+    {
+      "title": "Introduce finite intersection property and clarify compactness quantifiers",
+      "date": "2026-10-21",
+      "commits": [
+        {
+          "sha": "0f0d0856db4ee1df73cddb0bc33a1ef85de3017e",
+          "date": "2026-10-21",
+          "timestamp": "2026-10-21T05:40:26-04:00",
+          "title": "Introduce finite intersection property and clarify compactness quantifiers",
+          "url": "https://github.com/ec1971/math-notes/commit/0f0d0856db4ee1df73cddb0bc33a1ef85de3017e"
+        }
+      ]
+    },
+    {
+      "title": "Rewrite dimensionality section around locality, sample size, and intrinsic structure",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "092847e963e65e68b668e0c5f7aadfdf993b277e",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T21:00:25-04:00",
+          "title": "Rewrite dimensionality section around locality, sample size, and intrinsic structure",
+          "url": "https://github.com/ec1971/math-notes/commit/092847e963e65e68b668e0c5f7aadfdf993b277e"
+        }
+      ]
+    },
+    {
+      "title": "Tighten definitions and avoid duplicating manifold characterization",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "97b3db732d8e2ec220ef86e38d51f8ce03d00d7e",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T20:56:19-04:00",
+          "title": "Tighten definitions and avoid duplicating manifold characterization",
+          "url": "https://github.com/ec1971/math-notes/commit/97b3db732d8e2ec220ef86e38d51f8ce03d00d7e"
+        }
+      ]
+    },
+    {
+      "title": "Restructure curse of dimensionality as definitions, examples, and remarks; use face-image example",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "db365bba72f5c7a172b53b9df95dcd114fd1a71e",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T20:56:10-04:00",
+          "title": "Restructure curse of dimensionality as definitions, examples, and remarks; use face-image example",
+          "url": "https://github.com/ec1971/math-notes/commit/db365bba72f5c7a172b53b9df95dcd114fd1a71e"
+        }
+      ]
+    },
+    {
+      "title": "Expand intrinsic dimension discussion with subspaces, manifolds, and k-NN implications",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "1b9731fc2cc1ee3f9390dc7f4a50b2f677681840",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T20:52:26-04:00",
+          "title": "Expand intrinsic dimension discussion with subspaces, manifolds, and k-NN implications",
+          "url": "https://github.com/ec1971/math-notes/commit/1b9731fc2cc1ee3f9390dc7f4a50b2f677681840"
+        }
+      ]
+    },
+    {
+      "title": "Clarify nearest versus close and k-NN locality assumption",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "6fe1f271e3a2a5a2a56f2d62f4d4b14e3c851565",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T20:42:10-04:00",
+          "title": "Clarify nearest versus close and k-NN locality assumption",
+          "url": "https://github.com/ec1971/math-notes/commit/6fe1f271e3a2a5a2a56f2d62f4d4b14e3c851565"
+        }
+      ]
+    },
+    {
+      "title": "Center dimensionality explanation on the locality and sample-size tradeoff",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "8ded7a4576b21edc7735b9a59692890e5c5eef43",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T20:36:36-04:00",
+          "title": "Center dimensionality explanation on the locality and sample-size tradeoff",
+          "url": "https://github.com/ec1971/math-notes/commit/8ded7a4576b21edc7735b9a59692890e5c5eef43"
+        }
+      ]
+    },
+    {
+      "title": "Illustrate coordinate widths and high-dimensional volume decay",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "ab2854a704d44828968c83267ef28dc78e01fa64",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T20:28:57-04:00",
+          "title": "Illustrate coordinate widths and high-dimensional volume decay",
+          "url": "https://github.com/ec1971/math-notes/commit/ab2854a704d44828968c83267ef28dc78e01fa64"
+        }
+      ]
+    },
+    {
+      "title": "Clarify coordinate extent versus probability mass in high dimensions",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "7a911b653c249cd39730a588eb08e21d6bc34f48",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T20:26:05-04:00",
+          "title": "Clarify coordinate extent versus probability mass in high dimensions",
+          "url": "https://github.com/ec1971/math-notes/commit/7a911b653c249cd39730a588eb08e21d6bc34f48"
+        }
+      ]
+    },
+    {
+      "title": "Update AI/ML notes",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "ff3213e23eb48a1c7870199e6c31ffcf08460cf4",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T19:32:41-04:00",
+          "title": "Update AI/ML notes",
+          "url": "https://github.com/ec1971/math-notes/commit/ff3213e23eb48a1c7870199e6c31ffcf08460cf4"
+        }
+      ]
+    },
+    {
+      "title": "Expand k-NN volume heuristic with indicator expectation derivation",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "0ebef7aa83f2390891fde08586ba7524d11b05d9",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T19:30:28-04:00",
+          "title": "Expand k-NN volume heuristic with indicator expectation derivation",
+          "url": "https://github.com/ec1971/math-notes/commit/0ebef7aa83f2390891fde08586ba7524d11b05d9"
+        }
+      ]
+    },
+    {
+      "title": "Explain curse of dimensionality and intrinsic dimension in k-NN notes",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "eb1fcaeee456047b41e444a849495aab69f741b8",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T19:23:20-04:00",
+          "title": "Explain curse of dimensionality and intrinsic dimension in k-NN notes",
+          "url": "https://github.com/ec1971/math-notes/commit/eb1fcaeee456047b41e444a849495aab69f741b8"
+        }
+      ]
+    },
+    {
+      "title": "Explain conditional independence with full derivation",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "02e2f333818a3e75fe1dad96010bfa698cfca136",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T16:41:32-04:00",
+          "title": "Explain conditional independence with full derivation",
+          "url": "https://github.com/ec1971/math-notes/commit/02e2f333818a3e75fe1dad96010bfa698cfca136"
+        }
+      ]
+    },
+    {
+      "title": "Polish uncertainty definitions and section flow",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "931a6e0516d81ff78ee514d0eb0045d08f368064",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T16:22:47-04:00",
+          "title": "Polish uncertainty definitions and section flow",
+          "url": "https://github.com/ec1971/math-notes/commit/931a6e0516d81ff78ee514d0eb0045d08f368064"
+        }
+      ]
+    },
+    {
+      "title": "Clarify epistemic and aleatoric uncertainty using PML fair-coin example",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "0424d25ee79fe356dc30cfb0cf1be83ab0638c81",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T16:17:43-04:00",
+          "title": "Clarify epistemic and aleatoric uncertainty using PML fair-coin example",
+          "url": "https://github.com/ec1971/math-notes/commit/0424d25ee79fe356dc30cfb0cf1be83ab0638c81"
+        }
+      ]
+    },
+    {
+      "title": "Consolidate and clarify ESL linear model classification notes",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "776a873f9209701d8fb1fffc8070ebb641061a70",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T13:41:48-04:00",
+          "title": "Consolidate and clarify ESL linear model classification notes",
+          "url": "https://github.com/ec1971/math-notes/commit/776a873f9209701d8fb1fffc8070ebb641061a70"
+        }
+      ]
+    },
+    {
+      "title": "Prove uniqueness of the multivariable derivative via basis vectors",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "c41914df42d34aaf3f047870b043120450cccec9",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T10:44:22-04:00",
+          "title": "Prove uniqueness of the multivariable derivative via basis vectors",
+          "url": "https://github.com/ec1971/math-notes/commit/c41914df42d34aaf3f047870b043120450cccec9"
+        }
+      ]
+    },
+    {
+      "title": "Add multivariable derivative definition using linear approximation",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "a197aa7cdac12b61f6d668e3755536d8a9f78788",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T10:42:48-04:00",
+          "title": "Add multivariable derivative definition using linear approximation",
+          "url": "https://github.com/ec1971/math-notes/commit/a197aa7cdac12b61f6d668e3755536d8a9f78788"
+        }
+      ]
+    },
+    {
+      "title": "Define vector sequence convergence before norm remark",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "23f076ad678da9eba843edef826dd1d8612e0d4f",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T10:40:22-04:00",
+          "title": "Define vector sequence convergence before norm remark",
+          "url": "https://github.com/ec1971/math-notes/commit/23f076ad678da9eba843edef826dd1d8612e0d4f"
+        }
+      ]
+    },
+    {
+      "title": "Focus vector convergence note on h approaching zero and norms",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "fec9df12e897816fb03f8fb6c372c9d105622b9a",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T10:34:09-04:00",
+          "title": "Focus vector convergence note on h approaching zero and norms",
+          "url": "https://github.com/ec1971/math-notes/commit/fec9df12e897816fb03f8fb6c372c9d105622b9a"
+        }
+      ]
+    },
+    {
+      "title": "Connect vector limits to Euclidean topology and coordinatewise convergence",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "33c99e7a34991ddd4aedd4e7510367b97e3c4eec",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T10:31:06-04:00",
+          "title": "Connect vector limits to Euclidean topology and coordinatewise convergence",
+          "url": "https://github.com/ec1971/math-notes/commit/33c99e7a34991ddd4aedd4e7510367b97e3c4eec"
+        }
+      ]
+    },
+    {
+      "title": "Clarify epsilon-delta definition for vector limits",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "45c866f437916454715f0a140b9be22cf3c43cc1",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T10:28:18-04:00",
+          "title": "Clarify epsilon-delta definition for vector limits",
+          "url": "https://github.com/ec1971/math-notes/commit/45c866f437916454715f0a140b9be22cf3c43cc1"
+        }
+      ]
+    },
+    {
+      "title": "Lead linear-approximation reformulation with motivation",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "f13bc588861d8a10b38ea3831495eb47f7131ef7",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T10:17:31-04:00",
+          "title": "Lead linear-approximation reformulation with motivation",
+          "url": "https://github.com/ec1971/math-notes/commit/f13bc588861d8a10b38ea3831495eb47f7131ef7"
+        }
+      ]
+    },
+    {
+      "title": "Add concise one-variable linear-approximation reformulation",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "45339242f5555159047b01d618c5bb2e0671a533",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T10:13:04-04:00",
+          "title": "Add concise one-variable linear-approximation reformulation",
+          "url": "https://github.com/ec1971/math-notes/commit/45339242f5555159047b01d618c5bb2e0671a533"
+        }
+      ]
+    },
+    {
+      "title": "Consolidate differentiation explanations and counterexample flow",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "5c609ba5b5fe096d62ca55b6311ef924a4968884",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T09:42:21-04:00",
+          "title": "Consolidate differentiation explanations and counterexample flow",
+          "url": "https://github.com/ec1971/math-notes/commit/5c609ba5b5fe096d62ca55b6311ef924a4968884"
+        }
+      ]
+    },
+    {
+      "title": "Relate Exercise 7.4 composition counterexample to the parabola curve",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "e45a057d3aeb5e27484778c5ec3deb81d9c1b018",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T09:38:57-04:00",
+          "title": "Relate Exercise 7.4 composition counterexample to the parabola curve",
+          "url": "https://github.com/ec1971/math-notes/commit/e45a057d3aeb5e27484778c5ec3deb81d9c1b018"
+        }
+      ]
+    },
+    {
+      "title": "Update repository files",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "4c650dbd7a3aaa5a620934f178cf7d1799ecac29",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T09:37:33-04:00",
+          "title": "Update repository files",
+          "url": "https://github.com/ec1971/math-notes/commit/4c650dbd7a3aaa5a620934f178cf7d1799ecac29"
+        },
+        {
+          "sha": "3a69290841edf13c4a8d4f804719e87e6877233d",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T10:54:51-04:00",
+          "title": "Update repository files",
+          "url": "https://github.com/ec1971/math-notes/commit/3a69290841edf13c4a8d4f804719e87e6877233d"
+        },
+        {
+          "sha": "8383f18f3b21741c277e70624dec5058eb26f9bf",
+          "date": "2026-10-13",
+          "timestamp": "2026-10-13T14:32:12-04:00",
+          "title": "Update repository files",
+          "url": "https://github.com/ec1971/math-notes/commit/8383f18f3b21741c277e70624dec5058eb26f9bf"
+        }
+      ]
+    },
+    {
+      "title": "Lead directional derivative counterexample with its two failures",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "11ca9956a749bb6bfc35db4bf74e9147265239ba",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T09:36:44-04:00",
+          "title": "Lead directional derivative counterexample with its two failures",
+          "url": "https://github.com/ec1971/math-notes/commit/11ca9956a749bb6bfc35db4bf74e9147265239ba"
+        }
+      ]
+    },
+    {
+      "title": "Unify curved-path counterexample for continuity and composition",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "5ea36eea02c41f85b42e7ab7bd472e28e5a07ffe",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T09:31:45-04:00",
+          "title": "Unify curved-path counterexample for continuity and composition",
+          "url": "https://github.com/ec1971/math-notes/commit/5ea36eea02c41f85b42e7ab7bd472e28e5a07ffe"
+        }
+      ]
+    },
+    {
+      "title": "Connect curved-path discontinuity test to Topology Exercise 12",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "fa01e13d607e33e067980e5374d3112e05c830e8",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T09:25:24-04:00",
+          "title": "Connect curved-path discontinuity test to Topology Exercise 12",
+          "url": "https://github.com/ec1971/math-notes/commit/fa01e13d607e33e067980e5374d3112e05c830e8"
+        }
+      ]
+    },
+    {
+      "title": "Connect directional-derivative counterexample to open-set continuity test",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "7ba56666d4187ea1e58ff8d36974f0cc21d4cd97",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T09:20:16-04:00",
+          "title": "Connect directional-derivative counterexample to open-set continuity test",
+          "url": "https://github.com/ec1971/math-notes/commit/7ba56666d4187ea1e58ff8d36974f0cc21d4cd97"
+        }
+      ]
+    },
+    {
+      "title": "Explain directional-derivative limitations using Munkres Example 3",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "b0520468a6859d3216c66e7f2ea3c55c2719be30",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T09:15:12-04:00",
+          "title": "Explain directional-derivative limitations using Munkres Example 3",
+          "url": "https://github.com/ec1971/math-notes/commit/b0520468a6859d3216c66e7f2ea3c55c2719be30"
+        }
+      ]
+    },
+    {
+      "title": "Add tube lemma and finite-product compactness proof with slice explanation",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "d1e248a4ba125df05160c3caa1296980c38e2979",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T08:18:31-04:00",
+          "title": "Add tube lemma and finite-product compactness proof with slice explanation",
+          "url": "https://github.com/ec1971/math-notes/commit/d1e248a4ba125df05160c3caa1296980c38e2979"
+        }
+      ]
+    },
+    {
+      "title": "Record finite-product cover quantifier pitfall before Munkres 26.7",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "83c44e64db1e42c2d331ba46e75ecf3c5b88b32e",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T08:04:34-04:00",
+          "title": "Record finite-product cover quantifier pitfall before Munkres 26.7",
+          "url": "https://github.com/ec1971/math-notes/commit/83c44e64db1e42c2d331ba46e75ecf3c5b88b32e"
+        }
+      ]
+    },
+    {
+      "title": "Add concise proofs of Munkres compactness Theorems 26.5 and 26.6",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "0759524a155573aa92b6efa600f79d2772e6815a",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T07:24:22-04:00",
+          "title": "Add concise proofs of Munkres compactness Theorems 26.5 and 26.6",
+          "url": "https://github.com/ec1971/math-notes/commit/0759524a155573aa92b6efa600f79d2772e6815a"
+        }
+      ]
+    },
+    {
+      "title": "Add Munkres Lemma 26.4 and interval and cofinite examples",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "680aeb26a292d6e68dd2b850c83d897a1f2c7861",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T07:01:33-04:00",
+          "title": "Add Munkres Lemma 26.4 and interval and cofinite examples",
+          "url": "https://github.com/ec1971/math-notes/commit/680aeb26a292d6e68dd2b850c83d897a1f2c7861"
+        }
+      ]
+    },
+    {
+      "title": "Add compact Hausdorff closedness theorem with schematic TikZ proof",
+      "date": "2026-10-20",
+      "commits": [
+        {
+          "sha": "90b1f83b33361ec7d1f3e731a7a774156645e094",
+          "date": "2026-10-20",
+          "timestamp": "2026-10-20T06:58:21-04:00",
+          "title": "Add compact Hausdorff closedness theorem with schematic TikZ proof",
+          "url": "https://github.com/ec1971/math-notes/commit/90b1f83b33361ec7d1f3e731a7a774156645e094"
+        }
+      ]
+    },
+    {
+      "title": "Summarize 1-NN asymptotic error proof and factor-two bound",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "c42da9f5bfd546d867c244f0eb5ea1cce7b9b61c",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T20:37:00-04:00",
+          "title": "Summarize 1-NN asymptotic error proof and factor-two bound",
+          "url": "https://github.com/ec1971/math-notes/commit/c42da9f5bfd546d867c244f0eb5ea1cce7b9b61c"
+        }
+      ]
+    },
+    {
+      "title": "Make Bayes classifier notes more explanatory and remove expectation formula",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "b2cebcaa388c5f31361a22c5b1b76ed1394602e6",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T20:10:55-04:00",
+          "title": "Make Bayes classifier notes more explanatory and remove expectation formula",
+          "url": "https://github.com/ec1971/math-notes/commit/b2cebcaa388c5f31361a22c5b1b76ed1394602e6"
+        }
+      ]
+    },
+    {
+      "title": "Add Bayes optimal classifier definition, argmax intuition, and proof of optimality",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "0cc3a38dd2c5d48e5f975be921b3647f477f2218",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T20:05:52-04:00",
+          "title": "Add Bayes optimal classifier definition, argmax intuition, and proof of optimality",
+          "url": "https://github.com/ec1971/math-notes/commit/0cc3a38dd2c5d48e5f975be921b3647f477f2218"
+        }
+      ]
+    },
+    {
+      "title": "Add little-o chain rule proof and zero-increment intuition",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "a9445910442b15d50e0eb4a9077bff11931f9676",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T19:42:31-04:00",
+          "title": "Add little-o chain rule proof and zero-increment intuition",
+          "url": "https://github.com/ec1971/math-notes/commit/a9445910442b15d50e0eb4a9077bff11931f9676"
+        }
+      ]
+    },
+    {
+      "title": "Explain binary linear classification and sources of error",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "9e2c95b02c38867a66058bae118dd00c77569599",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T17:22:53-04:00",
+          "title": "Explain binary linear classification and sources of error",
+          "url": "https://github.com/ec1971/math-notes/commit/9e2c95b02c38867a66058bae118dd00c77569599"
+        }
+      ]
+    },
+    {
+      "title": "Derive multiple-regression normal equations from scalar conditions",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "4db2a9829148b76817de6ababdbc32911eeac4d1",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T16:57:48-04:00",
+          "title": "Derive multiple-regression normal equations from scalar conditions",
+          "url": "https://github.com/ec1971/math-notes/commit/4db2a9829148b76817de6ababdbc32911eeac4d1"
+        }
+      ]
+    },
+    {
+      "title": "Add input-gradient interpretation to regression geometry remark",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "65efc63101b4eea9db4d57f59714ce8b7583718e",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T16:43:38-04:00",
+          "title": "Add input-gradient interpretation to regression geometry remark",
+          "url": "https://github.com/ec1971/math-notes/commit/65efc63101b4eea9db4d57f59714ce8b7583718e"
+        }
+      ]
+    },
+    {
+      "title": "Place worked regression example after least-squares theory",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "61886c04fe1269a35280d20dc5867d87c5cdf4ff",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T16:38:16-04:00",
+          "title": "Place worked regression example after least-squares theory",
+          "url": "https://github.com/ec1971/math-notes/commit/61886c04fe1269a35280d20dc5867d87c5cdf4ff"
+        }
+      ]
+    },
+    {
+      "title": "Expand regression shape example with residual plot and loss comparison",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "e10680a19483d5f97d57815a0ca19c8cc233266b",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T16:36:57-04:00",
+          "title": "Expand regression shape example with residual plot and loss comparison",
+          "url": "https://github.com/ec1971/math-notes/commit/e10680a19483d5f97d57815a0ca19c8cc233266b"
+        }
+      ]
+    },
+    {
+      "title": "Add worked matrix-shape example for multiple linear regression",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "3dbfa0e0d32eed740db94bab6b1b34ebd4d5d697",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T16:32:01-04:00",
+          "title": "Add worked matrix-shape example for multiple linear regression",
+          "url": "https://github.com/ec1971/math-notes/commit/3dbfa0e0d32eed740db94bab6b1b34ebd4d5d697"
+        }
+      ]
+    },
+    {
+      "title": "Clarify geometric meaning and limits of regression hyperplane",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "39c46963683799a9b6ea53b6adc996e652d2b9d8",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T16:31:18-04:00",
+          "title": "Clarify geometric meaning and limits of regression hyperplane",
+          "url": "https://github.com/ec1971/math-notes/commit/39c46963683799a9b6ea53b6adc996e652d2b9d8"
+        }
+      ]
+    },
+    {
+      "title": "Clarify scalar vector and matrix dimensions in least squares",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "a0323cfc1811ce51fecccf781aea296b80a6616a",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T16:10:22-04:00",
+          "title": "Clarify scalar vector and matrix dimensions in least squares",
+          "url": "https://github.com/ec1971/math-notes/commit/a0323cfc1811ce51fecccf781aea296b80a6616a"
+        }
+      ]
+    },
+    {
+      "title": "Remove redundant linear-model notation comparison",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "c238d489bba3b9ec3e79557812ef15da0d382b7e",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T16:04:47-04:00",
+          "title": "Remove redundant linear-model notation comparison",
+          "url": "https://github.com/ec1971/math-notes/commit/c238d489bba3b9ec3e79557812ef15da0d382b7e"
+        }
+      ]
+    },
+    {
+      "title": "Align multiple linear regression notes with ESL matrix notation and normal equations",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "4fa201f7b60e4d73aa3f65e740afa2db713e5a20",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T15:58:28-04:00",
+          "title": "Align multiple linear regression notes with ESL matrix notation and normal equations",
+          "url": "https://github.com/ec1971/math-notes/commit/4fa201f7b60e4d73aa3f65e740afa2db713e5a20"
+        }
+      ]
+    },
+    {
+      "title": "Clarify directional derivative types and illustrate output velocity",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "41696bb64c0fd33800c3700b18c038535eac6fbf",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T10:52:00-04:00",
+          "title": "Clarify directional derivative types and illustrate output velocity",
+          "url": "https://github.com/ec1971/math-notes/commit/41696bb64c0fd33800c3700b18c038535eac6fbf"
+        }
+      ]
+    },
+    {
+      "title": "Record directional derivative and why line increments stay in domain",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "925a8d93c612b0324df51c9d1c8c13ea04b60ef7",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T10:43:42-04:00",
+          "title": "Record directional derivative and why line increments stay in domain",
+          "url": "https://github.com/ec1971/math-notes/commit/925a8d93c612b0324df51c9d1c8c13ea04b60ef7"
+        }
+      ]
+    },
+    {
+      "title": "Add Spivak chapter reference for chain rule proof",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "816dc597a342c4c6b7342a4483063e1fe3e30234",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T10:33:20-04:00",
+          "title": "Add Spivak chapter reference for chain rule proof",
+          "url": "https://github.com/ec1971/math-notes/commit/816dc597a342c4c6b7342a4483063e1fe3e30234"
+        }
+      ]
+    },
+    {
+      "title": "Preserve chain rule proof with zero inner-increment case",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "a1ba0555849030b429be5fa264ef94630c162743",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T10:24:19-04:00",
+          "title": "Preserve chain rule proof with zero inner-increment case",
+          "url": "https://github.com/ec1971/math-notes/commit/a1ba0555849030b429be5fa264ef94630c162743"
+        }
+      ]
+    },
+    {
+      "title": "Remove redundant differentiation source line",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "ea0e71a350d1f0ddcc26ecfc72307108a825110e",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T09:58:16-04:00",
+          "title": "Remove redundant differentiation source line",
+          "url": "https://github.com/ec1971/math-notes/commit/ea0e71a350d1f0ddcc26ecfc72307108a825110e"
+        }
+      ]
+    },
+    {
+      "title": "Start analysis with differentiation and remove placeholder chapter",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "81a1ada652b1c5c672a8c6bc08321df7a2ad92ff",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T09:56:31-04:00",
+          "title": "Start analysis with differentiation and remove placeholder chapter",
+          "url": "https://github.com/ec1971/math-notes/commit/81a1ada652b1c5c672a8c6bc08321df7a2ad92ff"
+        }
+      ]
+    },
+    {
+      "title": "Begin differentiation notes with one-variable derivative and continuity proof",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "99f2e763bd2b18a3de246fa6aef25f6cbc23c1d6",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T09:52:36-04:00",
+          "title": "Begin differentiation notes with one-variable derivative and continuity proof",
+          "url": "https://github.com/ec1971/math-notes/commit/99f2e763bd2b18a3de246fa6aef25f6cbc23c1d6"
+        }
+      ]
+    },
+    {
+      "title": "Add modular analysis subject using shared notes styling",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "b4f91a4f8a0cf1fb620be9125169d01fc11a10a6",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T09:19:32-04:00",
+          "title": "Add modular analysis subject using shared notes styling",
+          "url": "https://github.com/ec1971/math-notes/commit/b4f91a4f8a0cf1fb620be9125169d01fc11a10a6"
+        }
+      ]
+    },
+    {
+      "title": "Update topology notes",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "02f7c2ff52529fe2067683df83e234934bc78375",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T08:36:40-04:00",
+          "title": "Update topology notes",
+          "url": "https://github.com/ec1971/math-notes/commit/02f7c2ff52529fe2067683df83e234934bc78375"
+        },
+        {
+          "sha": "98d6ff37701a28ac6063d27f3bfbb98bbd3258c8",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T08:21:33-04:00",
+          "title": "Update topology notes",
+          "url": "https://github.com/ec1971/math-notes/commit/98d6ff37701a28ac6063d27f3bfbb98bbd3258c8"
+        },
+        {
+          "sha": "0a8f013c22df596eea3c303dbd28fe44e903a510",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T07:53:37-04:00",
+          "title": "Update topology notes",
+          "url": "https://github.com/ec1971/math-notes/commit/0a8f013c22df596eea3c303dbd28fe44e903a510"
+        },
+        {
+          "sha": "687c342db8ca5993c6425c3d7fcb6df28c6c3c14",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T07:29:24-04:00",
+          "title": "Update topology notes",
+          "url": "https://github.com/ec1971/math-notes/commit/687c342db8ca5993c6425c3d7fcb6df28c6c3c14"
+        },
+        {
+          "sha": "355c66630b622de546c657995eef53bcb7de7129",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T06:59:34-04:00",
+          "title": "Update topology notes",
+          "url": "https://github.com/ec1971/math-notes/commit/355c66630b622de546c657995eef53bcb7de7129"
+        },
+        {
+          "sha": "c0d06135edeea1aa1b1d1a2a60e12112ca1581ca",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T06:48:01-04:00",
+          "title": "Update topology notes",
+          "url": "https://github.com/ec1971/math-notes/commit/c0d06135edeea1aa1b1d1a2a60e12112ca1581ca"
+        },
+        {
+          "sha": "2a2d690a222c1df2047c1538e4affb48400a479e",
+          "date": "2026-10-15",
+          "timestamp": "2026-10-15T06:52:31-04:00",
+          "title": "Update topology notes",
+          "url": "https://github.com/ec1971/math-notes/commit/2a2d690a222c1df2047c1538e4affb48400a479e"
+        },
+        {
+          "sha": "42057b9d5df4ffb92ada01c7b7a6162417920cb1",
+          "date": "2026-10-14",
+          "timestamp": "2026-10-14T17:33:27-04:00",
+          "title": "Update topology notes",
+          "url": "https://github.com/ec1971/math-notes/commit/42057b9d5df4ffb92ada01c7b7a6162417920cb1"
+        },
+        {
+          "sha": "590cc21530b256d4f0114ba18bfbbe5a91317764",
+          "date": "2026-10-14",
+          "timestamp": "2026-10-14T12:00:22-04:00",
+          "title": "Update topology notes",
+          "url": "https://github.com/ec1971/math-notes/commit/590cc21530b256d4f0114ba18bfbbe5a91317764"
+        },
+        {
+          "sha": "02f6163da6d230bc1e4b5260e06a2d8d0e2555cb",
+          "date": "2026-10-14",
+          "timestamp": "2026-10-14T11:13:03-04:00",
+          "title": "Update topology notes",
+          "url": "https://github.com/ec1971/math-notes/commit/02f6163da6d230bc1e4b5260e06a2d8d0e2555cb"
+        },
+        {
+          "sha": "6cdad9de7f65dd2316deb238edce47f26c516845",
+          "date": "2026-10-14",
+          "timestamp": "2026-10-14T07:39:06-04:00",
+          "title": "Update topology notes",
+          "url": "https://github.com/ec1971/math-notes/commit/6cdad9de7f65dd2316deb238edce47f26c516845"
+        },
+        {
+          "sha": "e0b39c2bf2579094992909bb06b5059458ae5a5b",
+          "date": "2026-10-12",
+          "timestamp": "2026-10-12T17:02:42-04:00",
+          "title": "Update topology notes",
+          "url": "https://github.com/ec1971/math-notes/commit/e0b39c2bf2579094992909bb06b5059458ae5a5b"
+        }
+      ]
+    },
+    {
+      "title": "Add Munkres Theorem 26.2 compact closed subspaces",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "067fd476a1b1121530c45a7b636d905dd49073af",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T08:33:55-04:00",
+          "title": "Add Munkres Theorem 26.2 compact closed subspaces",
+          "url": "https://github.com/ec1971/math-notes/commit/067fd476a1b1121530c45a7b636d905dd49073af"
+        }
+      ]
+    },
+    {
+      "title": "Explain why ambient open-cover lemma is useful",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "34484310ddac5a651159ec05c126e94463b36c69",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T08:19:28-04:00",
+          "title": "Explain why ambient open-cover lemma is useful",
+          "url": "https://github.com/ec1971/math-notes/commit/34484310ddac5a651159ec05c126e94463b36c69"
+        }
+      ]
+    },
+    {
+      "title": "Record Lemma 26.1 and reverse-cover proof insight",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "ae62a00482cdf8f7fe2df9d323aca620ba95c5ae",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T08:10:50-04:00",
+          "title": "Record Lemma 26.1 and reverse-cover proof insight",
+          "url": "https://github.com/ec1971/math-notes/commit/ae62a00482cdf8f7fe2df9d323aca620ba95c5ae"
+        }
+      ]
+    },
+    {
+      "title": "Keep compactness examples as comparison table with grouped review insights",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "98500008c39aa89b1f28fc945904e168c45ec02b",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T07:43:31-04:00",
+          "title": "Keep compactness examples as comparison table with grouped review insights",
+          "url": "https://github.com/ec1971/math-notes/commit/98500008c39aa89b1f28fc945904e168c45ec02b"
+        }
+      ]
+    },
+    {
+      "title": "Consolidate Munkres compactness examples and emphasize every open cover",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "61989288d3be400e3564cd3f141dc38f09787eb0",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T07:42:46-04:00",
+          "title": "Consolidate Munkres compactness examples and emphasize every open cover",
+          "url": "https://github.com/ec1971/math-notes/commit/61989288d3be400e3564cd3f141dc38f09787eb0"
+        }
+      ]
+    },
+    {
+      "title": "Begin compactness notes with Munkres open covers and personal proof checks",
+      "date": "2026-10-19",
+      "commits": [
+        {
+          "sha": "11bcf95ac97cc4dc7ba1e05d65078a436c82b287",
+          "date": "2026-10-19",
+          "timestamp": "2026-10-19T07:22:20-04:00",
+          "title": "Begin compactness notes with Munkres open covers and personal proof checks",
+          "url": "https://github.com/ec1971/math-notes/commit/11bcf95ac97cc4dc7ba1e05d65078a436c82b287"
+        }
+      ]
+    },
+    {
+      "title": "Add Minkowski distance choices and infinity norm to KNN notes",
+      "date": "2026-10-18",
+      "commits": [
+        {
+          "sha": "dcff2d6af6ae895fb1ad47188bc65138f39b7567",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T18:50:07-04:00",
+          "title": "Add Minkowski distance choices and infinity norm to KNN notes",
+          "url": "https://github.com/ec1971/math-notes/commit/dcff2d6af6ae895fb1ad47188bc65138f39b7567"
+        }
+      ]
+    },
+    {
+      "title": "Show both mode and indicator forms of KNN classification",
+      "date": "2026-10-18",
+      "commits": [
+        {
+          "sha": "75346580b64a21678dcd450ada9f9bac84420e43",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T18:43:53-04:00",
+          "title": "Show both mode and indicator forms of KNN classification",
+          "url": "https://github.com/ec1971/math-notes/commit/75346580b64a21678dcd450ada9f9bac84420e43"
+        }
+      ]
+    },
+    {
+      "title": "Illustrate three-neighbor classification with a compact diagram",
+      "date": "2026-10-18",
+      "commits": [
+        {
+          "sha": "41cbab0f8e330acea3f235c1ed10ae5a8f36ce03",
+          "date": "2026-10-18",
+          "timestamp": "2026-10-18T14:28:57-04:00",
+          "title": "Illustrate three-neighbor classification with a compact diagram",
+          "url": "https://github.com/ec1971/math-notes/commit/41cbab0f8e330acea3f235c1ed10ae5a8f36ce03"
+        }
+      ]
+    },
     {
       "title": "Add concise k-nearest neighbors introduction from Cornell notes",
       "date": "2026-10-18",
@@ -1513,68 +3394,6 @@
           "timestamp": "2026-10-18T07:46:55-04:00",
           "title": "Add Exercise 11 interior and boundary counterexamples",
           "url": "https://github.com/ec1971/math-notes/commit/48d88d1bb6c98e03c80a4265de5f81669ea9882e"
-        }
-      ]
-    },
-    {
-      "title": "Update topology notes",
-      "date": "2026-10-18",
-      "commits": [
-        {
-          "sha": "355c66630b622de546c657995eef53bcb7de7129",
-          "date": "2026-10-18",
-          "timestamp": "2026-10-18T06:59:34-04:00",
-          "title": "Update topology notes",
-          "url": "https://github.com/ec1971/math-notes/commit/355c66630b622de546c657995eef53bcb7de7129"
-        },
-        {
-          "sha": "c0d06135edeea1aa1b1d1a2a60e12112ca1581ca",
-          "date": "2026-10-18",
-          "timestamp": "2026-10-18T06:48:01-04:00",
-          "title": "Update topology notes",
-          "url": "https://github.com/ec1971/math-notes/commit/c0d06135edeea1aa1b1d1a2a60e12112ca1581ca"
-        },
-        {
-          "sha": "2a2d690a222c1df2047c1538e4affb48400a479e",
-          "date": "2026-10-15",
-          "timestamp": "2026-10-15T06:52:31-04:00",
-          "title": "Update topology notes",
-          "url": "https://github.com/ec1971/math-notes/commit/2a2d690a222c1df2047c1538e4affb48400a479e"
-        },
-        {
-          "sha": "42057b9d5df4ffb92ada01c7b7a6162417920cb1",
-          "date": "2026-10-14",
-          "timestamp": "2026-10-14T17:33:27-04:00",
-          "title": "Update topology notes",
-          "url": "https://github.com/ec1971/math-notes/commit/42057b9d5df4ffb92ada01c7b7a6162417920cb1"
-        },
-        {
-          "sha": "590cc21530b256d4f0114ba18bfbbe5a91317764",
-          "date": "2026-10-14",
-          "timestamp": "2026-10-14T12:00:22-04:00",
-          "title": "Update topology notes",
-          "url": "https://github.com/ec1971/math-notes/commit/590cc21530b256d4f0114ba18bfbbe5a91317764"
-        },
-        {
-          "sha": "02f6163da6d230bc1e4b5260e06a2d8d0e2555cb",
-          "date": "2026-10-14",
-          "timestamp": "2026-10-14T11:13:03-04:00",
-          "title": "Update topology notes",
-          "url": "https://github.com/ec1971/math-notes/commit/02f6163da6d230bc1e4b5260e06a2d8d0e2555cb"
-        },
-        {
-          "sha": "6cdad9de7f65dd2316deb238edce47f26c516845",
-          "date": "2026-10-14",
-          "timestamp": "2026-10-14T07:39:06-04:00",
-          "title": "Update topology notes",
-          "url": "https://github.com/ec1971/math-notes/commit/6cdad9de7f65dd2316deb238edce47f26c516845"
-        },
-        {
-          "sha": "e0b39c2bf2579094992909bb06b5059458ae5a5b",
-          "date": "2026-10-12",
-          "timestamp": "2026-10-12T17:02:42-04:00",
-          "title": "Update topology notes",
-          "url": "https://github.com/ec1971/math-notes/commit/e0b39c2bf2579094992909bb06b5059458ae5a5b"
         }
       ]
     },
@@ -2634,19 +4453,6 @@
       ]
     },
     {
-      "title": "Update repository files",
-      "date": "2026-10-13",
-      "commits": [
-        {
-          "sha": "8383f18f3b21741c277e70624dec5058eb26f9bf",
-          "date": "2026-10-13",
-          "timestamp": "2026-10-13T14:32:12-04:00",
-          "title": "Update repository files",
-          "url": "https://github.com/ec1971/math-notes/commit/8383f18f3b21741c277e70624dec5058eb26f9bf"
-        }
-      ]
-    },
-    {
       "title": "Update documentation, repository files",
       "date": "2026-10-13",
       "commits": [
@@ -2823,12 +4629,13 @@ render();if(state.updatedAt)$('save-status').textContent='Last saved · '+new Da
 
 
 const PROGRESS=JSON.parse($('progress-data').textContent);
-const TRACKS={topology:{name:'Topology',color:'#4b7c68'},number:{name:'Number theory',color:'#a47d43'},ai:{name:'AI & ML',color:'#657fa5'},putnam:{name:'Putnam',color:'#9273a0'}};
+const TRACKS={analysis:{name:'Analysis',color:'#bb7864'},topology:{name:'Topology',color:'#4b7c68'},number:{name:'Number theory',color:'#a47d43'},ai:{name:'AI & ML',color:'#657fa5'},putnam:{name:'Putnam',color:'#9273a0'}};
 const THREADS={
- all:{title:'From definitions to the mechanisms behind them.',description:'Connectedness grew into cuts, path constructions, and counterexamples. Divisibility led to Bézout. AI notes now connect feature representations, fitting, held-out evaluation, and nearest-neighbor prediction with the earlier least-squares geometry. Alongside them, Putnam problems became a place to collect reusable proof ideas.'},
- topology:{title:'Connectedness → paths → constructions → counterexamples',description:'Order and cuts distinguish spaces; pasting and concatenation construct paths. The sine curve and interior/boundary examples show which preservation claims fail.'},
+ analysis:{title:'Lines → linear approximation → the Jacobian',description:'One-variable derivatives lead to output velocities along lines. Curved counterexamples motivate a single linear approximation controlling all small increments; component derivatives organize the Jacobian.'},
+ all:{title:'From definitions to the mechanisms behind them.',description:'Topology now connects open covers, tubes, and finite intersections. Analysis builds from directional velocities to linear approximation and Jacobians. Divisibility led to Bézout. AI notes now connect feature representations, fitting, held-out evaluation, and nearest-neighbor prediction with the earlier least-squares geometry. Alongside them, Putnam problems became a place to collect reusable proof ideas.'},
+ topology:{title:'Open covers → separation → tubes → finite intersections',description:'Compactness turns arbitrary covers into finite choices. Hausdorff separation, continuous images, and the tube lemma explain preservation; complements turn covers into the finite intersection criterion.'},
  number:{title:'Divisibility → remainders → integer combinations',description:'Writing integers as multiples leads from divisibility to the division algorithm, then to the structure behind the gcd and Bézout identity.'},
- ai:{title:'Representation → learning → evaluation → neighbors',description:'Feature maps determine available information; loss and hypothesis classes define fitting. Held-out evaluation separates fitting from generalization, and k-nearest neighbors gives a local voting rule.'},
+ ai:{title:'Fitting → uncertainty → neighbors → locality',description:'Matrix shapes and residuals make least squares concrete. Bayes error separates input closeness from label randomness; neighborhood volume and intrinsic dimension explain the cost and limits of local learning.'},
  putnam:{title:'Obstructions → constructions → reusable proof ideas',description:'Radicals, divisibility, coloring, area, and power comparisons become a collection of mechanisms to recognize in unfamiliar problems.'}
 };
 let progressTrack='all',progressDate=null,historyWindow='recent';
@@ -2853,7 +4660,7 @@ function updateThread(){
  else if(progressTrack==='putnam'){focus.textContent='Open Putnam tracker';focus.href='putnam/progress.html';}
  else{focus.textContent=progressTrack==='topology'?'Current math focus: '+state.math.current.title:progressTrack==='number'?'Return to the pure-math queue':'Return to current directions';focus.href='#pure-math';}
  focus.onclick=()=>{if(focus.hash&&focus.pathname===location.pathname)showView('roadmap',false);};links.append(focus);
- if(progressTrack!=='all'){const source=el('a','Open subject PDF');source.href={topology:'topology',number:'number-theory',ai:'ai',putnam:'putnam'}[progressTrack]+'/build/main.pdf';source.target='_blank';source.rel='noopener';links.append(source);}
+ if(progressTrack!=='all'){const source=el('a','Open subject PDF');source.href={analysis:'analysis',topology:'topology',number:'number-theory',ai:'ai',putnam:'putnam'}[progressTrack]+'/build/main.pdf';source.target='_blank';source.rel='noopener';links.append(source);}
 }
 document.addEventListener('roadmap-rendered',updateThread);
 function windowDates(){
@@ -2872,6 +4679,34 @@ function buildWindowOptions(){
 }
 function weekStart(date){const day=new Date(date+'T12:00:00Z');day.setUTCDate(day.getUTCDate()-day.getUTCDay());return day.toISOString().slice(0,10);}
 function weekLabel(start){const end=new Date(start+'T12:00:00Z');end.setUTCDate(end.getUTCDate()+6);const last=end.toISOString().slice(0,10);return prettyDate(start,{month:'short',day:'numeric',...(start.slice(0,4)!==last.slice(0,4)?{year:'numeric'}:{})})+' – '+prettyDate(last,{month:'short',day:'numeric',year:'numeric'});}
+function renderGantt(windowed,range){
+ const chart=$('progress-gantt');chart.replaceChildren();
+ if(!windowed.length){chart.append(el('p','No reviewed milestones in this window.','empty'));return;}
+ const dayMs=86400000,toDay=value=>Date.parse(value+'T12:00:00Z');
+ let start=windowed.map(m=>m.firstRecorded||m.date).sort()[0],end=windowed.map(m=>m.date).sort().at(-1);
+ if(range.start&&start<range.start)start=range.start;
+ const first=toDay(start),days=Math.round((toDay(end)-first)/dayMs)+1;
+ const center=date=>((Math.round((toDay(date)-first)/dayMs)+.5)/days*100);
+ chart.style.minWidth=Math.max(720,158+days*23)+'px';
+ const axis=el('div',undefined,'gantt-axis'),calendar=el('div',undefined,'gantt-calendar');axis.append(el('span','Subject · ideas preserved'),calendar);
+ const step=Math.max(1,Math.ceil(days/7)),tickDays=[];for(let i=0;i<days;i+=step)tickDays.push(i);if(days-1-tickDays.at(-1)>step/2)tickDays.push(days-1);
+ for(const index of tickDays){const date=new Date(first+index*dayMs).toISOString().slice(0,10),tick=el('span',prettyDate(date),'gantt-tick');tick.style.left=center(date)+'%';calendar.append(tick);}
+ chart.append(axis);
+ for(const [id,track] of Object.entries(TRACKS)){
+  const matches=windowed.filter(m=>m.track===id),row=el('div',undefined,'gantt-row'+(progressTrack!=='all'&&progressTrack!==id?' dimmed':''));row.style.setProperty('--track',track.color);
+  const label=el('button',undefined,'gantt-subject');label.type='button';label.dataset.track=id;label.setAttribute('aria-pressed',String(progressTrack===id));const name=el('strong');name.append(el('i',undefined,'track-dot'),document.createTextNode(track.name));label.append(name,el('small',matches.length+' '+(matches.length===1?'idea':'ideas')));
+  label.onclick=()=>{progressTrack=id;progressDate=null;renderProgress();$('progress-gantt').querySelector('[data-track="'+id+'"]')?.focus({preventScroll:true});};
+  const lane=el('div',undefined,'gantt-lane');lane.style.setProperty('--day-width',100/days+'%');
+  if(matches.length){
+   let from=matches.map(m=>m.firstRecorded||m.date).sort()[0],to=matches.map(m=>m.date).sort().at(-1);if(from<start)from=start;
+   const span=el('div',undefined,'gantt-span');span.style.left=Math.max(0,center(from)-50/days)+'%';span.style.width=((toDay(to)-toDay(from))/dayMs+1)/days*100+'%';span.title=track.name+': evidence from '+prettyDate(from)+' to '+prettyDate(to);lane.append(span);
+   for(const date of [...new Set(matches.map(m=>m.date))].sort()){
+    const ideas=matches.filter(m=>m.date===date),dot=el('button',undefined,'gantt-dot');dot.type='button';dot.style.left=center(date)+'%';dot.setAttribute('aria-label',track.name+', '+prettyDate(date,{month:'long',day:'numeric',year:'numeric'})+': '+ideas.map(m=>m.title).join('; '));dot.title=prettyDate(date)+' · '+ideas.map(m=>m.title).join(' · ');dot.setAttribute('aria-pressed',String(progressTrack===id&&progressDate===date));dot.onclick=()=>{progressTrack=id;progressDate=date;renderProgress();focusTimeline();};lane.append(dot);
+   }
+  }else lane.append(el('span','No reviewed milestones in this window','gantt-no-record'));
+  row.append(label,lane);chart.append(row);
+ }
+}
 function renderProgress(){
  updateThread();
  const milestones=PROGRESS.milestones,allDates=[...new Set(milestones.map(m=>m.date))].sort();
@@ -2881,6 +4716,7 @@ function renderProgress(){
  $('progress-freshness').replaceChildren(el('strong','Notes reviewed through '+prettyDate(PROGRESS.reviewedThrough,{month:'short',day:'numeric',year:'numeric'})),el('span','Git history refreshed '+refreshed+' · through '+PROGRESS.head.sha.slice(0,7)));
  const range=windowDates(),windowed=milestones.filter(m=>inWindow(m.date,range)),dates=[...new Set(windowed.map(m=>m.date))].sort();
  $('window-coverage').textContent=historyWindow==='recent'?'30 days ending '+prettyDate(range.end,{month:'short',day:'numeric',year:'numeric'}):historyWindow==='all'?'All reviewed milestones':'Selected calendar month';
+ renderGantt(windowed,range);
  const filters=$('progress-filters');filters.replaceChildren();
  for(const id of ['all',...Object.keys(TRACKS)]){const button=el('button',undefined,'track-filter');button.dataset.track=id;if(id!=='all'){button.style.setProperty('--track',TRACKS[id].color);button.append(el('i',undefined,'track-dot'));}button.append(document.createTextNode(id==='all'?'All subjects':TRACKS[id].name));button.setAttribute('aria-pressed',String(progressTrack===id));button.onclick=()=>{progressTrack=id;progressDate=null;renderProgress();filters.querySelector('[data-track="'+id+'"]')?.focus({preventScroll:true});};filters.append(button);}
  const trail=$('progress-trail');trail.style.setProperty('--days',String(Math.max(1,dates.length)));trail.replaceChildren();

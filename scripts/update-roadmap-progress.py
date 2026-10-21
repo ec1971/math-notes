@@ -18,7 +18,7 @@ PAGE = ROOT / 'LEARNING_ROADMAP.html'
 ZONE = ZoneInfo('America/New_York')
 REPOSITORY = 'https://github.com/ec1971/math-notes'
 # Editorial coverage; advance only after reviewing the milestone catalog.
-REVIEWED_THROUGH = '2026-10-18'
+REVIEWED_THROUGH = '2026-10-21'
 # track, title, editorial description, evidence commits
 MILESTONES = [
  ('putnam', 'A first argument worth keeping', 'Problem 1’s radical argument was written out with observations about reducing a sum to a familiar irrationality obstruction.', ['ee5a0f0']),
@@ -51,6 +51,21 @@ MILESTONES = [
  ('topology', 'Interior and boundary do not determine connectedness', 'Joined disks and an interval show that connectedness need not pass to interior or boundary. Rational-set counterexamples show the converse fails too: boundary points can connect the boundary while remaining absent from the set.', ['48d88d1', '7290045']),
  ('ai', 'Validation selects; an untouched test set evaluates', 'A worked spam-filter example separates fitting, model selection, and testing. The risk calculation explains unbiased test loss, distinguishes random losses from realizations, and identifies independence and distribution assumptions.', ['54e5b37', 'a3d36c7', 'ce8e999', 'c63fef3', '22da7e4', '354988b', 'cd5be12']),
  ('ai', 'Nearest neighbors turn local similarity into a vote', 'The first k-NN notes connect the geometric intuition to a formal neighbor set and majority vote. Distance ties, voting ties, and repeated labels are made explicit; the example is illustrative rather than an experiment.', ['1a594d3']),
+ ('topology', 'Compactness turns arbitrary covers into finite choices', 'The opening examples distinguish infinite from noncompact and bounded from compact. The ambient-cover criterion lifts subspace-open covers and restricts the selected finite cover back to the original family.', ['11bcf95', '6198928', '9850000', 'ae62a00', '067fd47']),
+ ('topology', 'Compact sets interact with separation and continuous maps', 'Closed-subspace compactness is joined by Hausdorff closedness, point-versus-compact-set separation, preservation by continuous images, and the compact-to-Hausdorff bijection criterion. Coarser topologies preserve compactness.', ['90b1f83', '680aeb2', '0759524', 'c80a215']),
+ ('topology', 'A tube bridges slices and finite products', 'The tube lemma packages a compact vertical slice inside one neighborhood. Compactness is applied first to the slice and then to the other factor, producing a finite subcover of the original cover.', ['83c44e6', 'd1e248a']),
+ ('topology', 'Complements connect open covers with finite intersections', 'The closed-set compactness criterion is proved in both directions using De Morgan’s laws. Its quantifiers distinguish finite selections from the entire collection; nested nonempty closed sets follow as a corollary.', ['0f0d085', 'd997735', '887f293', '85952f5']),
+ ('analysis', 'The chain rule survives a vanishing inner increment', 'The first analysis notes prove continuity from differentiability and develop two chain-rule proofs. Extending the difference quotient and using little-o both address the case where the inner increment is zero.', ['99f2e76', 'a1ba055', 'a944591']),
+ ('analysis', 'Straight-line derivatives miss a curved obstruction', 'Directional derivatives are typed as output velocities. The parabola example has every directional derivative but fails continuity and composition; the exercise map sends a straight line into the same parabola.', ['925a8d9', '41696bb', 'b052046', '5ea36ee', 'e45a057']),
+ ('analysis', 'A derivative controls all small increments at once', 'Vector convergence and function limits lead to the normalized-error definition of a multivariable derivative. Basis vectors prove uniqueness; directional derivatives become a linear function of direction, and removing the normalization proves continuity.', ['4533924', '33c99e7', 'a197aa7', 'c41914d', '2f2dbcd', '9e9daf7']),
+ ('analysis', 'The Jacobian separates input directions from output components', 'The new overview distinguishes a scalar partial derivative, a component function’s full derivative, and the Jacobian. Rows index outputs and columns index inputs; the implications to be established are stated separately from completed proofs.', ['024b006', '31be595', '227ef06']),
+ ('ai', 'Matrix shapes make least squares concrete', 'A worked rectangular design matrix connects feature augmentation, predictions, residuals, RSS, and prediction on new inputs. The normal equations are derived from scalar conditions; a residual plot makes the errors visible.', ['4fa201f', '3dbfa0e', 'e10680a', '4db2a98']),
+ ('ai', 'A regression score can become a classification rule', 'The notes distinguish a fitted real-valued score from its thresholded label, explain the input-output hyperplane, and separate sources of classification error.', ['39c4696', '9e2c95b', '776a873']),
+ ('ai', 'Choosing a distance defines which neighbors count', 'Minkowski distance choices, including the infinity norm, make the neighborhood geometry explicit. The discussion ties distance to the representation and to meaningful similarity for prediction.', ['dcff2d6']),
+ ('ai', 'Closer inputs still leave random labels', 'The Bayes rule chooses the most probable label; the asymptotic binary 1-NN calculation gives error 2p(1-p) and its factor-two bound. More data bring inputs close without eliminating label randomness.', ['0cc3a38', 'b2cebca', 'c42da9f']),
+ ('ai', 'Locality has an exponential sample-size cost', 'The volume argument derives expected local counts with indicators, distinguishes coordinate width from probability mass, and visualizes 0.9 to the d. Intrinsic-dimensional structure explains when the uniform ambient-space model can overstate the difficulty.', ['eb1fcae', '0ebef7a', '7a911b6', 'ab2854a', '1b9731f', '092847e']),
+ ('ai', 'Conditioning changes what another event tells us', 'Conditional independence is developed from the conditional-probability definitions, including the positivity assumptions needed to divide. The common-cause example separates an intuitive explanation from an automatic guarantee.', ['02e2f33']),
+ ('ai', 'Uncertainty distinguishes the model from the outcome', 'The fair-coin example sharpens epistemic versus aleatoric uncertainty: knowing the data-generating probability does not remove randomness in the next outcome.', ['0424d25', '931a6e0']),
 ]
 
 
@@ -88,6 +103,21 @@ REVISIT = {
  '48d88d1': ('topology/chapters/10-connectedness.tex', '\\begin{eg}[Interior and boundary need not preserve connectedness]', 'How can points missing from a set connect its boundary without connecting the set itself?'),
  '54e5b37': ('ai/chapters/01-introduction.tex', '\\subsection{Training, Validation, and Test Splits}', 'Why does selecting a model using validation results make an untouched test set necessary?'),
  '1a594d3': ('ai/chapters/04-nearest-neighbors.tex', '\\paragraph*{Formal classification rule.}', 'How do distance ties differ from voting ties, and why must repeated labels count separately?'),
+ '11bcf95': ('topology/chapters/11-compactness.tex', '\\subsection{Open Covers and Compactness}', 'Why must a compactness proof extract sets from the given arbitrary cover?'),
+ '90b1f83': ('topology/chapters/11-compactness.tex', '\\begin{thm}[Compact subsets of Hausdorff spaces', 'Where does compactness turn the many Hausdorff neighborhoods into finitely many?'),
+ '83c44e6': ('topology/chapters/11-compactness.tex', '\\begin{lemma}[The tube lemma', 'Why is covering a vertical slice insufficient until we obtain a tube?'),
+ '0f0d085': ('topology/chapters/11-compactness.tex', '\\subsection{The Finite Intersection Property}', 'How does failure of a finite subcover become the finite intersection property of the complements?'),
+ '99f2e76': ('analysis/chapters/01-differentiation.tex', '\\begin{thm}[Chain rule]', 'Why can the inner increment vanish for nonzero t, and how do both proofs handle it?'),
+ '925a8d9': ('analysis/chapters/01-differentiation.tex', '\\subsection{Directional Derivatives: A First Attempt}', 'Why does knowing the limit on every fixed line fail to control approach along a parabola?'),
+ '4533924': ('analysis/chapters/01-differentiation.tex', '\\subsection{Differentiability as Linear Approximation}', 'Why multiply the normalized error by the increment norm before proving continuity?'),
+ '024b006': ('analysis/chapters/01-differentiation.tex', '\\subsection{Partial Derivatives and the Jacobian}', 'What are the types of a partial derivative, a component derivative, and the full Jacobian?'),
+ '4fa201f': ('ai/chapters/03-linear-models.tex', '\\subsection{Multiple Linear Regression', 'How does each matrix dimension follow from the number of observations and features?'),
+ '39c4696': ('ai/chapters/03-linear-models.tex', '\\subsection{Linear Regression Used for Classification}', 'What changes when we threshold a real-valued regression prediction to obtain a class?'),
+ 'dcff2d6': ('ai/chapters/04-nearest-neighbors.tex', '\\subsection{Choosing a Distance Metric}', 'How do Euclidean and infinity-norm neighborhoods differ geometrically?'),
+ '0cc3a38': ('ai/chapters/04-nearest-neighbors.tex', '\\subsection{The Asymptotic Error of 1-NN}', 'Why can 1-NN have higher limiting error than the Bayes rule even when the input distance tends to zero?'),
+ 'eb1fcae': ('ai/chapters/04-nearest-neighbors.tex', '\\subsection{The Curse of Dimensionality}', 'With fixed sample size, why can collecting more neighbors sacrifice the locality needed for similar labels?'),
+ '02e2f33': ('ai/chapters/02-probability-and-inference.tex', '\\subsection{Conditional Independence of Events}', 'Under which positivity assumptions is conditional independence equivalent to P(A given B and C) = P(A given C)?'),
+ '0424d25': ('ai/chapters/01-introduction.tex', '\\subsection{Uncertainty in Prediction}', 'How can a coin’s probability be known while its next outcome remains uncertain?'),
 }
 
 def note_link(path, marker, head, milestone_id):
@@ -130,11 +160,11 @@ def snapshot():
         # Group a multi-commit insight on the latest date supported by its evidence.
         path, marker, recall = REVISIT[refs[0]]
         milestones.append({'id':refs[0], 'track':track,'title':title,'description':description,
-                           'date':max(c['date'] for c in evidence),'evidence':evidence,
+                           'date':max(c['date'] for c in evidence),'firstRecorded':min(c['date'] for c in evidence),'evidence':evidence,
                            'note':note_link(path, marker, head, refs[0]), 'recall':recall})
     milestones.sort(key=lambda m:max(c['timestamp'] for c in m['evidence']))
     paths = ['topology/chapters','number-theory/chapters','ai/chapters',
-             'deep-learning/chapters','putnam/chapters']
+             'deep-learning/chapters','putnam/chapters','analysis/chapters']
     history = []
     grouped = {}
     refs = git('log','--no-merges','--format=%H','--',*paths).splitlines()
