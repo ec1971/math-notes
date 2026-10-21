@@ -498,37 +498,57 @@ rather than seeking a limit of $Bh/|h|$.
 \subsection{Partial Derivatives and the Jacobian}
 \label{ana:subsec:partial-derivatives-jacobian}
 
-\paragraph*{Big picture.}
-The derivative $Df(a)$ is a single linear map that
-approximates the change in $f$ for \emph{all}
-small increments, but its definition does not
-immediately tell us how to compute it.
-By Theorem~\ref{ana:thm:directional-from-derivative},
-if the derivative exists, its value on each
-standard basis vector $e_j$ is the directional
-derivative $f'(a;e_j)$. These are the
-\emph{coordinate directions}: knowing a linear
-map on them determines its matrix.
-
-For $f=(f_1,\ldots,f_n):\mathbb R^m\to\mathbb R^n$,
-each \emph{component function} $f_i$ selects an
-output coordinate. Its \emph{partial derivative}
-$D_jf_i(a)=f_i'(a;e_j)$ differentiates along
-the $j$th \emph{input} coordinate direction.
-These entries form the \emph{Jacobian matrix}
+\paragraph*{Setup and roadmap.}
+Let $A\subseteq\mathbb R^m$, let
+$f:A\to\mathbb R^n$, and let $a$ be an interior
+point of $A$. Write
 \[
-    J_f(a)=\bigl[D_jf_i(a)\bigr]_
-                  {\substack{1\le i\le n\\1\le j\le m}}.
+    x=(x_1,\ldots,x_m),\qquad
+    f(x)=\begin{pmatrix}f_1(x)\\ \vdots\\ f_n(x)\end{pmatrix}.
 \]
-Thus rows correspond to output components,
-and columns to input directions. The crucial
-distinction is that $f$ is differentiable at $a$
-\emph{if and only if} every scalar-valued
-component $f_i$ is differentiable at $a$.
-Either condition implies that all partial
-derivatives $D_jf_i(a)$ exist, \emph{but not
-conversely}. When $f$ is differentiable,
-$Df(a)=J_f(a)$; otherwise the Jacobian, even if
-all its entries exist, is only a \emph{candidate}
-for the derivative, not a proof that a linear
-approximation works for every increment.
+There are $m$ \emph{input coordinates} $x_j$
+and $n$ \emph{output components} $f_i$.
+Each \emph{component function} $f_i:A\to\mathbb R$
+still depends on all $m$ input variables.
+
+For each component $f_i$, the $j$th
+\emph{partial derivative} $D_jf_i(a)$ (when it
+exists) measures change in the $i$th output
+while varying only the $j$th input coordinate.
+Distinguish the scalar $D_jf_i(a)$ from
+$Df_i(a)$, the \emph{full derivative} of the
+scalar-valued function $f_i$, which, when it
+exists, is a $1\times m$ row matrix.
+
+The partial derivatives form the $n\times m$
+\emph{Jacobian matrix}, when all its entries exist:
+\[
+    J_f(a)=
+    \begin{pmatrix}
+        D_1f_1(a)&\cdots&D_mf_1(a)\\
+        \vdots&\ddots&\vdots\\
+        D_1f_n(a)&\cdots&D_mf_n(a)
+    \end{pmatrix}.
+\]
+\emph{Rows correspond to output components;
+columns correspond to input coordinates.}
+
+\paragraph*{The logical distinction.}
+The derivative $Df(a)$ is the linear map
+approximating $f$ for \emph{all} small input
+increments. We will establish that
+\[
+\begin{gathered}
+ f\text{ differentiable at }a
+ \quad\Longleftrightarrow\quad
+ \text{every }f_i\text{ differentiable at }a\\
+ \Longrightarrow\quad
+ \text{all }D_jf_i(a)\text{ exist}.
+\end{gathered}
+\]
+When $f$ is differentiable,
+$Df(a)=J_f(a)$: the full derivatives $Df_i(a)$
+are its rows. The last implication cannot
+be reversed; existence of all partial
+derivatives alone does \emph{not} guarantee
+differentiability.
