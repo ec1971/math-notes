@@ -325,21 +325,17 @@ Dimensionality}, lecture material; Hastie, Tibshirani, and
 Friedman, \emph{The Elements of Statistical Learning},
 Section 2.5.}
 
-\paragraph*{Why local learning becomes difficult.}
-The $k$-NN rule assumes that nearby inputs tend to have
-similar labels. In high dimensions, however, data become
-sparse: finding even a few neighbors may require searching
-a large region, whose points are not necessarily similar
-to the test input.
+\begin{remark}[Key insight: finding enough neighbors can sacrifice locality]
+With a fixed sample size and data spread across many dimensions,
+small neighborhoods typically contain very few observations. To collect $k$
+neighbors, we may have to search a region extending far along the
+coordinates, weakening the premise that those neighbors are similar
+to the test input. Close pairs can still occur; the difficulty is
+\emph{reliably finding enough observations in a genuinely local region}.
+The calculation below makes this trade-off precise in a uniform model.
+\end{remark}
 
-\paragraph*{A neighborhood-volume calculation.}
-We want to understand how large a neighborhood must be
-to contain roughly $k$ training observations. The
-key step is to connect the \emph{fraction of observations}
-we want, $k/n$, to the \emph{fraction of space} occupied
-by a neighborhood.
-
-\paragraph*{Step 1: Probability for one observation.}
+\paragraph*{From volume to probability.}
 Suppose $X_1,\ldots,X_n$ are independent and uniformly
 distributed on the unit cube $[0,1]^d$. Choose a
 \emph{fixed} axis-aligned subcube $C\subseteq[0,1]^d$
@@ -360,7 +356,7 @@ a square of side length $0.2$ occupies $0.2^2=0.04$
 of the unit square; a uniformly sampled point has
 probability $0.04$ of falling inside it.
 
-\paragraph*{Step 2: Count the observations using indicators.}
+\paragraph*{From probability to expected count.}
 For each $i$, define the indicator random variable
 \[
 I_i=\mathbf 1_{\{X_i\in C\}}
@@ -378,21 +374,12 @@ of expectation for a discrete random variable:
  &=P(X_i\in C)=\ell^d.
 \end{aligned}
 \]
-Let $N_C$ denote the \emph{random number} of training
-observations inside $C$. Since each indicator records
-whether one point lies inside,
+The random count is $N_C=\sum_{i=1}^n I_i$, so
 \[
-N_C=\sum_{i=1}^{n}I_i.
-\]
-By linearity of expectation,
-\[
-\begin{aligned}
 \mathbb E[N_C]
- &=\mathbb E\left[\sum_{i=1}^{n}I_i\right]\\
- &=\sum_{i=1}^{n}\mathbb E[I_i]\\
- &=\underbrace{\ell^d+\cdots+\ell^d}_{n\text{ terms}}\\
- &=\boxed{n\ell^d}.
-\end{aligned}
+ =\sum_{i=1}^n\mathbb E[I_i]
+ =\sum_{i=1}^n\ell^d
+ =\boxed{n\ell^d}.
 \]
 Linearity of expectation does \emph{not} require
 independence. Independence is part of our sampling
@@ -404,23 +391,29 @@ particular dataset may contain $94$ or $107$ points
 inside; $100$ is the average count over repeated
 samples, not the count guaranteed in each sample.
 
-\paragraph*{Step 3: Relate the expected count to $k$.}
-To find a neighborhood with roughly $k$ observations,
-we use the size of a fixed cube whose \emph{expected}
-count is $k$ as a guide:
+\paragraph*{How wide must the search region be?}
+Use a fixed cube whose expected count is $k$ as a guide:
 \[
-\mathbb E[N_C]=n\ell^d\approx k.
+ n\ell^d\approx k
+ \quad\Longrightarrow\quad
+ \boxed{\ell^d\approx\frac{k}{n}},
+ \qquad
+ \boxed{\ell\approx\left(\frac{k}{n}\right)^{1/d}}.
 \]
-Rearranging yields the lecture's approximation:
+Here $k/n$ is the desired fraction of observations, while
+$\ell^d$ is the volume fraction. Uniform sampling connects them.
+For $n=1000$ and $k=10$, the desired volume fraction stays at
+$1\%$, but its side length increases sharply:
 \[
-\boxed{\ell^d\approx\frac{k}{n}},
-\qquad
-\boxed{\ell\approx\left(\frac{k}{n}\right)^{1/d}}.
+\begin{array}{c|cccc}
+d&2&10&100&1000\\ \hline
+\ell\text{ (approximately)}&0.100&0.631&0.955&0.995
+\end{array}
 \]
-The quantity $k/n$ is the desired fraction of the
-$n$ observations; $\ell^d$ is the fraction of the
-unit cube's volume. Uniform sampling is what connects
-these fractions.
+In $100$ dimensions, $(0.01)^{1/100}\approx0.955$:
+a cube covering just $1\%$ of the volume spans $95.5\%$
+of every coordinate's range. Small total volume can coexist
+with a large coordinatewise extent.
 
 \begin{remark}[Where the approximation enters]
 The probability $P(X_i\in C)=\ell^d$ and the expected
@@ -436,15 +429,17 @@ volume-scale heuristic, not an exact identity for
 the $k$-NN neighborhood.
 \end{remark}
 
-For $n=1000$ and $k=10$, the desired volume fraction is
-$k/n=0.01$, but the side length increases sharply with
-dimension:
-\[
-\begin{array}{c|cccc}
-d&2&10&100&1000\\ \hline
-\ell\text{ (approximately)}&0.100&0.631&0.955&0.995
-\end{array}
-\]
+\paragraph*{Side length is not distance between observations.}
+Here $\ell$ describes the size of an axis-aligned search cube,
+not the Euclidean distance to the $k$th nearest neighbor.
+Two opposite corners of a $d$-dimensional cube of side length
+$\ell$ are $\ell\sqrt d$ apart in Euclidean distance, and
+$\ell$ apart in $L^\infty$ distance. A cube centered at a
+test point has $L^\infty$ radius $\ell/2$, provided it lies
+inside the unit cube. The volume argument estimates how far
+a search region must extend along coordinates; it does not
+directly compute Euclidean nearest-neighbor distances.
+
 \paragraph*{Why $90\%$ of each coordinate is not $90\%$ of the points.}
 The side length $\ell$ measures the extent along \emph{each coordinate},
 not the fraction of the whole space covered. For example, a fixed
@@ -529,32 +524,21 @@ means ten times less volume, while every coordinate still spans $90\%$.}
 \endgroup
 \end{center}
 
-Conversely, as the preceding side-length table shows, a cube
-occupying $1\%$ of the total volume in $100$ dimensions needs
-side length $(0.01)^{1/100}\approx0.955$.
-It extends across $95.5\%$ of every coordinate's range, yet
-contains only $1\%$ of the volume. This reconciles the
-apparently contradictory statements that a neighborhood is
-very wide in each coordinate and very small in total volume.
-
-\paragraph*{Side length is not distance between observations.}
-Here $\ell$ describes the size of an axis-aligned search cube,
-not the Euclidean distance to the $k$th nearest neighbor.
-Two opposite corners of a $d$-dimensional cube of side length
-$\ell$ are $\ell\sqrt d$ apart in Euclidean distance, and
-$\ell$ apart in $L^\infty$ distance. A cube centered at a
-test point has $L^\infty$ radius $\ell/2$, provided it lies
-inside the unit cube. The volume argument estimates how far
-a search region must extend along coordinates; it does not
-directly compute Euclidean nearest-neighbor distances.
-
 \paragraph*{An equivalent view: exponentially many cells.}
 Partition each coordinate into $m$ intervals. The unit
 cube then contains $m^d$ cells, with an expected
 $n/m^d$ uniformly sampled observations per cell.
-As $d$ increases with $n$ fixed, local counts fall
-exponentially. This is the same statistical sparsity
-seen in the neighborhood-volume calculation.
+Thus fixed-resolution local counts fall exponentially as $d$ grows.
+Equivalently, to retain expected count $k$ in a cube of fixed
+side length $0<\ell<1$, we need
+\[
+    n\ell^d\approx k
+    \quad\Longrightarrow\quad
+    \boxed{n\approx k\ell^{-d}}.
+\]
+Keeping neighborhoods local therefore requires an exponentially
+growing sample in this model; widening the neighborhood is the
+alternative when the sample size is fixed.
 
 \paragraph*{Observed and intrinsic dimensionality.}
 The ambient dimension counts the coordinates in the
@@ -576,12 +560,7 @@ near a lower-dimensional manifold. Such structure
 is a hypothesis about the distribution, not something
 guaranteed by the number of pixels.
 
-\begin{remark}[The central insight]
-The curse of dimensionality arises because the amount
-of data needed to populate high-dimensional local
-regions grows rapidly with dimension. Real-world data
-may occupy only a structured subset of the ambient
-space; dimensionality reduction seeks to exploit
-that structure, provided it preserves the information
-needed for the learning task.
-\end{remark}
+Dimensionality reduction seeks to exploit this structure while
+preserving information needed for prediction. The relevant obstacle
+is how much data are needed to populate local regions where
+observations actually concentrate, rather than the coordinate count alone.
