@@ -775,22 +775,74 @@ $\widehat y(\mathbf x)>0.5$ and BLUE otherwise.
 The threshold is the midpoint of the class codes, not
 a constraint on the least-squares model.
 
-\paragraph*{The line in Figure 2.1.}
-For two features, the fitted regression \emph{graph}
-$\widehat y=\widehat\beta_0+\widehat\beta_1x_1+
-\widehat\beta_2x_2$ is a plane in the three-dimensional
-input--output space. The figure instead shows the
-two-dimensional \emph{input} space. The line drawn is
-the decision boundary
+\paragraph*{The fitted surface versus the decision boundary.}
+These are two different geometric objects. For two input
+features, the fitted function
 \[
- \{\mathbf x\in\mathbb R^2:
- \widehat\beta_0+\widehat\beta_1x_1+
- \widehat\beta_2x_2=0.5\},
+ \widehat y=\widehat f(x_1,x_2)
+ =\widehat\beta_0+\widehat\beta_1x_1+
+   \widehat\beta_2x_2
 \]
-assuming at least one slope coefficient is nonzero.
-Points on either side receive different predicted
-classes. Thus the boundary line is not the regression
-plane itself.
+assigns a real-valued prediction to \emph{every} input
+$(x_1,x_2)$. Its \emph{graph} is a plane in the
+three-dimensional input--output space with coordinates
+$(x_1,x_2,\widehat y)$. In contrast, Figure 2.1 displays
+only the two-dimensional \emph{input} space: the vertical
+prediction coordinate is not shown.
+
+To turn scores into class labels, we compare the fitted
+value with $0.5$. Imagine the horizontal plane
+$\widehat y=0.5$ cutting through the fitted regression
+plane. Their intersection consists of the points
+$(x_1,x_2,0.5)$ satisfying
+\[
+ \widehat\beta_0+\widehat\beta_1x_1+
+ \widehat\beta_2x_2=0.5.
+\]
+Projecting this intersection onto the $(x_1,x_2)$
+input plane gives the \emph{decision boundary} drawn
+in Figure 2.1. Provided the slope vector is nonzero,
+it is a line, not the fitted regression plane.
+Inputs on opposite sides of this line have fitted
+scores on opposite sides of $0.5$ and receive
+different predicted labels.
+
+For example, if
+$\widehat f(x_1,x_2)=0.2+0.3x_1+0.1x_2$,
+the input $(1,2)$ has fitted score $0.7$ and is
+classified ORANGE. Holding $x_2=2$ fixed, the
+boundary is reached when
+$0.2+0.3x_1+0.2=0.5$, namely $x_1=1/3$.
+Thus crossing the boundary means that the
+\emph{predicted height} crosses the threshold,
+not that the fitted plane ceases to exist.
+
+\begin{remark}[Decision boundaries as level sets]
+More generally, for $\mathbf x\in\mathbb R^p$ and
+$\widehat f(\mathbf x)=\widehat\beta_0+
+\widehat{\boldsymbol\beta}_{1:p}^{\mathsf T}\mathbf x$,
+the decision boundary at threshold $c$ is the level set
+\[
+ H_c=\{\mathbf x\in\mathbb R^p:
+       \widehat f(\mathbf x)=c\}.
+\]
+If $\widehat{\boldsymbol\beta}_{1:p}\ne0$, this is an
+affine hyperplane of dimension $p-1$ in \emph{input}
+space, whereas the graph of $\widehat f$ has dimension
+$p$ in \emph{input--output} space $\mathbb R^{p+1}$.
+For $\mathbf x,\mathbf z\in H_c$, subtraction gives
+$\widehat{\boldsymbol\beta}_{1:p}^{\mathsf T}
+(\mathbf x-\mathbf z)=0$; hence the slope vector
+is normal to the boundary. The augmented intercept
+coordinate is fixed at $1$ and does not add an input
+dimension. If the slope vector is zero, the level set
+is either all of input space or empty, rather than
+a codimension-one hyperplane.
+
+For a nonlinear score function, the decision boundary
+remains the level set $\{\mathbf x:\widehat f(\mathbf x)=c\}$,
+but need not be a hyperplane.
+\end{remark}
 
 \paragraph*{Why can the linear classifier make mistakes?}
 The figure shows misclassified training points on both
