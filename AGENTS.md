@@ -52,6 +52,10 @@ margins on all four sides via the shared preamble, including headers and
 footers in the layout. Do not override fonts, statement styles, running
 headers, or section page breaks.
 
+Follow textbook notation when practical (e.g., use `t` in the partial-derivative
+limit). Assume readers know Einstein summation: use repeated-index notation
+without routinely explaining the summation convention.
+
 Build changed subjects with `make <subject>` when a TeX distribution is present.
 Do not commit generated PDFs or auxiliary files. Avoid adding infrastructure
 that makes everyday studying harder.
