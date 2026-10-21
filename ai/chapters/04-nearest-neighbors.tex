@@ -585,3 +585,97 @@ learning impossible. We still need enough local observations
 and a distance that reflects similarities in conditional labels.
 Dimensionality reduction aims to retain that predictive
 information while exploiting the lower-dimensional structure.
+
+
+\subsection{Practical Limitations and Summary}
+\label{subsec:knn-summary}
+
+Beyond the curse of dimensionality, $k$-NN has two important
+practical limitations: the meaning of the chosen distance and
+the cost of searching the training set at prediction time.
+
+\begin{remark}[The distance must reflect predictive similarity]
+The nearest observations under a mathematical distance need
+not be similar in ways relevant to the target label. For
+example, two photographs of the same face under different
+lighting conditions may have large raw-pixel Euclidean
+distance, whereas photographs of different people may
+sometimes have smaller pixel distance. Feature scaling,
+irrelevant coordinates, and the choice of representation
+can therefore change which neighbors are selected.
+
+Thus $k$-NN can perform poorly even when the data have low
+intrinsic dimension: low-dimensional structure helps with
+local data density, but does not by itself ensure that the
+distance metric captures label-relevant similarity.
+Metric learning seeks distances or representations under
+which the desired notion of similarity is better reflected.
+\end{remark}
+
+\begin{remark}[Computational cost: cheap training, expensive inference]
+A straightforward $k$-NN implementation stores all $n$
+training observations in $\mathbb R^d$, requiring
+$O(nd)$ storage for the feature vectors (plus labels).
+There is little model fitting, but predicting at a new
+point requires searching the stored observations.
+
+Computing all $n$ distances costs $O(nd)$ for standard
+coordinatewise metrics. Keeping the best $k$ candidates
+in a size-$k$ heap adds $O(n\log k)$ time, giving
+\[
+\boxed{O(nd+n\log k)}
+\]
+per query for this implementation. A full sort is
+unnecessary; a suitable selection algorithm can
+instead achieve $O(nd+n)$ total time. Hence the
+naive prediction cost grows at least linearly with
+the number of stored observations. Spatial indexes
+or approximate nearest-neighbor methods may speed
+up practical searches, subject to assumptions and
+accuracy--speed trade-offs.
+\end{remark}
+
+\begin{remark}[Large samples and the choice of $k$]
+More training data can make neighborhoods more local,
+but increasing $n$ alone does not make fixed-$k$
+classification Bayes optimal in general. In
+particular, the preceding $1$-NN analysis showed
+that its limiting error may remain above Bayes error
+because the nearest neighbor's label is still random.
+
+A standard consistency regime chooses $k=k(n)$ with
+\[
+\boxed{k(n)\to\infty,\qquad \frac{k(n)}{n}\to0
+\quad\text{as }n\to\infty.}
+\]
+The first condition averages over more labels,
+reducing the variability from individual noisy
+observations; the second keeps the chosen neighbors
+an increasingly small fraction of the sample,
+allowing their neighborhood to shrink. Under the
+usual i.i.d.\ sampling setup in fixed-dimensional
+Euclidean space, this yields Bayes-risk consistency
+for $k$-NN classification. It is an asymptotic
+statement, not a guarantee of good performance
+with a finite sample or an unsuitable metric.
+\end{remark}
+
+\begin{remark}[Summary]
+Three distinct issues govern the effectiveness
+of $k$-NN:
+\begin{itemize}
+\item \textbf{Statistical locality:} sparse data may
+force even the nearest available observations
+to be too distant for local label similarity.
+\item \textbf{Geometric relevance:} the chosen
+distance must reflect similarity relevant
+to the prediction task.
+\item \textbf{Computational cost:} a basic
+implementation searches the stored training
+set for every prediction.
+\end{itemize}
+The algorithm is simple and can be effective
+when informative neighbors are sufficiently
+plentiful and efficiently retrievable; its
+simplicity does not remove these limitations.
+\end{remark}
