@@ -337,7 +337,8 @@ about the label. The calculation below explains why that
 region can be difficult to populate in high dimensions.
 \end{remark}
 
-\paragraph*{From volume to probability.}
+\begin{eg}[Uniform sampling and the size of a search region]
+\textbf{Probability from volume.}
 Suppose $X_1,\ldots,X_n$ are independent and uniformly
 distributed on the unit cube $[0,1]^d$. Choose a
 \emph{fixed} axis-aligned subcube $C\subseteq[0,1]^d$
@@ -358,7 +359,7 @@ a square of side length $0.2$ occupies $0.2^2=0.04$
 of the unit square; a uniformly sampled point has
 probability $0.04$ of falling inside it.
 
-\paragraph*{From probability to expected count.}
+\medskip\noindent\textbf{Expected number of observations.}
 For each $i$, define the indicator random variable
 \[
 I_i=\mathbf 1_{\{X_i\in C\}}
@@ -393,7 +394,7 @@ particular dataset may contain $94$ or $107$ points
 inside; $100$ is the average count over repeated
 samples, not the count guaranteed in each sample.
 
-\paragraph*{How wide must the search region be?}
+\medskip\noindent\textbf{Required neighborhood size.}
 Use a fixed cube whose expected count is $k$ as a guide:
 \[
  n\ell^d\approx k
@@ -416,6 +417,7 @@ In $100$ dimensions, $(0.01)^{1/100}\approx0.955$:
 a cube covering just $1\%$ of the volume spans $95.5\%$
 of every coordinate's range. Small total volume can coexist
 with a large coordinatewise extent.
+\end{eg}
 
 \begin{remark}[Where the approximation enters]
 The probability $P(X_i\in C)=\ell^d$ and the expected
@@ -431,7 +433,7 @@ volume-scale heuristic, not an exact identity for
 the $k$-NN neighborhood.
 \end{remark}
 
-\paragraph*{Side length is not distance between observations.}
+\begin{remark}[Side length versus distance]
 Here $\ell$ describes the size of an axis-aligned search cube,
 not the Euclidean distance to the $k$th nearest neighbor.
 Two opposite corners of a $d$-dimensional cube of side length
@@ -441,8 +443,9 @@ test point has $L^\infty$ radius $\ell/2$, provided it lies
 inside the unit cube. The volume argument estimates how far
 a search region must extend along coordinates; it does not
 directly compute Euclidean nearest-neighbor distances.
+\end{remark}
 
-\paragraph*{Why $90\%$ of each coordinate is not $90\%$ of the points.}
+\begin{eg}[Why covering $90\%$ of every coordinate is not covering $90\%$ of the points]
 The side length $\ell$ measures the extent along \emph{each coordinate},
 not the fraction of the whole space covered. For example, a fixed
 subcube of side length $\ell=0.9$ covers $90\%$ of the available range
@@ -526,7 +529,9 @@ means ten times less volume, while every coordinate still spans $90\%$.}
 \endgroup
 \end{center}
 
-\paragraph*{An equivalent view: exponentially many cells.}
+\end{eg}
+
+\begin{remark}[Equivalent view: exponentially many cells]
 Partition each coordinate into $m$ intervals. The unit
 cube then contains $m^d$ cells, with an expected
 $n/m^d$ uniformly sampled observations per cell.
@@ -541,8 +546,9 @@ side length $0<\ell<1$, we need
 Keeping neighborhoods local therefore requires an exponentially
 growing sample in this model; widening the neighborhood is the
 alternative when the sample size is fixed.
+\end{remark}
 
-\paragraph*{Why distant nearest neighbors can weaken prediction.}
+\begin{remark}[Why nearest neighbors need not be similar]
 For a fixed test input $\mathbf x$, let $X_{(k)}$
 denote its $k$th nearest training input under the
 chosen distance, and define
@@ -589,8 +595,9 @@ distribution changes little across the
 region, or the data lie near a useful
 low-dimensional structure, even relatively
 distant neighbors may remain informative.
+\end{remark}
 
-\paragraph*{High ambient dimension versus low intrinsic dimension.}
+\begin{defi}[Ambient and intrinsic dimensions]
 The curse-of-dimensionality calculation above assumes that
 observations are spread uniformly throughout the entire
 $d$-dimensional cube. A high-dimensional representation,
@@ -600,8 +607,9 @@ the coordinates used to represent an observation;
 the \emph{intrinsic dimension} describes the number
 of degrees of freedom needed to describe its
 underlying variation.
+\end{defi}
 
-\paragraph*{Two forms of low-dimensional structure.}
+\begin{eg}[A low-dimensional linear subspace]
 Data may lie on, or concentrate near, a
 \emph{low-dimensional linear subspace}. For example,
 a plane through the origin in $\mathbb R^3$ is a
@@ -610,9 +618,21 @@ have three coordinates, only two independent
 parameters are needed to specify a point on the
 plane. Correlated or redundant features can
 produce this kind of structure.
+\end{eg}
 
-More generally, data may lie on, or concentrate
-near, a \emph{low-dimensional manifold}. Unlike a
+\begin{defi}[Manifold: the locally Euclidean property]
+A $d$-dimensional topological manifold is a Hausdorff,
+second-countable space in which each point has a
+neighborhood homeomorphic to an open subset of
+$\mathbb R^d$. This means the space resembles
+Euclidean space \emph{locally}, not that its geometry
+must be literally flat. A smooth manifold has
+additional compatible smooth coordinate charts.
+\end{defi}
+
+\begin{eg}[A curved two-dimensional manifold]
+Data may lie on, or concentrate near, a
+\emph{low-dimensional manifold}. Unlike a
 linear subspace, a manifold can be curved globally
 while still resembling Euclidean space locally.
 A two-dimensional sphere in $\mathbb R^3$ is a
@@ -623,10 +643,9 @@ $d$-dimensional topological manifold is locally
 homeomorphic to open subsets of $\mathbb R^d$;
 this is what locally Euclidean means, not
 that its geometry must be literally flat.
-A smooth manifold additionally has compatible
-smooth coordinate charts.
+\end{eg}
 
-\paragraph*{Why this matters for $k$-NN.}
+\begin{remark}[Why intrinsic dimension matters for $k$-NN]
 If observations concentrate on a
 low-dimensional structure, their local sparsity
 need not be governed by the ambient dimension.
@@ -659,23 +678,27 @@ sufficient: the chosen distance must
 reflect similarities relevant to the
 conditional label distribution, and
 there must be enough local observations.
+\end{remark}
 
-\begin{eg}[Handwritten digits]
-A $20\times20$ image has $400$ pixel
-coordinates, but arbitrary configurations
-of these pixels usually do not resemble
-handwritten digits. Plausible digits vary
-in structured ways, such as stroke shape,
-position, slant, and thickness. This
-motivates the hypothesis that such images
-concentrate near a lower-dimensional
-structure in pixel space. It does not,
-by itself, establish that the data lie
-on a particular manifold or determine
-its intrinsic dimension.
+\begin{eg}[Human face images]
+A digital photograph of a face may have millions of
+pixel coordinates, but recognizable faces are not
+arbitrary configurations of those pixels. Much of
+their variation can be described by a smaller set
+of factors, such as facial shape, expression, pose,
+hairstyle, and lighting. This motivates the idea
+that face images may concentrate near a structured,
+much lower-dimensional subset of pixel space,
+rather than filling the entire ambient space.
+
+This is an \emph{illustration}, not a claim that
+all face images lie on one smooth manifold or
+have a known fixed intrinsic dimension. Changes
+in illumination, occlusion, and image acquisition
+can complicate the structure.
 \end{eg}
 
-\paragraph*{Implication for dimensionality reduction.}
+\begin{remark}[Implication for dimensionality reduction]
 Dimensionality reduction seeks a representation
 that exploits low-dimensional structure while
 preserving information relevant to prediction.
@@ -683,3 +706,4 @@ The important question is not simply how many
 coordinates an input has, but how observations
 are distributed and whether nearby inputs
 under the chosen distance have similar labels.
+\end{remark}
