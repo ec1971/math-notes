@@ -889,42 +889,81 @@ nonzero slope vector. The fitted graph and boundary
 are not competing fits: the latter is obtained by
 thresholding the former.
 
-\paragraph*{Why can the linear classifier make mistakes?}
-ESL Figure 2.1 shows misclassified training points on both
-sides of the boundary. But misclassification alone does
-not tell us whether the model is too rigid or the data
-are inherently ambiguous. ESL gives two possible
-data-generating scenarios.
+\subsection{Two Possible Data-Generating Scenarios}
+\label{subsec:classification-generating-scenarios}
+\source{Hastie, Tibshirani, and Friedman,
+\emph{The Elements of Statistical Learning}, Section 2.3.1,
+discussion following Figure 2.1.}
 
-\begin{enumerate}
-\item \textbf{One bivariate Gaussian per class.}
-Each class has a Gaussian distribution for the input
-vector $(X_1,X_2)^{\mathsf T}$, with uncorrelated
-components and a class-specific mean vector. Thus
-each class forms one cloud, centered at a different
-location. If the two class distributions additionally
-have equal covariance matrices, the Bayes-optimal
-boundary is linear. Yet the clouds can overlap,
-producing errors even for an optimal classifier.
+Figure 2.1 has misclassified training observations on both
+sides of the fitted linear boundary. Does this reflect an
+overly restrictive classifier, or overlap that no classifier
+could completely resolve? The observed scatterplot alone
+does not identify its underlying data-generating process.
+ESL contrasts two hypothetical explanations.
 
-\item \textbf{Ten low-variance Gaussian components per class.}
-To draw an observation, first choose one of ten
-Gaussian components, then sample a point from it.
-Each component has small variance and forms a tight
-local cluster; its mean is itself drawn from a Gaussian
-distribution. The \emph{entire class} may therefore
-spread over many clusters despite the small variance
-within each component. The optimal boundary may be
-nonlinear or disconnected, and a single straight line
-cannot capture all the local structure.
-\end{enumerate}
+\paragraph*{Scenario 1: one bivariate Gaussian per class.}
+Within each class, the two input coordinates are drawn
+jointly from a Gaussian distribution. The coordinates are
+uncorrelated, and the classes have distinct mean vectors.
 
-\begin{remark}[Key modeling insight]
-Classification errors can arise from irreducible
-overlap between class distributions, from a model
-whose decision boundary is too restrictive, or both.
-The scatterplot alone cannot identify which mechanism
-generated the data. This motivates more flexible
-local methods such as $k$-nearest neighbors, though
-flexibility does not guarantee better test performance.
+\paragraph*{Scenario 2: a mixture of ten Gaussians per class.}
+Within each class, observations are drawn from a mixture
+of ten Gaussian components with small variances. The
+component centers (means) are themselves sampled from
+Gaussian distributions.
+
+\paragraph*{Why conditional distributions?}
+Let $X=(X_1,X_2)^{\mathsf T}\in\mathbb R^2$ be the feature
+vector of an observation and let $Y\in\{B,O\}$ be its
+BLUE or ORANGE class label. The phrase \emph{within each
+class} specifies the distribution of the features
+\emph{given the class}, not the distribution of $X$
+without reference to $Y$.
+
+In Scenario 1 this is written
+\[
+ X\mid Y=B\sim\mathcal N(\mu_B,\Sigma_B),
+ \qquad
+ X\mid Y=O\sim\mathcal N(\mu_O,\Sigma_O),
+\]
+where $\mu_B,\mu_O\in\mathbb R^2$ are distinct and
+$\Sigma_B,\Sigma_O$ are diagonal covariance matrices:
+the off-diagonal entries are
+$\operatorname{Cov}(X_1,X_2\mid Y=c)=0$ for $c=B,O$.
+The notation $X\mid Y=B$ means the distribution of
+the features among BLUE observations. It does not
+assert that the class label is inferred from $X$.
+
+In Scenario 2, write $m_{c,1},\ldots,m_{c,10}\in\mathbb R^2$
+for the ten component centers of class $c\in\{B,O\}$.
+These centers are sampled once from a Gaussian distribution
+for that class. Conditional on the chosen centers, a
+component index $K$ is selected uniformly from
+$\{1,\ldots,10\}$, and then
+\[
+ X\mid(Y=c,K=k,m_{c,k})
+       \sim\mathcal N(m_{c,k},V_c),
+\]
+where $V_c$ is a small covariance matrix. Equivalently,
+the class-conditional density, for fixed centers, is
+\[
+ p_{X\mid Y}(x\mid c)
+   =\frac1{10}\sum_{k=1}^{10}
+       \phi_2(x;m_{c,k},V_c),
+\]
+where $\phi_2(\,\cdot\,;m,V)$ denotes the bivariate
+Gaussian density with mean $m$ and covariance $V$.
+Thus there are two class-conditional distributions,
+each consisting of ten Gaussian components.
+
+\begin{remark}[What the scenarios do and do not specify]
+These are proposed mechanisms for generating labeled
+observations, not distributions already estimated from
+Figure 2.1. In Scenario 1, uncorrelated coordinates do
+not alone imply equal class covariance matrices or a
+linear optimal boundary. In Scenario 2, drawing the ten
+centers once and reusing them produces local clusters.
+We will examine the implications for classification
+after unpacking these assumptions.
 \end{remark}
