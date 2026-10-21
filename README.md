@@ -37,8 +37,9 @@ number theory (Ivan Niven, Herbert S. Zuckerman, and Hugh L. Montgomery's
 *An Introduction to the Theory of Numbers*, fifth edition),
 and problem solving (Răzvan Gelca and Titu Andreescu's
 [*Putnam and Beyond*](https://link.springer.com/book/10.1007/978-0-387-68445-1)).
-The analysis document starts with differentiation, including the derivative
-definition and why differentiability implies continuity. The Putnam document follows
+The analysis document develops norms, vector convergence, and multivariable
+limits before differentiation. Derivative arguments refer back to these shared
+foundations. The Putnam document follows
 the book's sections, boxing each problem's heading and statement with separate solution
 and observations blocks. Solutions address the specific question; observations
 capture reusable ideas for future synthesis.
