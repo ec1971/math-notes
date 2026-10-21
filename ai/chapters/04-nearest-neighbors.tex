@@ -5,6 +5,9 @@
 \emph{k-nearest neighbors}, \emph{The k-NN algorithm},
 \href{https://www.cs.cornell.edu/courses/cs4780/2023sp/lectures/lecturenote02_kNN.html}{lecture notes}.}
 
+\subsection{The Prediction Rule}
+\label{subsec:knn-prediction-rule}
+
 \paragraph*{Intuition: nearby points vote.}
 The guiding assumption of \emph{$k$-nearest neighbors} ($k$-NN)
 is that inputs that are similar tend to have similar labels.
@@ -55,121 +58,38 @@ the predicted label is $+1$, as in Cornell's example.
 \end{eg}
 
 \paragraph*{Formal classification rule.}
-Let $D=\{(\mathbf x_i,y_i)\}_{i=1}^n$ and fix a
-distance function $\operatorname{dist}$ and $1\leq k\leq n$.
-For a test input $\mathbf x$, let $S_{\mathbf x}\subseteq D$
-be a collection of its $k$ nearest labeled examples:
+Let $D=((\mathbf x_i,y_i))_{i=1}^n$ be an indexed training
+sample with labels in a finite set $\mathcal Y$. Fix a distance
+$\operatorname{dist}$ and an integer $1\le k\le n$. For a test
+input $\mathbf x$, choose neighbor indices
+$I_k(\mathbf x)\subseteq\{1,\ldots,n\}$ satisfying
 \[
- |S_{\mathbf x}|=k,\qquad
- \operatorname{dist}(\mathbf x,\mathbf x')
- \geq
- \max_{(\mathbf x'',y'')\in S_{\mathbf x}}
-   \operatorname{dist}(\mathbf x,\mathbf x'')
- \quad
- \text{for every }(\mathbf x',y')\in D\setminus S_{\mathbf x}.
+ |I_k(\mathbf x)|=k,\qquad
+ \operatorname{dist}(\mathbf x,\mathbf x_j)
+ \ge\max_{i\in I_k(\mathbf x)}
+       \operatorname{dist}(\mathbf x,\mathbf x_i)
+ \quad(j\notin I_k(\mathbf x)).
 \]
-In words, \emph{every excluded point is at least as far
-from $\mathbf x$ as the farthest selected neighbor}.
-For classification, the classifier predicts the
-\emph{mode} (most frequent label) of the $k$ neighbors:
+Every excluded observation is at least as far away as the
+farthest selected one. The predicted class is the mode of
+the selected labels, equivalently their largest vote count:
 \[
- h_k(\mathbf x)=
- \operatorname{mode}
- \bigl(\{y':(\mathbf x',y')\in S_{\mathbf x}\}\bigr).
+ h_k(\mathbf x)=\operatorname{mode}\bigl((y_i)_{i\in I_k(\mathbf x)}\bigr),
+ \qquad
+ h_k(\mathbf x)\in\underset{c\in\mathcal Y}{\arg\max}
+       \sum_{i\in I_k(\mathbf x)}\mathbf1_{\{y_i=c\}}.
 \]
-Here the braces denote a collection of labels \emph{with
-multiplicity}: repeated labels count as separate votes.
-Equivalently, we can write the voting rule explicitly:
-\[
- h_k(\mathbf x)\in
- \underset{c\in\mathcal Y}{\arg\max}
- \sum_{(\mathbf x',y')\in S_{\mathbf x}}
-   \mathbf 1_{\{y'=c\}}.
-\]
-The indicator is $1$ if $y'=c$ and $0$ otherwise,
-so the sum counts the votes for class $c$.
-Thus $\arg\max$ selects exactly the mode; the
-membership symbol allows for tied modes.
+The indicator contributes one vote when $y_i=c$. Indexing
+observations keeps repeated inputs and labels as separate
+votes, even if two recorded pairs coincide.
 
 \begin{remark}[Tie-breaking]
-Equal distances can leave several valid neighbor sets,
-and equal vote counts can leave several winning labels;
-a tie-breaking rule makes the classifier well-defined.
+Equal distances can leave several valid neighbor sets, and
+equal vote counts can leave several modes. Fix rules for
+both kinds of ties to obtain a well-defined classifier;
+the membership symbol in the $\arg\max$ expression permits
+multiple maximizing labels before that choice.
 \end{remark}
-
-\subsection{Bayes Optimal Classification}
-\label{subsec:bayes-optimal-classification}
-
-\paragraph*{Intuition: choose the most likely label.}
-Suppose an email is either spam ($Y=+1$) or not
-spam ($Y=-1$). For an email with input features
-$\mathbf x$, imagine we know the true probabilities
-\[
- P(Y=+1\mid X=\mathbf x)=0.8,\qquad
- P(Y=-1\mid X=\mathbf x)=0.2.
-\]
-We should predict spam, because it is more likely
-given this email. The \emph{Bayes optimal classifier}
-formalizes this intuitive choice.
-
-\paragraph*{Formalization.}
-Let $X$ be a random input vector, $Y$ a random class
-label in a finite set $\mathcal Y$, and $\mathbf x$
-a particular input. The ideal classifier is
-\[
- \boxed{h_{\mathrm{opt}}(\mathbf x)
- \in\underset{y\in\mathcal Y}{\arg\max}
- P(Y=y\mid X=\mathbf x).}
-\]
-Here $h_{\mathrm{opt}}$ (also written $g^*$) is a
-function, while $h_{\mathrm{opt}}(\mathbf x)$ is
-its predicted label. Uppercase $Y$ is the random
-label; lowercase $y$ is a candidate label over
-which we optimize. Similarly, $X$ is random and
-$\mathbf x$ is fixed.
-
-For fixed $\mathbf x$, regard
-$f(y)=P(Y=y\mid X=\mathbf x)$ as a function
-of the candidate label $y$. The operation
-$\max$ returns the largest \emph{probability};
-$\arg\max$ returns the \emph{label} that
-achieves it. In our example,
-\[
- \max_{y\in\{-1,+1\}}f(y)=0.8,
- \qquad
- \underset{y\in\{-1,+1\}}{\arg\max}f(y)=\{+1\}.
-\]
-Hence $h_{\mathrm{opt}}(\mathbf x)=+1$.
-If several labels attain the maximum,
-a tie-breaking rule selects one.
-
-\paragraph*{Why is this optimal?}
-Fix $\mathbf x$ and suppose we predict class $c$.
-Our prediction is wrong exactly when $Y\ne c$.
-Consequently,
-\[
- \begin{aligned}
- P(\text{wrong}\mid X=\mathbf x,\text{ predict }c)
- &=P(Y\ne c\mid X=\mathbf x)\\
- &=1-P(Y=c\mid X=\mathbf x).
- \end{aligned}
-\]
-To minimize this error probability, we must
-maximize $P(Y=c\mid X=\mathbf x)$: precisely
-the Bayes rule. For the email, predicting
-spam has error probability $0.2$, versus
-$0.8$ if we predict not spam. The rule is
-optimal for equal-cost classification errors,
-but even its best prediction can be wrong.
-
-\paragraph*{An ideal rule, not a learning algorithm.}
-The crucial assumption is knowledge of
-$P(Y=y\mid X=\mathbf x)$. In practice these
-probabilities are unknown; learning methods
-use training data to approximate a good
-decision rule. The Bayes classifier is a
-theoretical benchmark, not a method that
-estimates the probabilities for us.
 
 \subsection{Choosing a Distance Metric}
 \label{subsec:knn-distance-metric}
@@ -227,6 +147,60 @@ measures straight-line separation, and Chebyshev distance
 measures the single largest coordinate difference.
 \end{eg}
 
+Once the distance and voting rule are fixed, we can separate
+two questions: the lowest error allowed by label randomness,
+and how closely the data-driven rule approaches it.
+
+\subsection{Bayes Optimal Classification}
+\label{subsec:bayes-optimal-classification}
+
+To assess the prediction rule, first ask how well any classifier
+could do if it knew the true conditional label probabilities.
+For a random input $X$ and label $Y$ in a finite set $\mathcal Y$,
+the \emph{Bayes optimal classifier} chooses
+\[
+ \boxed{h_{\mathrm{opt}}(\mathbf x)
+ \in\underset{y\in\mathcal Y}{\arg\max}
+ P(Y=y\mid X=\mathbf x).}
+\]
+Here $\mathbf x$ is a fixed input and $y$ is a candidate label.
+The uppercase symbols denote random quantities.
+$h_{\mathrm{opt}}$ (also written $g^*$) is a function;
+$h_{\mathrm{opt}}(\mathbf x)$ is its predicted label.
+
+\begin{eg}[A maximizing label versus its probability]
+For an email with features $\mathbf x$, suppose
+\[
+ P(Y=+1\mid X=\mathbf x)=0.8,\qquad
+ P(Y=-1\mid X=\mathbf x)=0.2,
+\]
+where $+1$ means spam and $-1$ means not spam.
+Viewing $f(y)=P(Y=y\mid X=\mathbf x)$ as a function of $y$,
+\[
+ \max_{y\in\{-1,+1\}}f(y)=0.8,
+ \qquad
+ \underset{y\in\{-1,+1\}}{\arg\max}f(y)=\{+1\}.
+\]
+The maximum is a probability, while the maximizer is a label:
+the Bayes prediction is spam. If multiple labels maximize
+the probability, a tie-breaking rule selects one.
+\end{eg}
+
+\paragraph*{Why this minimizes classification error.}
+For a fixed predicted class $c$, the conditional error is
+\[
+ P(Y\ne c\mid X=\mathbf x)=1-P(Y=c\mid X=\mathbf x).
+\]
+Minimizing this error means maximizing the probability of
+the selected class. In the email example, predicting spam
+has error $0.2$, whereas predicting not spam has error $0.8$.
+This optimality concerns equal-cost errors (zero-one loss);
+even the best label can disagree with the observed outcome.
+
+The Bayes rule is a theoretical benchmark: its conditional
+probabilities are unknown in practice. It does not estimate
+them from data. We next compare $1$-NN with this benchmark.
+
 \subsection{The Asymptotic Error of 1-NN}
 \label{subsec:one-nn-error}
 
@@ -237,21 +211,26 @@ its error come to the Bayes optimal error as the number
 of training observations tends to infinity?
 
 \paragraph*{First, the inputs get close.}
-Fix a test input $\mathbf x$ in the support of the
-input distribution. For independent training inputs
-drawn from that distribution, the distance from
-$\mathbf x$ to its nearest training input tends to
-zero almost surely. The reason is that every ball
-around a support point has positive sampling
-probability: the probability that \emph{all} $n$
-training inputs miss any fixed ball tends to zero.
+Assume the training pairs and a fresh test pair are i.i.d.
+Fix an input $\mathbf x$ in the support of the input
+distribution, and assume the conditional class probabilities
+are continuous at $\mathbf x$ under the chosen distance.
+Neighbor selection and distance ties are resolved using
+inputs alone.
 
-This does not imply that the nearest neighbor and
-test observation have the same \emph{label}. Under
-the usual regularity assumptions on the conditional
-class probabilities, their label distributions
-approach the same distribution, but the labels
-remain independent random draws.
+Write $R_n$ for the distance from $\mathbf x$ to its nearest
+training input among the first $n$ observations. Every open
+ball $B_\varepsilon(\mathbf x)$ has probability
+$q_\varepsilon>0$, so independence gives
+\[
+ P(R_n\ge\varepsilon)=(1-q_\varepsilon)^n\longrightarrow0.
+\]
+These events decrease with $n$. Applying the conclusion to
+$\varepsilon=1,1/2,1/3,\ldots$ shows that $R_n\to0$
+almost surely. Continuity then makes the neighbor's
+conditional label probabilities approach those at
+$\mathbf x$. Its label and the test label nevertheless
+remain independent draws conditional on their inputs.
 
 \paragraph*{The limiting error at a fixed input.}
 Consider binary labels $Y\in\{+1,-1\}$ and write
@@ -270,7 +249,8 @@ when the neighbor's label differs from the
 test observation's label. There are two
 mutually exclusive ways this happens:
 the neighbor is $+1$ and the test label is
-$-1$, or vice versa. Independence gives
+$-1$, or vice versa. Conditional independence and convergence
+of the class probabilities give
 \[
  \begin{aligned}
  \epsilon_{1\text{-NN},\infty}(\mathbf x)
@@ -303,19 +283,15 @@ conditional classification error, we obtain
 Averaging the pointwise inequality over test
 inputs yields the corresponding overall
 bound $R^*\leq R_{1\text{-NN},\infty}\leq2R^*$,
-under the stated sampling and regularity
-assumptions.
+under these assumptions at almost every test input
+(the conditional errors are bounded).
 
-\begin{remark}[The key insight]
-Even infinitely many training observations
-need not make $1$-NN Bayes optimal. More
-data make the nearest neighbor's \emph{input}
-arbitrarily close to the test input, but
-cannot eliminate randomness in their
-\emph{labels}. The remaining classification
-error comes from copying one random
-neighbor's label instead of choosing the
-most probable label.
+\begin{remark}[Input closeness does not eliminate label randomness]
+Even with arbitrarily many observations, $1$-NN copies one
+random neighbor's label rather than choosing the most
+probable label. It therefore need not attain Bayes error.
+The asymptotic result also leaves a finite-sample question:
+how much data are needed before neighbors are genuinely local?
 \end{remark}
 
 \subsection{The Curse of Dimensionality}
@@ -517,7 +493,8 @@ problem. Neighbors can remain informative if the conditional
 label distribution varies little across the search region.
 \end{remark}
 
-\paragraph*{When ambient dimension overstates the difficulty.}
+\subsection{Intrinsic Dimension and Local Structure}
+\label{subsec:knn-intrinsic-dimension}
 The uniform model spreads data throughout the full cube.
 Real observations may instead concentrate near a much
 lower-dimensional structure.
@@ -586,24 +563,23 @@ and a distance that reflects similarities in conditional labels.
 Dimensionality reduction aims to retain that predictive
 information while exploiting the lower-dimensional structure.
 
-\subsection{Computational Limitation of $k$-NN}
+\subsection{Prediction Cost}
+\label{subsec:knn-prediction-cost}
 
-\begin{remark}[Expensive inference]
-Besides the curse of dimensionality, $k$-NN can be slow
-in practice. Training mainly consists of storing the
-observations, but to classify a new point, a straightforward
-implementation must search through the training data to
-find its nearest neighbors.
+The previous sections concern statistical quality. There is
+also a computational cost to retaining the training sample:
+training mainly stores observations, while each new prediction
+must locate its neighbors.
 
-With $n$ training points in $\mathbb R^d$, computing
-the distances to all training points takes
-\[
-O(nd)
-\]
-time per test point, before selecting the nearest
-neighbors. Thus inference time grows linearly with
-the training-set size $n$ (for fixed $d$).
-By contrast, a trained linear classifier such as
-the perceptron evaluates a single inner product,
-taking $O(d)$ time per prediction.
-\end{remark}
+For $n$ points in $\mathbb R^d$, straightforward evaluation of
+all distances takes $O(nd)$ time per test input, before
+selecting the $k$ nearest observations and counting their
+votes. For fixed $d$, this distance-computation cost grows
+linearly with the training-set size. By comparison, a trained
+linear classifier such as a perceptron evaluates one inner
+product in $O(d)$ time per prediction.
+
+Thus increasing the sample can improve neighborhood locality
+while also making a straightforward neighbor search more
+expensive. This computational cost is distinct from the
+statistical sparsity caused by high dimension.
