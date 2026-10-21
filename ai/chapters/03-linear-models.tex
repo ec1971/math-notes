@@ -807,58 +807,60 @@ Inputs on opposite sides of this line have fitted
 scores on opposite sides of $0.5$ and receive
 different predicted labels.
 
-For example, if
-$\widehat f(x_1,x_2)=0.2+0.3x_1+0.1x_2$,
-the input $(1,2)$ has fitted score $0.7$ and is
-classified ORANGE. Holding $x_2=2$ fixed, the
-boundary is reached when
-$0.2+0.3x_1+0.2=0.5$, namely $x_1=1/3$.
-Thus crossing the boundary means that the
-\emph{predicted height} crosses the threshold,
-not that the fitted plane ceases to exist.
+For a simple illustrative score, take
+\[
+ \widehat f(x_1,x_2)=0.1+0.1x_1+0.1x_2.
+\]
+The decision boundary is $x_1+x_2=4$: inputs with
+$x_1+x_2>4$ are classified ORANGE, and those with
+$x_1+x_2\le4$ are classified BLUE. For example,
+$(1,1)$ has score $0.3$, while $(3,3)$ has score $0.7$.
+Along the horizontal slice $x_2=2$, the score crosses
+$0.5$ at $x_1=2$. Crossing the boundary changes the
+predicted class; the fitted score itself varies continuously.
 
 \begin{center}
-\begin{tikzpicture}[>=stealth,scale=.84]
-% Left: a vertical slice of the fitted surface at x_2=2.
-\begin{scope}
- \draw[->,black!60] (-.25,0)--(4.45,0)
-    node[right,font=\small] {$x_1$};
- \draw[->,black!60] (0,-.2)--(0,3.35)
-    node[above,font=\small] {$\widehat y$};
- \draw[thick,blue!70!black] (0,1.2)--(4,3);
- \draw[dashed,orange!85!black,thick] (0,1.5)--(4.1,1.5);
- \fill[red!75!black] (.667,1.5) circle (2pt);
- \draw[dotted] (.667,1.5)--(.667,0);
- \node[below,font=\scriptsize] at (.667,0) {$1/3$};
- \node[left,font=\scriptsize] at (0,1.5) {$0.5$};
- \node[above,font=\scriptsize,align=center] at (2.2,3.45)
-   {Fitted score at $x_2=2$};
- \node[rotate=24,font=\scriptsize,blue!70!black] at (2.7,2.65)
-   {$\widehat f(x_1,2)$};
-\end{scope}
-% Right: the level set viewed in the input space.
-\begin{scope}[xshift=6.2cm]
- \draw[->,black!60] (-.2,0)--(4.3,0)
-    node[right,font=\small] {$x_1$};
- \draw[->,black!60] (0,-.2)--(0,3.35)
-    node[above,font=\small] {$x_2$};
- \draw[thick,red!75!black] (0,3)--(1,0);
- \fill[red!75!black] (.333,2) circle (2pt);
- \draw[dotted] (.333,2)--(.333,0);
- \draw[dotted] (.333,2)--(0,2);
- \node[below,font=\scriptsize] at (.333,0) {$1/3$};
- \node[left,font=\scriptsize] at (0,2) {$2$};
- \node[above,font=\scriptsize,align=center] at (2,3.45)
-   {Decision boundary in input space};
- \node[font=\scriptsize,red!75!black,align=left] at (2.55,1.6)
-   {$x_2=3-3x_1$};
-\end{scope}
+\begin{tikzpicture}[>=stealth,scale=1.3]
+ \definecolor{classblue}{HTML}{47799A}
+ \definecolor{classorange}{HTML}{BD6A59}
+ % Predicted regions in the input plane, not observed training labels.
+ \fill[classblue!12] (0,0)--(4,0)--(0,4)--cycle;
+ \fill[classorange!15] (0,4)--(4,0)--(4,4)--cycle;
+ \draw[black!20] (0,4)--(4,4)--(4,0);
+ \draw[dashed,black!40] (0,2)--(4,2);
+ \draw[very thick,black!80] (0,4)--(4,0);
+ \draw[->,black!60] (-.15,0)--(4.4,0)
+   node[right,font=\small] {$x_1$};
+ \draw[->,black!60] (0,-.15)--(0,4.4)
+   node[above,font=\small] {$x_2$};
+ \foreach \t in {1,2,3,4} {
+   \draw[black!50] (\t,0)--(\t,-.06)
+     node[below,font=\scriptsize] {$\t$};
+   \draw[black!50] (0,\t)--(-.06,\t)
+     node[left,font=\scriptsize] {$\t$};
+ }
+ \node[below left,font=\scriptsize] at (0,0) {$0$};
+ \node[font=\small,text=classblue,align=center] at (.95,1.5)
+   {Predict BLUE\\$\widehat f\le0.5$};
+ \node[font=\small,text=classorange,align=center] at (3.05,2.5)
+   {Predict ORANGE\\$\widehat f>0.5$};
+ \node[rotate=-45,above,font=\scriptsize] at (1.05,2.95)
+   {Boundary: $x_1+x_2=4$};
+ \fill[classblue] (1,1) circle (2.3pt);
+ \node[below right,font=\scriptsize,text=classblue,align=left]
+   at (1,1) {$(1,1)$\\score $0.3$};
+ \fill[classorange] (3,3) circle (2.3pt);
+ \node[above right,font=\scriptsize,text=classorange,align=left]
+   at (3,3) {$(3,3)$\\score $0.7$};
+ \fill[black!80] (2,2) circle (2pt);
+ \node[below left,font=\scriptsize] at (2,2) {score $0.5$};
+ \node[right,font=\scriptsize,text=black!60] at (4,2) {$x_2=2$};
 \end{tikzpicture}
 
-{\small Left: a one-dimensional slice of the fitted
-regression surface; the score crosses $0.5$ at
-$x_1=1/3$. Right: the full boundary is a line
-in the $(x_1,x_2)$ feature plane.}
+{\small Input space for the illustrative score above.
+Shading indicates the \emph{predicted} class; the two
+marked inputs show scores on opposite sides of the boundary.
+The dashed slice crosses the boundary at $(2,2)$.}
 \end{center}
 
 \begin{center}
@@ -887,35 +889,8 @@ nonzero slope vector. The fitted graph and boundary
 are not competing fits: the latter is obtained by
 thresholding the former.
 
-\begin{remark}[Decision boundaries as level sets]
-More generally, for $\mathbf x\in\mathbb R^p$ and
-$\widehat f(\mathbf x)=\widehat\beta_0+
-\widehat{\boldsymbol\beta}_{1:p}^{\mathsf T}\mathbf x$,
-the decision boundary at threshold $c$ is the level set
-\[
- H_c=\{\mathbf x\in\mathbb R^p:
-       \widehat f(\mathbf x)=c\}.
-\]
-If $\widehat{\boldsymbol\beta}_{1:p}\ne0$, this is an
-affine hyperplane of dimension $p-1$ in \emph{input}
-space, whereas the graph of $\widehat f$ has dimension
-$p$ in \emph{input--output} space $\mathbb R^{p+1}$.
-For $\mathbf x,\mathbf z\in H_c$, subtraction gives
-$\widehat{\boldsymbol\beta}_{1:p}^{\mathsf T}
-(\mathbf x-\mathbf z)=0$; hence the slope vector
-is normal to the boundary. The augmented intercept
-coordinate is fixed at $1$ and does not add an input
-dimension. If the slope vector is zero, the level set
-is either all of input space or empty, rather than
-a codimension-one hyperplane.
-
-For a nonlinear score function, the decision boundary
-remains the level set $\{\mathbf x:\widehat f(\mathbf x)=c\}$,
-but need not be a hyperplane.
-\end{remark}
-
 \paragraph*{Why can the linear classifier make mistakes?}
-The figure shows misclassified training points on both
+ESL Figure 2.1 shows misclassified training points on both
 sides of the boundary. But misclassification alone does
 not tell us whether the model is too rigid or the data
 are inherently ambiguous. ESL gives two possible
