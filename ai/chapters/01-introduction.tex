@@ -170,57 +170,101 @@ prediction task are distinct choices.
 \label{subsec:hyperplanes}
 
 \begin{defi}[Hyperplane]
-A hyperplane in $\mathbb R^d$ is a $(d-1)$-dimensional
-affine subspace. Choose a point $\mathbf x_0$ on it
-and a nonzero normal vector $\mathbf w$, perpendicular
-to every direction along the hyperplane.
+A hyperplane in $\mathbb R^d$ ($d\ge1$) is a
+$(d-1)$-dimensional affine subspace: a line in
+$\mathbb R^2$, a plane in $\mathbb R^3$, and the
+corresponding higher-dimensional object.
 \end{defi}
 
-\paragraph*{Geometric derivation.}
-For any $\mathbf x$ on the hyperplane, the displacement
-$\mathbf x-\mathbf x_0$ lies along it and is therefore
-perpendicular to $\mathbf w$. Taking the dot product,
+\paragraph*{From perpendicularity to an equation.}
+Choose a point $\mathbf x_0$ on the hyperplane and a
+nonzero normal vector $\mathbf w$, perpendicular to every
+direction along it. For any other point $\mathbf x$ on it,
+the displacement $\mathbf x-\mathbf x_0$ is one of those
+directions. Therefore
 \[
-\mathbf w^\top(\mathbf x-\mathbf x_0)=0.
+ \mathbf w^\top(\mathbf x-\mathbf x_0)=0
+ \quad\Longleftrightarrow\quad
+ \mathbf w^\top\mathbf x+b=0,
+ \qquad b=-\mathbf w^\top\mathbf x_0.
 \]
-Expanding,
+This gives the usual description
 \[
-\mathbf w^\top\mathbf x-\mathbf w^\top\mathbf x_0=0.
+ \boxed{H=\{\mathbf x\in\mathbb R^d:
+                 \mathbf w^\top\mathbf x+b=0\},
+        \qquad\mathbf w\ne0.}
 \]
-Since $\mathbf w$ and $\mathbf x_0$ are fixed, define
-the constant $b=-\mathbf w^\top\mathbf x_0$. Then
-\[
-\boxed{H=\{\mathbf x\in\mathbb R^d:
-\mathbf w^\top\mathbf x+b=0\}}.
-\]
-The normal $\mathbf w$ determines orientation; $b$
-determines position relative to that choice of normal.
+The normal determines the orientation; once it is fixed,
+$b$ determines the offset. Multiplying both $\mathbf w$
+and $b$ by the same nonzero scalar leaves $H$ unchanged.
 
-\begin{remark}[Translated perpendicular subspace]
-A vector has no fixed location: we may draw
-$\mathbf w$ starting at $\mathbf x_0$ rather
-than at the origin. In fact,
+\begin{remark}[Directions along the hyperplane versus points on it]
+Equivalently,
 \[
-H=\mathbf x_0+\mathbf w^\perp,\qquad
-\mathbf w^\perp=\{\mathbf v:\mathbf w^\top\mathbf v=0\}.
+ H=\mathbf x_0+\mathbf w^\perp,
+ \qquad
+ \mathbf w^\perp=\{\mathbf v\in\mathbb R^d:
+                           \mathbf w^\top\mathbf v=0\}.
 \]
-Thus directions along $H$ are perpendicular to
-$\mathbf w$, although points on a shifted
-hyperplane need not be. Since $\mathbf w\ne0$,
-the perpendicular subspace has dimension $d-1$.
-If $b=0$, the hyperplane passes through the origin.
+Since $\mathbf w\ne0$, this perpendicular subspace has
+dimension $d-1$. It is the space of \emph{displacements}
+along $H$; the position vectors of points on a shifted
+hyperplane need not be perpendicular to $\mathbf w$.
+When $b=0$, $H=\mathbf w^\perp$ passes through the origin.
+A vector has no fixed location, so we may draw the normal
+starting at $\mathbf x_0$ rather than at the origin.
 \end{remark}
 
-\begin{eg}[A line in $\mathbb R^2$]
-With $\mathbf w=(2,3)$ and $\mathbf x_0=(1,1)$,
-a point $(x,y)$ lies on the line precisely when
+\begin{eg}[A shifted line and its normal]
+Take $\mathbf w=(2,3)$ and $\mathbf x_0=(1,1)$.
+Then $b=-\mathbf w^\top\mathbf x_0=-5$, and
 \[
-2(x-1)+3(y-1)=0
-\quad\Longleftrightarrow\quad
-2x+3y-5=0.
+ 2(x_1-1)+3(x_2-1)=0
+ \quad\Longleftrightarrow\quad
+ H:\ 2x_1+3x_2-5=0.
 \]
-Here $b=-\mathbf w^\top\mathbf x_0=-5$.
-The parallel line through the origin is $2x+3y=0$.
+For example, $\mathbf x=(5/2,0)$ lies on $H$ and
+\[
+ \mathbf x-\mathbf x_0=(3/2,-1),
+ \qquad
+ \mathbf w^\top(\mathbf x-\mathbf x_0)
+ =2(3/2)+3(-1)=0.
+\]
+The parallel line through the origin is
+$\mathbf w^\perp=\{\mathbf x:2x_1+3x_2=0\}$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1.05cm]
+ \definecolor{hyperplaneBlue}{HTML}{47799A}
+ \definecolor{normalCoral}{HTML}{BD6A59}
+ \draw[->,black!35] (-1.2,0)--(4.4,0)
+     node[right,font=\small] {$x_1$};
+ \draw[->,black!35] (0,-1.6)--(0,4.4)
+     node[above,font=\small] {$x_2$};
+ \draw[dashed,black!40] (-1,{2/3})--(2.1,-1.4);
+ \node[below right,font=\small,text=black!60] at (2.1,-1.4)
+     {$\mathbf w^\perp:\ 2x_1+3x_2=0$};
+ \draw[hyperplaneBlue,line width=1.1pt] (-1,{7/3})--(4,-1);
+ \node[above right,font=\small,text=hyperplaneBlue] at (-.9,2.3)
+     {$H:\ 2x_1+3x_2=5$};
+ \draw[->,hyperplaneBlue,line width=1.5pt] (1,1)--(2.5,0)
+     node[midway,above right,font=\small] {$\mathbf x-\mathbf x_0$};
+ \draw[->,normalCoral,line width=1.3pt] (1,1)--(3,4)
+     node[midway,right,font=\small,xshift=5pt] {$\mathbf w=(2,3)$};
+ \begin{scope}[shift={(1,1)},rotate=-33.6900675]
+  \draw[black!50] (.18,0)--(.18,.18)--(0,.18);
+ \end{scope}
+ \fill (0,0) circle[radius=.04]
+     node[below left,font=\small] {$0$};
+ \fill[hyperplaneBlue] (1,1) circle[radius=.045]
+     node[below left,font=\small] {$\mathbf x_0=(1,1)$};
+ \fill[hyperplaneBlue] (2.5,0) circle[radius=.045]
+     node[above right,font=\small] {$\mathbf x=(5/2,0)$};
+\end{tikzpicture}
+
+{\small The normal is perpendicular to the displacement along $H$.
+The dashed line is the same perpendicular subspace before translation.}
+\end{center}
 \end{eg}
 
 \subsection{Training, Prediction, and Generalization}
