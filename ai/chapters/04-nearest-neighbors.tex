@@ -590,27 +590,96 @@ region, or the data lie near a useful
 low-dimensional structure, even relatively
 distant neighbors may remain informative.
 
-\paragraph*{Observed and intrinsic dimensionality.}
-The ambient dimension counts the coordinates in the
-representation; the intrinsic dimension describes
-how many independent degrees of freedom are needed
-to capture the data's underlying variation. Features
-may be redundant or correlated, or depend on a
-smaller number of latent factors (for example,
-several weather-related measurements affected by
-temperature).
+\paragraph*{High ambient dimension versus low intrinsic dimension.}
+The curse-of-dimensionality calculation above assumes that
+observations are spread uniformly throughout the entire
+$d$-dimensional cube. A high-dimensional representation,
+however, need not imply that the data actually fill
+the ambient space. The \emph{ambient dimension} counts
+the coordinates used to represent an observation;
+the \emph{intrinsic dimension} describes the number
+of degrees of freedom needed to describe its
+underlying variation.
 
-A $20\times20$ handwritten-digit image has $400$
-pixel coordinates, but most arbitrary configurations
-of these pixels are not recognizable digits. Plausible
-digits vary in more structured ways, including stroke
-shape, position, slant, and thickness. This motivates
-the hypothesis that the observations concentrate
-near a lower-dimensional manifold. Such structure
-is a hypothesis about the distribution, not something
-guaranteed by the number of pixels.
+\paragraph*{Two forms of low-dimensional structure.}
+Data may lie on, or concentrate near, a
+\emph{low-dimensional linear subspace}. For example,
+a plane through the origin in $\mathbb R^3$ is a
+two-dimensional linear subspace: although points
+have three coordinates, only two independent
+parameters are needed to specify a point on the
+plane. Correlated or redundant features can
+produce this kind of structure.
 
-Dimensionality reduction seeks to exploit this structure while
-preserving information needed for prediction. The relevant obstacle
-is how much data are needed to populate local regions where
-observations actually concentrate, rather than the coordinate count alone.
+More generally, data may lie on, or concentrate
+near, a \emph{low-dimensional manifold}. Unlike a
+linear subspace, a manifold can be curved globally
+while still resembling Euclidean space locally.
+A two-dimensional sphere in $\mathbb R^3$ is a
+standard example: small patches can be described
+using two local coordinates, even though the
+sphere is not a plane. More precisely, a
+$d$-dimensional topological manifold is locally
+homeomorphic to open subsets of $\mathbb R^d$;
+this is what locally Euclidean means, not
+that its geometry must be literally flat.
+A smooth manifold additionally has compatible
+smooth coordinate charts.
+
+\paragraph*{Why this matters for $k$-NN.}
+If observations concentrate on a
+low-dimensional structure, their local sparsity
+need not be governed by the ambient dimension.
+For example, suppose data lie on a regular
+two-dimensional surface in $\mathbb R^{100}$
+and have a sufficiently regular, positive
+sampling density with respect to surface area.
+For small Euclidean balls centered at a
+point on the surface, the probability mass
+then scales locally as
+\[
+P(X\in B(\mathbf x,r))
+\approx c(\mathbf x)r^2
+\qquad(r\text{ small}),
+\]
+rather than as $r^{100}$. The constant
+$c(\mathbf x)>0$ depends on local density
+(and the neighborhood geometry). This is
+the intuition behind saying that intrinsic
+dimension, rather than ambient dimension,
+can determine how much data are needed
+to populate a local neighborhood.
+
+Thus \emph{low intrinsic dimension is not a
+formal assumption of the $k$-NN algorithm}.
+Rather, it is one reason $k$-NN may still
+work well with many recorded features.
+Low intrinsic dimension alone is not
+sufficient: the chosen distance must
+reflect similarities relevant to the
+conditional label distribution, and
+there must be enough local observations.
+
+\begin{eg}[Handwritten digits]
+A $20\times20$ image has $400$ pixel
+coordinates, but arbitrary configurations
+of these pixels usually do not resemble
+handwritten digits. Plausible digits vary
+in structured ways, such as stroke shape,
+position, slant, and thickness. This
+motivates the hypothesis that such images
+concentrate near a lower-dimensional
+structure in pixel space. It does not,
+by itself, establish that the data lie
+on a particular manifold or determine
+its intrinsic dimension.
+\end{eg}
+
+\paragraph*{Implication for dimensionality reduction.}
+Dimensionality reduction seeks a representation
+that exploits low-dimensional structure while
+preserving information relevant to prediction.
+The important question is not simply how many
+coordinates an input has, but how observations
+are distributed and whether nearby inputs
+under the chosen distance have similar labels.
