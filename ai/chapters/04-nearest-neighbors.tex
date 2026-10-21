@@ -325,77 +325,71 @@ Dimensionality}, lecture material; Hastie, Tibshirani, and
 Friedman, \emph{The Elements of Statistical Learning},
 Section 2.5.}
 
-\begin{remark}[Key insight: nearest does not necessarily mean close]
-Provided $n\geq k$, the $k$ nearest training observations always
-exist. But being \emph{nearest} is a relative ranking among the
-available observations, whereas being \emph{close} means having
-a small distance. When data are sparse, even the closest
-available points may be far from the test input. The concern
-is not whether we can identify $k$ neighbors, but whether
-they lie in a region where local similarity is informative
-about the label. The calculation below explains why that
-region can be difficult to populate in high dimensions.
-\end{remark}
+\paragraph*{The issue is locality, not finding a nearest point.}
+\textbf{With limited data, collecting enough neighbors may require
+searching too far for local similarity to be informative.}
+Provided $n\ge k$, we can always select $k$ nearest training
+observations, breaking ties if needed. But \emph{nearest} is a
+ranking among available points, not a guarantee of small distance.
+The nearest grocery store might be a short walk away in a city
+and many kilometers away in a remote area.
 
-\begin{eg}[Uniform sampling and the size of a search region]
-\textbf{Probability from volume.}
-Suppose $X_1,\ldots,X_n$ are independent and uniformly
-distributed on the unit cube $[0,1]^d$. Choose a
-\emph{fixed} axis-aligned subcube $C\subseteq[0,1]^d$
-with side length $\ell$. The full cube has volume $1$,
-while $C$ has volume $\ell^d$. Uniform sampling means
-that probability equals relative volume, so
+For a test input $\mathbf x$, let $X_{(k)}$ be its $k$th nearest
+training input and write
 \[
-\begin{aligned}
-P(X_i\in C)
- &=\frac{\operatorname{Vol}(C)}
-         {\operatorname{Vol}([0,1]^d)}\\
- &=\frac{\ell^d}{1}=\ell^d.
-\end{aligned}
+ r_k(\mathbf x)=\operatorname{dist}(\mathbf x,X_{(k)}).
 \]
-This is an \emph{exact} probability for any single
-training observation. For example, in two dimensions,
-a square of side length $0.2$ occupies $0.2^2=0.04$
-of the unit square; a uniformly sampled point has
-probability $0.04$ of falling inside it.
+Why does this radius matter? In binary classification, let
+$\eta(\mathbf x)=P(Y=+1\mid X=\mathbf x)$. The local-similarity
+premise is that
+\[
+ \operatorname{dist}(\mathbf x,\mathbf x')\text{ small}
+ \quad\Longrightarrow\quad
+ \eta(\mathbf x')\approx\eta(\mathbf x).
+\]
+Continuity of $\eta$ at $\mathbf x$, for example, justifies this
+approximation as $\mathbf x'\to\mathbf x$. If $r_k(\mathbf x)$
+is large, the selected neighbors may have quite different label
+distributions. Close pairs can still occur; the challenge is
+\emph{reliably populating a sufficiently local region}.
 
-\medskip\noindent\textbf{Expected number of observations.}
-For each $i$, define the indicator random variable
+\paragraph*{A uniform model: how much data does locality cost?}
+Suppose $X_1,\ldots,X_n$ are independent and uniform on $[0,1]^d$.
+Fix an axis-aligned subcube $C\subseteq[0,1]^d$ of side length
+$\ell$. Its volume is $\ell^d$, and the full cube has volume $1$,
+so uniform sampling gives
 \[
-I_i=\mathbf 1_{\{X_i\in C\}}
-=\begin{cases}
-1,&X_i\in C,\\
-0,&X_i\notin C.
-\end{cases}
+ P(X_i\in C)=\frac{\operatorname{Vol}(C)}
+ {\operatorname{Vol}([0,1]^d)}=\ell^d.
 \]
-Its expectation follows directly from the definition
-of expectation for a discrete random variable:
+For example, a square of side $0.2$ occupies $0.04$ of the unit
+square, and a uniform observation has probability $0.04$ of
+falling inside it.
+
+To count observations, define
 \[
-\begin{aligned}
-\mathbb E[I_i]
- &=1\cdot P(I_i=1)+0\cdot P(I_i=0)\\
- &=P(X_i\in C)=\ell^d.
-\end{aligned}
+ I_i=\mathbf1_{\{X_i\in C\}}
+ =\begin{cases}1,&X_i\in C,\\0,&X_i\notin C,\end{cases}
+ \qquad N_C=\sum_{i=1}^n I_i.
 \]
-The random count is $N_C=\sum_{i=1}^n I_i$, so
+Each indicator has expectation
 \[
-\mathbb E[N_C]
- =\sum_{i=1}^n\mathbb E[I_i]
- =\sum_{i=1}^n\ell^d
+ \mathbb E[I_i]=1\cdot P(I_i=1)+0\cdot P(I_i=0)
+ =P(X_i\in C)=\ell^d.
+\]
+Hence, by linearity of expectation,
+\[
+ \mathbb E[N_C]=\sum_{i=1}^n\mathbb E[I_i]
  =\boxed{n\ell^d}.
 \]
-Linearity of expectation does \emph{not} require
-independence. Independence is part of our sampling
-setup, but it is not needed for this particular step.
+This step does not require independence, although our sampling
+model assumes it. The result is an expected count, not a
+sample-by-sample guarantee: if $n=1000$ and $C$ occupies $10\%$
+of the volume, the expected count is $100$, while a particular
+sample might contain $94$ or $107$ observations there.
 
-For example, if $n=1000$ and $C$ occupies $10\%$ of
-the total volume, then $\mathbb E[N_C]=100$. A
-particular dataset may contain $94$ or $107$ points
-inside; $100$ is the average count over repeated
-samples, not the count guaranteed in each sample.
-
-\medskip\noindent\textbf{Required neighborhood size.}
-Use a fixed cube whose expected count is $k$ as a guide:
+Use a fixed cube with expected count $k$ to estimate the extent
+needed to collect roughly $k$ neighbors:
 \[
  n\ell^d\approx k
  \quad\Longrightarrow\quad
@@ -403,74 +397,49 @@ Use a fixed cube whose expected count is $k$ as a guide:
  \qquad
  \boxed{\ell\approx\left(\frac{k}{n}\right)^{1/d}}.
 \]
-Here $k/n$ is the desired fraction of observations, while
-$\ell^d$ is the volume fraction. Uniform sampling connects them.
-For $n=1000$ and $k=10$, the desired volume fraction stays at
-$1\%$, but its side length increases sharply:
+Uniform sampling connects the desired fraction of observations
+$k/n$ with the volume fraction $\ell^d$. With $n=1000$ and
+$k=10$, that volume fraction is $1\%$, but its side length is
 \[
-\begin{array}{c|cccc}
-d&2&10&100&1000\\ \hline
-\ell\text{ (approximately)}&0.100&0.631&0.955&0.995
-\end{array}
+ \begin{array}{c|cccc}
+ d&2&10&100&1000\\ \hline
+ \ell\text{ (approximately)}&0.100&0.631&0.955&0.995
+ \end{array}
 \]
-In $100$ dimensions, $(0.01)^{1/100}\approx0.955$:
-a cube covering just $1\%$ of the volume spans $95.5\%$
-of every coordinate's range. Small total volume can coexist
-with a large coordinatewise extent.
-\end{eg}
-
-\begin{remark}[Where the approximation enters]
-The probability $P(X_i\in C)=\ell^d$ and the expected
-count $\mathbb E[N_C]=n\ell^d$ are exact for a
-\emph{fixed} subcube. The approximation enters when
-we use that expected count to estimate the size of
-the \emph{random} neighborhood containing the $k$
-nearest neighbors of a test point. Its realized count
-and size depend on the sample; the neighborhood's
-shape and possible truncation at the boundary of
-$[0,1]^d$ also matter. Thus $k/n$ is a useful
-volume-scale heuristic, not an exact identity for
-the $k$-NN neighborhood.
-\end{remark}
-
-\begin{remark}[Side length versus distance]
-Here $\ell$ describes the size of an axis-aligned search cube,
-not the Euclidean distance to the $k$th nearest neighbor.
-Two opposite corners of a $d$-dimensional cube of side length
-$\ell$ are $\ell\sqrt d$ apart in Euclidean distance, and
-$\ell$ apart in $L^\infty$ distance. A cube centered at a
-test point has $L^\infty$ radius $\ell/2$, provided it lies
-inside the unit cube. The volume argument estimates how far
-a search region must extend along coordinates; it does not
-directly compute Euclidean nearest-neighbor distances.
-\end{remark}
-
-\begin{eg}[Why covering $90\%$ of every coordinate is not covering $90\%$ of the points]
-The side length $\ell$ measures the extent along \emph{each coordinate},
-not the fraction of the whole space covered. For example, a fixed
-subcube of side length $\ell=0.9$ covers $90\%$ of the available range
-along each coordinate, but its volume fraction is $0.9^d$.
-
-Under the uniform distribution on $[0,1]^d$, an observation belongs
-to this subcube only if \emph{all} $d$ coordinates lie in their
-respective intervals. Each coordinate restriction has probability
-$0.9$ and the coordinates are independent, so
+In $100$ dimensions, $(0.01)^{1/100}\approx0.955$: even a
+$1\%$ volume fraction spans $95.5\%$ of each coordinate's range.
+Alternatively, insist on a fixed local width $0<\ell<1$. Then
 \[
-P(X_i\in C)=\underbrace{0.9\cdot0.9\cdots0.9}_{d\text{ factors}}
-=0.9^d.
+ \boxed{n\approx k\ell^{-d}}.
 \]
-Thus the expected fraction of observations in $C$ is $0.9^d$,
-not $0.9$. The effect becomes dramatic as $d$ grows:
+\emph{Keeping the width small requires exponentially more data;
+with a fixed sample, the search region must widen.}
+The same phenomenon appears if each coordinate is partitioned
+into $m$ intervals: there are $m^d$ cells and only $n/m^d$
+expected observations per cell.
+
+\paragraph*{Why $90\%$ of each coordinate is not $90\%$ of the points.}
+Coordinate width and total volume measure different things.
+For a fixed subcube with $\ell=0.9$, an observation must satisfy
+\emph{all} $d$ coordinate restrictions to belong to the cube.
+Under the uniform model these coordinates are independent, giving
 \[
-\begin{array}{c|cccc}
-d&1&2&10&100\\ \hline
-0.9^d&0.9&0.81&0.3487&0.00002656
-\end{array}
+ P(X_i\in C)=\underbrace{0.9\cdot0.9\cdots0.9}_{d\text{ factors}}
+ =0.9^d.
 \]
-In $100$ dimensions, a cube spanning $90\%$ of every coordinate
-contains only about $0.00266\%$ of the total volume. For $n=1000$
-uniformly sampled observations, its expected count is
+Thus $0.9^d$ is both the volume fraction and the expected fraction
+of observations, even though each side covers $90\%$ of its range:
+\[
+ \begin{array}{c|cccc}
+ d&1&2&10&100\\ \hline
+ 0.9^d&0.9&0.81&0.3487&0.00002656
+ \end{array}
+\]
+At $d=100$ this is about $0.00266\%$ of the volume. Among $1000$
+uniformly sampled observations, the expected count is
 $1000(0.9)^{100}\approx0.0266$, rather than $900$.
+A region can therefore be wide along every coordinate and still
+have very little probability mass.
 
 \begin{center}
 \begingroup
@@ -529,177 +498,90 @@ means ten times less volume, while every coordinate still spans $90\%$.}
 \endgroup
 \end{center}
 
-\end{eg}
+\begin{remark}[What the volume calculation establishes]
+For a \emph{fixed} subcube, $P(X_i\in C)=\ell^d$ and
+$\mathbb E[N_C]=n\ell^d$ are exact. Using its expected count
+to estimate a $k$-NN region's size is a heuristic: its radius
+depends on the sample, while neighborhood shape and possible
+truncation at the boundary of $[0,1]^d$ also matter.
 
-\begin{remark}[Equivalent view: exponentially many cells]
-Partition each coordinate into $m$ intervals. The unit
-cube then contains $m^d$ cells, with an expected
-$n/m^d$ uniformly sampled observations per cell.
-Thus fixed-resolution local counts fall exponentially as $d$ grows.
-Equivalently, to retain expected count $k$ in a cube of fixed
-side length $0<\ell<1$, we need
-\[
-    n\ell^d\approx k
-    \quad\Longrightarrow\quad
-    \boxed{n\approx k\ell^{-d}}.
-\]
-Keeping neighborhoods local therefore requires an exponentially
-growing sample in this model; widening the neighborhood is the
-alternative when the sample size is fixed.
+Also, $\ell$ is a cube's side length, not the Euclidean
+$k$th-neighbor radius $r_k(\mathbf x)$. Opposite corners are
+$\ell\sqrt d$ apart in Euclidean distance and $\ell$ apart
+in $L^\infty$ distance. A cube centered at the test point has
+$L^\infty$ radius $\ell/2$, provided it fits inside $[0,1]^d$.
+The calculation explains loss of coordinatewise locality;
+it does not directly compute Euclidean neighbor distances or
+prove that labels are dissimilar in every high-dimensional
+problem. Neighbors can remain informative if the conditional
+label distribution varies little across the search region.
 \end{remark}
 
-\begin{remark}[Why nearest neighbors need not be similar]
-For a fixed test input $\mathbf x$, let $X_{(k)}$
-denote its $k$th nearest training input under the
-chosen distance, and define
-\[
-r_k(\mathbf x)=\operatorname{dist}(\mathbf x,X_{(k)}).
-\]
-This radius exists whenever $n\geq k$, but it need
-not be small. The nearest grocery store in a city
-may be a short walk away; the nearest one in a
-remote area may be many kilometers away. Both
-are \emph{nearest}, but only one is \emph{near}.
-
-For binary classification, write
-\[
-\eta(\mathbf x)=P(Y=+1\mid X=\mathbf x).
-\]
-The local-similarity premise behind $k$-NN is
-that when $\mathbf x'$ is sufficiently close to
-$\mathbf x$, the conditional label probabilities
-are similar:
-\[
-\operatorname{dist}(\mathbf x,\mathbf x')\text{ small}
-\quad\Longrightarrow\quad
-\eta(\mathbf x')\approx\eta(\mathbf x).
-\]
-For example, continuity of $\eta$ at $\mathbf x$
-justifies this approximation as
-$\mathbf x'\to\mathbf x$; it does not guarantee
-similarity at arbitrary distances. If the
-available neighbors have large
-$r_k(\mathbf x)$, their conditional label
-distributions may differ substantially from
-the test point's. Thus \emph{nearest available}
-does not imply \emph{sufficiently similar}.
-
-The cube-volume argument above illustrates
-why finding enough observations may require
-a search region with large coordinatewise
-extent. It does not directly determine the
-Euclidean $r_k(\mathbf x)$, nor prove that
-labels become dissimilar in every
-high-dimensional problem. If the label
-distribution changes little across the
-region, or the data lie near a useful
-low-dimensional structure, even relatively
-distant neighbors may remain informative.
-\end{remark}
-
-The preceding cube calculation assumes that observations
-are spread uniformly throughout the ambient space.
-Real data need not fill that space.
+\paragraph*{When ambient dimension overstates the difficulty.}
+The uniform model spreads data throughout the full cube.
+Real observations may instead concentrate near a much
+lower-dimensional structure.
 
 \begin{defi}[Ambient and intrinsic dimensions]
-The \emph{ambient dimension} counts the coordinates
-used to represent an observation. The
-\emph{intrinsic dimension} describes the number of
-degrees of freedom needed to describe the data's
-underlying variation.
+The \emph{ambient dimension} counts the coordinates used to
+represent an observation. The \emph{intrinsic dimension}
+describes the number of degrees of freedom needed to describe
+the data's underlying variation.
 \end{defi}
 
-\begin{eg}[A low-dimensional linear subspace]
-Data may lie on, or concentrate near, a
-\emph{low-dimensional linear subspace}. For example,
-a plane through the origin in $\mathbb R^3$ is a
-two-dimensional linear subspace: although points
-have three coordinates, only two independent
-parameters are needed to specify a point on the
-plane. Correlated or redundant features can
-produce this kind of structure.
+\begin{eg}[Linear structure]
+A plane through the origin in $\mathbb R^3$ is a
+two-dimensional linear subspace: its points have three
+coordinates but need only two independent parameters.
+Correlated or redundant features can produce data lying on,
+or concentrated near, such a lower-dimensional subspace.
 \end{eg}
 
 \begin{defi}[Manifold: the locally Euclidean property]
 A $d$-dimensional topological manifold is a Hausdorff,
-second-countable space in which each point has a
-neighborhood homeomorphic to an open subset of
-$\mathbb R^d$. This means the space resembles
-Euclidean space \emph{locally}, not that its geometry
-must be literally flat. A smooth manifold has
-additional compatible smooth coordinate charts.
+second-countable space in which each point has a neighborhood
+homeomorphic to an open subset of $\mathbb R^d$. It resembles
+Euclidean space \emph{locally}; its geometry need not be flat.
+A smooth manifold additionally has compatible smooth
+coordinate charts.
 \end{defi}
 
-\begin{eg}[A curved two-dimensional manifold]
-Data may lie on, or concentrate near, a
-\emph{low-dimensional manifold}. Unlike a
-linear subspace, a manifold can be curved globally
-while still resembling Euclidean space locally.
-A two-dimensional sphere in $\mathbb R^3$ is a
-standard example: small patches can be described
-using two local coordinates, even though the
-sphere is not a plane.
+\begin{eg}[Curved structure]
+A two-dimensional sphere in $\mathbb R^3$ is not a plane,
+but each small patch admits two local coordinates. Data may
+lie on, or concentrate near, a low-dimensional manifold
+that is curved globally rather than a linear subspace.
 \end{eg}
 
-\begin{remark}[Why intrinsic dimension matters for $k$-NN]
-If observations concentrate on a
-low-dimensional structure, their local sparsity
-need not be governed by the ambient dimension.
-For example, suppose data lie on a regular
-two-dimensional surface in $\mathbb R^{100}$
-and have a sufficiently regular, positive
-sampling density with respect to surface area.
-For small Euclidean balls centered at a
-point on the surface, the probability mass
-then scales locally as
+To see the relevance for local counts, suppose data lie on a
+regular two-dimensional surface in $\mathbb R^{100}$ with a
+sufficiently regular, positive sampling density relative to
+surface area. For small Euclidean balls centered at a point
+on the surface,
 \[
-P(X\in B(\mathbf x,r))
-\approx c(\mathbf x)r^2
-\qquad(r\text{ small}),
+ P(X\in B(\mathbf x,r))\approx c(\mathbf x)r^2
+ \qquad(r\text{ small}),
 \]
-rather than as $r^{100}$. The constant
-$c(\mathbf x)>0$ depends on local density
-(and the neighborhood geometry). This is
-the intuition behind saying that intrinsic
-dimension, rather than ambient dimension,
-can determine how much data are needed
-to populate a local neighborhood.
-
-Thus \emph{low intrinsic dimension is not a
-formal assumption of the $k$-NN algorithm}.
-Rather, it is one reason $k$-NN may still
-work well with many recorded features.
-Low intrinsic dimension alone is not
-sufficient: the chosen distance must
-reflect similarities relevant to the
-conditional label distribution, and
-there must be enough local observations.
-\end{remark}
+rather than $r^{100}$. Here $c(\mathbf x)>0$ depends on local
+density and neighborhood geometry. Local sparsity can therefore
+be governed by intrinsic dimension rather than ambient dimension.
 
 \begin{eg}[Human face images]
-A digital photograph of a face may have millions of
-pixel coordinates, but recognizable faces are not
-arbitrary configurations of those pixels. Much of
-their variation can be described by a smaller set
-of factors, such as facial shape, expression, pose,
-hairstyle, and lighting. This motivates the idea
-that face images may concentrate near a structured,
-much lower-dimensional subset of pixel space,
-rather than filling the entire ambient space.
-
-This is an \emph{illustration}, not a claim that
-all face images lie on one smooth manifold or
-have a known fixed intrinsic dimension. Changes
-in illumination, occlusion, and image acquisition
-can complicate the structure.
+A face photograph may have millions of pixel coordinates,
+yet recognizable faces are not arbitrary pixel configurations.
+Facial shape, expression, pose, hairstyle, and lighting provide
+a smaller set of factors describing much of their variation.
+This motivates concentration near a structured,
+lower-dimensional subset of pixel space. It is an illustration,
+not a claim that all face images lie on one smooth manifold
+or have a known fixed intrinsic dimension: illumination,
+occlusion, and image acquisition can complicate the structure.
 \end{eg}
 
-\begin{remark}[Implication for dimensionality reduction]
-Dimensionality reduction seeks a representation
-that exploits low-dimensional structure while
-preserving information relevant to prediction.
-The important question is not simply how many
-coordinates an input has, but how observations
-are distributed and whether nearby inputs
-under the chosen distance have similar labels.
-\end{remark}
+Low intrinsic dimension is \emph{not an assumption required to
+run $k$-NN}, nor does it alone guarantee good predictions.
+It is one reason many recorded features need not make local
+learning impossible. We still need enough local observations
+and a distance that reflects similarities in conditional labels.
+Dimensionality reduction aims to retain that predictive
+information while exploiting the lower-dimensional structure.
