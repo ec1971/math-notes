@@ -16,10 +16,10 @@ course dates, and reading links from the saved syllabus. Its 18 lectures can
 also be marked complete, with marks saved in the browser and roadmap backups.
 The Progress tab shows reviewed milestones from Git history, with direct note
 links, optional recall questions, and subject/month filters. Compact Gantt-style
-bars show dated commit spans by subject; the original dot chart is available
-in a comparison panel. These spans do not measure study hours or continuous
-activity. A daily card grid shows compact idea titles with expandable details,
-and a separate timeline summarizes each day's progress. It opens on the
+bars show dated commit spans by subject. These spans do not measure study
+hours or continuous activity. A daily card grid shows compact idea titles with
+expandable details, and a separate timeline summarizes progress in one card
+per day. It opens on the
 latest 30 days of curated material. PDF links use local builds; the source-section
 links remain available on GitHub. Refresh its offline history with
 `python3 scripts/update-roadmap-progress.py`; the script contains the reviewed
