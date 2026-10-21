@@ -325,14 +325,16 @@ Dimensionality}, lecture material; Hastie, Tibshirani, and
 Friedman, \emph{The Elements of Statistical Learning},
 Section 2.5.}
 
-\begin{remark}[Key insight: finding enough neighbors can sacrifice locality]
-With a fixed sample size and data spread across many dimensions,
-small neighborhoods typically contain very few observations. To collect $k$
-neighbors, we may have to search a region extending far along the
-coordinates, weakening the premise that those neighbors are similar
-to the test input. Close pairs can still occur; the difficulty is
-\emph{reliably finding enough observations in a genuinely local region}.
-The calculation below makes this trade-off precise in a uniform model.
+\begin{remark}[Key insight: nearest does not necessarily mean close]
+Provided $n\geq k$, the $k$ nearest training observations always
+exist. But being \emph{nearest} is a relative ranking among the
+available observations, whereas being \emph{close} means having
+a small distance. When data are sparse, even the closest
+available points may be far from the test input. The concern
+is not whether we can identify $k$ neighbors, but whether
+they lie in a region where local similarity is informative
+about the label. The calculation below explains why that
+region can be difficult to populate in high dimensions.
 \end{remark}
 
 \paragraph*{From volume to probability.}
@@ -539,6 +541,54 @@ side length $0<\ell<1$, we need
 Keeping neighborhoods local therefore requires an exponentially
 growing sample in this model; widening the neighborhood is the
 alternative when the sample size is fixed.
+
+\paragraph*{Why distant nearest neighbors can weaken prediction.}
+For a fixed test input $\mathbf x$, let $X_{(k)}$
+denote its $k$th nearest training input under the
+chosen distance, and define
+\[
+r_k(\mathbf x)=\operatorname{dist}(\mathbf x,X_{(k)}).
+\]
+This radius exists whenever $n\geq k$, but it need
+not be small. The nearest grocery store in a city
+may be a short walk away; the nearest one in a
+remote area may be many kilometers away. Both
+are \emph{nearest}, but only one is \emph{near}.
+
+For binary classification, write
+\[
+\eta(\mathbf x)=P(Y=+1\mid X=\mathbf x).
+\]
+The local-similarity premise behind $k$-NN is
+that when $\mathbf x'$ is sufficiently close to
+$\mathbf x$, the conditional label probabilities
+are similar:
+\[
+\operatorname{dist}(\mathbf x,\mathbf x')\text{ small}
+\quad\Longrightarrow\quad
+\eta(\mathbf x')\approx\eta(\mathbf x).
+\]
+For example, continuity of $\eta$ at $\mathbf x$
+justifies this approximation as
+$\mathbf x'\to\mathbf x$; it does not guarantee
+similarity at arbitrary distances. If the
+available neighbors have large
+$r_k(\mathbf x)$, their conditional label
+distributions may differ substantially from
+the test point's. Thus \emph{nearest available}
+does not imply \emph{sufficiently similar}.
+
+The cube-volume argument above illustrates
+why finding enough observations may require
+a search region with large coordinatewise
+extent. It does not directly determine the
+Euclidean $r_k(\mathbf x)$, nor prove that
+labels become dissimilar in every
+high-dimensional problem. If the label
+distribution changes little across the
+region, or the data lie near a useful
+low-dimensional structure, even relatively
+distant neighbors may remain informative.
 
 \paragraph*{Observed and intrinsic dimensionality.}
 The ambient dimension counts the coordinates in the
