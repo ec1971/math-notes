@@ -2,65 +2,67 @@
 \section{Decision Theory}
 \label{sec:decision-theory}
 
-In ordinary supervised learning, the underlying distribution
-of the data is unknown, and a prediction rule must be learned
-from a finite training sample. There are two distinct tasks:
-learning about this distribution from data, and deciding
-which prediction rule to use given such knowledge.
-\emph{Decision theory} isolates the second task. We assume
-perfect knowledge of the data-generating distribution and
-seek a prediction rule that minimizes expected loss, setting
-aside the difficulty of learning the distribution itself.
+Supervised learning seeks a prediction rule from a finite
+sample drawn from an unknown distribution. To separate the
+choice of rule from the problem of learning that distribution,
+we first suppose the distribution is known. \emph{Decision
+theory} asks which prediction rule then minimizes expected loss.
 
 \subsection{Probability Setup}
 \label{subsec:decision-probability-setup}
 
-\paragraph*{Input and output spaces.}
-Let $\mathcal X$ and $\mathcal Y$ denote the sets of
-possible inputs and outputs. Write
-\[
- X\in\mathcal X,\qquad Y\in\mathcal Y,
-\]
-for the corresponding random variables, and
-$(X,Y)\in\mathcal X\times\mathcal Y$ for an
-input--output pair.
+Let $X$ and $Y$ be random variables on the same probability
+space, taking values in the input space $\mathcal X$ and
+output space $\mathcal Y$, respectively. The pair
+$(X,Y)$ represents an input together with its output.
+Throughout this chapter, its distribution is fixed and known;
+all sets and functions considered below are measurable.
 
-\paragraph*{Joint distribution.}
-Assume that $(X,Y)$ has a fixed, known joint
-distribution $P_{X,Y}$ on $\mathcal X\times\mathcal Y$.
-For suitable sets $A\subseteq\mathcal X$ and
-$B\subseteq\mathcal Y$,
+\begin{defi}[Joint and marginal distributions]
+The \emph{joint distribution} $P_{X,Y}$ is the distribution
+of $(X,Y)$ on $\mathcal X\times\mathcal Y$. In particular,
+for $A\subseteq\mathcal X$ and $B\subseteq\mathcal Y$,
 \[
- P_{X,Y}(A\times B)=P(X\in A,\;Y\in B).
+    P_{X,Y}(A\times B)=P(X\in A,\;Y\in B).
 \]
-Thus the joint distribution specifies the probabilities
-of input--output events.
+The \emph{input marginal distribution} $P_X$ is given by
+\[
+    P_X(A)=P_{X,Y}(A\times\mathcal Y)=P(X\in A).
+\]
+Thus the joint distribution records input--output events,
+while the marginal records input events without restricting
+which output occurs.
+\end{defi}
 
-\paragraph*{Marginal distribution.}
-The input marginal $P_X$ is obtained from the joint
-distribution by ignoring the output:
+\begin{remark}[Marginalizing a discrete output]
+If $\mathcal Y$ is countable and the joint distribution has
+a density or mass function $p_{X,Y}$, then the input marginal
+has density or mass function
 \[
- P_X(A)=P_{X,Y}(A\times\mathcal Y)
-       =P(X\in A).
+    p_X(x)=\sum_{y\in\mathcal Y}p_{X,Y}(x,y).
 \]
-If $Y$ is discrete and the joint distribution admits
-a density or mass function $p_{X,Y}(x,y)$, then
-\[
- p_X(x)=\sum_{y\in\mathcal Y}p_{X,Y}(x,y).
-\]
-Here $p_X$ denotes the marginal density or mass function.
-The notation $p(x,y)$ and $p(x)$ is often used when the
-corresponding distributions are clear from context.
+Summing over all possible outputs leaves the distribution
+of the input alone. We also write $p(x,y)$ and $p(x)$
+when the distributions are clear from context.
+\end{remark}
 
-\paragraph*{Expectations.}
-For integrable functions $h:\mathcal X\to\mathbb R$
-and $g:\mathcal X\times\mathcal Y\to\mathbb R$,
+\begin{defi}[Expectation]
+For a real-valued function $h$ integrable with respect to
+$P_X$, its \emph{expectation} is
 \[
- \mathbb E[h(X)]=\int_{\mathcal X}h(x)\,dP_X(x),
- \qquad
- \mathbb E[g(X,Y)]
- =\int_{\mathcal X\times\mathcal Y}
-      g(x,y)\,dP_{X,Y}(x,y).
+    \mathbb E[h(X)]=\int_{\mathcal X}h(x)\,dP_X(x).
 \]
-The first expectation uses the input marginal; the
-second uses the joint distribution.
+Similarly, for $g:\mathcal X\times\mathcal Y\to\mathbb R$
+integrable with respect to $P_{X,Y}$,
+\[
+    \mathbb E[g(X,Y)]
+    =\int_{\mathcal X\times\mathcal Y}
+        g(x,y)\,dP_{X,Y}(x,y).
+\]
+\end{defi}
+
+The distribution used for averaging follows the arguments
+of the function: $h(X)$ depends only on the input and can
+be averaged using $P_X$, whereas $g(X,Y)$ generally requires
+the joint distribution. The integral notation covers both
+discrete and continuous distributions.
