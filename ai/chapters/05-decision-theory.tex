@@ -2,22 +2,41 @@
 \section{Decision Theory}
 \label{sec:decision-theory}
 
-Suppose we have perfect knowledge of the underlying
-probability distribution of the data. What should we
-predict? More precisely, which prediction rule should
-we use to minimize our expected loss?
+In ordinary supervised learning, the underlying distribution
+of the data is unknown, and a prediction rule must be learned
+from a finite training sample. There are two distinct tasks:
+learning about this distribution from data, and deciding
+which prediction rule to use given such knowledge.
+\emph{Decision theory} isolates the second task. We assume
+perfect knowledge of the data-generating distribution and
+seek a prediction rule that minimizes expected loss, setting
+aside the difficulty of learning the distribution itself.
 
-In ordinary supervised learning, there are two
-related problems:
-\begin{enumerate}
-    \item \textbf{Learning.} We do not know the true
-    distribution and must learn from finite training data.
-    \item \textbf{Decision-making.} Given knowledge of
-    the distribution, we must decide which prediction
-    rule minimizes expected loss.
-\end{enumerate}
+\subsection{Probability Setup}
+\label{subsec:decision-probability-setup}
 
-Decision theory considers an idealized version of the
-problem: we assume the true distribution is known and
-temporarily set aside learning from data, focusing
-instead on the second problem.
+Let $X$ be an input random variable taking values in
+$\mathcal X$, and $Y$ an output random variable taking
+values in $\mathcal Y$. Assume a fixed joint distribution
+$P_{X,Y}$ on $\mathcal X\times\mathcal Y$, with marginal
+distribution $P_X$ on $\mathcal X$. When densities or
+probability masses exist, write these as $p_{X,Y}(x,y)$
+and $p_X(x)$, respectively. The marginal distribution
+describes the inputs alone, while the joint distribution
+describes input--output pairs.
+
+The distribution is treated as known, not estimated from
+training observations. In particular, it determines the
+conditional distribution of $Y$ given $X$, which describes
+the possible outputs for an observed input.
+
+For an integrable function $h$ of the input, and an
+integrable function $g$ of an input--output pair,
+\[
+ \mathbb E[h(X)]=\int_{\mathcal X}h(x)\,dP_X(x),
+ \qquad
+ \mathbb E[g(X,Y)]
+ =\int_{\mathcal X\times\mathcal Y}g(x,y)\,dP_{X,Y}(x,y).
+\]
+These expectations average with respect to the input
+marginal and the joint distribution, respectively.
