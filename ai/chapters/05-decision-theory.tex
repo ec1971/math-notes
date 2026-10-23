@@ -92,6 +92,39 @@ functional when $\mathcal P$ is fixed. Decision theory
 assumes $\mathcal P$ is known and considers how to choose
 a rule with small population risk.
 
+For regression with squared loss, this risk is the
+\emph{expected (squared) prediction error}:
+\[
+ \operatorname{EPE}(h)
+ =\mathbb E[(Y-h(X))^2]
+ =\int_{\mathcal X\times\mathbb R}
+       (y-h(x))^2\,d\mathcal P(x,y).
+\]
+It averages squared prediction errors under the joint
+distribution, rather than over the observed training sample.
+The integral is with respect to the probability distribution:
+for discrete $X,Y$ it means
+$\sum_x\sum_y(y-h(x))^2P(X=x,Y=y)$.
+
+Conditioning reorganizes this same average, first over
+the possible outputs at a fixed input and then over the
+input distribution. By the law of total expectation
+(Section~\ref{subsec:conditional-total-expectation}),
+\[
+\boxed{
+ \operatorname{EPE}(h)
+ =\mathbb E_X\left[
+    \mathbb E[(Y-h(X))^2\mid X]
+   \right].
+}
+\]
+The prediction $h(x)$ is fixed when $X=x$, although $Y$
+may still vary according to $P_{Y\mid X=x}$.
+This decomposition is useful when optimizing over
+unrestricted prediction functions: it isolates the
+expected squared error associated with each input.
+
+
 \begin{defi}[Empirical risk]
 For a fixed rule $h$ and a training sample
 $D=((\mathbf x_i,y_i))_{i=1}^n$, the
