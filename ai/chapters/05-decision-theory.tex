@@ -56,61 +56,94 @@ which output occurs.
 \href{https://www.cs.cornell.edu/courses/cs4780/2024sp/lectures/lecturenote01_MLsetup.html}{lecture notes}.}
 
 \begin{defi}[Loss function]
-A \emph{loss function} $\ell(\hat y,y)$ measures the
-penalty for predicting $\hat y$ when the true label is $y$.
+A \emph{loss function} is a map
+\[
+    \ell:\mathcal Y\times\mathcal Y\longrightarrow\mathbb R,
+\]
+where $\ell(\hat y,y)$ is the penalty for predicting
+$\hat y$ when the true output is $y$. Larger values
+represent more costly predictions. We use the convention
+\emph{prediction first, truth second}; some references
+reverse the order.
 \end{defi}
 
-\begin{defi}[Population risk]
-For a hypothesis $h:\mathcal X\to\mathcal Y$, its
-\emph{population risk} is the expected loss on a fresh
-observation from the data-generating distribution:
+Given a prediction rule $h:\mathcal X\to\mathcal Y$,
+its loss on an observed pair $(x,y)$ is
+$\ell(h(x),y)$. Since $(X,Y)$ is random, the loss
+$\ell(h(X),Y)$ is also a random variable when $h$ is fixed.
+
+\begin{defi}[Population risk (expected risk)]
+For a fixed prediction rule $h:\mathcal X\to\mathcal Y$
+with integrable loss, its \emph{population risk} is
 \[
- R_{\mathcal P}(h)=
- \mathbb E_{(X,Y)\sim\mathcal P}[\ell(h(X),Y)].
+\boxed{
+    R_{\mathcal P}(h)
+    =\mathbb E_{(X,Y)\sim\mathcal P}[\ell(h(X),Y)]
+    =\int_{\mathcal X\times\mathcal Y}
+        \ell(h(x),y)\,d\mathcal P(x,y).
+}
 \]
 \end{defi}
 
-Decision theory takes $\mathcal P$ as known and asks
-which rule minimizes this expected loss. In a learning
-problem, $\mathcal P$ is unknown, so we generally cannot
-evaluate population risk exactly and instead work with
-sample averages.
+Thus risk is the loss averaged over all possible
+input--output pairs according to their probabilities.
+The map $h\mapsto R_{\mathcal P}(h)$ is a deterministic
+functional when $\mathcal P$ is fixed. Decision theory
+assumes $\mathcal P$ is known and considers how to choose
+a rule with small population risk.
 
 \begin{defi}[Empirical risk]
-For a hypothesis $h$ and training sample
-$D=\{(\mathbf x_i,y_i)\}_{i=1}^n$, the
-\emph{empirical risk} is the average loss
+For a fixed rule $h$ and a training sample
+$D=((\mathbf x_i,y_i))_{i=1}^n$, the
+\emph{empirical risk} is
 \[
- \widehat R_D(h)=\frac1n\sum_{i=1}^n
- \ell(h(\mathbf x_i),y_i).
+\boxed{
+    \widehat R_D(h)=\frac1n\sum_{i=1}^n
+        \ell(h(\mathbf x_i),y_i).
+}
 \]
 \end{defi}
 
-Thus $\ell$ measures the error on one prediction,
-$\widehat R_D$ averages over the observed dataset, and
-$R_{\mathcal P}$ averages over the underlying distribution.
+Unlike population risk, empirical risk averages losses
+only over the observations in $D$. If the training sample
+is random, $\widehat R_D(h)$ is random before the data
+are observed, even for a fixed $h$. For a learned rule
+$\widehat h=\mathcal A(D)$, the population risk
+$R_{\mathcal P}(\widehat h)$ is also random through its
+dependence on $D$, although $R_{\mathcal P}(h)$ is a
+deterministic number for any specified $h$.
 
 \paragraph*{Common loss functions.}
-For classification, the \emph{zero-one loss} is
+For classification, the \emph{zero--one loss} is
 \[
- \ell_{0\text{-}1}(\hat y,y)=
- \mathbf 1_{\{\hat y\ne y\}}.
+    \ell_{0\text{-}1}(\hat y,y)
+    =\mathbf 1_{\{\hat y\ne y\}}.
 \]
-Its empirical risk is the fraction of training
-examples classified incorrectly, rather than the
-unnormalized number of errors. For regression,
-common losses are
+Consequently,
 \[
- \ell_{\mathrm{sq}}(\hat y,y)=(\hat y-y)^2,
- \qquad
- \ell_{\mathrm{abs}}(\hat y,y)=|\hat y-y|,
+    R_{\mathcal P}(h)=P(h(X)\ne Y),
+    \qquad
+    \widehat R_D(h)=\frac1n
+      \sum_{i=1}^n\mathbf 1_{\{h(\mathbf x_i)\ne y_i\}}.
 \]
-whose empirical risks are respectively
+These are, respectively, the probability of
+misclassification on a fresh observation and the
+proportion of misclassified training observations.
+
+For real-valued regression, two common losses are
 \[
- \frac1n\sum_{i=1}^n(h(\mathbf x_i)-y_i)^2
- \quad\text{and}\quad
- \frac1n\sum_{i=1}^n|h(\mathbf x_i)-y_i|.
+    \ell_{\mathrm{sq}}(\hat y,y)=(\hat y-y)^2,
+    \qquad
+    \ell_{\mathrm{abs}}(\hat y,y)=|\hat y-y|.
 \]
+Their empirical risks are
+\[
+    \frac1n\sum_{i=1}^n(h(\mathbf x_i)-y_i)^2
+    \quad\text{and}\quad
+    \frac1n\sum_{i=1}^n|h(\mathbf x_i)-y_i|,
+\]
+respectively. Their population risks are the
+corresponding expected squared and absolute errors.
 
 \begin{remark}[Squared versus absolute loss]
 Squared loss penalizes large errors disproportionately
