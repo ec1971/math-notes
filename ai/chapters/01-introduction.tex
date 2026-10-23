@@ -421,157 +421,30 @@ it does not mean that all methods perform equally
 well on a particular real-world task.
 \end{remark}
 
-\subsection{Loss Functions, Empirical Risk, and Generalization}
-\label{subsec:loss-empirical-risk}
-\label{subsec:erm-generalization}
-\source{Cornell CS 4780, Spring 2024, Lecture 1,
-\emph{Supervised Learning},
-\href{https://www.cs.cornell.edu/courses/cs4780/2024sp/lectures/lecturenote01_MLsetup.html}{lecture notes}.}
-
-\paragraph*{Loss on one example and on a dataset.}
-A \emph{loss function} $\ell(\hat y,y)$ measures the
-penalty for predicting $\hat y$ when the true label is $y$.
-For a hypothesis $h$ and training sample
-$D=\{(\mathbf x_i,y_i)\}_{i=1}^n$, the
-\emph{empirical risk} is the average loss:
-\[
- \widehat R_D(h)=\frac1n\sum_{i=1}^n
- \ell(h(\mathbf x_i),y_i).
-\]
-Thus $\ell$ measures the error on one prediction,
-whereas $\widehat R_D$ measures performance over
-the observed dataset.
-
-\paragraph*{Common loss functions.}
-For classification, the \emph{zero-one loss} is
-\[
- \ell_{0\text{-}1}(\hat y,y)=
- \mathbf 1_{\{\hat y\ne y\}}.
-\]
-Its empirical risk is the fraction of training
-examples classified incorrectly, rather than the
-unnormalized number of errors. For regression,
-common losses are
-\[
- \ell_{\mathrm{sq}}(\hat y,y)=(\hat y-y)^2,
- \qquad
- \ell_{\mathrm{abs}}(\hat y,y)=|\hat y-y|,
-\]
-whose empirical risks are respectively
-\[
- \frac1n\sum_{i=1}^n(h(\mathbf x_i)-y_i)^2
- \quad\text{and}\quad
- \frac1n\sum_{i=1}^n|h(\mathbf x_i)-y_i|.
-\]
-
-\begin{remark}[Squared versus absolute loss]
-Squared loss penalizes large errors disproportionately
-and is differentiable, making it convenient for many
-optimization problems. Absolute loss grows linearly
-with error magnitude and is less sensitive to outliers,
-but is not differentiable at zero error.
-The choice changes what the model is asked to optimize.
-In particular, for a real random variable $Y$ with
-appropriate finite moments, a constant minimizing
-$\mathbb E[(Y-a)^2]$ is $a=\mathbb E[Y]$, whereas
-a constant minimizing $\mathbb E[|Y-a|]$ is any
-median of $Y$.
-\end{remark}
-
-\todo{Derive the mean and median minimization properties
-of squared and absolute loss when revisiting optimization.}
-
-\paragraph*{Empirical risk minimization.}
-Once a hypothesis class $\mathcal H$ and a loss
-$\ell$ have been chosen, \emph{empirical risk
-minimization} (ERM) selects
-\[
- \widehat h\in\arg\min_{h\in\mathcal H}
- \widehat R_D(h).
-\]
-Here $\min_{h\in\mathcal H}\widehat R_D(h)$ denotes the
-\emph{minimum value} of the empirical risk, whereas
-$\arg\min_{h\in\mathcal H}\widehat R_D(h)$ denotes
-the \emph{set of hypotheses attaining that value}.
-Thus $\widehat h\in\arg\min$ means that the algorithm
-selects one minimizing function, not the numerical
-value of its loss.
-
-\begin{eg}[Minimum versus minimizer]
-For $f(t)=(t-3)^2+2$ on $\mathbb R$,
-\[
- \min_{t\in\mathbb R}f(t)=2,
- \qquad
- \arg\min_{t\in\mathbb R}f(t)=\{3\}.
-\]
-The first expression returns a function value;
-the second returns the input that achieves it.
-Likewise, for $g(t)=(t^2-1)^2$,
-\[
- \arg\min_{t\in\mathbb R}g(t)=\{-1,1\}.
-\]
-Writing $\widehat h\in\arg\min$ allows for
-multiple minimizers. In ERM the objects being
-optimized over are \emph{functions} $h\in\mathcal H$,
-rather than numbers $t$.
-\end{eg}
-
-An empirical minimizer need not be unique, and its
-existence depends on the hypothesis class and loss.
-
-\begin{eg}[Memorization can achieve zero training loss]
-Suppose the training inputs $\mathbf x_1,\ldots,
-\mathbf x_n$ are distinct, and choose a default
-label $y_0\in\mathcal Y$. Define
-\[
- h_D(\mathbf x)=
- \begin{cases}
-  y_i,&\mathbf x=\mathbf x_i\text{ for some }i,\\
-  y_0,&\text{otherwise}.
- \end{cases}
-\]
-Then $h_D(\mathbf x_i)=y_i$ for every training
-example, so its empirical risk is zero under
-zero-one or squared loss. Yet for any unseen input
-it returns $y_0$, without learning a useful
-relationship between inputs and outputs.
-Perfect training fit is therefore insufficient.
-\end{eg}
-
-\paragraph*{Population risk and the generalization goal.}
-What we ultimately want to control is the expected
-loss on a fresh observation from the unknown
-data-generating distribution $\mathcal P$:
-\[
- R_{\mathcal P}(h)=
- \mathbb E_{(X,Y)\sim\mathcal P}
- [\ell(h(X),Y)].
-\]
-The empirical risk averages over the observed sample;
-population risk averages over the underlying
-distribution. Since $\mathcal P$ is unknown,
-we generally cannot evaluate population risk exactly.
-ERM minimizes $\widehat R_D$, but generalization
-concerns the resulting hypothesis's $R_{\mathcal P}$.
-
-\begin{remark}[Training loss is not the ultimate objective]
-A flexible hypothesis class may contain functions
-that memorize the training examples yet predict poorly
-on new ones. Small empirical risk alone therefore
-does not ensure small population risk. This motivates
-held-out evaluation and methods to control overfitting.
-\end{remark}
-
 \subsection{Training, Validation, and Test Splits}
 \label{subsec:train-test-evaluation}
 \source{Cornell CS 4780, Spring 2024, Lecture 1,
 \emph{Supervised Learning},
 \href{https://www.cs.cornell.edu/courses/cs4780/2024sp/lectures/lecturenote01_MLsetup.html}{lecture notes}.}
 
+For evaluation, fix a loss $\ell(\hat y,y)$ measuring the
+penalty for a prediction. Its average on a dataset $D$ is
+\[
+ \widehat R_D(h)=\frac1{|D|}
+     \sum_{(\mathbf x,y)\in D}\ell(h(\mathbf x),y),
+\]
+whereas the population risk is the expected loss
+$R_{\mathcal P}(h)=\mathbb E_{(X,Y)\sim\mathcal P}
+[\ell(h(X),Y)]$ on a fresh example. For zero-one loss,
+these are the observed error rate and the true error
+probability. Loss functions and risk are developed in
+Section~\ref{subsec:loss-empirical-risk}, and empirical
+risk minimization in Section~\ref{subsec:erm-generalization}.
+
 \paragraph*{Three roles for the data.}
-Since the distribution $\mathcal P$ is unknown, we
-generally cannot calculate population risk directly.
-Instead, divide the available labeled data into
+Since $\mathcal P$ is unknown, population risk generally
+cannot be calculated directly. Instead, divide the
+available labeled data into
 $D_{\mathrm{tr}}$, $D_{\mathrm{va}}$, and
 $D_{\mathrm{te}}$:
 \begin{itemize}
@@ -731,110 +604,3 @@ results may guide model selection, but the final test
 set should remain untouched until that selection is
 complete.
 \end{remark}
-
-\subsection{Uncertainty in Prediction}
-\label{sec:uncertainty}
-\source{Christopher M. Bishop and Hugh Bishop,
-\emph{Deep Learning: Foundations and Concepts}, Chapter 2,
-pp.~23--24 and Figure 2.1; Kevin P. Murphy,
-\emph{Probabilistic Machine Learning: An Introduction},
-p.~34 (online version, April 18, 2025).}
-
-When a prediction is uncertain, we should ask what we do
-not know. Are we unsure about the relationship between
-inputs and outcomes, or does the outcome remain unpredictable
-even if we know that relationship? The first is \emph{epistemic}
-uncertainty; the second is \emph{aleatoric} uncertainty.
-
-\begin{defi}[Epistemic uncertainty (model uncertainty)]
-Epistemic uncertainty arises because our knowledge of the
-data-generating process or its parameters is incomplete.
-It reflects what we have yet to learn, and can often be
-reduced with more informative data or a better model.
-\end{defi}
-
-\begin{eg}[Limited training data]
-A skin-lesion classifier trained on very few examples
-of a rare condition may be uncertain because it has
-not learned to recognize that condition reliably.
-Additional representative examples may help.
-\end{eg}
-
-\begin{defi}[Aleatoric uncertainty (data uncertainty)]
-Aleatoric uncertainty is the uncertainty about an outcome
-that remains even when its true probability distribution,
-conditional on the available inputs, is known. More
-observations may help us estimate that distribution,
-but they cannot eliminate the variability it describes.
-\end{defi}
-
-\begin{eg}[A fair coin]
-Suppose we know with certainty that a coin is fair:
-\[
- P(Y=H)=P(Y=T)=\tfrac12.
-\]
-We know the probabilities exactly, yet cannot predict
-the next toss with certainty. This is aleatoric
-uncertainty. If instead the coin's bias were unknown,
-we would also have epistemic uncertainty about that
-parameter. More tosses could help us learn the bias,
-but knowing it perfectly would still not determine
-the next outcome.
-\end{eg}
-
-The essential distinction is between \emph{not knowing
-the probabilities} and \emph{not knowing which outcome
-will occur even when the probabilities are known}.
-Both kinds of uncertainty may be present at once.
-
-\paragraph*{Uncertainty depends on the available inputs.}
-The uncertainty remaining after observing one set of
-features may be reduced by observing additional relevant
-features. This differs from collecting more examples
-with the same limited features.
-
-\begin{eg}[Incomplete observations]
-An image alone may not distinguish benign from malignant
-lesions. Additional information, such as a biopsy, can
-reduce the uncertainty remaining when only an image
-is observed. This changes the \emph{information available
-for prediction}, rather than merely supplying more
-examples with the same limited inputs.
-\end{eg}
-
-\begin{eg}[An unobserved input: Bishop's sine example]
-Suppose the data are generated by
-\[
-    Y=\sin(2\pi X_1)\sin(2\pi X_2)+\varepsilon,
-\]
-where $\varepsilon$ is small additive Gaussian noise.
-If $X_2$ varies but is unobserved, the graph of $Y$
-against $X_1$ appears noisy even though the underlying
-function of both inputs is deterministic apart from
-$\varepsilon$. For instance, without $\varepsilon$
-and with $X_1=1/4$, choosing $X_2=1/4$ gives $Y=1$,
-while choosing $X_2=3/4$ gives $Y=-1$.
-
-More pairs $(X_1,Y)$ can help us learn the distribution
-of $Y$ given $X_1$, but do not reveal the hidden $X_2$
-for a new observation. Figure 2.1(c) instead \emph{fixes}
-$X_2$ across observations, leaving a simple sine
-relationship with only the added noise.
-\end{eg}
-
-\begin{remark}[What is irreducible?]
-Aleatoric uncertainty is irreducible \emph{relative to
-the information used for prediction}; it need not be
-intrinsic randomness in the underlying process. Even
-a perfect model of $p(y\mid x_1)$ cannot always predict
-each outcome exactly. Measuring $X_2$ may reduce the
-remaining uncertainty, while omitting an already
-available feature is a remediable modeling choice.
-This is also why the Bayes optimal classifier can still
-make mistakes: knowing the true conditional probabilities
-does not make an individual label certain.
-\end{remark}
-
-\todo{Revisit the distinction between unobserved variables,
-model misspecification, and irreducible uncertainty after studying
-conditional and marginal probability.}
