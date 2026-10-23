@@ -162,6 +162,56 @@ median of $Y$.
 \todo{Derive the mean and median minimization properties
 of squared and absolute loss when revisiting optimization.}
 
+\subsection{Bayes Optimal Classification}
+\label{subsec:bayes-optimal-classification}
+
+To assess the prediction rule, first ask how well any classifier
+could do if it knew the true conditional label probabilities.
+For a random input $X$ and label $Y$ in a finite set $\mathcal Y$,
+the \emph{Bayes optimal classifier} chooses
+\[
+ \boxed{h_{\mathrm{opt}}(\mathbf x)
+ \in\underset{y\in\mathcal Y}{\arg\max}
+ P(Y=y\mid X=\mathbf x).}
+\]
+Here $\mathbf x$ is a fixed input and $y$ is a candidate label.
+The uppercase symbols denote random quantities.
+$h_{\mathrm{opt}}$ (also written $g^*$) is a function;
+$h_{\mathrm{opt}}(\mathbf x)$ is its predicted label.
+
+\begin{eg}[A maximizing label versus its probability]
+For an email with features $\mathbf x$, suppose
+\[
+ P(Y=+1\mid X=\mathbf x)=0.8,\qquad
+ P(Y=-1\mid X=\mathbf x)=0.2,
+\]
+where $+1$ means spam and $-1$ means not spam.
+Viewing $f(y)=P(Y=y\mid X=\mathbf x)$ as a function of $y$,
+\[
+ \max_{y\in\{-1,+1\}}f(y)=0.8,
+ \qquad
+ \underset{y\in\{-1,+1\}}{\arg\max}f(y)=\{+1\}.
+\]
+The maximum is a probability, while the maximizer is a label:
+the Bayes prediction is spam. If multiple labels maximize
+the probability, a tie-breaking rule selects one.
+\end{eg}
+
+\paragraph*{Why this minimizes classification error.}
+For a fixed predicted class $c$, the conditional error is
+\[
+ P(Y\ne c\mid X=\mathbf x)=1-P(Y=c\mid X=\mathbf x).
+\]
+Minimizing this error means maximizing the probability of
+the selected class. In the email example, predicting spam
+has error $0.2$, whereas predicting not spam has error $0.8$.
+This optimality concerns equal-cost errors (zero-one loss);
+even the best label can disagree with the observed outcome.
+
+The Bayes rule is a theoretical benchmark: its conditional
+probabilities are unknown in practice. It does not estimate
+them from data.
+
 \subsection{Empirical Risk Minimization and Generalization}
 \label{subsec:erm-generalization}
 
