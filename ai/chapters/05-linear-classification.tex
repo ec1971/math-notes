@@ -489,81 +489,88 @@ not a change of classifier.
 \end{remark}
 
 \begin{eg}[Recovering an affine line from an augmented plane]
-Consider the line
+Take the line in $\mathbb R^2$
 \[
- H=\{(x,y)\in\mathbb R^2:x+y-2=0\}.
+ H=\{(x,y):x+y-2=0\}.
 \]
-Here $\mathbf w=(1,1)^\top$ and $b=-2$. Padding each
-input $(x,y)$ with $1$ gives
-$\widetilde{\mathbf x}=(x,y,1)^\top$ and
-$\widetilde{\mathbf w}=(1,1,-2)^\top$. In the
-augmented space, the equation becomes
+Here $\mathbf w=(1,1)^\top$ and $b=-2$.
+After padding $(x,y)$ to $(x,y,1)$ and the weights
+to $\widetilde{\mathbf w}=(1,1,-2)^\top$, we obtain
+the plane
 \[
  \widetilde H
- =\{(x,y,z)\in\mathbb R^3:x+y-2z=0\}.
+ =\{(x,y,z)\in\mathbb R^3:x+y-2z=0\},
 \]
-Unlike $H$, the plane $\widetilde H$ passes through
-the origin. But our augmented inputs lie only in
-the slice $z=1$. On that slice,
+which passes through the origin. But the padded
+inputs have $z=1$, and on that slice
 \[
  \widetilde H\cap\{z=1\}
  =\{(x,y,1):x+y-2=0\}
  =\{(x,y,1):(x,y)\in H\}.
 \]
-Thus the intersection is precisely the original
-line, represented one dimension higher.
+So the intersection is exactly the original line,
+now represented in $\mathbb R^3$.
 
 \begin{center}
-\begin{tikzpicture}[font=\small]
+\begin{tikzpicture}[font=\small,>=stealth]
+ \definecolor{planeBlue}{HTML}{47799A}
+ \definecolor{sliceTeal}{HTML}{57978A}
+ \definecolor{lineCoral}{HTML}{BD6A59}
  % Original affine line in R^2.
- \begin{scope}[shift={(0,0)},scale=.85]
-  \draw[->,black!55] (-.15,0)--(3.1,0) node[right] {$x$};
-  \draw[->,black!55] (0,-.15)--(0,3.05) node[above] {$y$};
-  \draw[blue!65!black,very thick] (0,2)--(2,0);
-  \fill[blue!65!black] (0,2) circle (1.7pt)
-    node[left] {$(0,2)$};
-  \fill[blue!65!black] (2,0) circle (1.7pt)
-    node[below] {$(2,0)$};
-  \node[blue!65!black,align=center] at (1.8,2.4)
-    {$x+y-2=0$};
-  \node at (1.45,-.75) {$H\subseteq\mathbb R^2$};
+ \begin{scope}[shift={(0,1.15)},scale=.94]
+  \node at (1.4,3.25) {Original: $\mathbb R^2$};
+  \draw[->,black!50] (-.1,0)--(3.05,0) node[right] {$x$};
+  \draw[->,black!50] (0,-.1)--(0,2.95) node[above] {$y$};
+  \draw[lineCoral,line width=1.6pt] (0,2)--(2,0);
+  \fill[lineCoral] (0,2) circle (1.8pt);
+  \fill[lineCoral] (2,0) circle (1.8pt);
+  \node[left,font=\scriptsize] at (0,2) {$2$};
+  \node[below,font=\scriptsize] at (2,0) {$2$};
+  \node at (1.65,2.38) {$x+y=2$};
  \end{scope}
- % Augmented plane and fixed-coordinate slice.
- \begin{scope}[shift={(7.15,.15)},
-               x={(1cm,0cm)},y={(-.48cm,-.30cm)},
-               z={(0cm,1cm)},scale=1.12]
-  \draw[->,black!55] (0,0,0)--(3.05,0,0)
+ \node[align=center] at (4.45,2.7)
+   {$(x,y)$\\$\mapsto(x,y,1)$};
+ \draw[->,black!45] (3.7,1.9)--(5.1,1.9);
+ % Blue: origin-passing plane. Green: z=1 slice.
+ \begin{scope}[shift={(7.6,.65)},
+               x={(1.05cm,-.40cm)},
+               y={(-.58cm,-.32cm)},
+               z={(0cm,1.55cm)}]
+  \node at (1.5,0,2.95) {Augmented: $\mathbb R^3$};
+  \draw[->,black!55] (0,0,0)--(3.1,0,0)
     node[right] {$x$};
-  \draw[->,black!55] (0,0,0)--(0,2.95,0)
+  \draw[->,black!55] (0,0,0)--(0,3.05,0)
     node[below left] {$y$};
-  \draw[->,black!55] (0,0,0)--(0,0,2.4)
+  \draw[->,black!55] (0,0,0)--(0,0,2.8)
     node[above] {$z$};
-  \fill[blue!65,opacity=.17]
-    (0,0,0)--(2.2,0,1.1)--(2.2,2.2,2.2)
-    --(0,2.2,1.1)--cycle;
-  \draw[blue!65!black,thin]
-    (0,0,0)--(2.2,0,1.1)--(2.2,2.2,2.2)
-    --(0,2.2,1.1)--cycle;
-  \fill[green!55!black,opacity=.12]
-    (0,0,1)--(2.8,0,1)--(2.8,2.8,1)
-    --(0,2.8,1)--cycle;
-  \draw[green!50!black,thin]
-    (0,0,1)--(2.8,0,1)--(2.8,2.8,1)
-    --(0,2.8,1)--cycle;
-  \draw[orange!85!black,very thick]
-    (2,0,1)--(0,2,1);
-  \node[green!40!black] at (2.8,2.6,1)
-    [above right] {$z=1$};
-  \node[blue!65!black] at (1.55,.55,2.0)
-    [above right] {$\widetilde H$};
-  \node[orange!85!black] at (1.25,1.2,1)
-    [below right] {$H$ at $z=1$};
+  \fill[planeBlue,opacity=.19]
+    (0,0,0)--(2.5,0,1.25)--(2.5,2.5,2.5)
+    --(0,2.5,1.25)--cycle;
+  \draw[planeBlue!80!black,line width=.8pt]
+    (0,0,0)--(2.5,0,1.25)--(2.5,2.5,2.5)
+    --(0,2.5,1.25)--cycle;
+  \fill[sliceTeal,opacity=.16]
+    (0,0,1)--(2.6,0,1)--(2.6,2.6,1)
+    --(0,2.6,1)--cycle;
+  \draw[sliceTeal!80!black,line width=.8pt]
+    (0,0,1)--(2.6,0,1)--(2.6,2.6,1)
+    --(0,2.6,1)--cycle;
+  \draw[lineCoral,line width=2.2pt]
+    (0,2,1)--(2,0,1);
+  \fill[lineCoral] (0,2,1) circle (1.7pt);
+  \fill[lineCoral] (2,0,1) circle (1.7pt);
+  \node[sliceTeal!65!black,left,font=\scriptsize]
+    at (0,2.6,1) {$z=1$};
+  \node[planeBlue!80!black,right,font=\scriptsize]
+    at (2.5,2.5,2.5) {$x+y-2z=0$};
+  \node[lineCoral!90!black,below right,font=\scriptsize]
+    at (1.6,.4,1) {$H$};
  \end{scope}
 \end{tikzpicture}
 
-{\small The original line is the intersection of
-the origin-passing plane $\widetilde H$ and the
-fixed-coordinate slice $z=1$.}
+{\small The red line is unchanged: it is the
+intersection of the blue origin-passing plane
+and the green slice $z=1$.}
 \end{center}
 \end{eg}
 
