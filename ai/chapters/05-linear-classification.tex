@@ -363,45 +363,13 @@ A $k$-NN decision boundary need not itself be a hyperplane.
 \emph{The Perceptron}, \emph{Assumptions},
 \href{https://www.cs.cornell.edu/courses/cs4780/2023sp/lectures/lecturenote03.html}{lecture notes}.}
 
-Let the training sample be
-$D=((\mathbf x_i,y_i))_{i=1}^n$, with
-$\mathbf x_i\in\mathbb R^d$ and $y_i\in\{-1,+1\}$.
-We begin with the assumption that a hyperplane separates
-the two classes; the task is to find such a hyperplane.
-
-\begin{defi}[Linear separability]
-The sample $D$ is \emph{linearly separable} if there exist
-$\mathbf w\in\mathbb R^d\setminus\{0\}$ and
-$b\in\mathbb R$ such that
-\[
-    y_i(\mathbf w^\top\mathbf x_i+b)>0
-    \qquad\text{for every }i=1,\ldots,n.
-\]
-Equivalently, the hyperplane
-\[
-    H=\{\mathbf x\in\mathbb R^d:
-             \mathbf w^\top\mathbf x+b=0\}
-\]
-places all positive examples strictly on one side and
-all negative examples strictly on the other.
-\end{defi}
-
-Once $\mathbf w$ and $b$ are found, prediction consists
-of checking which side of $H$ contains the new input:
-\[
-    h(\mathbf x)=\operatorname{sign}
-        (\mathbf w^\top\mathbf x+b).
-\]
-A positive score gives label $+1$, and a negative score
-gives label $-1$. At score zero, the input lies on the
-boundary and requires a fixed tie-breaking convention.
-Strict separation excludes this case for the training
-examples, but a new input may lie on $H$.
-
-\begin{eg}[Two classes separated by a line]
-In $\mathbb R^2$, the separating hyperplane is a line
-(Section~\ref{subsec:hyperplanes}). The crosses and circles
-below lie strictly on opposite sides.
+\paragraph*{A simple starting assumption.}
+Suppose we have data from two classes, represented
+by crosses and circles in the figure below.
+The perceptron makes a simple assumption:
+\emph{there exists a hyperplane separating the two classes}.
+In this two-dimensional example, the hyperplane is a line
+(see \S\ref{subsec:hyperplanes}).
 
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm]
@@ -423,36 +391,56 @@ below lie strictly on opposite sides.
 {\small A line separates the crosses and circles.}
 \end{center}
 
-\end{eg}
+\paragraph*{Why might this be reasonable?}
+At first the assumption seems almost ridiculous: it is
+easy to imagine drawing a circle around the crosses to
+separate them from the other class, even though no
+straight line could do the same.
 
-\begin{remark}[Separation need not be linear]
-A nonlinear boundary may separate classes that no
-hyperplane separates. For instance, one class may lie
-inside a circle and the other surround it. Thus the
-existence of a separator of some shape does not imply
-linear separability.
-\end{remark}
+The curse of dimensionality, discussed in
+Section~\ref{subsec:knn-curse-dimensionality}, shows that in
+high-dimensional spaces data points can be very far apart
+from one another.
+This suggests a contrast. In low dimensions, linear
+separability can easily fail; in high dimensions, with
+more room to place a hyperplane between points, it may
+be much more likely to hold.
 
-\begin{remark}[Dimension and the contrast with nearest neighbors]
-Nearest-neighbor prediction relies on nearby inputs
-providing useful information about labels. As discussed
-in Section~\ref{subsec:knn-curse-dimensionality}, increasing
-dimension can spread observations far apart and make
-useful local neighborhoods harder to obtain.
+The intuition that this holds \emph{almost always} needs
+a qualification: large pairwise distances alone do not
+guarantee linear separability. Whether a separator exists
+also depends on the labels and arrangement of the points.
 
-A higher-dimensional representation may instead offer
-more freedom to place a separating hyperplane. This
-motivates considering linear separation even though it
-can fail in simple low-dimensional configurations.
-The contrast concerns \emph{local similarity} versus
-\emph{global separation}: large pairwise distances alone
-do not imply linear separability. Whether a separator
-exists depends on the labels and the arrangement of the
-points; high dimension guarantees neither separability
-nor good generalization. In particular, the intuition
-that separation holds ``almost always'' requires further
-assumptions on the data.
-\end{remark}
+
+\paragraph*{Contrast with $k$-nearest neighbors.}
+In this sense, the perceptron's starting assumption is
+almost the opposite of the local intuition behind $k$-NN.
+Nearest-neighbor methods are most effective when nearby
+points provide useful information, which becomes harder
+as the input dimension grows (the curse of dimensionality).
+A linear separator, by contrast, may become easier to find
+in a higher-dimensional representation. This does not mean
+that high dimension guarantees separability or good
+generalization.
+
+\paragraph*{Finding a separator.}
+Assuming the training data are linearly separable, the
+perceptron's task is to \emph{find} a separating hyperplane.
+Recall from \S\ref{subsec:hyperplanes} that its equation is
+\[
+ H=\{\mathbf x\in\mathbb R^d:
+          \mathbf w^\top\mathbf x+b=0\},
+ \qquad \mathbf w\ne0.
+\]
+Once $\mathbf w$ and $b$ have been found, classifying a
+new point amounts to checking which side of $H$ it lies on:
+\[
+ \boxed{h(\mathbf x)
+   =\operatorname{sign}(\mathbf w^\top\mathbf x+b).}
+\]
+A positive score gives label $+1$; a negative score gives
+label $-1$. A point on the boundary has score zero and
+requires a tie-breaking convention.
 
 \begin{remark}[Prediction cost]
 For a new input, evaluating the score takes $O(d)$
