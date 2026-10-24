@@ -512,60 +512,70 @@ So the intersection is exactly the original line,
 now represented in $\mathbb R^3$.
 
 \begin{center}
-\begin{tikzpicture}[font=\small,>=stealth]
- \definecolor{planeBlue}{HTML}{47799A}
- \definecolor{sliceTeal}{HTML}{57978A}
- \definecolor{lineCoral}{HTML}{BD6A59}
- % Original affine line in R^2.
- \begin{scope}[shift={(0,1.15)},scale=.94]
-  \node at (1.4,3.25) {Original: $\mathbb R^2$};
-  \draw[->,black!50] (-.1,0)--(3.05,0) node[right] {$x$};
-  \draw[->,black!50] (0,-.1)--(0,2.95) node[above] {$y$};
-  \draw[lineCoral,line width=1.6pt] (0,2)--(2,0);
-  \fill[lineCoral] (0,2) circle (1.8pt);
-  \fill[lineCoral] (2,0) circle (1.8pt);
-  \node[left,font=\scriptsize] at (0,2) {$2$};
-  \node[below,font=\scriptsize] at (2,0) {$2$};
-  \node at (1.65,2.38) {$x+y=2$};
- \end{scope}
- \node[align=center] at (4.45,2.7)
-   {$(x,y)$\\$\mapsto(x,y,1)$};
- \draw[->,black!45] (3.7,1.9)--(5.1,1.9);
- % Blue: origin-passing plane. Green: z=1 slice.
- \begin{scope}[shift={(7.6,.65)},
-               x={(1.05cm,-.40cm)},
-               y={(-.58cm,-.32cm)},
-               z={(0cm,1.55cm)}]
-  \node at (1.5,0,2.95) {Augmented: $\mathbb R^3$};
-  \draw[->,black!55] (0,0,0)--(3.1,0,0)
+\begin{tikzpicture}[font=\small,>=stealth,scale=1.15]
+ \definecolor{planeBlue}{HTML}{507DB5}
+ \definecolor{sliceTeal}{HTML}{4A9F86}
+ \definecolor{lineCoral}{HTML}{BE552C}
+ % Original affine line, paired with its augmented representation.
+ \begin{scope}[shift={(-5.4,.6)},scale=.9]
+  \node at (1.3,4.65) {Original: $\mathbb R^2$};
+  \draw[->,black!80,line width=.9pt] (-.2,0)--(2.8,0)
     node[right] {$x$};
-  \draw[->,black!55] (0,0,0)--(0,3.05,0)
-    node[below left] {$y$};
-  \draw[->,black!55] (0,0,0)--(0,0,2.8)
-    node[above] {$z$};
-  \fill[planeBlue,opacity=.19]
-    (0,0,0)--(2.5,0,1.25)--(2.5,2.5,2.5)
-    --(0,2.5,1.25)--cycle;
-  \draw[planeBlue!80!black,line width=.8pt]
-    (0,0,0)--(2.5,0,1.25)--(2.5,2.5,2.5)
-    --(0,2.5,1.25)--cycle;
-  \fill[sliceTeal,opacity=.16]
-    (0,0,1)--(2.6,0,1)--(2.6,2.6,1)
-    --(0,2.6,1)--cycle;
-  \draw[sliceTeal!80!black,line width=.8pt]
-    (0,0,1)--(2.6,0,1)--(2.6,2.6,1)
-    --(0,2.6,1)--cycle;
-  \draw[lineCoral,line width=2.2pt]
-    (0,2,1)--(2,0,1);
-  \fill[lineCoral] (0,2,1) circle (1.7pt);
-  \fill[lineCoral] (2,0,1) circle (1.7pt);
-  \node[sliceTeal!65!black,left,font=\scriptsize]
-    at (0,2.6,1) {$z=1$};
-  \node[planeBlue!80!black,right,font=\scriptsize]
-    at (2.5,2.5,2.5) {$x+y-2z=0$};
-  \node[lineCoral!90!black,below right,font=\scriptsize]
-    at (1.6,.4,1) {$H$};
+  \draw[->,black!80,line width=.9pt] (0,-.2)--(0,2.9)
+    node[above] {$y$};
+  \draw[lineCoral,line width=1.8pt] (-.25,2.25)--(2.25,-.25);
+  \fill[lineCoral] (0,2) circle (1.6pt)
+    node[left,font=\scriptsize] {$2$};
+  \fill[lineCoral] (2,0) circle (1.6pt)
+    node[below,font=\scriptsize] {$2$};
+  \node[text=lineCoral] at (1.65,2.7) {$x+y=2$};
  \end{scope}
+ \node[align=center,font=\scriptsize] at (-2.15,2.05)
+   {$(x,y)$\\$\mapsto(x,y,1)$};
+ \draw[->,black!55] (-2.8,1.45)--(-1.5,1.45);
+ \node at (1.8,4.785) {Augmented: $\mathbb R^3$};
+ % Oblique projection: (x,y,z) -> (x-.6y,-.42y+1.5z).
+ % On x+y=2z this gives z=(40Y-10.5X)/39 in screen coordinates.
+ % Thus the z=1 intersection is Y=.975+.2625X, not a line through O.
+ \coordinate (O) at (0,0);
+ \coordinate (A) at (-.2,-.3);
+ \coordinate (B) at (1.4,-1.2);
+ \coordinate (C) at (4.2,2.6);
+ \coordinate (D) at (1.7,3.2);
+ \coordinate (L) at (.57392753,1.12565598);
+ \coordinate (R) at (3.72267537,1.95220228);
+ % Axes behind the translucent surfaces.
+ \draw[->,black!80,line width=.9pt] (O)--(4.95,0)
+   node[right] {$x$};
+ \draw[->,black!80,line width=.9pt] (O)--(-1.2,-.84)
+   node[below left] {$y$};
+ \draw[dashed,black!60,line width=.8pt] (O)--(0,1.5);
+ \draw[->,black!80,line width=.9pt] (0,1.5)--(0,4.25)
+   node[above right] {$z$};
+ % The input slice, followed by the origin-passing blue plane.
+ \filldraw[fill=sliceTeal,fill opacity=.17,draw=sliceTeal!75,
+           line width=1pt]
+   (-1.1,.5)--(4.5,.5)--(4.95,2.1)--(-.65,2.1)--cycle;
+ \filldraw[fill=planeBlue,fill opacity=.18,draw=planeBlue!75,
+           line width=1pt]
+   (A)--(B)--(C)--(D)--cycle;
+ \draw[dashed,sliceTeal!85!black,line width=.8pt]
+   (-.15,1.5)--(.85,1.5);
+ \draw[sliceTeal!85!black] (-.1,1.5)--(.1,1.5);
+ \node[left,text=sliceTeal!85!black] at (-.12,1.5) {$1$};
+ \node[text=sliceTeal!85!black] at (3.95,1.05) {$z=1$};
+ \fill[black!80] (O) circle (1.3pt)
+   node[below right,font=\scriptsize] {$O$};
+ % Highlight only the actual intersection of the two plane patches.
+ \draw[lineCoral,line width=1.8pt] (L)--(R);
+ \node[text=planeBlue!90!black] (planeLabel) at (3.5,4.05)
+   {$x+y-2z=0$};
+ \draw[->,planeBlue!90!black,line width=.9pt]
+   (planeLabel.south)--(3.3,2.816);
+ \node[align=center,text=lineCoral] (lineLabel) at (3.85,-.85)
+   {Original line\\$(x+y-2=0)$};
+ \draw[->,lineCoral,line width=.9pt]
+   (lineLabel.north)--(2.35,1.591875);
 \end{tikzpicture}
 
 {\small The red line is unchanged: it is the
