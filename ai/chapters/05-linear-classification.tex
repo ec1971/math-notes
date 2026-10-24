@@ -423,6 +423,21 @@ in a higher-dimensional representation. This does not mean
 that high dimension guarantees separability or good
 generalization.
 
+\begin{defi}[Linear separability]
+Let $D=\{(\mathbf x_i,y_i)\}_{i=1}^n$ be a binary
+classification sample with $\mathbf x_i\in\mathbb R^d$
+and $y_i\in\{-1,+1\}$. The sample is
+\emph{linearly separable} if there exist
+$\mathbf w\in\mathbb R^d\setminus\{0\}$ and $b\in\mathbb R$
+such that
+\[
+ y_i(\mathbf w^\top\mathbf x_i+b)>0
+ \qquad\text{for every }i=1,\ldots,n.
+\]
+Equivalently, the two classes lie strictly on opposite
+sides of a single hyperplane.
+\end{defi}
+
 \paragraph*{Finding a separator.}
 Assuming the training data are linearly separable, the
 perceptron's task is to \emph{find} a separating hyperplane.
@@ -441,6 +456,44 @@ new point amounts to checking which side of $H$ it lies on:
 A positive score gives label $+1$; a negative score gives
 label $-1$. A point on the boundary has score zero and
 requires a tie-breaking convention.
+
+\begin{remark}[Absorbing the bias]
+As in linear regression, append a constant coordinate
+$1$ to each input and incorporate $b$ into the weights:
+\[
+ \widetilde{\mathbf x}_i=
+ \begin{pmatrix}\mathbf x_i\\1\end{pmatrix},
+ \qquad
+ \widetilde{\mathbf w}=
+ \begin{pmatrix}\mathbf w\\b\end{pmatrix}
+ \quad\in\mathbb R^{d+1}.
+\]
+Then
+\[
+ \widetilde{\mathbf w}^{\top}\widetilde{\mathbf x}_i
+ =\mathbf w^\top\mathbf x_i+b,
+ \qquad
+ h(\mathbf x_i)
+ =\operatorname{sign}
+   (\widetilde{\mathbf w}^{\top}\widetilde{\mathbf x}_i).
+\]
+Thus the affine score becomes a single inner product,
+with no explicit bias term in the prediction rule.
+
+In augmented coordinates the equation
+$\widetilde{\mathbf w}^{\top}\widetilde{\mathbf x}=0$
+defines a hyperplane through the origin in
+$\mathbb R^{d+1}$. The original boundary is recovered
+by restricting to inputs whose last coordinate is $1$:
+\[
+ H\ \longleftrightarrow\
+ \{\widetilde{\mathbf x}:
+   \widetilde{\mathbf w}^{\top}\widetilde{\mathbf x}=0,\
+   \widetilde x_{d+1}=1\}.
+\]
+Padding is a change of representation, not an
+additional variable feature.
+\end{remark}
 
 \begin{remark}[Prediction cost]
 For a new input, evaluating the score takes $O(d)$
