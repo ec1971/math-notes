@@ -265,6 +265,122 @@ to a linear family, its values at different inputs
 could be coupled through shared coefficients.
 \end{eg}
 
+\paragraph*{Why the conditional mean minimizes squared loss.}
+We can now solve the pointwise problem exposed by the
+preceding example. For a fixed input $x$, let
+\[
+    \mu_x:=\mathbb E[Y\mid X=x],
+    \qquad
+    r_x(c):=\mathbb E[(Y-c)^2\mid X=x].
+\]
+Assume $\mathbb E[Y^2]<\infty$, so the relevant
+conditional means and variances exist for
+$P_X$-almost every $x$. The input $x$ and the
+conditional law of $Y$ are \emph{fixed}; the
+candidate prediction $c\in\mathbb R$ is what
+we vary. In particular, $\mu_x$ is a fixed
+number at this input.
+
+The useful step is to add and subtract the
+conditional mean:
+\[
+    Y-c=(Y-\mu_x)+(\mu_x-c).
+\]
+The first term remains random even with $X=x$
+fixed, whereas the second is constant. Squaring
+and taking conditional expectations yields
+\[
+\begin{aligned}
+ r_x(c)
+ &=\mathbb E\bigl[
+      (Y-\mu_x)^2
+       +2(Y-\mu_x)(\mu_x-c)
+       +(\mu_x-c)^2\mid X=x\bigr]\\
+ &=\mathbb E[(Y-\mu_x)^2\mid X=x]\\
+ &\quad+2(\mu_x-c)
+       \mathbb E[Y-\mu_x\mid X=x]
+       +(\mu_x-c)^2.
+\end{aligned}
+\]
+The middle term vanishes, since by the
+definition of $\mu_x$,
+\[
+ \mathbb E[Y-\mu_x\mid X=x]
+ =\mathbb E[Y\mid X=x]-\mu_x=0.
+\]
+Consequently,
+\[
+\boxed{
+ r_x(c)
+ =\underbrace{\operatorname{Var}(Y\mid X=x)}
+      _{\text{fixed as }c\text{ varies}}
+ +\underbrace{(\mu_x-c)^2}
+      _{\text{depends on the prediction }c}.
+}
+\]
+The variance term is independent of our choice
+of prediction. The second term is nonnegative
+and becomes zero exactly at $c=\mu_x$. Thus
+\[
+ \boxed{
+ \arg\min_{c\in\mathbb R}r_x(c)=\{\mu_x\},
+ \qquad
+ \min_{c\in\mathbb R}r_x(c)
+   =\operatorname{Var}(Y\mid X=x).
+ }
+\]
+
+\paragraph*{From pointwise to overall optimality.}
+For any prediction rule $h$ with finite squared
+risk, and a measurable choice
+$h^*(x):=\mu_x$, the preceding identity gives
+$r_x(h^*(x))\leq r_x(h(x))$ for
+$P_X$-almost every $x$. Averaging over $X$
+preserves this inequality, so
+\[
+ \operatorname{EPE}(h^*)\leq\operatorname{EPE}(h),
+ \qquad
+ \boxed{h^*(x)=\mathbb E[Y\mid X=x].}
+\]
+This uses the freedom to choose $h(x)$ separately
+at each input; it does not generally apply when
+$h$ is restricted to a linear or other coupled
+family of functions.
+
+\begin{remark}[The key insight: avoidable and unavoidable error]
+Under squared loss, conditional risk separates
+into the intrinsic variation of $Y$ around its
+conditional mean and an additional error due to
+predicting away from that mean. Choosing the
+conditional mean eliminates the second part but
+cannot eliminate the first. Thus even the
+population-optimal predictor may have positive
+expected squared error. The more general proof
+strategy is to condition on the input to expose
+pointwise decisions, then optimize each conditional
+risk independently when the hypothesis class permits it.
+\end{remark}
+
+\paragraph*{Check against Example~\ref{eg:two-input-conditional-risk}.}
+In the two-input example,
+\[
+\begin{aligned}
+ \mu_{x_1}&=0.8(3)+0.2(7)=3.8,\\
+ \mu_{x_2}&=0.25(0)+0.75(2)=1.5.
+\end{aligned}
+\]
+For instance,
+$\operatorname{Var}(Y\mid X=x_1)
+=0.8(3-3.8)^2+0.2(7-3.8)^2=2.56$,
+and $\operatorname{Var}(Y\mid X=x_2)=0.75$.
+The optimal overall EPE is therefore
+\[
+ \operatorname{EPE}(h^*)
+ =0.6(2.56)+0.4(0.75)=1.836,
+\]
+compared with $1.96$ for the earlier choice
+$h(x_1)=4$, $h(x_2)=1$.
+
 \begin{defi}[Empirical risk]
 For a fixed rule $h$ and a training sample
 $D=((\mathbf x_i,y_i))_{i=1}^n$, the
@@ -332,8 +448,8 @@ a constant minimizing $\mathbb E[|Y-a|]$ is any
 median of $Y$.
 \end{remark}
 
-\todo{Derive the mean and median minimization properties
-of squared and absolute loss when revisiting optimization.}
+\todo{Derive the median minimization property of
+absolute loss when revisiting optimization.}
 
 \subsection{Bayes Optimal Classification}
 \label{subsec:bayes-optimal-classification}
