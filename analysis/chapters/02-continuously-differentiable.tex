@@ -3,16 +3,15 @@
 \section{Continuously Differentiable Functions}
 \label{ana:sec:continuously-differentiable}
 
-\paragraph*{Big picture.}
-Partial derivatives can exist without full differentiability.
-Continuity of the partial derivatives provides a useful
-sufficient condition, motivating the class $C^1$.
-Successively higher classes $C^2,C^3,\ldots$ describe
-greater regularity through continuous higher-order partials;
-at second order, this leads to the question of whether
-mixed partial derivatives agree.
+The existence of partial derivatives does not imply
+differentiability. Continuity of the partial derivatives
+provides a sufficient condition, leading to the class $C^1$.
+The classes $C^2,C^3,\ldots$ describe increasing regularity
+through continuous higher-order partial derivatives.
+Continuity of the second-order partial derivatives will
+also allow us to interchange the order of differentiation.
 
-\subsection{Recall: Rolle's and Mean Value Theorems}
+\subsection{Rolle's Theorem and the Mean-Value Theorem}
 \label{ana:subsec:mean-value-recall}
 
 \begin{thm}[Rolle's theorem]
@@ -103,15 +102,12 @@ exists at every point of $A$ and is continuous
 as a function on $A$.
 \end{defi}
 
-The definition has two separate requirements:
-each partial derivative must exist \emph{throughout}
-$A$, and each resulting function $x\mapsto D_jf_i(x)$
-must be \emph{continuous}. For a scalar-valued
-function $g:\mathbb R^2\to\mathbb R$, this means
-both $D_1g$ and $D_2g$ exist everywhere and vary
-continuously with $(x,y)$. For a vector-valued
-function, the condition applies to every output
-component $f_i$.
+Each partial derivative must exist throughout $A$, and
+$x\mapsto D_jf_i(x)$ must be continuous there. For a
+scalar-valued function $g:\mathbb R^2\to\mathbb R$, this
+requires $D_1g$ and $D_2g$ to exist everywhere and vary
+continuously with $(x,y)$. For vector-valued functions,
+the condition applies to every component $f_i$.
 
 \begin{remark}[Pointwise differentiability versus $C^1$]
 Differentiability is defined at a \emph{point};
@@ -145,9 +141,8 @@ different orders of differentiation. Theorem~6.3
 will establish their equality under the $C^2$
 hypothesis; we do not assume it in the definition.
 
-A $C^2$ function is automatically $C^1$, since
-continuity of first-order partials is already
-part of the $C^2$ definition.
+In particular, $C^2$ implies $C^1$: the first-order
+requirements are included in the definition.
 
 \begin{defi}[Classes $C^r$ and $C^\infty$]
 An \emph{order-$r$ partial derivative} is obtained
@@ -163,10 +158,10 @@ It is of \emph{class $C^\infty$}, or \emph{smooth},
 if this holds for every finite order $r$.
 \end{defi}
 
-Thus $C^1$ requires continuous first-order
-partials; $C^2$ adds continuous second-order
-partials; and $C^3$ additionally requires
-continuous third-order partials. In general,
+Each successive class adds continuity of the next order
+of partial derivatives: $C^2$ adds second-order partials
+to the $C^1$ requirements, and $C^3$ adds third-order
+partials. Thus
 \[
     C^\infty(A,\mathbb R^n)
     \subseteq\cdots\subseteq C^3(A,\mathbb R^n)
@@ -200,60 +195,37 @@ continuous there, then $f$ is differentiable
 at every point of $A$.
 \end{thm}
 
-\paragraph*{Finding the proof strategy.}
-The aim is to turn continuity of the partial
-derivatives into the full linear approximation
-required by differentiability. By Theorem~5.4,
-it suffices to prove the claim for a single
-scalar-valued component $f:A\to\mathbb R$.
-Fix $a\in A$. We seek a row matrix $B$ such that
-\[
-    \lim_{h\to0}
-    \frac{f(a+h)-f(a)-Bh}{|h|}=0.
-\]
-Theorem~5.3 identifies the only possible
-candidate if $f$ is differentiable:
+\begin{proof}
+By Theorem~5.4, it suffices to prove the result for a
+scalar-valued function $f:A\to\mathbb R$. Fix $a\in A$.
+By Theorem~5.3, the only possible derivative is the row matrix
 \[
     B=[D_1f(a)\ \cdots\ D_mf(a)],
     \qquad Bh=\sum_{j=1}^m D_jf(a)h_j.
 \]
-Its entries exist by hypothesis; what remains
-is to verify that this candidate actually
-approximates $f$. Substituting $Bh$ into the
-definition makes our target explicit:
+Its entries exist by hypothesis; we must show that
 \[
     \lim_{h\to0}
     \frac{f(a+h)-f(a)
           -\sum_{j=1}^m D_jf(a)h_j}{|h|}=0.
 \]
 
-\paragraph*{The missing ingredient.}
-The proposed approximation is written in
-terms of partial derivatives, which control
-changes in \emph{one coordinate at a time}.
-But $f(a+h)-f(a)$ changes all coordinates.
-We therefore want to express this actual
-increment using partial derivatives too, so
-that the two quantities become comparable.
-
-In particular, it would suffice to find
-intermediate points $q_j=q_j(h)$, all
-approaching $a$ as $h\to0$, for which
+Partial derivatives describe changes in one coordinate
+at a time. To compare the full increment $f(a+h)-f(a)$
+with $Bh$, we split it along a coordinate path and apply
+the mean-value theorem to each segment. This gives an
+identity of the form
 \[
-    f(a+h)-f(a)=\sum_{j=1}^m D_jf(q_j)h_j.
+    f(a+h)-f(a)=\sum_{j=1}^m D_jf(q_j)h_j,
+    \qquad q_j\to a\quad\text{as }h\to0.
 \]
-Subtracting the candidate $Bh$ would then
-leave only differences
-$D_jf(q_j)-D_jf(a)$, which vanish by
-continuity. After division by $|h|$,
-the remaining factors $h_j/|h|$ are
-bounded by $1$. Thus the normalized
-error would tend to zero.
+Subtracting $Bh$ will then leave differences
+$D_jf(q_j)-D_jf(a)$, controlled by continuity, multiplied
+after normalization by the bounded factors $h_j/|h|$.
 
-\paragraph*{Proof, Step 1: coordinatewise increments.}
-Fix $a\in A$. Since $A$ is open, choose
-$\varepsilon>0$ such that the sup-norm cube
-$|x-a|<\varepsilon$ lies in $A$. Let
+Choose $\varepsilon>0$ such that the sup-norm cube
+$|x-a|<\varepsilon$ lies in $A$; this is possible
+because $A$ is open. Let
 $0<|h|<\varepsilon$ and write
 $h=\sum_{j=1}^m h_je_j$.
 Construct the points
@@ -336,30 +308,22 @@ telescoping sum yields
     \boxed{f(a+h)-f(a)
       =\sum_{j=1}^m D_jf(q_j)h_j.}
 \]
-Moreover, each $q_j$ lies in the closed cube
-of radius $|h|$ centered at $a$, so
-$|q_j-a|\le |h|$. In particular,
-$q_j\to a$ as $h\to0$, as required for
-the next step.
-
-\paragraph*{Proof, Step 2: controlling the error.}
-Take $B=[D_1f(a)\ \cdots\ D_mf(a)]$. From Step~1,
+Each $q_j$ lies in the closed cube of radius $|h|$
+centered at $a$, so $|q_j-a|\le|h|$ and hence $q_j\to a$
+as $h\to0$. Subtracting $Bh$ and dividing by $|h|$ gives
 \[
     \frac{f(a+h)-f(a)-Bh}{|h|}
     =\sum_{j=1}^m
       [D_jf(q_j)-D_jf(a)]\frac{h_j}{|h|}.
 \]
-As $h\to0$, we have $q_j\to a$. Continuity
-of $D_jf$ at $a$ gives
-$D_jf(q_j)-D_jf(a)\to0$, while the sup norm
-ensures $|h_j/|h||\le1$. Hence every summand
-tends to zero: it is a vanishing quantity
-times a bounded factor. Their finite sum
-also tends to zero, as required by the
-definition of differentiability. Thus
-$Df(a)=B$. Since $a$ was arbitrary, this
-proves the scalar-valued case on $A$;
-Theorem~5.4 supplies the vector-valued case.
+Continuity of $D_jf$ at $a$ gives
+$D_jf(q_j)-D_jf(a)\to0$, while the sup norm ensures
+$|h_j/|h||\le1$. Each summand is therefore a vanishing
+quantity times a bounded factor. Their finite sum tends
+to zero, proving differentiability with $Df(a)=B$.
+Since $a$ was arbitrary, the scalar-valued result holds
+throughout $A$; Theorem~5.4 gives the vector-valued result.
+\end{proof}
 
 \subsection{Equality of Mixed Partial Derivatives}
 \label{ana:subsec:mixed-partials}
@@ -374,19 +338,16 @@ of coordinate indices $j,k$,
 \]
 \end{thm}
 
-\paragraph*{Why does the order need justification?}
-Class $C^2$ means that all first- and second-order
-partial derivatives exist and are continuous on $A$.
-Nevertheless, there is no \emph{a priori} reason
-for two differentiation operations to commute:
-each is defined by a limit. To see the issue,
-consider a function of two variables near $(a,b)$:
+The existence of the second-order partial derivatives
+alone does not justify interchanging the order of
+differentiation. Each derivative is defined by a limit;
+for a function of two variables,
 \[
     D_2D_1f(a,b)
     =\lim_{k\to0}
        \frac{D_1f(a,b+k)-D_1f(a,b)}{k},
 \]
-where, for example,
+where
 \[
     D_1f(a,b+k)
     =\lim_{h\to0}
@@ -396,7 +357,8 @@ Thus the two orders of mixed differentiation
 involve taking \emph{iterated limits} in
 opposite orders, which need not agree in general.
 
-For instance, for nonzero $(h,k)$ let
+\begin{eg}[Iterated limits can differ]
+For $(h,k)\ne(0,0)$, let
 \[
     G(h,k)=\frac{h^2}{h^2+k^2}.
 \]
@@ -408,30 +370,36 @@ and taking $k\to0$ gives one. Consequently,
     \qquad
     \lim_{h\to0}\lim_{k\to0}G(h,k)=1.
 \]
-This example illustrates the danger of
-interchanging limits; it is not itself
-a counterexample to Theorem~6.3.
-The $C^2$ hypothesis is what will allow
-the mixed partial derivatives of $f$ to agree.
+Interchanging limits therefore requires justification.
+This is not a counterexample to Theorem~6.3: continuity
+of the second-order partial derivatives is the additional
+hypothesis that ensures equality of the mixed partials.
+\end{eg}
 
-\paragraph*{Proof: reduction to two variables.}
-Only the two coordinates indexed by $j$ and $k$
-vary when computing these mixed partials; all
-other coordinates are held fixed. The case
-$j=k$ is immediate. For example, if
-$f:A\subseteq\mathbb R^4\to\mathbb R$ and
-we compare $D_3D_1f(a)$ with $D_1D_3f(a)$,
-write $a=(a_1,a_2,a_3,a_4)$ and restrict $f$ to
+\begin{proof}[Proof (in progress)]
+\renewcommand{\qedsymbol}{}
+It suffices to consider a scalar-valued function of two variables. In computing $D_kD_jf(a)$ and $D_jD_kf(a)$,
+hold all other coordinates fixed at their values in $a$.
+This gives a $C^2$ function on an open subset of
+$\mathbb R^2$, whose mixed partial derivatives are
+precisely those of $f$ in the two chosen coordinates.
+
+\begin{samepage}
+For example, to compare $D_3D_1f(a)$ and $D_1D_3f(a)$
+for $f:A\subseteq\mathbb R^4\to\mathbb R$, write
+$a=(a_1,a_2,a_3,a_4)$ and define
 \[
-    g(s,t)=f(s,a_2,t,a_4).
+    g:U\to\mathbb R,\qquad g(s,t)=f(s,a_2,t,a_4).
 \]
-Its domain is the open subset
-$U=\{(s,t):(s,a_2,t,a_4)\in A\}$
-of $\mathbb R^2$. Then
+Here $U=\{(s,t)\in\mathbb R^2:(s,a_2,t,a_4)\in A\}$
+is open because $A$ is open. The coordinates $s,t$
+correspond to the first and third coordinates of $f$, so
 \[
     D_2D_1g(a_1,a_3)=D_3D_1f(a),
     \qquad
     D_1D_2g(a_1,a_3)=D_1D_3f(a).
 \]
-Thus it suffices to establish the theorem
-for a scalar-valued function of two variables.
+\end{samepage}
+
+\todo{Complete the two-variable argument.}
+\end{proof}

@@ -29,6 +29,37 @@ what is true, why it is true, and how one might discover the argument.
    from proof, and mark unresolved questions explicitly. Never imply mastery or
    completed review without evidence.
 
+## Exposition style
+
+Use the established topology notes and the exposition of Dexter Chua and
+Munkres as the default prose models for every subject, as well as retaining
+the shared LaTeX formatting. Dexter's pinned
+[Analysis I source](https://github.com/ec1971/cam-notes/blob/0c1046b9244d84f65df513b14f22d26c51fd78b5/IA_L/analysis_i.tex)
+is a concrete reference for the intended style.
+
+- Write a connected mathematical narrative: precise statements, direct proofs,
+  well-chosen examples, and short explanations of the ideas behind them.
+  Lead reductions and arguments with their purpose or conclusion, then give
+  the reasoning in its natural logical order.
+- Let definitions, results, proofs, examples, and remarks provide the main
+  structure. Use ordinary prose for transitions. Add paragraph headings or
+  named proof steps only when they clarify a substantial argument; avoid
+  fragmenting the exposition into repeated strategy previews, running
+  commentary, or summaries of what the preceding equations already establish.
+- Preserve the details needed to reconstruct a proof, including motivations,
+  intermediate calculations, the role of hypotheses, and useful intuitions.
+  Compactness means removing redundant phrasing, not compressing away the
+  mathematical mechanism. A natural conversational sentence or question is
+  welcome when it serves the argument; do not impose a uniformly formal tone.
+- Treat handwritten notes, screenshots, drafts, and discussion as sources of
+  mathematical content, not as prose templates. Retain their specific insights,
+  questions, examples, alternative arguments, and caveats, while integrating
+  them into the established exposition. Do not drop information merely to
+  match a reference's brevity or turn a tentative idea into an established fact.
+- Keep this style consistent across additions and revisions unless Jingchao Liu
+  explicitly requests a departure. A request to incorporate handwritten notes
+  does not by itself request a change of style.
+
 ## Repository conventions
 
 Start with topology. Add subjects when requested. Use the shared preamble and
