@@ -888,3 +888,61 @@ The dimension statement for the boundary assumes a
 nonzero slope vector. The fitted graph and boundary
 are not competing fits: the latter is obtained by
 thresholding the former.
+
+
+\subsection{Perceptron: Linear Separability}
+\label{subsec:perceptron-linear-separability}
+\source{Cornell CS 4780, Spring 2023,
+\emph{The Perceptron}, \emph{Assumptions},
+\href{https://www.cs.cornell.edu/courses/cs4780/2023sp/lectures/lecturenote03.html}{lecture notes}.}
+
+The perceptron starts with a simple assumption for
+\emph{binary classification}: the two classes can be
+separated by a hyperplane (see \S\ref{subsec:hyperplanes}).
+In $\mathbb R^2$ this is a line. With labels
+$y_i\in\{-1,+1\}$, \emph{linear separability} means that
+there exist $\mathbf w\ne0$ and $b$ such that
+\[
+  y_i(\mathbf w^\top\mathbf x_i+b)>0
+  \qquad\text{for every training example }i.
+\]
+Thus all examples of one class lie strictly on one side
+of the hyperplane and all examples of the other class
+lie strictly on the opposite side.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \definecolor{perceptronBlue}{HTML}{47799A}
+ \definecolor{perceptronCoral}{HTML}{BD6A59}
+ \draw[->,black!45] (0,0)--(5.2,0);
+ \draw[->,black!45] (0,0)--(0,3.6);
+ \draw[black!75,thick] (2.1,3.4)--(4.1,.2);
+ \foreach \x/\y in {1/1.6,1.4/2.3,1.9/1.3,2.1/2.1,2.5/.8} {
+   \draw[perceptronBlue,thick]
+      (\x-.09,\y-.09)--(\x+.09,\y+.09)
+      (\x-.09,\y+.09)--(\x+.09,\y-.09);
+ }
+ \foreach \x/\y in {2.8/2.9,3.4/2.6,3.6/3.2,4.1/2.2,4.4/2.7} {
+   \draw[perceptronCoral,thick] (\x,\y) circle (.09);
+ }
+ \node[font=\small,perceptronBlue] at (1.2,3.15) {$-1$};
+ \node[font=\small,perceptronCoral] at (4.45,3.25) {$+1$};
+\end{tikzpicture}
+
+{\small A line separates the crosses and circles in two dimensions.}
+\end{center}
+
+\begin{remark}[How restrictive is this assumption?]
+In two dimensions, it is easy to imagine a counterexample:
+if crosses form a central cluster surrounded by circles,
+a circular boundary might separate them, but no line can.
+So why start with a linear separator?
+
+A higher-dimensional representation provides more freedom
+in choosing a separating hyperplane. This connects to the
+high-dimensional geometry discussed in
+\S\ref{subsec:knn-curse-dimensionality}, but the distinction
+matters: points being far apart does \emph{not} by itself
+imply that they are linearly separable. Higher dimension
+can make separation possible without guaranteeing it.
+\end{remark}
