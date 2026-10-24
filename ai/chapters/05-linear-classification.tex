@@ -410,3 +410,43 @@ The intuition that this holds \emph{almost always} needs
 a qualification: large pairwise distances alone do not
 guarantee linear separability. Whether a separator exists
 also depends on the labels and arrangement of the points.
+
+
+\paragraph*{Contrast with $k$-nearest neighbors.}
+In this sense, the perceptron's starting assumption is
+almost the opposite of the local intuition behind $k$-NN.
+Nearest-neighbor methods are most effective when nearby
+points provide useful information, which becomes harder
+as the input dimension grows (the curse of dimensionality).
+A linear separator, by contrast, may become easier to find
+in a higher-dimensional representation. This does not mean
+that high dimension guarantees separability or good
+generalization.
+
+\paragraph*{Finding a separator.}
+Assuming the training data are linearly separable, the
+perceptron's task is to \emph{find} a separating hyperplane.
+Recall from \S\ref{subsec:hyperplanes} that its equation is
+\[
+ H=\{\mathbf x\in\mathbb R^d:
+          \mathbf w^\top\mathbf x+b=0\},
+ \qquad \mathbf w\ne0.
+\]
+Once $\mathbf w$ and $b$ have been found, classifying a
+new point amounts to checking which side of $H$ it lies on:
+\[
+ \boxed{h(\mathbf x)
+   =\operatorname{sign}(\mathbf w^\top\mathbf x+b).}
+\]
+A positive score gives label $+1$; a negative score gives
+label $-1$. A point on the boundary has score zero and
+requires a tie-breaking convention.
+
+\begin{remark}[Prediction cost]
+For a new input, evaluating the score takes $O(d)$
+arithmetic operations. Thus prediction is not independent
+of dimension, but its cost does \emph{not} grow with the
+number $n$ of training examples. In contrast, a direct
+$k$-NN search computes distances to all $n$ examples,
+costing $O(nd)$ before selecting neighbors.
+\end{remark}
