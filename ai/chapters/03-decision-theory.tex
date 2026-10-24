@@ -49,7 +49,7 @@ while the marginal records input events without restricting
 which output occurs.
 \end{defi}
 
-\subsection{Loss Functions and Risk}
+\subsection{Loss Functions and Population Risk}
 \label{subsec:loss-empirical-risk}
 \source{Cornell CS 4780, Spring 2024, Lecture 1,
 \emph{Supervised Learning},
@@ -91,6 +91,46 @@ The map $h\mapsto R_{\mathcal P}(h)$ is a deterministic
 functional when $\mathcal P$ is fixed. Decision theory
 assumes $\mathcal P$ is known and considers how to choose
 a rule with small population risk.
+
+\paragraph*{Common loss functions.}
+For classification, the \emph{zero--one loss} is
+\[
+    \ell_{0\text{-}1}(\hat y,y)
+    =\mathbf 1_{\{\hat y\ne y\}}.
+\]
+Its population risk is the probability of misclassification
+on a fresh observation:
+\[
+    R_{\mathcal P}(h)=P(h(X)\ne Y).
+\]
+For real-valued regression, two common losses are
+\[
+    \ell_{\mathrm{sq}}(\hat y,y)=(\hat y-y)^2,
+    \qquad
+    \ell_{\mathrm{abs}}(\hat y,y)=|\hat y-y|.
+\]
+Their population risks are the corresponding expected
+squared and absolute errors.
+
+\begin{remark}[Squared versus absolute loss]
+Squared loss penalizes large errors disproportionately
+and is differentiable, making it convenient for many
+optimization problems. Absolute loss grows linearly
+with error magnitude and is less sensitive to outliers,
+but is not differentiable at zero error.
+The choice changes what the model is asked to optimize.
+In particular, for a real random variable $Y$ with
+appropriate finite moments, a constant minimizing
+$\mathbb E[(Y-a)^2]$ is $a=\mathbb E[Y]$, whereas
+a constant minimizing $\mathbb E[|Y-a|]$ is any
+median of $Y$.
+\end{remark}
+
+\todo{Derive the median minimization property of
+absolute loss when revisiting optimization.}
+
+\subsection{Optimal Prediction under Squared Loss}
+\label{subsec:optimal-squared-loss}
 
 For regression with squared loss, this risk is the
 \emph{expected (squared) prediction error}:
@@ -265,7 +305,23 @@ to a linear family, its values at different inputs
 could be coupled through shared coefficients.
 \end{eg}
 
-\paragraph*{Why the conditional mean minimizes squared loss.}
+\begin{prop}[The conditional mean minimizes squared loss]
+\label{prop:conditional-mean-squared-loss}
+Suppose $\mathbb E[Y^2]<\infty$. For $P_X$-almost every $x$,
+write $\mu_x=\mathbb E[Y\mid X=x]$. Then, for every
+$c\in\mathbb R$,
+\[
+ \mathbb E[(Y-c)^2\mid X=x]
+ =\operatorname{Var}(Y\mid X=x)+(\mu_x-c)^2.
+\]
+Consequently, $c=\mu_x$ is the unique minimizer of the
+conditional squared loss. A measurable choice
+$h^*(x)=\mathbb E[Y\mid X=x]$ minimizes overall expected
+squared prediction error among all measurable rules
+with finite squared risk.
+\end{prop}
+
+\begin{proof}
 We can now solve the pointwise problem exposed by the
 preceding example. For a fixed input $x$, let
 \[
@@ -347,6 +403,8 @@ at each input; it does not generally apply when
 $h$ is restricted to a linear or other coupled
 family of functions.
 
+\end{proof}
+
 \begin{remark}[The key insight: avoidable and unavoidable error]
 Under squared loss, conditional risk separates
 into the intrinsic variation of $Y$ around its
@@ -380,76 +438,6 @@ The optimal overall EPE is therefore
 \]
 compared with $1.96$ for the earlier choice
 $h(x_1)=4$, $h(x_2)=1$.
-
-\begin{defi}[Empirical risk]
-For a fixed rule $h$ and a training sample
-$D=((\mathbf x_i,y_i))_{i=1}^n$, the
-\emph{empirical risk} is
-\[
-\boxed{
-    \widehat R_D(h)=\frac1n\sum_{i=1}^n
-        \ell(h(\mathbf x_i),y_i).
-}
-\]
-\end{defi}
-
-Unlike population risk, empirical risk averages losses
-only over the observations in $D$. If the training sample
-is random, $\widehat R_D(h)$ is random before the data
-are observed, even for a fixed $h$. For a learned rule
-$\widehat h=\mathcal A(D)$, the population risk
-$R_{\mathcal P}(\widehat h)$ is also random through its
-dependence on $D$, although $R_{\mathcal P}(h)$ is a
-deterministic number for any specified $h$.
-
-\paragraph*{Common loss functions.}
-For classification, the \emph{zero--one loss} is
-\[
-    \ell_{0\text{-}1}(\hat y,y)
-    =\mathbf 1_{\{\hat y\ne y\}}.
-\]
-Consequently,
-\[
-    R_{\mathcal P}(h)=P(h(X)\ne Y),
-    \qquad
-    \widehat R_D(h)=\frac1n
-      \sum_{i=1}^n\mathbf 1_{\{h(\mathbf x_i)\ne y_i\}}.
-\]
-These are, respectively, the probability of
-misclassification on a fresh observation and the
-proportion of misclassified training observations.
-
-For real-valued regression, two common losses are
-\[
-    \ell_{\mathrm{sq}}(\hat y,y)=(\hat y-y)^2,
-    \qquad
-    \ell_{\mathrm{abs}}(\hat y,y)=|\hat y-y|.
-\]
-Their empirical risks are
-\[
-    \frac1n\sum_{i=1}^n(h(\mathbf x_i)-y_i)^2
-    \quad\text{and}\quad
-    \frac1n\sum_{i=1}^n|h(\mathbf x_i)-y_i|,
-\]
-respectively. Their population risks are the
-corresponding expected squared and absolute errors.
-
-\begin{remark}[Squared versus absolute loss]
-Squared loss penalizes large errors disproportionately
-and is differentiable, making it convenient for many
-optimization problems. Absolute loss grows linearly
-with error magnitude and is less sensitive to outliers,
-but is not differentiable at zero error.
-The choice changes what the model is asked to optimize.
-In particular, for a real random variable $Y$ with
-appropriate finite moments, a constant minimizing
-$\mathbb E[(Y-a)^2]$ is $a=\mathbb E[Y]$, whereas
-a constant minimizing $\mathbb E[|Y-a|]$ is any
-median of $Y$.
-\end{remark}
-
-\todo{Derive the median minimization property of
-absolute loss when revisiting optimization.}
 
 \subsection{Bayes Optimal Classification}
 \label{subsec:bayes-optimal-classification}
@@ -501,8 +489,43 @@ The Bayes rule is a theoretical benchmark: its conditional
 probabilities are unknown in practice. It does not estimate
 them from data.
 
-\subsection{Empirical Risk Minimization and Generalization}
+\subsection{Empirical Risk and Generalization}
 \label{subsec:erm-generalization}
+
+\begin{defi}[Empirical risk]
+For a fixed rule $h$ and a training sample
+$D=((\mathbf x_i,y_i))_{i=1}^n$, the
+\emph{empirical risk} is
+\[
+\boxed{
+    \widehat R_D(h)=\frac1n\sum_{i=1}^n
+        \ell(h(\mathbf x_i),y_i).
+}
+\]
+\end{defi}
+
+Unlike population risk, empirical risk averages losses
+only over the observations in $D$. If the training sample
+is random, $\widehat R_D(h)$ is random before the data
+are observed, even for a fixed $h$. For a learned rule
+$\widehat h=\mathcal A(D)$, the population risk
+$R_{\mathcal P}(\widehat h)$ is also random through its
+dependence on $D$, although $R_{\mathcal P}(h)$ is a
+deterministic number for any specified $h$.
+
+For zero--one loss, the empirical risk is
+\[
+    \widehat R_D(h)=\frac1n
+      \sum_{i=1}^n\mathbf 1_{\{h(\mathbf x_i)\ne y_i\}},
+\]
+namely the proportion of misclassified training observations.
+For squared and absolute loss, the empirical risks are
+\[
+    \frac1n\sum_{i=1}^n(h(\mathbf x_i)-y_i)^2
+    \quad\text{and}\quad
+    \frac1n\sum_{i=1}^n|h(\mathbf x_i)-y_i|,
+\]
+respectively.
 
 \begin{defi}[Empirical risk minimization]
 Once a hypothesis class $\mathcal H$ and a loss

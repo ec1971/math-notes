@@ -34,13 +34,19 @@ course enrollment.
 
 Use this growing map to **combine explanations, not accumulate sources**:
 
-| Concept | Current permanent notes | Practice |
+| Chapter | Current permanent notes | Practice |
 | --- | --- | --- |
-| Supervised setup, feature representation, hypotheses, losses, ERM, generalization, uncertainty | [Introduction and preliminaries](chapters/01-introduction.tex) | [Exercise index](exercises/README.md) |
-| Probability, conditional inference, Bayes' theorem | [Probability and inference](chapters/02-probability-and-inference.tex) | [Exercise index](exercises/README.md) |
-| Linear models and least squares | [Intercept and slope derivation, degeneracy, projection geometry, numerical verification, and multiple-regression setup](chapters/03-linear-models.tex) | [Further exercises](exercises/README.md#linear-models-and-least-squares) |
-| Optimization methods | Closed-form least-squares optimization is recorded; broader methods remain to be developed | [Exercise index](exercises/README.md) |
-| Classification algorithms, deep learning, RL | Add as each concept is studied | [Exercise index](exercises/README.md) |
+| 1. Supervised learning | [Inputs and features, training and prediction, hypothesis classes, and evaluation](chapters/01-supervised-learning.tex) | [Exercise index](exercises/README.md) |
+| 2. Probability and inference | [Probability notation, conditional expectation, covariance, probability rules, and conditional independence](chapters/02-probability-and-inference.tex) | [Probability practice](exercises/README.md#probability-inference-and-estimation) |
+| 3. Decision theory | [Loss and risk, optimal squared-loss prediction, Bayes classification, ERM, and uncertainty](chapters/03-decision-theory.tex) | [Optimization and generalization](exercises/README.md#optimization-and-generalization) |
+| 4. Linear regression | [Simple and multiple regression, normal equations, projection geometry, and worked examples](chapters/04-linear-regression.tex) | [Least-squares practice](exercises/README.md#linear-models-and-least-squares) |
+| 5. Linear classification and the perceptron | [Hyperplanes, regression scores for classification, boundary distances, and the opening perceptron assumptions](chapters/05-linear-classification.tex) | [Classification practice](exercises/README.md#classification-and-statistical-learning) |
+| 6. Nearest neighbors | [Prediction and distance choices, asymptotic error, dimensionality, local structure, and prediction cost](chapters/06-nearest-neighbors.tex) | [Classification practice](exercises/README.md#classification-and-statistical-learning) |
+
+General theory precedes the methods that use it. Hyperplane geometry lives
+with linear classification; Bayes optimality lives in decision theory and
+provides the benchmark for nearest-neighbor error. Broader optimization
+methods, deep learning, and reinforcement learning can be added as studied.
 
 For each topic, use the Cornell material as a guide and **select** other resources
 (such as a course-assigned web article, a blog post, Bishop, or a research
@@ -78,18 +84,19 @@ before viewing posted solutions; never mark one solved until verified.
 
 ## Recorded material and open practice
 
-The notes contain the supervised-learning framework, probability rules and
-Bayes' theorem, and the simple least-squares derivation, including equal-input
-degeneracy, projection geometry, and a worked numerical example. Multiple
-linear regression currently has a model and loss formulation; its full
-solution remains to be developed. These descriptions concern the written
-exposition, not independent recall or completed coursework.
+The notes cover the learning and evaluation framework, probability and
+conditional expectation, decision-theoretic risk and optimal prediction,
+simple and multiple least squares, linear-classifier geometry, and nearest
+neighbors. The perceptron material currently introduces its separability
+assumption; the update algorithm and its analysis remain to be developed.
+These descriptions concern the written exposition, not independent recall
+or completed coursework.
 
 - [ ] Reconstruct the intercept and slope derivation without consulting the
       notes, including the equal-input case.
 - [ ] Explain the distinction between minimizing empirical risk and
       controlling population risk.
-- [ ] Continue from the multiple-regression setup to its matrix solution.
+- [ ] Reconstruct the multiple-regression normal equations and the full-column-rank solution.
 - [ ] Compare a small implementation against the analytical calculation
       when useful; no completed coding experiment is recorded here.
 

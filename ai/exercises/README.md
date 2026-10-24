@@ -30,11 +30,11 @@ should be cited accurately when chosen.
 
 The intercept and slope derivation associated with Princeton's
 Problem 1.1.3 belongs to the
-[main linear-models chapter](../chapters/03-linear-models.tex), not a
+[main linear-models chapter](../chapters/04-linear-regression.tex), not a
 separate exercise solution. That chapter also records equal-input
 degeneracy, the projection interpretation, and a worked numerical check.
-The multiple-regression model and loss are present, while its full solution
-remains to be developed. These are descriptions of written notes, not
+The multiple-regression model, loss, normal equations, and full-column-rank
+solution are also recorded. These are descriptions of written notes, not
 claims of independent exercise completion. Optional practice:
 - [ ] Reconstruct the recorded uniqueness argument: what if every input value
   is identical? Why is the fitted prediction still unique at that input?
