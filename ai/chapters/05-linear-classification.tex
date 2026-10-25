@@ -648,3 +648,31 @@ $\mathbf w\gets\mathbf 0$\\
 \end{quote}
 Here $m$ counts updates made during the current pass.
 The algorithm stops only after a full pass without an update.
+
+\paragraph*{Why the update helps.}
+For a point $(\mathbf x_i,y_i)$ that fails the strict test,
+the update is $\mathbf w'=\mathbf w+y_i\mathbf x_i$.
+If $y_i=+1$, adding $\mathbf x_i$ raises its score;
+if $y_i=-1$, subtracting $\mathbf x_i$ lowers it.
+Both cases give
+\[
+\begin{aligned}
+y_i(\mathbf w'^\top\mathbf x_i)
+&=y_i(\mathbf w^\top\mathbf x_i)+y_i^2\mathbf x_i^\top\mathbf x_i\\
+&=y_i(\mathbf w^\top\mathbf x_i)+\|\mathbf x_i\|_2^2.
+\end{aligned}
+\]
+Thus this point's signed score increases by
+$\|\mathbf x_i\|_2^2$; it need not become correct
+after one step, and other points may be affected adversely.
+
+Geometrically, the dot product measures the signed component
+of $\mathbf w$ along $\mathbf x_i$, multiplied by
+$\|\mathbf x_i\|_2$. Subtracting $\mathbf x_i$ moves
+$\mathbf w$ backward along that direction, decreasing the
+projection; adding $\mathbf x_i$ increases it.
+For example, $\mathbf w=(3,2)$ and $\mathbf x_i=(2,1)$
+have dot product $8$; after subtraction,
+$\mathbf w'=(1,1)$ gives dot product $3$.
+The magnitude of $\mathbf w$ need not increase or decrease:
+the guaranteed change concerns the signed score of this point.
