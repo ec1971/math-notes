@@ -598,12 +598,24 @@ costing $O(nd)$ before selecting neighbors.
 The goal is to find weights for which every training point lies
 strictly on the correct side of the decision boundary. Using
 augmented inputs, write the score as $\mathbf w^\top\mathbf x_i$.
-With labels $y_i\in\{-1,+1\}$, correctness is equivalent to
+The hyperplane $\mathbf w^\top\mathbf x=0$ is a geometric
+boundary, but classification also requires an \emph{orientation}:
+the normal vector $\mathbf w$ points toward the side with
+$\mathbf w^\top\mathbf x>0$, assigned label $+1$; the opposite
+side is assigned $-1$. Indeed, $\mathbf w$ and $-\mathbf w$
+specify the same boundary but interchange the two predicted labels.
+
+With labels $y_i\in\{-1,+1\}$, the correctness condition becomes
 \[
- y_i(\mathbf w^\top\mathbf x_i)>0.
+ \boxed{y_i(\mathbf w^\top\mathbf x_i)>0.}
 \]
-A zero score means the point lies on the boundary and does
-not count as correctly classified.
+For $y_i=+1$ this requires a positive score, whereas for
+$y_i=-1$ it requires a negative score. Thus a negative
+product indicates the wrong side. A zero product puts the
+point on the boundary, which the perceptron also treats
+as incorrect because it requires \emph{strict} separation.
+Consequently, it updates whenever
+$y_i(\mathbf w^\top\mathbf x_i)\le 0$.
 
 Start with $\mathbf w=\mathbf 0$. Every score is then zero:
 this is merely an initial state, not a separating hyperplane.
