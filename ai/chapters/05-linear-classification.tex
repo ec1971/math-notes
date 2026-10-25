@@ -592,3 +592,27 @@ number $n$ of training examples. In contrast, a direct
 $k$-NN search computes distances to all $n$ examples,
 costing $O(nd)$ before selecting neighbors.
 \end{remark}
+
+
+\paragraph*{Perceptron algorithm: the big picture.}
+The goal is to find weights for which every training point lies
+strictly on the correct side of the decision boundary. Using
+augmented inputs, write the score as $\mathbf w^\top\mathbf x_i$.
+With labels $y_i\in\{-1,+1\}$, correctness is equivalent to
+\[
+ y_i(\mathbf w^\top\mathbf x_i)>0.
+\]
+A zero score means the point lies on the boundary and does
+not count as correctly classified.
+
+Start with $\mathbf w=\mathbf 0$. Every score is then zero:
+this is merely an initial state, not a separating hyperplane.
+Repeatedly scan the training data. Whenever a point has
+$y_i(\mathbf w^\top\mathbf x_i)\le 0$, adjust $\mathbf w$ in
+response to that point and count an update. Stop after a
+\emph{complete pass with no updates}; then every training point
+satisfies the strict correctness condition.
+
+The remaining question is how to choose an adjustment that
+moves the boundary in a helpful direction. The standard
+perceptron update is examined next.
