@@ -600,10 +600,36 @@ strictly on the correct side of the decision boundary. Using
 augmented inputs, write the score as $\mathbf w^\top\mathbf x_i$.
 The hyperplane $\mathbf w^\top\mathbf x=0$ is a geometric
 boundary, but classification also requires an \emph{orientation}:
-the normal vector $\mathbf w$ points toward the side with
-$\mathbf w^\top\mathbf x>0$, assigned label $+1$; the opposite
-side is assigned $-1$. Indeed, $\mathbf w$ and $-\mathbf w$
-specify the same boundary but interchange the two predicted labels.
+the normal $\mathbf w$ points toward the side assigned $+1$.
+Indeed, $\mathbf w$ and $-\mathbf w$ specify the same boundary
+but interchange the predicted labels.
+
+For nonzero $\mathbf w$ and $\mathbf x$, the dot product is
+\[
+ \mathbf w^\top\mathbf x
+ =\|\mathbf w\|_2\|\mathbf x\|_2\cos\theta,
+\]
+where $\theta$ is the angle between them. Thus classification
+amounts to asking whether this angle is acute or obtuse:
+\begin{center}
+\begin{tabular}{ccl}
+\hline
+Angle with $\mathbf w$ & $\mathbf w^\top\mathbf x$ & Position / label\\
+\hline
+$\theta<90^\circ$ & $>0$ & Positive side ($+1$)\\
+$\theta=90^\circ$ & $=0$ & On the boundary\\
+$\theta>90^\circ$ & $<0$ & Negative side ($-1$)\\
+\hline
+\end{tabular}
+\end{center}
+The boundary consists of vectors perpendicular to $\mathbf w$.
+This angle test applies directly to a boundary through the
+origin. For an affine boundary $\mathbf w^\top\mathbf x+b=0$,
+choose any $\mathbf p$ on it: the sign is instead that of
+$\mathbf w^\top(\mathbf x-\mathbf p)$, since
+$\mathbf w^\top\mathbf p+b=0$. Alternatively, the earlier
+bias-augmentation construction restores an origin-passing
+hyperplane in one higher dimension.
 
 With labels $y_i\in\{-1,+1\}$, the correctness condition becomes
 \[
