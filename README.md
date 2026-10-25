@@ -77,14 +77,22 @@ extension. Install a TeX distribution providing `pdflatex` and `latexmk`
 VS Code so it sees the new executables.
 
 ```sh
-make topology             # produces topology/build/main.pdf
-make analysis             # produces analysis/build/main.pdf
-make putnam               # produces putnam/build/main.pdf
-make number-theory        # produces number-theory/build/main.pdf
-make ai                   # produces ai/build/main.pdf (all AI/ML notes)
+make topology             # also available as pdfs/topology.pdf
+make analysis             # also available as pdfs/analysis.pdf
+make putnam               # also available as pdfs/putnam.pdf
+make number-theory        # also available as pdfs/number-theory.pdf
+make ai                   # also available as pdfs/ai.pdf (all AI/ML notes)
 make                     # builds every subject
+make pdfs                # links existing PDFs into pdfs/ without rebuilding
 make clean               # removes auxiliary files; preserves PDFs
 ```
+
+Open [`pdfs/`](pdfs/) to find all built subject PDFs in one place.
+Each subject build creates a relative symlink named after the subject, such as
+`pdfs/analysis.pdf`, pointing to `analysis/build/main.pdf`. The links always
+show the current PDFs, including after LaTeX Workshop rebuilds them.
+Run `make pdfs` to collect existing builds without compiling them again.
+The folder and its links are generated locally and ignored by Git.
 
 In VS Code, open `topology/main.tex` and run **LaTeX Workshop: Build LaTeX
 project**, then **View LaTeX PDF file**. Saving a source file rebuilds the PDF.
@@ -94,6 +102,7 @@ Chapter files include a root directive so they build the whole subject too.
 
 ```text
 preamble.tex                Personal metadata and capture helpers
+pdfs/                       Subject-named links to all built PDFs
 vendor/cam-notes/header.tex  Dexter Chua's unchanged formatting and notation
 topology/main.tex           Subject entry point and contents
 topology/chapters/           Coherent mathematical exposition
@@ -140,6 +149,7 @@ major subject. Every subject uses `preamble.tex`; each `main.tex` contains its
 own metadata and includes its chapter sources. All subjects produce
 `build/main.pdf`, matching LaTeX Workshop's preview and SyncTeX paths.
 Generated files remain ignored. Add `linear-algebra/` when study begins.
+The `pdfs/` folder provides subject-named links to these same builds.
 
 Within a subject, use ordinary labels and references. Across subjects, start
 with a readable reference such as “See Topology, Compactness,” adding a short
