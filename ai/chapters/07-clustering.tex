@@ -65,6 +65,143 @@ The same objective admits the centroid form
  \tag{2}
 \]
 
-\paragraph*{To work out.}
-Explain why the pairwise-distance expression (1) equals
-the centroid expression (2), for an arbitrary fixed partition.
+\begin{prop}[Pairwise distances and distances to the centroid]
+For vectors $\mathbf v_1,\ldots,\mathbf v_m\in\mathbb R^d$,
+let $\bar{\mathbf v}=m^{-1}\sum_i\mathbf v_i$. Then
+\[
+ \frac1{2m}\sum_{i,j=1}^m\|\mathbf v_i-\mathbf v_j\|_2^2
+ =\sum_{i=1}^m\|\mathbf v_i-\bar{\mathbf v}\|_2^2.
+\]
+\end{prop}
+
+\begin{proof}
+We expand both sides and show that each equals
+$\sum_i\|\mathbf v_i\|_2^2-m\|\bar{\mathbf v}\|_2^2$.
+First,
+\[
+\begin{aligned}
+ \frac1{2m}\sum_{i,j}\|\mathbf v_i-\mathbf v_j\|_2^2
+ =\frac1{2m}\Bigl(
+  \underbrace{\sum_{i,j}\|\mathbf v_i\|_2^2}_{A}
+ +\underbrace{\sum_{i,j}\|\mathbf v_j\|_2^2}_{B}
+ -2\underbrace{\sum_{i,j}\mathbf v_i^\top\mathbf v_j}_{C}
+ \Bigr).
+\end{aligned}
+\]
+We unpack the three double sums separately.
+
+\emph{First term.} The summand $\|\mathbf v_i\|_2^2$
+does not depend on $j$. For example, when $m=3$,
+\[
+\begin{aligned}
+ A={}&(\|\mathbf v_1\|^2+\|\mathbf v_1\|^2+\|\mathbf v_1\|^2)\\
+    &+(\|\mathbf v_2\|^2+\|\mathbf v_2\|^2+\|\mathbf v_2\|^2)\\
+    &+(\|\mathbf v_3\|^2+\|\mathbf v_3\|^2+\|\mathbf v_3\|^2).
+\end{aligned}
+\]
+Each term appears three times. In general, for fixed $i$
+the inner sum over $j$ repeats the same value $m$ times:
+\[
+ A=\sum_i\left(\sum_j\|\mathbf v_i\|_2^2\right)
+  =\sum_i m\|\mathbf v_i\|_2^2
+  =m\sum_i\|\mathbf v_i\|_2^2.
+\]
+
+\emph{Second term.} Now the summand depends on $j$,
+not on $i$. With $m=3$, the summands form the array
+\[
+\begin{array}{c|ccc}
+ & j=1&j=2&j=3\\ \hline
+ i=1&\|\mathbf v_1\|^2&\|\mathbf v_2\|^2&\|\mathbf v_3\|^2\\
+ i=2&\|\mathbf v_1\|^2&\|\mathbf v_2\|^2&\|\mathbf v_3\|^2\\
+ i=3&\|\mathbf v_1\|^2&\|\mathbf v_2\|^2&\|\mathbf v_3\|^2
+\end{array}
+\]
+Every column repeats its value three times. Generally,
+\[
+ B=\sum_j\left(\sum_i\|\mathbf v_j\|_2^2\right)
+ =m\sum_j\|\mathbf v_j\|_2^2
+ =m\sum_i\|\mathbf v_i\|_2^2,
+\]
+where the final equality merely renames a dummy index.
+Hence $A+B=2m\sum_i\|\mathbf v_i\|_2^2$.
+
+\emph{Third term.} Here both indices matter. When $m=3$,
+\[
+\begin{aligned}
+ C={}&(\mathbf v_1^\top\mathbf v_1+
+        \mathbf v_1^\top\mathbf v_2+
+        \mathbf v_1^\top\mathbf v_3)\\
+    &+(\mathbf v_2^\top\mathbf v_1+
+        \mathbf v_2^\top\mathbf v_2+
+        \mathbf v_2^\top\mathbf v_3)\\
+    &+(\mathbf v_3^\top\mathbf v_1+
+        \mathbf v_3^\top\mathbf v_2+
+        \mathbf v_3^\top\mathbf v_3).
+\end{aligned}
+\]
+Linearity of the dot product lets us factor each row,
+then factor the common vector once more:
+\[
+\begin{aligned}
+ C&=\mathbf v_1^\top(\mathbf v_1+\mathbf v_2+\mathbf v_3)
+   +\mathbf v_2^\top(\mathbf v_1+\mathbf v_2+\mathbf v_3)
+   +\mathbf v_3^\top(\mathbf v_1+\mathbf v_2+\mathbf v_3)\\
+  &=(\mathbf v_1+\mathbf v_2+\mathbf v_3)^\top
+    (\mathbf v_1+\mathbf v_2+\mathbf v_3).
+\end{aligned}
+\]
+In general, by bilinearity,
+\[
+\begin{aligned}
+ C&=\sum_i\mathbf v_i^\top\left(\sum_j\mathbf v_j\right)
+  =\left(\sum_i\mathbf v_i\right)^\top
+   \left(\sum_j\mathbf v_j\right)\\
+  &=\left\|\sum_i\mathbf v_i\right\|_2^2
+   =\|m\bar{\mathbf v}\|_2^2
+   =m^2\|\bar{\mathbf v}\|_2^2.
+\end{aligned}
+\]
+Notice that the $m^2$ arises because we square the norm
+of the entire vector $m\bar{\mathbf v}$.
+
+Substituting all three terms gives
+\[
+\begin{aligned}
+\frac1{2m}\sum_{i,j}\|\mathbf v_i-\mathbf v_j\|_2^2
+ &=\frac1{2m}\left(2m\sum_i\|\mathbf v_i\|_2^2
+                      -2m^2\|\bar{\mathbf v}\|_2^2\right)\\
+ &=\sum_i\|\mathbf v_i\|_2^2-m\|\bar{\mathbf v}\|_2^2.
+\end{aligned}
+\]
+For the centroid expression, expand directly and use
+$\sum_i\mathbf v_i=m\bar{\mathbf v}$:
+\[
+\begin{aligned}
+\sum_i\|\mathbf v_i-\bar{\mathbf v}\|_2^2
+ &=\sum_i\left(\|\mathbf v_i\|_2^2
+          -2\mathbf v_i^\top\bar{\mathbf v}
+          +\|\bar{\mathbf v}\|_2^2\right)\\
+ &=\sum_i\|\mathbf v_i\|_2^2
+   -2\bar{\mathbf v}^\top\sum_i\mathbf v_i
+   +m\|\bar{\mathbf v}\|_2^2\\
+ &=\sum_i\|\mathbf v_i\|_2^2-m\|\bar{\mathbf v}\|_2^2.
+\end{aligned}
+\]
+Both sides agree. Applying the identity to each cluster
+proves the equivalence of (1) and (2).
+\end{proof}
+
+The two reusable summation rules are: a summand independent
+of one index is repeated once for every value of that index,
+and bilinearity factors an independently indexed double sum,
+\[
+ \sum_{i,j}a_i=m\sum_i a_i,\qquad
+ \sum_{i,j}\mathbf v_i^\top\mathbf v_j
+ =\left(\sum_i\mathbf v_i\right)^\top
+  \left(\sum_j\mathbf v_j\right).
+\]
+The centroid form replaces quadratic numbers of pairwise
+comparisons with deviations from a single representative
+point. Geometrically, the mean is the balance point:
+$\sum_i(\mathbf v_i-\bar{\mathbf v})=\mathbf 0$.
