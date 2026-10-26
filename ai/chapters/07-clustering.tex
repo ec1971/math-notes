@@ -1,0 +1,70 @@
+\section{Clustering and Unsupervised Learning}
+\label{sec:ai-clustering}
+\source{Cornell CS 4780, Spring 2024, \emph{Unsupervised learning},
+course lecture notes.}
+
+In unsupervised learning the observations are feature vectors
+$\mathbf x_1,\ldots,\mathbf x_n\in\mathbb R^d$, without corresponding
+labels. Rather than predict a known target, we seek structure in the
+data---for example, groups of similar observations or directions
+explaining their variability.
+
+What counts as useful structure depends on the method and its
+assumptions. In particular, clusters defined by Euclidean distance
+need not reflect meaningful groups in every data set.
+
+\subsection{$k$-means clustering}
+\label{subsec:ai-kmeans}
+
+Given $k$, the goal is to divide the $n$ observations into
+$k$ groups whose members are close in Euclidean distance.
+A data set with well-separated, compact clouds is a natural
+example; a roughly uniform cloud need not admit any
+distinguished grouping, even though an algorithm can still
+partition it.
+
+Let $C_1,\ldots,C_k$ be nonempty subsets of
+$\{1,\ldots,n\}$, indexing the observations in each cluster.
+They form a partition:
+\[
+ \bigcup_{\ell=1}^k C_\ell=\{1,\ldots,n\},
+ \qquad C_\ell\cap C_m=\varnothing\quad(\ell\ne m).
+\]
+Thus every observation belongs to exactly one cluster.
+
+To prefer tightly grouped points, measure the total
+within-cluster squared Euclidean distances:
+\[
+ \boxed{
+ Z(C_1,\ldots,C_k)
+ =\sum_{\ell=1}^k\frac{1}{2|C_\ell|}
+       \sum_{i,j\in C_\ell}\|\mathbf x_i-\mathbf x_j\|_2^2.
+ }
+ \tag{1}
+\]
+The inner sum runs over ordered pairs, including pairs
+with $i=j$ (whose contributions are zero). The factor
+$1/(2|C_\ell|)$ fixes the normalization.
+A smaller $Z$ means less within-cluster dispersion,
+according to this particular measure.
+
+For each cluster define its \emph{centroid}
+\[
+ \boldsymbol\mu_\ell
+ =\frac{1}{|C_\ell|}\sum_{i\in C_\ell}\mathbf x_i.
+\]
+It is the mean position of the points in that cluster,
+analogous to the center of mass of equally weighted particles.
+The same objective admits the centroid form
+\[
+ \boxed{
+ Z(C_1,\ldots,C_k)
+ =\sum_{\ell=1}^k\sum_{i\in C_\ell}
+      \|\mathbf x_i-\boldsymbol\mu_\ell\|_2^2.
+ }
+ \tag{2}
+\]
+
+\paragraph*{To work out.}
+Explain why the pairwise-distance expression (1) equals
+the centroid expression (2), for an arbitrary fixed partition.
