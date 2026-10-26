@@ -697,74 +697,90 @@ of $\mathbf w$ along $\mathbf x_i$, multiplied by
 $\|\mathbf x_i\|_2$. Subtracting $\mathbf x_i$ moves
 $\mathbf w$ backward along that direction, decreasing the
 projection; adding $\mathbf x_i$ increases it.
-For example, $\mathbf w=(3,2)$ and $\mathbf x_i=(2,1)$
-have dot product $8$; after subtraction,
-$\mathbf w'=(1,1)$ gives dot product $3$.
+For example, take $\mathbf x_i=(1,1)$. For a negative
+label, starting from $\mathbf w=(3,0)$ and subtracting
+$\mathbf x_i$ gives $\mathbf w'=(2,-1)$: the score drops
+from $3$ to $1$. For a positive label, starting instead
+from $\mathbf w=(-3,0)$ and adding $\mathbf x_i$ gives
+$\mathbf w'=(-2,1)$: the score rises from $-3$ to $-1$.
+Both updates move toward the required sign without yet
+classifying the point correctly.
 The magnitude of $\mathbf w$ need not increase or decrease:
 the guaranteed change concerns the signed score of this point.
 
 
 \begin{center}
-\begin{tikzpicture}[font=\small,>=stealth,x=1.05cm,y=1.05cm]
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[font=\small,>=stealth,x=1.25cm,y=1.25cm]
  \definecolor{weightOld}{HTML}{BD6A59}
  \definecolor{weightNew}{HTML}{47799A}
  \definecolor{inputTeal}{HTML}{57978A}
- % Negative example: w' = w - x, with x=(2,1).
+ \tikzset{
+  old weight/.style={->,weightOld,line width=1.35pt},
+  new weight/.style={->,weightNew,line width=1.35pt},
+  input vector/.style={->,inputTeal!90!black,line width=1.1pt},
+  update vector/.style={->,black!70,line width=1.1pt},
+  projection/.style={dashed,black!32,line width=.6pt}
+ }
+ % Negative label: the projection decreases along the input direction.
  \begin{scope}
-  \node[align=center] at (1.65,3.15)
-    {$y_i=-1$: subtract $\mathbf x_i$};
-  \draw[->,black!25] (-.2,0)--(3.9,0);
-  \draw[->,black!25] (0,-.2)--(0,2.7);
-  \draw[black!35] (0,0)--(3.85,1.925);
-  \draw[dashed,weightOld!80] (3,2)--(3.2,1.6);
-  \draw[dashed,weightNew!80] (1,1)--(1.2,.6);
-  \fill[weightOld] (3.2,1.6) circle (1.4pt);
-  \fill[weightNew] (1.2,.6) circle (1.4pt);
-  \draw[->,inputTeal,line width=1.1pt] (0,0)--(2,1)
-    node[pos=.8,below right,font=\scriptsize]
-      {$\mathbf x_i=(2,1)$};
-  \draw[->,weightOld,line width=1.2pt] (0,0)--(3,2)
-    node[above right,font=\scriptsize] {$\mathbf w=(3,2)$};
-  \draw[->,weightNew,line width=1.2pt] (0,0)--(1,1)
-    node[above left,font=\scriptsize] {$\mathbf w'=(1,1)$};
-  \draw[->,black!70,line width=1pt] (3,2)--(1,1)
-    node[midway,above left,font=\scriptsize] {$-\mathbf x_i$};
-  \fill (0,0) circle (1.4pt)
-    node[below left,font=\scriptsize] {$0$};
-  \node[align=center] at (1.65,-2.65)
-    {Score: $8\longrightarrow3$\\
-     Signed score: $-8\longrightarrow-3$};
+  \node at (1.5,2.85) {Negative label: $y_i=-1$};
+  \node[text=black!65] at (1.5,2.45)
+    {$\mathbf w'=\mathbf w-\mathbf x_i$};
+  \draw[black!25] (-.25,-.25)--(2,2);
+  \draw[projection] (3,0)--(1.5,1.5);
+  \draw[projection] (2,-1)--(.5,.5);
+  \begin{scope}[shift={(1.5,1.5)},rotate=45]
+   \draw[black!35] (-.12,0)--(-.12,-.12)--(0,-.12);
+  \end{scope}
+  \fill[weightOld] (1.5,1.5) circle (1.8pt);
+  \fill[weightNew] (.5,.5) circle (1.8pt);
+  \draw[input vector] (0,0)--(1,1)
+    node[pos=.8,above left] {$\mathbf x_i$};
+  \draw[old weight] (0,0)--(3,0)
+    node[above,yshift=3pt] {$\mathbf w=(3,0)$};
+  \draw[new weight] (0,0)--(2,-1)
+    node[below,yshift=-3pt] {$\mathbf w'=(2,-1)$};
+  \draw[update vector] (3,0)--(2,-1)
+    node[midway,right,xshift=5pt] {$-\mathbf x_i$};
+  \fill (0,0) circle (1.5pt) node[below left] {$0$};
+  \node[align=center] at (1.5,-2)
+    {Score: $3\longrightarrow1$\\[3pt]
+     Signed score: $-3\longrightarrow-1$};
  \end{scope}
- % Positive example: keep the input fixed and reverse the initial weight.
- \begin{scope}[shift={(8.25,0)}]
-  \node[align=center] at (-.65,3.15)
-    {$y_i=+1$: add $\mathbf x_i$};
-  \draw[->,black!25] (-3.65,0)--(2.6,0);
-  \draw[->,black!25] (0,-2.25)--(0,1.65);
-  \draw[black!35] (-3.8,-1.9)--(2.5,1.25);
-  \draw[dashed,weightOld!80] (-3,-2)--(-3.2,-1.6);
-  \draw[dashed,weightNew!80] (-1,-1)--(-1.2,-.6);
-  \fill[weightOld] (-3.2,-1.6) circle (1.4pt);
-  \fill[weightNew] (-1.2,-.6) circle (1.4pt);
-  \draw[->,inputTeal,line width=1.1pt] (0,0)--(2,1)
-    node[midway,above left,font=\scriptsize]
-      {$\mathbf x_i=(2,1)$};
-  \draw[->,weightOld,line width=1.2pt] (0,0)--(-3,-2)
-    node[below left,font=\scriptsize] {$\mathbf w=(-3,-2)$};
-  \draw[->,weightNew,line width=1.2pt] (0,0)--(-1,-1)
-    node[below right,font=\scriptsize] {$\mathbf w'=(-1,-1)$};
-  \draw[->,black!70,line width=1pt] (-3,-2)--(-1,-1)
-    node[midway,below right,font=\scriptsize] {$+\mathbf x_i$};
-  \fill (0,0) circle (1.4pt)
-    node[above left,font=\scriptsize] {$0$};
-  \node[align=center] at (-.65,-2.65)
-    {Score: $-8\longrightarrow-3$\\
-     Signed score: $-8\longrightarrow-3$};
+ % Positive label: the projection increases along the same input direction.
+ \begin{scope}[shift={(8,0)}]
+  \node at (-1,2.85) {Positive label: $y_i=+1$};
+  \node[text=black!65] at (-1,2.45)
+    {$\mathbf w'=\mathbf w+\mathbf x_i$};
+  \draw[black!25] (-1.85,-1.85)--(1.35,1.35);
+  \draw[projection] (-3,0)--(-1.5,-1.5);
+  \draw[projection] (-2,1)--(-.5,-.5);
+  \begin{scope}[shift={(-1.5,-1.5)},rotate=45]
+   \draw[black!35] (.12,0)--(.12,.12)--(0,.12);
+  \end{scope}
+  \fill[weightOld] (-1.5,-1.5) circle (1.8pt);
+  \fill[weightNew] (-.5,-.5) circle (1.8pt);
+  \draw[input vector] (0,0)--(1,1)
+    node[pos=.8,above left] {$\mathbf x_i$};
+  \draw[old weight] (0,0)--(-3,0)
+    node[below,yshift=-3pt] {$\mathbf w=(-3,0)$};
+  \draw[new weight] (0,0)--(-2,1)
+    node[above,yshift=3pt] {$\mathbf w'=(-2,1)$};
+  \draw[update vector] (-3,0)--(-2,1)
+    node[midway,below right,xshift=3pt] {$+\mathbf x_i$};
+  \fill (0,0) circle (1.5pt) node[below right] {$0$};
+  \node[align=center] at (-1,-2)
+    {Score: $-3\longrightarrow-1$\\[3pt]
+     Signed score: $-3\longrightarrow-1$};
  \end{scope}
 \end{tikzpicture}
 
-{\small Coral and blue arrows show the weights before and after the update;
-teal arrows show the input. Dashed perpendiculars locate the projections
-onto the line spanned by $\mathbf x_i$. In both examples the signed score
-increases by $\|\mathbf x_i\|_2^2=5$, but remains negative.}
+\smallskip
+{\small The input $\mathbf x_i=(1,1)$ is fixed while the weights move
+from coral to blue. Black arrows show the update; dashed perpendiculars
+locate the projections onto the input direction. In both cases, the
+signed score increases by $\|\mathbf x_i\|_2^2=2$ but remains negative.}
+\end{minipage}
 \end{center}
