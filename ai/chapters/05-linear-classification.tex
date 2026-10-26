@@ -786,92 +786,68 @@ signed score increases by $\|\mathbf x_i\|_2^2=2$ but remains negative.}
 \end{center}
 
 
-\paragraph*{Perceptron convergence: setup (proof in progress).}
-Assume the finite training set $D=\{(\mathbf x_i,y_i)\}_{i=1}^n$
-is linearly separable: there exists $\mathbf w^*\ne\mathbf 0$
+\paragraph*{Perceptron convergence (proof in progress).}
+Suppose the finite sample $D=\{(\mathbf x_i,y_i)\}_{i=1}^n$
+is linearly separable. Thus there is a vector $\mathbf w^*\ne0$
 such that
 \[
- y_i(\mathbf w^{*\top}\mathbf x_i)>0
- \qquad\text{for every }(\mathbf x_i,y_i)\in D.
+ y_i\mathbf x_i^\top\mathbf w^*>0
+ \qquad (1\le i\le n).
 \]
-We may normalize $\|\mathbf w^*\|_2=1$: multiplying a
-separating vector by a positive scalar preserves every
-classification, so $\mathbf w^*/\|\mathbf w^*\|_2$ works
-as well. Similarly, since $D$ is finite, choose
-$R\ge\max\{1,\max_i\|\mathbf x_i\|_2\}$ and replace
-every input by $\mathbf x_i'=\mathbf x_i/R$.
-Then $\|\mathbf x_i'\|_2\le1$, while
+We may assume $\|\mathbf w^*\|_2=1$, since positive
+rescaling of $\mathbf w^*$ does not change the predicted labels.
+Likewise, dividing all inputs by a common positive constant
+$R\ge\max\{1,\max_i\|\mathbf x_i\|_2\}$ preserves the signs
+of their scores and ensures $\|\mathbf x_i\|_2\le1$.
+Here and below $\mathbf x_i$ denotes these rescaled inputs.
+Geometrically, scaling an input along its ray from the origin
+does not change which side of an origin-passing hyperplane
+it occupies. For augmented inputs we scale the entire vector,
+including the constant coordinate.
+
+\paragraph*{Idea.}
+We want the evolving weight $\mathbf w$ to point increasingly
+toward a separating vector $\mathbf w^*$. An update increases
+$\mathbf w^\top\mathbf w^*$, but this alone does not imply a
+smaller angle: the dot product might increase merely because
+$\mathbf w$ becomes longer. We therefore also control
+$\mathbf w^\top\mathbf w=\|\mathbf w\|_2^2$. The essential idea
+is that progress toward $\mathbf w^*$ must outpace growth
+in the length of $\mathbf w$ if updates were to continue
+indefinitely.
+
+Define the \emph{margin} of this separator by
 \[
- \mathbf w^{*\top}\mathbf x_i'
- =\frac1R\mathbf w^{*\top}\mathbf x_i.
+ \gamma=\min_{1\le i\le n} y_i\mathbf x_i^\top\mathbf w^*
+        =\min_{1\le i\le n}|\mathbf x_i^\top\mathbf w^*|>0.
 \]
-Since $R>0$, every score retains its sign: scaling moves
-points radially along rays from the origin without changing
-their side of an origin-passing hyperplane. Thus the
-rescaled data remain linearly separable. We scale the
-\emph{whole augmented input}, including its bias coordinate,
-rather than only the original features.
+Because $\mathbf w^*$ is a unit normal, $\gamma$ is the
+distance from its hyperplane to the closest training point.
+It is positive because the finite sample is strictly separated.
 
-\paragraph*{Why convergence should follow (proof idea).}
-Intuitively, we want $\mathbf w$ to turn toward a correct
-separator $\mathbf w^*$. We can show that
-$\mathbf w^\top\mathbf w^*$ keeps increasing.
-If the lengths were fixed, this would mean the angle
-between them is decreasing. But the dot product might
-increase simply because $\mathbf w$ is getting longer.
+Now consider any update $\mathbf w'=\mathbf w+y\mathbf x$.
+The point $(\mathbf x,y)$ triggering it satisfies
+$y\mathbf w^\top\mathbf x\le0$, while the separating
+property gives $y\mathbf x^\top\mathbf w^*\ge\gamma$.
 
-So we also examine $\mathbf w^\top\mathbf w=\|\mathbf w\|^2$
-to control how fast its length grows. The idea is to show
-that the projection toward $\mathbf w^*$ grows too quickly
-to be explained by growth in length alone. Thus the
-perceptron cannot keep making mistakes indefinitely.
-
-
-\paragraph*{Margin and the two update bounds (proof in progress).}
-With $\|\mathbf w^*\|_2=1$, define the margin of the
-separating hyperplane by
+First, every update makes at least $\gamma$ progress in the
+direction of $\mathbf w^*$:
 \[
- \gamma=\min_{1\le i\le n}
- y_i(\mathbf x_i^\top\mathbf w^*)
- =\min_{1\le i\le n}|\mathbf x_i^\top\mathbf w^*|>0.
-\]
-This is the distance from the hyperplane to its closest
-training point: the absolute dot product is the length of
-the perpendicular projection onto the unit normal $\mathbf w^*$.
-The minimum exists and is positive because the finite
-sample is strictly separated.
-
-At any update $\mathbf w'=\mathbf w+y\mathbf x$, the
-triggering point satisfies $y\mathbf w^\top\mathbf x\le0$,
-whereas $y\mathbf x^\top\mathbf w^*\ge\gamma$ because
-$\mathbf w^*$ separates every point.
-
-First, the projection toward the desired separator grows:
-\[
- (\mathbf w+y\mathbf x)^\top\mathbf w^*
- =\mathbf w^\top\mathbf w^*
-   +y\mathbf x^\top\mathbf w^*
+ \mathbf w'^\top\mathbf w^*
+ =\mathbf w^\top\mathbf w^*+y\mathbf x^\top\mathbf w^*
  \ge\mathbf w^\top\mathbf w^*+\gamma.
 \]
-Thus each update increases $\mathbf w^\top\mathbf w^*$
-by at least $\gamma$, regardless of which point triggered it.
-
-Second, consider the squared norm of the updated weights:
+Second, the squared norm increases by at most $1$:
 \[
 \begin{aligned}
- (\mathbf w+y\mathbf x)^\top(\mathbf w+y\mathbf x)
- &=\mathbf w^\top\mathbf w
-   +2y\mathbf w^\top\mathbf x
-   +y^2\mathbf x^\top\mathbf x\\
- &\le\mathbf w^\top\mathbf w+1.
+ \|\mathbf w'\|_2^2
+ &=\|\mathbf w\|_2^2+2y\mathbf w^\top\mathbf x
+   +y^2\|\mathbf x\|_2^2\\
+ &\le\|\mathbf w\|_2^2+1.
 \end{aligned}
 \]
-Here $2y\mathbf w^\top\mathbf x\le0$ because an update
-was made, and $y^2\mathbf x^\top\mathbf x
-=\|\mathbf x\|_2^2\le1$ by normalization.
-Although the premise concerns the particular point
-triggering an update, the conclusion bounds the new
-weight vector itself, and hence holds at every update.
-
-We leave the accumulation of these bounds and the final
-convergence argument for the next step.
+Here the middle term is nonpositive because this point
+triggered an update, and the last term is at most $1$ by
+normalization. Although the premise concerns the particular
+point triggering the update, the resulting bound is on
+$\mathbf w'$ itself and applies at \emph{every} update.
