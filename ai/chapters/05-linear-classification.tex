@@ -812,5 +812,27 @@ rescaled data remain linearly separable. We scale the
 \emph{whole augmented input}, including its bias coordinate,
 rather than only the original features.
 
-The next step is to introduce a positive margin and use it
-to bound the number of updates.
+\paragraph*{Why convergence should follow (proof idea).}
+Let $\mathbf w_t$ be the weight vector after $t$ updates.
+We hope that its direction moves toward that of the fixed
+separator $\mathbf w^*$. Each update increases
+$\mathbf w_t^\top\mathbf w^*$, the projection of $\mathbf w_t$
+onto $\mathbf w^*$ (which is a unit vector). But this alone
+does not imply better alignment: the dot product can also
+increase because $\|\mathbf w_t\|$ grows.
+
+We therefore compare progress along $\mathbf w^*$ with
+the total growth of $\mathbf w_t$. The proof will show that,
+if updates continue, the projection grows at least linearly
+in $t$, whereas $\|\mathbf w_t\|$ grows at most as $\sqrt t$.
+This contradicts Cauchy--Schwarz,
+\[
+ \mathbf w_t^\top\mathbf w^*\le\|\mathbf w_t\|_2.
+\]
+Hence there can be only finitely many updates. This does
+\emph{not} assert that the angle decreases at every step,
+or that the iterates converge to the particular vector
+$\mathbf w^*$; the algorithm need only find some separator.
+
+The next step is to introduce a positive margin and
+establish the two growth bounds.
