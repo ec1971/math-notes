@@ -644,3 +644,86 @@ P(D\mid\Theta=\theta)&\text{Likelihood: probability of data at a fixed }\theta\\
 p_{\Theta\mid D}(\theta\mid D)&\text{Posterior: updated uncertainty after data}
 \end{array}
 \]
+
+
+\paragraph*{Why the denominator is constant: a two-coin example.}
+Suppose the unknown coin is equally likely to be fair
+($\Theta=0.5$) or biased toward heads ($\Theta=0.8$).
+After observing the ordered data $D=(H,H)$, independence
+of the two tosses gives
+\[
+ P(D\mid\Theta=0.5)=0.25,\qquad
+ P(D\mid\Theta=0.8)=0.64.
+\]
+Accounting for both possible coins, the probability of
+this observation is
+\[
+ P(D)=0.25(0.5)+0.64(0.5)=0.445.
+\]
+Bayes' rule now gives
+\[
+\begin{array}{c|cc}
+ &\Theta=0.5&\Theta=0.8\\ \hline
+\text{Prior}&0.5&0.5\\
+\text{Likelihood}&0.25&0.64\\
+\text{Likelihood times prior}&0.125&0.320\\
+\text{Posterior}&0.125/0.445&0.320/0.445
+\end{array}
+\]
+The posterior probabilities are approximately $0.281$
+and $0.719$, respectively, and sum to one. The key
+point is that $P(D)=0.445$ is the \emph{same number}
+for both candidate values of $\theta$: once $D$ is
+fixed, it does not vary with $\theta$. Therefore
+\[
+ p_{\Theta\mid D}(\theta\mid D)
+ \propto P(D\mid\Theta=\theta)p_\Theta(\theta).
+\]
+The symbol $\propto$ suppresses only a positive
+normalizing factor independent of $\theta$. Unlike
+the continuous coin-bias model below, this example
+uses a discrete prior, so its prior and posterior
+are probabilities rather than densities.
+
+\paragraph*{A Beta prior for the coin bias.}
+For a bias that may take any value in $[0,1]$, a
+natural family of prior densities is the
+\emph{Beta family}. For $\alpha,\beta>0$,
+\[
+ p_\Theta(\theta)
+ =\frac{\theta^{\alpha-1}(1-\theta)^{\beta-1}}
+        {B(\alpha,\beta)},\qquad 0<\theta<1.
+\]
+Here $B(\alpha,\beta)$ is a normalizing constant;
+its precise formula is not needed for the following
+calculation. The parameters $\alpha,\beta$ determine
+the shape of the prior. This density is supported
+on the appropriate range of possible coin biases.
+
+For observed counts $n_H$ heads and $n_T$ tails,
+the binomial sampling likelihood is
+\[
+ P(D\mid\Theta=\theta)
+ =\binom{n_H+n_T}{n_H}
+       \theta^{n_H}(1-\theta)^{n_T},
+\]
+where $D$ now denotes the observed head count.
+The combinatorial factor is independent of $\theta$.
+Bayes' rule therefore gives, as a function of $\theta$,
+\[
+\begin{aligned}
+p_{\Theta\mid D}(\theta\mid D)
+ &\propto P(D\mid\Theta=\theta)p_\Theta(\theta)\\
+ &\propto
+   \theta^{n_H}(1-\theta)^{n_T}
+   \theta^{\alpha-1}(1-\theta)^{\beta-1}\\
+ &\boxed{\ \propto
+   \theta^{n_H+\alpha-1}
+   (1-\theta)^{n_T+\beta-1}.\ }
+\end{aligned}
+\]
+We omit both the binomial coefficient and
+$B(\alpha,\beta)^{-1}$ because they do not depend
+on $\theta$. The proportionality says that the
+posterior has this shape; its normalization can be
+addressed when we continue studying the Beta prior.
