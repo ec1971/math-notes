@@ -810,3 +810,46 @@ contributions become negligible relative to
 large observed counts. With small samples, however,
 a well-chosen prior can help while a badly chosen
 prior can substantially distort the estimate.
+
+\paragraph*{Posterior prediction: using the entire distribution.}
+\emph{Do we actually need to estimate a single value
+of $\theta$ in order to make predictions?} The Bayesian
+answer is no: we can use the entire posterior
+distribution instead. MLE and MAP choose a single
+parameter; posterior prediction takes account of
+uncertainty over all candidate parameters.
+
+In the coin example, conditional on $\Theta=\theta$
+the next toss is independent of the observed tosses.
+Marginalizing over the posterior gives
+\[
+\begin{aligned}
+ P(H_{\mathrm{next}}\mid D)
+ &=\int_0^1 P(H_{\mathrm{next}}\mid\Theta=\theta,D)
+            p_{\Theta\mid D}(\theta\mid D)\,d\theta\\
+ &=\int_0^1\theta\,p_{\Theta\mid D}(\theta\mid D)\,d\theta
+ =\mathbb E[\Theta\mid D].
+\end{aligned}
+\]
+For a Beta prior, the posterior has parameters
+$n_H+\alpha$ and $n_T+\beta$. Using the mean of
+this Beta distribution,
+\[
+ \boxed{P(H_{\mathrm{next}}\mid D)
+ =\frac{n_H+\alpha}{n_H+n_T+\alpha+\beta}.}
+\]
+For example, five heads with a uniform Beta$(1,1)$
+prior give a posterior Beta$(6,1)$: the MLE and MAP
+choose $\theta=1$, but the posterior predictive
+probability of heads is $6/7$.
+
+Likewise, in supervised learning, assuming the new
+label is conditionally independent of the training
+data given its input and the model parameter,
+\[
+ P(Y=y\mid x,D)
+ =\int P(Y=y\mid x,\theta)p(\theta\mid D)\,d\theta.
+\]
+This averages model predictions rather than choosing
+one model. Such integrals can be difficult in more
+complex models.
