@@ -489,6 +489,49 @@ The Bayes rule is a theoretical benchmark: its conditional
 probabilities are unknown in practice. It does not estimate
 them from data.
 
+\subsection{Generative and Discriminative Classification}
+\label{subsec:generative-discriminative}
+
+The Bayes classifier assumes knowledge of $P(Y\mid X)$.
+With observed training data but no known distribution,
+one approach is to estimate the probabilities required by
+this rule. There are two natural modeling choices.
+
+A \emph{discriminative probabilistic model} estimates
+$P(Y\mid X)$ directly: given the features $\mathbf x$,
+how likely is each label? Logistic regression is an
+example. A \emph{generative classifier} instead estimates
+the class prior $P(Y)$ and the class-conditional
+distribution $P(X\mid Y)$. These determine the joint law
+by the product rule,
+\[
+ P(X,Y)=P(X\mid Y)P(Y),
+\]
+and thus determine the posterior by Bayes' rule. In
+the discrete case, for example,
+\[
+ P(Y=y\mid X=\mathbf x)
+ =\frac{P(X=\mathbf x\mid Y=y)P(Y=y)}
+ {P(X=\mathbf x)}.
+\]
+The denominator is independent of the candidate label, so
+classification can be carried out as
+\[
+ h(\mathbf x)\in\underset{y}{\arg\max}\;
+ P(X=\mathbf x\mid Y=y)P(Y=y).
+\]
+For continuous features the same reasoning uses
+conditional densities in place of point probabilities.
+Naive Bayes is a standard generative example.
+
+Thus the two approaches can implement the same Bayes
+decision rule, but differ in \emph{what is learned}:
+the posterior directly, or a model of the features
+within each class together with the class frequencies.
+Neither category exhausts supervised learning; for
+example, the perceptron learns a separating rule without
+explicitly estimating either probability distribution.
+
 \subsection{Empirical Risk and Generalization}
 \label{subsec:erm-generalization}
 
