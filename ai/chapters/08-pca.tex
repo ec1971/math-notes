@@ -1,0 +1,83 @@
+\section{Principal Component Analysis}
+\label{sec:ai-pca}
+\source{MIT linear algebra lectures, discussion of linear transformations,
+diagonal matrices, and eigenvectors.}
+
+Principal component analysis (PCA) is a fundamental method
+for linear dimensionality reduction, although a linear projection
+need not be the most suitable representation for every data set.
+We begin by recalling the geometry of linear transformations.
+
+\subsection{Stretching and invariant directions}
+\label{subsec:ai-pca-stretching}
+
+A matrix $A\in\mathbb R^{2\times2}$ sends a vector
+$\mathbf x\in\mathbb R^2$ to $\mathbf y=A\mathbf x$.
+Consider first, for $\delta>0$,
+\[
+ A=\begin{pmatrix}1+\delta&0\\0&1\end{pmatrix},
+ \qquad
+ \mathbf x=\begin{pmatrix}x_1\\x_2\end{pmatrix}.
+\]
+Then
+\[
+ A\mathbf x
+ =\begin{pmatrix}(1+\delta)x_1\\x_2\end{pmatrix}.
+\]
+The horizontal coordinate is stretched by $1+\delta$,
+while the vertical coordinate remains unchanged. A vector
+on either coordinate axis retains its direction (or, more
+precisely, the line it spans). Most other vectors change
+their angle with the horizontal axis: for $x_1\ne0$ and
+$x_2\ne0$, the horizontal component grows while the vertical
+component stays fixed. This is a change of direction induced
+by anisotropic scaling, not a rigid rotation of the plane.
+
+For example, compare the image of $(1,1)^\top$ with that of
+$(1,0)^\top$:
+\[
+ A\begin{pmatrix}1\\1\end{pmatrix}
+ =\begin{pmatrix}1+\delta\\1\end{pmatrix},
+ \qquad
+ A\begin{pmatrix}1\\0\end{pmatrix}
+ =(1+\delta)\begin{pmatrix}1\\0\end{pmatrix}.
+\]
+Only the second example remains parallel to its original
+direction. When $\delta=0$, of course, every vector is
+unchanged.
+
+A second example stretches one coordinate and compresses
+the other:
+\[
+ A=\begin{pmatrix}1-\delta&0\\0&1+\delta\end{pmatrix},
+ \qquad 0<\delta<1.
+\]
+The first coordinate is compressed, the second is stretched.
+Again, a generic vector changes direction, while vectors
+along the coordinate axes are only rescaled:
+\[
+ A\mathbf e_1=(1-\delta)\mathbf e_1,\qquad
+ A\mathbf e_2=(1+\delta)\mathbf e_2,
+ \quad
+ \mathbf e_1=\begin{pmatrix}1\\0\end{pmatrix},
+ \quad
+ \mathbf e_2=\begin{pmatrix}0\\1\end{pmatrix}.
+\]
+
+More generally, if
+\[
+ A=\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix},
+\]
+then $A\mathbf e_i=\lambda_i\mathbf e_i$ for $i=1,2$.
+This is the defining relation for an eigenvector:
+\[
+ \boxed{A\mathbf v=\lambda\mathbf v
+ \qquad(\mathbf v\ne\mathbf0).}
+\]
+The image remains on the same line as $\mathbf v$.
+For positive $\lambda$ the direction is preserved; for
+negative $\lambda$ its orientation reverses, and for
+$\lambda=0$ the vector collapses to zero. The coordinate
+axes in these diagonal examples are eigendirections.
+The next question is how to find analogous distinguished
+directions when the matrix is not diagonal.
