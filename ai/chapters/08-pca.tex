@@ -83,44 +83,110 @@ The next question is how to find analogous distinguished
 directions when the matrix is not diagonal.
 
 
-\subsection{Eigenvectors in a rotated basis}
-Consider
+\subsection{Eigenvectors and changes of basis}
+\label{subsec:ai-pca-eigenbasis}
+
+The diagonal examples motivate a question about an arbitrary
+square matrix $A$: which nonzero vectors, if any, are merely
+scaled by $A$? Such a vector $\mathbf v$ satisfies
+$A\mathbf v=\lambda\mathbf v$ and is called an
+\emph{eigenvector}, with corresponding \emph{eigenvalue}
+$\lambda$. The nonzero condition excludes the trivial equation
+$A\mathbf0=\lambda\mathbf0$ for every $\lambda$.
+More precisely, the line spanned by $\mathbf v$ is invariant;
+a negative eigenvalue reverses orientation.
+
+There need not be enough real eigenvectors to form a basis.
+When there are, placing them in the columns of an invertible
+matrix $P$ gives
 \[
- A=\Phi\Lambda\Phi^\top,\qquad
+ AP=P\Lambda,\qquad A=P\Lambda P^{-1},
+\]
+where $\Lambda$ lists their eigenvalues. In general the
+eigenvectors need not be perpendicular, so $P^{-1}$ cannot
+be replaced by $P^\top$.
+
+A particularly transparent case occurs when the eigenvectors
+form an \emph{orthonormal} basis. If the columns of $\Phi$
+are $\mathbf v_1,\ldots,\mathbf v_n$, then
+\[
+ (\Phi^\top\Phi)_{ij}=\mathbf v_i^\top\mathbf v_j
+ =\begin{cases}1&i=j,\\0&i\ne j.\end{cases}
+\]
+Hence $\Phi^\top\Phi=I$ and, since $\Phi$ is square,
+$\Phi^{-1}=\Phi^\top$. Such a matrix is called
+\emph{orthogonal}. It preserves inner products, lengths,
+and angles; rotations are examples, but reflections are
+orthogonal as well. In two dimensions a rotation through
+$\theta$ has the form
+\[
+ R_\theta=\begin{pmatrix}
+ \cos\theta&-\sin\theta\\
+ \sin\theta&\cos\theta
+ \end{pmatrix},
+ \qquad R_\theta^{-1}=R_{-\theta}=R_\theta^\top.
+\]
+Thus taking the transpose reverses the rotation. The
+underlying reason is orthonormality of the columns, not
+a special computational trick for rotation matrices.
+
+\subsection{Stretching in a rotated basis}
+\label{subsec:ai-pca-rotated}
+
+Consider the matrix
+\[
  \Lambda=\begin{pmatrix}2&0\\0&1\end{pmatrix},
  \qquad
- \Phi=\frac1{\sqrt2}\begin{pmatrix}1&-1\\1&1\end{pmatrix}.
+ \Phi=\frac1{\sqrt2}\begin{pmatrix}1&-1\\1&1\end{pmatrix},
+ \qquad A=\Phi\Lambda\Phi^\top.
 \]
-The orthogonal matrix $\Phi$ rotates the standard basis
-counterclockwise by $45^\circ$, and direct multiplication gives
+Here $\Phi$ rotates by $45^\circ$, and
 \[
- A=\begin{pmatrix}3/2&1/2\\1/2&3/2\end{pmatrix}.
+ A=\begin{pmatrix}\frac32&\frac12\\[2pt]\frac12&\frac32\end{pmatrix}.
 \]
-The composition first changes coordinates by $\Phi^\top$,
-then scales by $\Lambda$, and finally returns to the original
-coordinates by $\Phi$. Thus its distinguished scaling
-directions are the rotated coordinate axes.
+Why introduce a rotation? The diagonal matrix $\Lambda$
+stretches along the standard coordinate axes; by changing
+to rotated coordinates first, we can arrange for the
+distinguished stretching directions to lie along the
+diagonals instead. Reading from right to left,
+$\Phi^\top$ expresses a vector in the rotated orthonormal
+basis, $\Lambda$ scales those coordinates, and $\Phi$
+returns to the original basis. This is \emph{not} a
+claim that every matrix can be represented this way.
 
-To find them algebraically, suppose $A\mathbf v=a\mathbf v$.
-As $\Phi^\top\Phi=I$, multiplying
-$\Phi\Lambda\Phi^\top\mathbf v=a\mathbf v$
-on the left by $\Phi^\top$ gives
+The eigenvectors can now be recovered rather than guessed.
+If $A\mathbf v=a\mathbf v$, then
 \[
- \Lambda(\Phi^\top\mathbf v)=a(\Phi^\top\mathbf v).
+ \Phi\Lambda\Phi^\top\mathbf v=a\mathbf v
+ \quad\Longrightarrow\quad
+ \Lambda(\Phi^\top\mathbf v)=a(\Phi^\top\mathbf v),
 \]
-Since $\Lambda\mathbf e_i=\lambda_i\mathbf e_i$, we may take
-$\Phi^\top\mathbf v_i=\mathbf e_i$, hence
+where we multiplied by $\Phi^\top$ and used
+$\Phi^\top\Phi=I$. Thus $\Phi^\top\mathbf v$ is an
+eigenvector of $\Lambda$. Taking
+$\Phi^\top\mathbf v_i=\mathbf e_i$ gives
 \[
- \boxed{\mathbf v_i=\Phi\mathbf e_i,\qquad a_i=\lambda_i.}
+ \mathbf v_i=\Phi\mathbf e_i,\qquad a_i=\lambda_i,
 \]
-Explicitly,
+because $\Lambda\mathbf e_i=\lambda_i\mathbf e_i$.
+Consequently,
 \[
  \mathbf v_1=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},
- \quad a_1=2,\qquad
+ \quad \lambda_1=2,\qquad
  \mathbf v_2=\frac1{\sqrt2}\begin{pmatrix}-1\\1\end{pmatrix},
- \quad a_2=1.
+ \quad \lambda_2=1.
 \]
-Thus the eigenvectors are the columns of $\Phi$, and the
-eigenvalues are the corresponding diagonal entries of
-$\Lambda$. The next question is why real symmetric matrices
-in general admit such an orthogonal diagonalization.
+The columns of $\Phi$ are precisely the two orthonormal
+eigenvectors. The first direction is stretched by a factor
+of $2$ and the second by a factor of $1$.
+
+\begin{remark}[Why the symmetric case matters]
+Any matrix of the form $\Phi\Lambda\Phi^\top$, with
+$\Phi$ orthogonal and $\Lambda$ real diagonal, is symmetric.
+The spectral theorem also gives the converse: every real
+symmetric matrix has an orthonormal basis of eigenvectors
+and therefore such a decomposition. This is the special
+setting relevant to PCA, because a covariance matrix is
+real symmetric. The theorem is recorded here as motivation;
+its proof is left for the systematic linear algebra study.
+\end{remark}
