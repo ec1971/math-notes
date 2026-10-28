@@ -1,0 +1,76 @@
+% !TeX root = ../main.tex
+\section{Naive Bayes}
+\label{sec:ai-naive-bayes}
+\source{Cornell CS 4780, Spring 2024,
+\emph{Bayes Classifier and Naive Bayes}.}
+
+\subsection{Estimating Class Probabilities by Counting}
+\label{subsec:ai-naive-bayes-counts}
+
+Let
+\[
+ D=\{(\mathbf x_i,y_i)\}_{i=1}^n
+\]
+be independent, identically distributed observations
+from an unknown joint distribution of $(X,Y)$.
+For the moment, assume that the features and labels
+take values in discrete sets, so probabilities of
+individual outcomes can be estimated by counting.
+Independence gives the likelihood of the observed
+sample under the true joint distribution:
+\[
+ P(D)=\prod_{i=1}^n P(X=\mathbf x_i,Y=y_i).
+\]
+As in the earlier coin-toss example, empirical
+probability is simply the number of matching
+observations divided by the total number of trials.
+In indicator notation,
+\[
+\begin{aligned}
+ \widehat P(Y=y)
+ &=\frac1n\sum_{i=1}^n\mathbf1_{\{y_i=y\}},\\
+ \widehat P(X=\mathbf x)
+ &=\frac1n\sum_{i=1}^n\mathbf1_{\{\mathbf x_i=\mathbf x\}},\\
+ \widehat P(X=\mathbf x,Y=y)
+ &=\frac1n\sum_{i=1}^n
+     \mathbf1_{\{\mathbf x_i=\mathbf x,\;y_i=y\}}.
+\end{aligned}
+\]
+An indicator contributes one exactly when its stated
+condition holds. These formulas generalize the
+estimate $\widehat P(H)=n_H/n$: the same frequency
+rule now counts classes, feature values, or their
+joint occurrences.
+
+To predict a label for an input $\mathbf x$ we want
+$P(Y=y\mid X=\mathbf x)$. Recall the definition
+of conditional probability:
+\[
+ P(Y=y\mid X=\mathbf x)
+ =\frac{P(X=\mathbf x,Y=y)}{P(X=\mathbf x)}
+ \qquad\bigl(P(X=\mathbf x)>0\bigr).
+\]
+Applying the \emph{same rule to the empirical
+distribution} gives
+\[
+\begin{aligned}
+ \widehat P(Y=y\mid X=\mathbf x)
+ &=\frac{\widehat P(X=\mathbf x,Y=y)}
+         {\widehat P(X=\mathbf x)}\\
+ &=\boxed{\frac{
+    \sum_{i=1}^n
+      \mathbf1_{\{\mathbf x_i=\mathbf x,\;y_i=y\}}}
+    {\sum_{i=1}^n
+      \mathbf1_{\{\mathbf x_i=\mathbf x\}}}}.
+\end{aligned}
+\]
+Here the denominator must be positive: at least one
+training example has features $\mathbf x$. In words,
+we restrict attention to examples matching
+$\mathbf x$, then find the fraction with label $y$.
+Both probabilities in the first ratio are
+\emph{estimated}, hence both carry hats. This
+direct counting approach becomes difficult when
+there are many possible feature combinations;
+we will next introduce a modeling assumption
+that makes estimation more manageable.
