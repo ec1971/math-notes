@@ -1,5 +1,5 @@
 % !TeX root = ../main.tex
-\section{Probability and Inference}
+\section{Probability and Statistical Inference}
 \label{sec:rules-of-probability}
 \source{Christopher M. Bishop and Hugh Bishop,
 \emph{Deep Learning: Foundations and Concepts}, Chapter 2,
@@ -8,7 +8,7 @@ discussion of the sum rule, product rule, and Bayes' theorem.}
 \subsection{Random Variables and Probability Notation}
 \label{subsec:probability-notation}
 
-\paragraph*{From outcomes to random variables.}
+We first distinguish the probability space, random variables, and their values.
 A probability space $(\Omega,\mathcal F,P)$ consists of possible
 outcomes $\omega\in\Omega$, a collection $\mathcal F$ of
 \emph{events} (subsets of $\Omega$), and a probability measure $P$
@@ -26,7 +26,6 @@ value, and
 is an event. The expression $P(X=x)$ abbreviates
 $P(\{\omega:X(\omega)=x\})$, which is a number.
 
-\paragraph*{Distributions and probability mass functions.}
 The \emph{distribution} (law) of $X$ assigns to each suitable set
 $A\subseteq\mathbb R$ the probability
 \[
@@ -58,7 +57,6 @@ The full PMF is
 \]
 \end{eg}
 
-\paragraph*{Two variables: joint and conditional distributions.}
 Let $X,Y$ be discrete random variables on the same probability
 space, taking values in $\mathcal X,\mathcal Y$. Write
 \[
@@ -100,78 +98,6 @@ zero for every individual $x$. For intervals,
 Likewise, summing a discrete joint PMF over $y$ is
 replaced by integrating a joint density over $y$.
 \end{remark}
-
-\subsection{Conditional Expectation and Total Expectation}
-\label{subsec:conditional-total-expectation}
-
-For discrete random variables $X,Y$ and an integrable
-function $g:\mathcal X\times\mathcal Y\to\mathbb R$,
-expectation with respect to their joint distribution is
-\[
-    \mathbb E[g(X,Y)]
-    =\sum_x\sum_y g(x,y)\,p_{X,Y}(x,y).
-\]
-Using the product rule
-$p_{X,Y}(x,y)=p_{Y\mid X}(y\mid x)p_X(x)$ and
-collecting terms that share the same input value gives
-\[
-\begin{aligned}
-\mathbb E[g(X,Y)]
- &=\sum_x\sum_y
-       g(x,y)p_{Y\mid X}(y\mid x)p_X(x)\\
- &=\sum_x p_X(x)
-       \underbrace{\left[
-       \sum_y g(x,y)p_{Y\mid X}(y\mid x)
-       \right]}_{\mathbb E[g(x,Y)\mid X=x]}.
-\end{aligned}
-\]
-The inner sum averages over the conditional distribution
-of $Y$ at a fixed input $x$; the outer sum averages those
-conditional expectations over the marginal distribution
-of $X$. Thus the \emph{law of total expectation} is
-\[
-\boxed{
-    \mathbb E[g(X,Y)]
-    =\mathbb E_X\bigl[\mathbb E[g(X,Y)\mid X]\bigr].
-}
-\]
-For general distributions, the same identity holds for
-integrable random variables using conditional expectations;
-the sums above are a discrete derivation, not a restriction
-of the result.
-
-\subsection{Covariance}
-\label{subsec:covariance}
-
-For random variables $X,Y$ with finite second moments,
-\[
- \operatorname{Cov}(X,Y)
- =\mathbb E[(X-\mathbb E[X])(Y-\mathbb E[Y])].
-\]
-In particular, $\operatorname{Var}(X)=\operatorname{Cov}(X,X)$.
-For a random vector $X\in\mathbb R^d$ with mean
-$\mu=\mathbb E[X]$, the \emph{covariance matrix} is
-\[
- \Sigma=\mathbb E[(X-\mu)(X-\mu)^{\mathsf T}],
- \qquad
- \Sigma_{ij}=\operatorname{Cov}(X_i,X_j).
-\]
-The outer product collects the pairwise products of centered
-coordinates; taking expectations gives their covariances.
-
-\begin{remark}[Covariance of linear combinations]
-For fixed $a,b\in\mathbb R^d$, bilinearity of covariance gives
-\[
- \operatorname{Cov}(a^{\mathsf T}X,b^{\mathsf T}X)
- =a^{\mathsf T}\Sigma b.
-\]
-In particular,
-$\operatorname{Var}(a^{\mathsf T}X)=a^{\mathsf T}\Sigma a\geq0$.
-Thus the covariance matrix encodes the variance in every
-linear direction, not merely the variances of individual
-coordinates.
-\end{remark}
-
 
 \subsection{Sum Rule (Marginalization)}
 
@@ -247,10 +173,9 @@ the unobserved input $X_2$ in Bishop's sine example
 (Section~\ref{sec:uncertainty}): describing $Y$ from $X_1$
 alone requires accounting for possible values of $X_2$.
 For continuous variables, marginalization uses an integral
-in place of a sum. Conditional versions of the rule will be
-useful when conditional probability is introduced.
+in place of a sum. Conditional versions use the same marginalization within a
+conditional distribution.
 \end{remark}
-
 
 \hypertarget{roadmap-9561f59}{}
 \subsection{Product Rule and Bayes' Theorem}
@@ -347,13 +272,82 @@ not adding up a random variable. Conditioning events used
 in the quotients must have positive probability.
 \end{remark}
 
+\subsection{Conditional Expectation and Total Expectation}
+\label{subsec:conditional-total-expectation}
+
+For discrete random variables $X,Y$ and an integrable
+function $g:\mathcal X\times\mathcal Y\to\mathbb R$,
+expectation with respect to their joint distribution is
+\[
+    \mathbb E[g(X,Y)]
+    =\sum_x\sum_y g(x,y)\,p_{X,Y}(x,y).
+\]
+Using the product rule
+$p_{X,Y}(x,y)=p_{Y\mid X}(y\mid x)p_X(x)$ and
+collecting terms that share the same input value gives
+\[
+\begin{aligned}
+\mathbb E[g(X,Y)]
+ &=\sum_x\sum_y
+       g(x,y)p_{Y\mid X}(y\mid x)p_X(x)\\
+ &=\sum_x p_X(x)
+       \underbrace{\left[
+       \sum_y g(x,y)p_{Y\mid X}(y\mid x)
+       \right]}_{\mathbb E[g(x,Y)\mid X=x]}.
+\end{aligned}
+\]
+The inner sum averages over the conditional distribution
+of $Y$ at a fixed input $x$; the outer sum averages those
+conditional expectations over the marginal distribution
+of $X$. Thus the \emph{law of total expectation} is
+\[
+\boxed{
+    \mathbb E[g(X,Y)]
+    =\mathbb E_X\bigl[\mathbb E[g(X,Y)\mid X]\bigr].
+}
+\]
+For general distributions, the same identity holds for
+integrable random variables using conditional expectations;
+the sums above are a discrete derivation, not a restriction
+of the result.
+
+\subsection{Covariance}
+\label{subsec:covariance}
+
+For random variables $X,Y$ with finite second moments,
+\[
+ \operatorname{Cov}(X,Y)
+ =\mathbb E[(X-\mathbb E[X])(Y-\mathbb E[Y])].
+\]
+In particular, $\operatorname{Var}(X)=\operatorname{Cov}(X,X)$.
+For a random vector $X\in\mathbb R^d$ with mean
+$\mu=\mathbb E[X]$, the \emph{covariance matrix} is
+\[
+ \Sigma=\mathbb E[(X-\mu)(X-\mu)^{\mathsf T}],
+ \qquad
+ \Sigma_{ij}=\operatorname{Cov}(X_i,X_j).
+\]
+The outer product collects the pairwise products of centered
+coordinates; taking expectations gives their covariances.
+
+\begin{remark}[Covariance of linear combinations]
+For fixed $a,b\in\mathbb R^d$, bilinearity of covariance gives
+\[
+ \operatorname{Cov}(a^{\mathsf T}X,b^{\mathsf T}X)
+ =a^{\mathsf T}\Sigma b.
+\]
+In particular,
+$\operatorname{Var}(a^{\mathsf T}X)=a^{\mathsf T}\Sigma a\geq0$.
+Thus the covariance matrix encodes the variance in every
+linear direction, not merely the variances of individual
+coordinates.
+\end{remark}
 
 \subsection{Conditional Independence of Events}
 \label{subsec:conditional-independence-events}
 \source{Kevin P. Murphy, \emph{Probabilistic Machine Learning:
 An Introduction}, Section 2.1.3.6, p.~35.}
 
-\paragraph*{Motivation.}
 Two events may be dependent because they share a common
 cause. For example, two sidewalks may both be wet because
 of rain. Once we know whether it rained, observing one
@@ -373,7 +367,6 @@ This is the ordinary independence factorization, but
 with all probabilities conditioned on $C$.
 \end{defi}
 
-\paragraph*{Derivation and interpretation.}
 Assume additionally $P(B\cap C)>0$. Starting from the
 definition of conditional probability, divide both
 numerator and denominator by $P(C)$:
@@ -411,8 +404,7 @@ The original factorization remains meaningful when
 $P(B\cap C)=0$, but the ratio $P(A\mid B\cap C)$
 is then undefined.
 
-
-\subsection{Estimating Probabilities from Data}
+\subsection{Empirical Distributions and Frequency Estimates}
 \label{subsec:estimating-probabilities-data}
 \source{Cornell CS 4780, Spring 2023, Lecture 4,
 \emph{Estimating Probabilities from Data}.}
@@ -470,7 +462,8 @@ $A=\{H\}$. We will use this construction again in
 
 Why does the observed frequency give a natural estimate?
 
-\paragraph*{Maximum likelihood: initial idea.}
+\subsection{Maximum Likelihood Estimation}
+\label{subsec:maximum-likelihood-estimation}
 First choose a model for the data, here independent
 Bernoulli trials with an unknown probability
 $p=P(H)$. Then choose the parameter that makes the
@@ -478,7 +471,7 @@ observed sample most likely under that model. This
 procedure is called \emph{maximum likelihood estimation}
 (MLE).
 
-\paragraph*{Likelihood of the coin-toss data.}
+\subsubsection{The Bernoulli Likelihood}
 Let $\theta=P(H)$, where $0\le\theta\le1$, and assume
 the ten tosses are independent with the same parameter
 $\theta$. The number of heads $N_H$ then has the
@@ -513,7 +506,7 @@ $P(D;\theta)$ or $P(D\mid\theta)$ for this likelihood
 is common, but neither is a posterior probability
 distribution over $\theta$.
 
-\paragraph*{Why take logarithms?}
+\subsubsection{Maximizing the Likelihood}
 Because $\log$ is strictly increasing, it preserves the
 maximizers of any positive function. For
 $0<\theta<1$, we may therefore maximize the
@@ -541,7 +534,7 @@ maximum must lie in the interior. The cases with only
 heads or only tails instead require checking the
 boundary.
 
-\paragraph*{Completing the maximization.}
+We can now find the maximizing parameter and check that it is a global maximum.
 Let $f(\theta)=n_H\log\theta+n_T\log(1-\theta)$ for
 $0<\theta<1$. By the chain rule,
 \[
@@ -579,8 +572,8 @@ sample the maximum is instead at $\theta=1$, and for
 an all-tails sample at $\theta=0$. The empirical
 proportion remains the MLE in both boundary cases.
 
-
-\paragraph*{Smoothing: tempering estimates from small samples.}
+\subsection{Smoothing and Prior Information}
+\label{subsec:probability-smoothing}
 The MLE uses only the observed frequency. With very few
 observations this can give an extreme estimate: if five
 tosses are all heads, it reports $\widehat\theta_{\rm MLE}=1$,
@@ -613,12 +606,11 @@ substantial. This trades some dependence on the data
 for a chosen prior assumption, which is useful only
 insofar as that assumption is reasonable.
 
-This is an intuitive introduction to incorporating
-prior knowledge. A formal probabilistic account via
-Bayesian inference can be developed separately.
+This introduces prior knowledge through an adjustment to the counts.
+The Bayesian formulation below makes the underlying assumption explicit.
 
-
-\paragraph*{Frequentist and Bayesian views of an unknown parameter.}
+\subsection{Bayesian Inference}
+\label{subsec:bayesian-inference}
 The likelihood $P(D\mid\theta)$ asks: \emph{if the
 coin's bias were $\theta$, how plausible would the
 observed data be?} In maximum likelihood estimation
@@ -666,12 +658,10 @@ whereas in Bayesian inference uncertainty about it is
 modeled probabilistically. There is no mathematical
 prohibition against defining a random variable for a
 parameter; the frameworks differ in their
-interpretation and use of probability. We will study
-specific choices of prior and their consequences
-separately.
+interpretation and use of probability. The Beta-prior calculation
+below illustrates how a specific prior changes the resulting estimate.
 
-
-\paragraph*{Key Bayesian quantities.}
+The three quantities have distinct roles:
 \[
 \begin{array}{c|l}
 \text{Quantity}&\text{Interpretation}\\ \hline
@@ -681,8 +671,7 @@ p_{\Theta\mid D}(\theta\mid D)&\text{Posterior: updated uncertainty after data}
 \end{array}
 \]
 
-
-\paragraph*{Why the denominator is constant: a two-coin example.}
+\begin{eg}[A common normalizing constant for two candidate coins]
 Suppose the unknown coin is equally likely to be fair
 ($\Theta=0.5$) or biased toward heads ($\Theta=0.8$).
 After observing the ordered data $D=(H,H)$, independence
@@ -721,7 +710,10 @@ the continuous coin-bias model below, this example
 uses a discrete prior, so its prior and posterior
 are probabilities rather than densities.
 
-\paragraph*{A Beta prior for the coin bias.}
+\end{eg}
+
+\subsection{Beta Priors and Posterior Updating}
+\label{subsec:beta-posterior-updating}
 For a bias that may take any value in $[0,1]$, a
 natural family of prior densities is the
 \emph{Beta family}. For $\alpha,\beta>0$,
@@ -760,12 +752,12 @@ p_{\Theta\mid D}(\theta\mid D)
 \]
 We omit both the binomial coefficient and
 $B(\alpha,\beta)^{-1}$ because they do not depend
-on $\theta$. The proportionality says that the
-posterior has this shape; its normalization can be
-addressed when we continue studying the Beta prior.
+on $\theta$. The proportionality determines the posterior shape. Its
+normalizing constant is not needed for MAP estimation;
+the posterior distribution will also be used for prediction.
 
-
-\paragraph*{MAP estimation and the smoothing formula.}
+\subsection{Maximum a Posteriori Estimation}
+\label{subsec:map-estimation}
 Rather than using the whole posterior distribution,
 we may select its maximizing value, called the
 \emph{maximum a posteriori} (MAP) estimate:
@@ -806,7 +798,7 @@ occurred. If an adjusted count is zero or negative,
 the interior-maximizer argument does not apply and
 boundary behavior must be considered separately.
 
-\paragraph*{Interpreting MAP estimation.}
+The same optimization can be expressed in terms of the log-likelihood and log-prior.
 Since the logarithm is strictly increasing, Bayes'
 rule gives the optimization form
 \[
@@ -847,7 +839,8 @@ large observed counts. With small samples, however,
 a well-chosen prior can help while a badly chosen
 prior can substantially distort the estimate.
 
-\paragraph*{Posterior prediction: using the entire distribution.}
+\subsection{Posterior Prediction}
+\label{subsec:posterior-prediction}
 \emph{Do we actually need to estimate a single value
 of $\theta$ in order to make predictions?} The Bayesian
 answer is no: we can use the entire posterior

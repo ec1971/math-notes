@@ -1,12 +1,20 @@
 # AI and machine learning notes: content map and organization audit
 
-Draft for Jingchao Liu · 28 October 2026
+Pre-reorganization audit for Jingchao Liu · 28 October 2026
+
+**Status:** the organizational proposal has now been applied to the chapter
+sources. This document preserves the earlier inventory and duplication review;
+the current chapter map is in [README.md](README.md), and the rebuilt PDF
+contains the revised section hierarchy. The rewrite also preserves the newer
+Chapter 9 discussion of sparse exact matches, binary feature combinations,
+and continuous inputs, which was added after this audit snapshot.
 
 Snapshot: `06468f8829099436146838e3c033119815324ee7`. The working tree was
 clean when this review began. The compiled document's source of truth is
 [main.tex](main.tex), which includes **nine chapters and 42 numbered
 subsections**. Section numbers below follow that inclusion order. Source
-links refer to the current files; line anchors describe this snapshot.
+links with line anchors point to the pinned snapshot, so later moves do not
+change the passages they identify.
 
 This is an inventory and an editorial assessment of the written material.
 “Developed” means that the explanation or argument is present, not that it
@@ -62,7 +70,7 @@ rule should be evaluated.
 
 #### 1.1 The Supervised Learning Setup
 
-[Source, line 5](chapters/01-supervised-learning.tex#L5)
+[Source, line 5](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/01-supervised-learning.tex#L5)
 
 - Defines the indexed examples, input space, output space, and the full
   observation as an input–label pair; records covariate/response terminology.
@@ -87,7 +95,7 @@ be a distinct subsection if the hierarchy is revised.
 
 #### 1.2 Training, Prediction, and Generalization
 
-[Source, line 171](chapters/01-supervised-learning.tex#L171)
+[Source, line 171](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/01-supervised-learning.tex#L171)
 
 - Separates the algorithm that maps a training sample to a hypothesis from
   the hypothesis that maps a new input to a prediction.
@@ -100,7 +108,7 @@ arguments occur later.
 
 #### 1.3 Hypothesis Classes
 
-[Source, line 222](chapters/01-supervised-learning.tex#L222)
+[Source, line 222](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/01-supervised-learning.tex#L222)
 
 - Defines a hypothesis class as candidate functions, distinct from the
   algorithm selecting a function and from the domain/codomain alone.
@@ -116,7 +124,7 @@ choice, and fitting the parameters of one hypothesis are different decisions.
 
 #### 1.4 Training, Validation, and Test Splits
 
-[Source, line 308](chapters/01-supervised-learning.tex#L308)
+[Source, line 308](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/01-supervised-learning.tex#L308)
 
 - Introduces sample-average loss and population expected loss, with forward
   references to Chapter 3.
@@ -149,7 +157,7 @@ parameter estimation and Bayesian inference through one sustained coin example.
 
 #### 2.1 Random Variables and Probability Notation
 
-[Source, line 8](chapters/02-probability-and-inference.tex#L8)
+[Source, line 8](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/02-probability-and-inference.tex#L8)
 
 - Probability space, random variable as a measurable function, realized value,
   event, and probability of the event.
@@ -166,7 +174,7 @@ parameter estimation and Bayesian inference through one sustained coin example.
 
 #### 2.2 Conditional Expectation and Total Expectation
 
-[Source, line 104](chapters/02-probability-and-inference.tex#L104)
+[Source, line 104](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/02-probability-and-inference.tex#L104)
 
 - Expands an expectation under the joint PMF.
 - Uses factorization into a conditional PMF and a marginal PMF to derive the
@@ -179,7 +187,7 @@ so this is a presentation dependency rather than an absent definition.
 
 #### 2.3 Covariance
 
-[Source, line 143](chapters/02-probability-and-inference.tex#L143)
+[Source, line 143](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/02-probability-and-inference.tex#L143)
 
 - Defines population covariance, variance, and the covariance matrix.
 - Explains the centered outer product and its entries.
@@ -192,7 +200,7 @@ treated as identical material.
 
 #### 2.4 Sum Rule (Marginalization)
 
-[Source, line 176](chapters/02-probability-and-inference.tex#L176)
+[Source, line 176](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/02-probability-and-inference.tex#L176)
 
 - Derives empirical marginal frequencies from a table of joint counts.
 - Separates an exact counting identity from estimating unknown population
@@ -205,7 +213,7 @@ treated as identical material.
 
 #### 2.5 Product Rule and Bayes' Theorem
 
-[Source, line 256](chapters/02-probability-and-inference.tex#L256)
+[Source, line 256](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/02-probability-and-inference.tex#L256)
 
 - Derives the product rule from conditional probability and obtains Bayes' rule.
 - Deals explicitly with zero-prior cases and the positive-probability
@@ -222,7 +230,7 @@ coin parameters in 2.7 and used for generative classification in 3.5.
 
 #### 2.6 Conditional Independence of Events
 
-[Source, line 351](chapters/02-probability-and-inference.tex#L351)
+[Source, line 351](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/02-probability-and-inference.tex#L351)
 
 - Motivates conditioning through wet sidewalks and rain, with an explicit
   caveat about remaining causes.
@@ -236,7 +244,7 @@ independence assumption needed for Naive Bayes has not yet been developed.
 
 #### 2.7 Estimating Probabilities from Data
 
-[Source, line 415](chapters/02-probability-and-inference.tex#L415)
+[Source, line 415](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/02-probability-and-inference.tex#L415)
 
 This one numbered subsection is effectively a small chapter. Its internal
 outline is:
@@ -291,7 +299,7 @@ a rule from an unknown distribution.
 
 #### 3.1 Probability Setup
 
-[Source, line 11](chapters/03-decision-theory.tex#L11)
+[Source, line 11](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/03-decision-theory.tex#L11)
 
 - Introduces input/output random variables, realized pairs, a two-feature
   color-label example, and the fixed joint law.
@@ -304,7 +312,7 @@ notation could be recalled much more briefly.
 
 #### 3.2 Loss Functions and Population Risk
 
-[Source, line 52](chapters/03-decision-theory.tex#L52)
+[Source, line 52](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/03-decision-theory.tex#L52)
 
 - Defines loss with prediction-first/truth-second argument order.
 - Distinguishes random loss on a fresh observation from deterministic population
@@ -317,7 +325,7 @@ notation could be recalled much more briefly.
 
 #### 3.3 Optimal Prediction under Squared Loss
 
-[Source, line 132](chapters/03-decision-theory.tex#L132)
+[Source, line 132](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/03-decision-theory.tex#L132)
 
 - Writes EPE under the joint distribution, then reorganizes it by conditioning
   on the input.
@@ -341,7 +349,7 @@ fixing the prediction rule; it should not be lost in a shorter rewrite.
 
 #### 3.4 Bayes Optimal Classification
 
-[Source, line 442](chapters/03-decision-theory.tex#L442)
+[Source, line 442](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/03-decision-theory.tex#L442)
 
 - Defines the posterior-probability maximizing classifier for finite labels.
 - Uses spam probabilities 0.8/0.2 to distinguish a maximum probability from
@@ -352,7 +360,7 @@ fixing the prediction rule; it should not be lost in a shorter rewrite.
 
 #### 3.5 Generative and Discriminative Classification
 
-[Source, line 492](chapters/03-decision-theory.tex#L492)
+[Source, line 492](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/03-decision-theory.tex#L492)
 
 - Bridges known-distribution optimality to estimating distributions from data.
 - Contrasts directly modeling the label posterior with modeling class priors
@@ -367,7 +375,7 @@ logistic regression or of the Naive Bayes independence assumption.
 
 #### 3.6 Empirical Risk and Generalization
 
-[Source, line 539](chapters/03-decision-theory.tex#L539)
+[Source, line 539](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/03-decision-theory.tex#L539)
 
 - Defines empirical risk and gives its classification/squared/absolute forms.
 - Distinguishes randomness of an empirical average from randomness of the
@@ -384,7 +392,7 @@ training performance need not generalize.
 
 #### 3.7 Uncertainty in Prediction
 
-[Source, line 648](chapters/03-decision-theory.tex#L648)
+[Source, line 648](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/03-decision-theory.tex#L648)
 
 - Defines epistemic and aleatoric uncertainty.
 - Uses rare-condition lesion classification and a known fair coin to separate
@@ -407,7 +415,7 @@ affine rule, first in scalar coordinates and then in matrix form.
 
 #### 4.1 Simple Linear Regression
 
-[Source, line 5](chapters/04-linear-regression.tex#L5)
+[Source, line 5](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/04-linear-regression.tex#L5)
 
 - Defines slope, intercept, residual, and the sample MSE for height/weight data.
 - Defines sample means, with a numerical example, and distinguishes them from
@@ -415,7 +423,7 @@ affine rule, first in scalar coordinates and then in matrix form.
 
 #### 4.2 Deriving the Least-Squares Line
 
-[Source, line 50](chapters/04-linear-regression.tex#L50)
+[Source, line 50](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/04-linear-regression.tex#L50)
 
 - A boxed derivation differentiates both parameters, interprets the two residual
   balancing conditions, obtains the scalar normal equations, eliminates the
@@ -427,7 +435,7 @@ affine rule, first in scalar coordinates and then in matrix form.
 
 #### 4.3 Geometric Meaning of the Normal Equations
 
-[Source, line 170](chapters/04-linear-regression.tex#L170)
+[Source, line 170](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/04-linear-regression.tex#L170)
 
 - Places prediction and residual vectors in observation space, with prediction
   subspace spanned by the constant and input columns.
@@ -441,7 +449,7 @@ they are complementary explanations of the same optimum.
 
 #### 4.4 The Optimal Intercept for a Fixed Slope
 
-[Source, line 252](chapters/04-linear-regression.tex#L252)
+[Source, line 252](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/04-linear-regression.tex#L252)
 
 - Optimizes only the intercept while leaving the slope arbitrary.
 - Uses the second derivative to establish the unique intercept minimum.
@@ -455,7 +463,7 @@ not a second formula that needs to be discovered independently.
 
 #### 4.5 Numerical Verification
 
-[Source, line 333](chapters/04-linear-regression.tex#L333)
+[Source, line 333](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/04-linear-regression.tex#L333)
 
 - Works the three height/weight observations through sums and normal equations.
 - Obtains slope 35/13 and intercept −510/13.
@@ -465,7 +473,7 @@ not a second formula that needs to be discovered independently.
 
 #### 4.6 Multiple Linear Regression: Model and Least Squares
 
-[Source, line 397](chapters/04-linear-regression.tex#L397)
+[Source, line 397](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/04-linear-regression.tex#L397)
 
 This subsection contains several distinct layers:
 
@@ -505,7 +513,7 @@ algorithm and its convergence analysis.
 
 #### 5.1 Hyperplanes
 
-[Source, line 10](chapters/05-linear-classification.tex#L10)
+[Source, line 10](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/05-linear-classification.tex#L10)
 
 - Defines hyperplanes, derives the affine equation from a point and normal,
   and explains offset and rescaling.
@@ -518,7 +526,7 @@ algorithm and its convergence analysis.
 
 #### 5.2 Linear Regression Used for Classification
 
-[Source, line 126](chapters/05-linear-classification.tex#L126)
+[Source, line 126](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/05-linear-classification.tex#L126)
 
 - Encodes two classes by 0 and 1, fits an unrestricted real-valued score, and
   thresholds at 0.5; the score is not constrained to be a probability.
@@ -533,7 +541,7 @@ not simply another copy of a fitted regression surface.
 
 #### 5.3 Distances to Hyperplanes
 
-[Source, line 256](chapters/05-linear-classification.tex#L256)
+[Source, line 256](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/05-linear-classification.tex#L256)
 
 - Derives the perpendicular-distance formula by Cauchy–Schwarz and constructs
   the point where equality is attained.
@@ -546,7 +554,7 @@ not simply another copy of a fitted regression surface.
 
 #### 5.4 Linear Separability and the Perceptron
 
-[Source, line 360](chapters/05-linear-classification.tex#L360)
+[Source, line 360](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/05-linear-classification.tex#L360)
 
 This subsection contains the following sequence:
 
@@ -593,7 +601,7 @@ nearest observation and having a useful, genuinely local observation.
 
 #### 6.1 The Prediction Rule
 
-[Source, line 8](chapters/06-nearest-neighbors.tex#L8)
+[Source, line 8](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/06-nearest-neighbors.tex#L8)
 
 - Local-similarity premise and a three-neighbor voting example with a diagram.
 - Defines neighbor indices, ordering by distance, mode/vote-count prediction,
@@ -602,7 +610,7 @@ nearest observation and having a useful, genuinely local observation.
 
 #### 6.2 Choosing a Distance Metric
 
-[Source, line 94](chapters/06-nearest-neighbors.tex#L94)
+[Source, line 94](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/06-nearest-neighbors.tex#L94)
 
 - Explains why the metric must reflect label-relevant similarity.
 - Defines Minkowski distances and Manhattan, Euclidean, and Chebyshev cases.
@@ -611,7 +619,7 @@ nearest observation and having a useful, genuinely local observation.
 
 #### 6.3 The Asymptotic Error of 1-NN
 
-[Source, line 155](chapters/06-nearest-neighbors.tex#L155)
+[Source, line 155](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/06-nearest-neighbors.tex#L155)
 
 - States i.i.d., support, continuity, and input-only neighbor-selection assumptions.
 - Uses shrinking empty-ball probabilities to show that nearest-input distance
@@ -627,7 +635,7 @@ fixed-k nearest neighbors achieve Bayes error.
 
 #### 6.4 The Curse of Dimensionality
 
-[Source, line 248](chapters/06-nearest-neighbors.tex#L248)
+[Source, line 248](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/06-nearest-neighbors.tex#L248)
 
 - Distinguishes nearest-point ranking from small distance and introduces the
   kth-neighbor radius and locally similar conditional label probabilities.
@@ -644,7 +652,7 @@ fixed-k nearest neighbors achieve Bayes error.
 
 #### 6.5 Intrinsic Dimension and Local Structure
 
-[Source, line 447](chapters/06-nearest-neighbors.tex#L447)
+[Source, line 447](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/06-nearest-neighbors.tex#L447)
 
 - Defines ambient and intrinsic dimensions.
 - Uses a plane, sphere, and formal manifold definition to distinguish flat
@@ -658,7 +666,7 @@ fixed-k nearest neighbors achieve Bayes error.
 
 #### 6.6 Prediction Cost
 
-[Source, line 517](chapters/06-nearest-neighbors.tex#L517)
+[Source, line 517](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/06-nearest-neighbors.tex#L517)
 
 - Stores training examples and computes all distances at `O(nd)` cost per query,
   before neighbor selection and voting.
@@ -675,7 +683,7 @@ updates improve a common objective.
 
 #### 7.1 k-means clustering
 
-[Source, line 16](chapters/07-clustering.tex#L16)
+[Source, line 16](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/07-clustering.tex#L16)
 
 - Introduces unlabeled observations and the dependence of “useful structure”
   on the chosen geometry; a partition need not represent meaningful natural groups.
@@ -695,7 +703,7 @@ It could become a clearly titled supporting derivation without being discarded.
 
 #### 7.2 Why Lloyd's updates do not increase the objective
 
-[Source, line 220](chapters/07-clustering.tex#L220)
+[Source, line 220](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/07-clustering.tex#L220)
 
 - Introduces a joint objective in assignments and arbitrary centers.
 - Shows nearest-center reassignment cannot increase any point's contribution.
@@ -719,7 +727,7 @@ will support PCA, rather than derive PCA itself.
 
 #### 8.1 Stretching and invariant directions
 
-[Source, line 11](chapters/08-pca.tex#L11)
+[Source, line 11](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/08-pca.tex#L11)
 
 - Studies diagonal stretching/compression matrices, their action on vectors,
   and why anisotropic scaling changes generic directions without being a rigid rotation.
@@ -728,7 +736,7 @@ will support PCA, rather than derive PCA itself.
 
 #### 8.2 Eigenvectors and changes of basis
 
-[Source, line 86](chapters/08-pca.tex#L86)
+[Source, line 86](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/08-pca.tex#L86)
 
 - Restates the eigenvector relation in the general square-matrix setting.
 - Distinguishes a general eigenbasis from an orthonormal eigenbasis and records
@@ -738,7 +746,7 @@ will support PCA, rather than derive PCA itself.
 
 #### 8.3 Stretching in a rotated basis
 
-[Source, line 133](chapters/08-pca.tex#L133)
+[Source, line 133](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/08-pca.tex#L133)
 
 - Computes a 45-degree rotation of `diag(2,1)` to a symmetric non-diagonal matrix.
 - Explains the three operations: change coordinates, stretch, return.
@@ -748,7 +756,7 @@ will support PCA, rather than derive PCA itself.
 
 #### 8.4 Variance and covariance
 
-[Source, line 195](chapters/08-pca.tex#L195)
+[Source, line 195](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/08-pca.tex#L195)
 
 - Defines empirical means and variances with normalization `1/m`.
 - Defines empirical covariance and explains why marginal variances alone do
@@ -758,7 +766,7 @@ will support PCA, rather than derive PCA itself.
 
 #### 8.5 Gaussian motivation
 
-[Source, line 236](chapters/08-pca.tex#L236)
+[Source, line 236](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/08-pca.tex#L236)
 
 - Records the univariate Gaussian density and the mean/covariance description
   of its multivariate analogue.
@@ -778,7 +786,7 @@ connection. The earlier population identity `Var(aᵀX)=aᵀΣa` is available in
 
 #### 9.1 Estimating Class Probabilities by Counting
 
-[Source, line 7](chapters/09-naive-bayes.tex#L7)
+[Source, line 7](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/09-naive-bayes.tex#L7)
 
 - Assumes i.i.d. discrete input–label observations and factors their joint
   sample likelihood across observations.
@@ -802,21 +810,21 @@ application or short recap. It does not mean deleting all appearances of an idea
 
 | Topic and locations | Assessment | Suggested treatment |
 | --- | --- | --- |
-| **Risk definitions:** [1.4](chapters/01-supervised-learning.tex#L308), its [test-loss discussion](chapters/01-supervised-learning.tex#L417), [3.2](chapters/03-decision-theory.tex#L52), [3.6](chapters/03-decision-theory.tex#L539) | Strong consolidation candidate. The expected-risk and sample-average formulas are introduced more than once, including within 1.4 itself. | Keep formal definitions together in the decision/learning objective treatment. Let evaluation refer to them, retaining its independent-test justification and leakage examples. |
-| **Input/output and joint-law setup:** [1.1](chapters/01-supervised-learning.tex#L5), [2.1](chapters/02-probability-and-inference.tex#L8), [3.1](chapters/03-decision-theory.tex#L11) | Partial duplication. The learning context, probability notation, and known-law benchmark differ, but the definitions restart. | Give each a distinct role: learning problem, probability foundation, then a short known-distribution decision setup. Preserve the general measure formulation somewhere. |
-| **Bayes normalization:** [2.5](chapters/02-probability-and-inference.tex#L286), [2.7 prior/posterior discussion](chapters/02-probability-and-inference.tex#L621), [two coins](chapters/02-probability-and-inference.tex#L685), [3.5](chapters/03-decision-theory.tex#L492) | Repeated mechanism with worthwhile applications. | Explain normalization fully once. Retain the machine example and parameter-inference example as distinct applications; shorten repeated explanations of why the denominator is constant. |
-| **Empirical counting:** [2.4](chapters/02-probability-and-inference.tex#L176), [2.7](chapters/02-probability-and-inference.tex#L415), [9.1](chapters/09-naive-bayes.tex#L7) | Related, not interchangeable. One is a table identity; one constructs the empirical law/MLE; one applies conditional counting to classification. | Keep the empirical-law definition in one place. In Naive Bayes, retain the conditional-count ratio and sparsity motivation, with a short reference instead of retelling the coin example. |
-| **Hyperplane distance:** [5.1 intuition](chapters/05-linear-classification.tex#L111), [5.3](chapters/05-linear-classification.tex#L256) | Local consolidation candidate. Both explain invariance under movement parallel to the boundary. | Bring intuition and formal distance proof together. Retain both the dimensional-extension example and the explicit closest-point construction. |
-| **Linear versus k-NN prediction cost:** [5.4 cost remark](chapters/05-linear-classification.tex#L587), [6.6](chapters/06-nearest-neighbors.tex#L517) | The same asymptotic comparison is repeated almost directly. | Give each method its own cost once and make one brief cross-reference for the comparison. Keep the distinction between statistical locality and computation. |
-| **Intercept formula:** [4.2](chapters/04-linear-regression.tex#L50), [4.4](chapters/04-linear-regression.tex#L252) | Formula repeated, interpretation extended. | Integrate fixed-slope minimization and the rotating-line explanation into the scalar derivation, or explicitly label 4.4 as its geometric consequence. |
-| **Matrix normal equations:** [4.3 preview](chapters/04-linear-regression.tex#L240), [4.6](chapters/04-linear-regression.tex#L474) | Preview followed by full treatment, not competing derivations. | Keep a short forward pointer in the scalar geometry section; let the full derivation live with matrix least squares. |
-| **Fitted graph geometry:** [4.6](chapters/04-linear-regression.tex#L546), [5.2](chapters/05-linear-classification.tex#L142) | Shared setup with different conclusions. | Retain the model graph in regression and the threshold slice/boundary in classification. Reduce the repeated introduction of the same affine plane. |
-| **Bias augmentation:** [4.6](chapters/04-linear-regression.tex#L419), [5.4](chapters/05-linear-classification.tex#L451) | Shared algebra; the slice geometry is a genuine addition. | Recall the algebra briefly in classification, then keep the geometric example. Note that regression uses a leading 1 and classification a trailing 1; both are valid conventions. |
-| **Covariance and means:** [2.3](chapters/02-probability-and-inference.tex#L143), [4.1–4.2](chapters/04-linear-regression.tex#L25), [8.4](chapters/08-pca.tex#L195) | Population versus empirical quantities, with different applications. | Share the foundation and label the empirical/population distinction. Preserve the regression coefficient interpretation and point-cloud/correlation explanation. |
-| **Eigenvectors:** [8.1](chapters/08-pca.tex#L65), [8.2](chapters/08-pca.tex#L86) | Short local redefinition after motivation. | Let the diagonal examples motivate a single general definition, then move directly to eigenbases and orthogonality. |
-| **Good training fit versus generalization:** [1.2](chapters/01-supervised-learning.tex#L203), [1.4](chapters/01-supervised-learning.tex#L350), [3.6](chapters/03-decision-theory.tex#L617) | Useful recurrence, with some repeated warnings. | Keep the introductory warning, practical validation example, and formal memorization counterexample. Avoid adding a fresh general explanation after each. |
-| **A mean minimizes squared deviations:** [3.3](chapters/03-decision-theory.tex#L308), [4.4](chapters/04-linear-regression.tex#L252), [7.2](chapters/07-clustering.tex#L250) | A shared mathematical mechanism, not disposable duplication. | Cross-link population prediction, fixed-slope fitting, and cluster centering; keep their specialized hypotheses and conclusions. |
-| **Maximum/minimum versus argmax/argmin:** [3.4](chapters/03-decision-theory.tex#L459), [3.6](chapters/03-decision-theory.tex#L595), MLE/MAP in 2.7 | Repeated notation lesson in different optimization domains. | One general notation remark can carry the distinction, with concise local reminders. Preserve the examples of a label, a scalar parameter, and a whole function being optimized. |
+| **Risk definitions:** [1.4](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/01-supervised-learning.tex#L308), its [test-loss discussion](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/01-supervised-learning.tex#L417), [3.2](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/03-decision-theory.tex#L52), [3.6](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/03-decision-theory.tex#L539) | Strong consolidation candidate. The expected-risk and sample-average formulas are introduced more than once, including within 1.4 itself. | Keep formal definitions together in the decision/learning objective treatment. Let evaluation refer to them, retaining its independent-test justification and leakage examples. |
+| **Input/output and joint-law setup:** [1.1](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/01-supervised-learning.tex#L5), [2.1](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/02-probability-and-inference.tex#L8), [3.1](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/03-decision-theory.tex#L11) | Partial duplication. The learning context, probability notation, and known-law benchmark differ, but the definitions restart. | Give each a distinct role: learning problem, probability foundation, then a short known-distribution decision setup. Preserve the general measure formulation somewhere. |
+| **Bayes normalization:** [2.5](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/02-probability-and-inference.tex#L286), [2.7 prior/posterior discussion](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/02-probability-and-inference.tex#L621), [two coins](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/02-probability-and-inference.tex#L685), [3.5](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/03-decision-theory.tex#L492) | Repeated mechanism with worthwhile applications. | Explain normalization fully once. Retain the machine example and parameter-inference example as distinct applications; shorten repeated explanations of why the denominator is constant. |
+| **Empirical counting:** [2.4](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/02-probability-and-inference.tex#L176), [2.7](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/02-probability-and-inference.tex#L415), [9.1](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/09-naive-bayes.tex#L7) | Related, not interchangeable. One is a table identity; one constructs the empirical law/MLE; one applies conditional counting to classification. | Keep the empirical-law definition in one place. In Naive Bayes, retain the conditional-count ratio and sparsity motivation, with a short reference instead of retelling the coin example. |
+| **Hyperplane distance:** [5.1 intuition](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/05-linear-classification.tex#L111), [5.3](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/05-linear-classification.tex#L256) | Local consolidation candidate. Both explain invariance under movement parallel to the boundary. | Bring intuition and formal distance proof together. Retain both the dimensional-extension example and the explicit closest-point construction. |
+| **Linear versus k-NN prediction cost:** [5.4 cost remark](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/05-linear-classification.tex#L587), [6.6](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/06-nearest-neighbors.tex#L517) | The same asymptotic comparison is repeated almost directly. | Give each method its own cost once and make one brief cross-reference for the comparison. Keep the distinction between statistical locality and computation. |
+| **Intercept formula:** [4.2](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/04-linear-regression.tex#L50), [4.4](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/04-linear-regression.tex#L252) | Formula repeated, interpretation extended. | Integrate fixed-slope minimization and the rotating-line explanation into the scalar derivation, or explicitly label 4.4 as its geometric consequence. |
+| **Matrix normal equations:** [4.3 preview](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/04-linear-regression.tex#L240), [4.6](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/04-linear-regression.tex#L474) | Preview followed by full treatment, not competing derivations. | Keep a short forward pointer in the scalar geometry section; let the full derivation live with matrix least squares. |
+| **Fitted graph geometry:** [4.6](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/04-linear-regression.tex#L546), [5.2](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/05-linear-classification.tex#L142) | Shared setup with different conclusions. | Retain the model graph in regression and the threshold slice/boundary in classification. Reduce the repeated introduction of the same affine plane. |
+| **Bias augmentation:** [4.6](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/04-linear-regression.tex#L419), [5.4](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/05-linear-classification.tex#L451) | Shared algebra; the slice geometry is a genuine addition. | Recall the algebra briefly in classification, then keep the geometric example. Note that regression uses a leading 1 and classification a trailing 1; both are valid conventions. |
+| **Covariance and means:** [2.3](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/02-probability-and-inference.tex#L143), [4.1–4.2](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/04-linear-regression.tex#L25), [8.4](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/08-pca.tex#L195) | Population versus empirical quantities, with different applications. | Share the foundation and label the empirical/population distinction. Preserve the regression coefficient interpretation and point-cloud/correlation explanation. |
+| **Eigenvectors:** [8.1](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/08-pca.tex#L65), [8.2](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/08-pca.tex#L86) | Short local redefinition after motivation. | Let the diagonal examples motivate a single general definition, then move directly to eigenbases and orthogonality. |
+| **Good training fit versus generalization:** [1.2](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/01-supervised-learning.tex#L203), [1.4](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/01-supervised-learning.tex#L350), [3.6](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/03-decision-theory.tex#L617) | Useful recurrence, with some repeated warnings. | Keep the introductory warning, practical validation example, and formal memorization counterexample. Avoid adding a fresh general explanation after each. |
+| **A mean minimizes squared deviations:** [3.3](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/03-decision-theory.tex#L308), [4.4](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/04-linear-regression.tex#L252), [7.2](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/07-clustering.tex#L250) | A shared mathematical mechanism, not disposable duplication. | Cross-link population prediction, fixed-slope fitting, and cluster centering; keep their specialized hypotheses and conclusions. |
+| **Maximum/minimum versus argmax/argmin:** [3.4](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/03-decision-theory.tex#L459), [3.6](https://github.com/ec1971/math-notes/blob/06468f8829099436146838e3c033119815324ee7/ai/chapters/03-decision-theory.tex#L595), MLE/MAP in 2.7 | Repeated notation lesson in different optimization domains. | One general notation remark can carry the distinction, with concise local reminders. Preserve the examples of a label, a scalar parameter, and a whole function being optimized. |
 
 ## 4. Related ideas that should remain distinct
 

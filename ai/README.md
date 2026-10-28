@@ -36,12 +36,21 @@ Use this growing map to **combine explanations, not accumulate sources**:
 
 | Chapter | Current permanent notes | Practice |
 | --- | --- | --- |
-| 1. Supervised learning | [Inputs and features, training and prediction, hypothesis classes, and evaluation](chapters/01-supervised-learning.tex) | [Exercise index](exercises/README.md) |
-| 2. Probability and inference | [Probability notation, conditional expectation, covariance, probability rules, and conditional independence](chapters/02-probability-and-inference.tex) | [Probability practice](exercises/README.md#probability-inference-and-estimation) |
-| 3. Decision theory | [Loss and risk, optimal squared-loss prediction, Bayes classification, ERM, and uncertainty](chapters/03-decision-theory.tex) | [Optimization and generalization](exercises/README.md#optimization-and-generalization) |
+| 1. Supervised learning and evaluation | [Sampling assumptions, feature representations, hypothesis classes, training and prediction, validation/testing, and held-out risk estimation](chapters/01-supervised-learning.tex) | [Exercise index](exercises/README.md) |
+| 2. Probability and statistical inference | [Probability rules, conditional expectation, covariance, independence, empirical distributions, MLE, smoothing, Bayesian updating, MAP, and posterior prediction](chapters/02-probability-and-inference.tex) | [Probability practice](exercises/README.md#probability-inference-and-estimation) |
+| 3. Decision theory and learning objectives | [The known-distribution benchmark, loss and risk, optimal squared-loss prediction, Bayes classification, ERM, uncertainty, and generative/discriminative modeling](chapters/03-decision-theory.tex) | [Optimization and generalization](exercises/README.md#optimization-and-generalization) |
 | 4. Linear regression | [Simple and multiple regression, normal equations, projection geometry, and worked examples](chapters/04-linear-regression.tex) | [Least-squares practice](exercises/README.md#linear-models-and-least-squares) |
-| 5. Linear classification and the perceptron | [Hyperplanes, regression scores for classification, boundary distances, and the opening perceptron assumptions](chapters/05-linear-classification.tex) | [Classification practice](exercises/README.md#classification-and-statistical-learning) |
+| 5. Linear classification and the perceptron | [Hyperplanes and distances, thresholded scores, separability, bias augmentation, the algorithm, update geometry, and margin-based convergence](chapters/05-linear-classification.tex) | [Classification practice](exercises/README.md#classification-and-statistical-learning) |
 | 6. Nearest neighbors | [Prediction and distance choices, asymptotic error, dimensionality, local structure, and prediction cost](chapters/06-nearest-neighbors.tex) | [Classification practice](exercises/README.md#classification-and-statistical-learning) |
+| 7. Clustering and k-means | [Cluster objectives, pairwise/centroid equivalence, Lloyd's algorithm, and descent of its objective](chapters/07-clustering.tex) | Derivations in the chapter |
+| 8. Principal component analysis | [Eigenvectors, changes of basis, rotated stretching, empirical covariance, and Gaussian motivation; the PCA objective and projection procedure remain to be developed](chapters/08-pca.tex) | Connections to probability and linear algebra |
+| 9. Naive Bayes | [Empirical class and conditional counts, sparse exact matches, and the need for a feature model; the Naive Bayes factorization and classifier remain to be developed](chapters/09-naive-bayes.tex) | Connections to probability estimation and conditional independence |
+
+The PDF contents now expose the inference, matrix-regression, and perceptron
+arguments as separate subsections. The [content audit](CONTENT-AUDIT.md)
+records the earlier organization and the overlaps that motivated this revision.
+This pass preserves the worked examples, figures, equations, derivations, and
+open questions; trimming repeated treatments is deferred.
 
 General theory precedes the methods that use it. Hyperplane geometry lives
 with linear classification; Bayes optimality lives in decision theory and
@@ -85,10 +94,13 @@ before viewing posted solutions; never mark one solved until verified.
 ## Recorded material and open practice
 
 The notes cover the learning and evaluation framework, probability and
-conditional expectation, decision-theoretic risk and optimal prediction,
-simple and multiple least squares, linear-classifier geometry, and nearest
-neighbors. The perceptron material currently introduces its separability
-assumption; the update algorithm and its analysis remain to be developed.
+conditional expectation, empirical estimation and Bayesian inference,
+decision-theoretic risk and optimal prediction, simple and multiple least
+squares, linear-classifier geometry, the perceptron update and convergence
+argument, nearest neighbors, and k-means objective descent. The PCA chapter
+currently develops its linear algebra and covariance foundations. The Naive
+Bayes chapter develops empirical conditional counting and its limitations;
+its feature-independence model and classifier remain to be written.
 These descriptions concern the written exposition, not independent recall
 or completed coursework.
 

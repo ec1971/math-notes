@@ -1,5 +1,5 @@
 % !TeX root = ../main.tex
-\section{Decision Theory}
+\section{Decision Theory and Learning Objectives}
 \label{sec:decision-theory}
 
 Supervised learning seeks a prediction rule from a finite
@@ -8,7 +8,7 @@ choice of rule from the problem of learning that distribution,
 we first suppose the distribution is known. \emph{Decision
 theory} asks which prediction rule then minimizes expected loss.
 
-\subsection{Probability Setup}
+\subsection{The Known-Distribution Benchmark}
 \label{subsec:decision-probability-setup}
 
 Let $X$ and $Y$ be random variables on the same probability
@@ -92,7 +92,7 @@ functional when $\mathcal P$ is fixed. Decision theory
 assumes $\mathcal P$ is known and considers how to choose
 a rule with small population risk.
 
-\paragraph*{Common loss functions.}
+The choice of loss determines which prediction errors are penalized.
 For classification, the \emph{zero--one loss} is
 \[
     \ell_{0\text{-}1}(\hat y,y)
@@ -164,6 +164,7 @@ This decomposition is useful when optimizing over
 unrestricted prediction functions: it isolates the
 expected squared error associated with each input.
 
+\subsubsection{Conditional Risk in a Finite Example}
 
 \begin{eg}[A complete two-input regression example]
 \label{eg:two-input-conditional-risk}
@@ -196,7 +197,7 @@ For example, when $X=x_1$, the input vector is fixed,
 but $Y$ can still be $3$ or $7$. Fixing $X$ does
 \emph{not} generally fix $Y$.
 
-\paragraph*{First evaluate one fixed prediction rule.}
+\emph{Evaluation of a fixed rule.}
 Choose a particular deterministic rule $h$ whose values
 at the two possible inputs are
 \[
@@ -250,7 +251,7 @@ A direct average over the joint distribution agrees:
 Thus conditioning changes the \emph{organization} of
 the calculation, not the quantity being calculated.
 
-\paragraph*{Now distinguish evaluation from optimization.}
+\emph{Optimization over prediction rules.}
 We \emph{no longer fix the rule $h$}. Keep the two
 input vectors and all probabilities above fixed, but
 allow the predictions themselves to vary:
@@ -304,6 +305,8 @@ minimizing predictions. If instead $h$ were restricted
 to a linear family, its values at different inputs
 could be coupled through shared coefficients.
 \end{eg}
+
+\subsubsection{Optimality of the Conditional Mean}
 
 \begin{prop}[The conditional mean minimizes squared loss]
 \label{prop:conditional-mean-squared-loss}
@@ -386,7 +389,7 @@ and becomes zero exactly at $c=\mu_x$. Thus
  }
 \]
 
-\paragraph*{From pointwise to overall optimality.}
+\emph{Overall optimality.}
 For any prediction rule $h$ with finite squared
 risk, and a measurable choice
 $h^*(x):=\mu_x$, the preceding identity gives
@@ -419,7 +422,7 @@ pointwise decisions, then optimize each conditional
 risk independently when the hypothesis class permits it.
 \end{remark}
 
-\paragraph*{Check against Example~\ref{eg:two-input-conditional-risk}.}
+Returning to Example~\ref{eg:two-input-conditional-risk}, we can now calculate the optimal predictions.
 In the two-input example,
 \[
 \begin{aligned}
@@ -474,7 +477,7 @@ the Bayes prediction is spam. If multiple labels maximize
 the probability, a tie-breaking rule selects one.
 \end{eg}
 
-\paragraph*{Why this minimizes classification error.}
+The optimality follows by considering the conditional error of each candidate label.
 For a fixed predicted class $c$, the conditional error is
 \[
  P(Y\ne c\mid X=\mathbf x)=1-P(Y=c\mid X=\mathbf x).
@@ -488,53 +491,6 @@ even the best label can disagree with the observed outcome.
 The Bayes rule is a theoretical benchmark: its conditional
 probabilities are unknown in practice. It does not estimate
 them from data.
-
-\subsection{Generative and Discriminative Classification}
-\label{subsec:generative-discriminative}
-
-The Bayes classifier assumes knowledge of $P(Y\mid X)$.
-We proved that, under zero--one loss, it is the best possible
-rule given the true distribution. In practice that distribution
-is unknown. We instead have samples, and may try to estimate
-the relevant probabilities well enough to approximate the
-Bayes rule. This provides one important perspective on
-supervised learning, though not every method estimates
-probabilities explicitly. There are two natural modeling choices.
-
-A \emph{discriminative probabilistic model} estimates
-$P(Y\mid X)$ directly: given the features $\mathbf x$,
-how likely is each label? Logistic regression is an
-example. A \emph{generative classifier} instead estimates
-the class prior $P(Y)$ and the class-conditional
-distribution $P(X\mid Y)$. These determine the joint law
-by the product rule,
-\[
- P(X,Y)=P(X\mid Y)P(Y),
-\]
-and thus determine the posterior by Bayes' rule. In
-the discrete case, for example,
-\[
- P(Y=y\mid X=\mathbf x)
- =\frac{P(X=\mathbf x\mid Y=y)P(Y=y)}
- {P(X=\mathbf x)}.
-\]
-The denominator is independent of the candidate label, so
-classification can be carried out as
-\[
- h(\mathbf x)\in\underset{y}{\arg\max}\;
- P(X=\mathbf x\mid Y=y)P(Y=y).
-\]
-For continuous features the same reasoning uses
-conditional densities in place of point probabilities.
-Naive Bayes is a standard generative example.
-
-Thus the two approaches can implement the same Bayes
-decision rule, but differ in \emph{what is learned}:
-the posterior directly, or a model of the features
-within each class together with the class frequencies.
-Neither category exhausts supervised learning; for
-example, the perceptron learns a separating rule without
-explicitly estimating either probability distribution.
 
 \subsection{Empirical Risk and Generalization}
 \label{subsec:erm-generalization}
@@ -700,7 +656,7 @@ the probabilities} and \emph{not knowing which outcome
 will occur even when the probabilities are known}.
 Both kinds of uncertainty may be present at once.
 
-\paragraph*{Uncertainty depends on the available inputs.}
+The available inputs determine how much uncertainty remains.
 The uncertainty remaining after observing one set of
 features may be reduced by observing additional relevant
 features. This differs from collecting more examples
@@ -751,3 +707,50 @@ does not make an individual label certain.
 \todo{Revisit the distinction between unobserved variables,
 model misspecification, and irreducible uncertainty after studying
 conditional and marginal probability.}
+\subsection{Generative and Discriminative Classification}
+\label{subsec:generative-discriminative}
+
+We now return to learning the probabilities needed for prediction.
+The Bayes classifier assumes knowledge of $P(Y\mid X)$.
+We proved that, under zero--one loss, it is the best possible
+rule given the true distribution. In practice that distribution
+is unknown. We instead have samples, and may try to estimate
+the relevant probabilities well enough to approximate the
+Bayes rule. This provides one important perspective on
+supervised learning, though not every method estimates
+probabilities explicitly. There are two natural modeling choices.
+
+A \emph{discriminative probabilistic model} estimates
+$P(Y\mid X)$ directly: given the features $\mathbf x$,
+how likely is each label? Logistic regression is an
+example. A \emph{generative classifier} instead estimates
+the class prior $P(Y)$ and the class-conditional
+distribution $P(X\mid Y)$. These determine the joint law
+by the product rule,
+\[
+ P(X,Y)=P(X\mid Y)P(Y),
+\]
+and thus determine the posterior by Bayes' rule. In
+the discrete case, for example,
+\[
+ P(Y=y\mid X=\mathbf x)
+ =\frac{P(X=\mathbf x\mid Y=y)P(Y=y)}
+ {P(X=\mathbf x)}.
+\]
+The denominator is independent of the candidate label, so
+classification can be carried out as
+\[
+ h(\mathbf x)\in\underset{y}{\arg\max}\;
+ P(X=\mathbf x\mid Y=y)P(Y=y).
+\]
+For continuous features the same reasoning uses
+conditional densities in place of point probabilities.
+Naive Bayes is a standard generative example.
+
+Thus the two approaches can implement the same Bayes
+decision rule, but differ in \emph{what is learned}:
+the posterior directly, or a model of the features
+within each class together with the class frequencies.
+Neither category exhausts supervised learning; for
+example, the perceptron learns a separating rule without
+explicitly estimating either probability distribution.

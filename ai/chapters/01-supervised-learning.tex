@@ -1,8 +1,8 @@
 % !TeX root = ../main.tex
-\section{Supervised Learning}
+\section{Supervised Learning and Evaluation}
 \label{sec:introduction}
 
-\subsection{The Supervised Learning Setup}
+\subsection{Learning Tasks and Sampling Assumptions}
 \label{subsec:supervised-learning-setup}
 \source{Cornell CS 4780, Spring 2024, Lecture 1,
 \emph{Supervised Learning},
@@ -23,7 +23,6 @@ is the entire pair $(\mathbf x_i,y_i)$, not just its label.
 (In statistics, inputs are also called \emph{covariates}
 and outputs \emph{responses}.)
 
-\paragraph*{The data-generating distribution.}
 We model the examples as independent draws from an unknown
 joint probability distribution $\mathcal P$ on
 $\mathcal X\times\mathcal Y$:
@@ -45,7 +44,35 @@ predict the label of a new email. During training the
 labels are known; for a new email they are not.
 \end{eg}
 
-\paragraph*{Feature representation.}
+The choice of label space distinguishes the tasks:
+\[
+\begin{array}{ll}
+ \text{Binary classification:}
+    &\mathcal Y=\{0,1\}\ \text{or}\ \{-1,+1\},\\
+ \text{Multiclass classification:}
+    &\mathcal Y=\{1,\ldots,K\},\\
+ \text{Regression:}
+    &\mathcal Y=\mathbb R\quad\text{(commonly)}.
+\end{array}
+\]
+Spam detection is binary classification; sorting
+articles into sports, news, or entertainment is
+multiclass classification. Category numbers are
+labels, not necessarily numerical quantities.
+Regression predicts numerical outputs, such as a price.
+
+\begin{remark}[Why is it called regression?]
+The name is historical, originating in studies of
+regression toward the mean; it does not require a
+straight-line prediction rule. Conversely, a linear
+real-valued score can be used for classification by
+converting it to a category, as in sentiment analysis.
+The mathematical form of a score and the type of
+prediction task are distinct choices.
+\end{remark}
+
+\subsection{Feature Representations}
+\label{subsec:feature-representations}
 Often $\mathcal X=\mathbb R^d$, with input
 $\mathbf x=(x_1,\ldots,x_d)$ a $d$-dimensional
 \emph{feature vector}. The original object need not be
@@ -103,7 +130,6 @@ $\mathbb R^{3m}$. Unlike a typical bag-of-words vector,
 a pixel-intensity vector is often dense.
 \end{eg}
 
-\paragraph*{Sparse versus dense feature vectors.}
 The \emph{dimension} $d$ counts all coordinates of a feature
 vector. A vector is \emph{sparse} when few coordinates are
 nonzero, and \emph{dense} when it uses almost all its
@@ -140,85 +166,6 @@ information discarded by $\phi$ cannot be recovered from
 the feature vector alone.
 \end{remark}
 
-\paragraph*{Classification and regression.}
-The choice of label space distinguishes the tasks:
-\[
-\begin{array}{ll}
- \text{Binary classification:}
-    &\mathcal Y=\{0,1\}\ \text{or}\ \{-1,+1\},\\
- \text{Multiclass classification:}
-    &\mathcal Y=\{1,\ldots,K\},\\
- \text{Regression:}
-    &\mathcal Y=\mathbb R\quad\text{(commonly)}.
-\end{array}
-\]
-Spam detection is binary classification; sorting
-articles into sports, news, or entertainment is
-multiclass classification. Category numbers are
-labels, not necessarily numerical quantities.
-Regression predicts numerical outputs, such as a price.
-
-\begin{remark}[Why is it called regression?]
-The name is historical, originating in studies of
-regression toward the mean; it does not require a
-straight-line prediction rule. Conversely, a linear
-real-valued score can be used for classification by
-converting it to a category, as in sentiment analysis.
-The mathematical form of a score and the type of
-prediction task are distinct choices.
-\end{remark}
-
-\subsection{Training, Prediction, and Generalization}
-\label{subsec:training-prediction-generalization}
-\source{Cornell CS 4780, Spring 2024, Lecture 1,
-\emph{Supervised Learning},
-\href{https://www.cs.cornell.edu/courses/cs4780/2024sp/lectures/lecturenote01_MLsetup.html}{lecture notes}.}
-
-\paragraph*{Training.}
-A learning algorithm $\mathcal A$ takes the labeled training
-sample $D$ and produces a prediction function, also called a
-\emph{hypothesis}:
-\[
-  \mathcal A:D\longmapsto h,
-  \qquad h:\mathcal X\longrightarrow\mathcal Y.
-\]
-The learning algorithm is the procedure that \emph{learns};
-the resulting function $h$ is what we use to \emph{predict}.
-We hope that $h(\mathbf x_i)$ agrees with $y_i$ in a
-classification task, or is numerically close to $y_i$ in
-a regression task. A loss function will make the notion
-of a good prediction precise.
-
-\paragraph*{Prediction on new examples.}
-After training, the learned function receives a new input
-$\mathbf x$ and returns $h(\mathbf x)$; the unknown true
-label is not supplied to the prediction procedure. Thus
-\[
-  \underbrace{D\xrightarrow{\ \mathcal A\ }h}_{\text{training}}
-  \qquad\text{and}\qquad
-  \underbrace{\mathbf x\xrightarrow{\ h\ }h(\mathbf x)}_{\text{prediction}}
-\]
-are different operations.
-
-\paragraph*{Generalization.}
-Accurately predicting the labels in $D$ does not by itself
-imply accurate predictions on unseen examples. The goal is
-for $h$ to perform well on a fresh pair
-$(X,Y)\sim\mathcal P$, drawn independently from the same
-data-generating distribution as the training sample.
-This is called \emph{generalization}.
-
-\begin{remark}[The same-distribution assumption]
-The usual i.i.d.\ framework assumes training examples and
-fresh test examples come independently from the same
-underlying distribution $\mathcal P$. This assumption
-connects what we observe during training with the task of
-predicting new cases; it is not a claim that prediction
-is impossible when the distribution changes. Under such
-a change, training performance alone may be a poor guide
-to performance on the new distribution.
-\end{remark}
-
 \subsection{Hypothesis Classes}
 \label{subsec:hypothesis-classes}
 \source{Cornell CS 4780, Spring 2024, Lecture 1,
@@ -232,7 +179,7 @@ functions. For example, in a classification task,
   \mathcal H\subseteq\{h:\mathcal X\longrightarrow\mathcal Y\}.
 \]
 Choosing $\mathcal H$ specifies the \emph{kind of function}
-we are willing to learn. A learning algorithm then uses
+we are willing to learn. A learning algorithm $\mathcal A$ then uses
 the training dataset $D$ to select a particular
 $h\in\mathcal H$. Thus choosing the hypothesis class
 and fitting a hypothesis are different steps:
@@ -244,7 +191,7 @@ and fitting a hypothesis are different steps:
 Common choices include decision trees, linear classifiers,
 and neural networks. These represent different families
 of functions; each family can contain many possible
-predictions rules.
+prediction rules.
 
 \begin{remark}[Domain, codomain, and hypothesis class]
 Fixing $\mathcal X$ and $\mathcal Y$ determines the
@@ -305,6 +252,54 @@ it does not mean that all methods perform equally
 well on a particular real-world task.
 \end{remark}
 
+\subsection{Training, Prediction, and Generalization}
+\label{subsec:training-prediction-generalization}
+\source{Cornell CS 4780, Spring 2024, Lecture 1,
+\emph{Supervised Learning},
+\href{https://www.cs.cornell.edu/courses/cs4780/2024sp/lectures/lecturenote01_MLsetup.html}{lecture notes}.}
+
+A learning algorithm $\mathcal A$ takes the labeled training
+sample $D$ and produces a prediction function, also called a
+\emph{hypothesis}:
+\[
+  \mathcal A:D\longmapsto h,
+  \qquad h:\mathcal X\longrightarrow\mathcal Y.
+\]
+The learning algorithm is the procedure that \emph{learns};
+the resulting function $h$ is what we use to \emph{predict}.
+We hope that $h(\mathbf x_i)$ agrees with $y_i$ in a
+classification task, or is numerically close to $y_i$ in
+a regression task. A loss function will make the notion
+of a good prediction precise.
+
+After training, the learned function receives a new input
+$\mathbf x$ and returns $h(\mathbf x)$; the unknown true
+label is not supplied to the prediction procedure. Thus
+\[
+  \underbrace{D\xrightarrow{\ \mathcal A\ }h}_{\text{training}}
+  \qquad\text{and}\qquad
+  \underbrace{\mathbf x\xrightarrow{\ h\ }h(\mathbf x)}_{\text{prediction}}
+\]
+are different operations.
+
+Accurately predicting the labels in $D$ does not by itself
+imply accurate predictions on unseen examples. The goal is
+for $h$ to perform well on a fresh pair
+$(X,Y)\sim\mathcal P$, drawn independently from the same
+data-generating distribution as the training sample.
+This is called \emph{generalization}.
+
+\begin{remark}[The same-distribution assumption]
+The usual i.i.d.\ framework assumes training examples and
+fresh test examples come independently from the same
+underlying distribution $\mathcal P$. This assumption
+connects what we observe during training with the task of
+predicting new cases; it is not a claim that prediction
+is impossible when the distribution changes. Under such
+a change, training performance alone may be a poor guide
+to performance on the new distribution.
+\end{remark}
+
 \subsection{Training, Validation, and Test Splits}
 \label{subsec:train-test-evaluation}
 \source{Cornell CS 4780, Spring 2024, Lecture 1,
@@ -325,7 +320,7 @@ probability. Loss functions and risk are developed in
 Section~\ref{subsec:loss-empirical-risk}, and empirical
 risk minimization in Section~\ref{subsec:erm-generalization}.
 
-\paragraph*{Three roles for the data.}
+The three parts of the sample have different roles.
 Since $\mathcal P$ is unknown, population risk generally
 cannot be calculated directly. Instead, divide the
 available labeled data into
@@ -414,7 +409,8 @@ validation score can be optimistic; an untouched
 test set provides a separate assessment.
 \end{remark}
 
-\paragraph*{Test loss and generalization.}
+\subsection{Held-Out Risk Estimation and Split Design}
+\label{subsec:held-out-risk-estimation}
 After training and validation, evaluate the chosen
 hypothesis $h$ on a held-out test set:
 \[
@@ -438,7 +434,7 @@ the test average uses the examples actually observed.
 For zero-one loss these are, respectively, the
 true error probability and the observed test error rate.
 
-\paragraph*{Why can test loss estimate generalization loss?}
+To justify this estimate, consider the losses before the test sample is observed.
 For a fixed hypothesis $h$, let
 $L_i=\ell(h(X_i^{\mathrm{te}}),Y_i^{\mathrm{te}})$
 be the \emph{random} loss on the $i$th test draw.

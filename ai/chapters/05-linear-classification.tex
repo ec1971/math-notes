@@ -17,7 +17,7 @@ $\mathbb R^2$, a plane in $\mathbb R^3$, and the
 corresponding higher-dimensional object.
 \end{defi}
 
-\paragraph*{From perpendicularity to an equation.}
+The affine equation follows from perpendicularity to a normal vector.
 Choose a point $\mathbf x_0$ on the hyperplane and a
 nonzero normal vector $\mathbf w$, perpendicular to every
 direction along it. For any other point $\mathbf x$ on it,
@@ -108,6 +108,17 @@ The dashed line is the same perpendicular subspace before translation.}
 \end{center}
 \end{eg}
 
+\subsection{Distances to Hyperplanes}
+\label{subsec:knn-hyperplane-distances}
+\source{Cornell CS 4780, Spring 2024, \emph{k-nearest neighbors / Curse of
+Dimensionality}, section \emph{Distances to hyperplanes},
+\href{https://www.cs.cornell.edu/courses/cs4780/2024sp/lectures/lecturenote02_kNN.html}{lecture notes}.}
+
+\textbf{Point-to-point distance accumulates coordinate differences;
+point-to-hyperplane distance measures only the normal component.}
+This distinction explains how observations can be far from one
+another yet relatively close to a linear decision boundary.
+
 \begin{remark}[Distance to a hyperplane: geometric intuition]
 The shortest distance from a point to a hyperplane is
 measured in the normal direction. Moving the point
@@ -123,13 +134,104 @@ distance from $(x_1,x_2,x_3)$ to this plane is still
 $|x_1-1/2|$, independent of $x_2$ and $x_3$.
 \end{remark}
 
+We now derive the perpendicular distance explicitly.
+Recall from \S\ref{subsec:hyperplanes} that
+\[
+ H=\{\mathbf z\in\mathbb R^d:\mathbf w^\top\mathbf z+b=0\},
+ \qquad\mathbf w\ne0.
+\]
+For any $\mathbf z\in H$, Cauchy--Schwarz gives
+\[
+ |\mathbf w^\top\mathbf x+b|
+ =|\mathbf w^\top(\mathbf x-\mathbf z)|
+ \le\|\mathbf w\|_2\,\|\mathbf x-\mathbf z\|_2.
+\]
+The lower bound on $\|\mathbf x-\mathbf z\|_2$ is attained at
+\[
+ \mathbf x_H=\mathbf x-
+ \frac{\mathbf w^\top\mathbf x+b}{\|\mathbf w\|_2^2}\mathbf w:
+ \qquad \mathbf w^\top\mathbf x_H+b=0.
+\]
+Thus the closest displacement is parallel to the normal, and
+\[
+ \boxed{\operatorname{dist}_2(\mathbf x,H)
+ =\frac{|\mathbf w^\top\mathbf x+b|}{\|\mathbf w\|_2}.}
+\]
+If $\mathbf w^\top\mathbf v=0$, then
+$\mathbf w^\top(\mathbf x+\mathbf v)+b=\mathbf w^\top\mathbf x+b$.
+Consequently, movement in any direction in the $(d-1)$-dimensional
+subspace $\mathbf w^\perp$ leaves the distance to $H$ unchanged.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \definecolor{boundaryCoral}{HTML}{BD6A59}
+ \definecolor{pairBlue}{HTML}{47799A}
+ \draw[boundaryCoral,line width=1.2pt] (0,-1.8)--(0,1.9)
+     node[above,font=\small] {$H$};
+ \draw[dashed,black!30] (2,-1.6)--(2,1.6);
+ \draw[<->,pairBlue,line width=1.2pt] (2,-1.2)--(2,1.2)
+     node[midway,right,font=\small,align=left]
+       {separation parallel to $H$};
+ \draw[dashed,boundaryCoral] (0,1.2)--(2,1.2);
+ \draw[dashed,boundaryCoral] (0,-1.2)--(2,-1.2);
+ \node[above,font=\small,text=boundaryCoral] at (1,1.2)
+       {fixed distance};
+ \draw[black!40] (0,.99)--(.21,.99)--(.21,1.2);
+ \draw[black!40] (0,-1.41)--(.21,-1.41)--(.21,-1.2);
+ \fill[pairBlue] (2,1.2) circle[radius=.05]
+       node[above right,font=\small] {$\mathbf q$};
+ \fill[pairBlue] (2,-1.2) circle[radius=.05]
+       node[below right,font=\small] {$\mathbf p$};
+ \draw[->,boundaryCoral] (-.7,-.1)--(.8,-.1)
+       node[below,font=\small] {normal};
+\end{tikzpicture}
+
+{\small A two-dimensional slice: increasing separation parallel to $H$
+leaves both perpendicular distances unchanged.}
+\end{center}
+
+\begin{eg}[Adding a coordinate can separate points without moving them from a boundary]
+In $\mathbb R^2$, take $H=\{x_1=0\}$ and points
+$\mathbf p=(1,0)$, $\mathbf q=(1,1)$. Both are distance $1$
+from $H$, and their pairwise distance is $1$.
+Append a coordinate to obtain
+\[
+ \widetilde{\mathbf p}=(1,0,M),\qquad
+ \widetilde{\mathbf q}=(1,1,-M),\qquad M>0.
+\]
+The extended hyperplane $\widetilde H=\{x_1=0\}\subseteq\mathbb R^3$
+has normal $(1,0,0)$, so both perpendicular distances remain $1$,
+but
+\[
+ \|\widetilde{\mathbf p}-\widetilde{\mathbf q}\|_2
+ =\sqrt{1+4M^2}.
+\]
+More generally, appending coordinates $s,t$ adds $(s-t)^2$
+to squared pairwise distance. Extending the normal to
+$(\mathbf w,0)$ makes the new coordinate parallel to the
+hyperplane, so it contributes nothing to perpendicular distance.
+Here the distance to the boundary becomes small \emph{relative}
+to pairwise separation; its absolute value has not decreased.
+\end{eg}
+
+The distance formula also describes the size of a boundary-crossing perturbation.
+For a classifier determined by the sign of
+$\mathbf w^\top\mathbf x+b$, the projection displacement
+$\mathbf x_H-\mathbf x$ reaches the decision boundary with
+norm $\operatorname{dist}_2(\mathbf x,H)$. For a point off the
+boundary, moving slightly farther in the same direction crosses
+it and reverses the sign. A perturbation can therefore be small
+compared with point-to-point distances and still change the prediction.
+This is one geometric explanation for adversarial perturbations;
+high dimension alone does not guarantee a small absolute margin.
+A $k$-NN decision boundary need not itself be a hyperplane.
+
 \subsection{Linear Regression Used for Classification}
 \label{subsec:linear-regression-classification}
 \source{Hastie, Tibshirani, and Friedman,
 \emph{The Elements of Statistical Learning}, Section 2.3.1,
 Figure 2.1 and accompanying discussion.}
 
-\paragraph*{Scores and labels.}
 In Figure 2.1, BLUE is encoded as $0$ and ORANGE as $1$.
 Least squares fits a real-valued score $\widehat y(\mathbf x)$
 to these labels. Even though the observed labels are only
@@ -139,7 +241,7 @@ $\widehat y(\mathbf x)>0.5$ and BLUE otherwise.
 The threshold is the midpoint of the class codes, not
 a constraint on the least-squares model.
 
-\paragraph*{The fitted surface versus the decision boundary.}
+\emph{The fitted graph and the decision boundary have different dimensions.}
 These are two different geometric objects. For two input
 features, the fitted function
 \[
@@ -253,117 +355,12 @@ nonzero slope vector. The fitted graph and boundary
 are not competing fits: the latter is obtained by
 thresholding the former.
 
-\subsection{Distances to Hyperplanes}
-\label{subsec:knn-hyperplane-distances}
-\source{Cornell CS 4780, Spring 2024, \emph{k-nearest neighbors / Curse of
-Dimensionality}, section \emph{Distances to hyperplanes},
-\href{https://www.cs.cornell.edu/courses/cs4780/2024sp/lectures/lecturenote02_kNN.html}{lecture notes}.}
-
-\textbf{Point-to-point distance accumulates coordinate differences;
-point-to-hyperplane distance measures only the normal component.}
-This distinction explains how observations can be far from one
-another yet relatively close to a linear decision boundary.
-
-\paragraph*{The perpendicular distance.}
-Recall from \S\ref{subsec:hyperplanes} that
-\[
- H=\{\mathbf z\in\mathbb R^d:\mathbf w^\top\mathbf z+b=0\},
- \qquad\mathbf w\ne0.
-\]
-For any $\mathbf z\in H$, Cauchy--Schwarz gives
-\[
- |\mathbf w^\top\mathbf x+b|
- =|\mathbf w^\top(\mathbf x-\mathbf z)|
- \le\|\mathbf w\|_2\,\|\mathbf x-\mathbf z\|_2.
-\]
-The lower bound on $\|\mathbf x-\mathbf z\|_2$ is attained at
-\[
- \mathbf x_H=\mathbf x-
- \frac{\mathbf w^\top\mathbf x+b}{\|\mathbf w\|_2^2}\mathbf w:
- \qquad \mathbf w^\top\mathbf x_H+b=0.
-\]
-Thus the closest displacement is parallel to the normal, and
-\[
- \boxed{\operatorname{dist}_2(\mathbf x,H)
- =\frac{|\mathbf w^\top\mathbf x+b|}{\|\mathbf w\|_2}.}
-\]
-If $\mathbf w^\top\mathbf v=0$, then
-$\mathbf w^\top(\mathbf x+\mathbf v)+b=\mathbf w^\top\mathbf x+b$.
-Consequently, movement in any direction in the $(d-1)$-dimensional
-subspace $\mathbf w^\perp$ leaves the distance to $H$ unchanged.
-
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm]
- \definecolor{boundaryCoral}{HTML}{BD6A59}
- \definecolor{pairBlue}{HTML}{47799A}
- \draw[boundaryCoral,line width=1.2pt] (0,-1.8)--(0,1.9)
-     node[above,font=\small] {$H$};
- \draw[dashed,black!30] (2,-1.6)--(2,1.6);
- \draw[<->,pairBlue,line width=1.2pt] (2,-1.2)--(2,1.2)
-     node[midway,right,font=\small,align=left]
-       {separation parallel to $H$};
- \draw[dashed,boundaryCoral] (0,1.2)--(2,1.2);
- \draw[dashed,boundaryCoral] (0,-1.2)--(2,-1.2);
- \node[above,font=\small,text=boundaryCoral] at (1,1.2)
-       {fixed distance};
- \draw[black!40] (0,.99)--(.21,.99)--(.21,1.2);
- \draw[black!40] (0,-1.41)--(.21,-1.41)--(.21,-1.2);
- \fill[pairBlue] (2,1.2) circle[radius=.05]
-       node[above right,font=\small] {$\mathbf q$};
- \fill[pairBlue] (2,-1.2) circle[radius=.05]
-       node[below right,font=\small] {$\mathbf p$};
- \draw[->,boundaryCoral] (-.7,-.1)--(.8,-.1)
-       node[below,font=\small] {normal};
-\end{tikzpicture}
-
-{\small A two-dimensional slice: increasing separation parallel to $H$
-leaves both perpendicular distances unchanged.}
-\end{center}
-
-\begin{eg}[Adding a coordinate can separate points without moving them from a boundary]
-In $\mathbb R^2$, take $H=\{x_1=0\}$ and points
-$\mathbf p=(1,0)$, $\mathbf q=(1,1)$. Both are distance $1$
-from $H$, and their pairwise distance is $1$.
-Append a coordinate to obtain
-\[
- \widetilde{\mathbf p}=(1,0,M),\qquad
- \widetilde{\mathbf q}=(1,1,-M),\qquad M>0.
-\]
-The extended hyperplane $\widetilde H=\{x_1=0\}\subseteq\mathbb R^3$
-has normal $(1,0,0)$, so both perpendicular distances remain $1$,
-but
-\[
- \|\widetilde{\mathbf p}-\widetilde{\mathbf q}\|_2
- =\sqrt{1+4M^2}.
-\]
-More generally, appending coordinates $s,t$ adds $(s-t)^2$
-to squared pairwise distance. Extending the normal to
-$(\mathbf w,0)$ makes the new coordinate parallel to the
-hyperplane, so it contributes nothing to perpendicular distance.
-Here the distance to the boundary becomes small \emph{relative}
-to pairwise separation; its absolute value has not decreased.
-\end{eg}
-
-\paragraph*{Implication for linear classification.}
-For a classifier determined by the sign of
-$\mathbf w^\top\mathbf x+b$, the projection displacement
-$\mathbf x_H-\mathbf x$ reaches the decision boundary with
-norm $\operatorname{dist}_2(\mathbf x,H)$. For a point off the
-boundary, moving slightly farther in the same direction crosses
-it and reverses the sign. A perturbation can therefore be small
-compared with point-to-point distances and still change the prediction.
-This is one geometric explanation for adversarial perturbations;
-high dimension alone does not guarantee a small absolute margin.
-A $k$-NN decision boundary need not itself be a hyperplane.
-
-
-\subsection{Linear Separability and the Perceptron}
+\subsection{Linear Separability and the Classification Rule}
 \label{sec:perceptron}
 \source{Cornell CS 4780, Spring 2023,
 \emph{The Perceptron}, \emph{Assumptions},
 \href{https://www.cs.cornell.edu/courses/cs4780/2023sp/lectures/lecturenote03.html}{lecture notes}.}
 
-\paragraph*{A simple starting assumption.}
 Suppose the training data consist of two classes, shown
 as crosses and circles below. The perceptron begins with
 the assumption that \emph{some hyperplane separates the
@@ -395,7 +392,7 @@ one could easily imagine crosses clustered inside a ring
 of circles. A circular boundary would separate those
 classes, but no straight line could.
 
-\paragraph*{Why might the assumption still be useful?}
+Additional features can nevertheless make a linear separation possible.
 Recall the curse of dimensionality
 (\S\ref{subsec:knn-curse-dimensionality}):
 in high-dimensional spaces, pairwise distances can be
@@ -429,7 +426,7 @@ Equivalently, the two classes lie strictly on opposite
 sides of a single hyperplane.
 \end{defi}
 
-\paragraph*{From the assumption to a classifier.}
+The separation assumption specifies what the algorithm must find.
 Assuming such a hyperplane exists, the perceptron's
 learning task is to \emph{find one}. Recall that
 \[
@@ -448,7 +445,8 @@ A positive score gives class $+1$ and a negative score
 gives class $-1$. A point exactly on $H$ has score zero,
 so a tie-breaking convention is needed.
 
-\begin{remark}[Absorbing the bias]
+\subsection{Bias Augmentation and Affine Geometry}
+\label{subsec:perceptron-bias-augmentation}
 As in linear regression, append a constant coordinate
 $1$ to each input and incorporate $b$ into the weights:
 \[
@@ -486,7 +484,6 @@ to that slice recovers the original boundary:
 The added coordinate is fixed, not an additional
 variable feature; this is a change of representation,
 not a change of classifier.
-\end{remark}
 
 \begin{eg}[Recovering an affine line from an augmented plane]
 Take the line in $\mathbb R^2$
@@ -584,17 +581,8 @@ and the green slice $z=1$.}
 \end{center}
 \end{eg}
 
-\begin{remark}[Prediction cost]
-For a new input, evaluating the score takes $O(d)$
-arithmetic operations. Thus prediction is not independent
-of dimension, but its cost does \emph{not} grow with the
-number $n$ of training examples. In contrast, a direct
-$k$-NN search computes distances to all $n$ examples,
-costing $O(nd)$ before selecting neighbors.
-\end{remark}
-
-
-\paragraph*{Perceptron algorithm: the big picture.}
+\subsection{The Perceptron Algorithm}
+\label{subsec:perceptron-algorithm}
 The goal is to find weights for which every training point lies
 strictly on the correct side of the decision boundary. Using
 augmented inputs, write the score as $\mathbf w^\top\mathbf x_i$.
@@ -655,7 +643,7 @@ The remaining question is how to choose an adjustment that
 moves the boundary in a helpful direction. The standard
 perceptron update is examined next.
 
-\paragraph*{Pseudocode.}
+The update $\mathbf w\gets\mathbf w+y_i\mathbf x_i$ gives the following procedure:
 \begin{quote}
 \begin{tabbing}
 \hspace{1.5em}\=\hspace{1.5em}\=\hspace{1.5em}\=\kill
@@ -675,7 +663,8 @@ $\mathbf w\gets\mathbf 0$\\
 Here $m$ counts updates made during the current pass.
 The algorithm stops only after a full pass without an update.
 
-\paragraph*{Why the update helps.}
+\subsection{Geometry of the Perceptron Update}
+\label{subsec:perceptron-update-geometry}
 For a point $(\mathbf x_i,y_i)$ that fails the strict test,
 the update is $\mathbf w'=\mathbf w+y_i\mathbf x_i$.
 If $y_i=+1$, adding $\mathbf x_i$ raises its score;
@@ -707,7 +696,6 @@ Both updates move toward the required sign without yet
 classifying the point correctly.
 The magnitude of $\mathbf w$ need not increase or decrease:
 the guaranteed change concerns the signed score of this point.
-
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -785,8 +773,8 @@ signed score increases by $\|\mathbf x_i\|_2^2=2$ but remains negative.}
 \end{minipage}
 \end{center}
 
-
-\paragraph*{Perceptron convergence.}
+\subsection{Margin and Perceptron Convergence}
+\label{subsec:perceptron-convergence}
 Suppose the finite sample $D=\{(\mathbf x_i,y_i)\}_{i=1}^n$
 is linearly separable. Thus there is a vector $\mathbf w^*\ne0$
 such that
@@ -805,7 +793,7 @@ does not change which side of an origin-passing hyperplane
 it occupies. For augmented inputs we scale the entire vector,
 including the constant coordinate.
 
-\paragraph*{Idea.}
+\begin{proof}[Convergence argument]
 We want the evolving weight $\mathbf w$ to point increasingly
 toward a separating vector $\mathbf w^*$. An update increases
 $\mathbf w^\top\mathbf w^*$, but this alone does not imply a
@@ -852,8 +840,6 @@ normalization. Although the premise concerns the particular
 point triggering the update, the resulting bound is on
 $\mathbf w'$ itself and applies at \emph{every} update.
 
-
-\paragraph*{Conclusion.}
 Starting from $\mathbf w_0=\mathbf 0$, after $M$ updates
 the two bounds above give
 \[
@@ -881,6 +867,7 @@ separator cannot keep growing at least linearly while
 the entire weight vector grows at most at a square-root
 rate.
 
+\end{proof}
 
 \begin{remark}[Margin and convergence speed]
 A larger margin means that each update makes more guaranteed
@@ -892,3 +879,11 @@ does not predict the exact number of updates. What matters
 is the margin relative to input scale (in general,
 $M\le(R/\gamma)^2$ when $\|\mathbf x_i\|_2\le R$).
 \end{remark}
+\subsection{Prediction Cost}
+\label{subsec:linear-classifier-prediction-cost}
+For a new input, evaluating the score takes $O(d)$
+arithmetic operations. Thus prediction is not independent
+of dimension, but its cost does \emph{not} grow with the
+number $n$ of training examples. In contrast, a direct
+$k$-NN search computes distances to all $n$ examples,
+costing $O(nd)$ before selecting neighbors.

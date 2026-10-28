@@ -1,4 +1,4 @@
-\section{Clustering and Unsupervised Learning}
+\section{Clustering and k-Means}
 \label{sec:ai-clustering}
 \source{Cornell CS 4780, Spring 2024, \emph{Unsupervised learning},
 course lecture notes.}
@@ -13,7 +13,7 @@ What counts as useful structure depends on the method and its
 assumptions. In particular, clusters defined by Euclidean distance
 need not reflect meaningful groups in every data set.
 
-\subsection{$k$-means clustering}
+\subsection{Clusters and Squared-Distance Objectives}
 \label{subsec:ai-kmeans}
 
 Given $k$, the goal is to divide the $n$ observations into
@@ -64,6 +64,11 @@ The same objective admits the centroid form
  }
  \tag{2}
 \]
+
+\subsection{Pairwise and Centroid Formulations}
+\label{subsec:ai-kmeans-centroid-identity}
+
+The equivalence of the two objectives follows from the next identity.
 
 \begin{prop}[Pairwise distances and distances to the centroid]
 For vectors $\mathbf v_1,\ldots,\mathbf v_m\in\mathbb R^d$,
@@ -206,8 +211,8 @@ comparisons with deviations from a single representative
 point. Geometrically, the mean is the balance point:
 $\sum_i(\mathbf v_i-\bar{\mathbf v})=\mathbf 0$.
 
-
-\paragraph*{The optimization objective.}
+\subsection{Lloyd's Algorithm}
+\label{subsec:ai-lloyd-algorithm}
 Ideally, for fixed $k$ we seek a valid partition
 $(C_1,\ldots,C_k)$ minimizing $Z$ over \emph{all} such partitions:
 this is the global optimum. Finding it is computationally hard
@@ -215,10 +220,6 @@ in general, so $k$-means uses an iterative local-search method
 instead. It aims to reduce $Z$ until the prescribed updates
 no longer change the clustering; this stable solution need not
 be the globally best partition.
-
-
-\subsection{Why Lloyd's updates do not increase the objective}
-\label{subsec:ai-kmeans-monotonicity}
 
 It is useful to treat the assignments and centers as separate
 variables. For a partition $C=(C_1,\ldots,C_k)$ and arbitrary
@@ -232,7 +233,10 @@ $J(C,a)=Z(C)$. Lloyd's algorithm alternates two operations,
 each minimizing $J$ with respect to one choice while holding
 the other fixed.
 
-\paragraph*{Assignment step (centers fixed).}
+\subsection{Descent of the Lloyd Objective}
+\label{subsec:ai-kmeans-monotonicity}
+
+\emph{Assignments with centers fixed.}
 With centers $\mathbf a_1,\ldots,\mathbf a_k$ fixed, assign
 each $\mathbf x_i$ to a nearest center. If its old cluster
 was $r$ and its new cluster is $s$, then
@@ -247,7 +251,7 @@ $J(C_{\rm new},a)\le J(C_{\rm old},a)$.
 Ties can be resolved consistently. We assume the
 implementation handles any empty clusters separately.
 
-\paragraph*{Centroid step (assignments fixed).}
+\emph{Centers with assignments fixed.}
 Fix a nonempty cluster $C$ of size $m$, with points
 $\mathbf x_1,\ldots,\mathbf x_m$ and mean
 $\boldsymbol\mu=m^{-1}\sum_i\mathbf x_i$.
@@ -302,7 +306,7 @@ unique minimizer of the sum of squared Euclidean distances.
 Applying this independently to every fixed cluster shows
 that recomputing the centroids cannot increase $J$.
 
-\paragraph*{Combining the steps.}
+Combining these two minimizations gives the descent over a full iteration.
 If an iteration first reassigns points and then recomputes
 centroids, the two inequalities read
 \[
@@ -322,5 +326,6 @@ identity is analogous to the parallel-axis identity
 in mechanics. It is also the finite-sample counterpart
 of the squared-error principle from regression:
 an expectation minimizes expected squared deviations,
-just as a sample mean minimizes their empirical sum.
+just as a sample mean minimizes their empirical sum
+(Section~\ref{subsec:optimal-squared-loss}).
 \end{remark}

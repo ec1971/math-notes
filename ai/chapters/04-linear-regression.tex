@@ -55,14 +55,8 @@ solving the two first-order conditions. This gives a system
 of \emph{linear} equations, despite the quadratic loss.
 Write $\sum_i$ for $\sum_{i=1}^n$ in the following calculation.
 
-\begin{tcolorbox}[
-    enhanced,breakable,colback=white,colframe=black!60,
-    boxrule=0.5pt,arc=0pt,left=11pt,right=11pt,
-    top=10pt,bottom=10pt,before skip=14pt,after skip=16pt]
-\noindent\textbf{Derivation: simultaneous first-order conditions.}
+We first derive the normal equations and solve them simultaneously.
 
-\smallskip
-\noindent\textbf{1. Differentiate both parameters.}
 Writing $r_i=w_i-a_0-a_1h_i$ for the residuals,
 \[
     \frac{\partial L}{\partial a_0}
@@ -94,7 +88,7 @@ gives the \emph{normal equations} for simple linear regression:
 \end{aligned}
 \]
 
-\noindent\textbf{2. Eliminate the intercept.}
+The first equation allows us to eliminate the intercept.
 Equation (I), divided by $n$, gives
 \[
     a_0=\bar w-a_1\bar h.
@@ -110,7 +104,7 @@ Subtracting this from (II) cancels $a_0$:
        =\sum_i h_iw_i-n\bar h\bar w.
 \]
 
-\noindent\textbf{3. Solve and recover the intercept.}
+We can now solve for the slope and recover the intercept.
 If the heights are not all equal, then
 $\sum_i h_i^2-n\bar h^2>0$, and hence
 \[
@@ -120,9 +114,8 @@ $\sum_i h_i^2-n\bar h^2>0$, and hence
        \hat a_0&=\bar w-\hat a_1\bar h.
     \end{aligned}}
 \]
-\end{tcolorbox}
 
-\paragraph*{Centered form.}
+\subsubsection{Centered Coefficients}
 The formulas have another useful expression. Expanding
 and using $\sum_i h_i=n\bar h$ and
 $\sum_i w_i=n\bar w$ shows
@@ -141,10 +134,11 @@ Therefore,
            {\sum_i(h_i-\bar h)^2}.}
 \]
 The numerator measures how height and weight vary together;
-the denominator measures the variation in height. We will
-return to this connection when studying covariance and variance.
+the denominator measures the variation in height. These are the
+empirical counterparts of covariance and variance from
+Section~\ref{subsec:covariance}.
 
-\paragraph*{Why this is a global minimum.}
+\subsubsection{Global Optimality and Degenerate Inputs}
 The two first-order equations are necessary for a minimum,
 but on their own do not prove that the solution minimizes
 $L$. Let $(\hat a_0,\hat a_1)$ satisfy them, and put
@@ -166,6 +160,86 @@ If all heights equal $c$, any pair satisfying
 $a_0+a_1c=\bar w$ is optimal: the data determine the
 prediction at $c$ but not a unique slope and intercept.
 
+\subsection{Fixed-Slope Fits and the Sample-Mean Point}
+\hypertarget{roadmap-bfd6df8}{}
+\label{subsec:least-squares-intercept}
+
+The first normal equation also has a separate interpretation.
+\emph{Before} choosing an optimal slope, fixing \emph{any}
+$a_1$ and minimizing just over $a_0$ gives
+\[
+    \boxed{a_0^*(a_1)=\bar w-a_1\bar h.}
+\]
+This is the unique global minimum in $a_0$ for the chosen
+slope, since
+\[
+    \frac{\partial^2 L}{\partial a_0^2}=2>0.
+\]
+Thus it is valid either to eliminate $a_0$ first and then
+minimize over $a_1$, or to solve both first-order equations
+simultaneously as above. Both produce the same solution.
+
+\begin{remark}[A family of lines through the sample-mean point]
+The sample means $\bar h$ and $\bar w$ are fixed by the data.
+Thus
+\[
+    a_0^*(a_1)=\bar w-\bar h\,a_1
+\]
+is a straight-line relationship \emph{in parameter space}, whose
+coordinates are $(a_1,a_0)$. For every choice of slope $a_1$,
+it gives the unique intercept minimizing the loss with that
+slope held fixed. These parameter pairs are not necessarily
+minimizers when \emph{both} parameters are free.
+
+In the original \emph{data space} with coordinates $(h,w)$,
+each such parameter pair defines the prediction line
+\[
+    \widehat w(h)=a_0^*(a_1)+a_1h
+                =\bar w+a_1(h-\bar h).
+\]
+At $h=\bar h$, the predicted value is $\bar w$.
+Hence \emph{all} these lines pass through the same point
+$(\bar h,\bar w)$, regardless of their slopes.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.90cm]
+    \definecolor{slopesteep}{HTML}{3973A5}
+    \definecolor{slopeshallow}{HTML}{25897C}
+    \definecolor{slopeflat}{HTML}{A87C28}
+    \definecolor{slopenegative}{HTML}{C46B58}
+    \draw[->,black!45] (0,0)--(9.3,0) node[right] {$h$};
+    \draw[->,black!45] (0,0)--(0,5.3) node[above] {$w$};
+    \draw[black!20,densely dashed] (4.2,0)--(4.2,2.6);
+    \draw[black!20,densely dashed] (0,2.6)--(4.2,2.6);
+    % Illustrative slopes; each line is w = 2.6 + a_1(h - 4.2).
+    \draw[slopesteep,line width=1.1pt] (0.6,0.44)--(7.8,4.76);
+    \draw[slopeshallow,line width=1.1pt] (0.6,1.88)--(7.8,3.32);
+    \draw[slopeflat,line width=1pt,densely dotted] (0.6,2.6)--(7.8,2.6);
+    \draw[slopenegative,line width=1.1pt,dashed] (0.6,3.86)--(7.8,1.34);
+    \node[right,slopesteep] at (7.9,4.76) {$a_1=0.6$};
+    \node[right,slopeshallow] at (7.9,3.32) {$a_1=0.2$};
+    \node[right,slopeflat] at (7.9,2.6) {$a_1=0$};
+    \node[right,slopenegative] at (7.9,1.34) {$a_1=-0.35$};
+    \fill[white] (4.2,2.6) circle (4pt);
+    \fill[black!80] (4.2,2.6) circle (2.3pt);
+    \node[above left,fill=white,inner sep=3pt] at (4.02,2.85)
+        {$(\bar h,\bar w)$};
+    \node[below,black!65] at (4.2,0) {$\bar h$};
+    \node[left,black!65] at (0,2.6) {$\bar w$};
+\end{tikzpicture}
+
+{\small\emph{Schematic with illustrative slopes: adjusting each intercept
+to $a_0^*(a_1)$ keeps every line anchored at $(\bar h,\bar w)$.}}
+\end{center}
+
+We may therefore picture the regression line \emph{rotating
+about the sample-mean point}: changing $a_1$ adjusts $a_0$
+to keep that point fixed. Minimizing over $a_0$ first has
+reduced the original two-parameter problem to this
+one-parameter family. The remaining task is to choose the
+slope that minimizes the total squared residuals (or to
+identify all minimizing slopes if the solution is not unique).
+\end{remark}
 
 \subsection{Geometric Meaning of the Normal Equations}
 \hypertarget{roadmap-d318b63}{}
@@ -249,87 +323,6 @@ This says that the residual is orthogonal to every column
 of $X$. We will develop the matrix formulation more fully
 when studying multiple linear regression.
 
-\subsection{The Optimal Intercept for a Fixed Slope}
-\hypertarget{roadmap-bfd6df8}{}
-\label{subsec:least-squares-intercept}
-
-The first normal equation also has a separate interpretation.
-\emph{Before} choosing an optimal slope, fixing \emph{any}
-$a_1$ and minimizing just over $a_0$ gives
-\[
-    \boxed{a_0^*(a_1)=\bar w-a_1\bar h.}
-\]
-This is the unique global minimum in $a_0$ for the chosen
-slope, since
-\[
-    \frac{\partial^2 L}{\partial a_0^2}=2>0.
-\]
-Thus it is valid either to eliminate $a_0$ first and then
-minimize over $a_1$, or to solve both first-order equations
-simultaneously as above. Both produce the same solution.
-
-\begin{remark}[A family of lines through the sample-mean point]
-The sample means $\bar h$ and $\bar w$ are fixed by the data.
-Thus
-\[
-    a_0^*(a_1)=\bar w-\bar h\,a_1
-\]
-is a straight-line relationship \emph{in parameter space}, whose
-coordinates are $(a_1,a_0)$. For every choice of slope $a_1$,
-it gives the unique intercept minimizing the loss with that
-slope held fixed. These parameter pairs are not necessarily
-minimizers when \emph{both} parameters are free.
-
-In the original \emph{data space} with coordinates $(h,w)$,
-each such parameter pair defines the prediction line
-\[
-    \widehat w(h)=a_0^*(a_1)+a_1h
-                =\bar w+a_1(h-\bar h).
-\]
-At $h=\bar h$, the predicted value is $\bar w$.
-Hence \emph{all} these lines pass through the same point
-$(\bar h,\bar w)$, regardless of their slopes.
-
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=0.90cm]
-    \definecolor{slopesteep}{HTML}{3973A5}
-    \definecolor{slopeshallow}{HTML}{25897C}
-    \definecolor{slopeflat}{HTML}{A87C28}
-    \definecolor{slopenegative}{HTML}{C46B58}
-    \draw[->,black!45] (0,0)--(9.3,0) node[right] {$h$};
-    \draw[->,black!45] (0,0)--(0,5.3) node[above] {$w$};
-    \draw[black!20,densely dashed] (4.2,0)--(4.2,2.6);
-    \draw[black!20,densely dashed] (0,2.6)--(4.2,2.6);
-    % Illustrative slopes; each line is w = 2.6 + a_1(h - 4.2).
-    \draw[slopesteep,line width=1.1pt] (0.6,0.44)--(7.8,4.76);
-    \draw[slopeshallow,line width=1.1pt] (0.6,1.88)--(7.8,3.32);
-    \draw[slopeflat,line width=1pt,densely dotted] (0.6,2.6)--(7.8,2.6);
-    \draw[slopenegative,line width=1.1pt,dashed] (0.6,3.86)--(7.8,1.34);
-    \node[right,slopesteep] at (7.9,4.76) {$a_1=0.6$};
-    \node[right,slopeshallow] at (7.9,3.32) {$a_1=0.2$};
-    \node[right,slopeflat] at (7.9,2.6) {$a_1=0$};
-    \node[right,slopenegative] at (7.9,1.34) {$a_1=-0.35$};
-    \fill[white] (4.2,2.6) circle (4pt);
-    \fill[black!80] (4.2,2.6) circle (2.3pt);
-    \node[above left,fill=white,inner sep=3pt] at (4.02,2.85)
-        {$(\bar h,\bar w)$};
-    \node[below,black!65] at (4.2,0) {$\bar h$};
-    \node[left,black!65] at (0,2.6) {$\bar w$};
-\end{tikzpicture}
-
-{\small\emph{Schematic with illustrative slopes: adjusting each intercept
-to $a_0^*(a_1)$ keeps every line anchored at $(\bar h,\bar w)$.}}
-\end{center}
-
-We may therefore picture the regression line \emph{rotating
-about the sample-mean point}: changing $a_1$ adjusts $a_0$
-to keep that point fixed. Minimizing over $a_0$ first has
-reduced the original two-parameter problem to this
-one-parameter family. The remaining task is to choose the
-slope that minimizes the total squared residuals (or to
-identify all minimizing slopes if the solution is not unique).
-\end{remark}
-
 \subsection{Numerical Verification}
 \label{subsec:least-squares-example}
 \source{Princeton COS 324, \emph{Introduction to Machine Learning},
@@ -393,14 +386,12 @@ Finally, the mean squared error is
       =\boxed{\frac{50}{3}}.
 \]
 
-
-\subsection{Multiple Linear Regression: Model and Least Squares}
+\subsection{The Multiple-Regression Model and Design Matrix}
 \label{subsec:multiple-linear-regression-setup}
 \source{Hastie, Tibshirani, and Friedman,
 \emph{The Elements of Statistical Learning}, Section 2.3.1,
 equations (2.1)--(2.7).}
 
-\paragraph*{Model and notation.}
 For one observation, let $p\geq1$ be the number of features.
 Each feature $x_j\in\mathbb R$ is a scalar; together they
 form the input column vector
@@ -428,7 +419,7 @@ $\widehat y(\mathbf x)=\widetilde{\mathbf x}^{\mathsf T}
 \widehat{\boldsymbol\beta}\in\mathbb R$: the product of
 a $1\times(p+1)$ row and a $(p+1)\times1$ column.
 
-\paragraph*{From individual predictions to the design matrix.}
+To fit the same rule to many observations, stack the inputs into a design matrix.
 For $N$ observations, the subscript $i$ identifies the
 observation: $\mathbf x_i\in\mathbb R^p$ is one input
 vector, $y_i\in\mathbb R$ is its scalar output, and
@@ -452,7 +443,7 @@ observations; $\widetilde{\mathbf x}_i^{\mathsf T}
 \boldsymbol\beta\in\mathbb R$ is one scalar prediction.
 Here $X$ denotes the design matrix, not a single input.
 
-\paragraph*{Least-squares objective.}
+The fitting objective combines the residuals from all observations.
 The residual for observation $i$ is the scalar
 $y_i-\widetilde{\mathbf x}_i^{\mathsf T}\boldsymbol\beta$.
 The residual vector $\mathbf y-X\boldsymbol\beta$
@@ -471,7 +462,8 @@ $L(\boldsymbol\beta)=\operatorname{RSS}(\boldsymbol\beta)/N$.
 The factor $1/N$ does not depend on the parameters,
 so both objectives have exactly the same minimizers.
 
-\paragraph*{Normal equations and solution.}
+\subsection{Matrix Least Squares and Rank}
+\label{subsec:matrix-least-squares-rank}
 The data $X$ and $\mathbf y$ are fixed; the variable
 is the $(p+1)\times1$ coefficient vector
 $\boldsymbol\beta$. Differentiating the quadratic
@@ -516,8 +508,8 @@ $X^{\mathsf T}X$ has shape $(p+1)\times(p+1)$,
 and $X^{\mathsf T}\mathbf y$ has shape $(p+1)\times1$.
 Geometrically, the residual vector is orthogonal to
 every column of $X$, hence to the space of possible
-prediction vectors (see the preceding subsection on
-the geometry of the normal equations).
+prediction vectors, as in the projection interpretation of
+Section~\ref{subsec:normal-equations-geometry}.
 
 If $X^{\mathsf T}X$ is nonsingular, the unique fitted
 coefficient vector is
@@ -543,51 +535,8 @@ scalar prediction is $\widehat y(\mathbf x_0)
 \widehat{\boldsymbol\beta}$, where the augmented input
 has a leading coordinate $1$.
 
-\begin{remark}[Geometry of the fitted rule]
-With $p$ input coordinates $\mathbf x\in\mathbb R^p$
-and one scalar prediction $\widehat y\in\mathbb R$,
-the graph of the fitted model lies in the
-$(p+1)$-dimensional \emph{input--output space}:
-\[
- G=\bigl\{(\mathbf x,\widehat y)\in\mathbb R^{p+1}:
- \widehat y=\widehat\beta_0+
- \textstyle\sum_{j=1}^p\widehat\beta_jx_j\bigr\}.
-\]
-Rearranging gives one linear equation in $p+1$
-coordinates, so $G$ is a $p$-dimensional
-\emph{hyperplane} (a line when $p=1$, a plane
-when $p=2$). At $\mathbf x=\mathbf0$, the predicted
-output is $\widehat\beta_0$. Thus $G$ is a linear
-subspace if $\widehat\beta_0=0$, and an affine
-hyperplane not passing through the origin otherwise.
-
-Writing the prediction as
-$\widetilde{\mathbf x}^{\mathsf T}
-\widehat{\boldsymbol\beta}$ does not change this
-geometry: the added input coordinate is fixed at $1$,
-not free to vary. The hyperplane interpretation
-expresses the model's restriction: each predictor
-has a constant additive effect, since increasing
-$x_j$ by one while holding the other inputs fixed
-changes $\widehat y$ by $\widehat\beta_j$.
-Consequently, the model cannot directly represent
-a curved relationship in the original predictors.
-Equivalently, the gradient with respect to the
-\emph{input} is the constant $p\times1$ vector
-\[
- \nabla_{\mathbf x}\widehat y
- =(\widehat\beta_1,\ldots,\widehat\beta_p)^{\mathsf T}.
-\]
-When nonzero, it points in the direction of steepest
-increase in predicted output. This is distinct from
-the gradient of RSS with respect to the
-\emph{coefficients} used in fitting.
-
-This graph in $\mathbb R^{p+1}$ is distinct from
-the column space of the design matrix in $\mathbb R^N$,
-onto which least squares projects the observed
-response vector.
-\end{remark}
+\subsection{A Worked Matrix-Regression Example}
+\label{subsec:matrix-regression-example}
 
 \begin{eg}[Shapes in a complete regression example]
 Consider the following illustrative dataset, with $N=4$
@@ -757,6 +706,52 @@ If $y_0$ later becomes available, it can be used to evaluate
 the prediction error. A new input need not be added to the
 training matrix or trigger a refit merely to obtain its prediction.
 \end{eg}
+
+\subsection{Geometry of the Fitted Rule}
+\label{subsec:regression-fitted-geometry}
+With $p$ input coordinates $\mathbf x\in\mathbb R^p$
+and one scalar prediction $\widehat y\in\mathbb R$,
+the graph of the fitted model lies in the
+$(p+1)$-dimensional \emph{input--output space}:
+\[
+ G=\bigl\{(\mathbf x,\widehat y)\in\mathbb R^{p+1}:
+ \widehat y=\widehat\beta_0+
+ \textstyle\sum_{j=1}^p\widehat\beta_jx_j\bigr\}.
+\]
+Rearranging gives one linear equation in $p+1$
+coordinates, so $G$ is a $p$-dimensional
+\emph{hyperplane} (a line when $p=1$, a plane
+when $p=2$). At $\mathbf x=\mathbf0$, the predicted
+output is $\widehat\beta_0$. Thus $G$ is a linear
+subspace if $\widehat\beta_0=0$, and an affine
+hyperplane not passing through the origin otherwise.
+
+Writing the prediction as
+$\widetilde{\mathbf x}^{\mathsf T}
+\widehat{\boldsymbol\beta}$ does not change this
+geometry: the added input coordinate is fixed at $1$,
+not free to vary. The hyperplane interpretation
+expresses the model's restriction: each predictor
+has a constant additive effect, since increasing
+$x_j$ by one while holding the other inputs fixed
+changes $\widehat y$ by $\widehat\beta_j$.
+Consequently, the model cannot directly represent
+a curved relationship in the original predictors.
+Equivalently, the gradient with respect to the
+\emph{input} is the constant $p\times1$ vector
+\[
+ \nabla_{\mathbf x}\widehat y
+ =(\widehat\beta_1,\ldots,\widehat\beta_p)^{\mathsf T}.
+\]
+When nonzero, it points in the direction of steepest
+increase in predicted output. This is distinct from
+the gradient of RSS with respect to the
+\emph{coefficients} used in fitting.
+
+This graph in $\mathbb R^{p+1}$ is distinct from
+the column space of the design matrix in $\mathbb R^N$,
+onto which least squares projects the observed
+response vector.
 
 Thresholding a fitted regression score to obtain class labels is
 discussed in Section~\ref{subsec:linear-regression-classification}.

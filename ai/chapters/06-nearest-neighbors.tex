@@ -8,7 +8,6 @@
 \subsection{The Prediction Rule}
 \label{subsec:knn-prediction-rule}
 
-\paragraph*{Intuition: nearby points vote.}
 The guiding assumption of \emph{$k$-nearest neighbors} ($k$-NN)
 is that inputs that are similar tend to have similar labels.
 For a new point $\mathbf x$, find the $k$ closest labeled
@@ -57,7 +56,6 @@ the predicted label is $+1$, as in Cornell's example.
 \end{center}
 \end{eg}
 
-\paragraph*{Formal classification rule.}
 Let $D=((\mathbf x_i,y_i))_{i=1}^n$ be an indexed training
 sample with labels in a finite set $\mathcal Y$. Fix a distance
 $\operatorname{dist}$ and an integer $1\le k\le n$. For a test
@@ -104,7 +102,6 @@ The better the distance reflects similarity relevant to
 the labels, the more useful the nearest-neighbor rule can be.
 The distance metric is thus a central modeling choice.
 
-\paragraph*{Minkowski distances.}
 For $\mathbf x,\mathbf z\in\mathbb R^d$ and $p\geq1$,
 the Minkowski (or $L^p$) distance is
 \[
@@ -151,17 +148,15 @@ Once the distance and voting rule are fixed, we can compare
 $1$-NN with the Bayes optimal classifier from
 Section~\ref{subsec:bayes-optimal-classification}.
 
-
 \subsection{The Asymptotic Error of 1-NN}
 \label{subsec:one-nn-error}
 
-\paragraph*{Why study $1$-NN?}
 The $1$-nearest-neighbor classifier copies the label of
 the single closest training observation. How close can
 its error come to the Bayes optimal error as the number
 of training observations tends to infinity?
 
-\paragraph*{First, the inputs get close.}
+\subsubsection{Nearest-Input Convergence}
 Assume the training pairs and a fresh test pair are i.i.d.
 Fix an input $\mathbf x$ in the support of the input
 distribution, and assume the conditional class probabilities
@@ -183,7 +178,7 @@ conditional label probabilities approach those at
 $\mathbf x$. Its label and the test label nevertheless
 remain independent draws conditional on their inputs.
 
-\paragraph*{The limiting error at a fixed input.}
+\subsubsection{Limiting Conditional Error}
 Consider binary labels $Y\in\{+1,-1\}$ and write
 \[
  p=P(Y=+1\mid X=\mathbf x),\qquad
@@ -213,7 +208,7 @@ For instance, if $p=0.8$, the Bayes error
 at $\mathbf x$ is $0.2$, whereas the limiting
 $1$-NN error is $2(0.8)(0.2)=0.32$.
 
-\paragraph*{The factor-of-two bound.}
+\subsubsection{Comparison with Bayes Error}
 Because
 \[
  \begin{aligned}
@@ -252,7 +247,7 @@ Dimensionality}, lecture material; Hastie, Tibshirani, and
 Friedman, \emph{The Elements of Statistical Learning},
 Section 2.5.}
 
-\paragraph*{The issue is locality, not finding a nearest point.}
+\subsubsection{Nearest Points and Local Similarity}
 \textbf{With limited data, collecting enough neighbors may require
 searching too far for local similarity to be informative.}
 Provided $n\ge k$, we can always select $k$ nearest training
@@ -280,7 +275,7 @@ is large, the selected neighbors may have quite different label
 distributions. Close pairs can still occur; the challenge is
 \emph{reliably populating a sufficiently local region}.
 
-\paragraph*{A uniform model: how much data does locality cost?}
+\subsubsection{A Uniform Model for Neighborhood Counts}
 Suppose $X_1,\ldots,X_n$ are independent and uniform on $[0,1]^d$.
 Fix an axis-aligned subcube $C\subseteq[0,1]^d$ of side length
 $\ell$. Its volume is $\ell^d$, and the full cube has volume $1$,
@@ -345,7 +340,7 @@ The same phenomenon appears if each coordinate is partitioned
 into $m$ intervals: there are $m^d$ cells and only $n/m^d$
 expected observations per cell.
 
-\paragraph*{Why $90\%$ of each coordinate is not $90\%$ of the points.}
+\subsubsection{Coordinate Width and Probability Mass}
 Coordinate width and total volume measure different things.
 For a fixed subcube with $\ell=0.9$, an observation must satisfy
 \emph{all} $d$ coordinate restrictions to belong to the cube.
@@ -528,7 +523,8 @@ selecting the $k$ nearest observations and counting their
 votes. For fixed $d$, this distance-computation cost grows
 linearly with the training-set size. By comparison, a trained
 linear classifier such as a perceptron evaluates one inner
-product in $O(d)$ time per prediction.
+product in $O(d)$ time per prediction
+(Section~\ref{subsec:linear-classifier-prediction-cost}).
 
 Thus increasing the sample can improve neighborhood locality
 while also making a straightforward neighbor search more
