@@ -8,62 +8,72 @@
 \emph{Supervised Learning},
 \href{https://www.cs.cornell.edu/courses/cs4780/2024sp/lectures/lecturenote01_MLsetup.html}{lecture notes}.}
 
-In \emph{supervised learning}, labeled examples are used to
-learn a rule for predicting the output of a new input.
-The training dataset is
+In \emph{supervised learning}, we use labeled observations to
+learn a rule for predicting the label of a new input.
+We begin by specifying the spaces in which these objects live.
+
+\begin{defi}[Input and label spaces]
+The \emph{input space} $\mathcal X$ contains possible
+inputs, and the \emph{label space} $\mathcal Y$ contains
+possible outputs. A labeled observation is a pair
+$(\mathbf x,y)\in\mathcal X\times\mathcal Y$.
+In statistics, inputs are also called \emph{covariates}
+and outputs \emph{responses}.
+\end{defi}
+
+To describe observations \emph{before} they are
+collected, we use random variables. On a probability
+space $(\Omega,\mathcal F,P)$, these are functions
+\[
+ X_i:\Omega\to\mathcal X,\qquad
+ Y_i:\Omega\to\mathcal Y.
+\]
+A possible outcome $\omega$ determines their values
+$X_i(\omega)$ and $Y_i(\omega)$. Thus
+$\{Y_i=y\}$ abbreviates the event
+$\{\omega:Y_i(\omega)=y\}$, and $P(Y_i=y)$
+is the probability of that event.
+
+\begin{defi}[Random observation and its distribution]
+The $i$th observation, before sampling, is the
+\emph{random pair} $(X_i,Y_i)$. Its \emph{joint
+distribution} specifies the probabilities of
+input--label combinations, rather than merely the
+separate distributions of $X_i$ and $Y_i$.
+For discrete inputs and labels, for example,
+it specifies $P(X_i=x,Y_i=y)$.
+
+Once the observation is collected, its realized
+value is written $(\mathbf x_i,y_i)$. The dataset
+of $n$ realized observations is
 \[
  D=\{(\mathbf x_i,y_i):i=1,\ldots,n\}
-    \subseteq\mathcal X\times\mathcal Y.
+ \subseteq\mathcal X\times\mathcal Y.
 \]
-Here $\mathcal X$ is the \emph{input (feature) space},
-$\mathcal Y$ the \emph{output (label) space},
-$\mathbf x_i$ the input of example $i$, and $y_i$ its
-observed label. A \emph{data point} or \emph{observation}
-is the entire pair $(\mathbf x_i,y_i)$, not just its label.
-(In statistics, inputs are also called \emph{covariates}
-and outputs \emph{responses}.)
+\end{defi}
 
-We model the examples as independent draws from an unknown
-joint probability distribution $\mathcal P$ on
-$\mathcal X\times\mathcal Y$:
+We usually model the random observations as draws
+from an unknown joint distribution $\mathcal P$:
 \[
  (X_i,Y_i)\overset{\mathrm{i.i.d.}}{\sim}\mathcal P,
  \qquad i=1,\ldots,n.
 \]
-A random variable is a function on a probability space
-$(\Omega,\mathcal F,P)$: for example,
-$X_i:\Omega\to\mathcal X$ and $Y_i:\Omega\to\mathcal Y$.
-An outcome $\omega\in\Omega$ determines the values
-$X_i(\omega)$ and $Y_i(\omega)$; the probability
-measure $P$ assigns probabilities to events such as
-$\{\omega:Y_i(\omega)=y\}$, abbreviated $\{Y_i=y\}$.
-The \emph{distribution} (law) of a random variable
-specifies the probabilities of its possible values;
-for example, $P(Y_i=y)$ denotes the probability of
-one particular label. The joint distribution of
-$(X_i,Y_i)$ instead describes the two values together,
-e.g.\ $P(X_i=x,Y_i=y)$ in the discrete case.
 
-Here $(X_i,Y_i)$ is a \emph{random pair}: $X_i$ is the
-random input and $Y_i$ its random label. Before sampling,
-either may take different values; after sampling, the
-$i$th observation is the realized pair $(\mathbf x_i,y_i)$
-recorded in $D$. The joint distribution $\mathcal P$
-specifies probabilities for input--label combinations,
-not merely the separate distributions of inputs and labels.
+\begin{remark}[What the i.i.d.\ assumption says]
+\emph{Identically distributed} means every
+$(X_i,Y_i)$ has the same joint distribution
+$\mathcal P$. \emph{Independent} means different
+\emph{entire pairs} are independent.
 
-The i.i.d.\ assumption has two distinct parts:
-\emph{identically distributed} means that every random
-pair $(X_i,Y_i)$ has the same joint law $\mathcal P$;
-\emph{independent} means that different entire pairs
-are independent. It does \emph{not} require $X_i$
-and $Y_i$ within a pair to be independent---their
-relationship is typically what we want to learn.
-Having the same joint law alone does not imply that
-different pairs are independent. We observe only the
-finite sample, not $\mathcal P$ itself, and the i.i.d.\
-condition is a modeling assumption rather than a
-guarantee for every dataset.
+This does not require $X_i$ and $Y_i$ to be
+independent \emph{within} an observation: their
+relationship is often exactly what we wish to learn.
+Conversely, having the same joint distribution
+does not by itself make different pairs independent.
+The i.i.d.\ condition is an assumption about the
+sampling process, not a guarantee for every dataset.
+We observe the sample $D$, not $\mathcal P$ itself.
+\end{remark}
 
 \begin{eg}[Email spam detection]
 A labeled example is an email paired with its known
