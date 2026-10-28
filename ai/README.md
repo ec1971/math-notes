@@ -36,7 +36,7 @@ Use this growing map to **combine explanations, not accumulate sources**:
 
 | Chapter | Current permanent notes | Practice |
 | --- | --- | --- |
-| 1. Supervised learning and evaluation | [Sampling assumptions, feature representations, hypothesis classes, training and prediction, validation/testing, and held-out risk estimation](chapters/01-supervised-learning.tex) | [Exercise index](exercises/README.md) |
+| 1. Supervised learning and evaluation | [Sampling assumptions, feature representations, hypothesis classes, training and prediction, validation/testing, and held-out risk estimation](chapters/01-supervised-learning.tex) | [Source-linked exercises and explicit supplements at the relevant concepts](exercises/README.md#supervised-learning-and-evaluation) |
 | 2. Probability and statistical inference | [Probability rules, conditional expectation, covariance, independence, empirical distributions, MLE, smoothing, Bayesian updating, MAP, and posterior prediction](chapters/02-probability-and-inference.tex) | [Probability practice](exercises/README.md#probability-inference-and-estimation) |
 | 3. Decision theory and learning objectives | [The known-distribution benchmark, loss and risk, optimal squared-loss prediction, Bayes classification, ERM, uncertainty, and generative/discriminative modeling](chapters/03-decision-theory.tex) | [Optimization and generalization](exercises/README.md#optimization-and-generalization) |
 | 4. Linear regression | [Simple and multiple regression, normal equations, projection geometry, and worked examples](chapters/04-linear-regression.tex) | [Least-squares practice](exercises/README.md#linear-models-and-least-squares) |
@@ -72,6 +72,15 @@ archived 2019 assignments, Berkeley CS189, Stanford CS229, and textbook
 problems. Favor a small number of substantial derivations, examples or
 counterexamples, and optional numerical experiments. Attempt problems
 before viewing posted solutions; never mark one solved until verified.
+Chapter 1 includes exercises at natural stopping points within the exposition,
+covering each subsection. The PDF cites the selected Cornell and Caltech
+homework questions, MIT notes, UML, and D2L beside the problems, and marks
+adaptations and independent supplements explicitly. The exercise index
+records exact identifiers and a source-coverage map for later chapters.
+The No Free Lunch problem is marked as a challenge.
+The [additional Cornell handouts](exercises/README.md#additional-cornell-handouts)
+are indexed by concept with recommended, optional, and deferred problems and
+source clarifications. They leave the current Chapter 1 exercise set intact.
 
 ## Working method
 

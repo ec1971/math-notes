@@ -85,6 +85,16 @@ completing multiple overlapping curricula. Discuss attempts before
 revealing solutions, do not record unsolved exercises as solved, and
 synthesize enduring mathematical ideas into the single PDF.
 
+Prefer exercises actually published in freely accessible textbooks or
+university assignments and notes. Place selected exercises at natural points
+in the exposition, with the source, exact problem identifier (or section and
+description for an unnumbered question), and a direct link beside the exercise.
+State which parts are adaptations or added extensions. Label independently
+formulated problems as supplements; do not attach a related reading as if it
+were their exercise source. Public access does not imply an open license:
+link to published problems when appropriate, and retain accurate attribution
+and any applicable license information for adapted material.
+
 ## What belongs in the permanent notes
 
 Write a **compact, coherent, mathematically rigorous reference** organized
