@@ -78,8 +78,28 @@ training example has features $\mathbf x$. In words,
 we restrict attention to examples matching
 $\mathbf x$, then find the fraction with label $y$.
 Both probabilities in the first ratio are
-\emph{estimated}, hence both carry hats. This
-direct counting approach becomes difficult when
-there are many possible feature combinations;
-we will next introduce a modeling assumption
-that makes estimation more manageable.
+\emph{estimated}, hence both carry hats.
+
+\subsection{The Difficulty with Exact Matching}
+\label{subsec:ai-naive-bayes-motivation}
+
+The estimator above only uses training examples whose
+\emph{entire} feature vector equals the test input
+$\mathbf x$. If no example matches, the denominator
+is zero and the estimate is undefined; if only a few
+match, the estimate is unreliable.
+
+This is especially problematic for high-dimensional
+features. For example, with $d$ binary coordinates,
+$\mathbf x\in\{0,1\}^d$, there are $2^d$ possible
+feature vectors: two features give $4$ combinations,
+three give $8$, and $100$ give $2^{100}$.
+Even a large training set may contain no observation
+matching a particular test vector in every coordinate.
+For continuously distributed features, an exact match
+with a fixed input has probability zero.
+
+Thus the issue is not the conditional probability
+identity, but estimating it by counting \emph{exact}
+matches. We need an approach that does not require
+many observations of every possible feature vector.
