@@ -158,6 +158,41 @@ an email remain related even when its label is
 known. Nevertheless, the simplification can give
 useful classifiers in practice.
 
-The next step is to use this factorization in
-the classification rule.
+\paragraph*{Classification rule.}
+Recall the Bayes classifier under zero--one loss
+from \hyperref[sec:decision-theory]{Decision Theory}.
+For fixed input $\mathbf x$, it chooses a label
+maximizing its conditional probability. By Bayes'
+rule and the Naive Bayes assumption,
+\[
+\begin{aligned}
+ h(\mathbf x)
+ &\in\underset{y}{\arg\max}\,
+         P(Y=y\mid X=\mathbf x)\\
+ &=\underset{y}{\arg\max}\,
+   \frac{P(X=\mathbf x\mid Y=y)P(Y=y)}
+        {P(X=\mathbf x)}\\
+ &=\underset{y}{\arg\max}\,
+   P(X=\mathbf x\mid Y=y)P(Y=y)\\
+ &=\underset{y}{\arg\max}\,
+   \left[P(Y=y)\prod_{j=1}^d
+      P(X_j=x_j\mid Y=y)\right].
+\end{aligned}
+\]
+The denominator is positive and independent of
+the candidate label $y$, so it can be dropped
+inside the maximization. For positive factors,
+the strictly increasing logarithm preserves
+the maximizing label and converts products to
+sums:
+\[
+ \boxed{
+ h(\mathbf x)\in\underset{y}{\arg\max}
+ \left[\sum_{j=1}^d
+ \log P(X_j=x_j\mid Y=y)+\log P(Y=y)\right].
+ }
+\]
+The probabilities in this rule still need to
+be estimated from training data.
+
 
