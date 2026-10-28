@@ -103,4 +103,61 @@ exact matches. This motivates a model that avoids
 requiring repeated observations of every feature
 combination.
 
-\todo{Continue with conditional independence of features given the class and the Naive Bayes classifier.}
+\paragraph*{Reversing the conditional probability.}
+The problem is that directly estimating
+$P(Y=y\mid X=\mathbf x)$ requires observations
+matching the entire feature vector. Naive Bayes
+begins by turning the conditional probability
+around, using Bayes' rule:
+\[
+ P(Y=y\mid X=\mathbf x)
+ =\frac{P(X=\mathbf x\mid Y=y)P(Y=y)}
+        {P(X=\mathbf x)}.
+\]
+We can estimate the class probability $P(Y=y)$
+by counting labels, just as in the earlier
+coin-toss example:
+\[
+ \widehat P(Y=y)
+ =\frac1n\sum_{i=1}^n\mathbf1_{\{y_i=y\}}.
+\]
+The challenge is now to estimate
+$P(X=\mathbf x\mid Y=y)$: the distribution of
+\emph{entire feature vectors within a class}.
+Reversing the conditional alone does not remove
+the high-dimensional difficulty.
+
+\paragraph*{The Naive Bayes assumption.}
+Write $\mathbf X=(X_1,\ldots,X_d)$ and
+$\mathbf x=(x_1,\ldots,x_d)$. The additional
+assumption is that the features are \emph{mutually
+independent conditional on the class label}:
+\[
+ \boxed{
+ P(X_1=x_1,\ldots,X_d=x_d\mid Y=y)
+ =\prod_{j=1}^d P(X_j=x_j\mid Y=y).
+ }
+\]
+Thus, rather than estimating the probability of a
+whole feature combination within each class, we
+may estimate one feature at a time. Each factor
+$P(X_j=x_j\mid Y=y)$ is the probability of seeing
+value $x_j$ in feature $j$, among observations
+belonging to class $y$. Conditional independence
+does \emph{not} assert that the features are
+independent without knowing the class.
+
+For spam classification, the features might
+indicate whether particular words appear in an
+email, and $Y$ indicates spam or not spam.
+The assumption says that \emph{given} the label,
+the presence of each word is independent of the
+presence of every other word (jointly, not merely
+pairwise). This is usually unrealistic: words in
+an email remain related even when its label is
+known. Nevertheless, the simplification can give
+useful classifiers in practice.
+
+The next step is to use this factorization in
+the classification rule.
+
