@@ -11,41 +11,52 @@
 \section{Supervised Learning}
 \subsection{Cornell CS 4780, Fall 2018 Homework 1, Problem 1.1}
 \paragraph*{Supervised learning formulation (part 1).}
-We formulate the task as a multiclass classification
-problem. Let $\mathcal X$ be the space of possible images
-and $\mathcal Y=\{1,\ldots,20\}$ the set of object
-categories. A randomly encountered image and its label
-form a pair $(X,Y)$ with an unknown deployment joint
-distribution $P_{\mathrm{deploy}}(X,Y)$.
+First specify the \emph{input space} $\mathcal X$:
+the set of images the classifier may receive.
+For example, if the images are represented as
+fixed-size arrays of height $H$, width $W$, and
+$C$ channels, we may take
+$\mathcal X\subseteq\mathbb R^{H\times W\times C}$.
+The problem does not specify image dimensions,
+so the abstract image space $\mathcal X$ suffices.
 
-The available dataset is
+The \emph{label space} is the set of 20 object
+categories,
 \[
- D=\{(\mathbf x_i,y_i)\}_{i=1}^{100000},
- \qquad \mathbf x_i\in\mathcal X,\quad y_i\in\mathcal Y.
+ \mathcal Y=\{1,2,\ldots,20\}.
 \]
-Each image contains one object and has exactly one
-label. Our goal is to learn a classifier
+Since each image contains exactly one object with
+one category, this is a multiclass, single-label
+classification problem.
+
+The available labeled observations are
 \[
- h:\mathcal X\longrightarrow\mathcal Y
+ D=\{(x_i,y_i)\}_{i=1}^{100000},
+ \qquad x_i\in\mathcal X,\quad y_i\in\mathcal Y.
 \]
-that predicts the category of a new image. Under
-zero--one loss, the population objective is to minimize
+The objective is to learn a prediction function
+$h:\mathcal X\to\mathcal Y$ that classifies
+previously unseen images.
+
+For evaluation after deployment, let $(X,Y)$ be
+a new image-label pair from the target distribution
+$P_{\mathrm{deploy}}$. The problem specifies
+\[
+ P_{\mathrm{deploy}}(Y=c)=\frac1{20}
+ \qquad(c\in\mathcal Y).
+\]
+Thus only the marginal label distribution is known
+to be uniform; neither the distribution of images
+given a category nor the joint distribution is
+specified. Under zero--one loss the population
+classification error is
 \[
  R_{\mathrm{deploy}}(h)
  =P_{\mathrm{deploy}}\bigl(h(X)\ne Y\bigr).
 \]
-Since the problem states that the 20 categories are
-equally likely after deployment,
-\[
- P_{\mathrm{deploy}}(Y=c)=\frac1{20},
- \qquad c\in\mathcal Y.
-\]
-This specifies only the marginal distribution of
-labels; it does not imply that $P(X\mid Y)$ or the
-joint distribution $P(X,Y)$ is uniform. The dataset
-also contains 5,000 images per category, but its
-balance alone does not establish how its images
-were sampled.
+The given dataset has 5,000 images per category,
+but this balance alone does not establish that it
+was sampled i.i.d.\ from the deployment distribution.
 
 \paragraph*{Remaining parts.}
 Train/validation/test split design and Problem 1.2
