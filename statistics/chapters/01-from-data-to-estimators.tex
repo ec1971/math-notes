@@ -1,11 +1,10 @@
 % !TeX root = ../main.tex
-\section{From Observations to Estimators}
+\section{Statistical Models and Estimation}
 
-We begin with a concrete question: how can observations about a
-small number of individuals tell us something about a larger
-population? The experiment suggests a natural calculation, but
-it also reveals why a numerical result alone cannot tell us
-how accurate that calculation is.
+Statistics uses observations from a sample to learn about a
+larger population. A sample often suggests a natural estimate
+of an unknown quantity; assessing its accuracy requires a
+probabilistic model for the observations.
 
 \begin{eg}[Head-turning preference]
 Is there a preference for turning one's head to the right when
@@ -19,12 +18,43 @@ observed couples turned right. The observed proportion is
   \frac{80}{124}\approx0.645.
 \]
 Since this exceeds \(1/2\), the sample suggests a rightward
-preference. But it does not by itself establish how reliable
+preference. It does not by itself establish how reliable
 that conclusion is.
+\end{eg}
 
-To express the calculation mathematically, for each
-\(i=1,\ldots,n\), let \(R_i:\Omega\to\{0,1\}\) record
-the \(i\)-th couple's outcome:
+\subsection{Probability distributions}
+
+A probabilistic model specifies how probability is assigned
+to the possible observations. Recall that a random variable
+\(X:\Omega\to\mathbb R\) assigns a numerical value to each
+experimental outcome. Its \emph{distribution} describes how
+probability is assigned to those values: if \(P\) is the
+probability measure on \(\Omega\), the distribution of \(X\)
+is the probability measure \(P_X\) on \(\mathbb R\) defined by
+\[
+  \boxed{P_X(A)=P(X\in A)
+    =P(\{\omega\in\Omega:X(\omega)\in A\})}
+\]
+for every Borel set \(A\subseteq\mathbb R\). This definition
+applies whether \(X\) is discrete or continuous.
+
+For a discrete random variable, the \emph{probability mass
+function} is \(p_X(x)=P(X=x)\); probabilities are obtained by
+summing these masses. If \(X\) has a \emph{probability density
+function} \(f_X\), then
+\[
+  P(X\in A)=\int_A f_X(x)\,dx.
+\]
+In this case \(P(X=x)=0\) for each individual \(x\), so the
+density is not itself the probability at a point. Not every
+distribution admits a density; the definition through \(P_X\)
+is the more general one.
+
+\subsection{The Bernoulli model}
+
+Returning to the head-turning example, let
+\(R_i:\Omega\to\{0,1\}\), for \(i=1,\ldots,n\), be the
+indicator random variable for the \(i\)-th couple's right turn:
 \[
   R_i(\omega)=
   \begin{cases}
@@ -32,99 +62,8 @@ the \(i\)-th couple's outcome:
     0,&\text{otherwise}.
   \end{cases}
 \]
-Before we collect data, each \(R_i\) is a random variable.
-The total number of right turns is \(\sum_{i=1}^n R_i\), so
-the sample proportion is its sample mean:
-\[
-  \boxed{\hat p=\overline R_n=\frac1n\sum_{i=1}^n R_i.}
-\]
-For an observed outcome \(\omega\), put \(r_i=R_i(\omega)\).
-Then \(\hat p(\omega)=\frac1n\sum_{i=1}^n r_i\);
-in the study this equals \(80/124\).
-
-Now consider a much smaller sample: RIGHT, RIGHT, LEFT.
-Its observed proportion is \(2/3\), even higher than
-\(80/124\), but based on only three observations.
-Intuitively, a larger sample should give a more reliable
-answer. How close is \(\hat p\) likely to be to the
-unknown \(p\), and how large must \(n\) be to estimate
-\(p\) accurately? The observed proportions alone
-cannot answer these questions: we will need a
-probabilistic model for the observations.
-\end{eg}
-
-\begin{defi}[Estimator and estimate]
-An \emph{estimator} of a population parameter is a
-statistic---a function of the random sample---used to
-estimate that parameter. Because it depends on random
-observations, an estimator is itself a random variable.
-An \emph{estimate} is the numerical value obtained when
-the estimator is evaluated on a particular observed sample.
-
-In the experiment above, \(\hat p=\frac1n\sum_i R_i\)
-is the estimator of \(p\); \(80/124\) is the estimate.
-\end{defi}
-
-\begin{remark}[Template versus instantiated value]
-Think of an estimator as a template and an estimate as its
-instantiated value. To make the analogy precise, first define
-the fixed, deterministic rule
-\[
-  T:\{0,1\}^n\longrightarrow[0,1],
-  \qquad T(x_1,\ldots,x_n)=\frac1n\sum_{i=1}^n x_i.
-\]
-The rule \(T\) takes \(n\) \emph{numbers} as inputs, not \(n\)
-functions. Each observation \(R_i\), however, is a random variable
-and therefore itself a function on \(\Omega\).
-
-To see what applying \(T\) to random observations means, combine
-them into the random vector
-\[
-  R:\Omega\longrightarrow\{0,1\}^n,
-  \qquad R(\omega)=(R_1(\omega),\ldots,R_n(\omega)).
-\]
-The estimator is the composition
-\[
-  \boxed{\hat p=T\circ R,}
-  \qquad
-  \hat p(\omega)=T(R_1(\omega),\ldots,R_n(\omega)).
-\]
-Thus \(T\) is a fixed calculation rule, while \(\hat p\) is
-a random variable because its input \(R\) is random.
-Once the experiment produces values \(r_1,\ldots,r_n\),
-applying that same rule gives the numerical estimate
-\(T(r_1,\ldots,r_n)\), equal to \(80/124\) in our example.
-Different samples can therefore yield different estimates
-without changing either the rule or the estimator.
-\end{remark}
-
-\subsection{A probabilistic model}
-
-Before specifying a distribution for the observations, recall what
-a probability distribution is. A random variable
-\(X:\Omega\to\mathbb R\) assigns a numerical value to each
-experimental outcome. Its \emph{distribution} describes how
-probability is assigned to those values. Formally, if \(P\) is
-the probability measure on \(\Omega\), the distribution of \(X\)
-is the probability measure \(P_X\) on \(\mathbb R\) given by
-\[
-  \boxed{P_X(A)=P(X\in A)
-    =P(\{\omega\in\Omega:X(\omega)\in A\})}
-\]
-for every Borel set \(A\subseteq\mathbb R\).
-This definition does not depend on whether \(X\) is discrete
-or continuous.
-
-For a discrete random variable, the \emph{probability mass function}
-is \(p_X(x)=P(X=x)\), and probabilities are obtained by summing.
-If \(X\) has a \emph{probability density function} \(f_X\), then
-\[
-  P(X\in A)=\int_A f_X(x)\,dx.
-\]
-In this case \(P(X=x)=0\) for each individual \(x\);
-the density is not itself the probability at a point.
-Not every distribution admits a density, so the definition
-through \(P_X\) is the more general one.
+Each \(R_i\) takes only the values \(0\) and \(1\), so its
+distribution has the following form.
 
 \begin{defi}[Bernoulli distribution]
 A random variable \(X\) has a Bernoulli distribution with
@@ -135,24 +74,84 @@ if
 \]
 \end{defi}
 
-\begin{remark}[What is assumed in the Bernoulli model?]
-Because each \(R_i\) takes values only in \(\{0,1\}\),
-it necessarily has a Bernoulli distribution, say
-\(R_i\sim\operatorname{Bernoulli}(p_i)\), where
-\(p_i=P(R_i=1)\). This follows from the binary outcome
-and the fact that probabilities sum to one; it is not
-an additional modeling assumption.
-
-By contrast, assuming that all observations have the
-same parameter \(p\), and that they are independent,
-is substantive. Together these assumptions give the
+In particular, \(R_i\sim\operatorname{Bernoulli}(p_i)\), where
+\(p_i=P(R_i=1)\). This follows from the binary outcome and
+the fact that probabilities sum to one; it is not an additional
+modeling assumption. Assuming that all observations have the
+same parameter \(p\), and that they are independent, is
+substantive. Together these assumptions give the
 \emph{i.i.d.\ Bernoulli model}
 \[
   R_1,\ldots,R_n\overset{\mathrm{i.i.d.}}{\sim}
   \operatorname{Bernoulli}(p).
 \]
-The model connects the sample proportion to a single
-population parameter, and makes it possible to analyze
-the estimator's accuracy. Whether its assumptions are
-reasonable depends on how the couples were sampled.
-\end{remark}
+The model connects the sample proportion to a single population
+parameter and makes it possible to analyze the estimator's
+accuracy. Whether its assumptions are reasonable depends on
+how the couples were sampled.
+
+\subsection{Estimators and estimates}
+
+For this sample, the total number of right turns is
+\(\sum_{i=1}^n R_i\), so the sample proportion is the sample mean
+\[
+  \boxed{\hat p=\overline R_n=\frac1n\sum_{i=1}^n R_i.}
+\]
+For an observed outcome \(\omega\), put \(r_i=R_i(\omega)\).
+The corresponding numerical proportion is
+\[
+  \hat p(\omega)=\frac1n\sum_{i=1}^n r_i;
+  \qquad\text{in the study, }\hat p(\omega)=\frac{80}{124}.
+\]
+This distinction between a function of the random sample
+and its observed value applies to estimation more generally.
+
+\begin{defi}[Estimator and estimate]
+An \emph{estimator} of a population parameter is a
+statistic---a function of the random sample---used to
+estimate that parameter. Because it depends on random
+observations, an estimator is itself a random variable.
+An \emph{estimate} is the numerical value obtained when
+the estimator is evaluated on a particular observed sample.
+
+In the example above, \(\hat p=\frac1n\sum_i R_i\)
+is the estimator of \(p\); \(80/124\) is the estimate.
+\end{defi}
+
+An estimator can be thought of as a template, and an estimate
+as its instantiated value. To make this precise, define the
+fixed, deterministic rule
+\[
+  T:\{0,1\}^n\longrightarrow[0,1],
+  \qquad T(x_1,\ldots,x_n)=\frac1n\sum_{i=1}^n x_i.
+\]
+The rule \(T\) takes \(n\) numbers as inputs. Each \(R_i\),
+however, is itself a function on \(\Omega\). Applying the
+rule to these random observations means composing it with
+the random vector
+\[
+  R:\Omega\longrightarrow\{0,1\}^n,
+  \qquad R(\omega)=(R_1(\omega),\ldots,R_n(\omega)).
+\]
+Thus
+\[
+  \boxed{\hat p=T\circ R,}
+  \qquad
+  \hat p(\omega)=T(R_1(\omega),\ldots,R_n(\omega)).
+\]
+The calculation rule \(T\) is fixed; the estimator \(\hat p\)
+is a random variable because its input \(R\) is random.
+Once the experiment produces values \(r_1,\ldots,r_n\),
+the same rule gives the numerical estimate \(T(r_1,\ldots,r_n)\),
+equal to \(80/124\) in the study. Different samples can yield
+different estimates without changing either the rule or
+the estimator.
+
+The size of the sample also matters. The observations RIGHT,
+RIGHT, LEFT give an estimate of \(2/3\), higher than
+\(80/124\), but based on only three observations. Intuitively,
+a larger sample should give a more reliable answer. How close
+is \(\hat p\) likely to be to the unknown \(p\), and how large
+must \(n\) be to estimate \(p\) accurately? The probabilistic
+model gives a framework for answering these questions; the observed proportions alone cannot determine
+the estimator's accuracy.
