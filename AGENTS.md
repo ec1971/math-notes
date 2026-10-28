@@ -78,9 +78,9 @@ sources if a master PDF is requested later; do not add that build now.
 Match Dexter Chua's Analysis I formatting. Preserve the unmodified header in
 `vendor/cam-notes/header.tex`, A4 article defaults, and upstream environments
 (`defi`, `thm`, `prop`, `lemma`, `cor`, `eg`, `remark`). Put personal helpers
-and accurate metadata in `preamble.tex`. Use the owner's preferred 25 mm
-margins on all four sides via the shared preamble, including headers and
-footers in the layout. Do not override fonts, statement styles, running
+and accurate metadata in `preamble.tex`. Retain the reference's default A4
+article margins and 10-point Computer Modern; do not add a geometry override
+or enlarge the text area. Do not override fonts, statement styles, running
 headers, or section page breaks.
 
 Follow textbook notation when practical (e.g., use `t` in the partial-derivative

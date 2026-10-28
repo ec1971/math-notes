@@ -66,8 +66,8 @@ pinned and copied without changes: A4, 10-point Computer Modern, unnumbered
 upright theorem environments, running headers, and a new page for each section.
 The title block uses personal-study wording and accurate author/source metadata.
 The typography follows the full A4 source of the linked Analysis I notes.
-The shared preamble sets the owner's preferred 25 mm margins on all four sides,
-with headers and footers included in the layout.
+The shared preamble retains the reference's default A4 article margins and
+text area, without a geometry override.
 
 ## Start here
 
