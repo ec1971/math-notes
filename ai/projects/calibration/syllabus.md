@@ -14,7 +14,8 @@ attributed to a textbook or paper. Attempt them before requesting solutions.
 Derivation targets specify what to recover; they are not worked solutions
 to be copied into permanent notes.
 
-Navigation: [Week 1](#week-1-connect-probability-and-classification-to-the-paper) ·
+Navigation: [Resource index](#resource-index) ·
+[Week 1](#week-1-connect-probability-and-classification-to-the-paper) ·
 [Week 2](#week-2-train-and-inspect-one-small-neural-network) ·
 [Week 3](#week-3-understand-what-calibration-measures) ·
 [Week 4](#week-4-derive-and-implement-temperature-fitting) ·
@@ -23,6 +24,21 @@ Navigation: [Week 1](#week-1-connect-probability-and-classification-to-the-paper
 [Optional reproduction/extension](#optional-weeks-78-reproduction-and-one-extension) ·
 [Double descent](#alternative-b-interpolation-and-double-descent) ·
 [LLM self-assessment](#later-branch-language-model-self-assessment).
+
+## Resource index
+
+| Resource | Open | What it contains |
+| --- | --- | --- |
+| Project overview | [Overview and alternatives](README.md) | Project choice, fit with the current notes, and milestones. |
+| Session 1 detailed reading pack | [Printable PDF](build/session-01.pdf) · [LaTeX source](session-01.tex) | Guided paper reading, Figure 1 worksheet, five diagnostic problems, optional reference notes with worked examples, handwriting space, and a session record. |
+| Paper and prerequisite readings | [Sources to keep open](#sources-to-keep-open) | The primary paper, supplement, existing notes, targeted textbook/course readings, documentation, and reference implementation. |
+
+The reading-pack PDF is generated locally. From the repository root, run
+`make ai-session-01`, then open the PDF linked above. In VS Code, open
+`ai/projects/calibration/session-01.tex`, run **LaTeX Workshop: Build LaTeX
+project**, then **LaTeX Workshop: View LaTeX PDF file**. Print on A4 at
+actual size, optionally double-sided. The pack identifies the assigned
+article pages to keep beside it.
 
 ## How to use the schedule
 
@@ -124,11 +140,10 @@ probabilistic classifier from concepts already in the notes.
 
 ### Session 1 — first reading and diagnostic
 
-Use the [printable guided-note source](session-01.tex) for the reading,
-diagnostic, optional reference pages, and handwriting space. Build it with
-`make ai-session-01`; the local PDF is `ai/projects/calibration/build/session-01.pdf`.
-In VS Code, open `ai/projects/calibration/session-01.tex`, run **LaTeX Workshop: Build LaTeX
-project**, then **LaTeX Workshop: View LaTeX PDF file**.
+Use the **[Session 1 detailed reading pack](build/session-01.pdf)**
+([LaTeX source](session-01.tex)) for the guided reading, Figure 1 worksheet,
+diagnostic, optional reference notes, and handwriting space.
+See the [resource index](#resource-index) for build and preview instructions.
 
 Read P's abstract, introduction, and Figure 1. Write five sentences:
 problem, why accuracy might miss it, proposed kind of remedy, useful
