@@ -149,12 +149,14 @@ $Y_i=Z$ for every $i$.
 
 \subsection{Feature Representations}
 \label{subsec:feature-representations}
-A \emph{feature map} $\phi:\mathcal S\to\mathbb R^d$
-represents a raw input $s\in\mathcal S$ by a numerical
-\emph{feature vector} $\mathbf x=\phi(s)=(x_1,\ldots,x_d)$.
-The raw input need not be numerical; the learning algorithm
-receives its representation. For instance, a weight vector
-$\mathbf w$ gives the linear score $\mathbf w\cdot\phi(s)$.
+Often $\mathcal X=\mathbb R^d$, with input
+$\mathbf x=(x_1,\ldots,x_d)$ a $d$-dimensional
+\emph{feature vector}. The original object need not be
+numerical. To use an email as input, for instance, we
+first encode it as a vector of numbers. More generally,
+a \emph{feature map} $\phi:\mathcal S\to\mathbb R^d$
+assigns a feature vector $\mathbf x=\phi(s)$ to each
+raw input $s\in\mathcal S$.
 
 \begin{eg}[Patient records as feature vectors]
 To predict whether a patient will return to the hospital,
@@ -165,57 +167,78 @@ we might encode the patient's recorded attributes as
   1\\ 62\\ 183\\ \vdots
  \end{pmatrix}\in\mathbb R^d,
 \]
-where the first coordinate encodes a categorical attribute
-(such as sex), the second is age in years, and the third
-is height in centimeters. The binary label $y_i$ records
-whether the patient actually returned. The categorical
-encoding must be specified: assigning $1$ to a category
-does not make it a numerical quantity.
+where, for illustration, the first coordinate encodes
+a categorical attribute (such as sex) using a chosen
+numerical convention, the second is age in years, and
+the third is height in centimeters. The binary label
+$y_i$ records whether the patient actually returned.
+The encoding convention must be specified: the number
+$1$ assigned to a category does not itself make that
+category a numerical quantity.
 \end{eg}
 
 \begin{eg}[Text documents as feature vectors]
 Fix a vocabulary $V=\{v_1,\ldots,v_d\}$ and let
-$c_j(s)$ count occurrences of word $v_j$ in a document
-or email $s$. Its \emph{bag-of-words} representation is
+$c_j(s)$ count occurrences of word $v_j$ in document $s$.
+The \emph{bag-of-words} feature vector is
 \[
  \phi(s)=(c_1(s),\ldots,c_d(s))\in\mathbb R^d.
 \]
 For example, if $V=(\text{the},\text{zebra})$ and
 $s$ contains ``the'' once and ``zebra'' five times,
-then $\phi(s)=(1,5)$. Replacing $c_j(s)$ by
-$\mathbf 1_{\{c_j(s)>0\}}$ gives a binary presence/absence
-encoding. Both discard word order; only the count
-representation retains multiplicities.
+then $\phi(s)=(1,5)$. A different binary
+presence/absence encoding uses
+$\mathbf 1_{\{c_j(s)>0\}}$ in place of $c_j(s)$;
+it records whether a word occurs, not how often.
+Both encodings ignore word order, but the count
+representation retains word multiplicities.
+For email classification, a weight vector $\mathbf w$
+can assign a weight to each vocabulary word, giving
+the linear score $\mathbf w\cdot\phi(s)$.
 \end{eg}
 
 \begin{eg}[Images as feature vectors]
-Listing the red, green, and blue intensities of each pixel
-represents an RGB image with $m$ pixels by a vector in
+An RGB image can be represented by listing the red,
+green, and blue intensities of each pixel. For an image
+with $m$ pixels, this gives $3m$ coordinates in
 $\mathbb R^{3m}$.
 \end{eg}
 
-The \emph{dimension} $d$ counts all coordinates; a vector
-is \emph{sparse} if few are nonzero and \emph{dense} if
-most are nonzero, with no universal cutoff between them.
+The \emph{dimension} $d$ counts all coordinates of a feature
+vector. A vector is \emph{sparse} when few of its coordinates
+are nonzero, and \emph{dense} when most are nonzero.
+There is no universal cutoff between the two. For example,
+\[
+ \mathbf x=(0,0,5,0,0,2,0,0)\in\mathbb R^8
+\]
+has eight coordinates but only two nonzero entries.
 The number of nonzero coordinates is denoted by
 \[
  \|\mathbf x\|_0=\#\{j:x_j\neq 0\},
 \]
-although $\|\cdot\|_0$ is not a genuine norm. For example,
-$\mathbf x=(0,0,5,0,0,2,0,0)\in\mathbb R^8$ has dimension
-$8$ but $\|\mathbf x\|_0=2$. Bag-of-words vectors are
-typically sparse: a document uses only a small fraction
-of a vocabulary that may contain thousands of words.
-Patient records and RGB pixel vectors are often dense,
-with most attributes or pixel channels nonzero. Thus high
-dimension does not imply density.
+although $\|\cdot\|_0$ is not a genuine norm.
 
-\begin{remark}[Information lost in a representation]
-Different raw inputs can have the same feature vector:
-``dog bites man'' and ``man bites dog'' have identical
-word-count vectors. A model receiving only $\phi(s)$
-cannot distinguish such inputs or recover information
-discarded by $\phi$.
+A bag-of-words vector is typically sparse: the vocabulary
+may contain thousands of words, but a particular document
+contains only a small fraction. Patient records may use
+most of their features, and RGB images often have nonzero
+values in most pixel channels, so these representations
+are often dense. Thus dimension and sparsity describe
+different things: dimension counts the available coordinates,
+while sparsity concerns how many are nonzero in a particular
+vector.
+
+\begin{remark}[The feature vector is not necessarily the original input]
+Distinguish the \emph{raw input} $s$ from its
+\emph{numerical representation} $\mathbf x=\phi(s)$.
+The learning algorithm may receive $\phi(s)$ rather than
+$s$ itself. Different raw inputs can have the same feature
+vector: ``dog bites man'' and ``man bites dog'' have
+identical word-count vectors. A model that receives only
+these vectors cannot distinguish the two sentences.
+The choice of $\phi$ therefore determines which information
+is available to the model; information discarded by $\phi$
+cannot be recovered from the feature vector alone.
 \end{remark}
 
 \begin{exercises}
