@@ -54,3 +54,123 @@ so it cannot erase the separation produced by the invertible map $E$.
 In Theorem 8.2, fixing a nearby target $c$ and minimizing
 $\phi(x)=|f(x)-c|^2$ converts the question of whether $c$
 lies in the image into a problem about an interior minimum.
+
+
+\subsection{Local Injectivity from a Nonsingular Derivative}
+
+\begin{lemma}[8.1: Quantitative local injectivity]
+Let $A\subseteq\mathbb R^n$ be open and
+$f:A\to\mathbb R^n$ be of class $C^1$.
+If $Df(a)$ is nonsingular, then there are
+$\alpha>0$ and an open cube $C$ centered at $a$
+such that
+\[
+    \boxed{|f(x_0)-f(x_1)|
+       \geq\alpha|x_0-x_1|}
+    \qquad (x_0,x_1\in C).
+\]
+In particular, $f$ is one-to-one on $C$.
+\end{lemma}
+
+The estimate is stronger than injectivity: the images
+of two points cannot be arbitrarily close relative to
+the distance between them. This extra control will be
+used to prove differentiability of the inverse.
+
+\begin{proof}
+Set $E=Df(a)$. We begin with the invertible
+linear map $x\mapsto Ex$. Since
+$E^{-1}(Ex_0-Ex_1)=x_0-x_1$, the matrix norm
+bound of Theorem~1.3 gives
+\[
+\begin{aligned}
+|x_0-x_1|
+&=|E^{-1}(Ex_0-Ex_1)|\\
+&\leq n|E^{-1}|\,|Ex_0-Ex_1|.
+\end{aligned}
+\]
+Choose $\alpha>0$ by
+$2\alpha=1/(n|E^{-1}|)$. Thus
+\[
+    |Ex_0-Ex_1|
+    \geq 2\alpha|x_0-x_1|
+    \qquad(x_0,x_1\in\mathbb R^n).
+\]
+An invertible linear map therefore cannot
+shrink distances by an arbitrarily large factor.
+We reserve half of this lower bound to absorb
+the nonlinear error.
+
+To isolate that error, define
+\[
+    H(x)=f(x)-Ex,\qquad f(x)=Ex+H(x).
+\]
+The fixed linear map $x\mapsto Ex$ is smooth,
+so $H$ is $C^1$, and
+\[
+    DH(x)=Df(x)-E,\qquad DH(a)=0.
+\]
+For instance, if $f(x)=2x+x^2$ at $a=0$,
+then $E=2$ and $H(x)=x^2$.
+More precisely, $H(a+h)-H(a)$ is exactly
+the differentiability remainder of $f$ at $a$.
+Here we need to control the difference of $H$
+at \emph{any two} nearby points.
+
+By continuity of $DH$ at $a$, choose an open
+cube $C\subseteq A$ centered at $a$ such that
+\[
+    |DH(x)|<\frac{\alpha}{n}
+    \qquad(x\in C).
+\]
+The cube is convex, so the segment joining
+any $x_0,x_1\in C$ lies in $C$.
+Apply the scalar mean-value theorem (Theorem~7.3)
+to each component $H_i$. For each $i$ there is
+a point $c_i$ on the segment such that
+\[
+    H_i(x_0)-H_i(x_1)
+      =DH_i(c_i)(x_0-x_1).
+\]
+The intermediate points $c_i$ need not coincide:
+we do not assume a vector-valued mean-value
+equality at a single point. The matrix norm
+estimate, applied to the $i$th row, gives
+\[
+\begin{aligned}
+|H_i(x_0)-H_i(x_1)|
+&\leq n|DH_i(c_i)|\,|x_0-x_1|\\
+&<\alpha|x_0-x_1|.
+\end{aligned}
+\]
+Taking the maximum over components (Munkres's
+vector sup norm) yields
+\[
+    |H(x_0)-H(x_1)|
+       \leq\alpha|x_0-x_1|.
+\]
+Finally, the reverse triangle inequality gives
+\[
+\begin{aligned}
+|f(x_0)-f(x_1)|
+&=|E(x_0-x_1)+H(x_0)-H(x_1)|\\
+&\geq |E(x_0-x_1)|-|H(x_0)-H(x_1)|\\
+&\geq (2\alpha-\alpha)|x_0-x_1|\\
+&=\alpha|x_0-x_1|.
+\end{aligned}
+\]
+If $f(x_0)=f(x_1)$, then this inequality
+forces $x_0=x_1$. Hence $f$ is injective on $C$.
+\end{proof}
+
+\begin{remark}[Mechanism of the proof]
+The invertible linear part $E$ guarantees a
+uniform separation of outputs; the residual
+$H=f-E(\,\cdot\,)$ has derivative zero at $a$.
+The $C^1$ hypothesis makes its derivative uniformly
+small on a neighborhood, and the componentwise
+mean-value theorem turns that into a bound on
+its variation. The residual cannot cancel the
+linear separation. The resulting lower bound
+will also control increments of the local inverse.
+\end{remark}
