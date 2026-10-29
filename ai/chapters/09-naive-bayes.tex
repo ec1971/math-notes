@@ -317,3 +317,72 @@ prior $\operatorname{Dirichlet}(\ell+1,\ldots,\ell+1)$
 gives this formula. Thus $\ell=0$ is the unsmoothed
 MLE, while $\ell=1$ is Laplace smoothing.
 
+\subsection{Multinomial Naive Bayes}
+\label{subsec:multinomial-naive-bayes}
+
+\paragraph*{Generative model.}
+Feature $X_\alpha$ counts occurrences of outcome
+$\alpha$ among $d$ possible outcomes, with
+$N=\sum_{\alpha=1}^d X_\alpha$ total occurrences.
+For each class $c$, there is one $d$-sided die,
+whose face probabilities $\theta_{\alpha c}$ sum to one.
+Given class $c$ and total $N$, roll that same die
+independently $N$ times and count the faces:
+\[
+ P(\mathbf X=\mathbf x\mid Y=c,N)
+ =\frac{N!}{\prod_{\alpha=1}^d x_\alpha!}
+  \prod_{\alpha=1}^d\theta_{\alpha c}^{x_\alpha},
+ \qquad \sum_{\alpha=1}^d x_\alpha=N.
+\]
+The factorial coefficient counts the orderings of
+rolls that produce the same vector. The rolls are
+independent conditional on the class; the counts
+are not independent when their sum is fixed.
+
+\paragraph*{Comparing the models.}
+\[
+\begin{array}{l|l|l}
+ &\text{Categorical NB}&\text{Multinomial NB}\\ \hline
+ X_\alpha&\text{Categorical value}&\text{Outcome count}\\
+ \text{Dice per class}&d&1\\
+ \text{Faces per die}&K_\alpha&d\\
+ \text{Rolls per sample}&d\text{ (different dice)}&N\text{ (same die)}
+\end{array}
+\]
+
+\begin{eg}[Dice for the same document]
+Take two classes, positive and negative, and vocabulary
+$\{\text{cat},\text{dog},\text{bird}\}$.
+Consider the document \emph{cat dog cat}.
+
+In a categorical positional representation, the
+three features record the first, second, and third
+word. Each has three possible values, giving
+three distinct three-faced dice per class:
+\[
+\begin{array}{c|ccc|c}
+ &X_1&X_2&X_3&\text{Dice}\\ \hline
+ \text{Positive}&3\text{ faces}&3\text{ faces}&3\text{ faces}&3\\
+ \text{Negative}&3\text{ faces}&3\text{ faces}&3\text{ faces}&3\\ \hline
+ \text{Total}&&&&6
+\end{array}
+\]
+One roll of each die yields the ordered values
+$(\text{cat},\text{dog},\text{cat})$.
+
+In the multinomial representation the three features
+count cat, dog, and bird occurrences. Each class
+has just one three-faced die:
+\[
+\begin{array}{c|c|c}
+ \text{Class}&\text{Faces}&\text{Dice}\\ \hline
+ \text{Positive}&\text{cat, dog, bird}&1\\
+ \text{Negative}&\text{cat, dog, bird}&1\\ \hline
+ \text{Total}&&2
+\end{array}
+\]
+Three rolls give the count vector $(2,1,0)$;
+\emph{dog cat cat} has the same counts. Thus the
+multinomial model loses word order, whereas the
+categorical positional model distinguishes it.
+\end{eg}
