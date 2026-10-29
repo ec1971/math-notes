@@ -126,7 +126,9 @@ probabilistic classifier from concepts already in the notes.
 
 Use the [printable guided-note source](session-01.tex) for the reading,
 diagnostic, optional reference pages, and handwriting space. Build it with
-`make ai-session-01`; the local PDF is `ai/build/session-01/session-01.pdf`.
+`make ai-session-01`; the local PDF is `ai/build/session-01.pdf`.
+In VS Code, open `ai/session-01.tex`, run **LaTeX Workshop: Build LaTeX
+project**, then **LaTeX Workshop: View LaTeX PDF file**.
 
 Read P's abstract, introduction, and Figure 1. Write five sentences:
 problem, why accuracy might miss it, proposed kind of remedy, useful
