@@ -1,0 +1,892 @@
+% !TeX program = pdflatex
+% Build from the repository root with: make ai-session-01
+\documentclass[a4paper]{article}
+\def\ncourse{AI Sprint: Session 1}
+\def\nlecturer{Guo et al.\ (2017) and original supplements}
+\def\nauthor{Jingchao Liu}
+\input{../preamble}
+
+\begin{document}
+\maketitle
+\begin{center}
+{\large Reading a calibration paper}\\[5pt]
+Guided reading, prerequisite diagnostic, and reference pack\\[8pt]
+Prepared for Jingchao Liu \qquad 29 October 2026
+\end{center}
+
+\bigskip
+The purpose of this session is to turn a research paper into a question
+you can investigate. Read its opening, make a first interpretation, and
+find which existing mathematical ideas you can reconstruct independently.
+You do not need to understand the complete method today.
+
+\medskip
+\noindent\textbf{Assigned reading.}
+Chuan Guo, Geoff Pleiss, Yu Sun, and Kilian Q.\ Weinberger,
+\emph{On Calibration of Modern Neural Networks}, ICML 2017,
+PMLR 70, pp.\ 1321--1330.
+Read the abstract, Section 1, and Figure 1, including the continuation of
+Section 1 on the second PDF page.
+\begin{center}
+\href{https://proceedings.mlr.press/v70/guo17a/guo17a.pdf}{Publisher PDF: proceedings.mlr.press/v70/guo17a/guo17a.pdf}
+\end{center}
+Keep PDF pages 1--2 beside this pack, on screen or printed separately.
+The article and its figure are not reproduced here.
+
+\medskip
+\noindent\textbf{A suggested 150-minute session.}
+Spend about 10 minutes on orientation, 35 on the first reading,
+25 on Figure 1, 10 on a break, 45 on the diagnostic, and 25 on
+targeted repair and the session record.
+These are estimates. Stop at a genuine gap and record it; the
+reference pages are available for selective use or later review.
+
+\medskip
+\noindent\textbf{How to use the pack.}
+Sections \ref{ses:reading}--\ref{ses:diagnostic} are the working handout.
+Attempt the diagnostic before opening the reference material in
+Sections \ref{ses:predictions}--\ref{ses:differentiation}.
+Section \ref{ses:record} records the outcome.
+The reference develops reusable ideas without completing the numbered
+diagnostic problems. No answer key is included.
+
+\medskip
+All exercises and numerical examples here are original study supplements
+unless attributed. They are not exercises from the paper, reported
+experiments, or records of completed work. This is a session worksheet;
+the concept-organized AI reference remains the permanent home for
+insights that have been checked and discussed.
+
+\section{First reading}
+\label{ses:reading}
+
+\subsection*{Read for a question}
+
+Read the assigned material once without pursuing every unfamiliar term.
+Distinguish an output label, a probability assigned to it, and whether
+the label is correct. You can compare these objects before knowing
+how the neural networks were trained.
+
+Write an initial account in five sentences. It may be incomplete.
+Distinguish what the paper claims from what you have checked.
+
+\medskip
+\noindent\textbf{1. Problem.}
+What quantity are the authors trying to make reliable?
+\writingspace{2}
+
+\medskip
+\noindent\textbf{2. Motivation.}
+Why might accuracy leave something important unmeasured?
+\writingspace{2}
+
+\medskip
+\noindent\textbf{3. Proposed kind of remedy.}
+What would be adjusted, and what might remain fixed?
+Words are enough.
+\writingspace{2}
+
+\medskip
+\noindent\textbf{4. Evidence.}
+What comparison would persuade you the adjustment is useful?
+\writingspace{2}
+
+\medskip
+\noindent\textbf{5. Present uncertainty.}
+Which part of your account is least clear, and why?
+\writingspace{2}
+
+\newpage
+\subsection*{Separate the kinds of statement}
+
+A definition specifies an object or property. An empirical claim reports
+what happened in a particular set of experiments. A proposed explanation
+suggests why it happened. An intended application explains why a result
+might matter. These play different roles in an argument.
+
+Find three statements in the reading and paraphrase them below.
+Record a location you could find again, such as a paragraph opening
+or figure panel. Quoting the original sentence is unnecessary.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.13\linewidth}Xp{0.24\linewidth}@{}}
+\toprule
+Location & Claim in your words & Kind of statement\\
+\midrule
+\rule{0pt}{35pt} & &\\
+\hline
+\rule{0pt}{35pt} & &\\
+\hline
+\rule{0pt}{35pt} & &\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent Choose one statement. What evidence would challenge it?
+\writingspace{3}
+
+\medskip
+\noindent\textbf{A bounded glossary.}
+Choose at most four terms that obstruct the argument. Record a working
+meaning or precise question rather than a copied definition.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.22\linewidth}Xp{0.19\linewidth}@{}}
+\toprule
+Term & Working meaning or question & Needed now?\\
+\midrule
+\rule{0pt}{26pt} & &\\
+\hline
+\rule{0pt}{26pt} & &\\
+\hline
+\rule{0pt}{26pt} & &\\
+\hline
+\rule{0pt}{26pt} & &\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+A term is needed now if you cannot interpret the question without it.
+Architecture details and the calibration derivation can usually wait.
+Record them rather than leaving the opening for a long prerequisite detour.
+
+\section{Reading Figure 1}
+\label{ses:figure}
+
+\subsection*{Identify what each panel measures}
+
+Open Figure 1 on the first PDF page and read its caption.
+The upper panels concern the distribution of reported confidence;
+the lower panels compare confidence with empirical accuracy.
+The columns refer to different classifiers on the same named dataset.
+Reconstruct the comparison from its axes.
+
+\begin{enumerate}
+\item What is one observation in this evaluation? What label must be known
+to decide whether it was classified correctly?
+\writingspace{2}
+\item In an upper panel, what are the horizontal and vertical variables?
+What does concentration near the right edge mean?
+\writingspace{2}
+\item In a lower panel, which examples belong to one confidence interval?
+What does the bar height measure?
+\writingspace{2}
+\item What relationship makes the lower diagram agree with its diagonal?
+What does a bar below that diagonal suggest?
+\writingspace{2}
+\item Distinguish confidence \(0.8\), an interval containing \(80\%\) of
+observations, and an \(80\%\) accuracy. Which panels measure which object?
+\writingspace{2}
+\end{enumerate}
+
+\newpage
+\subsection*{Reconstruct the comparison}
+
+Use plotted values and labels rather than the prose interpretation.
+Mark values read approximately from the graph as approximate.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}Xp{0.22\linewidth}p{0.22\linewidth}@{}}
+\toprule
+Quantity & Left classifier & Right classifier\\
+\midrule
+\rule{0pt}{26pt}Model name and depth & &\\
+\hline
+\rule{0pt}{26pt}Reported error rate & &\\
+\hline
+\rule{0pt}{26pt}Accuracy inferred from error & &\\
+\hline
+\rule{0pt}{26pt}Where confidence is concentrated & &\\
+\hline
+\rule{0pt}{26pt}Confidence relative to accuracy & &\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent\textbf{Explain the apparent tension.}
+Can a classifier make fewer mistakes while its probabilities are less
+representative of how often it is correct? Use the figure as evidence
+and distinguish the two properties.
+\writingspace{4}
+
+\medskip
+\noindent\textbf{Identify what is not established.}
+Does this comparison isolate depth as a cause?
+What else would need to be controlled or reported?
+What sampling-variability information is absent from this view?
+\writingspace{4}
+
+\medskip
+\noindent\textbf{Carry a question forward.}
+Ask one precise question about measuring the gap or adjusting probabilities.
+You need not know its answer.
+\writingspace{2}
+
+\section{Prerequisite diagnostic}
+\label{ses:diagnostic}
+
+Attempt D1--D5 without the reference pages. Allow roughly 7--10 minutes
+each. A partial derivation identifying a missing step is useful.
+Label your attempt \emph{reconstructed}, \emph{partly reconstructed},
+or \emph{need review}. These describe this attempt, not permanent ability.
+
+\subsection*{D1. Conditional probability from a finite joint law}
+
+Let \(X\in\{a,b\}\) and \(Y\in\{0,1\}\) have joint probabilities
+\[
+\begin{array}{c|cc}
+ &Y=0&Y=1\\ \hline
+ X=a&0.30&0.10\\
+ X=b&0.20&0.40
+\end{array}.
+\]
+These are population probabilities, not observed counts.
+
+\begin{enumerate}
+\item Find \(P(X=a)\), \(P(Y=1)\), and \(P(Y=1\mid X=a)\).
+Explain the last denominator.
+\item Compute \(P(X=a\mid Y=1)\). Why is this generally different from
+\(P(Y=1\mid X=a)\)?
+\item Are \(X,Y\) independent? Give a deciding calculation.
+\item Express \(\mathbb E[Y\mid X=a]\) using the two possible values of \(Y\).
+What does it represent?
+\end{enumerate}
+
+\noindent\textit{Your attempt.}
+\writingspace{9}
+
+\medskip
+\noindent Status and exact uncertainty:
+\writingspace{2}
+
+\newpage
+\subsection*{D2. A binary sequence and its likelihood}
+
+For \(\theta\in(0,1)\), suppose \(Y_1,\ldots,Y_6\) are independent
+Bernoulli variables with \(P_\theta(Y_i=1)=\theta\).
+The observed ordered sequence is
+\[
+(y_1,\ldots,y_6)=(1,0,1,1,0,1).
+\]
+
+\begin{enumerate}
+\item Write and simplify \(L(\theta;y_1,\ldots,y_6)\).
+What is fixed, and what varies?
+\item Write the log likelihood. Which assumption permits factorization?
+\item Is the likelihood a posterior distribution over \(\theta\)?
+What additional ingredients does Bayesian inference use?
+\item If only the total number of ones were observed, what multiplicity
+would need consideration? Do not silently change the observation.
+\end{enumerate}
+
+\noindent\textit{Your attempt.}
+\writingspace{11}
+
+\medskip
+\noindent Status and exact uncertainty:
+\writingspace{2}
+
+\newpage
+\subsection*{D3. Population risk and empirical loss}
+
+Let \(X\in\{a,b,c\}\) have population probabilities
+\[
+ P(X=a)=\tfrac12,\qquad P(X=b)=\tfrac13,\qquad P(X=c)=\tfrac16.
+\]
+Labels are deterministic: \(Y=0\) at \(a\), and \(Y=1\) at \(b,c\).
+Consider the fixed rule \(h(x)=0\) for all \(x\) and observed indexed sample
+\[
+ D=((a,0),(a,0),(b,1)).
+\]
+
+\begin{enumerate}
+\item Define zero--one loss, population risk \(R(h)\), and empirical
+risk \(\widehat R_D(h)\).
+\item Calculate the two risks. Why do repetitions in \(D\) retain
+their multiplicities?
+\item Which quantity could change with a fresh sample of size three,
+holding the population and rule fixed?
+\item If the rule were fitted as \(h_D\), what additional randomness
+would enter?
+\end{enumerate}
+
+\noindent\textit{Your attempt.}
+\writingspace{10}
+
+\medskip
+\noindent Status and exact uncertainty:
+\writingspace{2}
+
+\newpage
+\subsection*{D4. What changes when test labels select a rule?}
+
+A prediction problem has no informative input: each fresh label is an
+independent fair Bernoulli variable. Two candidate rules always predict
+\(0\) and \(1\). On an evaluation sample \(Y_1,Y_2\), someone chooses
+the candidate with smaller error, choosing zero in a tie, and reports
+its error on those same labels as a test score.
+
+\begin{enumerate}
+\item Why has the sample's role changed even though the candidates were
+not originally trained on it?
+\item What information determines the selected rule? What independence
+remains available for a fresh third label?
+\item Why would choosing a calibration temperature on test labels cause
+the same issue? What separate data role repairs it?
+\end{enumerate}
+\writingspace{5}
+
+\noindent\textit{Optional finite check.}
+Complete the equally likely cases below. Compare expected reported error
+with expected error on an independent third label.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}cXX@{}}
+\toprule
+\((Y_1,Y_2)\)&Selected constant&Reported error\\
+\midrule
+\rule{0pt}{23pt}\((0,0)\)&&\\
+\rule{0pt}{23pt}\((0,1)\)&&\\
+\rule{0pt}{23pt}\((1,0)\)&&\\
+\rule{0pt}{23pt}\((1,1)\)&&\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent Status and exact uncertainty:
+\writingspace{2}
+
+\newpage
+\subsection*{D5. Squared loss for an affine predictor}
+
+Let \(x_i,w\in\mathbb R^d\) be columns, \(b,y_i\in\mathbb R\), and
+\[
+ \widehat y_i=w^\top x_i+b,\qquad
+ L(w,b)=\frac1{2n}\sum_{i=1}^n(\widehat y_i-y_i)^2.
+\]
+\begin{enumerate}
+\item Give the domain/codomain of \(L\) and shapes of
+\(\nabla_w L\), \(\partial L/\partial b\).
+\item Derive both derivatives, showing the differentiation of a summand
+and retaining the averaging factor.
+\item Let \(X\in\mathbb R^{n\times d}\) have rows \(x_i^\top\).
+Write predictions, residuals, and the gradient in matrix notation.
+\item Check shapes. How does the derivative matrix of a scalar-valued
+map differ from its column gradient?
+\end{enumerate}
+
+\noindent\textit{Your attempt.}
+\writingspace{9}
+
+\medskip
+\noindent\textit{Optional check.}
+Take one observation with \(x=(2,1)^\top\), \(y=3\),
+\(w=(1,-1)^\top\), \(b=0\).
+Evaluate the derivatives and interpret the sign of a negative-gradient step.
+\writingspace{2}
+
+\noindent Status and exact uncertainty:
+\writingspace{1}
+
+\section{Predictions and confidence}
+\label{ses:predictions}
+
+\noindent\textit{Reference: read after the diagnostic, as needed.}
+This is an original mathematical orientation. Its examples are
+illustrative, not results from the paper.
+
+\subsection*{A label leaves probability information unspecified}
+
+Let \(\mathcal X\) be an input space and
+\(\mathcal Y=\{1,\ldots,K\}\) a label space.
+A deterministic classifier is \(h:\mathcal X\to\mathcal Y\).
+Its output \(h(x)\) is one label. Correctness can be checked only when
+a reference label \(y\) is available.
+
+A probabilistic classifier supplies a vector
+\(p(x)=(p_1(x),\ldots,p_K(x))\) with
+\[
+ p_k(x)\geq0,\qquad \sum_{k=1}^Kp_k(x)=1.
+\]
+These conditions make it a probability vector. They do not prove
+agreement with \(P(Y=k\mid X=x)\).
+
+\begin{defi}[Prediction, confidence, and correctness]
+Fix a tie-breaking convention and define
+\[
+ \widehat y(x)=\operatorname*{arg\,max}_{1\leq k\leq K}p_k(x),
+ \qquad c(x)=\max_{1\leq k\leq K}p_k(x).
+\]
+For \((x,y)\), let \(a(x,y)=\mathbf1\{\widehat y(x)=y\}\).
+The indicator \(\mathbf1\{E\}\) is \(1\) if \(E\) holds, and \(0\) otherwise.
+\end{defi}
+
+For a fresh random pair \((X,Y)\), write
+\(\widehat Y=\widehat y(X)\), \(C=c(X)\), and
+\(A=\mathbf1\{\widehat Y=Y\}\).
+With the classifier fixed, confidence depends on the input; correctness
+also depends on the label.
+
+\begin{eg}[A confidence is not an observed outcome]
+If \(p(x)=(0.70,0.20,0.10)\) and \(y=2\), the prediction is label
+\(1\), its confidence is \(0.70\), and its correctness is \(0\).
+The probability assigned to the true label is \(0.20\), a different
+coordinate. One wrong outcome alone does not refute a probabilistic
+forecast.
+\end{eg}
+
+Two classifiers can choose identical labels on every observation but
+supply different probabilities. Zero--one error sees only chosen labels;
+probability assessment requires more information.
+
+\noindent Distinguish assigning probability \(0.7\) to a prediction from
+being correct on \(70\%\) of an observed group.
+\writingspace{3}
+
+\newpage
+\subsection*{Global agreement can hide local discrepancies}
+
+Suppose this is an exact population model, not a sample estimate.
+Two input types each occur with probability \(1/2\); a binary classifier
+predicts label \(1\) for both.
+
+\begin{center}
+\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Input&Output \(p_1(x)\)&Actual \(P(Y=1\mid X=x)\)&Weight\\
+\midrule
+\(u\)&\(0.60\)&\(0.80\)&\(1/2\)\\
+\(v\)&\(0.80\)&\(0.60\)&\(1/2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Mean confidence and accuracy are both \(0.70\). Nevertheless, confidence
+\(0.60\) understates its group's success rate, while \(0.80\) overstates
+the other group's. The discrepancies cancel globally.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+ width=0.65\linewidth,height=0.45\linewidth,
+ xmin=0,xmax=1,ymin=0,ymax=1,
+ xlabel={Reported confidence},ylabel={Conditional accuracy},
+ xtick={0,0.2,0.4,0.6,0.8,1},
+ ytick={0,0.2,0.4,0.6,0.8,1},
+ grid=major,grid style={black!12},axis lines=left,
+]
+\addplot[black!55,dashed,domain=0:1]{x};
+\addplot[only marks,mark=*,black,mark size=2.5pt]
+ coordinates {(0.6,0.8) (0.8,0.6)};
+\end{axis}
+\end{tikzpicture}
+
+{\small Original illustration of the two-point population above,
+not a reproduction of Figure 1.}
+\end{center}
+
+For a value \(c\) with \(P(C=c)>0\), calibration asks for
+\[
+ P(A=1\mid C=c)=c.
+\]
+The diagonal represents this equality at each confidence level.
+For continuous confidence, the elementary ratio definition does not
+apply to a zero-probability event; the later calibration session develops
+the conditional-expectation formulation.
+
+This shows why a global confidence--accuracy difference is too coarse.
+It does not mean a finite binned diagram determines population
+calibration perfectly. Actual diagrams substitute observed averages
+for population quantities.
+
+\noindent Which part of your Figure 1 interpretation needs this
+population-versus-sample distinction?
+\writingspace{2}
+
+\section{Probability and likelihood}
+\label{ses:probability}
+
+\subsection*{A joint law determines the conditioning calculation}
+
+For discrete variables, let \(p(x,y)=P(X=x,Y=y)\). Marginalization
+collects mutually exclusive possibilities:
+\[
+ P(X=x)=\sum_y p(x,y).
+\]
+If this is positive, conditioning gives
+\[
+ P(Y=y\mid X=x)=\frac{p(x,y)}{\sum_{y'}p(x,y')}.
+\]
+Restrict to \(X=x\), then renormalize. Reversing the condition changes
+the denominator:
+\[
+ P(X=x\mid Y=y)=\frac{p(x,y)}{\sum_{x'}p(x',y)}.
+\]
+The numerator is the same joint event; the reference populations differ.
+
+\begin{eg}[A conditional distribution]
+For one fixed \(u\), suppose joint masses \(P(U=u,V=v)\), with
+\(v\in\{-1,0,2\}\), are \(0.06,0.09,0.15\).
+They sum to \(0.30\), so the conditional masses of \(V\) given \(U=u\)
+are \(0.20,0.30,0.50\). Thus
+\[
+ \mathbb E[V\mid U=u]
+ =(-1)(0.20)+0(0.30)+2(0.50)=0.80.
+\]
+A conditional mean need not be an observable value.
+\end{eg}
+
+Independence means \(p(x,y)=P(X=x)P(Y=y)\) for all pairs.
+For positive conditioning masses, observing \(X\) then does not change
+the conditional law of \(Y\).
+Independence of features and labels is generally not a supervised-learning
+assumption: their predictive relationship is what one hopes to exploit.
+
+For binary \(Y\), \(\mathbb E[Y\mid X=x]=P(Y=1\mid X=x)\):
+the zero outcome contributes nothing, and the one outcome contributes
+its probability. Conditional means and class probabilities therefore
+meet naturally in binary problems.
+
+\noindent What exactly is summed before division in a joint table?
+What fails when the conditioning mass is zero?
+\writingspace{4}
+
+\newpage
+\subsection*{Likelihood evaluates the fixed observation}
+
+A statistical model is a family of laws indexed by a parameter.
+For fixed observed data \(D\), its likelihood is \(L(\theta;D)=p_\theta(D)\).
+It evaluates the probability mass or density of the observation.
+The data stay fixed while the parameter varies.
+
+For binary labels and fixed inputs, a model might specify
+\[
+ q_\theta(x)=P_\theta(Y=1\mid X=x),\qquad
+ p_\theta(y\mid x)=q_\theta(x)^y(1-q_\theta(x))^{1-y}.
+\]
+The exponents select the probability of the observed outcome.
+Conditional independence of labels, given the inputs and a fixed
+parameter, gives the conditional likelihood
+\[
+ L(\theta;D)=\prod_{i=1}^n
+ q_\theta(x_i)^{y_i}(1-q_\theta(x_i))^{1-y_i}.
+\]
+A product records an assumption as well as a computation.
+One can fit such a model even when the assumption is imperfect.
+
+Logarithms turn products into sums. Negation changes maximization into
+minimization. Averaging by a fixed positive sample size changes the
+scale but not the minimizers.
+This is the link from maximum likelihood to training losses that the
+next sessions will develop.
+
+\begin{remark}[What was observed?]
+An ordered sequence and its total count are different observations.
+Several sequences can give the same count, whose probability collects
+their masses. A combinatorial factor can be independent of the
+parameter, hence irrelevant to locating a maximum, while remaining
+necessary in the probability model.
+\end{remark}
+
+Likelihood is not automatically a distribution over its parameter.
+Bayesian inference specifies a prior and constructs a posterior by
+Bayes' rule. Observations sharing a random parameter can be independent
+conditional on it but dependent after averaging over it.
+
+\noindent In D2, identify the probability calculation, modeling assumption,
+and interpretation as separate steps.
+\writingspace{4}
+
+\section{Risk and evaluation}
+\label{ses:risk}
+
+\subsection*{Specify the population and loss}
+
+Let \(\mathcal P\) be the joint law of a fresh pair \((X,Y)\).
+For fixed \(h\) and loss \(\ell\), population risk is
+\[
+ R_{\mathcal P}(h)
+ =\mathbb E_{(X,Y)\sim\mathcal P}[\ell(h(X),Y)],
+\]
+when the expectation exists.
+An observed indexed sample \(D=((x_i,y_i))_{i=1}^n\) gives
+\[
+ \widehat R_D(h)=\frac1n\sum_{i=1}^n\ell(h(x_i),y_i).
+\]
+One averages over a population, the other over recorded observations.
+Neither formula specifies how the rule was chosen.
+
+Zero--one loss is \(\ell(a,y)=\mathbf1\{a\ne y\}\).
+Its population risk is a misclassification probability; its empirical
+risk is an observed error proportion. Accuracy is one minus the
+corresponding error. Squared loss instead penalizes residual magnitude
+in numerical prediction.
+
+\begin{eg}[Averaging weights matter]
+Suppose two population groups have proportions \(0.9,0.1\) and a fixed
+classifier has group errors \(0.1,0.5\). Its population error is
+\[
+ 0.9(0.1)+0.1(0.5)=0.14.
+\]
+Sampling equal numbers from the groups targets a different,
+equal-weight average. Specify the intended deployment population before
+deciding which evaluation is appropriate.
+\end{eg}
+
+Repeated observations contribute repeatedly to an empirical mean.
+Replacing the indexed sample by its distinct-value set discards
+multiplicity and usually changes the statistic.
+
+If \(D\) is random, a fitted rule \(h_D\) may be random.
+For realized data it is a particular function; across possible training
+samples both that function and its population risk can vary.
+This matters when describing what an experiment estimates.
+
+\noindent Identify D3's population weights, sample weights, and randomness.
+\writingspace{4}
+
+\newpage
+\subsection*{Evaluation must account for selection}
+
+Let \(\mathcal F\) contain the information used in fitting and selection,
+and \(H\) be the selected rule. Suppose test pairs
+\(Z_j=(X_j,Y_j)\) are independent of \(\mathcal F\), each with law
+\(\mathcal P\), and the relevant losses are integrable. Then
+\begin{align*}
+ \mathbb E[\widehat R_{\mathrm{test}}(H)\mid\mathcal F]
+ &=\frac1m\sum_{j=1}^m
+   \mathbb E[\ell(H(X_j),Y_j)\mid\mathcal F]\\
+ &=R_{\mathcal P}(H).
+\end{align*}
+Conditional on \(\mathcal F\), the selected rule is fixed and the test
+observation retains the target law. That is the mechanism.
+Linearity gives the first equality; independence from selection
+information gives the second.
+Mutual independence among test observations additionally supports
+the usual sampling-variability calculations.
+
+The identity does not equate a realized test score with population risk.
+It gives a conditional unbiasedness statement under assumptions.
+Precision still depends on sample size, loss, and observation dependence.
+
+If test labels select \(H\), the test observations are no longer
+independent of selection information. Choosing among trained candidates,
+choosing thresholds, and adjusting a calibration parameter all use
+information. Leaving the original network's weights untouched does
+not by itself preserve a test set.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.24\linewidth}X@{}}
+\toprule
+Data role&Permitted decision in the planned project\\
+\midrule
+Training&Fit classifier parameters.\\
+Model selection&Choose settings or a saved checkpoint.\\
+Calibration&Fit a probability adjustment for a frozen classifier.\\
+Final evaluation&Estimate prespecified properties of the selected system.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Four-way separation is this project's conservative protocol, not a claim
+that every study needs four physical subsets.
+The essential issue is which observations influence which decisions.
+
+\noindent Name the independence used in your D4 explanation.
+\writingspace{3}
+
+\section{Differentiation}
+\label{ses:differentiation}
+
+\subsection*{A derivative is a linear approximation}
+
+For differentiable \(F:\mathbb R^d\to\mathbb R\),
+\[
+ F(w+v)=F(w)+DF(w)[v]+o(\|v\|).
+\]
+With column coordinates, \(DF(w)[v]=\nabla F(w)^\top v\).
+The derivative matrix has shape \(1\times d\); the gradient is a
+\(d\times1\) column. They represent the same linear functional.
+
+\begin{eg}[Chain rule with shapes]
+Fix \(u\in\mathbb R^d\) and let \(F(w,b)=\exp(u^\top w+b)\).
+A perturbation \((v,c)\) changes the affine expression by \(u^\top v+c\).
+The one-variable exponential derivative yields
+\[
+ DF(w,b)[v,c]=\exp(u^\top w+b)(u^\top v+c).
+\]
+Reading coefficients gives
+\[
+ \nabla_w F=\exp(u^\top w+b)u\in\mathbb R^d,\qquad
+ \frac{\partial F}{\partial b}=\exp(u^\top w+b)\in\mathbb R.
+\]
+The chain rule combines a scalar derivative with a linear functional.
+The same mechanism applies when the outer function is a loss.
+\end{eg}
+
+Differentiate finite sums term by term and retain constant factors.
+A mean objective and its corresponding sum therefore have different
+gradient scales, even though their minimizers coincide.
+
+When observations are rows of \(X\in\mathbb R^{n\times d}\), a coefficient
+column \(w\in\mathbb R^d\) gives \(Xw\in\mathbb R^n\).
+A different data orientation changes the formulas.
+Checking shapes catches transpose errors, but compatible shapes alone
+do not prove a formula correct.
+
+For a nonzero gradient, the first-order change in direction
+\(-\nabla F\) is \(-\|\nabla F\|^2\); sufficiently small positive steps
+therefore decrease \(F\) locally.
+This does not imply that every positive step decreases the loss,
+or that training finds a global minimizer.
+
+\noindent Return to D5 where necessary. Identify the inner map, outer loss,
+and one useful shape check.
+\writingspace{4}
+
+\section{Session record}
+\label{ses:record}
+
+\subsection*{A revised account}
+
+Write five new sentences without copying your first account.
+Distinguish measured properties from proposed explanations.
+Describe only the mechanism you actually understand; leave gaps explicit.
+
+\medskip
+\noindent\textbf{Question and measured object.}
+\writingspace{2}
+\medskip
+\noindent\textbf{Why accuracy leaves the question open.}
+\writingspace{2}
+\medskip
+\noindent\textbf{Proposed kind of adjustment.}
+\writingspace{2}
+\medskip
+\noindent\textbf{Evidence and its scope.}
+\writingspace{2}
+\medskip
+\noindent\textbf{Remaining uncertainty.}
+\writingspace{2}
+
+\medskip
+\noindent What changed: a corrected belief, clarified term, or more precise gap?
+\writingspace{3}
+
+\newpage
+\subsection*{Two gaps and a next action}
+
+The outcome is a research question and usable diagnosis, not a score.
+Distinguish an unaided reconstruction from an answer recovered after
+reference or discussion.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.36\linewidth}XX@{}}
+\toprule
+Task&Unaided attempt&After review\\
+\midrule
+\rule{0pt}{26pt}D1: condition and normalize&&\\
+\hline
+\rule{0pt}{26pt}D2: model and likelihood&&\\
+\hline
+\rule{0pt}{26pt}D3: population and sample&&\\
+\hline
+\rule{0pt}{26pt}D4: selection and evaluation&&\\
+\hline
+\rule{0pt}{26pt}D5: derivative and dimensions&&\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent\textbf{Gap 1.}
+State the first step you cannot justify. Name a local repair:
+a subsection, worked example, or discussion question.
+\writingspace{3}
+
+\medskip
+\noindent\textbf{Gap 2.}
+Choose an obstacle that prevents progress, rather than another
+merely interesting topic.
+\writingspace{3}
+
+\medskip
+\noindent\textbf{Next block.}
+Repair one blocking gap in today's probability, evaluation, or calculus.
+Otherwise proceed to Session 2: scores, log odds, and the sigmoid.
+Which exact question will you start with?
+\writingspace{2}
+
+\medskip
+\noindent\textbf{A question worth preserving.}
+Record an intuition, objection, or possible counterexample from the reading.
+\writingspace{2}
+
+\appendix
+\section{Reading references}
+\label{ses:references}
+
+\subsection*{Primary reading and boundaries}
+
+\begin{enumerate}
+\item Chuan Guo, Geoff Pleiss, Yu Sun, and Kilian Q.\ Weinberger.
+\emph{On Calibration of Modern Neural Networks}.
+ICML 2017, PMLR 70:1321--1330.
+\href{https://proceedings.mlr.press/v70/guo17a.html}{Publication record};
+\href{https://proceedings.mlr.press/v70/guo17a/guo17a.pdf}{published PDF}.
+
+Today's reading is the abstract, Section 1, and Figure 1 on PDF pages 1--2.
+Definitions and method/experiment sections belong to subsequent sessions.
+This pack's original reference pages do not replace the assigned source.
+
+\item Jingchao Liu's \emph{AI and Machine Learning} notes:
+supervised learning and evaluation; probability and statistical inference;
+decision theory and learning objectives; linear regression.
+Recorded exposition does not establish completed independent recall.
+
+Relevant local topics: conditional probability and expectation; Bernoulli
+likelihood and sequence versus count; fixed versus fitted rules;
+least-squares differentiation.
+
+\item Jingchao Liu's \emph{Analysis} notes: differentiation as linear
+approximation and the chain rule. These connect D5 with derivatives
+as linear maps. No later manifold theory is required.
+
+\item Project syllabus, \texttt{ai/project-sprint-syllabus.md}, Session 1
+and the Week 1 gate. The project milestone is independent understanding
+of a paper; this handout prepares for it.
+\end{enumerate}
+
+\subsection*{What can wait}
+
+Record a working question for \emph{logit}, \emph{softmax},
+\emph{temperature scaling}, \emph{batch normalization}, or
+\emph{negative log likelihood}, then return to the opening comparison.
+The syllabus develops their mechanisms in order.
+Deriving an estimator, training a network, or explaining every
+architecture is not required in Session 1.
+
+An experiment can inform without establishing a universal law.
+A probability forecast need not be a claim about subjective states.
+Keep these distinctions available as questions rather than resolving
+them by terminology.
+
+\subsection*{Using the printed copy}
+
+Print on A4 at actual size, optionally double-sided.
+This uses the repository's standard article margins and 10-point
+Computer Modern. The diagram and writing rules work in grayscale.
+Keep the assigned article pages beside the handout.
+Record actual study dates below.
+
+\medskip
+\noindent Attempt date:\ \hrulefill
+\qquad Discussion date:\ \hrulefill
+
+\end{document}

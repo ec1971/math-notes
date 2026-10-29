@@ -124,6 +124,10 @@ probabilistic classifier from concepts already in the notes.
 
 ### Session 1 — first reading and diagnostic
 
+Use the [printable guided-note source](session-01.tex) for the reading,
+diagnostic, optional reference pages, and handwriting space. Build it with
+`make ai-session-01`; the local PDF is `ai/build/session-01/session-01.pdf`.
+
 Read P's abstract, introduction, and Figure 1. Write five sentences:
 problem, why accuracy might miss it, proposed kind of remedy, useful
 evidence, and unfamiliar terms. Make a glossary without following every
