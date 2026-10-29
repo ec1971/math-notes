@@ -195,4 +195,43 @@ sums:
 The probabilities in this rule still need to
 be estimated from training data.
 
+\begin{remark}[Classification versus posterior probabilities]
+The denominator was dropped only because classification
+requires an $\arg\max$ over labels. To obtain the
+\emph{posterior probability} itself, we must normalize.
+The sum rule gives, under the Naive Bayes model,
+\[
+ P_{\mathrm{NB}}(\mathbf X=\mathbf x)
+ =\sum_{c\in\mathcal Y}P_{\mathrm{NB}}(Y=c)
+   \prod_{j=1}^d
+   P_{\mathrm{NB}}(X_j=x_j\mid Y=c).
+\]
+Consequently, whenever this denominator is positive,
+\[
+ \boxed{
+ P_{\mathrm{NB}}(Y=y\mid\mathbf X=\mathbf x)
+ =\frac{P_{\mathrm{NB}}(Y=y)
+  \prod_{j=1}^d P_{\mathrm{NB}}(X_j=x_j\mid Y=y)}
+ {\sum_{c\in\mathcal Y}P_{\mathrm{NB}}(Y=c)
+  \prod_{j=1}^d P_{\mathrm{NB}}(X_j=x_j\mid Y=c)}.
+ }
+\]
+Every term in this ratio belongs to the \emph{same}
+fitted model; the denominator is not in general
+the empirical frequency of the entire feature vector.
+
+Why might these probabilities differ? In a binary-class
+example, suppose within the positive class each of two
+binary features is absent in one out of three samples,
+but they are never simultaneously absent. Direct
+counting estimates the probability of their joint
+absence within that class as $0$, whereas Naive Bayes
+assigns $(1/3)(1/3)=1/9$. It replaces the empirical
+within-class joint distribution with a product of
+empirical one-feature conditional distributions.
+This can assign positive probability to an unseen
+combination; it need not reproduce the observed
+joint frequencies.
+\end{remark}
+
 
