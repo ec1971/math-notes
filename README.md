@@ -82,6 +82,7 @@ make analysis             # also available as pdfs/analysis.pdf
 make putnam               # also available as pdfs/putnam.pdf
 make number-theory        # also available as pdfs/number-theory.pdf
 make ai                   # also available as pdfs/ai.pdf (all AI/ML notes)
+make ai-session-01        # calibration project handout, in ai/projects/calibration/build/
 make                     # builds every subject
 make pdfs                # links existing PDFs into pdfs/ without rebuilding
 make clean               # removes auxiliary files; preserves PDFs

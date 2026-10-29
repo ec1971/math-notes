@@ -5,7 +5,7 @@ Study plan for Jingchao Liu · revised 29 October 2026.
 **Recommendation:** investigate **when a classifier's confidence can be
 trusted**, starting with Guo, Pleiss, Sun, and Weinberger's
 [*On Calibration of Modern Neural Networks*](https://proceedings.mlr.press/v70/guo17a.html)
-(ICML 2017). Follow the [detailed syllabus](project-sprint-syllabus.md).
+(ICML 2017). Follow the [detailed syllabus](syllabus.md).
 Begin with Session 1; no course needs to be completed first.
 
 The near-term milestone is to understand one entire bounded paper: its
@@ -13,6 +13,18 @@ question, definitions, mathematics, experimental design, evidence, and
 limitations, including the supplement. A small implementation supports
 that understanding. A faithful reproduction is a subsequent, separate
 milestone; an original contribution is optional.
+
+## Project files and building the handout
+
+- [Project overview and alternatives](README.md).
+- [Detailed study syllabus](syllabus.md).
+- [Session 1 printable handout source](session-01.tex).
+
+From the repository root, run `make ai-session-01`. The PDF is generated
+at `ai/projects/calibration/build/session-01.pdf`. In VS Code, open
+`session-01.tex` here, build with LaTeX Workshop, and use its PDF preview.
+Both build methods use this directory's `build/` folder. Generated PDFs
+and auxiliary files remain local and are not committed.
 
 ## Why this fits the present starting point
 
@@ -40,7 +52,7 @@ metacognition or awareness.
 I would choose this before an LLM-only evaluation project because it
 combines a precise statistical question with direct experience of model
 training. It uses software-engineering experience while building the ML
-evidence that the [career roadmap](../AI_RESEARCH_CAREER_ROADMAP.md)
+evidence that the [career roadmap](../../../AI_RESEARCH_CAREER_ROADMAP.md)
 identifies as still missing. This is a judgment about learning fit, not a
 claim that calibration must become the eventual research specialization.
 
@@ -53,7 +65,7 @@ experiment rather than all experiments in a paper.
 | Direction and first source | Connection to current study | Main missing pieces | First experiment and judgment |
 | --- | --- | --- | --- |
 | **1. Confidence and calibration — recommended.** [Guo et al., 2017](https://proceedings.mlr.press/v70/guo17a.html) | Conditional expectation, MLE, risk, classification, evaluation; connection to confidence judgments | Softmax, cross-entropy, backpropagation, small-model training; constrained optimization for the supplement | Fit a temperature to a frozen classifier; evaluate held-out probabilities. Small CPU experiment. Best balance of accessible mathematics, training practice, and a bounded first paper. |
-| **2. Interpolation and double descent — strongest alternative.** [Belkin et al., 2019](https://www.cs.columbia.edu/~djhsu/papers/biasvariance-pnas.pdf) | Most direct continuation of least squares, rank, projection geometry, and generalization | Bias–variance decomposition, SVD/pseudoinverse, minimum-norm solutions, numerical conditioning; other model families add work | Vary random-feature count through the interpolation threshold. CPU experiment. Choose this if linear algebra is more compelling than confidence. See the [alternative syllabus](project-sprint-syllabus.md#alternative-b-interpolation-and-double-descent). |
+| **2. Interpolation and double descent — strongest alternative.** [Belkin et al., 2019](https://www.cs.columbia.edu/~djhsu/papers/biasvariance-pnas.pdf) | Most direct continuation of least squares, rank, projection geometry, and generalization | Bias–variance decomposition, SVD/pseudoinverse, minimum-norm solutions, numerical conditioning; other model families add work | Vary random-feature count through the interpolation threshold. CPU experiment. Choose this if linear algebra is more compelling than confidence. See the [alternative syllabus](syllabus.md#alternative-b-interpolation-and-double-descent). |
 | **3. Representation geometry and interpretability.** [Elhage et al., *Toy Models of Superposition*, 2022](https://transformer-circuits.pub/2022/toy_model/toy_model.pdf) | Eigenvector geometry, low-dimensional representations, reconstruction loss; connection to concepts in cognition | PCA optimization, rank bottlenecks, sparse distributions, ReLU networks, nonconvex training, additional geometry for later sections | Train a tiny sparse-feature reconstruction model and inspect weight directions. Small experiment, but the full long paper is a larger undertaking. Good second direction; its opening experiment alone is not full-paper understanding. |
 | **4. Shortcut learning and distribution shift.** [Geirhos et al., 2020](https://arxiv.org/abs/2004.07780) | Sampling assumptions, representations, and generalization | Inductive bias, controlled interventions, neural networks; model-specific background for examples | Construct a spurious predictive feature; break its association at test time. Strong cognitive-science fit. The source is a broad perspective, so it gives a less bounded method-reproduction target. |
 | **5. Language-model self-assessment.** [Kadavath et al., 2022](https://arxiv.org/abs/2207.05221) | Probability, calibration, empirical cognition and measurement | Token/sequence probabilities, prompting, sampling, task grading, ranking metrics, trained confidence heads | Compare correctness with an elicited confidence signal on objectively graded tasks. Strong eventual fit, but the complete paper reaches beyond a small API experiment. Follow calibration with this if interest persists. |
@@ -86,7 +98,7 @@ unnecessary for this project.
 
 Reserve **2–3 afternoon/evening hours per study day**, with six study days
 and one rest/flex day as an adjustable default. Keep the two protected
-morning mathematics sessions in [the study routine](../STUDY_ROUTINE.md).
+morning mathematics sessions in [the study routine](../../../STUDY_ROUTINE.md).
 The project can occupy this applied block; Cornell, D2L, and statistics
 readings supply the next needed concept rather than adding parallel quotas.
 
@@ -125,13 +137,13 @@ After calibration, investigate how ordinal self-ratings differ from
 probability forecasts, whether an anchor changes reporting or task
 performance, and what randomized order controls identify. Read the report
 and inspect the data before accepting its causal interpretations. The
-[later-branch plan](project-sprint-syllabus.md#later-branch-language-model-self-assessment)
+[later-branch plan](syllabus.md#later-branch-language-model-self-assessment)
 preserves this route without making a frontier-model API a prerequisite.
 
 ## Working method and current status
 
 Start with a research question; learn the next required concept; return
-to the paper or experiment. Keep rough questions in [scratch.md](scratch.md).
+to the paper or experiment. Keep rough questions in [scratch.md](../../scratch.md).
 Only synthesize durable, checked insights into the existing concept-based
 AI reference after discussion. Keep code and run records in a separate
 experiments repository when implementation begins; no new infrastructure

@@ -2,7 +2,7 @@
 
 For Jingchao Liu · prepared 29 October 2026.
 
-This accompanies the [project selection and rationale](project-sprint.md).
+This accompanies the [project selection and rationale](README.md).
 **Default route:** Guo et al., *On Calibration of Modern Neural Networks*
 (ICML 2017). Start at Session 1. The first milestone is an independently
 defensible understanding of the paper and supplement. Implementation tests
@@ -56,7 +56,7 @@ reading target, rather than mixing versions.
 | --- | --- | --- |
 | P | [Published paper, 10 PDF pages](https://proceedings.mlr.press/v70/guo17a/guo17a.pdf), [publication record](https://proceedings.mlr.press/v70/guo17a.html) | Begin on Day 1. Read Sections 1–6, figures, tables, and related-work discussion. Bibliography entries are leads, not a requirement to master every cited paper. |
 | S | [Supplement, 4 PDF pages](https://proceedings.mlr.press/v70/guo17a/guo17a-supp.pdf) | S1: interpreting the calibration estimate; S2: entropy/constrained optimization; S3: additional metrics and results. |
-| L | [Existing AI concept map](README.md), especially [probability](chapters/02-probability-and-inference.tex), [decision theory](chapters/03-decision-theory.tex), [evaluation](chapters/01-supervised-learning.tex), [linear classifiers](chapters/05-linear-classification.tex) | Recall and targeted repair. Use the analysis notes on differentiation and the chain rule for calculus questions. |
+| L | [Existing AI concept map](../../README.md), especially [probability](../../chapters/02-probability-and-inference.tex), [decision theory](../../chapters/03-decision-theory.tex), [evaluation](../../chapters/01-supervised-learning.tex), [linear classifiers](../../chapters/05-linear-classification.tex) | Recall and targeted repair. Use the analysis notes on differentiation and the chain rule for calculus questions. |
 | D1 | D2L [§4.1, Softmax Regression](https://d2l.ai/chapter_linear-classification/softmax-regression.html) | Scores, probabilities, likelihood, cross-entropy. |
 | D2 | D2L [§5.1, Multilayer Perceptrons](https://d2l.ai/chapter_multilayer-perceptrons/mlp.html), [§5.3, Forward/Backward Propagation](https://d2l.ai/chapter_multilayer-perceptrons/backprop.html) | One hidden layer, computational graphs, chain rule. Read the mathematics without adopting the book's software framework. |
 | D3 | D2L [§3.7, Weight Decay](https://d2l.ai/chapter_linear-regression/weight-decay.html), [§7.2, Convolutions](https://d2l.ai/chapter_convolutional-neural-networks/conv-layer.html), [§8.5, Batch Normalization](https://d2l.ai/chapter_convolutional-modern/batch-norm.html) | Operations and relevant training hypotheses for the architecture comparisons. |
@@ -126,8 +126,8 @@ probabilistic classifier from concepts already in the notes.
 
 Use the [printable guided-note source](session-01.tex) for the reading,
 diagnostic, optional reference pages, and handwriting space. Build it with
-`make ai-session-01`; the local PDF is `ai/build/session-01.pdf`.
-In VS Code, open `ai/session-01.tex`, run **LaTeX Workshop: Build LaTeX
+`make ai-session-01`; the local PDF is `ai/projects/calibration/build/session-01.pdf`.
+In VS Code, open `ai/projects/calibration/session-01.tex`, run **LaTeX Workshop: Build LaTeX
 project**, then **LaTeX Workshop: View LaTeX PDF file**.
 
 Read P's abstract, introduction, and Figure 1. Write five sentences:

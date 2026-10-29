@@ -46,11 +46,8 @@ Use this growing map to **combine explanations, not accumulate sources**:
 | 8. Principal component analysis | [Eigenvectors, changes of basis, rotated stretching, empirical covariance, and Gaussian motivation; the PCA objective and projection procedure remain to be developed](chapters/08-pca.tex) | Connections to probability and linear algebra |
 | 9. Naive Bayes | [Empirical class and conditional counts, sparse exact matches, and the need for a feature model; the Naive Bayes factorization and classifier remain to be developed](chapters/09-naive-bayes.tex) | Connections to probability estimation and conditional independence |
 
-The PDF contents now expose the inference, matrix-regression, and perceptron
-arguments as separate subsections. The [content audit](CONTENT-AUDIT.md)
-records the earlier organization and the overlaps that motivated this revision.
-This pass preserves the worked examples, figures, equations, derivations, and
-open questions; trimming repeated treatments is deferred.
+The PDF develops the inference, matrix-regression, and perceptron arguments
+in separate subsections.
 
 General theory precedes the methods that use it. Hyperplane geometry lives
 with linear classification; Bayes optimality lives in decision theory and
@@ -63,6 +60,15 @@ paper) only when they add a missing explanation or a useful perspective.
 Record durable insights once, in the concept chapter; cite each verified
 source near the relevant claim. The external readings do not dictate the
 order or names of chapters.
+
+## Project-guided study
+
+The [calibration project](projects/calibration/README.md) groups the project
+overview, [detailed syllabus](projects/calibration/syllabus.md), and
+[Session 1 handout](projects/calibration/session-01.tex). Build the handout
+from the repository root with `make ai-session-01`. Its PDF is generated at
+`ai/projects/calibration/build/session-01.pdf`, matching LaTeX Workshop's
+preview path. The permanent reference remains organized by concept here.
 
 ## Exercise strategy
 
