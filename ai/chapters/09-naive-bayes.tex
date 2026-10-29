@@ -158,31 +158,62 @@ an email remain related even when its label is
 known. Nevertheless, the simplification can give
 useful classifiers in practice.
 
-\begin{eg}[Categorical features as dice]
-Suppose there are two classes and three categorical
-features: $X_1$ has two possible values, $X_2$ has
-four, and $X_3$ has three. Think of each conditional
-distribution $P(X_j\mid Y=c)$ as a die whose faces
-are the possible values of feature $j$ and whose
-face probabilities depend on class $c$.
+\subsection{Categorical Naive Bayes}
+\label{subsec:categorical-naive-bayes}
 
-To generate an observation, first draw its class $Y$.
-Then roll the three dice belonging to that class,
-one for each feature, independently. The other class
-has its own three dice: for instance, the probabilities
-of $X_1$'s two outcomes may differ between classes.
-Thus we need $2\cdot3=6$ dice, not one die per
-feature shared by both classes.
+For a categorical feature $X_j$ taking one of $K_j$
+possible values, Naive Bayes specifies a separate
+conditional distribution $P(X_j\mid Y=c)$ for each
+class $c$. Think of this distribution as a die with
+$K_j$ faces: the face probabilities may differ
+between classes, even though the possible outcomes
+for feature $j$ are the same.
+
+\begin{eg}[One die per feature and class]
+Suppose $Y\in\{\text{good},\text{bad}\}$ and there
+are three features:
+\[
+\begin{array}{c|l|c}
+ &\text{Feature}&\text{Possible values}\\ \hline
+ X_1&\text{Cape}&2\\
+ X_2&\text{Shirt color}&4\\
+ X_3&\text{Age group}&3
+\end{array}
+\]
+Each class requires one die for each feature:
+\[
+\begin{array}{c|ccc}
+ &X_1&X_2&X_3\\ \hline
+ Y=\text{good}&\text{2 faces}&\text{4 faces}&\text{3 faces}\\
+ Y=\text{bad}&\text{2 faces}&\text{4 faces}&\text{3 faces}
+\end{array}
+\]
+Thus there are $2\cdot3=6$ dice altogether.
+The dice for the same feature in different classes
+can assign different probabilities to their faces.
+
+To generate a sample, first draw its label $Y=c$,
+then independently roll the three dice belonging
+to class $c$. This is the conditional independence
+assumption in generative form.
+\end{eg}
 
 In general, with $C$ classes and $d$ categorical
-features, there are $Cd$ dice. If feature $j$ has
-$K_j$ possible values, each of its class-specific
-dice has $K_j$ faces. The total number of face
-probabilities across all dice is
-$C\sum_{j=1}^d K_j$. The number of dice is
-\emph{not} this sum: one die represents an entire
-probability distribution over its faces.
-\end{eg}
+features, there are $Cd$ dice. Feature $j$ has
+$K_j$ outcomes, so the die for that feature has
+a probability vector
+\[
+ \theta_{j,c}=(\theta_{j,c,1},\ldots,\theta_{j,c,K_j}),
+ \qquad
+ \theta_{j,c,k}=P(X_j=k\mid Y=c),
+ \quad \sum_{k=1}^{K_j}\theta_{j,c,k}=1.
+\]
+Different features may have different $K_j$,
+while the same feature has the same set of
+possible outcomes across classes. Counting all
+the entries of these probability vectors gives
+$C\sum_{j=1}^d K_j$, which is distinct from
+the number $Cd$ of dice.
 
 \paragraph*{Classification rule.}
 Recall the Bayes classifier under zero--one loss
