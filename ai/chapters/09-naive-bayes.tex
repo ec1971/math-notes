@@ -295,3 +295,25 @@ the entries of these probability vectors gives
 $C\sum_{\alpha=1}^d K_\alpha$, which is distinct from
 the number $Cd$ of dice.
 
+\paragraph*{Estimating the face probabilities.}
+For each feature $\alpha$, class $c$, and outcome $k$, let
+$n_c=\sum_{i=1}^n\mathbf1_{\{y_i=c\}}$ and
+$n_{\alpha,c,k}=\sum_{i=1}^n
+\mathbf1_{\{y_i=c\}}\mathbf1_{\{x_{i\alpha}=k\}}$.
+Counting outcomes among examples of class $c$ gives
+the maximum-likelihood estimate
+$\widehat\theta_{\alpha,c,k}=n_{\alpha,c,k}/n_c$
+(when $n_c>0$). With additive smoothing $\ell>0$,
+\[
+ \boxed{\widehat\theta_{\alpha,c,k}
+ =\frac{n_{\alpha,c,k}+\ell}{n_c+\ell K_\alpha}.}
+\]
+This adds $\ell$ to the count of every face, so the
+estimated probabilities still sum to one and unseen
+outcomes need not receive probability zero. It also
+has a precise MAP interpretation: maximizing the
+categorical likelihood with a symmetric Dirichlet
+prior $\operatorname{Dirichlet}(\ell+1,\ldots,\ell+1)$
+gives this formula. Thus $\ell=0$ is the unsmoothed
+MLE, while $\ell=1$ is Laplace smoothing.
+
