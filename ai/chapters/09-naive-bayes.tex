@@ -158,63 +158,6 @@ an email remain related even when its label is
 known. Nevertheless, the simplification can give
 useful classifiers in practice.
 
-\subsection{Categorical Naive Bayes}
-\label{subsec:categorical-naive-bayes}
-
-For a categorical feature $X_j$ taking one of $K_j$
-possible values, Naive Bayes specifies a separate
-conditional distribution $P(X_j\mid Y=c)$ for each
-class $c$. Think of this distribution as a die with
-$K_j$ faces: the face probabilities may differ
-between classes, even though the possible outcomes
-for feature $j$ are the same.
-
-\begin{eg}[One die per feature and class]
-Suppose $Y\in\{\text{good},\text{bad}\}$ and there
-are three features:
-\[
-\begin{array}{c|l|c}
- &\text{Feature}&\text{Possible values}\\ \hline
- X_1&\text{Cape}&2\\
- X_2&\text{Shirt color}&4\\
- X_3&\text{Age group}&3
-\end{array}
-\]
-Each class requires one die for each feature:
-\[
-\begin{array}{c|ccc}
- &X_1&X_2&X_3\\ \hline
- Y=\text{good}&\text{2 faces}&\text{4 faces}&\text{3 faces}\\
- Y=\text{bad}&\text{2 faces}&\text{4 faces}&\text{3 faces}
-\end{array}
-\]
-Thus there are $2\cdot3=6$ dice altogether.
-The dice for the same feature in different classes
-can assign different probabilities to their faces.
-
-To generate a sample, first draw its label $Y=c$,
-then independently roll the three dice belonging
-to class $c$. This is the conditional independence
-assumption in generative form.
-\end{eg}
-
-In general, with $C$ classes and $d$ categorical
-features, there are $Cd$ dice. Feature $j$ has
-$K_j$ outcomes, so the die for that feature has
-a probability vector
-\[
- \theta_{j,c}=(\theta_{j,c,1},\ldots,\theta_{j,c,K_j}),
- \qquad
- \theta_{j,c,k}=P(X_j=k\mid Y=c),
- \quad \sum_{k=1}^{K_j}\theta_{j,c,k}=1.
-\]
-Different features may have different $K_j$,
-while the same feature has the same set of
-possible outcomes across classes. Counting all
-the entries of these probability vectors gives
-$C\sum_{j=1}^d K_j$, which is distinct from
-the number $Cd$ of dice.
-
 \paragraph*{Classification rule.}
 Recall the Bayes classifier under zero--one loss
 from \hyperref[sec:decision-theory]{Decision Theory}.
@@ -291,4 +234,63 @@ combination; it need not reproduce the observed
 joint frequencies.
 \end{remark}
 
+\subsection{Categorical Naive Bayes}
+\label{subsec:categorical-naive-bayes}
+
+For a categorical feature $X_j$ taking one of $K_j$
+possible values, Naive Bayes specifies a separate
+conditional distribution $P(X_j\mid Y=c)$ for each
+class $c$. Think of this distribution as a die with
+$K_j$ faces: the face probabilities may differ
+between classes, even though the possible outcomes
+for feature $j$ are the same.
+
+\begin{eg}[One die per feature and class]
+Suppose $Y\in\{\text{good},\text{bad}\}$ and there
+are three features:
+\[
+\begin{array}{c|l|c}
+ &\text{Feature}&\text{Possible values}\\ \hline
+ X_1&\text{Cape}&2\\
+ X_2&\text{Shirt color}&4\\
+ X_3&\text{Age group}&3
+\end{array}
+\]
+Each class requires one die for each feature:
+\[
+\begin{array}{c|ccc|c}
+ &X_1\ (\text{cape})&X_2\ (\text{color})&
+    X_3\ (\text{age})&\text{Dice}\\ \hline
+ Y=\text{good}&2\text{-sided}&4\text{-sided}&3\text{-sided}&3\\
+ Y=\text{bad}&2\text{-sided}&4\text{-sided}&3\text{-sided}&3\\ \hline
+ \text{Total}&2&2&2&6
+\end{array}
+\]
+Each cell represents \emph{one die}, not one face. Thus
+there are $2\cdot3=6$ dice altogether.
+The dice for the same feature in different classes
+can assign different probabilities to their faces.
+
+To generate a sample, first draw its label $Y=c$,
+then independently roll the three dice belonging
+to class $c$. This is the conditional independence
+assumption in generative form.
+\end{eg}
+
+In general, with $C$ classes and $d$ categorical
+features, there are $Cd$ dice. Feature $j$ has
+$K_j$ outcomes, so the die for that feature has
+a probability vector
+\[
+ \theta_{j,c}=(\theta_{j,c,1},\ldots,\theta_{j,c,K_j}),
+ \qquad
+ \theta_{j,c,k}=P(X_j=k\mid Y=c),
+ \quad \sum_{k=1}^{K_j}\theta_{j,c,k}=1.
+\]
+Different features may have different $K_j$,
+while the same feature has the same set of
+possible outcomes across classes. Counting all
+the entries of these probability vectors gives
+$C\sum_{j=1}^d K_j$, which is distinct from
+the number $Cd$ of dice.
 
