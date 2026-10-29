@@ -109,6 +109,7 @@ The mathematical form of a score and the type of
 prediction task are distinct choices.
 \end{remark}
 
+\begin{exercises}
 \begin{ex}[Problem formulation and sampling]
 \source{Cornell CS 4780/5780, Fall 2018, Homework 1,
 Problem 1.1, formulation part
@@ -144,21 +145,16 @@ $Y_i=Z$ for every $i$.
  play different roles in the sampling assumption.
 \end{enumerate}
 \end{ex}
+\end{exercises}
 
 \subsection{Feature Representations}
 \label{subsec:feature-representations}
-Often $\mathcal X=\mathbb R^d$, with input
-$\mathbf x=(x_1,\ldots,x_d)$ a $d$-dimensional
-\emph{feature vector}. The original object need not be
-numerical. For instance, a map
-\[
- \phi:\{\text{emails}\}\longrightarrow\mathbb R^d
-\]
-can encode an email by the counts of $d$ vocabulary
-words. This \emph{bag-of-words} representation discards
-word order but retains word multiplicities. A weight
-vector $\mathbf w$ then gives the linear score
-$\mathbf w\cdot\phi(\text{email})$.
+A \emph{feature map} $\phi:\mathcal S\to\mathbb R^d$
+represents a raw input $s\in\mathcal S$ by a numerical
+\emph{feature vector} $\mathbf x=\phi(s)=(x_1,\ldots,x_d)$.
+The raw input need not be numerical; the learning algorithm
+receives its representation. For instance, a weight vector
+$\mathbf w$ gives the linear score $\mathbf w\cdot\phi(s)$.
 
 \begin{eg}[Patient records as feature vectors]
 To predict whether a patient will return to the hospital,
@@ -169,77 +165,60 @@ we might encode the patient's recorded attributes as
   1\\ 62\\ 183\\ \vdots
  \end{pmatrix}\in\mathbb R^d,
 \]
-where, for illustration, the first coordinate encodes
-a categorical attribute (such as sex) using a chosen
-numerical convention, the second is age in years, and
-the third is height in centimeters. The binary label
-$y_i$ records whether the patient actually returned.
-The encoding convention must be specified: the number
-$1$ assigned to a category does not itself make that
-category a numerical quantity.
+where the first coordinate encodes a categorical attribute
+(such as sex), the second is age in years, and the third
+is height in centimeters. The binary label $y_i$ records
+whether the patient actually returned. The categorical
+encoding must be specified: assigning $1$ to a category
+does not make it a numerical quantity.
 \end{eg}
 
 \begin{eg}[Text documents as feature vectors]
 Fix a vocabulary $V=\{v_1,\ldots,v_d\}$ and let
-$c_j(s)$ count occurrences of word $v_j$ in document $s$.
-The bag-of-words feature vector is
+$c_j(s)$ count occurrences of word $v_j$ in a document
+or email $s$. Its \emph{bag-of-words} representation is
 \[
  \phi(s)=(c_1(s),\ldots,c_d(s))\in\mathbb R^d.
 \]
 For example, if $V=(\text{the},\text{zebra})$ and
 $s$ contains ``the'' once and ``zebra'' five times,
-then $\phi(s)=(1,5)$. In a large vocabulary, most
-coordinates are zero for any one document, so these
-vectors are typically \emph{sparse}. A different
-binary presence/absence encoding uses
-$\mathbf 1_{\{c_j(s)>0\}}$ in place of $c_j(s)$;
-it records whether a word occurs, not how often.
-Both encodings ignore word order.
-\end{eg}
-\begin{eg}[Images as feature vectors]
-An RGB image can be represented by listing the red,
-green, and blue intensities of each pixel. For an image
-with $m$ pixels, this gives $3m$ coordinates in
-$\mathbb R^{3m}$. Unlike a typical bag-of-words vector,
-a pixel-intensity vector is often dense.
+then $\phi(s)=(1,5)$. Replacing $c_j(s)$ by
+$\mathbf 1_{\{c_j(s)>0\}}$ gives a binary presence/absence
+encoding. Both discard word order; only the count
+representation retains multiplicities.
 \end{eg}
 
-The \emph{dimension} $d$ counts all coordinates of a feature
-vector. A vector is \emph{sparse} when few coordinates are
-nonzero, and \emph{dense} when it uses almost all its
-dimensions (most coordinates are nonzero). For example,
-\[
- \mathbf x=(0,0,5,0,0,2,0,0)\in\mathbb R^8
-\]
-has eight dimensions but only two nonzero coordinates.
-We can count these with
+\begin{eg}[Images as feature vectors]
+Listing the red, green, and blue intensities of each pixel
+represents an RGB image with $m$ pixels by a vector in
+$\mathbb R^{3m}$.
+\end{eg}
+
+The \emph{dimension} $d$ counts all coordinates; a vector
+is \emph{sparse} if few are nonzero and \emph{dense} if
+most are nonzero, with no universal cutoff between them.
+The number of nonzero coordinates is denoted by
 \[
  \|\mathbf x\|_0=\#\{j:x_j\neq 0\},
 \]
-although $\|\cdot\|_0$ is not a genuine norm.
-There is no universal cutoff for sparse versus dense.
+although $\|\cdot\|_0$ is not a genuine norm. For example,
+$\mathbf x=(0,0,5,0,0,2,0,0)\in\mathbb R^8$ has dimension
+$8$ but $\|\mathbf x\|_0=2$. Bag-of-words vectors are
+typically sparse: a document uses only a small fraction
+of a vocabulary that may contain thousands of words.
+Patient records and RGB pixel vectors are often dense,
+with most attributes or pixel channels nonzero. Thus high
+dimension does not imply density.
 
-Among the examples above, a bag-of-words vector is
-typically sparse: the vocabulary may contain thousands
-of words, but a particular document contains only a
-small fraction. Patient records may use most of their
-features, and RGB images often have nonzero values in
-most pixel channels, so these representations are often
-dense. Hence a high-dimensional vector need not be dense:
-dimension counts available coordinates; sparsity describes
-how many are used in a particular example.
-\begin{remark}[The feature vector is not necessarily the original input]
-Distinguish the \emph{raw input} $s$ (here, an email) from
-its \emph{numerical representation} $\mathbf x=\phi(s)$.
-The learning algorithm may receive $\phi(s)$ rather than
-$s$ itself. Different raw inputs can have the same feature
-vector: ``dog bites man'' and ``man bites dog'' have
-identical word-count vectors. Thus the choice of $\phi$
-determines which information is available to the model;
-information discarded by $\phi$ cannot be recovered from
-the feature vector alone.
+\begin{remark}[Information lost in a representation]
+Different raw inputs can have the same feature vector:
+``dog bites man'' and ``man bites dog'' have identical
+word-count vectors. A model receiving only $\phi(s)$
+cannot distinguish such inputs or recover information
+discarded by $\phi$.
 \end{remark}
 
+\begin{exercises}
 \begin{ex}[Constructing polynomial features]
 \source{MIT 6.390 staff, \emph{Feature Representation},
 \href{https://introml.mit.edu/notes/feature_representation.html\#polynomial-basis}{Section~5.2.1},
@@ -292,6 +271,7 @@ Fix a representation $\phi:\mathcal S\to\mathcal Z$.
  binary word presence versus word counts.
 \end{enumerate}
 \end{ex}
+\end{exercises}
 
 \subsection{Hypothesis Classes}
 \label{subsec:hypothesis-classes}
@@ -357,6 +337,7 @@ to affine hypotheses cannot learn that exact rule,
 regardless of the amount of training data.
 \end{eg}
 
+\begin{exercises}
 \begin{ex}[Expressiveness depends on the representation]
 \source{Based on the XOR example in MIT 6.390 staff,
 \emph{Feature Representation},
@@ -386,6 +367,7 @@ otherwise.
  in the features can be nonlinear in the original input.
 \end{enumerate}
 \end{ex}
+\end{exercises}
 
 \begin{eg}[Decision tree for patient readmission]
 A decision tree partitions the feature space by
@@ -410,6 +392,7 @@ it does not mean that all methods perform equally
 well on a particular real-world task.
 \end{remark}
 
+\begin{exercises}
 \begin{ex}[Unseen labels and prior assumptions; challenge]
 \source{Caltech, \emph{Learning From Data},
 \href{https://work.caltech.edu/homework/hw1.pdf}{Homework 1, Question~6},
@@ -448,6 +431,7 @@ It has no other access to $F$.
  on a restricted family of targets.
 \end{enumerate}
 \end{ex}
+\end{exercises}
 
 \subsection{Training, Prediction, and Generalization}
 \label{subsec:training-prediction-generalization}
@@ -497,6 +481,7 @@ a change, training performance alone may be a poor guide
 to performance on the new distribution.
 \end{remark}
 
+\begin{exercises}
 \begin{ex}[Perfect training predictions by memorization]
 \source{The memorizer in Cornell CS 4780, Spring 2024,
 \href{https://www.cs.cornell.edu/courses/cs4780/2024sp/lectures/lecturenote01_MLsetup.html}{Lecture~1, ``Generalization''}.
@@ -531,6 +516,7 @@ Exercise~1}, ``Overfitting of polynomial matching''.
 Construct the polynomial requested there and explain
 why a polynomial description need not prevent memorization.
 \end{ex}
+\end{exercises}
 
 \subsection{Training, Validation, and Test Splits}
 \label{subsec:train-test-evaluation}
@@ -641,6 +627,7 @@ validation score can be optimistic; an untouched
 test set provides a separate assessment.
 \end{remark}
 
+\begin{exercises}
 \begin{ex}[Selection makes a validation score optimistic]
 \source{Caltech, \emph{Learning From Data},
 \href{https://work.caltech.edu/homework/hw2.pdf}{Homework 2, Questions~1--2},
@@ -679,6 +666,7 @@ equal to $1$.
  set is then used to choose between $h_0$ and $h_1$.
 \end{enumerate}
 \end{ex}
+\end{exercises}
 
 \subsection{Held-Out Risk Estimation and Split Design}
 \label{subsec:held-out-risk-estimation}
@@ -732,6 +720,7 @@ This explains why an independent test set can
 estimate performance on new data; it does not
 guarantee that any particular test score is exact.
 
+\begin{exercises}
 \begin{ex}[What an independent test set can certify]
 \source{Adapted from Zhang, Lipton, Li, and Smola,
 \emph{Dive into Deep Learning}, version 1.0.3,
@@ -764,6 +753,7 @@ zero-one risk, and $\widehat p$ for its test error.
  fail to establish $p=0$?
 \end{enumerate}
 \end{ex}
+\end{exercises}
 
 \begin{eg}[Spam filtering: choosing the split]
 A random split may place duplicate or near-duplicate
@@ -789,6 +779,7 @@ set should remain untouched until that selection is
 complete.
 \end{remark}
 
+\begin{exercises}
 \begin{ex}[Added data and the deployment distribution]
 \source{Cornell CS 4780/5780, Fall 2018, Homework 1,
 Problems 1.1--1.2
@@ -848,3 +839,4 @@ in training and predicts $0$ for every other patient.
  also enter the split design.
 \end{enumerate}
 \end{ex}
+\end{exercises}

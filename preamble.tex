@@ -63,26 +63,35 @@
 % Grayscale boxes for mathematical notes
 \usepackage[most]{tcolorbox}
 
-% Distinguish exercises while retaining the upstream theorem typography.
-% Breakable boxes allow a long exercise to continue on the next page.
-\tcbset{notesexercise/.style={
-  enhanced,
-  breakable,
-  colback=black!4,
-  colframe=black!30,
-  boxrule=0.4pt,
-  leftrule=1.5pt,
-  sharp corners,
-  boxsep=0pt,
-  left=6pt,
-  right=6pt,
-  top=5pt,
-  bottom=5pt,
-  before skip=10pt,
-  after skip=10pt
-}}
-\tcolorboxenvironment{ex}{notesexercise}
-\tcolorboxenvironment{exercise}{notesexercise}
+% Munkres-style exercise groups: a quiet heading and hanging numbers.
+% Number consecutively within each section, even across separated groups.
+\newcounter{notesexercise}[section]
+\newenvironment{exercises}{%
+  \par\addvspace{\bigskipamount}
+  \noindent\hfill{\small\sffamily\bfseries EXERCISES}\par
+  \nobreak\medskip
+  \RenewDocumentEnvironment{ex}{o}{%
+    \refstepcounter{notesexercise}%
+    \item\IfValueT{##1}{\textit{##1.}\par\nobreak}%
+  }{}%
+  \RenewDocumentEnvironment{exercise}{o}{%
+    \refstepcounter{notesexercise}%
+    \item\IfValueT{##1}{\textit{##1.}\par\nobreak}%
+  }{}%
+  \setlist[enumerate,1]{label=(\alph*),leftmargin=1.8em,
+    labelsep=0.5em,itemsep=3pt,topsep=4pt}%
+  \begin{list}{\arabic{notesexercise}.}{%
+    \setlength{\leftmargin}{2em}%
+    \setlength{\labelwidth}{1.5em}%
+    \setlength{\labelsep}{0.5em}%
+    \setlength{\itemsep}{9pt}%
+    \setlength{\parsep}{3pt}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\partopsep}{0pt}%
+  }%
+}{%
+  \end{list}\par\addvspace{\bigskipamount}%
+}
 
 % Lightly shaded insights with a subtle border.
 \newtcolorbox{keyinsights}{
