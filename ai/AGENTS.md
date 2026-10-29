@@ -89,6 +89,12 @@ Prefer exercises actually published in freely accessible textbooks or
 university assignments and notes. Place selected exercises at natural points
 in the exposition, with the source, exact problem identifier (or section and
 description for an unnumbered question), and a direct link beside the exercise.
+Select exercises that reinforce the specific ideas already developed at their
+placement, using tools introduced there or explicitly assumed as background.
+Topical similarity alone is insufficient. Prefer difficulty from reasoning,
+construction, or counterexamples within the current concepts; defer problems
+whose main work introduces a later method, and retain them in the exercise
+pool. Do not expand the exposition merely to justify a mismatched exercise.
 State which parts are adaptations or added extensions. Label independently
 formulated problems as supplements; do not attach a related reading as if it
 were their exercise source. Public access does not imply an open license:

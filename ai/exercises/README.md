@@ -7,6 +7,13 @@ or a record of completed work.
 
 ## Selection rule
 
+Choose each exercise for the specific idea developed immediately before it.
+Check both its conceptual purpose and its prerequisites: a shared topic name
+is not enough. Prefer proofs, constructions, and counterexamples that deepen
+the current concept. Do not make difficulty depend on introducing an unrelated
+method inside the question. Keep worthwhile later problems in the pool until
+the notes develop what they require.
+
 For each new concept, choose practice that tests understanding rather than
 homework completion for its own sake:
 
@@ -27,26 +34,50 @@ should be cited accurately when chosen.
 ## Supervised learning and evaluation
 
 Ten exercise blocks are embedded in
-[Chapter 1](../chapters/01-supervised-learning.tex), at the relevant concepts.
-Published problems are selected below with their original identifiers;
-adaptations and independently formulated supplements are identified separately
-in both this index and the PDF. Earlier supplementary questions are retained.
-Elementary probability is assumed; Chebyshev's inequality and the single-coin
-Hoeffding bound are supplied where needed. No solutions or completed attempts
-are recorded.
+[Chapter 1](../chapters/01-supervised-learning.tex). Each tests an idea
+introduced before its placement. The chapter assumes elementary probability
+and counting, but its exercises do not require polynomial function spaces,
+concentration inequalities, or general learning bounds. No solutions or
+completed attempts are recorded.
 
-| Section | Exercise | Verified source | Adaptation or additional work |
+Published assignments and extensions of published examples remain explicitly
+attributed. Where no suitable published problem has been selected, an original
+supplement is labelled as such; a related reading is not presented as its
+exercise source. Source preference does not justify assigning a problem that
+presupposes material the notes have not developed.
+
+| Section | Current exercise | What it reinforces | Provenance |
 | --- | --- | --- | --- |
-| 1.1 | Problem formulation and sampling | Cornell CS 4780/5780, Fall 2018, HW1, Problem 1.1 (formulation part), p. 1 | The dependent-observations example is an original supplement: distinguish independence within and between observations, and calculate concentration failure. |
-| 1.2 | Constructing polynomial features | MIT 6.390, [Feature Representation, §5.2.1](https://introml.mit.edu/notes/feature_representation.html#polynomial-basis), unnumbered Percy Eptron question | The feature-count and modeling-assumption question is adapted; counting independent functions and comparing with the full polynomial space are extensions. |
-| 1.2 | The cost of discarding information | Original supplement; [MIT §5.3.2](https://introml.mit.edu/notes/feature_representation.html#text) is related reading, not the exercise source | Characterize exact prediction through a feature map; derive minimum error and compare coarser encodings. |
-| 1.3 | Expressiveness depends on the representation | MIT 6.390, [§5.2.1, XOR example](https://introml.mit.edu/notes/feature_representation.html#polynomial-basis) | Develops a worked example into proof questions, with a minimum-error extension. This is not a numbered MIT assignment. |
-| 1.3 | Unseen labels and prior assumptions (challenge) | Caltech, *Learning From Data*, [HW1, Question 6](https://work.caltech.edu/homework/hw1.pdf#page=4), p. 4 | Solve the published finite problem. The general lower-bound extension adapts *Understanding Machine Learning* (UML), §5.1, proof of Theorem 5.1, rather than a numbered exercise. |
-| 1.4 | Perfect training predictions by memorization | Cornell [Lecture 1, “Generalization”](https://www.cs.cornell.edu/courses/cs4780/2024sp/lectures/lecturenote01_MLsetup.html); UML, [Section 2.4, Exercise 1](https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf#page=41) | Retains the original finite-domain calculations and adds the published polynomial-matching construction problem. |
-| 1.5 | Selection makes a validation score optimistic | Caltech, *Learning From Data*, [HW2, Questions 1–2](https://work.caltech.edu/homework/hw2.pdf#page=2), p. 2 | Solve the published coin-selection experiment. The two-constant-predictor calculation is an independent analytic supplement. |
-| 1.6 | What an independent test set can certify | D2L 1.0.3, [§2.6.8, Exercise 3, parts 1–2](https://d2l.ai/chapter_preliminaries/probability.html#exercises) | Adapts the variance and Chebyshev tasks to test error; random-model variability and zero observed errors are extensions. The CLT part is deferred. |
-| 1.6 | Added data and the deployment distribution | Cornell Fall 2018 HW1, Problems 1.1–1.2, p. 1 | Complete the original split-design questions; risk comparisons and evaluation weights are extensions. |
-| 1.6 | Splitting records or splitting patients | Original supplement, not part of Cornell HW1 | Quantify repeated-record leakage and distinguish prediction on new patients from future visits of known patients. |
+| 1.1 | Problem formulation and sampling | Specify observations and label spaces; distinguish independence within a pair from independence between pairs. | Cornell Fall 2018 HW1, Problem 1.1, formulation part, p. 1; original sampling supplement. |
+| 1.2 | Encoding documents and counting features | Compare count and binary vectors; distinguish dimension, document length, and sparsity; count distinguishable representations. | Original supplement. |
+| 1.2 | When a representation preserves enough information | Prove exactly when labels can be recovered from features; use collisions to show impossibility; compare a representation with further processing. | Original supplement; revises the earlier information-loss problem without population-risk minimization. |
+| 1.3 | Choosing a class and choosing a function | Compare affine and quadratic classes, identify hypotheses compatible with observations, and distinguish class restrictions from fitting. | Original supplement. |
+| 1.3 | What observed labels leave undetermined | Count finite target completions and identify the need for assumptions beyond fitting observed labels. | Caltech, *Learning From Data*, [HW1, Question 6](https://work.caltech.edu/homework/hw1.pdf#page=4), p. 4; the published problem is linked rather than reproduced. |
+| 1.4 | Perfect training predictions by memorization | Separate the training procedure from prediction; calculate training and fresh-draw errors for a fixed observed sample. | Extension of Cornell [Lecture 1, “Generalization”](https://www.cs.cornell.edu/courses/cs4780/2024sp/lectures/lecturenote01_MLsetup.html). |
+| 1.5 | Selection and an untouched test set | Enumerate a small model-selection example; distinguish a winning validation score from an independent evaluation. | Original supplement; replaces the coin-concentration assignment with a two-observation calculation. |
+| 1.6 | What makes a test average informative? | Distinguish unbiasedness from accuracy on one sample; isolate independence in convergence; interpret zero observed errors. | Original supplement. |
+| 1.6 | Added data and the deployment distribution | Design splits for the intended task; compare sample proportions with deployment proportions and calculate corresponding risks. | Cornell Fall 2018 HW1, Problems 1.1–1.2, p. 1; risk comparisons and weighting are explicit extensions. |
+| 1.6 | Splitting records or splitting patients | Quantify leakage from repeated records and design evaluation for new patients or future visits. | Original supplement, not part of Cornell HW1. |
+
+### Retained problems for later selection
+
+The [earlier exercise set](chapter1-deferred.tex) is preserved verbatim as a
+TeX source archive, outside the compiled PDF. It includes the earlier forms
+of retained problems as well as the deferred material. These are candidates,
+not assignments at their proposed destinations; check the exposition and
+prerequisites again before inserting them. The archive records no solutions.
+
+| Earlier problem or extension | Proposed setting | Reason to defer |
+| --- | --- | --- |
+| Constructing polynomial features | Feature transformations and linear hypothesis spaces, after polynomial features are developed | Coordinate counts, duplicate constants, interactions, and dimensions of function spaces go beyond the encodings in §1.2. The MIT 6.390 [§5.2.1](https://introml.mit.edu/notes/feature_representation.html#polynomial-basis) Percy Eptron question is the original source; comparisons of function spaces are extensions. |
+| Minimum error after discarding information | Decision theory, after finite-domain classification risk | The recoverability criterion remains in §1.2, but minimization of weighted classification error needs its own development. |
+| XOR and a nonlinear feature map | Linear classification, after thresholded affine rules | The MIT §5.2.1 XOR example and its proof extensions fit linear separability more directly than the introductory class definition. |
+| General unseen-label lower bound | Learning theory, after random target functions and averaging arguments | Retain the extension adapted from UML §5.1, proof of Theorem 5.1; Chapter 1 keeps the finite Caltech question. |
+| Expected memorizer error across training samples | Generalization bounds or further probability practice | The fixed-sample training/fresh-error comparison remains in §1.4; repeated-sample averaging is deferred. |
+| Polynomial matching construction | Overfitting with polynomial models | UML §2.4, Exercise 1 is retained as published practice, after the necessary polynomial construction is available. |
+| Coin-selection experiment | Concentration and multiple comparisons | Caltech [HW2, Questions 1–2](https://work.caltech.edu/homework/hw2.pdf#page=2) develops concentration under selection; Chapter 1 now uses direct enumeration without introducing a tail bound. |
+| Random-predictor variance decomposition and Chebyshev test sizes | Risk estimation after conditional variance and concentration | The earlier adaptation of D2L 1.0.3 §2.6.8, Exercise 3, parts 1–2, and its extensions remain archived. Chapter 1 instead examines which assumptions make its existing expectation and convergence arguments work. |
+| Mean, variance, and convergence with shared labels | Probability or evaluation after variance and convergence have been developed | The within/between-observation independence examples remain in §1.1, without requiring error averages before evaluation is introduced. |
 
 **Cornell handout.** The supplied [HW1 PDF](</Users/ec/assets/books/math/cambridge/text/AI/CS 4780/hw1_2018.pdf>)
 is headed “CS4780/5780 Homework 1,” due September 13, 2018. Its Problem 1 is
@@ -65,8 +96,8 @@ the adaptations are identified beside the exercises. UML is Shai
 Shalev-Shwartz and Shai Ben-David's *Understanding Machine Learning: From
 Theory to Algorithms* (2014), available from the [authors' site](https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/).
 D2L is Aston Zhang, Zachary C. Lipton, Mu Li, and Alexander J. Smola's
-*Dive into Deep Learning*; the identifiers above refer to the linked 1.0.3
-edition. A freely readable source is not necessarily openly licensed.
+*Dive into Deep Learning*; the archived exercise identifiers refer to
+[the 1.0.3 edition](https://d2l.ai/chapter_preliminaries/probability.html#exercises). A freely readable source is not necessarily openly licensed.
 
 ### Sources for the wider notes
 
@@ -88,8 +119,8 @@ be verified before adding them beside the relevant exposition.
 ## Additional Cornell handouts
 
 The three supplied handouts below have been inspected against the current
-chapter contents. They chiefly supply practice for later concepts, so the
-Chapter 1 exercise set is retained. The selections here are candidates for
+chapter contents. They chiefly supply practice for later concepts and
+remain candidates for those concepts. The selections here are candidates for
 those later chapters, not additional exercises inserted into the PDF or
 records of completed work. Start with the recommended problems when their
 concepts are reached; the remaining items are optional or deferred.
