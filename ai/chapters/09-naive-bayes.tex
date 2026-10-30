@@ -386,3 +386,55 @@ Three rolls give the count vector $(2,1,0)$;
 multinomial model loses word order, whereas the
 categorical positional model distinguishes it.
 \end{eg}
+
+\paragraph*{Estimation and prediction.}
+For document $i$ let $x_{i\alpha}$ be the count
+of word $\alpha$ and $m_i=\sum_{\beta=1}^d x_{i\beta}$.
+Pooling the word counts in class $c$ gives
+\[
+ \widehat\theta_{\alpha c}
+ =\frac{\sum_{i:y_i=c}x_{i\alpha}+\ell}
+ {\sum_{i:y_i=c}m_i+\ell d}.
+\]
+Here $\ell=0$ gives the maximum-likelihood
+frequency estimate and $\ell=1$ gives Laplace
+smoothing. With prior estimate $\widehat\pi_c$,
+the multinomial coefficient is common to all
+classes for a given document, so prediction uses
+\[
+ h(\mathbf x)\in\arg\max_c\,
+ \widehat\pi_c\prod_{\alpha=1}^d
+ \widehat\theta_{\alpha c}^{x_\alpha}.
+\]
+
+\subsection{Gaussian Naive Bayes}
+\label{subsec:gaussian-naive-bayes}
+
+For continuous features, assume that conditional
+on $Y=c$ the coordinates $X_\alpha$ are independent
+with Gaussian distributions
+$X_\alpha\mid Y=c\sim
+\mathcal N(\mu_{\alpha c},\sigma_{\alpha c}^2)$.
+Thus the joint class-conditional density is
+\[
+ p(\mathbf x\mid Y=c)
+ =\prod_{\alpha=1}^d
+ \frac{1}{\sqrt{2\pi\sigma_{\alpha c}^2}}
+ \exp\left(-\frac{(x_\alpha-\mu_{\alpha c})^2}
+ {2\sigma_{\alpha c}^2}\right).
+\]
+Equivalently, the class-conditional covariance
+matrix is diagonal. For $n_c$ observations in
+class $c$, maximum-likelihood estimates are
+\[
+ \widehat\mu_{\alpha c}
+ =\frac1{n_c}\sum_{i:y_i=c}x_{i\alpha},
+ \qquad
+ \widehat\sigma_{\alpha c}^2
+ =\frac1{n_c}\sum_{i:y_i=c}
+ (x_{i\alpha}-\widehat\mu_{\alpha c})^2.
+\]
+As in the other variants, predict by maximizing
+$\widehat\pi_c\,\widehat p(\mathbf x\mid Y=c)$.
+The class-specific variances may lead to
+quadratic rather than linear decision boundaries.
