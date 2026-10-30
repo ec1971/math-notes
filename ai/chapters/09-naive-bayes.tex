@@ -407,6 +407,62 @@ classes for a given document, so prediction uses
  \widehat\theta_{\alpha c}^{x_\alpha}.
 \]
 
+\subsection{Linear Decision Rule for Multinomial Naive Bayes}
+\label{subsec:multinomial-nb-linear}
+
+Let $Y\in\{-1,+1\}$. For a new count vector
+$\mathbf x$, predict $+1$ if
+\[
+ P(Y=+1\mid\mathbf X=\mathbf x)>
+ P(Y=-1\mid\mathbf X=\mathbf x).
+\]
+Fix the observed length $m=\sum_{\alpha=1}^d x_\alpha$
+and use the class priors $\pi_c=P(Y=c)$.
+By Bayes' rule, the two posteriors have a common
+denominator, so the comparison is equivalent to
+\[
+ \pi_+P(\mathbf x\mid Y=+1,m)>
+ \pi_-P(\mathbf x\mid Y=-1,m).
+\]
+Expand both multinomial likelihoods:
+\[
+ \pi_+\frac{m!}{x_1!\cdots x_d!}
+ \prod_{\alpha=1}^d\theta_{\alpha,+}^{x_\alpha}
+ >
+ \pi_-\frac{m!}{x_1!\cdots x_d!}
+ \prod_{\alpha=1}^d\theta_{\alpha,-}^{x_\alpha}.
+\]
+The positive multinomial coefficient is independent
+of the class, so it cancels:
+\[
+ \pi_+\prod_{\alpha=1}^d\theta_{\alpha,+}^{x_\alpha}
+ >
+ \pi_-\prod_{\alpha=1}^d\theta_{\alpha,-}^{x_\alpha}.
+\]
+Assuming positive class priors and feature probabilities,
+taking logarithms preserves the inequality:
+\[
+ \log\pi_+ +\sum_{\alpha=1}^d
+ x_\alpha\log\theta_{\alpha,+}
+ >
+ \log\pi_- +\sum_{\alpha=1}^d
+ x_\alpha\log\theta_{\alpha,-}.
+\]
+Now define the fixed coefficients
+\[
+ w_\alpha=\log\theta_{\alpha,+}-\log\theta_{\alpha,-},
+ \qquad b=\log\pi_+-\log\pi_-.
+\]
+The condition is immediately
+\[
+ \boxed{\mathbf w^\top\mathbf x+b>0.}
+\]
+Each $w_\alpha$ and $b$ is constant once the model
+has been trained; only the new feature values
+$x_\alpha$ vary. Thus the decision boundary is
+the hyperplane $\mathbf w^\top\mathbf x+b=0$,
+restricted to feasible count vectors.
+
 \subsection{Gaussian Naive Bayes}
 \label{subsec:gaussian-naive-bayes}
 
