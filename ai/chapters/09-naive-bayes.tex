@@ -513,6 +513,98 @@ $x_\alpha$ vary. Thus the decision boundary is
 the hyperplane $\mathbf w^\top\mathbf x+b=0$,
 restricted to feasible count vectors.
 
+
+\paragraph*{The posterior has logistic form.}
+The preceding comparison determines the class,
+but we can also recover the posterior itself.
+Write the (class-independent-factor-free) score
+\[
+ A_c=\pi_c\prod_{\alpha=1}^d\theta_{\alpha,c}^{x_\alpha}.
+\]
+The multinomial coefficient cancels when Bayes'
+rule normalizes across the two classes:
+\[
+\begin{aligned}
+ P(Y=+1\mid\mathbf x,m)
+ &=\frac{A_+}{A_++A_-}\\
+ &=\frac{1}{1+A_-/A_+}.
+\end{aligned}
+\]
+The ratio is an exponential of the negative
+linear score, using the coefficients already defined:
+\[
+\begin{aligned}
+ \log\frac{A_-}{A_+}
+ &=\log\pi_- -\log\pi_+
+   +\sum_{\alpha=1}^d x_\alpha
+    (\log\theta_{\alpha,-}-\log\theta_{\alpha,+})\\
+ &=-\bigl(\mathbf w^\top\mathbf x+b\bigr).
+\end{aligned}
+\]
+Exponentiating and substituting gives
+\[
+ P(Y=+1\mid\mathbf x,m)
+ =\frac{1}{1+e^{-(\mathbf w^\top\mathbf x+b)}}.
+\]
+Since the two posterior probabilities sum to one,
+\[
+\begin{aligned}
+ P(Y=-1\mid\mathbf x,m)
+ &=1-P(Y=+1\mid\mathbf x,m)\\
+ &=\frac{1}{1+e^{\mathbf w^\top\mathbf x+b}}.
+\end{aligned}
+\]
+Therefore both labels $y\in\{-1,+1\}$ are
+covered by the single formula
+\[
+ \boxed{P(Y=y\mid\mathbf x,m)
+ =\frac{1}{1+e^{-y(\mathbf w^\top\mathbf x+b)}}.}
+\]
+Thus we have proved more than linearity of the
+decision boundary: the multinomial Naive Bayes
+posterior has the logistic form. This does not
+make its training procedure logistic regression.
+
+
+\paragraph*{Gaussian Naive Bayes with shared variances.}
+For binary Gaussian Naive Bayes, suppose that
+$\sigma_{\alpha,+}^2=\sigma_{\alpha,-}^2
+=\sigma_\alpha^2>0$ for every coordinate $\alpha$.
+Then the normalizing terms and $x_\alpha^2$ terms
+in the log-likelihood ratio cancel:
+\[
+\begin{aligned}
+ \log\frac{\pi_+p(\mathbf x\mid+1)}
+               {\pi_-p(\mathbf x\mid-1)}
+ &=\log\frac{\pi_+}{\pi_-}
+   -\sum_{\alpha=1}^d
+   \frac{(x_\alpha-\mu_{\alpha,+})^2
+        -(x_\alpha-\mu_{\alpha,-})^2}
+        {2\sigma_\alpha^2}\\
+ &=\sum_{\alpha=1}^d
+   \frac{\mu_{\alpha,+}-\mu_{\alpha,-}}
+        {\sigma_\alpha^2}x_\alpha
+   +\log\frac{\pi_+}{\pi_-}
+   -\frac12\sum_{\alpha=1}^d
+    \frac{\mu_{\alpha,+}^2-\mu_{\alpha,-}^2}
+         {\sigma_\alpha^2}.
+\end{aligned}
+\]
+Consequently, the same logistic posterior formula
+holds with
+\[
+ w_\alpha=\frac{\mu_{\alpha,+}-\mu_{\alpha,-}}
+                 {\sigma_\alpha^2},\qquad
+ b=\log\frac{\pi_+}{\pi_-}
+   -\frac12\sum_{\alpha=1}^d
+    \frac{\mu_{\alpha,+}^2-\mu_{\alpha,-}^2}
+         {\sigma_\alpha^2}.
+\]
+The weights are variance-scaled differences
+of means (plain differences if every shared
+variance is one). With unequal class variances,
+the quadratic terms generally remain.
+
 \begin{remark}[Other variants]
 The linearity conclusion is not confined to
 multinomial Naive Bayes. For categorical features,
