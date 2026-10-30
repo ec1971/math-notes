@@ -407,10 +407,59 @@ classes for a given document, so prediction uses
  \widehat\theta_{\alpha c}^{x_\alpha}.
 \]
 
-\subsection{Linear Decision Rule for Multinomial Naive Bayes}
+\subsection{Gaussian Naive Bayes}
+\label{subsec:gaussian-naive-bayes}
+
+There is one \emph{multivariate Gaussian distribution}
+for the feature vector $\mathbf X\in\mathbb R^d$
+in each class $c$:
+\[
+ \mathbf X\mid Y=c\sim\mathcal N(\boldsymbol\mu_c,\Sigma_c),
+ \qquad
+ \boldsymbol\mu_c=(\mu_{1c},\ldots,\mu_{dc})^\top,
+ \quad
+ \Sigma_c=\operatorname{diag}(
+ \sigma_{1c}^2,\ldots,\sigma_{dc}^2).
+\]
+The feature index $\alpha$ selects a coordinate of
+the class-specific mean vector and covariance matrix;
+for example, height and weight need not have the
+same mean or variance within one class.
+The diagonal covariance assumption means that
+the Gaussian coordinates are independent conditional
+on $Y=c$. Equivalently, for every feature $\alpha$,
+\[
+ X_\alpha\mid Y=c\sim
+ \mathcal N(\mu_{\alpha c},\sigma_{\alpha c}^2).
+\]
+Thus the joint class-conditional density is
+\[
+ p(\mathbf x\mid Y=c)
+ =\prod_{\alpha=1}^d
+ \frac{1}{\sqrt{2\pi\sigma_{\alpha c}^2}}
+ \exp\left(-\frac{(x_\alpha-\mu_{\alpha c})^2}
+ {2\sigma_{\alpha c}^2}\right).
+\]
+Equivalently, the class-conditional covariance
+matrix is diagonal. For $n_c$ observations in
+class $c$, maximum-likelihood estimates are
+\[
+ \widehat\mu_{\alpha c}
+ =\frac1{n_c}\sum_{i:y_i=c}x_{i\alpha},
+ \qquad
+ \widehat\sigma_{\alpha c}^2
+ =\frac1{n_c}\sum_{i:y_i=c}
+ (x_{i\alpha}-\widehat\mu_{\alpha c})^2.
+\]
+As in the other variants, predict by maximizing
+$\widehat\pi_c\,\widehat p(\mathbf x\mid Y=c)$.
+The class-specific variances may lead to
+quadratic rather than linear decision boundaries.
+
+\subsection{When Naive Bayes Gives a Linear Classifier}
 \label{subsec:multinomial-nb-linear}
 
-Let $Y\in\{-1,+1\}$. For a new count vector
+We first establish linearity for the multinomial model.\nLet $Y\in\{-1,+1\}$. For a new count vector
 $\mathbf x$, predict $+1$ if
 \[
  P(Y=+1\mid\mathbf X=\mathbf x)>
@@ -463,51 +512,15 @@ $x_\alpha$ vary. Thus the decision boundary is
 the hyperplane $\mathbf w^\top\mathbf x+b=0$,
 restricted to feasible count vectors.
 
-\subsection{Gaussian Naive Bayes}
-\label{subsec:gaussian-naive-bayes}
-
-There is one \emph{multivariate Gaussian distribution}
-for the feature vector $\mathbf X\in\mathbb R^d$
-in each class $c$:
-\[
- \mathbf X\mid Y=c\sim\mathcal N(\boldsymbol\mu_c,\Sigma_c),
- \qquad
- \boldsymbol\mu_c=(\mu_{1c},\ldots,\mu_{dc})^\top,
- \quad
- \Sigma_c=\operatorname{diag}(
- \sigma_{1c}^2,\ldots,\sigma_{dc}^2).
-\]
-The feature index $\alpha$ selects a coordinate of
-the class-specific mean vector and covariance matrix;
-for example, height and weight need not have the
-same mean or variance within one class.
-The diagonal covariance assumption means that
-the Gaussian coordinates are independent conditional
-on $Y=c$. Equivalently, for every feature $\alpha$,
-\[
- X_\alpha\mid Y=c\sim
- \mathcal N(\mu_{\alpha c},\sigma_{\alpha c}^2).
-\]
-Thus the joint class-conditional density is
-\[
- p(\mathbf x\mid Y=c)
- =\prod_{\alpha=1}^d
- \frac{1}{\sqrt{2\pi\sigma_{\alpha c}^2}}
- \exp\left(-\frac{(x_\alpha-\mu_{\alpha c})^2}
- {2\sigma_{\alpha c}^2}\right).
-\]
-Equivalently, the class-conditional covariance
-matrix is diagonal. For $n_c$ observations in
-class $c$, maximum-likelihood estimates are
-\[
- \widehat\mu_{\alpha c}
- =\frac1{n_c}\sum_{i:y_i=c}x_{i\alpha},
- \qquad
- \widehat\sigma_{\alpha c}^2
- =\frac1{n_c}\sum_{i:y_i=c}
- (x_{i\alpha}-\widehat\mu_{\alpha c})^2.
-\]
-As in the other variants, predict by maximizing
-$\widehat\pi_c\,\widehat p(\mathbf x\mid Y=c)$.
-The class-specific variances may lead to
-quadratic rather than linear decision boundaries.
+\begin{remark}[Other variants]
+The linearity conclusion is not confined to
+multinomial Naive Bayes. For categorical features,
+the log class score is affine in a one-hot encoding
+of the possible feature values. By contrast, Gaussian
+Naive Bayes generally has quadratic log scores;
+if every feature has the same variance in both classes,
+the quadratic terms cancel and the boundary is linear.
+Thus the geometry depends on the chosen
+class-conditional model and feature representation,
+not merely on the use of Bayes' rule.
+\end{remark}
