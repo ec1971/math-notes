@@ -30,8 +30,53 @@ accessible through derivatives, while convexity ensures that
 any local minimum is global. These properties make the loss
 a natural starting point for studying optimization.
 
-\begin{remark}
-Convexity does not guarantee that a minimum is attained.
-For linearly separable training data, unregularized logistic
-loss can approach its infimum without having a finite minimizer.
+\begin{remark}[Convexity does not ensure attainment]
+Convexity guarantees that any local minimum is global, but
+does not guarantee that a minimizer exists. A function may
+have an \emph{infimum} (greatest lower bound) that is never
+attained; its set of minimizers is then empty.
 \end{remark}
+
+\begin{eg}[A strictly convex function with no minimizer]
+Consider $f(x)=e^{-x}$ on $\mathbb R$. It is continuous,
+as the composition of the exponential and negation maps,
+and differentiable everywhere, with
+\[
+ f'(x)=-e^{-x}<0,\qquad f''(x)=e^{-x}>0.
+\]
+The positive second derivative shows that $f$ is strictly
+convex, while the negative first derivative shows that it
+is strictly decreasing. Nevertheless,
+\[
+ \lim_{x\to\infty}f(x)=0,\qquad f(x)>0
+ \quad\text{for every finite }x.
+\]
+Consequently,
+\[
+ \inf_{x\in\mathbb R}f(x)=0,
+ \qquad \arg\min_{x\in\mathbb R}f(x)=\varnothing.
+\]
+The graph approaches height zero without reaching it.
+There is no contradiction with the extreme value theorem:
+the domain $\mathbb R$ is not compact.
+\end{eg}
+
+\begin{eg}[Unregularized logistic regression]
+For one observation with augmented feature $x_1=1$ and label
+$y_1=+1$, the loss becomes
+\[
+ \ell(w)=\log(1+e^{-w}).
+\]
+For each finite $w$ this is strictly positive, but
+$\ell(w)\to0$ as $w\to\infty$. Hence
+\[
+ \inf_{w\in\mathbb R}\ell(w)=0,
+ \qquad \arg\min_{w\in\mathbb R}\ell(w)=\varnothing.
+\]
+The data are linearly separable: increasing the weight makes
+the correct label ever more probable without attaining
+probability one at finite $w$. Thus even a smooth, convex
+logistic loss need not attain its infimum. An $L^2$ penalty
+with positive coefficient prevents this behavior by making
+the objective grow as the weight norm tends to infinity.
+\end{eg}
