@@ -2,6 +2,15 @@
 \section{The Implicit Function Theorem}
 \label{ana:sec:implicit-function-theorem}
 
+An equation $f(x,y)=0$ need not give an explicit formula for $y$.
+We ask when it nevertheless determines $y$ locally as a smooth function
+of $x$. There are two questions: how to differentiate such a function
+if it exists, and what hypotheses guarantee its existence and uniqueness.
+The chain rule answers the first; the inverse function theorem answers
+the second.
+\source{James R. Munkres, \emph{Analysis on Manifolds},
+Section 9, pp.~71--78.}
+
 \subsection{Implicit Differentiation and the Chain Rule}
 
 Suppose $F:A\subseteq\mathbb R^2\to\mathbb R$ is differentiable
@@ -61,4 +70,298 @@ The implicit function theorem justifies that assumption
 near a solution $(a,b)$ when $\frac{\partial F}{\partial y}(a,b)\ne0$.
 Thus the theorem establishes the existence of the
 function whose derivative we have formally calculated.
+\end{remark}
+
+\subsection{Systems of Equations and Block Derivatives}
+
+Now let $A\subseteq\mathbb R^{k+n}$ be open and
+$f:A\to\mathbb R^n$. Write a point of the domain as $(x,y)$,
+where $x\in\mathbb R^k$ and $y\in\mathbb R^n$.
+The equation $f(x,y)=0$ represents $n$ scalar equations in $k+n$
+unknowns. We would like to choose the $k$ coordinates of $x$ freely
+near a given solution, and solve for the remaining $n$ coordinates
+as $y=g(x)$.
+
+\begin{defi}[Jacobian matrices and submatrices]
+For a differentiable map $f:A\subseteq\mathbb R^m\to\mathbb R^n$,
+write
+\[
+ Df=\frac{\partial(f_1,\ldots,f_n)}{\partial(x_1,\ldots,x_m)}.
+\]
+More generally,
+\[
+ \frac{\partial(f_{i_1},\ldots,f_{i_p})}
+      {\partial(x_{j_1},\ldots,x_{j_q})}
+ =\left(\frac{\partial f_{i_s}}{\partial x_{j_t}}\right)_
+      {\substack{1\leq s\leq p\\1\leq t\leq q}}
+\]
+denotes the $p\times q$ submatrix with the indicated rows and columns,
+in the indicated order. This notation denotes a matrix, not its determinant.
+\end{defi}
+
+For the split $(x,y)\in\mathbb R^k\times\mathbb R^n$, abbreviate
+\[
+ f_x=\frac{\partial f}{\partial x},\qquad
+ f_y=\frac{\partial f}{\partial y},\qquad
+ Df=\begin{pmatrix}f_x&f_y\end{pmatrix}.
+\]
+Here $f_x$ is $n\times k$ and $f_y$ is $n\times n$.
+The block to be inverted is the one corresponding to the variables
+we wish to solve for.
+
+\begin{thm}[9.1: Implicit differentiation]
+\label{ana:thm:implicit-differentiation}
+Let $f:A\subseteq\mathbb R^{k+n}\to\mathbb R^n$ be differentiable,
+with $A$ open. Suppose $B\subseteq\mathbb R^k$ is open and
+$g:B\to\mathbb R^n$ is differentiable, with
+$(x,g(x))\in A$ and $f(x,g(x))=0$ for every $x\in B$.
+Then
+\[
+ f_x(x,g(x))+f_y(x,g(x))Dg(x)=0.
+\]
+If $f_y(x,g(x))$ is nonsingular, then
+\[
+ \boxed{Dg(x)=-[f_y(x,g(x))]^{-1}f_x(x,g(x)).}
+\]
+\end{thm}
+\begin{proof}
+Apply the chain rule to the graph map $h(x)=(x,g(x))$.
+Since $f\circ h=0$,
+\[
+ \begin{aligned}
+ 0=D(f\circ h)(x)
+ &=\begin{pmatrix}f_x(h(x))&f_y(h(x))\end{pmatrix}
+   \begin{pmatrix}I_k\\Dg(x)\end{pmatrix}\\
+ &=f_x(h(x))+f_y(h(x))Dg(x).
+ \end{aligned}
+\]
+When $f_y(h(x))$ is invertible, multiply on the left by its inverse.
+\end{proof}
+
+The matrix order matters: $f_y^{-1}$ is $n\times n$, so
+$-f_y^{-1}f_x$ is $n\times k$, as $Dg$ must be.
+For $k=n=1$, this is the scalar formula obtained above.
+The theorem still assumes that a differentiable $g$ exists.
+
+\subsection{The Implicit Function Theorem}
+
+To solve $f(x,y)=0$ for $y$, keep $x$ as part of the output and
+consider the square map
+\[
+ F(x,y)=(x,f(x,y)).
+\]
+Inverting $F$ means recovering $y$ from $x$ and the value of $f$.
+In particular, recovering $y$ from $(x,0)$ solves the original equation.
+
+\begin{thm}[9.2: Implicit function theorem]
+\label{ana:thm:implicit-function}
+Let $A\subseteq\mathbb R^{k+n}$ be open and
+$f:A\to\mathbb R^n$ be $C^r$, $r\geq1$.
+Suppose $(a,b)\in A$ satisfies
+\[
+ f(a,b)=0,\qquad \det f_y(a,b)\ne0.
+\]
+There are a connected open neighborhood $B$ of $a$, an open
+neighborhood $V$ of $b$, and a $C^r$ function $g:B\to V$ such that
+$B\times V\subseteq A$, $g(a)=b$, and
+\[
+ f(x,y)=0\quad\Longleftrightarrow\quad y=g(x)
+ \qquad ((x,y)\in B\times V).
+\]
+Moreover, $g$ is the unique continuous function $g_0:B\to\mathbb R^n$
+such that $g_0(a)=b$, $(x,g_0(x))\in A$, and $f(x,g_0(x))=0$
+for all $x\in B$.
+\end{thm}
+\begin{proof}
+The map $F:A\to\mathbb R^{k+n}$ defined above is $C^r$, and
+\[
+ DF(x,y)=
+ \begin{pmatrix}
+ I_k&0\\
+ f_x(x,y)&f_y(x,y)
+ \end{pmatrix}.
+\]
+This is block triangular, so
+$\det DF(a,b)=\det f_y(a,b)\ne0$.
+Also $F(a,b)=(a,0)$.
+The inverse function theorem gives a neighborhood of $(a,b)$
+on which $F$ is bijective onto an open set with a $C^r$ inverse.
+Restrict this neighborhood to a product $U\times V$ about $(a,b)$.
+Its image $W=F(U\times V)$ is open, and the restricted inverse
+\[
+ G:W\to U\times V
+\]
+is still $C^r$. By continuity of $f_y$, we may also choose
+$U\times V$ small enough that $f_y$ is nonsingular throughout it.
+
+Because $F$ preserves the first $k$ coordinates, so does $G$.
+Thus, writing the last $n$ components of $G$ as $h$, we have
+\[
+ G(x,z)=(x,h(x,z)),\qquad f(x,h(x,z))=z.
+\]
+The point $(a,0)$ lies in the open set $W$, so choose an open ball
+$B$ about $a$, contained in $U$, with $B\times\{0\}\subseteq W$.
+Set
+\[
+ g(x)=h(x,0)\qquad(x\in B).
+\]
+This is $C^r$, takes values in $V$, and satisfies $f(x,g(x))=0$.
+Since $G(a,0)=(a,b)$, we have $g(a)=b$.
+If $(x,y)\in B\times V$ and $f(x,y)=0$, then
+\[
+ F(x,y)=(x,0)=F(x,g(x)).
+\]
+Injectivity of $F$ on $U\times V$ gives $y=g(x)$.
+This proves the description of the zero set in $B\times V$.
+
+It remains to prove uniqueness among continuous solutions whose values
+are not assumed to stay in $V$. Let $g_0$ satisfy the stated conditions,
+and put
+\[
+ E=\{x\in B:g_0(x)=g(x)\}.
+\]
+This set contains $a$ and is closed in $B$ by continuity.
+It is also open in $B$: if $x_0\in E$, then
+$g_0(x_0)=g(x_0)\in V$, so continuity of $g_0$ keeps its values in $V$
+on a neighborhood of $x_0$. The uniqueness just proved in $B\times V$
+then gives $g_0=g$ on that neighborhood.
+As $B$ is connected, its only subsets both open and closed are
+$\varnothing$ and $B$. Hence $E=B$.
+\end{proof}
+
+The zero set near $(a,b)$ is therefore the graph of a $C^r$ function
+of $k$ free variables. Its regularity comes directly from the local
+inverse $G$; Theorem~9.1 then computes its derivative.
+Only the block $f_y(a,b)$ must be invertible, not the rectangular
+matrix $Df(a,b)$.
+
+\subsection{Choosing the Variables to Solve For}
+
+There is nothing special about the last $n$ coordinates.
+We may solve for any $n$ coordinates whose columns in $Df(a,b)$
+form a nonsingular $n\times n$ matrix: reorder the coordinates
+and apply the theorem. In particular, if $Df$ has rank $n$ at a zero,
+some such choice is possible. The remaining $k$ coordinates
+parametrize the zero set locally.
+
+\begin{eg}[Two equations in five unknowns]
+Let $f:A\subseteq\mathbb R^5\to\mathbb R^2$ be $C^r$, with
+coordinates $(x,y,z,u,v)$. Suppose $f(p)=0$ and
+\[
+ \det\frac{\partial(f_1,f_2)}{\partial(y,u)}(p)\ne0.
+\]
+Then, near $p$, we can solve uniquely for
+\[
+ y=\phi(x,z,v),\qquad u=\psi(x,z,v).
+\]
+The derivative of this $C^r$ solution is the $2\times3$ matrix
+\[
+ \frac{\partial(\phi,\psi)}{\partial(x,z,v)}
+ =-\left[\frac{\partial(f_1,f_2)}{\partial(y,u)}\right]^{-1}
+    \frac{\partial(f_1,f_2)}{\partial(x,z,v)},
+\]
+where the matrices on the right are evaluated at
+$(x,\phi(x,z,v),z,\psi(x,z,v),v)$.
+\end{eg}
+
+\subsection{Examples and the Role of the Hypotheses}
+
+\begin{eg}[A circle and its local branches]
+Let $f(x,y)=x^2+y^2-5$. At $(1,2)$,
+$f_x=2$ and $f_y=4$, so either coordinate can be solved for locally.
+The branch through $(1,2)$ obtained by solving for $y$ is
+\[
+ g(x)=\sqrt{5-x^2},\qquad g'(1)=-\frac{2}{4}=-\frac12.
+\]
+The value $g(1)=2$ selects the upper branch. Without continuity,
+that value alone does not select a unique function: for example,
+\[
+ q(x)=\begin{cases}
+ \sqrt{5-x^2},&x\geq1,\\
+ -\sqrt{5-x^2},&x<1
+ \end{cases}
+\]
+satisfies $f(x,q(x))=0$ and $q(1)=2$ near $1$, but is discontinuous.
+Its values for $x<1$ leave the small neighborhood of $y=2$
+in which the theorem gives a unique solution.
+
+At $(\sqrt5,0)$, however, $f_y=0$. There is no solution $y=g(x)$
+on an open neighborhood of $x=\sqrt5$, since such a neighborhood
+contains $x>\sqrt5$, where the circle has no points.
+We can instead solve for $x$, since $f_x=2\sqrt5\ne0$:
+\[
+ x=\sqrt{5-y^2}\qquad\text{for }y\text{ near }0.
+\]
+Thus the choice of dependent variable matters.
+\end{eg}
+
+\begin{eg}[A unique solution need not be differentiable]
+For $f(x,y)=x^2-y^3$, the equation $f(x,y)=0$ has the unique
+real solution $y=g(x)=|x|^{2/3}$.
+It is continuous, but at $0$ its difference quotient is
+\[
+ \frac{g(t)-g(0)}{t}
+ =\frac{|t|^{2/3}}{t},
+\]
+which has no finite limit. Here $f_y(0,0)=0$, so the theorem
+does not apply. Existence and uniqueness alone do not give smoothness.
+\end{eg}
+
+\begin{eg}[Smooth solutions need not be unique]
+For $f(x,y)=y^2-x^4$, both $g_+(x)=x^2$ and $g_-(x)=-x^2$
+are smooth solutions through $(0,0)$, but they differ for every $x\ne0$.
+Again $f_y(0,0)=0$.
+
+At $(1,1)$, we have $f_y=2\ne0$, so the solution through that point
+is uniquely $y=x^2$ on a sufficiently small neighborhood of $x=1$.
+This uniqueness need not persist on a larger interval containing $0$.
+For example, on $(-1,2)$ both $g_+$ and
+\[
+ q(x)=\begin{cases}
+ x^2,&x\geq0,\\
+ -x^2,&x<0
+ \end{cases}
+\]
+are continuous solutions with value $1$ at $x=1$.
+They agree near $1$ but can separate at $0$, where the two branches meet
+and $f_y$ vanishes.
+\end{eg}
+
+\begin{center}
+\begin{tikzpicture}[x=.58cm,y=.58cm,font=\small]
+ \begin{scope}
+  \draw[->,black!45] (-2.6,0)--(2.8,0) node[right] {$x$};
+  \draw[->,black!45] (0,-2.6)--(0,2.8) node[above] {$y$};
+  \draw[blue!65!black,thick] (0,0) circle ({sqrt(5)});
+  \fill (1,2) circle (2pt) node[above right] {$(1,2)$};
+  \fill ({sqrt(5)},0) circle (2pt);
+  \node at (0,-3.2) {$x^2+y^2=5$};
+ \end{scope}
+ \begin{scope}[xshift=4.1cm]
+  \draw[->,black!45] (-2.1,0)--(2.2,0) node[right] {$x$};
+  \draw[->,black!45] (0,-.5)--(0,2.8) node[above] {$y$};
+  \draw[blue!65!black,thick,domain=-1.3:1.3,samples=101]
+      plot ({\x*\x*\x},{\x*\x});
+  \node at (0,-3.2) {$y=|x|^{2/3}$};
+ \end{scope}
+ \begin{scope}[xshift=7.6cm]
+  \draw[->,black!45] (-1.6,0)--(1.8,0) node[right] {$x$};
+  \draw[->,black!45] (0,-2.6)--(0,2.8) node[above] {$y$};
+  \draw[blue!65!black,thick,domain=-1.5:1.5,samples=61]
+      plot (\x,{\x*\x});
+  \draw[blue!65!black,thick,domain=-1.5:1.5,samples=61]
+      plot (\x,{-\x*\x});
+  \fill (1,1) circle (2pt) node[right] {$(1,1)$};
+  \node at (0,-3.2) {$y=\pm x^2$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{remark}
+The nonsingularity hypothesis is sufficient, not necessary, for
+a unique smooth implicit solution. For instance, the equation
+$f(x,y)=(y-x)^3=0$ has the unique smooth solution $y=x$,
+although $f_y$ vanishes at every point of its zero set.
+When the hypothesis fails, the equation itself must be examined;
+the theorem makes no conclusion.
 \end{remark}
