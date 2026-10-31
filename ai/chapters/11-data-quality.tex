@@ -49,61 +49,48 @@ no evidence that the observations are close.
 \end{eg}
 
 \paragraph*{Choosing how to handle missingness.}
-The alternatives differ in what they change: the input values,
-the prediction rule, or the comparison between observations.
-For the same incomplete vector $\mathbf x=(2,\,?,\,5)$:
+For $\mathbf x=(2,\,?,\,5)$, three approaches are:
 \begin{itemize}
- \item \textbf{Fill in the missing values (imputation).}
- Replace each unknown coordinate with an estimate, then use the
- completed vector in the usual prediction rule. For example, if
- the observed second-coordinate values in the training set are
- $1,3,8$, their mean is $4$, so mean imputation gives
+ \item \textbf{Imputation.}
+ Replace missing values with the training-set mean or median
+ (numerical features), or most frequent category (categorical
+ features). For example, observed second-coordinate values
+ $1,3,8$ have mean $4$, giving
  \[
   (2,\,?,\,5)\longmapsto(2,4,5).
  \]
- A linear model can now evaluate $2w_1+4w_2+5w_3$.
- The value $4$ is an estimate, not a recovered measurement.
- Other simple choices include the median for numerical features
- or the most frequent category for categorical features.
+ The usual prediction rule now applies, but $4$ is an estimate.
 
- Imputation alone loses the distinction between an observed $4$
- and an imputed $4$. If this distinction may be informative, append
- a \emph{missingness indicator}: here $m_2=1$ when $x_2$ was
- missing and $m_2=0$ otherwise. The model then receives
- $(2,4,5,1)$ rather than just $(2,4,5)$.
+ To distinguish imputed from observed values, optionally append
+ a \emph{missingness indicator} $m_2$: $1$ if $x_2$ was missing,
+ $0$ otherwise. Here the augmented input is $(2,4,5,1)$.
 
- \item \textbf{Let the model handle missing values directly.}
- Use a prediction rule with a specified action when a feature is
- absent. For example, a decision tree may test whether $x_2<3$.
- A tree algorithm with native missing-value support can learn
- whether missing entries should follow the left or right branch,
- according to which choice improves the training objective.
- At prediction time, $(2,\,?,\,5)$ follows that learned branch;
- no numerical value for $x_2$ is required. Histogram-based
- gradient-boosted trees in scikit-learn implement this mechanism.
- Such support must be checked for the particular algorithm.
+ \item \textbf{Native missing-value handling.}
+ A supported tree algorithm can learn which branch missing values
+ should follow at each split, using the training objective.
+ At a split $x_2<3$, our incomplete vector follows that branch
+ without assigning $x_2$ a value. Scikit-learn's histogram-based
+ gradient-boosted trees support this; check the particular algorithm.
 
- \item \textbf{Adapt the comparison to observed coordinates.}
- For a distance-based method, compare coordinates observed in
- both vectors. One convention rescales the squared distance by
- $d/|O|$, where $O$ is the set of shared observed coordinates:
+ \item \textbf{Comparison over observed coordinates.}
+ For distance-based methods, let $O$ contain the coordinates
+ observed in both vectors. One rescaled comparison is
  \[
   \widetilde d(\mathbf x,\mathbf z)
    =\left(\frac{d}{|O|}\sum_{j\in O}(x_j-z_j)^2\right)^{1/2},
    \qquad |O|>0.
  \]
- With $\mathbf z=(3,4,7)$, we have $O=\{1,3\}$ and
+ For $\mathbf z=(3,4,7)$, $O=\{1,3\}$ and
  $\widetilde d(\mathbf x,\mathbf z)=\sqrt{(3/2)\cdot5}
- =\sqrt{15/2}$. This adjusts for the number of compared
- coordinates; it does not reconstruct the missing contribution
- or ensure that the remaining features are representative.
- If $O$ is empty, the comparison is unavailable, not zero.
+ =\sqrt{15/2}$. Rescaling accounts for the number of compared
+ coordinates, but neither recovers the missing contribution nor
+ guarantees representative features. For $O=\varnothing$, the
+ comparison is unavailable.
 \end{itemize}
-The choice depends on why values are missing and what information
-their absence may carry. For prediction, a simple imputation rule
-is a useful baseline; compare alternatives on validation data
-rather than assuming that more elaborate reconstruction gives
-better predictions.
+Choose with regard to why values are missing and whether their
+absence is informative. Start with simple imputation and compare
+alternatives on validation data; better reconstruction need not
+give better predictions.
 \source{Scikit-learn documentation:
 \href{https://scikit-learn.org/stable/modules/impute.html}
 {Imputation of missing values},
@@ -113,8 +100,7 @@ better predictions.
 {\texttt{nan\_euclidean\_distances}}.}
 
 \begin{remark}[Avoiding data leakage]
-In supervised learning, fit any data-dependent imputation rule
-using the training set alone, then apply that fitted rule to
-validation or test observations. Otherwise, information from the
-evaluation data enters the preprocessing used to construct the model.
+Fit data-dependent imputation on training data alone, then apply
+the fitted rule to validation and test data. Fitting before splitting
+leaks evaluation information into preprocessing.
 \end{remark}
