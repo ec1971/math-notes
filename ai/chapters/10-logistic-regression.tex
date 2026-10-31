@@ -61,3 +61,86 @@ In particular, logistic regression does not require
 the conditional independence assumption of Naive Bayes.
 The shared posterior form therefore does not imply
 that the methods learn the same parameters or boundary.
+
+
+\subsection{Learning the Parameters by Conditional Likelihood}
+
+Let $\mathcal D=\{(\mathbf x_i,y_i)\}_{i=1}^n$ be
+labeled training observations, with
+$y_i\in\{-1,+1\}$. We wish to select
+$\mathbf w,b$ so that the observed labels receive
+high probability under the logistic model.
+
+\paragraph*{Why condition on the features?}
+One could begin, as in a joint likelihood calculation,
+with $P(\mathcal D\mid\mathbf w,b)$. If the
+observations are independent, the probability
+chain rule gives
+\[
+\begin{aligned}
+ P(\mathcal D\mid\mathbf w,b)
+ &=\prod_{i=1}^n
+   P(y_i,\mathbf x_i\mid\mathbf w,b)\\
+ &=\prod_{i=1}^n
+   P(y_i\mid\mathbf x_i,\mathbf w,b)
+   P(\mathbf x_i\mid\mathbf w,b).
+\end{aligned}
+\]
+But logistic regression specifies only the conditional
+label probabilities; it does not model the distribution
+of feature vectors. If we embed it in a joint model
+where the feature distribution is independent of
+$\mathbf w,b$, then
+$P(\mathbf x_i\mid\mathbf w,b)=P(\mathbf x_i)$.
+These factors are constant when optimizing the
+parameters, and hence
+\[
+ \arg\max_{\mathbf w,b}P(\mathcal D\mid\mathbf w,b)
+ =
+ \arg\max_{\mathbf w,b}
+ \prod_{i=1}^n
+ P(y_i\mid\mathbf x_i,\mathbf w,b).
+\]
+More directly, we may regard all observed
+$\mathbf x_i$ as given from the outset, requiring
+no probability model for their distribution.
+This leads to the \emph{conditional likelihood}
+\[
+ L(\mathbf w,b)=
+ \prod_{i=1}^n
+ P(Y=y_i\mid\mathbf x_i;\mathbf w,b),
+\]
+assuming the labels are conditionally independent
+given the observed inputs and model parameters.
+Thus the omitted feature factors are not an
+approximation: they are either irrelevant to
+the maximizer or absent from the conditional
+model in the first place.
+
+\paragraph*{Maximum likelihood objective.}
+Substitution of the logistic model yields
+\[
+ L(\mathbf w,b)=
+ \prod_{i=1}^n
+ \frac{1}{1+e^{-y_i(\mathbf w^\top\mathbf x_i+b)}}.
+\]
+Taking logarithms turns the product into a sum:
+\[
+ \log L(\mathbf w,b)=
+ -\sum_{i=1}^n
+ \log\bigl(1+e^{-y_i(\mathbf w^\top\mathbf x_i+b)}\bigr).
+\]
+Consequently, maximizing conditional likelihood
+is equivalent to minimizing the negative
+log-likelihood (logistic loss):
+\[
+ \boxed{\ell(\mathbf w,b)=
+ \sum_{i=1}^n
+ \log\bigl(1+e^{-y_i(\mathbf w^\top\mathbf x_i+b)}\bigr).}
+\]
+Unlike the simple frequency estimates in
+multinomial Naive Bayes, this objective generally
+has no closed-form minimizer; numerical optimization
+such as gradient descent is used. With linearly
+separable data, the unregularized objective
+may have no finite minimizer.
