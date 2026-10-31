@@ -441,73 +441,59 @@ label distribution varies little across the search region.
 
 \subsection{Intrinsic Dimension and Local Structure}
 \label{subsec:knn-intrinsic-dimension}
-The uniform model spreads data throughout the full cube.
-Real observations may instead concentrate near a much
-lower-dimensional structure.
+The uniform model assumes data fill the ambient space.
+Real data may instead concentrate near a lower-dimensional
+structure, making local neighborhoods less sparse than the
+number of recorded coordinates suggests.
 
 \begin{defi}[Ambient and intrinsic dimensions]
-The \emph{ambient dimension} counts the coordinates used to
-represent an observation. The \emph{intrinsic dimension}
-describes the number of degrees of freedom needed to describe
-the data's underlying variation.
+The \emph{ambient dimension} is the number of coordinates
+representing an observation. The \emph{intrinsic dimension}
+describes the degrees of freedom underlying its variation.
 \end{defi}
 
-\begin{eg}[Linear structure]
-A plane through the origin in $\mathbb R^3$ is a
-two-dimensional linear subspace: its points have three
-coordinates but need only two independent parameters.
-Correlated or redundant features can produce data lying on,
-or concentrated near, such a lower-dimensional subspace.
+\begin{eg}[Linear and curved structures]
+A plane through the origin in $\mathbb R^3$ has three
+ambient coordinates but only two independent parameters.
+More generally, data may lie near a curved surface.
+A two-dimensional sphere in $\mathbb R^3$, for example,
+is locally described by two coordinates, though it is not
+a linear subspace.
 \end{eg}
 
 \begin{defi}[Manifold: the locally Euclidean property]
 A $d$-dimensional topological manifold is a Hausdorff,
-second-countable space in which each point has a neighborhood
-homeomorphic to an open subset of $\mathbb R^d$. It resembles
-Euclidean space \emph{locally}; its geometry need not be flat.
-A smooth manifold additionally has compatible smooth
-coordinate charts.
+second-countable space in which every point has a neighborhood
+homeomorphic to an open subset of $\mathbb R^d$.
+A smooth manifold additionally has compatible smooth charts.
 \end{defi}
 
-\begin{eg}[Curved structure]
-A two-dimensional sphere in $\mathbb R^3$ is not a plane,
-but each small patch admits two local coordinates. Data may
-lie on, or concentrate near, a low-dimensional manifold
-that is curved globally rather than a linear subspace.
-\end{eg}
-
-To see the relevance for local counts, suppose data lie on a
-regular two-dimensional surface in $\mathbb R^{100}$ with a
-sufficiently regular, positive sampling density relative to
-surface area. For small Euclidean balls centered at a point
-on the surface,
+For example, if data lie on a regular two-dimensional surface
+in $\mathbb R^{100}$ with a positive, sufficiently regular
+surface density, then for small Euclidean balls,
 \[
- P(X\in B(\mathbf x,r))\approx c(\mathbf x)r^2
- \qquad(r\text{ small}),
+ P(X\in B(\mathbf x,r))\approx c(\mathbf x)r^2,
+ \qquad c(\mathbf x)>0,
 \]
-rather than $r^{100}$. Here $c(\mathbf x)>0$ depends on local
-density and neighborhood geometry. Local sparsity can therefore
-be governed by intrinsic dimension rather than ambient dimension.
+rather than scaling as $r^{100}$. Thus the effective scarcity
+of nearby observations can depend on intrinsic rather than
+ambient dimension.
 
-\begin{eg}[Human face images]
-A face photograph may have millions of pixel coordinates,
-yet recognizable faces are not arbitrary pixel configurations.
-Facial shape, expression, pose, hairstyle, and lighting provide
-a smaller set of factors describing much of their variation.
-This motivates concentration near a structured,
-lower-dimensional subset of pixel space. It is an illustration,
-not a claim that all face images lie on one smooth manifold
-or have a known fixed intrinsic dimension: illumination,
-occlusion, and image acquisition can complicate the structure.
+\begin{eg}[Why $k$-NN can work on images]
+An image may have thousands of pixel coordinates, but
+realistic images are not arbitrary pixel arrays. Features
+such as shape, pose, and lighting constrain their variation,
+potentially concentrating images near a lower-dimensional
+structure. This can make nearest-neighbor classification
+feasible despite high ambient dimension.
 \end{eg}
 
-Low intrinsic dimension is \emph{not an assumption required to
-run $k$-NN}, nor does it alone guarantee good predictions.
-It is one reason many recorded features need not make local
-learning impossible. We still need enough local observations
-and a distance that reflects similarities in conditional labels.
-Dimensionality reduction aims to retain that predictive
-information while exploiting the lower-dimensional structure.
+Low intrinsic dimension does not by itself guarantee good
+$k$-NN predictions: there must still be enough local data,
+and the chosen distance must reflect label-relevant similarity.
+Nor must image data lie on a single exact smooth manifold.
+Dimensionality reduction seeks a representation that preserves
+useful structure in fewer coordinates.
 
 \subsection{Prediction Cost}
 \label{subsec:knn-prediction-cost}
