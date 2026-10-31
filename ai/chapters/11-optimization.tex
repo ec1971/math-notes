@@ -5,6 +5,7 @@
 \subsection{Gradient Descent}
 \label{subsec:gradient-descent-motivation}
 
+\paragraph*{The optimization problem.}
 In logistic regression we obtained the negative log-likelihood
 \[
  \ell(\mathbf w)=\sum_{i=1}^n
@@ -13,7 +14,7 @@ In logistic regression we obtained the negative log-likelihood
 \]
 where the intercept has been absorbed into $\mathbf w$ by
 augmenting the feature vectors. Maximum likelihood estimation
-asks us to find
+asks us to minimize this loss: if a finite minimizer exists,
 \[
  \widehat{\mathbf w}\in
  \arg\min_{\mathbf w\in\mathbb R^d}\ell(\mathbf w).
@@ -23,10 +24,12 @@ but we do not in general have a closed-form expression for
 the minimizing weights. This motivates a numerical method
 such as \emph{gradient descent}.
 
+\paragraph*{Smoothness and convexity.}
 The logistic loss is continuous and differentiable because each
 summand is a composition of an affine function of $\mathbf w$,
 the exponential, and the logarithm. The logarithm is always
 defined since $1+e^{-y_i\mathbf w^\top\mathbf x_i}>0$.
+These regularity properties allow local analysis.
 
 To justify convexity, put
 $g(t)=\log(1+e^t)$. Direct differentiation gives
@@ -37,7 +40,10 @@ $g(t)=\log(1+e^t)$. Direct differentiation gives
 Thus $g$ is convex. Each summand
 $g(-y_i\mathbf w^\top\mathbf x_i)$ is its composition
 with an affine map, hence is convex in $\mathbf w$;
-so their sum $\ell$ is convex. More explicitly,
+so their sum $\ell$ is convex. Consequently, any local minimum,
+if one exists, is global.
+
+The same convexity can be seen directly from the Hessian:
 \[
  \nabla^2\ell(\mathbf w)
  =\sum_{i=1}^n
@@ -54,15 +60,12 @@ For any $\mathbf v\in\mathbb R^d$,
  (\mathbf x_i^\top\mathbf v)^2\ge0.
 \]
 The Hessian is therefore positive semidefinite, as required.
-Continuity and differentiability allow local analysis; convexity
-means that any local minimum, if one exists, is global.
 
-\begin{remark}[Convexity does not ensure attainment]
+\paragraph*{A minimum need not exist.}
 Convexity tells us about minima \emph{if they exist};
 it does not ensure that the function reaches its greatest
 lower bound (its \emph{infimum}). In particular, the set
 $\arg\min f$ may be empty.
-\end{remark}
 
 \begin{eg}[A strictly convex function with no minimizer]
 Consider $f(x)=e^{-x}$ on $\mathbb R$. It is continuous as
