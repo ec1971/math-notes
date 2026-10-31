@@ -78,7 +78,21 @@ give better predictions.
 {Imputation of missing values}.}
 
 \begin{remark}[Avoiding data leakage]
-Fit data-dependent imputation on training data alone, then apply
-the fitted rule to validation and test data. Fitting before splitting
-leaks evaluation information into preprocessing.
+Imputation often requires estimating a quantity from data, such as
+the mean of a feature. Although this looks like preliminary cleaning,
+the estimated value becomes part of the fitted prediction procedure.
+
+For example, suppose the observed training values are $100$ and
+$120$, while a held-out test observation has value $200$. The
+training mean is $110$, but the mean using all three observations
+is $140$. If we use $140$ to fill a missing training value, the
+test observation has influenced the training inputs, even though
+we never used its label. This is called \emph{data leakage}.
+
+To avoid it, split the dataset first. Estimate the imputation
+mean using only the training portion, then reuse this same fixed
+mean for missing values in both training and test observations.
+The test set should assess the prediction procedure on observations
+that did not help determine it. The same principle applies to
+standardization and other data-dependent preprocessing.
 \end{remark}
