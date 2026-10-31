@@ -49,7 +49,7 @@ no evidence that the observations are close.
 \end{eg}
 
 \paragraph*{Choosing how to handle missingness.}
-For $\mathbf x=(2,\,?,\,5)$, three approaches are:
+For $\mathbf x=(2,\,?,\,5)$, two approaches are:
 \begin{itemize}
  \item \textbf{Imputation.}
  Replace missing values with the training-set mean or median
@@ -65,27 +65,9 @@ For $\mathbf x=(2,\,?,\,5)$, three approaches are:
  a \emph{missingness indicator} $m_2$: $1$ if $x_2$ was missing,
  $0$ otherwise. Here the augmented input is $(2,4,5,1)$.
 
- \item \textbf{Native missing-value handling.}
- A supported tree algorithm can learn which branch missing values
- should follow at each split, using the training objective.
- At a split $x_2<3$, our incomplete vector follows that branch
- without assigning $x_2$ a value. Scikit-learn's histogram-based
- gradient-boosted trees support this; check the particular algorithm.
-
  \item \textbf{Comparison over observed coordinates.}
- For distance-based methods, let $O$ contain the coordinates
- observed in both vectors. One rescaled comparison is
- \[
-  \widetilde d(\mathbf x,\mathbf z)
-   =\left(\frac{d}{|O|}\sum_{j\in O}(x_j-z_j)^2\right)^{1/2},
-   \qquad |O|>0.
- \]
- For $\mathbf z=(3,4,7)$, $O=\{1,3\}$ and
- $\widetilde d(\mathbf x,\mathbf z)=\sqrt{(3/2)\cdot5}
- =\sqrt{15/2}$. Rescaling accounts for the number of compared
- coordinates, but neither recovers the missing contribution nor
- guarantees representative features. For $O=\varnothing$, the
- comparison is unavailable.
+ Compare only features observed in both vectors, as in the
+ $k$-NN example above.
 \end{itemize}
 Choose with regard to why values are missing and whether their
 absence is informative. Start with simple imputation and compare
@@ -93,11 +75,7 @@ alternatives on validation data; better reconstruction need not
 give better predictions.
 \source{Scikit-learn documentation:
 \href{https://scikit-learn.org/stable/modules/impute.html}
-{Imputation of missing values},
-\href{https://scikit-learn.org/stable/modules/ensemble.html\#missing-values-support}
-{Missing values support}, and
-\href{https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.nan_euclidean_distances.html}
-{\texttt{nan\_euclidean\_distances}}.}
+{Imputation of missing values}.}
 
 \begin{remark}[Avoiding data leakage]
 Fit data-dependent imputation on training data alone, then apply
