@@ -144,3 +144,75 @@ has no closed-form minimizer; numerical optimization
 such as gradient descent is used. With linearly
 separable data, the unregularized objective
 may have no finite minimizer.
+
+
+\subsection{Maximum a Posteriori Estimation and Regularization}
+
+Maximum likelihood chooses parameters solely by how
+well they explain the observed labels. Maximum a
+posteriori (MAP) estimation also incorporates a
+\emph{prior distribution} on the parameters.
+Writing $\boldsymbol\beta=(\mathbf w,b)$, Bayes'
+rule for the parameter posterior gives
+\[
+ p(\boldsymbol\beta\mid\mathcal D)
+ =\frac{L(\boldsymbol\beta)p(\boldsymbol\beta)}
+        {p(\mathcal D)}.
+\]
+The evidence $p(\mathcal D)$ is constant with
+respect to $\boldsymbol\beta$, so
+\[
+ \widehat{\boldsymbol\beta}_{\mathrm{MAP}}
+ \in\arg\max_{\boldsymbol\beta}
+ L(\boldsymbol\beta)p(\boldsymbol\beta)
+ =\arg\min_{\boldsymbol\beta}
+ \bigl[-\log L(\boldsymbol\beta)
+       -\log p(\boldsymbol\beta)\bigr].
+\]
+Thus MAP adds the \emph{negative log prior} to
+the negative log-likelihood.
+
+\paragraph*{Gaussian prior and the $L^2$ penalty.}
+For concreteness, put a zero-mean isotropic
+Gaussian prior on the weights,
+$\mathbf w\sim\mathcal N(\mathbf 0,\sigma^2 I)$,
+and leave the intercept $b$ unpenalized. Then
+\[
+ p(\mathbf w)\propto
+ \exp\left(-\frac{\mathbf w^\top\mathbf w}
+                 {2\sigma^2}\right),
+ \qquad
+ -\log p(\mathbf w)
+ =\frac{\|\mathbf w\|^2}{2\sigma^2}
+  +\text{constant}.
+\]
+Using the logistic loss derived above, the MAP
+objective (up to an additive constant) becomes
+\[
+ \boxed{
+ \ell_{\mathrm{MAP}}(\mathbf w,b)
+ =\sum_{i=1}^n
+  \log\bigl(1+e^{-y_i(\mathbf w^\top\mathbf x_i+b)}\bigr)
+  +\lambda\|\mathbf w\|^2,\qquad
+ \lambda=\frac{1}{2\sigma^2}.
+ }
+\]
+This is $L^2$-regularized logistic regression.
+A smaller prior variance $\sigma^2$ produces
+a larger $\lambda$, encouraging smaller weights;
+a larger variance makes the penalty weaker.
+The prior does not forbid large weights, but
+requires stronger evidence from the observations
+to favor them.
+
+\begin{remark}
+The lecture absorbs the intercept into the weight
+vector and places a Gaussian prior on that entire
+vector; this also penalizes the intercept. Above
+we leave the intercept unpenalized, a common
+convention. In either case, the key connection is
+the same: a Gaussian prior yields a quadratic
+regularization penalty. This parallels the
+Dirichlet-prior interpretation of smoothing in
+categorical Naive Bayes.
+\end{remark}
