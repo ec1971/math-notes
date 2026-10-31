@@ -178,40 +178,6 @@ This is the meaning of \emph{solving for $y$ in terms of $x$}.
 The first question is how to differentiate $g$ if it exists;
 the second is when such a $g$ exists at all.
 
-\begin{defi}[Jacobian matrices and submatrices]
-For a differentiable map $f:A\subseteq\mathbb R^m\to\mathbb R^n$,
-write
-\[
- Df=\frac{\partial(f_1,\ldots,f_n)}{\partial(x_1,\ldots,x_m)}.
-\]
-More generally,
-\[
- \frac{\partial(f_{i_1},\ldots,f_{i_p})}
-      {\partial(x_{j_1},\ldots,x_{j_q})}
- =\left(\frac{\partial f_{i_s}}{\partial x_{j_t}}\right)_
-      {\substack{1\leq s\leq p\\1\leq t\leq q}}
-\]
-denotes the $p\times q$ submatrix with the indicated rows and columns,
-in the indicated order. This notation denotes a matrix, not its determinant.
-\end{defi}
-
-For the split $(x,y)\in\mathbb R^k\times\mathbb R^n$, abbreviate
-\[
- f_x=\frac{\partial f}{\partial x},\qquad
- f_y=\frac{\partial f}{\partial y},\qquad
- Df=\begin{pmatrix}f_x&f_y\end{pmatrix}.
-\]
-Here $f_x$ is $n\times k$ and $f_y$ is $n\times n$.
-The block to be inverted is the one corresponding to the variables
-we wish to solve for.
-
-For the unit circle above, $f:\mathbb R^2\to\mathbb R$ and $k=n=1$:
-there is one scalar equation in two unknowns. The free variable is
-$x\in\mathbb R$, and the solution $g:B\subseteq\mathbb R\to\mathbb R$
-has one component. At $(a,b)=(0,1)$, the block $f_y(a,b)=(2)$ is
-$1\times1$; its invertibility is precisely the nonvanishing condition
-from the scalar calculation.
-
 \begin{eg}[Two equations in five unknowns]
 Here $k=3$ and $n=2$, so $k+n=5$. Choose
 $x=(x_1,x_2,x_3)\in\mathbb R^3$ as the three
@@ -243,32 +209,91 @@ g_2(x_1,x_2,x_3)
 \end{pmatrix},
 \qquad f(x,g(x))=0.
 \]
-Holding $x=(x_1,x_2,x_3)$ fixed, these equations
-are \emph{linear in $y$}. In matrix form they read
+The point $(a,b)=((0,0,0),(0,0))$ is a solution of the system.
+The derivative with respect to all five input coordinates is
 \[
-\underbrace{\begin{pmatrix}1&x_1\\x_2&1\end{pmatrix}}_{M(x)}
-\underbrace{\begin{pmatrix}y_1\\y_2\end{pmatrix}}_{y}
-=
-\underbrace{\begin{pmatrix}x_1+x_3\\x_2\end{pmatrix}}_{c(x)}.
+ Df(x,y)=
+ \begin{pmatrix}
+ y_2-1&0&-1&1&x_1\\
+ 0&y_1-1&0&x_2&1
+ \end{pmatrix}.
 \]
-Thus solving for $y$ amounts to $M(x)y=c(x)$.
-The coefficient matrix is exactly the derivative
-block with respect to the variables being solved for:
+Its two rows correspond to $f_1,f_2$, and its five columns to
+$x_1,x_2,x_3,y_1,y_2$, in that order. We need notation that
+lets us select the columns corresponding to the variables being solved for.
+\end{eg}
+
+\begin{defi}[Jacobian matrices and submatrices]
+For a differentiable map $f:A\subseteq\mathbb R^m\to\mathbb R^n$,
+write
 \[
-\frac{\partial f}{\partial y}(x,y)
-=M(x)=\begin{pmatrix}1&x_1\\x_2&1\end{pmatrix}.
+ Df=\frac{\partial(f_1,\ldots,f_n)}{\partial(x_1,\ldots,x_m)}.
 \]
-At $(a,b)=((0,0,0),(0,0))$ we have $f(a,b)=0$
-and $\frac{\partial f}{\partial y}(a,b)=I_2$.
-Moreover $\det M(x)=1-x_1x_2$, so whenever this
-is nonzero the system has the unique solution
-$y=g(x)=M(x)^{-1}c(x)$.
-The entries of $M(x)^{-1}$ are smooth where $1-x_1x_2\ne0$,
-so this gives a smooth solution near $a$.
-Here the equations are linear in $y$, making ordinary matrix
-inversion possible. The implicit function theorem guarantees
-smooth local solvability even for nonlinear equations, where
-no such explicit solution need be available.
+More generally,
+\[
+ \frac{\partial(f_{i_1},\ldots,f_{i_p})}
+      {\partial(x_{j_1},\ldots,x_{j_q})}
+ =\left(\frac{\partial f_{i_s}}{\partial x_{j_t}}\right)_
+      {\substack{1\leq s\leq p\\1\leq t\leq q}}
+\]
+denotes the $p\times q$ submatrix with the indicated rows and columns,
+in the indicated order. This notation denotes a matrix, not its determinant.
+\end{defi}
+
+\begin{eg}[Selecting columns in the five-variable system]
+In the preceding example,
+\[
+ \frac{\partial(f_1,f_2)}{\partial(y_1,y_2)}(x,y)
+ =\begin{pmatrix}1&x_1\\x_2&1\end{pmatrix}
+ =M(x).
+\]
+This $2\times2$ matrix consists of the last two columns of $Df$,
+because $y_1,y_2$ are the coordinates we want to determine.
+The other three columns describe variation in the free coordinates.
+\end{eg}
+
+For the split $(x,y)\in\mathbb R^k\times\mathbb R^n$, abbreviate
+\[
+ f_x=\frac{\partial f}{\partial x},\qquad
+ f_y=\frac{\partial f}{\partial y},\qquad
+ Df=\begin{pmatrix}f_x&f_y\end{pmatrix}.
+\]
+Here $f_x$ is $n\times k$ and $f_y$ is $n\times n$.
+The block to be inverted is the one corresponding to the variables
+we wish to solve for.
+
+For the unit circle above, $f:\mathbb R^2\to\mathbb R$ and $k=n=1$:
+there is one scalar equation in two unknowns. The free variable is
+$x\in\mathbb R$, and the solution $g:B\subseteq\mathbb R\to\mathbb R$
+has one component. At $(a,b)=(0,1)$, the block $f_y(a,b)=(2)$ is
+$1\times1$; its invertibility is precisely the nonvanishing condition
+from the scalar calculation.
+
+\begin{eg}[The derivative blocks and the linear system]
+For the same five-variable example, the block notation gives
+\[
+ f_x(x,y)=\begin{pmatrix}y_2-1&0&-1\\0&y_1-1&0\end{pmatrix},
+ \qquad f_y(x,y)=M(x).
+\]
+Thus $f_x$ is $2\times3$ and $f_y$ is $2\times2$.
+Holding $x=(x_1,x_2,x_3)$ fixed, the equations are linear in $y$:
+\[
+ \underbrace{\begin{pmatrix}1&x_1\\x_2&1\end{pmatrix}}_{M(x)}
+ \underbrace{\begin{pmatrix}y_1\\y_2\end{pmatrix}}_{y}
+ =\underbrace{\begin{pmatrix}x_1+x_3\\x_2\end{pmatrix}}_{c(x)}.
+\]
+The coefficient matrix $M(x)$ is exactly $f_y(x,y)$.
+In this linear system, invertibility of the derivative block with
+respect to $y$ is precisely what allows us to solve for $y$.
+At $(a,b)=((0,0,0),(0,0))$, we have $f_y(a,b)=I_2$.
+More generally, $\det M(x)=1-x_1x_2$, so where this is nonzero,
+\[
+ y=g(x)=M(x)^{-1}c(x).
+\]
+The entries of $M(x)^{-1}$ are smooth there, so this constructs a
+smooth solution near $a$. The implicit function theorem will give
+smooth local solvability for nonlinear equations as well, where no
+explicit solution need be available.
 \end{eg}
 
 \begin{thm}[9.1: Implicit differentiation]
@@ -306,12 +331,12 @@ For $k=n=1$, this is the scalar formula obtained above.
 The theorem still assumes that a differentiable $g$ exists.
 
 \begin{eg}[Differentiating the five-variable solution]
-For the system above, the derivative blocks are
+For the same system, evaluate the blocks already computed at
+$(a,b)=((0,0,0),(0,0))$:
 \[
- f_x(x,y)=\begin{pmatrix}y_2-1&0&-1\\0&y_1-1&0\end{pmatrix},
- \qquad f_y(x,y)=M(x).
+ f_x(a,b)=\begin{pmatrix}-1&0&-1\\0&-1&0\end{pmatrix},
+ \qquad f_y(a,b)=I_2.
 \]
-At $(a,b)=((0,0,0),(0,0))$, we have $f_y(a,b)=I_2$.
 The solution $g(x)=M(x)^{-1}c(x)$ is already known to be smooth,
 so Theorem~9.1 gives
 \[
