@@ -225,31 +225,57 @@ lets us select the columns corresponding to the variables being solved for.
 
 \begin{defi}[Jacobian matrices and submatrices]
 For a differentiable map $f:A\subseteq\mathbb R^m\to\mathbb R^n$,
-write
+with input coordinates $(x_1,\ldots,x_m)$ and output components
+$(f_1,\ldots,f_n)$, write
 \[
- Df=\frac{\partial(f_1,\ldots,f_n)}{\partial(x_1,\ldots,x_m)}.
+Df=\frac{\partial(f_1,\ldots,f_n)}
+         {\partial(x_1,\ldots,x_m)}
+=\begin{pmatrix}
+\frac{\partial f_1}{\partial x_1}&\cdots&
+\frac{\partial f_1}{\partial x_m}\\
+\vdots&&\vdots\\
+\frac{\partial f_n}{\partial x_1}&\cdots&
+\frac{\partial f_n}{\partial x_m}
+\end{pmatrix}.
 \]
-More generally,
+The numerator lists the output components (rows); the denominator
+lists the input coordinates (columns). More generally,
 \[
- \frac{\partial(f_{i_1},\ldots,f_{i_p})}
-      {\partial(x_{j_1},\ldots,x_{j_q})}
- =\left(\frac{\partial f_{i_s}}{\partial x_{j_t}}\right)_
-      {\substack{1\leq s\leq p\\1\leq t\leq q}}
+\frac{\partial(f_{i_1},\ldots,f_{i_p})}
+     {\partial(x_{j_1},\ldots,x_{j_q})}
+=\left(\frac{\partial f_{i_s}}{\partial x_{j_t}}\right)_
+     {\substack{1\leq s\leq p\\1\leq t\leq q}}
 \]
-denotes the $p\times q$ submatrix with the indicated rows and columns,
-in the indicated order. This notation denotes a matrix, not its determinant.
+selects $p$ rows and $q$ columns of $Df$, in the specified order.
+Here $i_s$ identifies the output component in row $s$, while
+$j_t$ identifies the input coordinate in column $t$; thus
+the $(s,t)$ entry is $\partial f_{i_s}/\partial x_{j_t}$.
 \end{defi}
 
 \begin{eg}[Selecting columns in the five-variable system]
-In the preceding example,
+In the preceding example, with input coordinates
+$(x_1,x_2,x_3,y_1,y_2)$, the full $2\times5$ Jacobian is
 \[
- \frac{\partial(f_1,f_2)}{\partial(y_1,y_2)}(x,y)
- =\begin{pmatrix}1&x_1\\x_2&1\end{pmatrix}
- =M(x).
+Df(x,y)=
+\left(
+\begin{array}{ccc|cc}
+y_2-1&0&-1&1&x_1\\
+0&y_1-1&0&x_2&1
+\end{array}
+\right).
 \]
-This $2\times2$ matrix consists of the last two columns of $Df$,
-because $y_1,y_2$ are the coordinates we want to determine.
-The other three columns describe variation in the free coordinates.
+Selecting both output components but only the last two input
+coordinates gives
+\[
+\frac{\partial(f_1,f_2)}{\partial(y_1,y_2)}(x,y)
+=\begin{pmatrix}1&x_1\\x_2&1\end{pmatrix}
+=M(x).
+\]
+These are the columns for the variables to be solved for;
+the first three columns concern the free variables.
+The order of the lists matters: for instance,
+$\partial(f_2,f_1)/\partial(y_2,x_1)$ has top-left
+entry $\partial f_2/\partial y_2$.
 \end{eg}
 
 For the split $(x,y)\in\mathbb R^k\times\mathbb R^n$, abbreviate
