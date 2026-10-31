@@ -23,60 +23,88 @@ but we do not in general have a closed-form expression for
 the minimizing weights. This motivates a numerical method
 such as \emph{gradient descent}.
 
-The logistic loss is particularly well behaved:
-it is continuous, differentiable, and convex as a function
-of $\mathbf w$. Differentiability makes local changes
-accessible through derivatives, while convexity ensures that
-any local minimum is global. These properties make the loss
-a natural starting point for studying optimization.
+The logistic loss is continuous and differentiable because each
+summand is a composition of an affine function of $\mathbf w$,
+the exponential, and the logarithm. The logarithm is always
+defined since $1+e^{-y_i\mathbf w^\top\mathbf x_i}>0$.
+
+To justify convexity, put
+$g(t)=\log(1+e^t)$. Direct differentiation gives
+\[
+ g'(t)=\frac{e^t}{1+e^t},\qquad
+ g''(t)=\frac{e^t}{(1+e^t)^2}>0.
+\]
+Thus $g$ is convex. Each summand
+$g(-y_i\mathbf w^\top\mathbf x_i)$ is its composition
+with an affine map, hence is convex in $\mathbf w$;
+so their sum $\ell$ is convex. More explicitly,
+\[
+ \nabla^2\ell(\mathbf w)
+ =\sum_{i=1}^n
+ \frac{e^{-y_i\mathbf w^\top\mathbf x_i}}
+ {(1+e^{-y_i\mathbf w^\top\mathbf x_i})^2}
+ \mathbf x_i\mathbf x_i^\top.
+\]
+For any $\mathbf v\in\mathbb R^d$,
+\[
+ \mathbf v^\top\nabla^2\ell(\mathbf w)\mathbf v
+ =\sum_{i=1}^n
+ \frac{e^{-y_i\mathbf w^\top\mathbf x_i}}
+ {(1+e^{-y_i\mathbf w^\top\mathbf x_i})^2}
+ (\mathbf x_i^\top\mathbf v)^2\ge0.
+\]
+The Hessian is therefore positive semidefinite, as required.
+Continuity and differentiability allow local analysis; convexity
+means that any local minimum, if one exists, is global.
 
 \begin{remark}[Convexity does not ensure attainment]
-Convexity guarantees that any local minimum is global, but
-does not guarantee that a minimizer exists. A function may
-have an \emph{infimum} (greatest lower bound) that is never
-attained; its set of minimizers is then empty.
+Convexity tells us about minima \emph{if they exist};
+it does not ensure that the function reaches its greatest
+lower bound (its \emph{infimum}). In particular, the set
+$\arg\min f$ may be empty.
 \end{remark}
 
 \begin{eg}[A strictly convex function with no minimizer]
-Consider $f(x)=e^{-x}$ on $\mathbb R$. It is continuous,
-as the composition of the exponential and negation maps,
-and differentiable everywhere, with
+Consider $f(x)=e^{-x}$ on $\mathbb R$. It is continuous as
+a composition of continuous functions and differentiable
+everywhere, with
 \[
  f'(x)=-e^{-x}<0,\qquad f''(x)=e^{-x}>0.
 \]
-The positive second derivative shows that $f$ is strictly
-convex, while the negative first derivative shows that it
-is strictly decreasing. Nevertheless,
+Thus $f$ is strictly decreasing and strictly convex. Yet
 \[
- \lim_{x\to\infty}f(x)=0,\qquad f(x)>0
- \quad\text{for every finite }x.
+ \lim_{x\to\infty}f(x)=0,\qquad
+ f(x)>0\quad\text{for every finite }x,
 \]
-Consequently,
+so
 \[
- \inf_{x\in\mathbb R}f(x)=0,
- \qquad \arg\min_{x\in\mathbb R}f(x)=\varnothing.
+ \inf_{x\in\mathbb R}f(x)=0,\qquad
+ \arg\min_{x\in\mathbb R}f(x)=\varnothing.
 \]
-The graph approaches height zero without reaching it.
-There is no contradiction with the extreme value theorem:
-the domain $\mathbb R$ is not compact.
-\end{eg}
 
-\begin{eg}[Unregularized logistic regression]
-For one observation with augmented feature $x_1=1$ and label
-$y_1=+1$, the loss becomes
-\[
- \ell(w)=\log(1+e^{-w}).
-\]
-For each finite $w$ this is strictly positive, but
-$\ell(w)\to0$ as $w\to\infty$. Hence
-\[
- \inf_{w\in\mathbb R}\ell(w)=0,
- \qquad \arg\min_{w\in\mathbb R}\ell(w)=\varnothing.
-\]
-The data are linearly separable: increasing the weight makes
-the correct label ever more probable without attaining
-probability one at finite $w$. Thus even a smooth, convex
-logistic loss need not attain its infimum. An $L^2$ penalty
-with positive coefficient prevents this behavior by making
-the objective grow as the weight norm tends to infinity.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+ width=.75\linewidth,height=5.5cm,
+ xmin=-1,xmax=5,ymin=0,ymax=3,
+ domain=-1:5,samples=160,
+ axis lines=left,
+ xlabel={$x$},ylabel={$f(x)$},
+ xtick={0,1,2,3,4,5},
+ ytick={0,1,2,3},
+ grid=major,grid style={black!10},
+ legend style={draw=none,fill=none}
+]
+ \addplot[blue,thick] {exp(-x)};
+ \node[font=\small,anchor=west,blue]
+   at (axis cs:1.0,1.2) {$f(x)=e^{-x}$};
+ \node[font=\scriptsize,anchor=south,black!65]
+   at (axis cs:3.4,0.08) {Approaches $0$};
+\end{axis}
+\end{tikzpicture}
+
+{\small The curve approaches the horizontal axis but never meets it.}
+\end{center}
+There is no conflict with the extreme value theorem:
+$\mathbb R$ is not compact.
 \end{eg}
