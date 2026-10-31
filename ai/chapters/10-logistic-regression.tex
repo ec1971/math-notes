@@ -146,73 +146,102 @@ separable data, the unregularized objective
 may have no finite minimizer.
 
 
-\subsection{Maximum a Posteriori Estimation and Regularization}
+\subsection{Maximum a Posteriori (MAP) Estimation}
 
-Maximum likelihood chooses parameters solely by how
-well they explain the observed labels. Maximum a
-posteriori (MAP) estimation also incorporates a
-\emph{prior distribution} on the parameters.
-Writing $\boldsymbol\beta=(\mathbf w,b)$, Bayes'
-rule for the parameter posterior gives
-\[
- p(\boldsymbol\beta\mid\mathcal D)
- =\frac{L(\boldsymbol\beta)p(\boldsymbol\beta)}
-        {p(\mathcal D)}.
-\]
-The evidence $p(\mathcal D)$ is constant with
-respect to $\boldsymbol\beta$, so
-\[
- \widehat{\boldsymbol\beta}_{\mathrm{MAP}}
- \in\arg\max_{\boldsymbol\beta}
- L(\boldsymbol\beta)p(\boldsymbol\beta)
- =\arg\min_{\boldsymbol\beta}
- \bigl[-\log L(\boldsymbol\beta)
-       -\log p(\boldsymbol\beta)\bigr].
-\]
-Thus MAP adds the \emph{negative log prior} to
-the negative log-likelihood.
+MLE chooses weights that make the observed labels
+likely. MAP additionally assigns a prior
+distribution to the weights and maximizes their
+\emph{posterior density} given the data.
+For this derivation, as in the lecture, absorb
+the intercept into $\mathbf w$ by augmenting
+each input with a constant coordinate.
 
-\paragraph*{Gaussian prior and the $L^2$ penalty.}
-For concreteness, put a zero-mean isotropic
-Gaussian prior on the weights,
-$\mathbf w\sim\mathcal N(\mathbf 0,\sigma^2 I)$,
-and leave the intercept $b$ unpenalized. Then
+By Bayes' rule, $p(\mathbf w\mid\mathcal D)$
+is proportional to $P(\mathcal D\mid\mathbf w)p(\mathbf w)$;
+the evidence does not depend on $\mathbf w$.
+Assuming independent training observations and
+a feature distribution independent of $\mathbf w$
+(as discussed for MLE), we obtain
+\[
+\begin{aligned}
+ \widehat{\mathbf w}_{\mathrm{MAP}}
+ &\in\arg\max_{\mathbf w}
+       P(\mathcal D\mid\mathbf w)p(\mathbf w)\\
+ &=\arg\max_{\mathbf w}
+       \left[\prod_{i=1}^n
+       P(y_i\mid\mathbf x_i,\mathbf w)\right]p(\mathbf w)\\
+ &=\arg\max_{\mathbf w}
+       \left[\sum_{i=1}^n
+       \log P(y_i\mid\mathbf x_i,\mathbf w)
+       +\log p(\mathbf w)\right]\\
+ &=\arg\min_{\mathbf w}
+       \left[-\sum_{i=1}^n
+       \log P(y_i\mid\mathbf x_i,\mathbf w)
+       -\log p(\mathbf w)\right].
+\end{aligned}
+\]
+The last step simply changes maximization to
+minimization by negating the objective.
+
+\paragraph*{A Gaussian prior.}
+The lecture chooses
+$\mathbf w\sim\mathcal N(\mathbf 0,\sigma^2 I)$.
+Its density, up to a normalization constant, is
 \[
  p(\mathbf w)\propto
  \exp\left(-\frac{\mathbf w^\top\mathbf w}
                  {2\sigma^2}\right),
  \qquad
  -\log p(\mathbf w)
- =\frac{\|\mathbf w\|^2}{2\sigma^2}
+ =\frac{\mathbf w^\top\mathbf w}{2\sigma^2}
   +\text{constant}.
 \]
-Using the logistic loss derived above, the MAP
-objective (up to an additive constant) becomes
+Substituting both the logistic conditional
+probability and this prior into the MAP
+objective, and discarding only terms independent
+of $\mathbf w$, gives
 \[
- \boxed{
- \ell_{\mathrm{MAP}}(\mathbf w,b)
- =\sum_{i=1}^n
-  \log\bigl(1+e^{-y_i(\mathbf w^\top\mathbf x_i+b)}\bigr)
-  +\lambda\|\mathbf w\|^2,\qquad
- \lambda=\frac{1}{2\sigma^2}.
- }
+\begin{aligned}
+ \widehat{\mathbf w}_{\mathrm{MAP}}
+ &\in\arg\min_{\mathbf w}
+ \left[
+ \sum_{i=1}^n
+ \log\bigl(1+e^{-y_i\mathbf w^\top\mathbf x_i}\bigr)
+ +\frac{1}{2\sigma^2}\mathbf w^\top\mathbf w
+ \right]\\
+ &=\arg\min_{\mathbf w}
+ \left[
+ \sum_{i=1}^n
+ \log\bigl(1+e^{-y_i\mathbf w^\top\mathbf x_i}\bigr)
+ +\lambda\mathbf w^\top\mathbf w
+ \right],
+ \qquad \lambda=\frac{1}{2\sigma^2}.
+\end{aligned}
 \]
-This is $L^2$-regularized logistic regression.
-A smaller prior variance $\sigma^2$ produces
-a larger $\lambda$, encouraging smaller weights;
-a larger variance makes the penalty weaker.
-The prior does not forbid large weights, but
-requires stronger evidence from the observations
-to favor them.
+Thus \emph{MAP with a Gaussian prior is logistic
+regression with an $L^2$ penalty}. The prior
+favors weights near zero: smaller $\sigma^2$
+means stronger regularization (larger $\lambda$).
+Like MLE, MAP generally requires a numerical
+optimizer such as gradient descent.
 
 \begin{remark}
-The lecture absorbs the intercept into the weight
-vector and places a Gaussian prior on that entire
-vector; this also penalizes the intercept. Above
-we leave the intercept unpenalized, a common
-convention. In either case, the key connection is
-the same: a Gaussian prior yields a quadratic
-regularization penalty. This parallels the
-Dirichlet-prior interpretation of smoothing in
-categorical Naive Bayes.
+Here the augmented weight vector includes the
+intercept, so the Gaussian prior penalizes it too,
+matching the lecture. A common alternative is
+to leave the intercept unpenalized. The same
+prior-to-penalty principle appeared in Naive
+Bayes through Dirichlet-prior smoothing.
 \end{remark}
+
+\paragraph*{Generative versus discriminative learning.}
+Naive Bayes models $P(\mathbf X\mid Y)$ and
+$P(Y)$, whereas logistic regression models
+$P(Y\mid\mathbf X)$ directly. Their posterior
+forms can agree even though their parameter
+estimation differs. Naive Bayes can be effective
+with relatively little data when its distributional
+assumptions fit; logistic regression is less
+restricted by those assumptions and may perform
+better with larger datasets when they are
+misspecified. Neither outcome is guaranteed.
