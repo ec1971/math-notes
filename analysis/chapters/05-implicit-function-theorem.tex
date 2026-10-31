@@ -66,8 +66,11 @@ derivative of the unknown one-variable function.
 \begin{remark}[The hidden assumption]
 The calculation assumes that $F(x,y)=0$ determines
 a differentiable function $y=g(x)$ locally.
-The implicit function theorem justifies that assumption
-near a solution $(a,b)$ when $\frac{\partial F}{\partial y}(a,b)\ne0$.
+If $F$ is $C^1$ on an open neighborhood of a solution $(a,b)$ and
+$\frac{\partial F}{\partial y}(a,b)\ne0$, the implicit function theorem
+justifies that assumption. The differentiation calculation above only
+requires differentiability; the existence theorem also uses continuity
+of the derivative.
 Thus the theorem establishes the existence of the
 function whose derivative we have formally calculated.
 \end{remark}
@@ -155,10 +158,8 @@ x=(x_1,\ldots,x_k)\in\mathbb R^k,\qquad
 y=(y_1,\ldots,y_n)\in\mathbb R^n.
 \]
 Near a solution $(a,b)\in\mathbb R^k\times\mathbb R^n$,
-we hope to choose the $k$ coordinates of
-$x=(x_1,\ldots,x_k)\in\mathbb R^k$ freely and determine
-the remaining $n$ coordinates
-$y=(y_1,\ldots,y_n)\in\mathbb R^n$ as functions of $x$.
+we hope to choose the $k$ coordinates of $x$ freely and determine
+the remaining $n$ coordinates of $y$ as functions of $x$.
 That is, we seek
 \[
 \begin{gathered}
@@ -177,35 +178,39 @@ This is the meaning of \emph{solving for $y$ in terms of $x$}.
 The first question is how to differentiate $g$ if it exists;
 the second is when such a $g$ exists at all.
 
-\begin{eg}[The unit circle as a system of equations]
-Take $k=n=1$, so $k+n=2$, and let
+\begin{defi}[Jacobian matrices and submatrices]
+For a differentiable map $f:A\subseteq\mathbb R^m\to\mathbb R^n$,
+write
 \[
-f:\mathbb R^2\to\mathbb R,\qquad
-f(x,y)=x^2+y^2-1.
+ Df=\frac{\partial(f_1,\ldots,f_n)}{\partial(x_1,\ldots,x_m)}.
 \]
-Here there is \emph{one scalar equation} in \emph{two unknowns},
+More generally,
 \[
-f_1(x,y)=x^2+y^2-1=0.
+ \frac{\partial(f_{i_1},\ldots,f_{i_p})}
+      {\partial(x_{j_1},\ldots,x_{j_q})}
+ =\left(\frac{\partial f_{i_s}}{\partial x_{j_t}}\right)_
+      {\substack{1\leq s\leq p\\1\leq t\leq q}}
 \]
-We choose $x\in\mathbb R^k=\mathbb R$ as the
-\emph{free variable}, and $y\in\mathbb R^n=\mathbb R$
-as the variable to solve for. At the solution
-$(a,b)=(0,1)$, the desired function is the upper
-branch of the circle:
+denotes the $p\times q$ submatrix with the indicated rows and columns,
+in the indicated order. This notation denotes a matrix, not its determinant.
+\end{defi}
+
+For the split $(x,y)\in\mathbb R^k\times\mathbb R^n$, abbreviate
 \[
-g:B\subseteq\mathbb R\to\mathbb R,\qquad
-g(x)=\sqrt{1-x^2},\qquad
-f(x,g(x))=0,
+ f_x=\frac{\partial f}{\partial x},\qquad
+ f_y=\frac{\partial f}{\partial y},\qquad
+ Df=\begin{pmatrix}f_x&f_y\end{pmatrix}.
 \]
-for an open interval $B$ about $0$. Thus $g$ has one
-component because $n=1$; in the general setup it has
-$n$ components. The partial derivative
-$\frac{\partial f}{\partial y}(0,1)=2$ is the
-$1\times1$ block corresponding to the variable
-being solved for. Its nonvanishing is the
-one-dimensional instance of the nonsingularity
-condition we will impose on that block.
-\end{eg}
+Here $f_x$ is $n\times k$ and $f_y$ is $n\times n$.
+The block to be inverted is the one corresponding to the variables
+we wish to solve for.
+
+For the unit circle above, $f:\mathbb R^2\to\mathbb R$ and $k=n=1$:
+there is one scalar equation in two unknowns. The free variable is
+$x\in\mathbb R$, and the solution $g:B\subseteq\mathbb R\to\mathbb R$
+has one component. At $(a,b)=(0,1)$, the block $f_y(a,b)=(2)$ is
+$1\times1$; its invertibility is precisely the nonvanishing condition
+from the scalar calculation.
 
 \begin{eg}[Two equations in five unknowns]
 Here $k=3$ and $n=2$, so $k+n=5$. Choose
@@ -257,47 +262,14 @@ At $(a,b)=((0,0,0),(0,0))$ we have $f(a,b)=0$
 and $\frac{\partial f}{\partial y}(a,b)=I_2$.
 Moreover $\det M(x)=1-x_1x_2$, so whenever this
 is nonzero the system has the unique solution
-$y=g(x)=M(x)^{-1}c(x)$. Explicitly,
-\[
-g(x_1,x_2,x_3)=
-\frac{1}{1-x_1x_2}
-\begin{pmatrix}
-x_1+x_3-x_1x_2\\
-x_2(1-x_1-x_3)
-\end{pmatrix}.
-\]
+$y=g(x)=M(x)^{-1}c(x)$.
+The entries of $M(x)^{-1}$ are smooth where $1-x_1x_2\ne0$,
+so this gives a smooth solution near $a$.
 Here the equations are linear in $y$, making ordinary matrix
 inversion possible. The implicit function theorem guarantees
 smooth local solvability even for nonlinear equations, where
 no such explicit solution need be available.
 \end{eg}
-
-\begin{defi}[Jacobian matrices and submatrices]
-For a differentiable map $f:A\subseteq\mathbb R^m\to\mathbb R^n$,
-write
-\[
- Df=\frac{\partial(f_1,\ldots,f_n)}{\partial(x_1,\ldots,x_m)}.
-\]
-More generally,
-\[
- \frac{\partial(f_{i_1},\ldots,f_{i_p})}
-      {\partial(x_{j_1},\ldots,x_{j_q})}
- =\left(\frac{\partial f_{i_s}}{\partial x_{j_t}}\right)_
-      {\substack{1\leq s\leq p\\1\leq t\leq q}}
-\]
-denotes the $p\times q$ submatrix with the indicated rows and columns,
-in the indicated order. This notation denotes a matrix, not its determinant.
-\end{defi}
-
-For the split $(x,y)\in\mathbb R^k\times\mathbb R^n$, abbreviate
-\[
- f_x=\frac{\partial f}{\partial x},\qquad
- f_y=\frac{\partial f}{\partial y},\qquad
- Df=\begin{pmatrix}f_x&f_y\end{pmatrix}.
-\]
-Here $f_x$ is $n\times k$ and $f_y$ is $n\times n$.
-The block to be inverted is the one corresponding to the variables
-we wish to solve for.
 
 \begin{thm}[9.1: Implicit differentiation]
 \label{ana:thm:implicit-differentiation}
@@ -332,6 +304,33 @@ The matrix order matters: $f_y^{-1}$ is $n\times n$, so
 $-f_y^{-1}f_x$ is $n\times k$, as $Dg$ must be.
 For $k=n=1$, this is the scalar formula obtained above.
 The theorem still assumes that a differentiable $g$ exists.
+
+\begin{eg}[Differentiating the five-variable solution]
+For the system above, the derivative blocks are
+\[
+ f_x(x,y)=\begin{pmatrix}y_2-1&0&-1\\0&y_1-1&0\end{pmatrix},
+ \qquad f_y(x,y)=M(x).
+\]
+At $(a,b)=((0,0,0),(0,0))$, we have $f_y(a,b)=I_2$.
+The solution $g(x)=M(x)^{-1}c(x)$ is already known to be smooth,
+so Theorem~9.1 gives
+\[
+ Dg(a)=-[f_y(a,b)]^{-1}f_x(a,b)
+      =\begin{pmatrix}1&0&1\\0&1&0\end{pmatrix}.
+\]
+We obtained this derivative without expanding the inverse matrix.
+As a check, the explicit solution is
+\[
+ g(x_1,x_2,x_3)=\frac{1}{1-x_1x_2}
+ \begin{pmatrix}
+ x_1+x_3-x_1x_2\\
+ x_2(1-x_1-x_3)
+ \end{pmatrix}.
+\]
+Its linear part at $0$ is $(x_1+x_3,x_2)$, in agreement with
+$Dg(a)$. The same derivative formula applies to a smooth implicit
+solution even when no explicit expression for it is available.
+\end{eg}
 
 \subsection{The Implicit Function Theorem}
 
