@@ -90,3 +90,7 @@ without routinely explaining the summation convention.
 Build changed subjects with `make <subject>` when a TeX distribution is present.
 Do not commit generated PDFs or auxiliary files. Avoid adding infrastructure
 that makes everyday studying harder.
+
+When requested edits are complete and verified, commit and push them to the
+existing remote branch without asking for confirmation each time. Preserve
+concurrent edits and never force-push. If pushing is blocked, report why.
