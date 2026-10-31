@@ -78,7 +78,11 @@ not as a note or chapter heading in itself. Distinguish explanatory
 intuition, formal results, and empirical claims, and verify the source
 being cited.
 
-Use `ai/exercises/README.md` as a topic-based pool of candidate practice
+Current practice follows the official Cornell CS 4780 exercises. Do not create
+a separate exercise PDF or assign supplementary problems unless requested.
+
+If supplementary practice is requested, use `ai/exercises/README.md`
+as a topic-based pool of candidate practice
 from publicly accessible course homework, textbook exercises, and
 self-contained derivations. Select a few worthwhile problems instead of
 completing multiple overlapping curricula. Discuss attempts before

@@ -72,12 +72,11 @@ preview path. The permanent reference remains organized by concept here.
 
 ## Exercise strategy
 
-Use the Cornell schedule and available practice materials alongside an
-[exercise index by concept](exercises/README.md), drawing on Princeton's
-archived 2019 assignments, Berkeley CS189, Stanford CS229, and textbook
-problems. Favor a small number of substantial derivations, examples or
-counterexamples, and optional numerical experiments. Attempt problems
-before viewing posted solutions; never mark one solved until verified.
+For now, use the official Cornell CS 4780 assignments for practice.
+The [exercise index by concept](exercises/README.md) remains an optional
+reference; supplementary problems can be revisited when requested.
+Attempt problems before viewing posted solutions; never mark one solved
+until verified.
 Chapter 1 includes exercises at natural stopping points within the exposition,
 covering each subsection. The PDF cites the selected Cornell and Caltech
 homework questions, MIT notes, UML, and D2L beside the problems, and marks
@@ -90,8 +89,8 @@ source clarifications. They leave the current Chapter 1 exercise set intact.
 
 ## Working method
 
-1. Follow the public curriculum as a reading guide; use the concept-based
-   exercise index for practice; ignore
+1. Follow the public curriculum as a reading guide; use the official Cornell
+   assignments for practice; ignore
    semester deadlines for self-study.
 2. Discuss definitions, derivations, examples, and questions *before* writing
    polished notes. Fill in missing mathematics as needed rather than
