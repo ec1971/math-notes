@@ -11,14 +11,20 @@ particular models to illustrate their consequences.
 \subsection{Missing Feature Values}
 \label{subsec:missing-features}
 
+Missing features require a choice about how to use incomplete
+observations before a prediction rule can be applied. This is a
+general data-quality issue; the calculation it obstructs depends
+on the model.
+
 Suppose an observation is intended to have a feature vector
 $\mathbf x=(x_1,\ldots,x_d)\in\mathbb R^d$, but some
 coordinates were not recorded. A missing value is not generally
 the same as the number zero: zero may be a valid measurement,
 while missingness means that the measurement is unknown.
 
-A model designed for complete vectors may not be directly
-applicable. For example, linear regression cannot evaluate
+\paragraph*{Where prediction breaks down.}
+A model designed for complete vectors may require quantities
+that are no longer available. For example, linear regression cannot evaluate
 $\mathbf w^\top\mathbf x$ if a required coordinate is unknown;
 likewise, ordinary Euclidean $k$-nearest neighbors cannot compute
 \[
@@ -30,32 +36,35 @@ if an involved coordinate is missing.
 \begin{eg}[Missing features in $k$-NN]
 Let $\mathbf x=(2,\,?,\,5)$ and $\mathbf z=(3,\,4,\,7)$,
 where $?$ denotes an unobserved coordinate. Their ordinary
-Euclidean distance is undefined. One option is to impute
-the missing coordinate before applying $k$-NN. Alternatively,
-one may compare only coordinates observed in both vectors;
-here this gives
+Euclidean distance is undefined. Comparing only coordinates
+observed in both vectors gives
 \[
  d_{\mathrm{obs}}(\mathbf x,\mathbf z)
    =\sqrt{(2-3)^2+(5-7)^2}=\sqrt5.
 \]
 But distances calculated from different sets of coordinates
-need not be directly comparable; in particular, the formula
-fails if the observations share no measured coordinates.
+need not be directly comparable. If two observations share no
+measured coordinates, the empty sum gives zero despite providing
+no evidence that the observations are close.
 \end{eg}
 
-Common approaches include \emph{imputation} (replacing missing
-values with estimates), models or algorithms that explicitly
-handle missingness, and appropriately defined comparisons over
-observed features. The choice depends on why values are missing
-and what information their absence may carry. In supervised
-learning, any imputation rule learned from data must be fitted
-using the training set alone and then applied to validation or
-test observations, to avoid data leakage.
+\paragraph*{Choosing how to handle missingness.}
+There are several possible approaches:
+\begin{itemize}
+ \item \emph{Impute the missing values}: replace them with
+ estimates, then apply the prediction rule to the completed vectors.
+ \item \emph{Use a model or algorithm that handles missingness}:
+ incomplete observations are part of its specified input.
+ \item \emph{Compare observed features}: define a comparison
+ using the available coordinates, accounting for the limitations
+ illustrated above.
+\end{itemize}
+The choice depends on why values are missing and what information
+their absence may carry.
 
-\begin{remark}[General issue, model-specific consequence]
-Missing data is a general data-quality issue. Its manifestation
-depends on the prediction rule: for $k$-NN it obstructs
-distance computation; for a linear model it obstructs score
-evaluation. Neither failure makes missingness intrinsic to that
-particular algorithm.
+\begin{remark}[Avoiding data leakage]
+In supervised learning, fit any data-dependent imputation rule
+using the training set alone, then apply that fitted rule to
+validation or test observations. Otherwise, information from the
+evaluation data enters the preprocessing used to construct the model.
 \end{remark}
