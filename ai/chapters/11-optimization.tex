@@ -5,7 +5,6 @@
 \subsection{Gradient Descent}
 \label{subsec:gradient-descent-motivation}
 
-\paragraph*{The optimization problem.}
 In logistic regression we obtained the negative log-likelihood
 \[
  \ell(\mathbf w)=\sum_{i=1}^n
@@ -23,19 +22,21 @@ Learning is thus an optimization problem. Since the minimizing
 weights generally have no closed-form expression, we seek them
 numerically, using a method such as \emph{gradient descent}.
 
-\paragraph*{The iterative idea.}
-Start from an initial guess $\mathbf w_0$, which need not be
-close to an optimum. At each iteration, use local information
+An iterative method starts from an initial guess $\mathbf w_0$,
+which need not be close to an optimum. At each iteration, use local information
 about the loss to choose a direction expected to decrease it,
 take a sufficiently small step, and repeat from the new point.
 The aim is to obtain progressively smaller loss values.
 This describes a broad family of optimization methods;
 their choices of direction and step size distinguish them.
-We begin with this common idea before specifying those choices
-for gradient descent.
+For gradient descent, we will make these choices precise.
 
-\paragraph*{Smoothness and convexity.}
-The logistic loss is continuous, differentiable, and convex.
+\begin{prop}
+The logistic loss $\ell:\mathbb R^d\to\mathbb R$ is continuous,
+differentiable, and convex. Any local minimum, if one exists,
+is global.
+\end{prop}
+\begin{proof}
 For each fixed training example,
 $\mathbf w\mapsto-y_i\mathbf w^\top\mathbf x_i$ is linear.
 Exponentiation, adding $1$, and taking a logarithm are
@@ -54,6 +55,7 @@ $g(t)=\log(1+e^t)$. Then
 Thus $g$ is convex; composing it with a linear map preserves
 convexity, as does taking a finite sum. Hence $\ell$ is convex,
 so any local minimum, if one exists, is global.
+\end{proof}
 
 \begin{remark}[The Hessian form of convexity]
 The same conclusion follows directly from
@@ -75,7 +77,6 @@ For any $\mathbf v\in\mathbb R^d$,
 Thus the Hessian is positive semidefinite.
 \end{remark}
 
-\paragraph*{A minimum need not exist.}
 Convexity does not ensure that a function attains its greatest
 lower bound (its \emph{infimum}): $\arg\min f$ may be empty.
 
