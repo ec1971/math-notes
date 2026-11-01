@@ -19,34 +19,44 @@ asks us to minimize this loss: if a finite minimizer exists,
  \widehat{\mathbf w}\in
  \arg\min_{\mathbf w\in\mathbb R^d}\ell(\mathbf w).
 \]
-We have therefore reduced learning to an optimization problem,
-but we do not in general have a closed-form expression for
-the minimizing weights. This motivates a numerical method
-such as \emph{gradient descent}.
+Learning is thus an optimization problem. Since the minimizing
+weights generally have no closed-form expression, we seek them
+numerically, using a method such as \emph{gradient descent}.
+
+\paragraph*{The iterative idea.}
+Start from an initial guess $\mathbf w_0$, which need not be
+close to an optimum. At each iteration, use local information
+about the loss to choose a direction expected to decrease it,
+take a sufficiently small step, and repeat from the new point.
+The aim is to obtain progressively smaller loss values.
+This describes a broad family of optimization methods;
+their choices of direction and step size distinguish them.
+We begin with this common idea before specifying those choices
+for gradient descent.
 
 \paragraph*{Smoothness and convexity.}
-For each fixed training example, the map
+The logistic loss is continuous, differentiable, and convex.
+For each fixed training example,
 $\mathbf w\mapsto-y_i\mathbf w^\top\mathbf x_i$ is linear.
 Exponentiation, adding $1$, and taking a logarithm are
 continuous and differentiable on their domains. Since
 $1+e^{-y_i\mathbf w^\top\mathbf x_i}>0$, the logarithm is
-always defined. Each loss term is therefore a composition
-of continuous, differentiable functions; the finite sum
-has these properties as well.
+always defined. Each loss term, and hence their finite sum,
+is therefore continuous and differentiable.
 
-To justify convexity, put
-$g(t)=\log(1+e^t)$. Direct differentiation gives
+For convexity, write each term as
+$g(-y_i\mathbf w^\top\mathbf x_i)$, where
+$g(t)=\log(1+e^t)$. Then
 \[
  g'(t)=\frac{e^t}{1+e^t},\qquad
  g''(t)=\frac{e^t}{(1+e^t)^2}>0.
 \]
-Thus $g$ is convex. Each summand
-$g(-y_i\mathbf w^\top\mathbf x_i)$ is its composition
-with a linear map, hence is convex in $\mathbf w$;
-so their sum $\ell$ is convex. Consequently, any local minimum,
-if one exists, is global.
+Thus $g$ is convex; composing it with a linear map preserves
+convexity, as does taking a finite sum. Hence $\ell$ is convex,
+so any local minimum, if one exists, is global.
 
-The same convexity can be seen directly from the Hessian:
+\begin{remark}[The Hessian form of convexity]
+The same conclusion follows directly from
 \[
  \nabla^2\ell(\mathbf w)
  =\sum_{i=1}^n
@@ -62,18 +72,17 @@ For any $\mathbf v\in\mathbb R^d$,
  {(1+e^{-y_i\mathbf w^\top\mathbf x_i})^2}
  (\mathbf x_i^\top\mathbf v)^2\ge0.
 \]
-The Hessian is therefore positive semidefinite, as required.
+Thus the Hessian is positive semidefinite.
+\end{remark}
 
 \paragraph*{A minimum need not exist.}
-Convexity tells us about minima \emph{if they exist};
-it does not ensure that the function reaches its greatest
-lower bound (its \emph{infimum}). In particular, the set
-$\arg\min f$ may be empty.
+Convexity does not ensure that a function attains its greatest
+lower bound (its \emph{infimum}): $\arg\min f$ may be empty.
 
 \begin{eg}[A strictly convex function with no minimizer]
-Consider $f(x)=e^{-x}$ on $\mathbb R$. It is continuous as
-a composition of continuous functions and differentiable
-everywhere, with
+Let $f(x)=e^{-x}$ on $\mathbb R$. As a composition of continuous
+functions, it is continuous; it is also differentiable everywhere,
+with
 \[
  f'(x)=-e^{-x}<0,\qquad f''(x)=e^{-x}>0.
 \]
@@ -111,18 +120,6 @@ so
 
 {\small The curve approaches the horizontal axis but never meets it.}
 \end{center}
-There is no conflict with the extreme value theorem:
-$\mathbb R$ is not compact.
+The extreme value theorem does not apply because $\mathbb R$
+is not compact.
 \end{eg}
-
-\paragraph*{The basic idea of gradient descent.}
-There is a broad family of iterative optimization methods,
-with many variations on a common idea. We begin with an initial
-guess $\mathbf w_0$ for the unknown parameters; it need not be
-close to the optimum. At each iteration, we use local
-information about the loss to choose a direction in parameter
-space that is expected to decrease it, then take a sufficiently
-small step in that direction. From the new point we repeat
-the process, seeking progressively smaller values of the loss.
-The choice of direction and step size distinguishes different
-methods. We next make this idea precise for gradient descent.
