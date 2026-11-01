@@ -422,10 +422,45 @@ Theorem~9.2 below justifies the assumed existence of $g$.
 
 \subsection{The Implicit Function Theorem}
 
-Theorem~9.1 tells us how to differentiate an implicit solution,
-provided one exists. We now establish its local existence and
-regularity under the nonsingularity condition on $f_y$.
-The proof will use the inverse function theorem.
+Theorem~9.1 differentiates a solution assumed to exist. We now
+prove local existence, regularity, and uniqueness from
+$\det f_y(a,b)\ne0$.
+
+\paragraph*{Turning the equations into an inverse problem.}
+The inverse function theorem requires a square map, whereas $f$
+has $k+n$ inputs and $n$ outputs. For
+$f:A\subseteq\mathbb R^{k+n}\to\mathbb R^n$, retain the free
+coordinates as part of the output and define
+\[
+\begin{aligned}
+F:A&\longrightarrow\mathbb R^{k+n},\\
+F(x,y)&=(x,f(x,y)).
+\end{aligned}
+\]
+In coordinates, with
+$x=(x_1,\ldots,x_k)\in\mathbb R^k$,
+$y=(y_1,\ldots,y_n)\in\mathbb R^n$, and
+$f=(f_1,\ldots,f_n)$, this is
+\[
+F(x_1,\ldots,x_k,y_1,\ldots,y_n)
+=
+\begin{pmatrix}
+x_1\\
+\vdots\\
+x_k\\
+f_1(x_1,\ldots,x_k,y_1,\ldots,y_n)\\
+\vdots\\
+f_n(x_1,\ldots,x_k,y_1,\ldots,y_n)
+\end{pmatrix}.
+\]
+Both input and output have $k+n$ coordinates: $F$ leaves $x$
+unchanged and replaces $y$ by $f(x,y)$. In particular,
+\[
+F(x,y)=(x,0)
+\quad\Longleftrightarrow\quad f(x,y)=0.
+\]
+If $F$ has a local inverse, applying it to $(x,0)$
+will recover the corresponding $y$.
 
 \begin{thm}[9.2: Implicit function theorem]
 \label{ana:thm:implicit-function}
@@ -447,42 +482,7 @@ such that $g_0(a)=b$, $(x,g_0(x))\in A$, and $f(x,g_0(x))=0$
 for all $x\in B$.
 \end{thm}
 \begin{proof}
-We construct a map to which the inverse function theorem applies.
-Define
-\[
-\begin{aligned}
-F:A&\longrightarrow\mathbb R^{k+n},\\
-F(x,y)&=(x,f(x,y)).
-\end{aligned}
-\]
-To see the entries explicitly, write
-$x=(x_1,\ldots,x_k)\in\mathbb R^k$,
-$y=(y_1,\ldots,y_n)\in\mathbb R^n$, and
-$f=(f_1,\ldots,f_n)$. Then
-\[
-F(x_1,\ldots,x_k,y_1,\ldots,y_n)
-=
-\begin{pmatrix}
-x_1\\
-\vdots\\
-x_k\\
-f_1(x_1,\ldots,x_k,y_1,\ldots,y_n)\\
-\vdots\\
-f_n(x_1,\ldots,x_k,y_1,\ldots,y_n)
-\end{pmatrix}.
-\]
-Thus the input has $k+n$ coordinates, and the output
-also has $k+n$ coordinates: the first $k$ are the
-unchanged $x$-coordinates, while the last $n$ are the
-components of $f(x,y)$, in place of the original
-$y$-coordinates. In particular,
-\[
-F(x,y)=(x,0)
-\quad\Longleftrightarrow\quad f(x,y)=0.
-\]
-If $F$ has a local inverse, applying it to $(x,0)$
-will recover the corresponding $y$.
-
+\emph{Local inversion.}
 The map $F$ is $C^r$, and
 \[
  DF(x,y)=
@@ -496,8 +496,6 @@ This is block triangular, hence
 \det DF(a,b)=\det I_k\,\det f_y(a,b)
 =\det f_y(a,b)\ne0.
 \]
-The final inequality follows from the hypothesis
-$\det f_y(a,b)\ne0$ of the theorem.
 Also $F(a,b)=(a,0)$.
 The inverse function theorem gives a neighborhood of $(a,b)$
 on which $F$ is bijective onto an open set with a $C^r$ inverse.
@@ -509,6 +507,7 @@ Its image $W=F(U\times V)$ is open, and the restricted inverse
 is still $C^r$. By continuity of $f_y$, we may also choose
 $U\times V$ small enough that $f_y$ is nonsingular throughout it.
 
+\emph{Recovering the graph.}
 Because $F$ preserves the first $k$ coordinates, so does $G$.
 Thus, writing the last $n$ components of $G$ as $h$, we have
 \[
@@ -522,6 +521,8 @@ Set
 \]
 This is $C^r$, takes values in $V$, and satisfies $f(x,g(x))=0$.
 Since $G(a,0)=(a,b)$, we have $g(a)=b$.
+
+\emph{Uniqueness.}
 If $(x,y)\in B\times V$ and $f(x,y)=0$, then
 \[
  F(x,y)=(x,0)=F(x,g(x)).
@@ -544,11 +545,15 @@ As $B$ is connected, its only subsets both open and closed are
 $\varnothing$ and $B$. Hence $E=B$.
 \end{proof}
 
-The zero set near $(a,b)$ is therefore the graph of a $C^r$ function
-of $k$ free variables. Its regularity comes directly from the local
-inverse $G$; Theorem~9.1 then computes its derivative.
-Only the block $f_y(a,b)$ must be invertible, not the rectangular
-matrix $Df(a,b)$.
+\begin{remark}[The roles of the hypotheses]
+Only $f_y(a,b)$ must be invertible, not the rectangular matrix
+$Df(a,b)$: this makes $DF(a,b)$ invertible. The zero set is
+locally a graph over $k$ free variables, and its $C^r$ regularity
+comes from the inverse $G$; Theorem~9.1 then gives its derivative.
+Continuity keeps a competing solution in $V$ near a point of
+agreement. Connectedness of $B$ extends that agreement to all
+of $B$; it is used for this stronger uniqueness conclusion.
+\end{remark}
 
 \subsection{Choosing the Variables to Solve For}
 
