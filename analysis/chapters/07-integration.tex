@@ -38,39 +38,66 @@ and its \emph{volume} is
 \end{defi}
 
 \begin{center}
-\begin{tikzpicture}[x=.95cm,y=.95cm,font=\small]
- \fill[blue!8] (1,1) rectangle (5,3);
- \draw[->,black!55] (-.15,0)--(6.15,0) node[right] {$x_1$};
- \draw[->,black!55] (0,-.15)--(0,4.05) node[above] {$x_2$};
- % Component intervals are the projections onto the coordinate axes.
- \draw[very thick,blue!70!black] (1,0)--(5,0);
- \draw[very thick,green!45!black] (0,1)--(0,3);
- \foreach \x in {1,5}{
-  \draw[blue!70!black] (\x,-.07)--(\x,.07);
-  \draw[dashed,black!35] (\x,.1)--(\x,1);
+\begin{tikzpicture}[
+ x={(.9cm,0cm)},y={(-.5cm,.35cm)},z={(0cm,.8cm)},
+ font=\small]
+ % Oblique projection of Q=[2,6] x [1,3] x [1,4].
+ \coordinate (A) at (2,1,1);
+ \coordinate (B) at (6,1,1);
+ \coordinate (C) at (6,3,1);
+ \coordinate (D) at (2,3,1);
+ \coordinate (At) at (2,1,4);
+ \coordinate (Bt) at (6,1,4);
+ \coordinate (Ct) at (6,3,4);
+ \coordinate (Dt) at (2,3,4);
+ % The component intervals are marked on the three coordinate axes.
+ \draw[->,black!50] (0,0,0)--(7.1,0,0) node[right] {$x_1$};
+ \draw[->,black!50] (0,0,0)--(0,4.6,0) node[above left] {$x_2$};
+ \draw[->,black!50] (0,0,0)--(0,0,4.5) node[above left] {$x_3$};
+ \draw[very thick,blue!70!black] (2,0,0)--(6,0,0)
+  node[midway,below=13pt] {$[a_1,b_1]$};
+ \draw[very thick,orange!80!black] (0,1,0)--(0,3,0)
+  node[midway,above,sloped] {$[a_2,b_2]$};
+ \draw[very thick,green!45!black] (0,0,1)--(0,0,4)
+  node[midway,left=5pt] {$[a_3,b_3]$};
+ \foreach \x/\lab in {2/a_1=2,6/b_1=6}{
+  \fill[blue!70!black] (\x,0,0) circle (1.4pt);
+  \node[below=2pt] at (\x,0,0) {$\lab$};
  }
- \foreach \y in {1,3}{
-  \draw[green!45!black] (-.07,\y)--(.07,\y);
-  \draw[dashed,black!35] (.1,\y)--(1,\y);
+ \foreach \y/\lab in {1/1,3/3}{
+  \fill[orange!80!black] (0,\y,0) circle (1.4pt);
+  \node[below left=1pt] at (0,\y,0) {$\lab$};
  }
- \draw[thick,blue!70!black] (1,1) rectangle (5,3);
- \node[below] at (1,-.08) {$a_1=1$};
- \node[below] at (5,-.08) {$b_1=5$};
- \node[left] at (-.08,1) {$a_2=1$};
- \node[left] at (-.08,3) {$b_2=3$};
- \node[below,blue!70!black] at (3,-.55) {$[a_1,b_1]$};
- \node[rotate=90,green!45!black] at (-1.15,2) {$[a_2,b_2]$};
- \draw[<->,blue!70!black] (1,3.45)--(5,3.45)
-  node[midway,above] {$b_1-a_1=4$};
- \draw[<->,green!45!black] (5.45,1)--(5.45,3)
-  node[midway,right] {$b_2-a_2=2$};
- \node at (3,2.35) {$Q=[1,5]\times[1,3]$};
- \node at (3,1.7) {$v(Q)=4\cdot2=8$};
- \node at (3,4.2) {$\operatorname{width}(Q)=\max\{4,2\}=4$};
+ \foreach \z in {1,4}{
+  \fill[green!45!black] (0,0,\z) circle (1.4pt);
+ }
+ \node[right=2pt] at (0,0,1) {$a_3=1$};
+ \node[left=2pt] at (0,0,4) {$b_3=4$};
+ % Three visible faces; dashed edges meet at the hidden corner C.
+ \fill[blue!7] (A)--(B)--(Bt)--(At)--cycle;
+ \fill[orange!10] (A)--(D)--(Dt)--(At)--cycle;
+ \fill[blue!13] (At)--(Bt)--(Ct)--(Dt)--cycle;
+ \draw[dashed,black!30] (B)--(C)--(D) (C)--(Ct);
+ \draw[thick,blue!70!black] (A)--(B) (At)--(Bt) (Dt)--(Ct);
+ \draw[thick,orange!80!black] (A)--(D) (At)--(Dt) (Bt)--(Ct);
+ \draw[thick,green!45!black] (A)--(At) (B)--(Bt) (D)--(Dt);
+ % Dimension arrows sit outside the faces.
+ \draw[<->,blue!70!black] (2,1,.55)--(6,1,.55)
+  node[midway,below] {$b_1-a_1=4$};
+ \draw[<->,orange!80!black] (1,1,4.2)--(1,3,4.2)
+  node[midway,above=15pt] {$b_2-a_2=2$};
+ \draw[<->,green!45!black] (6.6,1,1)--(6.6,1,4)
+  node[midway,right] {$b_3-a_3=3$};
+ \node at (4,1,2.9) {$Q$};
+ \node[fill=blue!7,inner sep=2pt] at (4,1,2.1)
+  {$v(Q)=4\cdot2\cdot3=24$};
 \end{tikzpicture}
 
-{\small The component intervals lie on the coordinate axes.
-Width is the longest side length; volume is the shaded area.}
+{\small $Q=[2,6]\times[1,3]\times[1,4]$,
+\quad $\operatorname{width}(Q)=\max\{4,2,3\}=4$.}
+
+{\small The colored intervals on the axes are the component intervals.
+Matching colors identify parallel sides; volume measures the whole box.}
 \end{center}
 
 \begin{remark}
