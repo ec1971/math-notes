@@ -128,3 +128,43 @@ so
 The extreme value theorem does not apply because $\mathbb R$
 is not compact.
 \end{eg}
+
+\paragraph*{Local approximation by Taylor expansion.}
+How can we choose a useful step without solving the original
+optimization problem outright? The key is to replace the loss
+locally by a simpler approximation. At the current iterate
+$\mathbf w$, consider a small displacement $\mathbf s$ and
+the nearby point $\mathbf w+\mathbf s$.
+For a differentiable loss, its first-order Taylor approximation is
+\[
+ \ell(\mathbf w+\mathbf s)
+ \approx \ell(\mathbf w)+\nabla\ell(\mathbf w)^\top\mathbf s.
+\]
+This is affine in $\mathbf s$: near $\mathbf w$, we model
+the loss by a linear change plus its current value.
+If the loss is twice differentiable, the second-order
+approximation also captures local curvature:
+\[
+ \ell(\mathbf w+\mathbf s)
+ \approx \ell(\mathbf w)+\nabla\ell(\mathbf w)^\top\mathbf s
+ +\frac12\mathbf s^\top\nabla^2\ell(\mathbf w)\mathbf s.
+\]
+Here $\nabla\ell(\mathbf w)$ is the gradient and
+$\nabla^2\ell(\mathbf w)$ is the Hessian.
+These are approximations near $\mathbf w$, not claims that
+the loss itself is linear or quadratic. The approximation
+error becomes small relative to the retained order as
+$\|\mathbf s\|_2\to0$ (under the corresponding smoothness
+assumptions). We will use these simpler local models to
+motivate how optimization methods choose their steps.
+
+\paragraph*{A generic iterative scheme.}
+Starting from $\mathbf w^{(0)}$, repeatedly choose a step
+$\mathbf s^{(t)}$ and update
+\[
+ \mathbf w^{(t+1)}=\mathbf w^{(t)}+\mathbf s^{(t)}.
+\]
+One possible stopping test is
+$\|\mathbf w^{(t+1)}-\mathbf w^{(t)}\|_2<\varepsilon$.
+A small step by itself does not guarantee that we are
+near a minimizer; this is only a practical stopping criterion.
