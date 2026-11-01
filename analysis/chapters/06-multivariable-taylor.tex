@@ -9,52 +9,8 @@ the second-order formula by restricting the function to a line
 and applying the one-variable theorem. The Hessian supplies the
 quadratic term; its continuity controls the remainder.
 
-\subsection{Restricting to a Line}
+\subsection{From the Hessian to the Second Derivative Along a Line}
 \label{ana:subsec:taylor-line-restriction}
-
-Our goal is to approximate $f(a+h)$ from derivatives at $a$,
-where $a,h\in\mathbb R^d$ and $h$ is small. Why can we
-use a one-variable Taylor theorem? We do not replace $f$
-by a one-variable function on its whole domain. Instead,
-for each fixed displacement $h$, we examine the
-\emph{restriction of $f$ to the line segment} joining $a$
-to $a+h$:
-\[
- \gamma(t)=a+th,\qquad
- \phi(t)=f(\gamma(t))=f(a+th),\qquad 0\le t\le1.
-\]
-Provided this segment lies in the domain of $f$,
-$\phi:[0,1]\to\mathbb R$ is an ordinary one-variable
-function. Crucially,
-\[
- \phi(0)=f(a),\qquad \phi(1)=f(a+h).
-\]
-Thus an identity for $\phi(1)$ in terms of its derivatives
-at $0$ is \emph{also} an identity for the change in $f$
-between our chosen endpoints. No information along other
-paths is needed to compare these two values. Because
-$h$ is arbitrary, repeating the argument for every
-sufficiently small $h$ gives a multivariable formula.
-We will separately verify that the error is controlled
-as $h\to0$, regardless of its direction.
-
-The familiar one-variable second-order expansion suggests
-\[
- \phi(1)\approx \phi(0)+\phi'(0)+\tfrac12\phi''(0).
-\]
-Our next task is to express these derivatives in terms of
-the derivatives of $f$.
-
-\subsection{Derivatives Along the Line and the Hessian}
-
-By the chain rule, with $a$ and $h$ held fixed,
-\[
- \phi'(t)=Df(a+th)h=\nabla f(a+th)^\top h.
-\]
-So $\phi'(0)=\nabla f(a)^\top h$ gives the linear
-term. To find the second-order term we differentiate
-$\phi'$ once more. This requires the derivative of the
-gradient, which motivates the following definition.
 
 \begin{defi}[Hessian]
 For a $C^2$ function $f:U\subseteq\mathbb R^d\to\mathbb R$
@@ -64,58 +20,70 @@ on an open set $U$, the \emph{Hessian} is the matrix
  =\left(\frac{\partial^2 f}{\partial x_j\partial x_k}(x)
    \right)_{j,k=1}^d.
 \]
-Here $D(\nabla f)$ means the ordinary derivative of the
-vector-valued gradient map $\nabla f:\mathbb R^d\to\mathbb R^d$.
-In the matrix notation, $j$ denotes the row and $k$ the column;
-both range independently from $1$ to $d$.
 \end{defi}
 
+As usual for matrix indexing, $j$ specifies the row and $k$
+the column; each ranges independently from $1$ to $d$.
+Thus $H_f$ is a $d\times d$ matrix.
+
 \begin{remark}[Notation]
-We write $H_f$ for the Hessian matrix. In optimization,
-$\nabla^2f$ often denotes this matrix; in vector calculus
+We use $H_f$ for the Hessian matrix. In optimization,
+$\nabla^2 f$ sometimes denotes this matrix; in vector calculus
 it often denotes the scalar Laplacian
 $\Delta f=\operatorname{tr}(H_f)$.
 \end{remark}
 
-By the chain rule applied to the gradient,
+The Hessian enters Taylor's theorem because it measures the
+second derivative of $f$ along a line. Fix $a\in U$ and a
+displacement $h\in\mathbb R^d$. Keeping $a$ and $h$ fixed,
+introduce the one-variable function
+\[
+ \phi(t)=f(a+th),\qquad 0\le t\le1,
+\]
+for $h$ small enough that the segment lies in $U$.
+By the chain rule,
+\[
+ \phi'(t)=\nabla f(a+th)^\top h.
+\]
+To differentiate once more, note that $h$ is constant with
+respect to $t$. The gradient is itself a vector-valued
+function, and another application of the chain rule gives
 \[
  \frac{d}{dt}\nabla f(a+th)=H_f(a+th)h.
 \]
-Since $h$ is constant with respect to $t$,
-and the $C^2$ Hessian is symmetric,
+Consequently, using symmetry of the Hessian,
 \[
  \phi''(t)=(H_f(a+th)h)^\top h
           =h^\top H_f(a+th)h.
 \]
-Each copy of $h$ arises from a chain-rule application.
-We have therefore discovered the second-order term
-$\phi''(0)=h^\top H_f(a)h$.
+The two copies of $h$ arise from applying the chain rule
+twice, not from differentiating $h$.
 
-\begin{remark}[Why a quadratic form appears]
-For a fixed matrix $A\in\mathbb R^{d\times d}$, an
-expression $h^\top Ah$ is called a \emph{quadratic form}.
-It is a scalar: the matrix dimensions are
+\begin{remark}[Quadratic forms]
+For a fixed matrix $A\in\mathbb R^{d\times d}$, an expression
+$q(h)=h^\top Ah$ is called a \emph{quadratic form} in $h$.
+It is scalar-valued: its matrix dimensions are
 \[
  \underbrace{h^\top}_{1\times d}
  \underbrace{A}_{d\times d}
  \underbrace{h}_{d\times1}.
 \]
-For example, if $d=2$ and
-$h=\begin{pmatrix}u\\v\end{pmatrix}$,
-$A=\begin{pmatrix}p&q\\q&r\end{pmatrix}$, then
+For example, if $d=2$,
 \[
- h^\top Ah=pu^2+2quv+rv^2.
+ h=\begin{pmatrix}u\\v\end{pmatrix},
+ \qquad A=\begin{pmatrix}a&b\\b&c\end{pmatrix},
+ \qquad
+ h^\top Ah=au^2+2buv+cv^2.
 \]
-Thus the expression produced by $\phi''(0)$ is
-quadratic in the displacement $h$. In coordinates,
+Thus it is a degree-two polynomial in the components of $h$.
+In our application $A=H_f(a)$, so
 \[
  h^\top H_f(a)h
  =\sum_{j=1}^d\sum_{k=1}^d
- \frac{\partial^2f}{\partial x_j\partial x_k}(a)h_jh_k.
+ \frac{\partial^2 f}{\partial x_j\partial x_k}(a)h_jh_k.
 \]
-We introduce this terminology \emph{after} deriving
-the term: its role is to package the second-order
-change along the line.
+This notation packages all the second partial derivatives
+and mixed terms into one expression.
 \end{remark}
 
 \subsection{Taylor's Theorem and the Remainder}
