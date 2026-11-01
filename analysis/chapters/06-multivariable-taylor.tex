@@ -1,0 +1,160 @@
+% !TeX root = ../main.tex
+\section{Multivariable Taylor's Theorem}
+\label{ana:sec:multivariable-taylor}
+
+Taylor's theorem describes a differentiable function near a point
+by a polynomial determined by its derivatives. The multivariable
+formula is easiest to discover by restricting the function to a
+line and applying the ordinary one-variable theorem.
+
+\subsection{Reduction to One Variable}
+
+Let $U\subseteq\mathbb R^d$ be open, let
+$f:U\to\mathbb R$, and fix $a\in U$. For a sufficiently
+small displacement $h\in\mathbb R^d$, the segment from $a$
+to $a+h$ lies in $U$. Define
+\[
+ \phi(t)=f(a+th),\qquad 0\le t\le1.
+\]
+Thus $\phi(0)=f(a)$ and $\phi(1)=f(a+h)$:
+we have reduced a problem in $d$ variables to a
+one-variable function.
+
+Suppose $f$ is $C^2$ near $a$. The chain rule gives
+\[
+ \phi'(t)=Df(a+th)h=\nabla f(a+th)^\top h.
+\]
+Differentiating again, with $h$ held fixed,
+\[
+ \phi''(t)
+ =h^\top D(\nabla f)(a+th)h
+ =h^\top H_f(a+th)h,
+\]
+where $H_f=\nabla^2 f$ denotes the Hessian matrix of
+second partial derivatives. To see the dimensions, the
+quadratic term is the product
+\[
+ \underbrace{h^\top}_{1\times d}
+ \underbrace{H_f(a)}_{d\times d}
+ \underbrace{h}_{d\times1},
+\]
+which is a scalar. Equivalently,
+\[
+ h^\top H_f(a)h
+ =\sum_{j=1}^d\sum_{k=1}^d
+   \frac{\partial^2 f}{\partial x_j\partial x_k}(a)
+   h_jh_k.
+\]
+
+\subsection{Statement and Remainder}
+
+\begin{thm}[Second-order Taylor expansion]
+Let $U\subseteq\mathbb R^d$ be open, let
+$a\in U$, and suppose $f:U\to\mathbb R$ is $C^2$
+on a neighborhood of $a$. Then, as $h\to0$,
+\[
+ \boxed{
+ f(a+h)=f(a)+\nabla f(a)^\top h
+ +\frac12h^\top H_f(a)h+r(h),
+ \qquad r(h)=o(\|h\|_2^2).}
+\]
+In particular, the first-order approximation is
+\[
+ f(a+h)=f(a)+\nabla f(a)^\top h+o(\|h\|_2).
+\]
+\end{thm}
+
+\begin{proof}
+Apply the one-variable Taylor formula with integral
+remainder to $\phi(t)=f(a+th)$:
+\[
+ \phi(1)=\phi(0)+\phi'(0)
+       +\int_0^1(1-t)\phi''(t)\,dt.
+\]
+Substitute the chain-rule expressions:
+\[
+ f(a+h)=f(a)+\nabla f(a)^\top h
+ +\int_0^1(1-t)h^\top H_f(a+th)h\,dt.
+\]
+Since $\int_0^1(1-t)\,dt=\frac12$, adding and
+subtracting the Hessian at $a$ gives
+\[
+\begin{aligned}
+ f(a+h)&=f(a)+\nabla f(a)^\top h
+ +\frac12h^\top H_f(a)h+r(h),\\
+ r(h)&=\int_0^1(1-t)
+  h^\top\bigl(H_f(a+th)-H_f(a)\bigr)h\,dt.
+\end{aligned}
+\]
+To estimate the error, use the operator norm of a matrix:
+$|h^\top Ah|\le\|A\|_{\mathrm{op}}\|h\|_2^2$.
+Consequently,
+\[
+ \frac{|r(h)|}{\|h\|_2^2}
+ \le\frac12\sup_{0\le t\le1}
+ \|H_f(a+th)-H_f(a)\|_{\mathrm{op}}.
+\]
+For $0\le t\le1$ we have
+$\|a+th-a\|_2\le\|h\|_2$. Continuity of $H_f$
+at $a$ therefore makes the supremum tend to zero
+as $h\to0$, proving $r(h)=o(\|h\|_2^2)$.
+The first-order formula follows by absorbing the
+quadratic term into $o(\|h\|_2)$.
+\end{proof}
+
+\begin{remark}[Why controlling the remainder matters]
+For each \emph{fixed} direction $h$, the one-variable
+Taylor formula describes the restriction $t\mapsto f(a+th)$.
+But in the multivariable statement the direction itself
+varies as $h\to0$. The supremum bound above controls
+all sufficiently small directions at once and justifies
+the multivariable little-$o$ remainder.
+The first-order formula needs only differentiability
+at $a$; the displayed second-order proof assumes $C^2$
+regularity near $a$.
+\end{remark}
+
+\subsection{Example: A Quadratic Function}
+
+Let
+\[
+ f(x,y)=x^2+2xy+3y^2,\qquad
+ a=\begin{pmatrix}a_1\\a_2\end{pmatrix},
+ \quad h=\begin{pmatrix}u\\v\end{pmatrix}.
+\]
+Its gradient and Hessian are
+\[
+ \nabla f(x,y)=
+ \begin{pmatrix}2x+2y\\2x+6y\end{pmatrix},
+ \qquad
+ H_f(x,y)=
+ \begin{pmatrix}2&2\\2&6\end{pmatrix}.
+\]
+Direct expansion gives
+\[
+\begin{aligned}
+ f(a_1+u,a_2+v)
+ &=\underbrace{a_1^2+2a_1a_2+3a_2^2}_{f(a)}\\
+ &\quad+\underbrace{(2a_1+2a_2)u
+           +(2a_1+6a_2)v}_{\nabla f(a)^\top h}\\
+ &\quad+\underbrace{u^2+2uv+3v^2}
+           _{\frac12h^\top H_f(a)h}.
+\end{aligned}
+\]
+Indeed,
+\[
+ \frac12
+ \begin{pmatrix}u&v\end{pmatrix}
+ \begin{pmatrix}2&2\\2&6\end{pmatrix}
+ \begin{pmatrix}u\\v\end{pmatrix}
+ =u^2+2uv+3v^2.
+\]
+Here the second-order expansion is \emph{exact},
+because $f$ is already a quadratic polynomial.
+For a general $C^2$ function, the same expression
+approximates $f(a+h)$ with an error negligible
+relative to $\|h\|_2^2$ as $h\to0$.
+
+The first-order term describes the tangent affine
+approximation, while the Hessian term records how
+the function bends away from that tangent approximation.
