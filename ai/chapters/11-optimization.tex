@@ -170,3 +170,83 @@ One possible stopping test is
 $\|\mathbf w^{(t+1)}-\mathbf w^{(t)}\|_2<\varepsilon$.
 A small step by itself does not guarantee that we are
 near a minimizer; this is only a practical stopping criterion.
+
+
+\subsection{Gradient Descent: First-Order Approximation}
+
+Write $\mathbf g=\nabla\ell(\mathbf w)$. Gradient descent
+chooses the step $\mathbf s=-\alpha\mathbf g$ for a
+learning rate $\alpha>0$, giving
+\[
+ \mathbf w^{(t+1)}
+ =\mathbf w^{(t)}-\alpha_t\nabla\ell(\mathbf w^{(t)}).
+\]
+The first-order Taylor model predicts
+\[
+ \ell(\mathbf w-\alpha\mathbf g)
+ \approx\ell(\mathbf w)-\alpha\mathbf g^\top\mathbf g
+ =\ell(\mathbf w)-\alpha\|\mathbf g\|_2^2.
+\]
+Thus the negative gradient is a descent direction whenever
+$\mathbf g\ne0$: differentiability guarantees an actual
+decrease for sufficiently small positive $\alpha$.
+The displayed approximation alone is not an exact inequality.
+
+\paragraph*{Choosing the learning rate.}
+A step size that is too large can overshoot the minimum
+and cause oscillation or divergence; a very small step can
+make progress slow. One possible decreasing schedule is
+$\alpha_t=t_0/t$ for $t\ge1$ and $t_0>0$.
+The fact that $\alpha_t\to0$ does not, on its own,
+guarantee convergence: additional assumptions are needed.
+
+\subsection{AdaGrad: Coordinatewise Step Sizes}
+
+AdaGrad adapts the effective learning rate separately
+for each coordinate. With $\mathbf z^{(0)}=\mathbf0$ and
+$\mathbf w^{(0)}$ given, at iteration $t\ge0$ compute
+\[
+ \mathbf g^{(t)}=\nabla\ell(\mathbf w^{(t)}),\qquad
+ z_j^{(t+1)}=z_j^{(t)}+(g_j^{(t)})^2,
+\]
+then update each coordinate by
+\[
+ w_j^{(t+1)}
+ =w_j^{(t)}
+ -\alpha\,\frac{g_j^{(t)}}{\sqrt{z_j^{(t+1)}+\varepsilon}},
+ \qquad \varepsilon>0.
+\]
+Coordinates with large accumulated squared gradients get
+smaller effective steps. This is useful when features
+have different scales or occur with different frequencies,
+such as common versus rare words. A practical stopping
+criterion is
+$\|\mathbf w^{(t+1)}-\mathbf w^{(t)}\|_2<\delta$;
+it is not by itself proof of convergence to an optimum.
+
+\subsection{Newton's Method: Second-Order Approximation}
+
+Newton's method uses the Hessian as well as the gradient.
+At the current point $\mathbf w$, let
+$\mathbf g=\nabla\ell(\mathbf w)$ and $H=H_\ell(\mathbf w)$.
+The second-order Taylor model is
+\[
+ q(\mathbf s)
+ =\ell(\mathbf w)+\mathbf g^\top\mathbf s
+  +\frac12\mathbf s^\top H\mathbf s.
+\]
+For a $C^2$ convex loss the Hessian is symmetric and
+positive semidefinite:
+$\mathbf v^\top H\mathbf v\ge0$ for every $\mathbf v$.
+Thus $q$ is convex in $\mathbf s$. When $H$ is
+positive definite, $q$ has the unique minimizing step
+\[
+ \mathbf s_{\mathrm N}=-H^{-1}\mathbf g,
+ \qquad
+ \mathbf w_{\mathrm{new}}=\mathbf w+\mathbf s_{\mathrm N}.
+\]
+In practice, one solves $H\mathbf s=-\mathbf g$
+rather than explicitly computing $H^{-1}$.
+If the Hessian is singular, the inverse formula does
+not apply without further modifications; damped updates
+may also be used to control step size.
