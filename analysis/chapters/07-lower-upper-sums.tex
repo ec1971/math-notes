@@ -1,4 +1,3 @@
-
 \subsection{Lower and Upper Sums}
 \label{ana:subsec:lower-upper-sums}
 Let $f:Q\to\mathbb R$ be bounded and $P$ a partition of $Q$.
@@ -34,7 +33,7 @@ ensures that all summands are finite. As $m_R\le M_R$
 and $v(R)\ge0$, we have $L(f,P)\le U(f,P)$.
 
 
-\begin{lemma}[Monotonicity under refinement]
+\begin{lemma}[10.1: Monotonicity under refinement]
 \label{ana:lem:refinement-sums}
 Let $Q$ be a rectangle, $f:Q\to\mathbb R$ bounded,
 and $P'$ a refinement of a partition $P$. Then
@@ -68,7 +67,7 @@ Summing over the affected subrectangles and repeating for the remaining added po
 \end{proof}
 
 
-\begin{lemma}[Comparing sums from arbitrary partitions]
+\begin{lemma}[10.2: Comparing sums from arbitrary partitions]
 \label{ana:lem:lower-below-any-upper}
 Let $Q$ be a rectangle and $f:Q\to\mathbb R$ bounded.
 For any two partitions $P$ and $P'$ of $Q$,
@@ -96,6 +95,7 @@ Applying these facts in order gives
 \end{proof}
 
 
+\paragraph*{Defining the integral.}
 \begin{defi}[Lower and upper integrals]
 Let $Q$ be a rectangle and $f:Q\to\mathbb R$ a bounded function. Define the
 \emph{lower integral} and \emph{upper integral} by
@@ -119,7 +119,7 @@ This common value is a single real number, called the \emph{integral of $f$ over
 \end{defi}
 
 
-\begin{thm}[Riemann condition]
+\begin{thm}[10.3: Riemann condition]
 \label{ana:thm:riemann-condition}
 Let $Q$ be a rectangle and $f:Q\to\mathbb R$ bounded. Then
 \[
@@ -186,6 +186,93 @@ for $\varepsilon_0$, proving the contrapositive.
 \end{proof}
 
 
+\paragraph*{Constant functions and rectangle volume.}
+The Riemann condition immediately handles constant functions.
+It also identifies volume with the integral of $1$, giving
+additivity over the subrectangles of any partition.
+
+\begin{thm}[10.4: Integrating a constant function]
+\label{ana:thm:constant-integral}
+Every constant function $f(x)=c$ on a rectangle $Q$ is integrable.
+For every partition $P$ of $Q$,
+\[
+ \int_Q c=c\,v(Q)=c\sum_R v(R),
+\]
+where $R$ ranges over the subrectangles determined by $P$.
+\end{thm}
+\begin{proof}
+If $v(Q)=0$, every subrectangle has volume zero, so all sums
+vanish and the result follows. Otherwise, on each subrectangle
+$m_R=M_R=c$, hence
+\[
+ L(c,P)=c\sum_R v(R)=U(c,P).
+\]
+The Riemann condition gives integrability. Since the integral
+lies between these equal sums, it equals $c\sum_R v(R)$
+for every $P$. For the trivial partition, whose only
+subrectangle is $Q$, this is $c\,v(Q)$.
+\end{proof}
+
+Taking $c=1$ gives $v(Q)=\sum_R v(R)$. On a common grid,
+this additivity also lets us compare a rectangle with a finite cover.
+
+\begin{cor}[10.5: Finite subadditivity of rectangle volume]
+\label{ana:cor:rectangle-cover-volume}
+Let $Q$ be a rectangle in $\mathbb R^n$, and suppose
+rectangles $Q_1,\ldots,Q_k$ cover $Q$. Then
+\[
+\boxed{v(Q)\le\sum_{i=1}^k v(Q_i).}
+\]
+\end{cor}
+
+\begin{proof}
+Take a larger rectangle $Q'$ containing all the $Q_i$ and $Q$,
+and partition it along every component-interval endpoint.
+This common grid expresses each rectangle as a union of
+subrectangles. By Theorem~10.4 with $c=1$, their volumes
+sum to the volume of that rectangle.
+
+\begin{center}
+\begin{tikzpicture}[x=.78cm,y=.78cm,font=\small]
+ % Endpoint coordinates reproduce the arrangement in Munkres, Figure 10.4.
+ % Q is covered by the three overlapping rectangles Q_1,Q_2,Q_3.
+ \fill[blue!7] (2.7,2.5) rectangle (5.4,3.9);
+ \foreach \x in {1.8,2.7,3.3,3.9,4.2,5.4,6,6.9}{
+  \draw[dashed,black!45] (\x,0)--(\x,6);
+ }
+ \foreach \y in {1.2,1.8,2.5,3,3.4,3.9,4.5,5.4}{
+  \draw[dashed,black!45] (0,\y)--(9,\y);
+ }
+ \draw[thick] (0,0) rectangle (9,6);
+ \draw[thick] (3.3,3) rectangle (6,5.4);
+ \draw[thick] (3.9,1.8) rectangle (6.9,3.4);
+ \draw[thick] (1.8,1.2) rectangle (4.2,4.5);
+ \draw[very thick,blue!70!black] (2.7,2.5) rectangle (5.4,3.9);
+ % Place the callouts in the spare strip on the right or below the rectangles.
+ \draw (6,4.95)--(7.45,5.05)
+  node[right,fill=white,inner sep=2pt] {$Q_1$};
+ \draw[blue!70!black] (5.4,3.7)--(7.45,4.15)
+  node[right,fill=white,inner sep=2pt] {$Q$};
+ \draw (6.9,2.1)--(7.45,2.15)
+  node[right,fill=white,inner sep=2pt] {$Q_2$};
+ \draw (3,1.2) to[out=-70,in=180] (4.45,.65)
+  node[right,fill=white,inner sep=2pt] {$Q_3$};
+ \node[below right] at (9,0) {$Q'$};
+\end{tikzpicture}
+
+{\small The endpoints determine a common grid in $Q'$.
+Every cell of the shaded rectangle $Q$ belongs to at least one covering
+rectangle. Adapted from Munkres, Figure~10.4.}
+\end{center}
+
+Every grid cell contained in $Q$ lies in at least one $Q_i$.
+Thus the sum for $Q$ counts each of its cells once, whereas
+the sum for the covering rectangles counts each at least once
+(and overlapping cells possibly more than once). Since
+volumes are nonnegative, the claimed inequality follows.
+\end{proof}
+
+\paragraph*{Monotonicity and continuous integrands.}
 \begin{prop}[Monotonicity of integrals]
 \label{ana:prop:integral-monotonicity}
 Let $Q\subseteq\mathbb R^n$ be a rectangle and let
@@ -230,60 +317,6 @@ U(f,P)-L(f,P)
 =\varepsilon,
 }
 \]
-where $\sum_Rv(R)=v(Q)$. The Riemann condition applies.
-\end{proof}
-
-\begin{cor}[Finite subadditivity of rectangle volume]
-\label{ana:cor:rectangle-cover-volume}
-Let $Q$ be a rectangle in $\mathbb R^n$, and suppose
-rectangles $Q_1,\ldots,Q_k$ cover $Q$. Then
-\[
-\boxed{v(Q)\le\sum_{i=1}^k v(Q_i).}
-\]
-\end{cor}
-
-\begin{proof}
-Take a larger rectangle $Q'$ containing all the $Q_i$ and $Q$,
-and partition it along every component-interval endpoint.
-This common grid expresses each rectangle as a union of
-subrectangles, whose volumes add to its volume.
-
-\begin{center}
-\begin{tikzpicture}[x=.78cm,y=.78cm,font=\small]
- % Endpoint coordinates reproduce the arrangement in Munkres, Figure 10.4.
- % Q is covered by the three overlapping rectangles Q_1,Q_2,Q_3.
- \fill[blue!7] (2.7,2.5) rectangle (5.4,3.9);
- \foreach \x in {1.8,2.7,3.3,3.9,4.2,5.4,6,6.9}{
-  \draw[dashed,black!45] (\x,0)--(\x,6);
- }
- \foreach \y in {1.2,1.8,2.5,3,3.4,3.9,4.5,5.4}{
-  \draw[dashed,black!45] (0,\y)--(9,\y);
- }
- \draw[thick] (0,0) rectangle (9,6);
- \draw[thick] (3.3,3) rectangle (6,5.4);
- \draw[thick] (3.9,1.8) rectangle (6.9,3.4);
- \draw[thick] (1.8,1.2) rectangle (4.2,4.5);
- \draw[very thick,blue!70!black] (2.7,2.5) rectangle (5.4,3.9);
- % Place the callouts in the spare strip on the right or below the rectangles.
- \draw (6,4.95)--(7.45,5.05)
-  node[right,fill=white,inner sep=2pt] {$Q_1$};
- \draw[blue!70!black] (5.4,3.7)--(7.45,4.15)
-  node[right,fill=white,inner sep=2pt] {$Q$};
- \draw (6.9,2.1)--(7.45,2.15)
-  node[right,fill=white,inner sep=2pt] {$Q_2$};
- \draw (3,1.2) to[out=-70,in=180] (4.45,.65)
-  node[right,fill=white,inner sep=2pt] {$Q_3$};
- \node[below right] at (9,0) {$Q'$};
-\end{tikzpicture}
-
-{\small The endpoints determine a common grid in $Q'$.
-Every cell of the shaded rectangle $Q$ belongs to at least one covering
-rectangle. Adapted from Munkres, Figure~10.4.}
-\end{center}
-
-Every grid cell contained in $Q$ lies in at least one $Q_i$.
-Thus the sum for $Q$ counts each of its cells once, whereas
-the sum for the covering rectangles counts each at least once
-(and overlapping cells possibly more than once). Since
-volumes are nonnegative, the claimed inequality follows.
+where $\sum_Rv(R)=v(Q)$ by Theorem~10.4 with $c=1$.
+The Riemann condition applies.
 \end{proof}
