@@ -209,6 +209,45 @@ $\mathbf w^{(0)}$ given, at iteration $t\ge0$ compute
  \mathbf g^{(t)}=\nabla\ell(\mathbf w^{(t)}),\qquad
  z_j^{(t+1)}=z_j^{(t)}+(g_j^{(t)})^2,
 \]
+The accumulator is defined \emph{recursively}: each new value
+uses the previous one. Repeated substitution makes its meaning
+explicit. For a fixed coordinate $j$, starting from $z_j^{(0)}=0$,
+\[
+\begin{aligned}
+ z_j^{(1)}
+ &=z_j^{(0)}+(g_j^{(0)})^2=(g_j^{(0)})^2,\\
+ z_j^{(2)}
+ &=z_j^{(1)}+(g_j^{(1)})^2
+   =(g_j^{(0)})^2+(g_j^{(1)})^2,\\
+ z_j^{(3)}
+ &=z_j^{(2)}+(g_j^{(2)})^2
+   =(g_j^{(0)})^2+(g_j^{(1)})^2+(g_j^{(2)})^2.
+\end{aligned}
+\]
+Thus, in general,
+\[
+ z_j^{(t+1)}=\sum_{k=0}^{t}(g_j^{(k)})^2.
+\]
+Here $j$ always denotes the same parameter coordinate,
+while $k$ indexes the successive iterations.
+
+\begin{eg}[Accumulating gradients for one coordinate]
+Suppose the successive gradients for coordinate $j$
+are $g_j^{(0)}=2$, $g_j^{(1)}=-3$, and $g_j^{(2)}=1$.
+Then
+\[
+\begin{aligned}
+ z_j^{(1)}&=0+2^2=4,\\
+ z_j^{(2)}&=4+(-3)^2=13,\\
+ z_j^{(3)}&=13+1^2=14.
+\end{aligned}
+\]
+Squaring means that the negative gradient contributes
+positively, rather than canceling an earlier gradient.
+The accumulator remembers the \emph{magnitudes} of past
+gradients, not their signs.
+\end{eg}
+
 then update each coordinate by
 \[
  w_j^{(t+1)}
