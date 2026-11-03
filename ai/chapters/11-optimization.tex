@@ -289,3 +289,40 @@ rather than explicitly computing $H^{-1}$.
 If the Hessian is singular, the inverse formula does
 not apply without further modifications; damped updates
 may also be used to control step size.
+
+\paragraph*{Why this step minimizes the model.}
+Differentiating the quadratic model with respect to
+$\mathbf s$ gives
+\[
+ \nabla_{\mathbf s}q(\mathbf s)=\mathbf g+H\mathbf s.
+\]
+Setting this gradient to zero yields
+$H\mathbf s=-\mathbf g$ and hence the Newton step above
+when $H$ is invertible. Positive definiteness makes
+this stationary point the unique minimum.
+
+\paragraph*{Fast locally, potentially unstable globally.}
+The quadratic model is reliable only near the current
+point. A nearly singular Hessian has very small
+eigenvalues, so solving $H\mathbf s=-\mathbf g$
+can produce a very large step, potentially leaving
+the region where the approximation is accurate.
+Newton's method can therefore diverge even on some
+convex objectives, despite its rapid local convergence
+under suitable conditions.
+
+\paragraph*{Practical modifications.}
+The full $d\times d$ Hessian can be expensive to form
+and solve with. A diagonal Hessian approximation
+rescales each coordinate separately and omits
+cross-coordinate curvature; a damped step
+$\mathbf w_{\mathrm{new}}=\mathbf w+\eta\mathbf s_{\mathrm N}$
+with $0<\eta\le1$ can limit overshooting.
+Another strategy is to begin with gradient descent
+and switch to Newton's method closer to a minimum,
+where the local quadratic approximation is more
+trustworthy. The lecture's examples illustrate
+all three outcomes: rapid Newton convergence,
+Newton divergence from an unfavorable initial point,
+and convergence after several gradient steps followed
+by Newton steps.
