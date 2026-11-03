@@ -2,6 +2,8 @@
 
 Prepared for Jingchao Liu · Links checked 3 November 2026
 
+**Detailed comparison:** [Toronto CSC421 versus MIT 6.7960](TORONTO_VS_MIT_DEEP_LEARNING.md), including every homework, prerequisite timing, exposition, implementation demands, and verified archive limitations.
+
 ## Ranked recommendations with the relaxed requirements
 
 **This is now an explicit recommendation order for Jingchao Liu's current goals:** understanding the mathematics, writing coherent notes, and applying the ideas through substantive exercises. Any textbook is acceptable, and exercises may be PDFs, HTML, notebooks, or GitHub repositories. The remaining requirement is public access to both teaching material and actual assignment instructions.
@@ -10,8 +12,8 @@ I weigh exposition and derivation practice first, then the progression of the ex
 
 | Rank | Course | Public notes/slides | Actual public assignments | Why I recommend it / main tradeoff |
 | --- | --- | --- | --- | --- |
-| **1** | [Toronto CSC421/2516, Winter 2019](https://www.cs.toronto.edu/~rgrosse/courses/csc421_2019/) | Prose notes plus slides | [Written HW1](https://www.cs.toronto.edu/~rgrosse/courses/csc421_2019/homeworks/hw1.pdf), [HW2](https://www.cs.toronto.edu/~rgrosse/courses/csc421_2019/homeworks/hw2.pdf), and programming handouts | Best fit for building your mathematical notes: explanations, derivations, and separate written practice. Older coverage. |
-| **2** | [MIT 6.7960, Fall 2024](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/) | [Lecture PDFs](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/lists/lecture-notes/) | [Five homework PDFs and supporting files](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/lists/homework/) | My first choice for a broad modern course: mathematical questions and implementations. Assumes prior ML. |
+| **1** | [Toronto CSC421/2516, Winter 2019](https://www.cs.toronto.edu/~rgrosse/courses/csc421_2019/) | Prose notes plus slides | [Written HW1](https://www.cs.toronto.edu/~rgrosse/courses/csc421_2019/homeworks/hw1.pdf), [HW2](https://www.cs.toronto.edu/~rgrosse/courses/csc421_2019/homeworks/hw2.pdf), and programming handouts | Best fit for building your mathematical notes: prose, derivations, and short conceptual exercises. Includes attention and a simplified transformer decoder; older software needs adaptation. |
+| **2** | [MIT 6.7960, Fall 2024](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/) | [Lecture PDFs](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/lists/lecture-notes/) | [Five homework PDFs and supporting files](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/lists/homework/) | My first choice for a broad modern course: book chapters, videos, mathematical questions, and implementations. Assumes prior ML; see the detailed comparison for a notebook access gap and archive inconsistency. |
 | **3** | [Stanford CS231n, Spring 2026](https://cs231n.stanford.edu/) | [Prose notes](https://cs231n.github.io/) and [lecture slides](https://cs231n.stanford.edu/schedule.html) | [Three HTML assignments with downloadable notebooks](https://cs231n.stanford.edu/assignments.html) | Strong progression from classifiers to trained networks and modern models. Primarily computer vision and coding. |
 | **4** | [Toronto CSC413, Winter 2024](https://amfarahmand.github.io/NN-Winter2024/) | Lecture slides and tutorials | [Math HW1](https://amfarahmand.github.io/NN-Winter2024/assignments/math_hw1.pdf), [Math HW2](https://amfarahmand.github.io/NN-Winter2024/assignments/math_hw2.pdf), and linked labs | A more recent alternative to rank 1, retaining written derivations alongside programming. The take-home test is private. |
 | **5** | [CMU 11-785, Spring 2020](https://deeplearning.cs.cmu.edu/S20/index.html) | Lecture and recitation slides | [HW1 Part 1](https://deeplearning.cs.cmu.edu/S20/document/homework/Homework_1.pdf) and subsequent handouts | Substantial implementation practice, including constructing network components. Larger workload; historical infrastructure may need adaptation. |
@@ -51,9 +53,9 @@ The main list includes university course offerings with public lecture notes or 
 
 | Course and offering | Textbook connection | Public lecture material | Public homework | Best use |
 | --- | --- | --- | --- | --- |
-| University of Toronto, CSC421/2516, Winter 2019 | Goodfellow is a suggested reference, with specific chapter readings | Prose notes and slides | Five written homework handouts and four programming assignment handouts linked on the course page | Derivations alongside readable mathematical explanations |
+| University of Toronto, CSC421/2516, Winter 2019 | Goodfellow is a suggested reference, with specific chapter readings | Prose notes and slides | Five conceptual/mathematical homework handouts (HW2 includes coding) and four programming assignment handouts linked on the course page | Derivations alongside readable mathematical explanations |
 | University of Toronto, CSC413, Winter 2024 | Goodfellow is suggested; Bishop's PRML is a background reference | Slides and tutorial material | Two mathematical homework PDFs; programming labs also linked | A more recent course including transformers and transfer learning |
-| MIT, 6.7960 Deep Learning, Fall 2024 | Course readings and papers; no Bishop/Goodfellow adoption established | Lecture PDFs and videos | Five homework PDFs | Modern architectures, theory, and applications |
+| MIT, 6.7960 Deep Learning, Fall 2024 | Assigned *Foundations of Computer Vision* chapters and papers; no Bishop/Goodfellow adoption established | Lecture PDFs, videos, and free book chapters | Five homework PDFs; HW4 starter access gap and HW5 year inconsistency described below | Modern architectures, theory, and applications |
 | Carnegie Mellon University, 11-785, Spring 2020 | Goodfellow is listed among course textbooks/resources | Lecture and recitation slides | Public PDFs for the main homework parts | Implementing neural network components from scratch |
 | Princeton University, COS495, Spring 2016 | Uses a January 2016 draft of Goodfellow; some Bishop PRML readings | Lecture slides | Five homework PDFs | A book-connected introduction with short mathematical exercises |
 
@@ -69,7 +71,7 @@ The archive combines prose explanations with separate written and programming wo
 
 Homework 1 asks for a network implementing a specified rule, backpropagation through a network with a skip connection, and reasoning about zero derivatives under ReLU. It is a good first written set after learning multilayer perceptrons and the chain rule. The course expects previous machine learning, multivariable calculus, and linear algebra.
 
-**Limitation:** this is a 2019 syllabus; use a newer course for subsequent developments in transformers and generative models.
+**Limitation:** this is a 2019 syllabus, although PA3 already includes attention and a simplified transformer decoder. Use a newer course for broader contemporary transformer and diffusion coverage. Starter archives are public, but their legacy dependencies need adaptation; they have not been runtime-tested.
 
 ### 2. Toronto — CSC413: Neural Networks and Deep Learning
 
@@ -88,7 +90,7 @@ Math Homework 1 covers gradients, computation graphs, network dimensions, softma
 
 [Course archive](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/) · Fall 2024 · Phillip Isola, Sara Beery, and Jeremy Bernstein
 
-This is the strongest modern alternative in this search when public materials matter more than following a particular book. It covers architectures, approximation and generalization, optimization, representation learning, transformers, and generative models. Its [syllabus](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/pages/syllabus/) expects prior probability/statistics and machine learning. I did not establish that it follows Bishop or Goodfellow.
+This is the strongest modern alternative in this search when public materials matter more than following a particular book. It covers architectures, approximation and generalization, optimization, representation learning, transformers, and generative models. Its [syllabus](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/pages/syllabus/) expects prior probability/statistics and machine learning. Its [required readings](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/pages/readings/) include free *Foundations of Computer Vision* chapters. The original instructor page also recommends Prince’s *Understanding Deep Learning*. It does not appear to follow Bishop or Goodfellow.
 
 - **Lecture collection:** [Lecture PDFs](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/lists/lecture-notes/), including [How to Train a Neural Net, PDF](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/mit6_7960_f24_lec2.pdf).
 - **Exercise collection:** [All five homework PDFs and additional files](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/lists/homework/).
@@ -96,7 +98,7 @@ This is the strongest modern alternative in this search when public materials ma
 
 Homework 1 combines questions about ReLU expressivity and backpropagation with a classification implementation. Attempt the written sections after feedforward networks and backpropagation.
 
-**Archive details:** the homework documents carry the number **6.S898**, while OCW catalogs the course as **6.7960**. Lecture PDFs 22 and 25 are unavailable.
+**Archive details:** HW1 uses **6.S898**, while OCW catalogs the course as **6.7960**. The currently published HW5 has **Fall 2025** internal headings despite belonging to the Fall 2024 collection; its historical provenance is unclear. The HW4 PDF is public, but its linked starter notebook returned HTTP 404 on anonymous download, and the additional ZIP contains LaTeX/figures rather than a notebook. Other inspected homework notebooks downloaded successfully but have not been executed. Lecture PDFs 22 and 25 are unavailable. See the [detailed comparison](TORONTO_VS_MIT_DEEP_LEARNING.md) for the access checks.
 
 ### 4. Carnegie Mellon — 11-785: Introduction to Deep Learning
 
