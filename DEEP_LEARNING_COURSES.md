@@ -4,6 +4,8 @@ Prepared for Jingchao Liu · Links checked 3 November 2026
 
 **Detailed comparison:** [Toronto CSC421 versus MIT 6.7960](TORONTO_VS_MIT_DEEP_LEARNING.md), including every homework, prerequisite timing, exposition, implementation demands, and verified archive limitations.
 
+**Update after inspecting Toronto 2025:** I now recommend [Toronto CSC413/2516, Winter 2025](https://csc413-w25.notion.site/) as your main Toronto offering, retaining the 2019 prose notes that it explicitly assigns. All three homework PDFs and seven linked notebook URLs were accessible anonymously; some legacy code remains. See the [2025 review and exercise timing](TORONTO_2025_REVIEW.md). The ranking below records the earlier survey; its Toronto 2019 entry is superseded by this recommendation.
+
 ## Ranked recommendations with the relaxed requirements
 
 **This is now an explicit recommendation order for Jingchao Liu's current goals:** understanding the mathematics, writing coherent notes, and applying the ideas through substantive exercises. Any textbook is acceptable, and exercises may be PDFs, HTML, notebooks, or GitHub repositories. The remaining requirement is public access to both teaching material and actual assignment instructions.
@@ -33,7 +35,7 @@ Ranks 1 and 4 are alternatives from the same course family, not a suggestion to 
 
 ### My suggested choice
 
-For your current style of studying, I would use **Toronto 2019 as the main exposition and exercise source**, then add **selected CS231n assignments** for implementation. If you want one modern course to organize the whole subject, choose **MIT 2024** instead. Choose **CMU Deep Learning Systems later** if implementing autodiff and understanding frameworks becomes a specific goal.
+After inspecting the newer offering, I would use **Toronto 2025 as the main schedule and exercise source**, retaining **Toronto 2019 for the foundational prose it assigns**. Additional CS231n assignments are optional rather than part of the default workload. If you want one modern course to organize the whole subject, choose **MIT 2024** instead. Choose **CMU Deep Learning Systems later** if implementing autodiff and understanding frameworks becomes a specific goal.
 
 ### Candidates whose access remains incomplete
 

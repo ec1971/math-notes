@@ -2,6 +2,8 @@
 
 Prepared for Jingchao Liu · Materials checked 3 November 2026
 
+**Subsequent update:** the [Toronto 2025 review](TORONTO_2025_REVIEW.md) changes my preferred Toronto offering to **2025**, using its assigned 2019 prose notes as a companion. The comparison below specifically concerns the 2019 archive and MIT; its version recommendation predates that review.
+
 ## Recommendation
 
 **For the way you currently study, I would choose Toronto CSC421/2516 (Winter 2019) first. If you want a single course to take you through a broad modern deep-learning curriculum, I would choose MIT 6.7960 (the Fall 2024 OCW collection).** These are different recommendations because your immediate goal—understanding mechanisms carefully enough to write your own mathematical exposition—is narrower than learning the contemporary field in one course.
