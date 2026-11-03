@@ -1,0 +1,119 @@
+# University deep learning courses with public exercises
+
+Prepared for Jingchao Liu · Links checked 3 November 2026
+
+The main list includes university course offerings with public lecture notes or slides **and actual homework PDFs**, readable without a university login. Submission systems may require enrollment; that does not prevent reading the linked questions. Older offerings are included deliberately when their materials are more accessible. Textbook use is distinguished from a supplementary recommendation.
+
+**My recommendation:** start with Toronto's 2019 notes and written exercises for mathematical understanding, or its 2024 offering for a more recent syllabus. Use MIT for a broader modern course and CMU for substantial implementation practice. These judgments concern the materials and exercise formats, not a claim to have completed the courses.
+
+## Courses meeting both access requirements
+
+| Course and offering | Textbook connection | Public lecture material | Public homework | Best use |
+| --- | --- | --- | --- | --- |
+| University of Toronto, CSC421/2516, Winter 2019 | Goodfellow is a suggested reference, with specific chapter readings | Prose notes and slides | Five written homework handouts and four programming assignment handouts linked on the course page | Derivations alongside readable mathematical explanations |
+| University of Toronto, CSC413, Winter 2024 | Goodfellow is suggested; Bishop's PRML is a background reference | Slides and tutorial material | Two mathematical homework PDFs; programming labs also linked | A more recent course including transformers and transfer learning |
+| MIT, 6.7960 Deep Learning, Fall 2024 | Course readings and papers; no Bishop/Goodfellow adoption established | Lecture PDFs and videos | Five homework PDFs | Modern architectures, theory, and applications |
+| Carnegie Mellon University, 11-785, Spring 2020 | Goodfellow is listed among course textbooks/resources | Lecture and recitation slides | Public PDFs for the main homework parts | Implementing neural network components from scratch |
+| Princeton University, COS495, Spring 2016 | Uses a January 2016 draft of Goodfellow; some Bishop PRML readings | Lecture slides | Five homework PDFs | A book-connected introduction with short mathematical exercises |
+
+### 1. Toronto — CSC421/2516: Neural Networks and Deep Learning
+
+[Course page and complete materials index](https://www.cs.toronto.edu/~rgrosse/courses/csc421_2019/) · Winter 2019 · Roger Grosse and Jimmy Ba
+
+The archive combines prose explanations with separate written and programming work. Its schedule explicitly assigns Goodfellow readings for topics such as optimization and convolutional networks; the book is supplementary rather than required. The [course information handout](https://www.cs.toronto.edu/~rgrosse/courses/csc421_2019/syllabus.pdf) gives prerequisites and assessment details.
+
+- **Lecture sample:** [Backpropagation notes, PDF](https://www.cs.toronto.edu/~rgrosse/courses/csc421_2019/readings/L04%20Backpropagation.pdf).
+- **Written exercises:** [Homework 1, PDF](https://www.cs.toronto.edu/~rgrosse/courses/csc421_2019/homeworks/hw1.pdf) and [Homework 2, PDF](https://www.cs.toronto.edu/~rgrosse/courses/csc421_2019/homeworks/hw2.pdf).
+- **Programming sample:** [Assignment 1, PDF](https://www.cs.toronto.edu/~rgrosse/courses/csc421_2019/assignments/assignment1.pdf).
+
+Homework 1 asks for a network implementing a specified rule, backpropagation through a network with a skip connection, and reasoning about zero derivatives under ReLU. It is a good first written set after learning multilayer perceptrons and the chain rule. The course expects previous machine learning, multivariable calculus, and linear algebra.
+
+**Limitation:** this is a 2019 syllabus; use a newer course for subsequent developments in transformers and generative models.
+
+### 2. Toronto — CSC413: Neural Networks and Deep Learning
+
+[Course page, slides, and assignments](https://amfarahmand.github.io/NN-Winter2024/) · Winter 2024 · Amir-massoud Farahmand, Amanjit Singh Kainth, and Robert Wu
+
+Goodfellow is suggested reading, while Bishop's *Pattern Recognition and Machine Learning* appears among background resources. Topics include feedforward networks, CNNs, sequence models, transformers, transfer learning, and generative models. The schedule lists two mathematical homeworks and eight programming labs.
+
+- **Lecture sample:** [Multilayer networks and backpropagation, PDF](https://amfarahmand.github.io/NN-Winter2024/lectures/lec02.pdf).
+- **Written exercises:** [Math Homework 1, PDF](https://amfarahmand.github.io/NN-Winter2024/assignments/math_hw1.pdf) and [Math Homework 2, PDF](https://amfarahmand.github.io/NN-Winter2024/assignments/math_hw2.pdf).
+
+Math Homework 1 covers gradients, computation graphs, network dimensions, softmax/cross-entropy derivatives, and vanishing gradients. Attempt its first two questions after multivariable differentiation and the chain rule; continue to the network questions after studying backpropagation and classification losses.
+
+**Limitation:** the take-home test is on Quercus. The public mathematical homework PDFs still meet the exercise requirement; the test is not counted as public material.
+
+### 3. MIT — 6.7960: Deep Learning
+
+[Course archive](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/) · Fall 2024 · Phillip Isola, Sara Beery, and Jeremy Bernstein
+
+This is the strongest modern alternative in this search when public materials matter more than following a particular book. It covers architectures, approximation and generalization, optimization, representation learning, transformers, and generative models. Its [syllabus](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/pages/syllabus/) expects prior probability/statistics and machine learning. I did not establish that it follows Bishop or Goodfellow.
+
+- **Lecture collection:** [Lecture PDFs](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/lists/lecture-notes/), including [How to Train a Neural Net, PDF](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/mit6_7960_f24_lec2.pdf).
+- **Exercise collection:** [All five homework PDFs and additional files](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/lists/homework/).
+- **Direct examples:** [Homework 1, PDF](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/mit6_7960_f24_hw1.pdf) and [Homework 2, PDF](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/mit6_7960_f24_hw2.pdf).
+
+Homework 1 combines questions about ReLU expressivity and backpropagation with a classification implementation. Attempt the written sections after feedforward networks and backpropagation.
+
+**Archive details:** the homework documents carry the number **6.S898**, while OCW catalogs the course as **6.7960**. Lecture PDFs 22 and 25 are unavailable.
+
+### 4. Carnegie Mellon — 11-785: Introduction to Deep Learning
+
+[Course page, lecture schedule, and homework index](https://deeplearning.cs.cmu.edu/S20/index.html) · Spring 2020
+
+Goodfellow is listed among the course's textbooks/resources. The assignments progress through MLPs, CNNs, recurrent networks, and attention. Their first parts emphasize building components; later applied parts use larger recognition and sequence tasks.
+
+- **Teaching sample:** [Computing Derivatives recitation slides, PDF](https://deeplearning.cs.cmu.edu/S20/document/recitation/recitation-2.pdf). The course index also links the main lecture slides.
+- **First assignment:** [Homework 1 Part 1, PDF](https://deeplearning.cs.cmu.edu/S20/document/homework/Homework_1.pdf).
+- **Convolution assignment:** [Homework 2 Part 1, PDF](https://deeplearning.cs.cmu.edu/S20/document/homework/HW2_P1.pdf).
+
+Homework 1 builds activations, a softmax cross-entropy loss, linear layers, batch normalization, and an MLP in NumPy without an automatic differentiation framework. It is useful after deriving backpropagation, when you want to check that you can implement the mathematics.
+
+**Limitation:** these are substantial programming handouts rather than predominantly pencil-and-paper sets. The course page links starter archives, but this check establishes access to the handout PDFs, not that every historical dependency, dataset, competition, or grading service still works.
+
+### 5. Princeton — COS495: Introduction to Deep Learning
+
+[Course page and schedule](https://www.cs.princeton.edu/courses/archive/spring16/cos495/) · Spring 2016 · Yingyu Liang
+
+The course references a January 2016 draft of Goodfellow's book and assigns some Bishop PRML reading. It begins with machine learning foundations and proceeds to feedforward networks, backpropagation, regularization, convolutional and recurrent networks, and latent-variable models.
+
+- **Lecture sample:** [Feedforward neural networks, PDF](https://www.cs.princeton.edu/courses/archive/spring16/cos495/slides/DL_lecture1_feedforward.pdf).
+- **Problem sets:** [Homework 1](https://www.cs.princeton.edu/courses/archive/spring16/cos495/homework/homework1.pdf), [Homework 2](https://www.cs.princeton.edu/courses/archive/spring16/cos495/homework/homework2.pdf), [Homework 3](https://www.cs.princeton.edu/courses/archive/spring16/cos495/homework/homework3.pdf), [Homework 4](https://www.cs.princeton.edu/courses/archive/spring16/cos495/homework/homework4.pdf), and [Homework 5](https://www.cs.princeton.edu/courses/archive/spring16/cos495/homework/homework5.pdf), all PDFs.
+
+Homework 2 includes probabilistic classification and logistic regression implementation. Homework 3 includes regularization and differentiating a multilayer network. These provide shorter exercises to accompany book reading.
+
+**Limitation:** chapter numbers refer to a draft, and software suggestions are dated. The PDF named `homework3.pdf` is internally headed “Homework 2”; the filename and course schedule identify it as the third handout. All five PDF URLs and the sample lecture PDF returned actual PDF files during verification.
+
+## Additional course with limited public homework coverage
+
+### IIT Madras — CS7015: Deep Learning, January–May 2019
+
+[Course page and schedule](https://www.cse.iitm.ac.in/~miteshk/CS7015_2019.html) · Mitesh M. Khapra
+
+The schedule links lecture handouts, videos, and readings including Goodfellow chapters on regularization and CNNs. It is useful for revisiting the prerequisites and following a gradual introduction to neural networks.
+
+- **Lecture sample:** [Feedforward networks and backpropagation, PDF](https://www.cse.iitm.ac.in/~miteshk/CS7015/Slides/Handout/Lecture4.pdf).
+- **Public theory assignments:** [Assignment 1: derivatives and probability, PDF](https://www.cse.iitm.ac.in/~miteshk/CS7015/2019/Assignment1.pdf) and [Assignment 2: linear algebra, PDF](https://www.cse.iitm.ac.in/~miteshk/CS7015/2019/Assignment2.pdf).
+
+**Access qualification:** these two PDFs are real assigned problem sets, but they primarily cover mathematical foundations. The schedule names later programming assignments without download links. Treat this as a prerequisite exercise source, not a verified complete public deep learning assignment sequence.
+
+## Bishop-based options that do not yet meet the strict filter
+
+These are useful leads, but are **not counted as verified matches** for both public lecture materials and public homework PDFs.
+
+| Course | Book connection and accessible material | Why it is outside the main list |
+| --- | --- | --- |
+| [UC Berkeley CS189/289A, Spring 2026](https://eecs189.org/sp26/) | The [resources page](https://eecs189.org/sp26/resources/) names Bishop and Bishop's *Deep Learning: Foundations and Concepts* as the required book. The schedule has lecture PDFs and written homework links. | Broader machine learning course; written homework links lead to Google Drive folders, and I could not inspect an actual question PDF in this check. Public availability of the questions remains unverified. |
+| [Illinois CS444/ECE494, Fall 2026](https://saurabhg.web.illinois.edu/teaching/cs444/fa2026/schedule.html) | Recommends Bishop and Bishop alongside Murphy; lecture PDFs are public. The [assignment index](https://saurabhg.web.illinois.edu/teaching/cs444/fa2026/assignments.html) links public GitHub materials. | The inspected [first assignment](https://github.com/s-gupta/dlcv-fa26-mps/tree/main/mp1) presents questions in a repository README rather than a standalone question PDF. It is a useful option if that format is acceptable. |
+
+For a dedicated deep learning course with both Goodfellow and Bishop **PRML** readings, [Pittsburgh CS1678/2078, Spring 2024](https://people.cs.pitt.edu/~kovashka/cs1678_sp24/) is also worth considering. Its [Homework 1 questions](https://people.cs.pitt.edu/~kovashka/cs1678_sp24/hw1.html) are public HTML and explicitly use Bishop Chapter 5, but its starter file is on Canvas. It is therefore not presented as a full match for the PDF requirement.
+
+## Choosing a starting point
+
+1. **For mathematical notes and derivations:** Toronto 2019, using the prose notes before the corresponding written homework. Toronto 2024 Math Homework 1 is another clear starting exercise set.
+2. **For a modern course with public PDFs:** MIT 2024. Use Bishop or Goodfellow as a parallel reference; the course is not established here as following either book.
+3. **For implementation depth:** CMU 2020, beginning with Homework 1 Part 1 after studying backpropagation.
+4. **For close book-based practice:** Princeton 2016, allowing for draft chapter numbering and older software.
+5. **If following Bishop's newer book is decisive:** investigate Berkeley CS189 first, or relax the standalone-PDF preference for Illinois CS444's public repository assignments.
+
+The official book sites are [Goodfellow, Bengio, and Courville: *Deep Learning*](https://www.deeplearningbook.org/) and [Bishop and Bishop: *Deep Learning: Foundations and Concepts*](https://www.bishopbook.com/). Bishop's newer deep learning book and his earlier *Pattern Recognition and Machine Learning* are different resources; the distinction is preserved above.
