@@ -567,6 +567,11 @@ a rectangular surface; there are two for each of the three coordinates.
  % In two dimensions the faces are edges.
  \node at (1.2,4.2) {$\mathbb R^2$};
  \fill[black!3] (0,.5) rectangle (2.4,2.2);
+ % A thin rectangle covers the entire first lower face.
+ \fill[blue!25] (0,.5) rectangle (.32,2.2);
+ \draw[blue!70!black,dashed] (.32,.5)--(.32,2.2);
+ \draw[<->,blue!70!black] (0,.15)--(.32,.15)
+  node[midway,below=3pt] {$\delta$};
  \draw[very thick,blue!70!black] (0,.5)--(0,2.2)
   node[midway,left=5pt] {$F_1^-$};
  \draw[very thick,blue!70!black] (2.4,.5)--(2.4,2.2)
@@ -591,6 +596,14 @@ a rectangular surface; there are two for each of the three coordinates.
   \fill[orange!10] (A)--(B)--(Bt)--(At)--cycle;
   \fill[blue!12] (A)--(D)--(Dt)--(At)--cycle;
   \fill[green!12] (At)--(Bt)--(Ct)--(Dt)--cycle;
+  % A thin box covers F_1^-; its other two side lengths stay fixed.
+  \fill[blue!25] (0,0,0)--(.4,0,0)--(.4,0,2)--(0,0,2)--cycle;
+  \fill[blue!25] (0,0,2)--(.4,0,2)--(.4,2,2)--(0,2,2)--cycle;
+  \fill[blue!25] (A)--(D)--(Dt)--(At)--cycle;
+  \draw[blue!70!black,dashed]
+   (.4,0,0)--(.4,0,2)--(.4,2,2)--(.4,2,0)--cycle;
+  \draw[<->,blue!70!black] (0,0,2.4)--(.4,0,2.4)
+   node[midway,above=3pt] {$\delta$};
   \draw[dashed,black!40] (B)--(C)--(D) (C)--(Ct);
   \draw[thick] (A)--(B)--(Bt)--(Ct)--(Dt)--(D)--cycle
    (A)--(At)--(Bt) (At)--(Dt);
@@ -611,6 +624,8 @@ a rectangular surface; there are two for each of the three coordinates.
 \end{tikzpicture}
 
 {\small Matching colors pair faces with the same fixed coordinate.
+The blue strip in $\mathbb R^2$ and thin box in $\mathbb R^3$
+cover $F_1^-$: only their thickness $\delta$ shrinks.
 In the 3D view, dashed leaders identify the hidden faces.}
 \end{center}
 
@@ -618,6 +633,40 @@ Together the coordinate faces form the boundary:
 \[
  \partial Q=\bigcup_{i=1}^n(F_i^-\cup F_i^+).
 \]
-This finite decomposition is the starting point for part (d).
 
-\todo{Add proof of Theorem 11.1(d): rectangle boundaries and positive volume.}
+\begin{proof}[Proof of (d)]
+Each face can be covered by a rectangle whose volume tends to zero.
+For example, $F_i^-$ is contained in
+\[
+ S_i^-(\delta)=[a_1,b_1]\times\cdots\times
+ [a_i,a_i+\delta]\times\cdots\times[a_n,b_n],
+ \qquad \delta>0.
+\]
+Only the $i$th side length changes, so
+\[
+ v(S_i^-(\delta))=\delta\prod_{j\ne i}(b_j-a_j)
+ \xrightarrow[\delta\downarrow0]{}0.
+\]
+Thus, for every $\varepsilon>0$, a sufficiently small $\delta$
+gives a single rectangle covering $F_i^-$ with volume less than
+$\varepsilon$. Hence $F_i^-$ has measure zero in $\mathbb R^n$.
+Replacing $[a_i,a_i+\delta]$ by $[b_i-\delta,b_i]$ gives the same
+conclusion for $F_i^+$. Since $\partial Q$ is the union of these
+finitely many faces, part (b) implies that $\partial Q$ has measure zero.
+
+Now suppose $v(Q)>0$ and, for a contradiction, that $Q$ has measure zero.
+By part (c), with $\varepsilon=v(Q)$, there are rectangles $Q_i$ such that
+\[
+ Q\subseteq\bigcup_i\operatorname{Int}Q_i,
+ \qquad \sum_i v(Q_i)<v(Q).
+\]
+The interiors form an open cover of the compact set $Q$, so finitely many
+suffice, say $\operatorname{Int}Q_{i_1},\ldots,
+\operatorname{Int}Q_{i_k}$. The rectangles $Q_{i_1},\ldots,Q_{i_k}$
+therefore also cover $Q$. Corollary~10.5 gives
+\[
+ v(Q)\le\sum_{r=1}^k v(Q_{i_r})
+ \le\sum_i v(Q_i)<v(Q),
+\]
+a contradiction. Thus $Q$ itself does not have measure zero.
+\end{proof}
