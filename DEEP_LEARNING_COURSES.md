@@ -2,6 +2,47 @@
 
 Prepared for Jingchao Liu · Links checked 3 November 2026
 
+## Ranked recommendations with the relaxed requirements
+
+**This is now an explicit recommendation order for Jingchao Liu's current goals:** understanding the mathematics, writing coherent notes, and applying the ideas through substantive exercises. Any textbook is acceptable, and exercises may be PDFs, HTML, notebooks, or GitHub repositories. The remaining requirement is public access to both teaching material and actual assignment instructions.
+
+I weigh exposition and derivation practice first, then the progression of the exercises, modern coverage, and ease of independent study. This is an assessment of the inspected materials, not an institutional ranking or a claim to have completed the assignments. A systems or vision specialist would reasonably choose a different order. The earlier PDF-only list below was a shortlist, not a strict overall ranking.
+
+| Rank | Course | Public notes/slides | Actual public assignments | Why I recommend it / main tradeoff |
+| --- | --- | --- | --- | --- |
+| **1** | [Toronto CSC421/2516, Winter 2019](https://www.cs.toronto.edu/~rgrosse/courses/csc421_2019/) | Prose notes plus slides | [Written HW1](https://www.cs.toronto.edu/~rgrosse/courses/csc421_2019/homeworks/hw1.pdf), [HW2](https://www.cs.toronto.edu/~rgrosse/courses/csc421_2019/homeworks/hw2.pdf), and programming handouts | Best fit for building your mathematical notes: explanations, derivations, and separate written practice. Older coverage. |
+| **2** | [MIT 6.7960, Fall 2024](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/) | [Lecture PDFs](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/lists/lecture-notes/) | [Five homework PDFs and supporting files](https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/lists/homework/) | My first choice for a broad modern course: mathematical questions and implementations. Assumes prior ML. |
+| **3** | [Stanford CS231n, Spring 2026](https://cs231n.stanford.edu/) | [Prose notes](https://cs231n.github.io/) and [lecture slides](https://cs231n.stanford.edu/schedule.html) | [Three HTML assignments with downloadable notebooks](https://cs231n.stanford.edu/assignments.html) | Strong progression from classifiers to trained networks and modern models. Primarily computer vision and coding. |
+| **4** | [Toronto CSC413, Winter 2024](https://amfarahmand.github.io/NN-Winter2024/) | Lecture slides and tutorials | [Math HW1](https://amfarahmand.github.io/NN-Winter2024/assignments/math_hw1.pdf), [Math HW2](https://amfarahmand.github.io/NN-Winter2024/assignments/math_hw2.pdf), and linked labs | A more recent alternative to rank 1, retaining written derivations alongside programming. The take-home test is private. |
+| **5** | [CMU 11-785, Spring 2020](https://deeplearning.cs.cmu.edu/S20/index.html) | Lecture and recitation slides | [HW1 Part 1](https://deeplearning.cs.cmu.edu/S20/document/homework/Homework_1.pdf) and subsequent handouts | Substantial implementation practice, including constructing network components. Larger workload; historical infrastructure may need adaptation. |
+| **6** | [Illinois CS444/ECE494, Fall 2026](https://saurabhg.web.illinois.edu/teaching/cs444/fa2026/schedule.html) | Public lecture PDFs | [Assignment index](https://saurabhg.web.illinois.edu/teaching/cs444/fa2026/assignments.html) and [public assignment repository](https://github.com/s-gupta/dlcv-fa26-mps) | Now qualifies with GitHub allowed; combines mathematical questions with computer vision implementation. The offering is still in progress. |
+| **7** | [CMU 10-414/714: Deep Learning Systems, Fall 2026](https://dlsyscourse.org/) | [Slides and implementation notebooks](https://dlsyscourse.org/lectures/) | [Public assignment index](https://dlsyscourse.org/assignments/) and [HW1 repository/notebook](https://github.com/dlsyscourse/hw1) | Excellent follow-on for understanding autodiff and framework internals. Requires systems programming and C++; not my first general DL course recommendation. |
+| **8** | [Princeton COS495, Spring 2016](https://www.cs.princeton.edu/courses/archive/spring16/cos495/) | Lecture slides | [HW1](https://www.cs.princeton.edu/courses/archive/spring16/cos495/homework/homework1.pdf), [HW2](https://www.cs.princeton.edu/courses/archive/spring16/cos495/homework/homework2.pdf), and three further PDFs | Useful short mathematical exercises, but much older software and model coverage. |
+
+Ranks 1 and 4 are alternatives from the same course family, not a suggestion to take both. Similarly, ranks 3 and 6 overlap substantially in their computer vision emphasis.
+
+### What the relaxed requirements add
+
+**Stanford CS231n.** The [first assignment](https://cs231n.github.io/assignments2026/assignment1/) starts with image classification and fully connected networks. The [second](https://cs231n.github.io/assignments2026/assignment2/) covers normalization, dropout, CNNs, PyTorch, and recurrent image captioning. The [third](https://cs231n.github.io/assignments2026/assignment3/) covers transformers, self-supervised learning, diffusion, and CLIP/DINO. The instructions link downloadable starter notebooks; the [backpropagation lecture PDF](https://cs231n.stanford.edu/slides/2026/lecture_4.pdf) is public. This combination makes it my preferred coding complement to Toronto. Current lecture videos are enrollment-restricted, but notes, slides, and the inspected assignment pages are public.
+
+**Illinois CS444/ECE494.** The inspected [first assignment](https://github.com/s-gupta/dlcv-fa26-mps/tree/main/mp1) contains actual instructions and a softmax-gradient derivation alongside implementation work. Its format was the reason it missed the earlier PDF-only filter. The [schedule](https://saurabhg.web.illinois.edu/teaching/cs444/fa2026/schedule.html) recommends Bishop and Bishop and Murphy, and supplies lecture PDFs. This is a good choice if you want to retain Bishop as a reference while working through vision applications. As of this check, the final assignment's scheduled release is still in the future; I am not claiming that the entire semester is already available.
+
+**CMU Deep Learning Systems.** This is a different kind of depth: building the machinery that executes neural networks. The [assignment sequence](https://dlsyscourse.org/assignments/) proceeds from a softmax-regression refresher through autodiff, neural network modules, and array backends. The public [HW1 notebook and starter code](https://github.com/dlsyscourse/hw1) provide an actual task, and the [automatic differentiation slides](https://dlsyscourse.org/slides/4-automatic-differentiation.pdf) explain the relevant ideas. Grading uses an enrollment-based service; reading the tasks does not require enrollment. Treat the 2026 course as an ongoing offering and verify later releases when you reach them.
+
+### My suggested choice
+
+For your current style of studying, I would use **Toronto 2019 as the main exposition and exercise source**, then add **selected CS231n assignments** for implementation. If you want one modern course to organize the whole subject, choose **MIT 2024** instead. Choose **CMU Deep Learning Systems later** if implementing autodiff and understanding frameworks becomes a specific goal.
+
+### Candidates whose access remains incomplete
+
+- **Amsterdam:** its [2024 practical repository](https://github.com/uvadlc/uvadlc_practicals_2024) explicitly refers to Canvas PDFs for assignment instructions. The public [tutorial notes](https://uvadlc-notebooks.readthedocs.io/) are useful, but I have not established access to the complete assessed homework. It is not counted in the ranked list.
+- **Cornell CS4782, Spring 2026:** [lecture notes](https://courses.cis.cornell.edu/courses/cs4782/2026sp/notes/) are public and the [course page](https://www.cs.cornell.edu/courses/cs4782/2026sp/) describes theoretical and programming homework. I did not find actual public homework handouts in the inspected page; the description alone is insufficient for your requirement.
+- **Michigan EECS498, Winter 2022:** I could locate lecture material, but the previously circulated official course-home URL returned 404 during this check. I have not substituted student solution repositories for official assignments.
+
+## Earlier PDF-only survey
+
+The material below preserves the original survey and its direct links. Its numbered entries identify that earlier shortlist; they do not supersede the ranking above. References to the “strict filter” here mean the original requirement for standalone homework PDFs.
+
 The main list includes university course offerings with public lecture notes or slides **and actual homework PDFs**, readable without a university login. Submission systems may require enrollment; that does not prevent reading the linked questions. Older offerings are included deliberately when their materials are more accessible. Textbook use is distinguished from a supplementary recommendation.
 
 **My recommendation:** start with Toronto's 2019 notes and written exercises for mathematical understanding, or its 2024 offering for a more recent syllabus. Use MIT for a broader modern course and CMU for substantial implementation practice. These judgments concern the materials and exercise formats, not a claim to have completed the courses.
