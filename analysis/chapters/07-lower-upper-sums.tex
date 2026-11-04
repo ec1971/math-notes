@@ -675,6 +675,119 @@ a contradiction. Thus no positive-volume rectangle has measure zero.
 
 \subsection{Lebesgue's Criterion for Riemann Integrability}
 
+\begin{thm}[11.2: Lebesgue's criterion]
+\label{ana:thm:lebesgue-criterion}
+Let $f:Q\to\mathbb R$ be bounded on a rectangle $Q\subseteq\mathbb R^n$,
+and let $D$ be its set of discontinuities (relative to $Q$). Then
+\[
+\boxed{f\text{ is Riemann integrable on }Q
+\iff D\text{ has measure zero in }\mathbb R^n.}
+\]
+\end{thm}
+
+\begin{remark}[Significance and proof idea]
+Riemann's criterion asks for a partition $P$ with
+\[
+U(f,P)-L(f,P)=\sum_{R\in P}
+\bigl(M_R(f)-m_R(f)\bigr)v(R)<\varepsilon.
+\]
+Lebesgue's criterion replaces a condition involving the values of
+$f$ throughout a partition with one involving only the set of points
+where $f$ is discontinuous. A bounded function may be
+discontinuous and still integrable: large oscillation is tolerable on
+rectangles of small total volume; elsewhere continuity gives small
+oscillation. The proof makes this trade-off precise in both directions.
+\end{remark}
+
+\begin{proof}[Proof of $(\Leftarrow)$]
+\emph{Discontinuities of measure zero imply integrability.}
+\emph{Goal: construct a partition with a small upper--lower gap.}
+Assume the discontinuity set $D$ has measure zero. By the Riemann
+criterion, our goal is: given $\varepsilon>0$, construct a
+partition $P$ of $Q$ for which
+\[
+\boxed{U(f,P)-L(f,P)
+=\sum_{R\in P}\bigl(M_R(f)-m_R(f)\bigr)v(R)<\varepsilon.}
+\]
+We will divide the partition cells into two groups: those near
+discontinuities, where oscillation may be large but total volume is
+small, and those controlled by continuity, where oscillation is
+small even if total volume is not.
+
+Since $f$ is bounded, choose $M>0$ with $|f(x)|\le M$ on $Q$.
+This gives a uniform bound on oscillation over every subrectangle
+$R\subseteq Q$:
+\[
+M_R(f)-m_R(f)\le 2M,
+\]
+since all values of $f$ lie between $-M$ and $M$.
+We anticipate two contributions to the upper--lower gap:
+$2M\varepsilon'$ from cells of small total volume, and
+$2v(Q)\varepsilon'$ from cells of small oscillation. Thus set
+\[
+\boxed{\varepsilon'=\frac{\varepsilon}{2M+2v(Q)},}
+\qquad
+2M\varepsilon'+2v(Q)\varepsilon'=\varepsilon.
+\]
+
+\medskip
+\emph{Goal: construct two covering families with complementary bounds.}
+By Theorem~\ref{ana:thm:measure-zero-properties}(c), cover $D$
+by open rectangles $\operatorname{Int}Q_i$ with
+$\sum_i v(Q_i)<\varepsilon'$. For each $a\in Q\setminus D$,
+continuity supplies a rectangle $Q'_a$ with
+$a\in\operatorname{Int}Q'_a$ such that
+\[
+|f(x)-f(a)|<\varepsilon'\quad(x\in Q'_a\cap Q).
+\]
+For $x,y\in Q'_a\cap Q$, the triangle inequality therefore gives
+\[
+|f(x)-f(y)|\le |f(x)-f(a)|+|f(a)-f(y)|
+<2\varepsilon'.
+\]
+Thus we have two open covering families: one has small total
+volume; on each rectangle of the other, oscillation is small.
+
+\medskip
+\emph{Goal: reduce the open covering to finitely many rectangles.}
+The interiors of both families form an open cover of compact $Q$,
+so choose a finite subcover $Q_1,\ldots,Q_k,Q'_1,\ldots,Q'_\ell$.
+Intersect the chosen rectangles with $Q$: they still cover $Q$,
+while intersection cannot increase volume or oscillation.
+Thus the first group retains total volume $<\varepsilon'$, and
+each rectangle in the second retains oscillation $\le2\varepsilon'$.
+
+\medskip
+\emph{Goal: make one partition whose cells inherit these bounds.}
+Partition $Q$ at the coordinate endpoints of these rectangles
+(and of $Q$). Each resulting cell $R$ lies in at least one of
+the covering rectangles. Assign cells covered by a $Q_i$ to
+$\mathcal R$, and all remaining cells to $\mathcal R'$.
+Then
+\[
+\sum_{R\in\mathcal R}v(R)\le\sum_{i=1}^k v(Q_i)
+<\varepsilon',
+\qquad
+\sum_{R\in\mathcal R'}v(R)\le v(Q).
+\]
+\medskip
+\emph{Goal: verify the Riemann criterion using the two bounds.}
+The oscillation is at most $2M$ on $\mathcal R$ and at most
+$2\varepsilon'$ on $\mathcal R'$. Hence
+\[
+\boxed{
+\begin{aligned}
+U(f,P)-L(f,P)
+&\le 2M\sum_{R\in\mathcal R}v(R)
+  +2\varepsilon'\sum_{R\in\mathcal R'}v(R)\\
+&<2M\varepsilon'+2v(Q)\varepsilon'=\varepsilon.
+\end{aligned}
+}
+\]
+This is the required Riemann criterion, so $f$ is integrable.
+
+\end{proof}
+
 \paragraph{Why oscillation at a point?}
 For the converse of Lebesgue's criterion, integrability gives control
 of the oscillation on partition rectangles, but discontinuity is a
@@ -761,119 +874,8 @@ gives a definite lower bound to compare with the
 oscillation on partition rectangles.
 \end{remark}
 
-\begin{thm}[11.2: Lebesgue's criterion]
-\label{ana:thm:lebesgue-criterion}
-Let $f:Q\to\mathbb R$ be bounded on a rectangle $Q\subseteq\mathbb R^n$,
-and let $D$ be its set of discontinuities (relative to $Q$). Then
-\[
-\boxed{f\text{ is Riemann integrable on }Q
-\iff D\text{ has measure zero in }\mathbb R^n.}
-\]
-\end{thm}
-
-\begin{remark}[Significance and proof idea]
-Riemann's criterion asks for a partition $P$ with
-\[
-U(f,P)-L(f,P)=\sum_{R\in P}
-\bigl(M_R(f)-m_R(f)\bigr)v(R)<\varepsilon.
-\]
-Lebesgue's criterion replaces a condition involving the values of
-$f$ throughout a partition with one involving only the set of points
-where $f$ is discontinuous. A bounded function may be
-discontinuous and still integrable: large oscillation is tolerable on
-rectangles of small total volume; elsewhere continuity gives small
-oscillation. The proof makes this trade-off precise in both directions.
-\end{remark}
-
-\begin{proof}
-\emph{($\Leftarrow$) Discontinuities of measure zero imply integrability.}
-\emph{Goal: construct a partition with a small upper--lower gap.}
-Assume the discontinuity set $D$ has measure zero. By the Riemann
-criterion, our goal is: given $\varepsilon>0$, construct a
-partition $P$ of $Q$ for which
-\[
-\boxed{U(f,P)-L(f,P)
-=\sum_{R\in P}\bigl(M_R(f)-m_R(f)\bigr)v(R)<\varepsilon.}
-\]
-We will divide the partition cells into two groups: those near
-discontinuities, where oscillation may be large but total volume is
-small, and those controlled by continuity, where oscillation is
-small even if total volume is not.
-
-Since $f$ is bounded, choose $M>0$ with $|f(x)|\le M$ on $Q$.
-This gives a uniform bound on oscillation over every subrectangle
-$R\subseteq Q$:
-\[
-M_R(f)-m_R(f)\le 2M,
-\]
-since all values of $f$ lie between $-M$ and $M$.
-We anticipate two contributions to the upper--lower gap:
-$2M\varepsilon'$ from cells of small total volume, and
-$2v(Q)\varepsilon'$ from cells of small oscillation. Thus set
-\[
-\boxed{\varepsilon'=\frac{\varepsilon}{2M+2v(Q)},}
-\qquad
-2M\varepsilon'+2v(Q)\varepsilon'=\varepsilon.
-\]
-
-\medskip
-\emph{Goal: construct two covering families with complementary bounds.}
-By Theorem~\ref{ana:thm:measure-zero-properties}(c), cover $D$
-by open rectangles $\operatorname{Int}Q_i$ with
-$\sum_i v(Q_i)<\varepsilon'$. For each $a\in Q\setminus D$,
-continuity supplies a rectangle $Q'_a$ with
-$a\in\operatorname{Int}Q'_a$ such that
-\[
-|f(x)-f(a)|<\varepsilon'\quad(x\in Q'_a\cap Q).
-\]
-For $x,y\in Q'_a\cap Q$, the triangle inequality therefore gives
-\[
-|f(x)-f(y)|\le |f(x)-f(a)|+|f(a)-f(y)|
-<2\varepsilon'.
-\]
-Thus we have two open covering families: one has small total
-volume; on each rectangle of the other, oscillation is small.
-
-\medskip
-\emph{Goal: reduce the open covering to finitely many rectangles.}
-The interiors of both families form an open cover of compact $Q$,
-so choose a finite subcover $Q_1,\ldots,Q_k,Q'_1,\ldots,Q'_\ell$.
-Intersect the chosen rectangles with $Q$: they still cover $Q$,
-while intersection cannot increase volume or oscillation.
-Thus the first group retains total volume $<\varepsilon'$, and
-each rectangle in the second retains oscillation $\le2\varepsilon'$.
-
-\medskip
-\emph{Goal: make one partition whose cells inherit these bounds.}
-Partition $Q$ at the coordinate endpoints of these rectangles
-(and of $Q$). Each resulting cell $R$ lies in at least one of
-the covering rectangles. Assign cells covered by a $Q_i$ to
-$\mathcal R$, and all remaining cells to $\mathcal R'$.
-Then
-\[
-\sum_{R\in\mathcal R}v(R)\le\sum_{i=1}^k v(Q_i)
-<\varepsilon',
-\qquad
-\sum_{R\in\mathcal R'}v(R)\le v(Q).
-\]
-\medskip
-\emph{Goal: verify the Riemann criterion using the two bounds.}
-The oscillation is at most $2M$ on $\mathcal R$ and at most
-$2\varepsilon'$ on $\mathcal R'$. Hence
-\[
-\boxed{
-\begin{aligned}
-U(f,P)-L(f,P)
-&\le 2M\sum_{R\in\mathcal R}v(R)
-  +2\varepsilon'\sum_{R\in\mathcal R'}v(R)\\
-&<2M\varepsilon'+2v(Q)\varepsilon'=\varepsilon.
-\end{aligned}
-}
-\]
-This is the required Riemann criterion, so $f$ is integrable.
-
-\medskip
-\emph{($\Rightarrow$) Integrability implies discontinuities of measure zero.}
+\begin{proof}[Proof of $(\Rightarrow)$]
+\emph{Integrability implies discontinuities of measure zero.}
 For $m\ge1$ define
 \[
 D_m=\{a\in Q:\omega(f;a)\ge1/m\}.
