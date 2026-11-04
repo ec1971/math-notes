@@ -1,0 +1,319 @@
+% !TeX root = ../main.tex
+
+\section{Linear Regression}
+
+\subsection{Model and Cost}
+
+\noindent\textbf{Data.} Supervised regression predicts a scalar target from an input:
+\[
+  \mathcal D=\{(\mathbf x^{(i)},t^{(i)})\}_{i=1}^N,
+\]
+where $N$ is the number of examples, $\mathbf x^{(i)}\in\mathbb R^D$
+the $i$th input vector ($D$ features), and $t^{(i)}\in\mathbb R$ its
+observed \emph{target}. In one dimension, data space plots the points
+$(x^{(i)},t^{(i)})$.
+
+\noindent\textbf{Model (hypothesis).} Introduce the constant feature
+$x_0=1$ and write $w_0=b$ for the bias. With augmented
+$\mathbf x,\mathbf w\in\mathbb R^{D+1}$, the prediction is
+\[
+ y=f_{\mathbf w}(\mathbf x)
+  =\sum_{j=0}^D w_jx_j
+  =\mathbf w^\top\mathbf x
+  =b+\sum_{j=1}^D w_jx_j.
+\]
+Here $y$ is the \emph{prediction}; the $D+1$ entries of
+$\mathbf w=(w_0,\ldots,w_D)^\top$ are the parameters, including
+the intercept $w_0=b$. The model class consists of all such functions.
+For $D=1$, each $(w_1,w_0)$ is a point in \emph{weight space},
+corresponding to a line $y=w_1x_1+w_0$ in \emph{data space}.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \begin{scope}[x=.95cm,y=.85cm]
+    \node at (2.5,4.55) {Data space};
+    \draw[black!45] (0,0) rectangle (5,4);
+    \foreach \x in {0,1,...,5} {
+      \draw[black!45] (\x,0)--(\x,-.07);
+      \node[below,font=\scriptsize] at (\x,-.07) {$\x$};
+    }
+    \foreach \y in {0,1,...,4} {
+      \draw[black!45] (0,\y)--(-.07,\y);
+      \node[left,font=\scriptsize] at (-.07,\y) {$\y$};
+    }
+    \node at (2.5,-.65) {$x_1$};
+    \node[rotate=90] at (-.65,2) {$y,\,t$};
+    \begin{scope}
+      \clip (0,0) rectangle (5,4);
+      \draw[mred,thick] (0,1)--(5,3.5);
+      \draw[mgreen,thick] (0,1.5)--(5,1.5);
+      \draw[morange!85!black,thick] (.5,0)--(4.5,4);
+      \foreach \x/\t in {1/1.6,1.85/1.85,1.9/2.05,2.4/2.6,
+          2.4/1.95,2.95/2.9,2.97/2.7,3.75/2.9,3.9/3.05,4.25/3.15}
+        \fill[mblue] (\x,\t) circle (1.5pt);
+    \end{scope}
+    \coordinate (red-line) at (4,3);
+    \coordinate (green-line) at (3.6,1.5);
+    \coordinate (orange-line) at (1.7,1.2);
+  \end{scope}
+  \begin{scope}[shift={(7cm,.85cm)},x=1.45cm,y=.85cm]
+    \node at (.5,3.55) {Weight space};
+    \draw[black!45] (-1,-1) rectangle (2,3);
+    \draw[black!15,densely dotted] (0,-1)--(0,3) (-1,0)--(2,0);
+    \foreach \w in {-1,0,1,2} {
+      \draw[black!45] (\w,-1)--(\w,-1.07);
+      \node[below,font=\scriptsize] at (\w,-1.07) {$\w$};
+    }
+    \foreach \b in {-1,0,...,3} {
+      \draw[black!45] (-1,\b)--(-1.04,\b);
+      \node[left,font=\scriptsize] at (-1.04,\b) {$\b$};
+    }
+    \node at (.5,-1.65) {$w_1$};
+    \node[rotate=90] at (-1.38,1) {$w_0=b$};
+    \coordinate (red-weight) at (.5,1);
+    \coordinate (green-weight) at (0,1.5);
+    \coordinate (orange-weight) at (1,-.5);
+    \fill[mred] (red-weight) circle (2.2pt);
+    \fill[mgreen] (green-weight) circle (2.2pt);
+    \fill[morange!85!black] (orange-weight) circle (2.2pt);
+    \node[above right,text=mred,font=\scriptsize]
+      at (red-weight) {$(\tfrac12,1)$};
+    \node[above right,text=mgreen,font=\scriptsize]
+      at (green-weight) {$(0,\tfrac32)$};
+    \node[above right,text=morange!85!black,font=\scriptsize]
+      at (orange-weight) {$(1,-\tfrac12)$};
+  \end{scope}
+  \draw[-{Latex[length=1.8mm]},mred!70,thin,shorten <=3pt]
+    (red-weight)--(red-line);
+  \draw[-{Latex[length=1.8mm]},mgreen!70,thin,shorten <=3pt]
+    (green-weight)--(green-line);
+  \draw[-{Latex[length=1.8mm]},morange!75!black,thin,shorten <=3pt]
+    (orange-weight)--(orange-line);
+\end{tikzpicture}
+
+{\small Each coloured point $(w_1,w_0)$ specifies the line $y=w_1x_1+w_0$
+of the same colour. The blue points are the fixed observations
+$(x^{(i)},t^{(i)})$; changing the parameters changes the line.}
+\end{center}
+
+\noindent\textbf{Loss.} Squared error and residual:
+\[
+  \mathcal L(y,t)=\tfrac12(y-t)^2,
+  \qquad \text{residual}=y-t.
+\]
+
+\noindent\textbf{Cost (training objective).} Average loss over the
+$N$ observations (the inputs are augmented with $x_0^{(i)}=1$):
+\[
+\begin{aligned}
+ \mathcal J(\mathbf w)
+ &=\frac1N\sum_{i=1}^N \mathcal L(y^{(i)},t^{(i)})\\
+ &=\frac1{2N}\sum_{i=1}^N
+       \left(\sum_{j=0}^D w_jx_j^{(i)}-t^{(i)}\right)^2,
+ \qquad y^{(i)}=f_{\mathbf w}(\mathbf x^{(i)}).
+\end{aligned}
+\]
+Choose $\mathbf w$ to minimize $\mathcal J$.
+The loss measures one prediction--target error; the cost
+averages these losses over the fixed training dataset.
+
+\noindent\emph{Notation.} Toronto: $t$ = observed target,
+$y$ = prediction; often elsewhere: $y$ = target,
+$\hat y$ = prediction. See the main AI notes for derivations
+and optimization methods.
+
+With the augmented inputs, the design matrix has one observation
+per row and a leading column of ones:
+\[
+X=\begin{pmatrix}
+(\mathbf x^{(1)})^\top\\
+\vdots\\
+(\mathbf x^{(N)})^\top
+\end{pmatrix}\in\mathbb R^{N\times(D+1)}.
+\]
+For example, augmenting the slide's feature matrix gives
+\[
+X=\begin{pmatrix}
+1&8&0&3&0\\
+1&6&-1&5&3\\
+1&2&5&-2&8
+\end{pmatrix}\in\mathbb R^{3\times5}.
+\]
+With $\mathbf w=(w_0,\ldots,w_D)^\top$, all predictions
+are computed together:
+\[
+\mathbf y=X\mathbf w.
+\]
+The target vector is
+$\mathbf t=(t^{(1)},\ldots,t^{(N)})^\top$.
+Substituting the predictions into the cost,
+\[
+\begin{aligned}
+\mathcal J(\mathbf w)
+ &=\frac1{2N}\|\mathbf y-\mathbf t\|_2^2\\
+ &=\frac1{2N}\|X\mathbf w-\mathbf t\|_2^2.
+\end{aligned}
+\]
+
+\subsection{Gradients and Gradient Descent}
+
+\noindent\textbf{1. Prediction.} Hold the augmented input
+$\mathbf x$ fixed; for each $j=0,\ldots,D$,
+\[
+ y=\sum_{k=0}^D w_kx_k,\qquad
+ \frac{\partial y}{\partial w_j}=x_j.
+\]
+
+\noindent\textbf{2. Loss.} For
+$\mathcal L(y,t)=\tfrac12(y-t)^2$, by the chain rule,
+\[
+ \frac{\partial\mathcal L}{\partial y}=y-t,\qquad
+ \frac{\partial\mathcal L}{\partial w_j}
+ =\frac{\partial\mathcal L}{\partial y}
+  \frac{\partial y}{\partial w_j}
+ =(y-t)x_j.
+\]
+
+\noindent\textbf{3. Cost.} Average the per-example derivatives:
+\[
+ \frac{\partial\mathcal J}{\partial w_j}
+ =\frac1N\sum_{i=1}^N
+ (y^{(i)}-t^{(i)})x_j^{(i)},
+ \qquad j=0,\ldots,D.
+\]
+The $j=0$ case is the bias derivative, since $x_0^{(i)}=1$.
+
+\paragraph*{Gradient descent.}
+
+For a differentiable cost, the gradient points in the direction
+of steepest local increase (Euclidean norm); its negative gives
+the direction of steepest decrease. Gradient descent repeats
+\[
+ \mathbf w\leftarrow\mathbf w-\alpha\nabla_{\mathbf w}\mathcal J,
+ \qquad
+ w_j\leftarrow w_j-\alpha\frac{\partial\mathcal J}{\partial w_j},
+\]
+where $\alpha>0$ is the \emph{learning rate} (step size).
+For linear regression, substituting the derivatives gives
+one update for every weight, including the bias $w_0$:
+\[
+ w_j\leftarrow w_j-\frac{\alpha}{N}
+     \sum_{i=1}^N(y^{(i)}-t^{(i)})x_j^{(i)},
+ \qquad j=0,\ldots,D.
+\]
+Since $[X^\top(\mathbf y-\mathbf t)]_j
+=\sum_{i=1}^N x_j^{(i)}(y^{(i)}-t^{(i)})$,
+the vectorized gradient and update are
+\[
+ \nabla_{\mathbf w}\mathcal J
+ =\frac1N X^\top(\mathbf y-\mathbf t),\qquad
+ \boxed{\mathbf w\leftarrow\mathbf w-\frac{\alpha}{N}
+ X^\top(\mathbf y-\mathbf t)},\quad \mathbf y=X\mathbf w.
+\]
+A fixed point of gradient descent has zero gradient. Unlike a direct
+solution, gradient descent iteratively approaches a minimizer and can
+also be used when no closed-form solution is available.
+
+\subsection{Normal Equations and Direct Solution}
+
+Using Einstein summation over feature indices $j,k=0,\ldots,D$
+(but keeping observation sums explicit), the augmented model is
+\[
+ y^{(i)}=w_kx_k^{(i)},\qquad
+ \mathcal J(\mathbf w)=\frac1{2N}\sum_{i=1}^N
+       (w_kx_k^{(i)}-t^{(i)})^2.
+\]
+For each free index $j=0,\ldots,D$, set the partial derivative
+to zero and cancel $1/N$:
+\[
+\begin{aligned}
+0=\frac{\partial\mathcal J}{\partial w_j}
+ &=\frac1N\sum_{i=1}^N
+       x_j^{(i)}(w_kx_k^{(i)}-t^{(i)})\\
+&\iff \sum_{i=1}^N x_j^{(i)}x_k^{(i)}w_k
+       =\sum_{i=1}^N x_j^{(i)}t^{(i)}\\
+&\iff
+ \underbrace{\left(\sum_{i=1}^N x_j^{(i)}x_k^{(i)}\right)}_{A_{jk}}w_k
+ =\underbrace{\sum_{i=1}^N x_j^{(i)}t^{(i)}}_{c_j}\\
+&\iff A_{jk}w_k=c_j.
+\end{aligned}
+\]
+Here $j$ selects the stationary equation; the repeated $k$
+sums over all weights in that equation. Thus we obtain $D+1$
+linear equations in $D+1$ unknowns $w_0,\ldots,w_D$,
+with data-determined coefficients. Solutions minimize the
+convex quadratic cost; the solution is unique if $A$ is invertible.
+
+The same system has a compact matrix form.
+Recall $A_{jk}=\sum_i x_j^{(i)}x_k^{(i)}$ and
+$c_j=\sum_i x_j^{(i)}t^{(i)}$, with $X_{ij}=x_j^{(i)}$
+for the augmented design matrix. By matrix multiplication,
+\[
+\begin{aligned}
+ (X^\top X)_{jk}
+ &=\sum_{i=1}^N (X^\top)_{ji}X_{ik}
+   =\sum_{i=1}^N x_j^{(i)}x_k^{(i)}=A_{jk},\\
+ (X^\top\mathbf t)_j
+ &=\sum_{i=1}^N (X^\top)_{ji}t^{(i)}
+   =\sum_{i=1}^N x_j^{(i)}t^{(i)}=c_j.
+\end{aligned}
+\]
+Thus $A=X^\top X$ and $\mathbf c=X^\top\mathbf t$.
+The indexed stationary equations $A_{jk}w_k=c_j$ become
+the \emph{normal equations}
+\[
+ X^\top X\mathbf w=X^\top\mathbf t.
+\]
+If $X^\top X$ is invertible, the unique minimizer is
+\[
+ \boxed{\mathbf w^*=(X^\top X)^{-1}X^\top\mathbf t}.
+\]
+
+\noindent\emph{Invertibility.} $X^\top X$ is invertible exactly
+when the $D+1$ columns of the augmented design matrix $X$
+are linearly independent (full column rank). Indeed,
+$v^\top X^\top Xv=\|Xv\|_2^2$, so
+$\ker(X^\top X)=\ker X$. This requires $N\ge D+1$
+and no redundant feature columns (including the constant column).
+If $X^\top X$ is singular, least-squares minimizers still exist
+but the weight vector is not unique.
+
+\begin{eg}[$N=10$, $D=2$]
+For the following observations, $x_0^{(i)}=1$ throughout:
+\[
+\begin{array}{c|rrrrrrrrrr}
+i&1&2&3&4&5&6&7&8&9&10\\ \hline
+x_1^{(i)}&0&1&2&0&1&2&0&1&2&3\\
+x_2^{(i)}&0&0&0&1&1&1&2&2&2&1\\
+t^{(i)}&6&6&9&3&7&8&3&5&7&10
+\end{array}
+\]
+Collect the feature products and feature--target products:
+\[
+\begin{gathered}
+ A_{00}=10,\quad A_{01}=12,\quad A_{02}=10,\\
+ A_{11}=24,\quad A_{12}=12,\quad A_{22}=16,
+ \qquad A_{jk}=A_{kj},\\
+ c_0=64,\qquad c_1=96,\qquad c_2=58.
+\end{gathered}
+\]
+The equations $A_{jk}w_k=c_j$ become
+\[
+\begin{aligned}
+ 10w_0+12w_1+10w_2&=64,\\
+ 12w_0+24w_1+12w_2&=96,\\
+ 10w_0+12w_1+16w_2&=58.
+\end{aligned}
+\]
+Subtracting the first equation from the third gives $w_2=-1$;
+substitution leaves
+$5w_0+6w_1=37$ and $w_0+2w_1=9$.
+Hence
+\[
+ (w_0,w_1,w_2)=(5,2,-1),
+ \qquad \boxed{y=5+2x_1-x_2}.
+\]
+The residuals are $(-1,1,0,1,-1,0,0,0,0,0)$,
+so the fit need not interpolate the data:
+$\mathcal J(\mathbf w^*)=4/(2\cdot10)=1/5$.
+\end{eg}
