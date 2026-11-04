@@ -38,18 +38,20 @@ the $i$th input vector ($D$ features), and $t^{(i)}\in\mathbb R$ its
 observed \emph{target}. In one dimension, data space plots the points
 $(x^{(i)},t^{(i)})$.
 
-\textbf{Model (hypothesis).} A prediction function specified by its
-parameters:
+\textbf{Model (hypothesis).} Introduce the constant feature
+$x_0=1$ and write $w_0=b$ for the bias. With augmented
+$\mathbf x,\mathbf w\in\mathbb R^{D+1}$, the prediction is
 \[
-  y=f_{\mathbf w,b}(\mathbf x)
-   =\sum_{j=1}^D w_jx_j+b
-   =\mathbf w^\top\mathbf x+b.
+ y=f_{\mathbf w}(\mathbf x)
+  =\sum_{j=0}^D w_jx_j
+  =\mathbf w^\top\mathbf x
+  =b+\sum_{j=1}^D w_jx_j.
 \]
-Here $y$ is the \emph{prediction}, $\mathbf w\in\mathbb R^D$ the
-\emph{weight vector}, and $b\in\mathbb R$ the \emph{bias} (intercept).
-The model class is the set of all such functions. For $D=1$, each
-$(w,b)$ is a point in \emph{weight space}, corresponding to a line
-$y=wx+b$ in \emph{data space}.
+Here $y$ is the \emph{prediction}; the $D+1$ entries of
+$\mathbf w=(w_0,\ldots,w_D)^\top$ are the parameters, including
+the intercept $w_0=b$. The model class consists of all such functions.
+For $D=1$, each $(w_1,w_0)$ is a point in \emph{weight space},
+corresponding to a line $y=w_1x_1+w_0$ in \emph{data space}.
 
 \begin{center}
 \begin{tikzpicture}[font=\small]
@@ -125,22 +127,20 @@ $(x^{(i)},t^{(i)})$; changing the parameters changes the line.}
   \qquad \text{residual}=y-t.
 \]
 
-\textbf{Cost (training objective).} Average loss over all $N$
-observations, as a function of the model parameters:
+\textbf{Cost (training objective).} Average loss over the
+$N$ observations (the inputs are augmented with $x_0^{(i)}=1$):
 \[
 \begin{aligned}
-  \mathcal J(\mathbf w,b)
-    &=\frac1N\sum_{i=1}^N
-       \mathcal L\bigl(y^{(i)},t^{(i)}\bigr)\\
-    &=\frac1{2N}\sum_{i=1}^N
-       \left(\sum_{j=1}^D w_jx_j^{(i)}+b-t^{(i)}\right)^2,
-  \qquad y^{(i)}=f_{\mathbf w,b}(\mathbf x^{(i)}).
+ \mathcal J(\mathbf w)
+ &=\frac1N\sum_{i=1}^N \mathcal L(y^{(i)},t^{(i)})\\
+ &=\frac1{2N}\sum_{i=1}^N
+       \left(\sum_{j=0}^D w_jx_j^{(i)}-t^{(i)}\right)^2,
+ \qquad y^{(i)}=f_{\mathbf w}(\mathbf x^{(i)}).
 \end{aligned}
 \]
-Choose $\mathbf w,b$ to minimize $\mathcal J$.
-The loss $\mathcal L(y,t)$ measures error for one prediction--target
-pair; the cost $\mathcal J(\mathbf w,b)$ averages these losses over
-the fixed training dataset.
+Choose $\mathbf w$ to minimize $\mathcal J$.
+The loss measures one prediction--target error; the cost
+averages these losses over the fixed training dataset.
 
 \noindent\emph{Notation.} Toronto: $t$ = observed target,
 $y$ = prediction; often elsewhere: $y$ = target,
@@ -149,83 +149,71 @@ and optimization methods.
 
 \subsection{Vectorization}
 
-The design matrix has one input per row and one feature per column:
+With the augmented inputs, the design matrix has one observation
+per row and a leading column of ones:
 \[
 X=\begin{pmatrix}
 (\mathbf x^{(1)})^\top\\
 \vdots\\
 (\mathbf x^{(N)})^\top
-\end{pmatrix}\in\mathbb R^{N\times D}.
+\end{pmatrix}\in\mathbb R^{N\times(D+1)}.
 \]
-For example, the slide uses
+For example, augmenting the slide's feature matrix gives
 \[
 X=\begin{pmatrix}
-8&0&3&0\\
-6&-1&5&3\\
-2&5&-2&8
-\end{pmatrix}\in\mathbb R^{3\times4}.
+1&8&0&3&0\\
+1&6&-1&5&3\\
+1&2&5&-2&8
+\end{pmatrix}\in\mathbb R^{3\times5}.
 \]
-All predictions can be computed together:
+With $\mathbf w=(w_0,\ldots,w_D)^\top$, all predictions
+are computed together:
 \[
-\mathbf y=X\mathbf w+b\mathbf 1_N,
+\mathbf y=X\mathbf w.
 \]
-where $\mathbf w\in\mathbb R^D$ is the weight vector,
-$b$ the scalar bias, $\mathbf 1_N$ the all-ones vector,
-and $\mathbf y\in\mathbb R^N$ the vector of predictions.
-The target vector is $\mathbf t=(t^{(1)},\ldots,t^{(N)})^\top$.
-Thus, substituting the vector of predictions into the cost,
+The target vector is
+$\mathbf t=(t^{(1)},\ldots,t^{(N)})^\top$.
+Substituting the predictions into the cost,
 \[
 \begin{aligned}
-\mathcal J(\mathbf w,b)
-  &=\frac1{2N}\|\mathbf y-\mathbf t\|_2^2\\
-  &=\frac1{2N}\|X\mathbf w+b\mathbf 1_N-\mathbf t\|_2^2.
+\mathcal J(\mathbf w)
+ &=\frac1{2N}\|\mathbf y-\mathbf t\|_2^2\\
+ &=\frac1{2N}\|X\mathbf w-\mathbf t\|_2^2.
 \end{aligned}
 \]
 
 \subsection{Derivatives of the Cost}
 
-\noindent\textbf{1. Prediction.} For one example, hold the input
-$\mathbf x$ fixed and differentiate
-$y=\sum_{j=1}^D w_jx_j+b$ with respect to the parameters:
+\noindent\textbf{1. Prediction.} Hold the augmented input
+$\mathbf x$ fixed; for each $j=0,\ldots,D$,
 \[
-  \frac{\partial y}{\partial w_j}=x_j,
-  \qquad
-  \frac{\partial y}{\partial b}=1.
+ y=\sum_{k=0}^D w_kx_k,\qquad
+ \frac{\partial y}{\partial w_j}=x_j.
 \]
 
-\noindent\textbf{2. Loss.} For $\mathcal L(y,t)=\tfrac12(y-t)^2$,
-treat the target $t$ as fixed. By the chain rule,
+\noindent\textbf{2. Loss.} For
+$\mathcal L(y,t)=\tfrac12(y-t)^2$, by the chain rule,
 \[
-\begin{aligned}
- \frac{\partial\mathcal L}{\partial y}&=y-t,\\
+ \frac{\partial\mathcal L}{\partial y}=y-t,\qquad
  \frac{\partial\mathcal L}{\partial w_j}
-   &=\frac{\partial\mathcal L}{\partial y}
-     \frac{\partial y}{\partial w_j}
-     =(y-t)x_j,\\
- \frac{\partial\mathcal L}{\partial b}
-   &=\frac{\partial\mathcal L}{\partial y}
-     \frac{\partial y}{\partial b}
-     =y-t.
-\end{aligned}
+ =\frac{\partial\mathcal L}{\partial y}
+  \frac{\partial y}{\partial w_j}
+ =(y-t)x_j.
 \]
 
-\noindent\textbf{3. Cost.} Average the per-example derivatives, using
-$\mathcal J=\frac1N\sum_{i=1}^N
-\mathcal L(y^{(i)},t^{(i)})$:
+\noindent\textbf{3. Cost.} Average the per-example derivatives:
 \[
-\begin{aligned}
  \frac{\partial\mathcal J}{\partial w_j}
-   &=\frac1N\sum_{i=1}^N
-       (y^{(i)}-t^{(i)})x_j^{(i)},\\
- \frac{\partial\mathcal J}{\partial b}
-   &=\frac1N\sum_{i=1}^N(y^{(i)}-t^{(i)}).
-\end{aligned}
+ =\frac1N\sum_{i=1}^N
+ (y^{(i)}-t^{(i)})x_j^{(i)},
+ \qquad j=0,\ldots,D.
 \]
+The $j=0$ case is the bias derivative, since $x_0^{(i)}=1$.
 
 \subsection{Gradient Descent}
 
-For a differentiable cost, the gradient points in the direction of
-steepest local increase (in the Euclidean norm); its negative gives
+For a differentiable cost, the gradient points in the direction
+of steepest local increase (Euclidean norm); its negative gives
 the direction of steepest decrease. Gradient descent repeats
 \[
  \mathbf w\leftarrow\mathbf w-\alpha\nabla_{\mathbf w}\mathcal J,
@@ -233,14 +221,12 @@ the direction of steepest decrease. Gradient descent repeats
  w_j\leftarrow w_j-\alpha\frac{\partial\mathcal J}{\partial w_j},
 \]
 where $\alpha>0$ is the \emph{learning rate} (step size).
-For linear regression, substituting the derivatives derived above gives
+For linear regression, substituting the derivatives gives
+one update for every weight, including the bias $w_0$:
 \[
-\begin{aligned}
- w_j&\leftarrow w_j-\frac{\alpha}{N}
-          \sum_{i=1}^N (y^{(i)}-t^{(i)})x_j^{(i)},\\
- b&\leftarrow b-\frac{\alpha}{N}
-          \sum_{i=1}^N (y^{(i)}-t^{(i)}).
-\end{aligned}
+ w_j\leftarrow w_j-\frac{\alpha}{N}
+     \sum_{i=1}^N(y^{(i)}-t^{(i)})x_j^{(i)},
+ \qquad j=0,\ldots,D.
 \]
 A fixed point of gradient descent has zero gradient. Unlike a direct
 solution, gradient descent iteratively approaches a minimizer and can
@@ -248,16 +234,15 @@ also be used when no closed-form solution is available.
 
 \subsection{Direct Solution}
 
-Absorb the bias into the weights: $x_0^{(i)}=1$, $w_0=b$.
 Using Einstein summation over feature indices $j,k=0,\ldots,D$
-(but keeping the sum over observations $i$ explicit),
+(but keeping observation sums explicit), the augmented model is
 \[
  y^{(i)}=w_kx_k^{(i)},\qquad
  \mathcal J(\mathbf w)=\frac1{2N}\sum_{i=1}^N
-            (w_kx_k^{(i)}-t^{(i)})^2.
+       (w_kx_k^{(i)}-t^{(i)})^2.
 \]
-For each free index $j=0,\ldots,D$, set the partial derivative to
-zero and cancel $1/N$:
+For each free index $j=0,\ldots,D$, set the partial derivative
+to zero and cancel $1/N$:
 \[
 \begin{aligned}
 0=\frac{\partial\mathcal J}{\partial w_j}
@@ -265,18 +250,56 @@ zero and cancel $1/N$:
        x_j^{(i)}(w_kx_k^{(i)}-t^{(i)})\\
 &\iff \sum_{i=1}^N x_j^{(i)}x_k^{(i)}w_k
        =\sum_{i=1}^N x_j^{(i)}t^{(i)}\\
-&\iff \underbrace{\left(\sum_{i=1}^N
-           x_j^{(i)}x_k^{(i)}\right)}_{A_{jk}}w_k
-       =\underbrace{\sum_{i=1}^N x_j^{(i)}t^{(i)}}_{c_j}\\
+&\iff
+ \underbrace{\left(\sum_{i=1}^N x_j^{(i)}x_k^{(i)}\right)}_{A_{jk}}w_k
+ =\underbrace{\sum_{i=1}^N x_j^{(i)}t^{(i)}}_{c_j}\\
 &\iff A_{jk}w_k=c_j.
 \end{aligned}
 \]
 Here $j$ selects the stationary equation; the repeated $k$
 sums over all weights in that equation. Thus we obtain $D+1$
-linear equations in the $D+1$ unknowns $w_0,\ldots,w_D$,
-with coefficients $A_{jk}$ and right-hand sides $c_j$
-determined entirely by the data. Solutions are global
-minimizers of the convex quadratic cost; uniqueness requires
-the coefficient matrix $A$ to be invertible.
+linear equations in $D+1$ unknowns $w_0,\ldots,w_D$,
+with data-determined coefficients. Solutions minimize the
+convex quadratic cost; the solution is unique if $A$ is invertible.
+
+\medskip
+\noindent\textbf{Example ($N=10$, $D=2$).}
+For the following observations, $x_0^{(i)}=1$ throughout:
+\[
+\begin{array}{c|rrrrrrrrrr}
+i&1&2&3&4&5&6&7&8&9&10\\ \hline
+x_1^{(i)}&0&1&2&0&1&2&0&1&2&3\\
+x_2^{(i)}&0&0&0&1&1&1&2&2&2&1\\
+t^{(i)}&6&6&9&3&7&8&3&5&7&10
+\end{array}
+\]
+Collect the feature products and feature--target products:
+\[
+\begin{gathered}
+ A_{00}=10,\quad A_{01}=12,\quad A_{02}=10,\\
+ A_{11}=24,\quad A_{12}=12,\quad A_{22}=16,
+ \qquad A_{jk}=A_{kj},\\
+ c_0=64,\qquad c_1=96,\qquad c_2=58.
+\end{gathered}
+\]
+The equations $A_{jk}w_k=c_j$ become
+\[
+\begin{aligned}
+ 10w_0+12w_1+10w_2&=64,\\
+ 12w_0+24w_1+12w_2&=96,\\
+ 10w_0+12w_1+16w_2&=58.
+\end{aligned}
+\]
+Subtracting the first equation from the third gives $w_2=-1$;
+substitution leaves
+$5w_0+6w_1=37$ and $w_0+2w_1=9$.
+Hence
+\[
+ (w_0,w_1,w_2)=(5,2,-1),
+ \qquad \boxed{y=5+2x_1-x_2}.
+\]
+The residuals are $(-1,1,0,1,-1,0,0,0,0,0)$,
+so the fit need not interpolate the data:
+$\mathcal J(\mathbf w^*)=4/(2\cdot10)=1/5$.
 
 \end{document}
