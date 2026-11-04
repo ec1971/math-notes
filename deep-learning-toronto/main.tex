@@ -246,4 +246,37 @@ A fixed point of gradient descent has zero gradient. Unlike a direct
 solution, gradient descent iteratively approaches a minimizer and can
 also be used when no closed-form solution is available.
 
+\subsection{Direct Solution}
+
+Absorb the bias into the weights: $x_0^{(i)}=1$, $w_0=b$.
+Using Einstein summation over feature indices $j,k=0,\ldots,D$
+(but keeping the sum over observations $i$ explicit),
+\[
+ y^{(i)}=w_kx_k^{(i)},\qquad
+ \mathcal J(\mathbf w)=\frac1{2N}\sum_{i=1}^N
+            (w_kx_k^{(i)}-t^{(i)})^2.
+\]
+For each free index $j=0,\ldots,D$, set the partial derivative to
+zero and cancel $1/N$:
+\[
+\begin{aligned}
+0=\frac{\partial\mathcal J}{\partial w_j}
+ &=\frac1N\sum_{i=1}^N
+       x_j^{(i)}(w_kx_k^{(i)}-t^{(i)})\\
+&\iff \sum_{i=1}^N x_j^{(i)}x_k^{(i)}w_k
+       =\sum_{i=1}^N x_j^{(i)}t^{(i)}\\
+&\iff \underbrace{\left(\sum_{i=1}^N
+           x_j^{(i)}x_k^{(i)}\right)}_{A_{jk}}w_k
+       =\underbrace{\sum_{i=1}^N x_j^{(i)}t^{(i)}}_{c_j}\\
+&\iff A_{jk}w_k=c_j.
+\end{aligned}
+\]
+Here $j$ selects the stationary equation; the repeated $k$
+sums over all weights in that equation. Thus we obtain $D+1$
+linear equations in the $D+1$ unknowns $w_0,\ldots,w_D$,
+with coefficients $A_{jk}$ and right-hand sides $c_j$
+determined entirely by the data. Solutions are global
+minimizers of the convex quadratic cost; uniqueness requires
+the coefficient matrix $A$ to be invertible.
+
 \end{document}
