@@ -675,37 +675,91 @@ a contradiction. Thus no positive-volume rectangle has measure zero.
 
 \subsection{Lebesgue's Criterion for Riemann Integrability}
 
+\paragraph{Why oscillation at a point?}
+For the converse of Lebesgue's criterion, integrability gives control
+of the oscillation on partition rectangles, but discontinuity is a
+property of individual points. We therefore need to express
+continuity in terms of oscillation. Informally, the oscillation at
+$a$ asks: \emph{as we look at smaller and smaller neighborhoods of
+$a$, how much variation in $f$ necessarily remains?}
+
 \begin{defi}[Oscillation at a point]
 \label{ana:def:oscillation-at-a-point}
 Let $f:Q\to\mathbb R$ be bounded on a rectangle $Q\subseteq\mathbb R^n$.
-For $a\in Q$ and $\delta>0$, set
+For $a\in Q$ and $\delta>0$, let
 \[
-\omega_\delta(f;a)
-=\sup_{\substack{x\in Q\\|x-a|<\delta}}f(x)
--\inf_{\substack{x\in Q\\|x-a|<\delta}}f(x).
+A_\delta(a)=\{f(x):x\in Q,\ |x-a|<\delta\},
+\]
+and set
+\[
+M_\delta(f;a)=\sup A_\delta(a),\qquad
+m_\delta(f;a)=\inf A_\delta(a).
 \]
 The \emph{oscillation of $f$ at $a$} is
 \[
-\omega(f;a)=\inf_{\delta>0}\omega_\delta(f;a).
+\boxed{
+\omega(f;a)=\inf_{\delta>0}
+\bigl(M_\delta(f;a)-m_\delta(f;a)\bigr).
+}
 \]
+All neighborhoods are taken relative to $Q$, including at boundary
+points.
 \end{defi}
+
+\begin{remark}
+If $0<\delta_1<\delta_2$, then
+$A_{\delta_1}(a)\subseteq A_{\delta_2}(a)$; therefore
+\[
+0\le M_{\delta_1}(f;a)-m_{\delta_1}(f;a)
+\le M_{\delta_2}(f;a)-m_{\delta_2}(f;a).
+\]
+Shrinking the neighborhood can only decrease its oscillation.
+The infimum records the variation that cannot be eliminated by
+zooming in. In particular, $\omega(f;a)=0$ means that for
+\emph{every} $\varepsilon>0$ there is $\delta>0$ with
+$M_\delta(f;a)-m_\delta(f;a)<\varepsilon$.
+\end{remark}
 
 \begin{prop}[Oscillation and continuity]
 \label{ana:prop:oscillation-and-continuity}
-Let $f:Q\to\mathbb R$ be bounded on a rectangle $Q\subseteq\mathbb R^n$,
-and let $a\in Q$. Then
+Let $f:Q\to\mathbb R$ be bounded and $a\in Q$. Then
 \[
 \boxed{f\text{ is continuous at }a\iff\omega(f;a)=0.}
 \]
 \end{prop}
-
 \begin{proof}
-Continuity makes all values near $a$ arbitrarily close to
-$f(a)$, so $\omega_\delta(f;a)$ is arbitrarily small. Conversely,
-if $\omega(f;a)=0$, choose $\delta$ with
-$\omega_\delta(f;a)<\varepsilon$; since $f(a)$ is among these values,
-$|f(x)-f(a)|<\varepsilon$ whenever $x\in Q$ and $|x-a|<\delta$.
+($\Rightarrow$) Suppose $f$ is continuous at $a$.
+Given $\varepsilon>0$, choose $\delta>0$ so that
+$|f(x)-f(a)|<\varepsilon/2$ whenever $x\in Q$ and
+$|x-a|<\delta$. Every value in $A_\delta(a)$ then lies
+between $f(a)-\varepsilon/2$ and $f(a)+\varepsilon/2$, so
+\[
+0\le\omega(f;a)\le M_\delta(f;a)-m_\delta(f;a)
+\le\varepsilon.
+\]
+As $\varepsilon$ is arbitrary, $\omega(f;a)=0$.
+
+($\Leftarrow$) Suppose $\omega(f;a)=0$.
+Given $\varepsilon>0$, choose $\delta>0$ so that
+$M_\delta(f;a)-m_\delta(f;a)<\varepsilon$.
+Since $a$ belongs to its own $\delta$-neighborhood,
+both $f(a)$ and $f(x)$ lie in
+$[m_\delta(f;a),M_\delta(f;a)]$ whenever
+$x\in Q$ and $|x-a|<\delta$. Hence
+\[
+|f(x)-f(a)|
+\le M_\delta(f;a)-m_\delta(f;a)<\varepsilon.
+\]
+Thus $f$ is continuous at $a$.
 \end{proof}
+
+\begin{remark}
+Equivalently, $f$ is discontinuous at $a$ precisely when
+$\omega(f;a)>0$. This is the bridge to the converse of
+Lebesgue's criterion: a positive pointwise oscillation
+gives a definite lower bound to compare with the
+oscillation on partition rectangles.
+\end{remark}
 
 \begin{thm}[11.2: Lebesgue's criterion]
 \label{ana:thm:lebesgue-criterion}
