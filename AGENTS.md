@@ -75,6 +75,13 @@ in plain text; include short local recaps only when needed. Prefix new analysis
 labels with `ana:` to keep future combined compilation possible. Reuse chapter
 sources if a master PDF is requested later; do not add that build now.
 
+In Analysis, identify results by their Munkres theorem, lemma, or corollary
+numbers, not by the surrounding section numbers. Label a result with a known
+book number using `\munkreslabel{12.2}{ana:thm:fubini}` and refer to it with
+`Theorem~\ref{ana:thm:fubini}`. The upstream statement environments are
+unnumbered, so a bare `\label` would inherit the last section number.
+Refer to results without an established book number by name; never invent one.
+
 Match Dexter Chua's Analysis I formatting. Preserve the unmodified header in
 `vendor/cam-notes/header.tex`, A4 article defaults, and upstream environments
 (`defi`, `thm`, `prop`, `lemma`, `cor`, `eg`, `remark`). Put personal helpers
