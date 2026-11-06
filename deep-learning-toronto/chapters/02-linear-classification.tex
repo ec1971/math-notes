@@ -151,3 +151,52 @@ prediction $z=5$ gives $y\approx0.9933$ and
 $d\mathcal L_{\mathrm{SE}}/dz=y^2(1-y)\approx+0.0066$.
 In both cases the factor $y(1-y)$ makes the gradient
 small. This motivates replacing squared error with cross-entropy.
+
+
+\subsection{Cross-Entropy Loss}
+
+To distinguish bad predictions from \emph{extremely} bad ones, replace
+squared error with binary cross-entropy. Since $y=\sigma(z)\in(0,1)$,
+interpret $y$ as the model's estimated probability that $t=1$:
+\[
+  \mathcal L_{\mathrm{CE}}(y,t)=
+  \begin{cases}
+    -\log y, & t=1,\\
+    -\log(1-y), & t=0.
+  \end{cases}
+\]
+A confident correct prediction has loss near zero; assigning an
+extremely small probability to the true label incurs a large loss.
+For instance, if $t=1$, the losses at $y=0.01$ and $y=0.00001$
+are approximately $4.6$ and $11.5$, respectively, unlike the
+nearly identical squared errors.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.8\linewidth,height=5.4cm,
+  xlabel={$y$ (predicted probability of class $1$)},
+  ylabel={$\mathcal L_{\mathrm{CE}}(y,t)$},
+  xmin=0,xmax=1,ymin=0,ymax=5,
+  domain=0.007:0.993,samples=201,
+  axis lines=left,grid=major,grid style={black!8},
+  legend style={at={(0.5,0.97)},anchor=north,
+    draw=none,fill=none,font=\small},
+]
+\addplot[very thick,blue!70!black] {-ln(x)};
+\addlegendentry{$t=1:\ -\log y$}
+\addplot[very thick,orange!85!black] {-ln(1-x)};
+\addlegendentry{$t=0:\ -\log(1-y)$}
+\end{axis}
+\end{tikzpicture}
+\caption{Binary cross-entropy for both target classes. The loss
+diverges as the predicted probability of the true class
+approaches zero.}
+\end{figure}
+
+Because $t\in\{0,1\}$, the two cases combine into
+\[
+  \boxed{\mathcal L_{\mathrm{CE}}(y,t)
+  =-t\log y-(1-t)\log(1-y).}
+\]
