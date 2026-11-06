@@ -28,10 +28,26 @@ $\sigma(z)\to1$ as $z\to+\infty$, and $\sigma(0)=1/2$.
 Thus $y$ may be interpreted as a predicted probability of class $1$;
 thresholding $y$ at $1/2$ is equivalent to thresholding $z$ at $0$.
 
-For now retain squared-error loss,
-$\mathcal L_{\mathrm{SE}}(y,t)=\frac12(y-t)^2$,
-with binary target $t\in\{0,1\}$. The logistic derivative has the
-convenient form
+\noindent\textbf{Setup and computation.}
+For one training example $(\mathbf x,t)$ with $t\in\{0,1\}$,
+retain squared-error loss for now. The forward computation is
+\[
+  \underbrace{z=\mathbf w^\top\mathbf x}_{\text{linear score}}
+  \ \longrightarrow\
+  \underbrace{y=\sigma(z)}_{\text{prediction}}
+  \ \longrightarrow\
+  \underbrace{\mathcal L_{\mathrm{SE}}(y,t)
+    =\tfrac12(y-t)^2}_{\text{loss}}.
+\]
+To train by gradient descent, we need
+$\partial\mathcal L_{\mathrm{SE}}/\partial w_j$.
+The chain rule differentiates this computation in reverse:
+first $\partial\mathcal L_{\mathrm{SE}}/\partial y$,
+then $d\mathcal L_{\mathrm{SE}}/dz$,
+and finally $\partial\mathcal L_{\mathrm{SE}}/\partial w_j$.
+
+\noindent\textbf{Derivatives.}
+The logistic derivative has the convenient form
 \[
   \sigma'(z)
   =\frac{e^{-z}}{(1+e^{-z})^2}
