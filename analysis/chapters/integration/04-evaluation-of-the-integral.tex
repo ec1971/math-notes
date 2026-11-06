@@ -1,0 +1,351 @@
+% !TeX root = ../../main.tex
+
+\subsection{Evaluation of the Integral}
+\label{ana:subsec:evaluation-integral}
+
+To evaluate a multiple integral, we reduce it to successive
+one-variable integrals. We first recall how the fundamental theorem
+of calculus evaluates each of these, then establish the reduction
+by Fubini's theorem.
+
+\begin{thm}[12.1: Fundamental theorem of calculus]
+\munkreslabel{12.1}{ana:thm:fundamental-calculus}
+Let $f:[a,b]\to\mathbb R$ be continuous.
+\begin{enumerate}
+\item[(a)] If $F(x)=\int_a^x f(t)\,dt$, then $F'(x)=f(x)$
+(for endpoints, take one-sided derivatives).
+\item[(b)] If $g'(x)=f(x)$ on $[a,b]$, then
+\[
+\boxed{\int_a^b f(t)\,dt=g(b)-g(a).}
+\]
+\end{enumerate}
+\end{thm}
+
+\begin{remark}
+Part (a) guarantees that a continuous function has an
+antiderivative, namely $F(x)=\int_a^x f$.
+Part (b) evaluates the integral using any antiderivative $g$.
+Thus existence is guaranteed in theory, while finding a usable
+antiderivative may still be difficult in practice.
+\end{remark}
+
+
+\begin{remark}[An integrable function may have nonintegrable slices]
+For a bounded function on $Q=A\times B$, existence of $\int_Q f$
+does not guarantee that $\int_B f(x,y)\,dy$ exists for every
+fixed $x\in A$. Thus the usual iterated integral may not be defined.
+\end{remark}
+
+\begin{eg}[An integrable double integral with a nonintegrable slice]
+On $Q=[0,1]^2$, define
+\[
+f(x,y)=
+\begin{cases}
+1,&x=0,\ y\in\mathbb Q,\\
+0,&\text{otherwise}.
+\end{cases}
+\]
+For $x>0$, $f$ vanishes on a neighborhood of $(x,y)$.
+Thus its discontinuity set is contained in
+$\{0\}\times[0,1]$, a measure-zero subset of $\mathbb R^2$.
+By Theorem~\ref{ana:thm:lebesgue-criterion}, $f$ is Riemann
+integrable over $Q$, and Theorem~\ref{ana:thm:vanishing-ae}(a)
+gives $\int_Q f=0$.
+
+Yet the slice $y\mapsto f(0,y)$ is the Dirichlet function on
+$[0,1]$, discontinuous everywhere and hence not Riemann
+integrable.
+The reason is dimensional: $\{0\}\times[0,1]$ has measure
+zero in $\mathbb R^2$, whereas the corresponding interval
+$[0,1]$ has positive length in $\mathbb R$.
+\end{eg}
+
+
+Fubini's theorem resolves this difficulty using lower and upper
+integrals of the slices. If $f$ is Riemann integrable on
+$Q=A\times B$, then
+taking the \emph{lower} or \emph{upper} integral over $B$
+for each fixed $x\in A$ produces a function of $x$
+that is Riemann integrable over $A$.
+Both resulting outer integrals equal $\int_Q f$,
+\emph{even when some individual slices are not integrable over $B$}.
+
+\begin{thm}[12.2: Fubini's theorem]
+\munkreslabel{12.2}{ana:thm:fubini}
+Let $Q=A\times B$, where $A$ is a rectangle in
+$\mathbb R^k$ and $B$ is a rectangle in $\mathbb R^n$.
+Let $f:Q\to\mathbb R$ be bounded, written $f(x,y)$
+for $x\in A$ and $y\in B$. For each $x\in A$, consider
+the lower and upper integrals
+\[
+\underline{\int_{y\in B}} f(x,y),
+\qquad
+\overline{\int_{y\in B}} f(x,y).
+\]
+If $f$ is Riemann integrable over $Q$, then these two
+functions of $x$ are Riemann integrable over $A$, and
+\[
+\boxed{
+\int_Q f
+=\int_{x\in A}\underline{\int_{y\in B}} f(x,y)
+=\int_{x\in A}\overline{\int_{y\in B}} f(x,y).
+}
+\]
+\end{thm}
+
+To interpret the inner lower integral, consider
+\[
+\underline{\int_{y\in B}} f(x,y).
+\]
+Fix $x\in A$. The variable $x$ is a parameter, rather than a
+variable of integration. The remaining bounded function of $y$
+is the \emph{slice}
+\[
+f_x:B\to\mathbb R,\qquad f_x(y)=f(x,y).
+\]
+The expression above is therefore just the lower integral of
+this slice over $B$, written equivalently as
+\[
+\boxed{
+\underline{\int_{y\in B}} f(x,y)
+=\underline{\int_B} f_x(y).
+}
+\]
+Recall that a lower integral is the supremum of all lower
+sums. Thus, for this fixed $x$,
+\[
+\underline{\int_B} f_x
+=\sup_{P_B}L(f_x,P_B),
+\]
+where $P_B$ ranges over partitions of $B$ (not of $A$ or $Q$).
+Because $f$ is bounded, this supremum is defined even if
+the slice $f_x$ is not Riemann integrable.
+
+Repeating the construction for each $x\in A$ defines a
+real-valued function on $A$:
+\[
+\boxed{
+\underline I:A\to\mathbb R,\qquad
+\underline I(x)=\underline{\int_B}f_x.
+}
+\]
+The outer integral in the theorem is the integral of this
+function over $A$.
+
+\begin{eg}[A three-dimensional product: identifying the objects]
+Let
+\[
+A=[0,1]^2\subseteq\mathbb R^2,\qquad
+B=[0,1]\subseteq\mathbb R,\qquad
+Q=A\times B=[0,1]^3.
+\]
+Thus $x=(u,v)\in A$, $y=t\in B$, and consider
+$f:Q\to\mathbb R$ given by $f((u,v),t)=u+v+t$.
+
+\emph{Fix $x=(u,v)$.} The corresponding slice is a function
+on the one-dimensional rectangle $B$:
+\[
+f_x:B\to\mathbb R,\qquad f_x(t)=u+v+t,
+\]
+where $u,v$ are constants and only $t$ varies.
+The inner lower integral in the theorem becomes
+\[
+\underline{\int_{y\in B}}f(x,y)
+=\underline{\int_B}f_x(t)
+=\underline{\int_0^1}(u+v+t)\,dt.
+\]
+For each fixed $(u,v)$, this expression produces one real
+number. Letting $(u,v)$ vary defines the function
+\[
+\underline I:A\to\mathbb R,\qquad
+\underline I(u,v)=\underline{\int_0^1}(u+v+t)\,dt.
+\]
+The theorem then considers the outer integral
+$\int_A\underline I$ over the two-dimensional rectangle $A$.
+\end{eg}
+
+
+\begin{proof}
+Write
+\[
+\underline I(x)=\underline{\int_B}f(x,y),\qquad
+\overline I(x)=\overline{\int_B}f(x,y).
+\]
+Let $P=(P_A,P_B)$ be a partition of $Q=A\times B$.
+Write $R_A$ and $R_B$ for the subrectangles of $A$ and
+$B$ determined by $P_A$ and $P_B$.
+
+We first prove $L(f,P)\le L(\underline I,P_A)$.
+Fix $R_A$ and $x_0\in R_A$. For every $R_B$,
+\[
+m_{R_A\times R_B}(f)\le f(x_0,y)
+\quad(y\in R_B),
+\qquad
+m_{R_A\times R_B}(f)\le m_{R_B}(f(x_0,\cdot)).
+\]
+Multiplying by $v(R_B)$ and summing over $R_B$ gives
+\[
+\sum_{R_B}m_{R_A\times R_B}(f)v(R_B)
+\le L(f(x_0,\cdot),P_B)
+\le \underline I(x_0).
+\]
+The left side is independent of $x_0$. Taking the
+infimum over $R_A$, multiplying by $v(R_A)$, and
+summing over $R_A$, we obtain
+\[
+\begin{aligned}
+L(f,P)
+&=\sum_{R_A}v(R_A)
+  \sum_{R_B}m_{R_A\times R_B}(f)v(R_B)\\
+&\le \sum_{R_A}m_{R_A}(\underline I)v(R_A)
+=L(\underline I,P_A).
+\end{aligned}
+\]
+Similarly, for each $x_0\in R_A$,
+\[
+\overline I(x_0)\le U(f(x_0,\cdot),P_B)
+\le\sum_{R_B}M_{R_A\times R_B}(f)v(R_B).
+\]
+Taking the supremum over $R_A$ and summing gives
+$U(\overline I,P_A)\le U(f,P)$.
+Since $\underline I(x)\le\overline I(x)$ for every
+$x\in A$, the remaining comparisons follow from
+monotonicity of lower and upper sums.
+
+Thus the central comparisons are
+\[
+\begin{aligned}
+L(f,P)&\le L(\underline I,P_A)
+\le U(\underline I,P_A)
+\le U(\overline I,P_A)\le U(f,P),\\
+L(f,P)&\le L(\underline I,P_A)
+\le L(\overline I,P_A)
+\le U(\overline I,P_A)\le U(f,P).
+\end{aligned}
+\]
+The Riemann criterion now completes the proof.
+
+Since $f$ is integrable, for every $\varepsilon>0$ there is
+a partition $P$ with
+\[
+U(f,P)-L(f,P)<\varepsilon.
+\]
+The two chains then imply
+\[
+\begin{aligned}
+0&\le U(\underline I,P_A)-L(\underline I,P_A)<\varepsilon,\\
+0&\le U(\overline I,P_A)-L(\overline I,P_A)<\varepsilon.
+\end{aligned}
+\]
+Thus both functions are integrable over $A$ by Riemann's
+criterion. Moreover, their integrals, as well as $\int_Q f$,
+lie between $L(f,P)$ and $U(f,P)$; because this interval can
+be made arbitrarily short, they must coincide:
+\[
+\boxed{\int_A\underline I=\int_Q f=\int_A\overline I.}
+\]
+\end{proof}
+
+
+
+\begin{cor}[12.3: Ordinary iterated integrals]
+\munkreslabel{12.3}{ana:cor:fubini-ordinary}
+Let $Q=A\times B$ and $f:Q\to\mathbb R$ be bounded and
+Riemann integrable. If for every $x\in A$ the slice
+$y\mapsto f(x,y)$ is Riemann integrable over $B$, then
+\[
+\boxed{
+\int_Q f
+=\int_{x\in A}\left(\int_{y\in B}f(x,y)\right).
+}
+\]
+\end{cor}
+\begin{proof}
+For each fixed $x\in A$, integrability of the slice says
+that its lower and upper integrals coincide with its
+ordinary integral:
+\[
+\underline I(x)
+=\underline{\int_B}f(x,y)
+=\int_B f(x,y)
+=\overline{\int_B}f(x,y)
+=\overline I(x).
+\]
+Thus the inner ordinary integral defines the same function
+on $A$ as $\underline I$ (or $\overline I$). Theorem~
+\ref{ana:thm:fubini} already guarantees that this function
+is integrable over $A$ and that
+\[
+\int_Q f=\int_A\underline I
+=\int_A\left(\int_B f(x,y)\right).
+\]
+No continuity of $f$ is required.
+\end{proof}
+
+\begin{cor}[12.4: Successive one-dimensional integration]
+\munkreslabel{12.4}{ana:cor:fubini-continuous}
+Let $Q=I_1\times\cdots\times I_n$, where each $I_j$ is a
+closed interval, and let $f:Q\to\mathbb R$ be continuous.
+Then
+\[
+\boxed{
+\int_Q f=
+\int_{x_1\in I_1}\cdots
+\int_{x_n\in I_n}f(x_1,\ldots,x_n).
+}
+\]
+\end{cor}
+\begin{proof}
+We apply Corollary~\ref{ana:cor:fubini-ordinary}
+repeatedly, integrating out one coordinate at a time.
+
+\emph{Why can we apply it to $f$?}
+Since $f$ is continuous on the compact rectangle $Q$,
+Theorem~10.4 implies that $f$ is Riemann integrable.
+For each fixed $x=(x_1,\ldots,x_{n-1})$, the map
+\[
+t\longmapsto (x,t)\longmapsto f(x,t)
+\]
+is a composition of continuous maps, hence the slice
+$t\mapsto f(x,t)$ is continuous on $I_n$.
+By Theorem~10.4 again, this slice is Riemann integrable.
+Thus both hypotheses of Corollary~
+\ref{ana:cor:fubini-ordinary} hold with
+$A=I_1\times\cdots\times I_{n-1}$ and $B=I_n$.
+We obtain
+\[
+\int_Q f=\int_A g,\qquad
+g(x)=\int_{I_n}f(x,t)\,dt.
+\]
+
+\emph{Why can we apply it again to $g$?}
+We show that $g$ is continuous. Write $I_n=[a,b]$.
+For $x,x'\in A$, linearity and the integral estimate give
+\[
+\begin{aligned}
+|g(x)-g(x')|
+&=\left|\int_a^b\bigl(f(x,t)-f(x',t)\bigr)\,dt\right|\\
+&\le\int_a^b|f(x,t)-f(x',t)|\,dt\\
+&\le(b-a)\sup_{t\in I_n}|f(x,t)-f(x',t)|.
+\end{aligned}
+\]
+Because $f$ is uniformly continuous on compact $Q$,
+given $\varepsilon>0$ there is $\delta>0$ such that
+$\|x-x'\|<\delta$ implies
+\[
+|f(x,t)-f(x',t)|
+<\frac{\varepsilon}{\max\{1,b-a\}}
+\quad\text{for every }t\in I_n,
+\]
+since $\|(x,t)-(x',t)\|=\|x-x'\|$.
+Consequently $|g(x)-g(x')|<\varepsilon$
+(if $a=b$, then $g=0$). Thus $g$ is continuous.
+
+Continuity of $g$ gives integrability over $A$ and integrability
+of each of its one-variable slices. We may therefore apply
+Corollary~\ref{ana:cor:fubini-ordinary} to $g$,
+splitting $A$ into
+$(I_1\times\cdots\times I_{n-2})\times I_{n-1}$.
+Repeating this argument proves the stated iterated-integral
+formula.
+\end{proof}

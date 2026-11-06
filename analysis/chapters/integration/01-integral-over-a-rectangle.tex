@@ -1,0 +1,663 @@
+% !TeX root = ../../main.tex
+
+\subsection{The Integral over a Rectangle}
+\label{ana:subsec:rectangles-volume}
+\label{ana:subsec:lower-upper-sums}
+\label{ana:subsec:integral-properties}
+
+\begin{defi}[Rectangle and component intervals]
+A \emph{rectangle} in $\mathbb R^n$ is a set of the form
+\[
+ Q=[a_1,b_1]\times[a_2,b_2]\times\cdots\times[a_n,b_n],
+ \qquad a_i\le b_i.
+\]
+Each closed interval $[a_i,b_i]$ is called a
+\emph{component interval} of $Q$.
+\end{defi}
+
+The side length in the $i$th coordinate direction is
+$b_i-a_i$. Two numerical quantities associated with a
+rectangle will be useful.
+
+\begin{defi}[Width and volume]
+For a rectangle $Q=\prod_{i=1}^n[a_i,b_i]$, its
+\emph{width} is
+\[
+ \operatorname{width}(Q)=\max_{1\le i\le n}(b_i-a_i),
+\]
+and its \emph{volume} is
+\[
+ v(Q)=\prod_{i=1}^n(b_i-a_i).
+\]
+\end{defi}
+
+\begin{center}
+\begin{tikzpicture}[
+ x={(.9cm,0cm)},y={(-.5cm,.35cm)},z={(0cm,.8cm)},
+ font=\small]
+ % Oblique projection of Q=[2,6] x [1,3] x [1,4].
+ \coordinate (A) at (2,1,1);
+ \coordinate (B) at (6,1,1);
+ \coordinate (C) at (6,3,1);
+ \coordinate (D) at (2,3,1);
+ \coordinate (At) at (2,1,4);
+ \coordinate (Bt) at (6,1,4);
+ \coordinate (Ct) at (6,3,4);
+ \coordinate (Dt) at (2,3,4);
+ % The component intervals are marked on the three coordinate axes.
+ \draw[->,black!50] (0,0,0)--(7.1,0,0) node[right] {$x_1$};
+ \draw[->,black!50] (0,0,0)--(0,4.6,0) node[above left] {$x_2$};
+ \draw[->,black!50] (0,0,0)--(0,0,4.5) node[above left] {$x_3$};
+ \draw[very thick,blue!70!black] (2,0,0)--(6,0,0)
+  node[midway,below=13pt] {$[a_1,b_1]$};
+ \draw[very thick,orange!80!black] (0,1,0)--(0,3,0)
+  node[midway,above,sloped] {$[a_2,b_2]$};
+ \draw[very thick,green!45!black] (0,0,1)--(0,0,4)
+  node[midway,left=5pt] {$[a_3,b_3]$};
+ \foreach \x/\lab in {2/a_1=2,6/b_1=6}{
+  \fill[blue!70!black] (\x,0,0) circle (1.4pt);
+  \node[below=2pt] at (\x,0,0) {$\lab$};
+ }
+ \foreach \y/\lab in {1/1,3/3}{
+  \fill[orange!80!black] (0,\y,0) circle (1.4pt);
+  \node[below left=1pt] at (0,\y,0) {$\lab$};
+ }
+ \foreach \z in {1,4}{
+  \fill[green!45!black] (0,0,\z) circle (1.4pt);
+ }
+ \node[right=2pt] at (0,0,1) {$a_3=1$};
+ \node[left=2pt] at (0,0,4) {$b_3=4$};
+ % Three visible faces; dashed edges meet at the hidden corner C.
+ \fill[blue!7] (A)--(B)--(Bt)--(At)--cycle;
+ \fill[orange!10] (A)--(D)--(Dt)--(At)--cycle;
+ \fill[blue!13] (At)--(Bt)--(Ct)--(Dt)--cycle;
+ \draw[dashed,black!30] (B)--(C)--(D) (C)--(Ct);
+ \draw[thick,blue!70!black] (A)--(B) (At)--(Bt) (Dt)--(Ct);
+ \draw[thick,orange!80!black] (A)--(D) (At)--(Dt) (Bt)--(Ct);
+ \draw[thick,green!45!black] (A)--(At) (B)--(Bt) (D)--(Dt);
+ % Dimension arrows sit outside the faces.
+ \draw[<->,blue!70!black] (2,1,.55)--(6,1,.55)
+  node[midway,below] {$b_1-a_1=4$};
+ \draw[<->,orange!80!black] (1,1,4.2)--(1,3,4.2)
+  node[midway,above=15pt] {$b_2-a_2=2$};
+ \draw[<->,green!45!black] (6.6,1,1)--(6.6,1,4)
+  node[midway,right] {$b_3-a_3=3$};
+ \node at (4,1,2.9) {$Q$};
+ \node[fill=blue!7,inner sep=2pt] at (4,1,2.1)
+  {$v(Q)=4\cdot2\cdot3=24$};
+\end{tikzpicture}
+
+{\small $Q=[2,6]\times[1,3]\times[1,4]$,
+\quad $\operatorname{width}(Q)=\max\{4,2,3\}=4$.}
+
+{\small The colored intervals on the axes are the component intervals.
+Matching colors identify parallel sides; volume measures the whole box.}
+\end{center}
+
+\begin{remark}
+For $n=1$, the rectangle is just $[a,b]$, and both its
+width and its volume equal $b-a$, the \emph{length} of
+the interval. In $\mathbb R^2$ the volume is the usual
+area, and in $\mathbb R^3$ it is the usual spatial volume.
+If any component interval has length zero, then $v(Q)=0$.
+
+Width and volume measure different things: width controls
+the largest side length of a rectangle, whereas volume
+multiplies all its side lengths.
+\end{remark}
+
+\label{ana:subsec:interval-partitions}
+
+We first divide a single interval into smaller intervals.
+To partition a rectangle in $\mathbb R^n$, we perform
+the same construction independently in each coordinate.
+
+\begin{defi}[Partition of an interval and determined subintervals]
+Let $[a,b]\subseteq\mathbb R$ be a closed interval.
+A \emph{partition} $P$ of $[a,b]$ is a finite set of points
+in $[a,b]$ containing the endpoints $a$ and $b$.
+For $a<b$, order the points as
+\[
+ P=\{t_0,t_1,\ldots,t_k\},
+ \qquad a=t_0<t_1<\cdots<t_k=b.
+\]
+Each interval $[t_{i-1},t_i]$, for $1\le i\le k$,
+is a \emph{subinterval determined by $P$}.
+\end{defi}
+
+The partition is the set of division \emph{points};
+the subintervals are the pieces those points determine.
+For example, $P=\{0,\frac12,1\}$ partitions $[0,1]$
+into $[0,\frac12]$ and $[\frac12,1]$.
+
+\begin{defi}[Partition of a rectangle and determined subrectangles]
+Let
+\[
+ Q=[a_1,b_1]\times\cdots\times[a_n,b_n]
+ \subseteq\mathbb R^n.
+\]
+A \emph{partition} of $Q$ is an $n$-tuple
+$P=(P_1,\ldots,P_n)$, where $P_j$ is a partition
+of the $j$th component interval $[a_j,b_j]$.
+For each $j$, choose any subinterval $I_j$
+determined by $P_j$. The product
+\[
+ R=I_1\times\cdots\times I_n
+\]
+is a \emph{subrectangle determined by $P$}.
+\end{defi}
+
+Thus the rectangle partition is not an arbitrary finite
+set of points in $Q$: it is a collection of one-dimensional
+partitions, one for each coordinate, which together
+determine a grid. In dimension one this reduces to the
+previous definition.
+
+\begin{eg}
+For $Q=[0,2]\times[0,3]$, take
+\[
+ P_1=\{0,1,2\},
+ \qquad P_2=\{0,1,2,3\}.
+\]
+The partition $P=(P_1,P_2)$ determines
+$2\cdot3=6$ subrectangles, including
+$[0,1]\times[1,2]$.
+\end{eg}
+
+\begin{defi}[Mesh of a partition]
+The \emph{mesh} of a rectangle partition $P$
+is the maximum width of its determined subrectangles:
+\[
+ \operatorname{mesh}(P)
+ =\max_{R\text{ determined by }P}
+   \operatorname{width}(R).
+\]
+\end{defi}
+
+\begin{samepage}
+The mesh therefore measures the largest coordinate-side
+length among all the pieces. A small mesh means that
+every subrectangle is narrow in every coordinate direction.
+
+\begin{eg}[From interval partitions to a three-dimensional grid]
+For the box $Q=[2,6]\times[1,3]\times[1,4]$ shown above, take
+\[
+ P_1=\{2,3,4,6\},\qquad
+ P_2=\{1,2,3\},\qquad
+ P_3=\{1,2,4\}.
+\]
+The partition $P=(P_1,P_2,P_3)$ determines $3\cdot2\cdot2=12$
+subrectangles. Choosing one subinterval on each axis gives the subrectangle
+\[
+ R=\underbrace{[2,3]}_{I_1}
+   \times\underbrace{[1,2]}_{I_2}
+   \times\underbrace{[1,2]}_{I_3}\subseteq Q.
+\]
+
+\begin{center}
+\begin{tikzpicture}[
+ x={(.9cm,0cm)},y={(-.5cm,.35cm)},z={(0cm,.8cm)},
+ font=\small]
+ % Use the same box and projection as the rectangle illustration.
+ \coordinate (A) at (2,1,1);
+ \coordinate (B) at (6,1,1);
+ \coordinate (C) at (6,3,1);
+ \coordinate (D) at (2,3,1);
+ \coordinate (At) at (2,1,4);
+ \coordinate (Bt) at (6,1,4);
+ \coordinate (Ct) at (6,3,4);
+ \coordinate (Dt) at (2,3,4);
+ \draw[->,black!50] (0,0,0)--(7.1,0,0) node[right] {$x_1$};
+ \draw[->,black!50] (0,0,0)--(0,4.6,0) node[above left] {$x_2$};
+ \draw[->,black!50] (0,0,0)--(0,0,4.5) node[above left] {$x_3$};
+ % Dots are partition points; purple segments are selected subintervals.
+ \draw[thick,blue!70!black] (2,0,0)--(6,0,0);
+ \draw[thick,orange!80!black] (0,1,0)--(0,3,0);
+ \draw[thick,green!45!black] (0,0,1)--(0,0,4);
+ \draw[very thick,purple!75!black]
+  (2,0,0)--(3,0,0) (0,1,0)--(0,2,0) (0,0,1)--(0,0,2);
+ \foreach \x in {2,3,4,6}{
+  \fill[blue!70!black] (\x,0,0) circle (1.7pt);
+  \node[below=3pt] at (\x,0,0) {$\x$};
+ }
+ \foreach \y in {1,2,3}{
+  \fill[orange!80!black] (0,\y,0) circle (1.7pt);
+  \node[below left=2pt] at (0,\y,0) {$\y$};
+ }
+ \foreach \z in {1,2,4}{
+  \fill[green!45!black] (0,0,\z) circle (1.7pt);
+ }
+ \node[right=3pt] at (0,0,1) {$1$};
+ \node[right=3pt] at (0,0,2) {$2$};
+ \node[left=3pt] at (0,0,4) {$4$};
+ \node[blue!70!black] at (5,0,-.9) {$P_1$};
+ \node[orange!80!black,left=5pt] at (0,3.8,0) {$P_2$};
+ \node[green!45!black,left=5pt] at (0,0,3) {$P_3$};
+ % The visible face grids show the coordinate cuts through the box.
+ \fill[blue!5] (A)--(B)--(Bt)--(At)--cycle;
+ \fill[orange!7] (A)--(D)--(Dt)--(At)--cycle;
+ \fill[blue!10] (At)--(Bt)--(Ct)--(Dt)--cycle;
+ \draw[dashed,black!25] (B)--(C)--(D) (C)--(Ct);
+ \foreach \x in {3,4}{
+  \draw[black!40] (\x,1,1)--(\x,1,4)--(\x,3,4);
+ }
+ \draw[black!40] (2,2,1)--(2,2,4)--(6,2,4);
+ \draw[black!40] (2,3,2)--(2,1,2)--(6,1,2);
+ \draw[thick,blue!70!black] (A)--(B) (At)--(Bt) (Dt)--(Ct);
+ \draw[thick,orange!80!black] (A)--(D) (At)--(Dt) (Bt)--(Ct);
+ \draw[thick,green!45!black] (A)--(At) (B)--(Bt) (D)--(Dt);
+ % Highlight R=[2,3] x [1,2] x [1,2], not the whole grid.
+ \fill[purple!13] (2,1,1)--(3,1,1)--(3,1,2)--(2,1,2)--cycle;
+ \fill[purple!20] (2,1,1)--(2,2,1)--(2,2,2)--(2,1,2)--cycle;
+ \fill[purple!28] (2,1,2)--(3,1,2)--(3,2,2)--(2,2,2)--cycle;
+ \draw[very thick,purple!75!black]
+  (2,1,1)--(3,1,1)--(3,1,2)--(2,1,2)--cycle
+  (2,1,1)--(2,2,1)--(2,2,2)--(2,1,2)
+  (2,2,2)--(3,2,2)--(3,1,2);
+ \node[purple!75!black] at (2.5,1,1.5) {$R$};
+ \node[purple!75!black,fill=blue!5,inner sep=2pt]
+  (Rlabel) at (4.7,1,1.5) {subrectangle $R$};
+ \draw[->,purple!75!black] (Rlabel.west)--(3,1,1.5);
+ \node[above right] at (Ct) {$Q$};
+ \draw[<->,blue!70!black] (4,1,4.35)--(6,1,4.35)
+  node[midway,above] {length $2$};
+\end{tikzpicture}
+
+{\small Dots mark the points of $P_1,P_2,P_3$.
+The purple subintervals $I_1,I_2,I_3$ determine the purple
+subrectangle $R\subseteq Q$.}
+\end{center}
+
+Here $\operatorname{width}(R)=1$ and $v(R)=1$, but
+$\operatorname{mesh}(P)=2$: the longest side among \emph{all}
+subrectangles has length $2$, as marked. In particular, $[4,6]$
+in the first coordinate and $[2,4]$ in the third both have length $2$.
+The mesh belongs to the whole partition, not to the selected piece.
+\end{eg}
+\end{samepage}
+
+With a partition in place, we approximate the integral by bounding
+the function on each subrectangle and summing the resulting
+contributions.
+Let $f:Q\to\mathbb R$ be bounded and $P$ a partition of $Q$.
+
+\begin{defi}[Bounds on a subrectangle]
+For each subrectangle $R$ determined by $P$, define
+\[
+m_R=\inf_{x\in R}f(x),\qquad
+M_R=\sup_{x\in R}f(x).
+\]
+These are the greatest lower bound and least upper bound of the
+values of $f$ on $R$. If $f$ is continuous, they are attained,
+since every subrectangle is compact.
+\end{defi}
+
+\begin{defi}[Lower and upper sums]
+The \emph{lower sum} and \emph{upper sum} are
+\[
+L(f,P)=\sum_R m_R v(R),\qquad
+U(f,P)=\sum_R M_R v(R),
+\]
+where $R$ ranges over all subrectangles determined by $P$.
+\end{defi}
+
+Thus the lower and upper sums weight the infimum and supremum
+on each subrectangle by its volume. Their difference is
+\[
+U(f,P)-L(f,P)=\sum_R\bigl(M_R-m_R\bigr)v(R),
+\]
+the volume-weighted sum of the oscillations on the subrectangles.
+
+These sums are finite. Indeed, if the $i$th component
+partition contains $k_i+1$ points, then $P$ determines
+$\prod_{i=1}^n k_i$ subrectangles. The boundedness of $f$
+ensures that all summands are finite. As $m_R\le M_R$
+and $v(R)\ge0$, we have $L(f,P)\le U(f,P)$.
+
+
+\begin{lemma}[10.1: Monotonicity under refinement]
+\munkreslabel{10.1}{ana:lem:refinement-sums}
+Let $Q$ be a rectangle, $f:Q\to\mathbb R$ bounded,
+and $P'$ a refinement of a partition $P$. Then
+\[
+L(f,P)\le L(f,P'),\qquad U(f,P')\le U(f,P).
+\]
+\end{lemma}
+
+\begin{proof}
+A refinement adds finitely many points to the component partitions.
+It therefore suffices to consider adjoining one point to a single
+component partition and then repeat the argument.
+
+The new point splits each affected subrectangle $R$ into $R'$ and
+$R''$, leaving the other subrectangles unchanged. Since
+$R',R''\subseteq R$, we have
+\[
+m_R\le m_{R'},m_{R''},
+\qquad
+M_{R'},M_{R''}\le M_R.
+\]
+
+Using $v(R)=v(R')+v(R'')$, the contribution to the lower sum satisfies
+\[
+\boxed{
+m_Rv(R)\le m_{R'}v(R')+m_{R''}v(R'').
+}
+\]
+Similarly, for the upper sum,
+\[
+M_{R'}v(R')+M_{R''}v(R'')\le M_Rv(R).
+\]
+
+Summing over the affected subrectangles gives the inequalities
+for this refinement. Repeating the argument for the remaining
+added points proves the result.
+\end{proof}
+
+
+\begin{lemma}[10.2: Comparing sums from arbitrary partitions]
+\munkreslabel{10.2}{ana:lem:lower-below-any-upper}
+Let $Q$ be a rectangle and $f:Q\to\mathbb R$ bounded.
+For any two partitions $P$ and $P'$ of $Q$,
+\[
+L(f,P)\le U(f,P').
+\]
+\end{lemma}
+
+\begin{proof}
+Two facts suffice: for the same partition, the lower sum
+does not exceed the upper sum; and under refinement,
+lower sums cannot decrease while upper sums cannot increase.
+
+Let $P''$ be the common refinement of $P$ and $P'$.
+Applying these facts in order gives
+\[
+\boxed{
+\underbrace{L(f,P)\le L(f,P'')}_{\text{refinement}}
+\le
+\underbrace{U(f,P'')}_{\text{same partition}}
+\le
+\underbrace{U(f,P')}_{\text{refinement}}.
+}
+\]
+\end{proof}
+
+
+We can now define the integral by taking the best lower and upper
+bounds supplied by all partitions.
+
+\begin{defi}[Lower and upper integrals]
+Let $Q$ be a rectangle and $f:Q\to\mathbb R$ bounded. Define the
+\emph{lower integral} and \emph{upper integral} by
+\[
+\underline{\int_Q}f=\sup_P L(f,P),
+\qquad
+\overline{\int_Q}f=\inf_P U(f,P),
+\]
+where $P$ ranges over all finite partitions of $Q$. There are
+infinitely many possible partitions, but each sum is finite.
+\end{defi}
+
+By Lemma~\ref{ana:lem:lower-below-any-upper}, any fixed upper sum
+bounds all lower sums from above, and any fixed lower sum bounds
+all upper sums from below. Both collections are nonempty, so
+completeness of $\mathbb R$ guarantees that the lower and upper
+integrals exist as finite real numbers.
+
+\begin{defi}[Riemann integrability]
+Let $Q$ be a rectangle. A bounded function $f:Q\to\mathbb R$ is \emph{Riemann integrable}
+over $Q$ if its lower and upper integrals agree:
+\[
+\boxed{\underline{\int_Q}f=\overline{\int_Q}f.}
+\]
+Their common value is a real number, called the \emph{integral of
+$f$ over $Q$} and denoted by $\int_Q f$.
+\end{defi}
+
+
+\begin{thm}[10.3: Riemann condition]
+\munkreslabel{10.3}{ana:thm:riemann-condition}
+Let $Q$ be a rectangle and $f:Q\to\mathbb R$ bounded. Then
+\[
+\underline{\int_Q}f\le\overline{\int_Q}f.
+\]
+Equality holds if and only if for every $\varepsilon>0$ there
+is a partition $P$ of $Q$ such that
+\[
+U(f,P)-L(f,P)<\varepsilon.
+\]
+\end{thm}
+
+\begin{proof}
+We first establish the inequality. By Lemma~\ref{ana:lem:lower-below-any-upper}, for any
+fixed partition $P'$, the upper sum $U(f,P')$ is an
+upper bound for all lower sums $L(f,P)$. Since the
+supremum is the least upper bound,
+\[
+\sup_P L(f,P)\le U(f,P').
+\]
+This holds for every $P'$, so $\sup_P L(f,P)$ is a
+lower bound for all upper sums; the infimum, being
+the greatest lower bound, therefore satisfies
+\[
+\boxed{
+\underline{\int_Q}f
+=\sup_P L(f,P)
+\le\inf_{P'}U(f,P')
+=\overline{\int_Q}f.
+}
+\]
+
+Now suppose $f$ is integrable, with common integral $I$.
+By the definitions of supremum and infimum, for any
+$\varepsilon>0$ there are partitions $P_1,P_2$ satisfying
+\[
+L(f,P_1)>I-\frac{\varepsilon}{2},
+\qquad
+U(f,P_2)<I+\frac{\varepsilon}{2}.
+\]
+Take their common refinement $P$. Monotonicity under
+refinement gives
+\[
+0\le U(f,P)-L(f,P)
+\le U(f,P_2)-L(f,P_1)<\varepsilon.
+\]
+
+Conversely, suppose $f$ is not integrable and put
+\[
+\varepsilon_0=
+\overline{\int_Q}f-\underline{\int_Q}f>0.
+\]
+For every partition $P$, the definitions of supremum
+and infimum imply
+\[
+\boxed{
+U(f,P)-L(f,P)\ge
+\overline{\int_Q}f-\underline{\int_Q}f
+=\varepsilon_0.
+}
+\]
+Thus no partition satisfies the required strict inequality
+for $\varepsilon_0$, proving the contrapositive.
+\end{proof}
+
+
+The Riemann condition immediately handles constant functions.
+It also identifies volume with the integral of $1$, giving
+additivity over the subrectangles of any partition.
+
+\begin{thm}[10.4: Integrating a constant function]
+\munkreslabel{10.4}{ana:thm:constant-integral}
+Every constant function $f(x)=c$ on a rectangle $Q$ is integrable.
+For every partition $P$ of $Q$,
+\[
+ \int_Q c=c\,v(Q)=c\sum_R v(R),
+\]
+where $R$ ranges over the subrectangles determined by $P$.
+\end{thm}
+\begin{proof}
+If $v(Q)=0$, every subrectangle has volume zero, so all sums
+vanish and the result follows. Otherwise, on each subrectangle
+$m_R=M_R=c$, hence
+\[
+ L(c,P)=c\sum_R v(R)=U(c,P).
+\]
+The Riemann condition gives integrability. Since the integral
+lies between these equal sums, it equals $c\sum_R v(R)$
+for every $P$. For the trivial partition, whose only
+subrectangle is $Q$, this is $c\,v(Q)$.
+\end{proof}
+
+Taking $c=1$ gives $v(Q)=\sum_R v(R)$. On a common grid,
+this additivity also lets us compare a rectangle with a finite cover.
+
+\begin{cor}[10.5: Finite subadditivity of rectangle volume]
+\munkreslabel{10.5}{ana:cor:rectangle-cover-volume}
+Let $Q$ be a rectangle in $\mathbb R^n$, and suppose
+rectangles $Q_1,\ldots,Q_k$ cover $Q$. Then
+\[
+\boxed{v(Q)\le\sum_{i=1}^k v(Q_i).}
+\]
+\end{cor}
+
+\begin{proof}
+Take a larger rectangle $Q'$ containing all the $Q_i$ and $Q$,
+and partition it along every component-interval endpoint.
+This common grid expresses each rectangle as a union of
+subrectangles. By Theorem~\ref{ana:thm:constant-integral} with $c=1$, their volumes
+sum to the volume of that rectangle.
+
+\begin{center}
+\begin{tikzpicture}[x=.78cm,y=.78cm,font=\small]
+ % Endpoint coordinates reproduce the arrangement in Munkres, Figure 10.4.
+ % Q is covered by the three overlapping rectangles Q_1,Q_2,Q_3.
+ \fill[blue!7] (2.7,2.5) rectangle (5.4,3.9);
+ \foreach \x in {1.8,2.7,3.3,3.9,4.2,5.4,6,6.9}{
+  \draw[dashed,black!45] (\x,0)--(\x,6);
+ }
+ \foreach \y in {1.2,1.8,2.5,3,3.4,3.9,4.5,5.4}{
+  \draw[dashed,black!45] (0,\y)--(9,\y);
+ }
+ \draw[thick] (0,0) rectangle (9,6);
+ \draw[thick] (3.3,3) rectangle (6,5.4);
+ \draw[thick] (3.9,1.8) rectangle (6.9,3.4);
+ \draw[thick] (1.8,1.2) rectangle (4.2,4.5);
+ \draw[very thick,blue!70!black] (2.7,2.5) rectangle (5.4,3.9);
+ % Place the callouts in the spare strip on the right or below the rectangles.
+ \draw (6,4.95)--(7.45,5.05)
+  node[right,fill=white,inner sep=2pt] {$Q_1$};
+ \draw[blue!70!black] (5.4,3.7)--(7.45,4.15)
+  node[right,fill=white,inner sep=2pt] {$Q$};
+ \draw (6.9,2.1)--(7.45,2.15)
+  node[right,fill=white,inner sep=2pt] {$Q_2$};
+ \draw (3,1.2) to[out=-70,in=180] (4.45,.65)
+  node[right,fill=white,inner sep=2pt] {$Q_3$};
+ \node[below right] at (9,0) {$Q'$};
+\end{tikzpicture}
+
+{\small The endpoints determine a common grid in $Q'$.
+Every cell of the shaded rectangle $Q$ belongs to at least one covering
+rectangle. Adapted from Munkres, Figure~10.4.}
+\end{center}
+
+Every grid cell contained in $Q$ lies in at least one $Q_i$.
+Thus the sum for $Q$ counts each of its cells once, whereas
+the sum for the covering rectangles counts each at least once
+(and overlapping cells possibly more than once). Since
+volumes are nonnegative, the claimed inequality follows.
+\end{proof}
+
+Pointwise inequalities are preserved by lower and upper sums,
+and hence by the corresponding integrals.
+
+\begin{prop}[Monotonicity of integrals]
+\label{ana:prop:integral-monotonicity}
+Let $Q\subseteq\mathbb R^n$ be a rectangle and let
+$f,g:Q\to\mathbb R$ be bounded, with $f(x)\le g(x)$
+for every $x\in Q$. Then
+\[
+\boxed{
+\underline{\int_Q}f\le\underline{\int_Q}g,
+\qquad
+\overline{\int_Q}f\le\overline{\int_Q}g.
+}
+\]
+In particular, if both functions are integrable, then
+$\int_Q f\le\int_Q g$.
+\end{prop}
+
+\begin{proof}
+For every partition $P$, the pointwise inequality gives
+$L(f,P)\le L(g,P)$ and $U(f,P)\le U(g,P)$.
+Taking suprema of the lower sums and infima of the
+upper sums proves the result.
+\end{proof}
+
+\begin{prop}[Continuous functions are integrable]
+\label{ana:prop:continuous-integrable}
+Let $Q\subseteq\mathbb R^n$ be a rectangle and
+$f:Q\to\mathbb R$ continuous. Then $f$ is Riemann integrable over $Q$.
+\end{prop}
+
+\begin{proof}
+Compactness of $Q$ implies that $f$ is bounded and uniformly
+continuous. If $v(Q)=0$, both sums vanish. Otherwise, given
+$\varepsilon>0$, choose a partition $P$ fine enough that uniform
+continuity yields $M_R-m_R<\varepsilon/v(Q)$ on every subrectangle $R$
+(for the Euclidean norm, mesh less than $\delta/\sqrt n$ suffices).
+Then
+\[
+\boxed{
+U(f,P)-L(f,P)
+=\sum_R(M_R-m_R)v(R)
+<\frac{\varepsilon}{v(Q)}\sum_Rv(R)
+=\varepsilon,
+}
+\]
+where $\sum_Rv(R)=v(Q)$ by Theorem~\ref{ana:thm:constant-integral} with $c=1$.
+The Riemann condition applies.
+\end{proof}
+
+
+To recover integration as a limit of sampled sums, we need a
+version of the Riemann condition that applies to every sufficiently
+fine partition.
+
+\begin{lemma}[Mesh criterion for integrability]
+\label{ana:lem:mesh-criterion}
+A bounded function $f:Q\to\mathbb R$ is integrable if and only if,
+for every $\varepsilon>0$, there exists $\delta>0$ such that
+\[
+\operatorname{mesh}(P)<\delta
+\implies U(f,P)-L(f,P)<\varepsilon
+\]
+for every partition $P$ of $Q$.
+\end{lemma}
+\begin{remark}
+The original Riemann condition requires \emph{some} partition
+with a small upper--lower gap. The mesh criterion says that
+\emph{every sufficiently fine partition} works, even when
+it is not a refinement of that partition.
+\end{remark}
+\todo{Supply the technical proof of the mesh criterion (Exercise 6).}
+
+\begin{thm}[Convergence of Riemann sums]
+\label{ana:thm:riemann-sum-convergence}
+If $f:Q\to\mathbb R$ is integrable with $A=\int_Q f$,
+then for every $\varepsilon>0$ there is $\delta>0$
+such that, for every partition $P$ with
+$\operatorname{mesh}(P)<\delta$ and every choice of
+sample points $\xi_R\in R$,
+\[
+\boxed{\left|\sum_R f(\xi_R)v(R)-A\right|<\varepsilon.}
+\]
+\end{thm}
+\begin{proof}
+Both $A$ and the Riemann sum lie in $[L(f,P),U(f,P)]$.
+Therefore
+\[
+\left|\sum_R f(\xi_R)v(R)-A\right|
+\le U(f,P)-L(f,P)<\varepsilon
+\]
+by the mesh criterion.
+\end{proof}

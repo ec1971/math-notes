@@ -1,0 +1,342 @@
+% !TeX root = ../../main.tex
+
+\subsection{Integrability and Discontinuities}
+\label{ana:subsec:integrability-discontinuities}
+We can now relate integrability to the size of the discontinuity
+set. The resulting criterion also explains when an integrable
+function that vanishes outside a measure-zero set has integral zero,
+and when the converse holds.
+
+\begin{thm}[11.2: Lebesgue's criterion]
+\munkreslabel{11.2}{ana:thm:lebesgue-criterion}
+Let $f:Q\to\mathbb R$ be bounded on a rectangle $Q\subseteq\mathbb R^n$,
+and let $D$ be its set of discontinuities (relative to $Q$). Then
+\[
+\boxed{f\text{ is Riemann integrable on }Q
+\iff D\text{ has measure zero in }\mathbb R^n.}
+\]
+\end{thm}
+
+\begin{remark}[Riemann and Lebesgue criteria]
+Riemann's criterion asks for a partition $P$ with
+\[
+U(f,P)-L(f,P)=\sum_{R\in P}
+\bigl(M_R(f)-m_R(f)\bigr)v(R)<\varepsilon.
+\]
+Lebesgue's criterion replaces a condition involving the values of
+$f$ throughout a partition with one involving only the set of points
+where $f$ is discontinuous. A bounded function may be
+discontinuous and still integrable: large oscillation is tolerable on
+rectangles of small total volume; elsewhere continuity gives small
+oscillation. The proof makes this trade-off precise in both directions.
+\end{remark}
+
+\begin{proof}[Proof of $(\Leftarrow)$]
+Suppose the discontinuity set $D$ has measure zero. By the Riemann
+condition, it suffices, for each $\varepsilon>0$, to construct a
+partition $P$ of $Q$ such that
+\[
+\boxed{U(f,P)-L(f,P)
+=\sum_{R\in P}\bigl(M_R(f)-m_R(f)\bigr)v(R)<\varepsilon.}
+\]
+We will divide the partition cells into two groups: those near
+discontinuities, where oscillation may be large but total volume is
+small, and those controlled by continuity, where oscillation is
+small even if total volume is not.
+
+Since $f$ is bounded, choose $M>0$ with $|f(x)|\le M$ on $Q$.
+This gives a uniform bound on oscillation over every subrectangle
+$R\subseteq Q$:
+\[
+M_R(f)-m_R(f)\le 2M,
+\]
+since all values of $f$ lie between $-M$ and $M$.
+We will bound the two contributions to the upper--lower gap by
+$2M\varepsilon'$ from cells of small total volume, and
+$2v(Q)\varepsilon'$ from cells of small oscillation. Thus set
+\[
+\boxed{\varepsilon'=\frac{\varepsilon}{2M+2v(Q)},}
+\qquad
+2M\varepsilon'+2v(Q)\varepsilon'=\varepsilon.
+\]
+
+To obtain the two bounds, first apply
+Theorem~\ref{ana:thm:measure-zero-properties}(c) to cover $D$
+by open rectangles $\operatorname{Int}Q_i$ with
+$\sum_i v(Q_i)<\varepsilon'$. For each $a\in Q\setminus D$,
+continuity supplies a rectangle $Q'_a$ with
+$a\in\operatorname{Int}Q'_a$ such that
+\[
+|f(x)-f(a)|<\varepsilon'\quad(x\in Q'_a\cap Q).
+\]
+For $x,y\in Q'_a\cap Q$, the triangle inequality therefore gives
+\[
+|f(x)-f(y)|\le |f(x)-f(a)|+|f(a)-f(y)|
+<2\varepsilon'.
+\]
+Thus we have two open covering families: one has small total
+volume; on each rectangle of the other, oscillation is small.
+
+The interiors of these two families form an open cover of compact $Q$,
+so choose a finite subcover $Q_1,\ldots,Q_k,Q'_1,\ldots,Q'_\ell$.
+Intersect the chosen rectangles with $Q$: they still cover $Q$,
+while intersection cannot increase volume or oscillation.
+Thus the first group retains total volume $<\varepsilon'$, and
+each rectangle in the second retains oscillation $\le2\varepsilon'$.
+
+To make the partition cells inherit these bounds, partition $Q$
+at the coordinate endpoints of the chosen rectangles
+(and of $Q$). Each resulting cell $R$ lies in at least one of
+the covering rectangles. Assign cells covered by a $Q_i$ to
+$\mathcal R$, and all remaining cells to $\mathcal R'$.
+Then
+\[
+\sum_{R\in\mathcal R}v(R)\le\sum_{i=1}^k v(Q_i)
+<\varepsilon',
+\qquad
+\sum_{R\in\mathcal R'}v(R)\le v(Q).
+\]
+
+On the cells in $\mathcal R$, oscillation is at most $2M$;
+on those in $\mathcal R'$, it is at most $2\varepsilon'$. Hence
+\[
+\boxed{
+\begin{aligned}
+U(f,P)-L(f,P)
+&\le 2M\sum_{R\in\mathcal R}v(R)
+  +2\varepsilon'\sum_{R\in\mathcal R'}v(R)\\
+&<2M\varepsilon'+2v(Q)\varepsilon'=\varepsilon.
+\end{aligned}
+}
+\]
+This is the required Riemann criterion, so $f$ is integrable.
+
+\end{proof}
+
+For the converse, the Riemann condition controls oscillation on
+partition rectangles, whereas discontinuity is a property of
+individual points. We therefore introduce pointwise oscillation:
+the variation in $f$ that persists in arbitrarily small
+neighborhoods of a point.
+
+\begin{defi}[Oscillation at a point]
+\label{ana:def:oscillation-at-a-point}
+Let $f:Q\to\mathbb R$ be bounded on a rectangle $Q\subseteq\mathbb R^n$.
+For $a\in Q$ and $\delta>0$, let
+\[
+A_\delta(a)=\{f(x):x\in Q,\ |x-a|<\delta\},
+\]
+and set
+\[
+M_\delta(f;a)=\sup A_\delta(a),\qquad
+m_\delta(f;a)=\inf A_\delta(a).
+\]
+The \emph{oscillation of $f$ at $a$} is
+\[
+\boxed{
+\omega(f;a)=\inf_{\delta>0}
+\bigl(M_\delta(f;a)-m_\delta(f;a)\bigr).
+}
+\]
+All neighborhoods are taken relative to $Q$, including at boundary
+points.
+\end{defi}
+
+\begin{remark}
+If $0<\delta_1<\delta_2$, then
+$A_{\delta_1}(a)\subseteq A_{\delta_2}(a)$; therefore
+\[
+0\le M_{\delta_1}(f;a)-m_{\delta_1}(f;a)
+\le M_{\delta_2}(f;a)-m_{\delta_2}(f;a).
+\]
+Shrinking the neighborhood can only decrease its oscillation.
+The infimum records the variation that remains in arbitrarily
+small neighborhoods. In particular, $\omega(f;a)=0$ means that for
+\emph{every} $\varepsilon>0$ there is $\delta>0$ with
+$M_\delta(f;a)-m_\delta(f;a)<\varepsilon$.
+\end{remark}
+
+\begin{prop}[Oscillation and continuity]
+\label{ana:prop:oscillation-and-continuity}
+Let $f:Q\to\mathbb R$ be bounded and $a\in Q$. Then
+\[
+\boxed{f\text{ is continuous at }a\iff\omega(f;a)=0.}
+\]
+\end{prop}
+\begin{proof}
+($\Rightarrow$) Suppose $f$ is continuous at $a$.
+Given $\varepsilon>0$, choose $\delta>0$ so that
+$|f(x)-f(a)|<\varepsilon/2$ whenever $x\in Q$ and
+$|x-a|<\delta$. Every value in $A_\delta(a)$ then lies
+between $f(a)-\varepsilon/2$ and $f(a)+\varepsilon/2$, so
+\[
+0\le\omega(f;a)\le M_\delta(f;a)-m_\delta(f;a)
+\le\varepsilon.
+\]
+As $\varepsilon$ is arbitrary, $\omega(f;a)=0$.
+
+($\Leftarrow$) Suppose $\omega(f;a)=0$.
+Given $\varepsilon>0$, choose $\delta>0$ so that
+$M_\delta(f;a)-m_\delta(f;a)<\varepsilon$.
+Since $a$ belongs to its own $\delta$-neighborhood,
+both $f(a)$ and $f(x)$ lie in
+$[m_\delta(f;a),M_\delta(f;a)]$ whenever
+$x\in Q$ and $|x-a|<\delta$. Hence
+\[
+|f(x)-f(a)|
+\le M_\delta(f;a)-m_\delta(f;a)<\varepsilon.
+\]
+Thus $f$ is continuous at $a$.
+\end{proof}
+
+\begin{remark}
+Equivalently, $f$ is discontinuous at $a$ precisely when
+$\omega(f;a)>0$. A positive pointwise oscillation therefore supplies the lower
+bound on rectangular oscillation needed in the converse of
+Lebesgue's criterion.
+\end{remark}
+
+\begin{proof}[Proof of $(\Rightarrow)$]
+Suppose $f$ is integrable. For $m\ge1$, define
+\[
+D_m=\{a\in Q:\omega(f;a)\ge1/m\}.
+\]
+By the oscillation criterion,
+$D=\bigcup_{m=1}^{\infty}D_m$. It suffices, by
+Theorem~\ref{ana:thm:measure-zero-properties}(b), to show that each
+$D_m$ has measure zero.
+
+Fix $m$ and $\varepsilon>0$. By integrability, choose a partition
+$P$ with
+\[
+U(f,P)-L(f,P)<\frac{\varepsilon}{2m}.
+\]
+Separate the points of $D_m$ on partition-cell boundaries from
+those in cell interiors. Each boundary has measure zero by
+Theorem~\ref{ana:thm:measure-zero-properties}(d). Their finite
+union has measure zero by (b), and any subset of that union has
+measure zero by (a).
+
+The boundary points of $D_m$ therefore have a countable rectangular
+cover of total volume $<\varepsilon/2$. It remains to cover the
+points in cell interiors.
+
+Let $R_1,\ldots,R_s$ be the partition cells containing a point of
+the remaining set. Such a point $a$ lies in the interior of its cell,
+so some neighborhood of $a$ lies in $R_i$. Hence
+\[
+\frac1m\le\omega(f;a)\le M_{R_i}(f)-m_{R_i}(f).
+\]
+Summing over these cells gives
+\[
+\boxed{
+\frac1m\sum_{i=1}^s v(R_i)
+\le U(f,P)-L(f,P)<\frac{\varepsilon}{2m},
+\qquad
+\sum_{i=1}^s v(R_i)<\frac{\varepsilon}{2}.
+}
+\]
+These cells cover the remaining points of $D_m$. Together with the
+boundary covering, their total volume is $<\varepsilon$.
+Thus each $D_m$ has measure zero, and so does $D$.
+\end{proof}
+
+
+\begin{eg}[Lebesgue's criterion: two rational-point functions]
+On $[0,1]$, the Dirichlet function
+\[
+d(x)=\begin{cases}1,&x\in\mathbb Q,\\0,&x\notin\mathbb Q\end{cases}
+\]
+is discontinuous at every point, since rationals and irrationals
+are dense. Its discontinuity set $[0,1]$ is not measure zero,
+so $d$ is not Riemann integrable.
+
+By contrast, consider the Thomae-type function
+\[
+t(x)=\begin{cases}
+1/q,&x=p/q\in(0,1]\text{ in lowest terms},\\
+0,&x=0\text{ or }x\notin\mathbb Q.
+\end{cases}
+\]
+It is discontinuous at each positive rational, but continuous
+at every irrational and at $0$: for any fixed threshold, only
+finitely many rationals in $[0,1]$ have denominators below it.
+Thus the discontinuity set is $\mathbb Q\cap(0,1]$, which has
+measure zero, and $t$ is Riemann integrable by
+Theorem~\ref{ana:thm:lebesgue-criterion}.
+
+Both functions vanish outside a measure-zero set, but only
+$t$ is integrable. This distinction matters for the next theorem:
+vanishing outside a measure-zero set forces a zero integral
+\emph{only after integrability is known}.
+\end{eg}
+
+\begin{thm}[11.3: Vanishing outside a measure-zero set]
+\munkreslabel{11.3}{ana:thm:vanishing-ae}
+Let $f:Q\to\mathbb R$ be Riemann integrable on a rectangle
+$Q\subseteq\mathbb R^n$.
+\begin{enumerate}
+\item[(a)] If $f=0$ except on a set of measure zero, then
+$\displaystyle\int_Q f=0$.
+\item[(b)] If $f\ge0$ and $\displaystyle\int_Q f=0$, then
+$f=0$ except on a set of measure zero.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+If $v(Q)=0$, both conclusions are immediate, since $Q$ itself
+has measure zero. Suppose $v(Q)>0$.
+
+\emph{(a) Vanishing off a measure-zero set forces a zero integral.}
+Let $E$ have measure zero and suppose $f=0$ on $Q\setminus E$.
+Every partition cell $R$ has positive volume and thus cannot be
+contained in $E$: otherwise $R$ would have measure zero by the
+subset property (Theorem~\ref{ana:thm:measure-zero-properties}(a)),
+contrary to the positive-volume rectangle property (part (d)).
+Hence $f$ vanishes at some point of every $R$, so
+\[
+m_R(f)\le0\le M_R(f),\qquad
+L(f,P)\le0\le U(f,P)
+\]
+for every partition $P$. Since $f$ is integrable, its integral is $0$.
+
+\emph{(b) A nonnegative integrable function with zero integral
+vanishes at every continuity point.}
+Suppose $f$ is continuous at $a\in Q$ but $f(a)>0$.
+Continuity gives a neighborhood of $a$ on which
+$f(x)>f(a)/2>0$. Choose a nondegenerate rectangle
+$R\subseteq Q$ inside that neighborhood and a partition $P$
+having $R$ as a cell. Since $f\ge0$ elsewhere,
+\[
+0=\int_Q f\ge L(f,P)
+\ge m_R(f)v(R)\ge\frac{f(a)}2v(R)>0,
+\]
+a contradiction. Thus
+\[
+f\text{ continuous at }a\ \Longrightarrow\ f(a)=0.
+\]
+Taking the contrapositive, $f(a)\ne0$ implies that $f$ is
+discontinuous at $a$. If
+\[
+E=\{a\in Q:f(a)\ne0\},\qquad
+D=\{a\in Q:f\text{ is discontinuous at }a\},
+\]
+then $E\subseteq D$. By Lebesgue's criterion
+(Theorem~\ref{ana:thm:lebesgue-criterion}), $D$ has measure zero;
+by the subset property
+(Theorem~\ref{ana:thm:measure-zero-properties}(a)), so does $E$.
+Therefore $f$ vanishes except on a set of measure zero.
+\end{proof}
+
+
+\begin{remark}[Integrability and the value of the integral]
+Both $d$ and $t$ above are nonzero only at rational points.
+Theorem~\ref{ana:thm:lebesgue-criterion} first distinguishes them:
+$t$ is Riemann integrable, while $d$ is not.
+Theorem~\ref{ana:thm:vanishing-ae}(a) then gives
+$\int_0^1 t=0$. It cannot be applied to $d$, since
+$\int_0^1 d$ does not exist as a Riemann integral.
+Vanishing outside a measure-zero set determines the value of the
+integral once integrability has been established; it does not
+itself imply integrability.
+\end{remark}
