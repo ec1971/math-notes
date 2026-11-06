@@ -26,6 +26,25 @@ The function is smooth and strictly increasing, with
 $\sigma(z)\to0$ as $z\to-\infty$,
 $\sigma(z)\to1$ as $z\to+\infty$, and $\sigma(0)=1/2$.
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\linewidth,height=5cm,
+  xlabel={$z$},ylabel={$\sigma(z)$},
+  xmin=-8,xmax=8,ymin=0,ymax=1.05,
+  domain=-8:8,samples=201,
+  axis lines=left,grid=major,grid style={black!8},
+]
+\addplot[thick,blue!70!black] {1/(1+exp(-x))};
+\addplot[only marks,mark=*,mark size=1.5pt,blue!70!black]
+  coordinates {(0,0.5)};
+\end{axis}
+\end{tikzpicture}
+\caption{The logistic function maps the linear score to $(0,1)$;
+$\sigma(0)=1/2$ and the tails approach $0$ and $1$.}
+\end{figure}
+
 Thus $y$ may be interpreted as a predicted probability of class $1$;
 thresholding $y$ at $1/2$ is equivalent to thresholding $z$ at $0$.
 
@@ -85,6 +104,40 @@ For a positive example ($t=1$) assigned a strongly negative score
   \frac{d\mathcal L_{\mathrm{SE}}}{dz}
   =(y-1)y(1-y)\approx-0.0066.
 \]
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\linewidth,height=5.5cm,
+  xlabel={$z$},ylabel={$\mathcal L_{\mathrm{SE}}$},
+  xmin=-10,xmax=4,ymin=-0.13,ymax=0.55,
+  domain=-10:4,samples=241,
+  axis lines=left,grid=major,grid style={black!8},
+  legend style={at={(0.03,0.05)},anchor=south west,
+    draw=none,fill=none,font=\small},
+]
+% Positive example t=1: L(z) = (sigma(z)-1)^2/2.
+\addplot[very thick,blue!70!black]
+  {0.5*(1/(1+exp(-x))-1)^2};
+\addlegendentry{$\mathcal L_{\mathrm{SE}}(z)$}
+% Tangent at z=-5, where the loss is large but almost flat.
+\addplot[thick,dashed,orange!85!black,domain=-10:4]
+  {0.5*(1/(1+exp(5))-1)^2
+   + (1/(1+exp(5))-1)*(1/(1+exp(5)))*(1-1/(1+exp(5)))*(x+5)};
+\addlegendentry{Tangent at $z=-5$}
+% Tangent at z=0, for comparison.
+\addplot[thick,densely dotted,black!70,domain=-2:2]
+  {0.125-0.125*x};
+\addlegendentry{Tangent at $z=0$}
+\addplot[only marks,mark=*,mark size=1.4pt,blue!70!black]
+  coordinates {(-5,0.493329) (0,0.125)};
+\end{axis}
+\end{tikzpicture}
+\caption{Squared-error loss against the score $z$ when $t=1$.
+The slope of each tangent is $d\mathcal L_{\mathrm{SE}}/dz$:
+even though the loss is large at $z=-5$, its slope is nearly zero.}
+\end{figure}
+
 The prediction is confidently wrong, but the gradient signal is
 small because the logistic derivative $y(1-y)$ approaches zero
 as $y$ approaches $0$ or $1$. Thus logistic activation remedies
