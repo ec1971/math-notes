@@ -25,9 +25,11 @@ To constrain predictions to $(0,1)$, apply the logistic
 The function is smooth and strictly increasing, with
 $\sigma(z)\to0$ as $z\to-\infty$,
 $\sigma(z)\to1$ as $z\to+\infty$, and $\sigma(0)=1/2$.
+
 Thus $y$ may be interpreted as a predicted probability of class $1$;
 thresholding $y$ at $1/2$ is equivalent to thresholding $z$ at $0$.
 
+\medskip
 \noindent\textbf{Setup and computation.}
 For one training example $(\mathbf x,t)$ with $t\in\{0,1\}$,
 retain squared-error loss for now. The forward computation is
@@ -46,6 +48,7 @@ first $\partial\mathcal L_{\mathrm{SE}}/\partial y$,
 then $d\mathcal L_{\mathrm{SE}}/dz$,
 and finally $\partial\mathcal L_{\mathrm{SE}}/\partial w_j$.
 
+\medskip
 \noindent\textbf{Derivatives.}
 The logistic derivative has the convenient form
 \[
@@ -57,24 +60,27 @@ The logistic derivative has the convenient form
 Compute the loss derivatives in stages, reusing the intermediate
 derivative with respect to the score $z$:
 \[
-  \frac{d\mathcal L_{\mathrm{SE}}}{dy}=y-t,\qquad
+\begin{aligned}
+  \frac{d\mathcal L_{\mathrm{SE}}}{dy}
+    &=y-t,\\[6pt]
   \frac{d\mathcal L_{\mathrm{SE}}}{dz}
-    =\frac{d\mathcal L_{\mathrm{SE}}}{dy}\frac{dy}{dz}
-    =(y-t)y(1-y),
-\]
-\[
+    &=\frac{d\mathcal L_{\mathrm{SE}}}{dy}\frac{dy}{dz}
+    =(y-t)y(1-y),\\[6pt]
   \frac{\partial\mathcal L_{\mathrm{SE}}}{\partial w_j}
-    =\frac{d\mathcal L_{\mathrm{SE}}}{dz}
+    &=\frac{d\mathcal L_{\mathrm{SE}}}{dz}
       \frac{\partial z}{\partial w_j}
     =\frac{d\mathcal L_{\mathrm{SE}}}{dz}\,x_j.
+\end{aligned}
 \]
 If the bias is written separately as $z=\mathbf w^\top\mathbf x+b$,
 then $\partial\mathcal L_{\mathrm{SE}}/\partial b
 =d\mathcal L_{\mathrm{SE}}/dz$.
+
 Keeping these calculations factored permits the intermediate
 derivative to be reused across parameters---an idea underlying
 backpropagation.
 
+\medskip
 \noindent\textbf{Limitation.}
 For a positive example ($t=1$) assigned a strongly negative score
 ($z=-5$), the prediction is $y\approx0.0067$, yet
