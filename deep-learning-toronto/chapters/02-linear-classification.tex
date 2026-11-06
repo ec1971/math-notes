@@ -10,7 +10,65 @@ zero almost everywhere. Squared error is differentiable, but a
 linear model makes unrestricted real-valued predictions and may
 penalize a confidently \emph{correct} classification (e.g.\ $t=1$,
 $y=9$) more heavily than an incorrect one ($y=0$).
-Applying a logistic nonlinearity constrains predictions to $(0,1)$,
-but squared error with this activation gives very small gradients
-for confidently wrong predictions. Cross-entropy addresses this
-optimization problem.
+We therefore seek a differentiable surrogate loss appropriate
+for binary classification.
+
+\subsection{Logistic Nonlinearity}
+
+To constrain predictions to $(0,1)$, apply the logistic
+(\emph{sigmoid}) function to the unrestricted linear score:
+\[
+  z=\mathbf w^\top\mathbf x,\qquad
+  y=\sigma(z),\qquad
+  \sigma(z)=\frac{1}{1+e^{-z}}.
+\]
+The function is smooth and strictly increasing, with
+$\sigma(z)\to0$ as $z\to-\infty$,
+$\sigma(z)\to1$ as $z\to+\infty$, and $\sigma(0)=1/2$.
+Thus $y$ may be interpreted as a predicted probability of class $1$;
+thresholding $y$ at $1/2$ is equivalent to thresholding $z$ at $0$.
+
+For now retain squared-error loss,
+$\mathcal L_{\mathrm{SE}}(y,t)=\frac12(y-t)^2$,
+with binary target $t\in\{0,1\}$. The logistic derivative has the
+convenient form
+\[
+  \sigma'(z)
+  =\frac{e^{-z}}{(1+e^{-z})^2}
+  =\sigma(z)\bigl(1-\sigma(z)\bigr)
+  =y(1-y).
+\]
+Compute the loss derivatives in stages, reusing the intermediate
+derivative with respect to the score $z$:
+\[
+  \frac{d\mathcal L_{\mathrm{SE}}}{dy}=y-t,\qquad
+  \frac{d\mathcal L_{\mathrm{SE}}}{dz}
+    =\frac{d\mathcal L_{\mathrm{SE}}}{dy}\frac{dy}{dz}
+    =(y-t)y(1-y),
+\]
+\[
+  \frac{\partial\mathcal L_{\mathrm{SE}}}{\partial w_j}
+    =\frac{d\mathcal L_{\mathrm{SE}}}{dz}
+      \frac{\partial z}{\partial w_j}
+    =\frac{d\mathcal L_{\mathrm{SE}}}{dz}\,x_j.
+\]
+If the bias is written separately as $z=\mathbf w^\top\mathbf x+b$,
+then $\partial\mathcal L_{\mathrm{SE}}/\partial b
+=d\mathcal L_{\mathrm{SE}}/dz$.
+Keeping these calculations factored permits the intermediate
+derivative to be reused across parameters---an idea underlying
+backpropagation.
+
+\noindent\textbf{Limitation.}
+For a positive example ($t=1$) assigned a strongly negative score
+($z=-5$), the prediction is $y\approx0.0067$, yet
+\[
+  \frac{d\mathcal L_{\mathrm{SE}}}{dz}
+  =(y-1)y(1-y)\approx-0.0066.
+\]
+The prediction is confidently wrong, but the gradient signal is
+small because the logistic derivative $y(1-y)$ approaches zero
+as $y$ approaches $0$ or $1$. Thus logistic activation remedies
+unrestricted predictions but, \emph{with squared-error loss},
+can make severe classification mistakes difficult to correct.
+This motivates replacing squared error with cross-entropy.
