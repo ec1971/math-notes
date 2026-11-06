@@ -20,12 +20,15 @@ The \emph{lower sum} and \emph{upper sum} are
 L(f,P)=\sum_R m_R v(R),\qquad
 U(f,P)=\sum_R M_R v(R),
 \]
-where $R$ ranges over all subrectangles determined by $P$. Thus these are the \emph{volume-weighted sums} of the infima and suprema of $f$ on the subrectangles. In particular,
+where $R$ ranges over all subrectangles determined by $P$.
+\end{defi}
+
+Thus the lower and upper sums weight the infimum and supremum
+on each subrectangle by its volume. Their difference is
 \[
 U(f,P)-L(f,P)=\sum_R\bigl(M_R-m_R\bigr)v(R),
 \]
-the volume-weighted sum of their oscillations.
-\end{defi}
+the volume-weighted sum of the oscillations on the subrectangles.
 
 These sums are finite. Indeed, if the $i$th component
 partition contains $k_i+1$ points, then $P$ determines
@@ -44,9 +47,13 @@ L(f,P)\le L(f,P'),\qquad U(f,P')\le U(f,P).
 \end{lemma}
 
 \begin{proof}
-Every refinement adds finitely many points, so it suffices to consider adjoining one point to one component partition, then repeat the argument.
+A refinement adds finitely many points to the component partitions.
+It therefore suffices to consider adjoining one point to a single
+component partition and then repeat the argument.
 
-The new point splits each affected subrectangle $R$ into $R'$ and $R''$, leaving all other subrectangles unchanged. Since $R',R''\subseteq R$, we have
+The new point splits each affected subrectangle $R$ into $R'$ and
+$R''$, leaving the other subrectangles unchanged. Since
+$R',R''\subseteq R$, we have
 \[
 m_R\le m_{R'},m_{R''},
 \qquad
@@ -64,7 +71,9 @@ Similarly, for the upper sum,
 M_{R'}v(R')+M_{R''}v(R'')\le M_Rv(R).
 \]
 
-Summing over the affected subrectangles and repeating for the remaining added points proves the result.
+Summing over the affected subrectangles gives the inequalities
+for this refinement. Repeating the argument for the remaining
+added points proves the result.
 \end{proof}
 
 
@@ -96,19 +105,26 @@ Applying these facts in order gives
 \end{proof}
 
 
-\paragraph*{Defining the integral.}
+We can now define the integral by taking the best lower and upper
+bounds supplied by all partitions.
+
 \begin{defi}[Lower and upper integrals]
-Let $Q$ be a rectangle and $f:Q\to\mathbb R$ a bounded function. Define the
+Let $Q$ be a rectangle and $f:Q\to\mathbb R$ bounded. Define the
 \emph{lower integral} and \emph{upper integral} by
 \[
 \underline{\int_Q}f=\sup_P L(f,P),
 \qquad
 \overline{\int_Q}f=\inf_P U(f,P),
 \]
-where $P$ ranges over all finite partitions of $Q$
-(infinitely many are possible, but each sum is finite). By Lemma~\ref{ana:lem:lower-below-any-upper}, every lower sum is bounded above by any fixed upper sum, and every upper sum is bounded below by any fixed lower sum. Since both sets are nonempty, completeness of $\mathbb R$ guarantees that their supremum and infimum exist as finite real numbers.
-
+where $P$ ranges over all finite partitions of $Q$. There are
+infinitely many possible partitions, but each sum is finite.
 \end{defi}
+
+By Lemma~\ref{ana:lem:lower-below-any-upper}, any fixed upper sum
+bounds all lower sums from above, and any fixed lower sum bounds
+all upper sums from below. Both collections are nonempty, so
+completeness of $\mathbb R$ guarantees that the lower and upper
+integrals exist as finite real numbers.
 
 \begin{defi}[Riemann integrability]
 Let $Q$ be a rectangle. A bounded function $f:Q\to\mathbb R$ is \emph{Riemann integrable}
@@ -116,7 +132,8 @@ over $Q$ if its lower and upper integrals agree:
 \[
 \boxed{\underline{\int_Q}f=\overline{\int_Q}f.}
 \]
-This common value is a single real number, called the \emph{integral of $f$ over $Q$}, and is denoted by $\int_Q f$.
+Their common value is a real number, called the \emph{integral of
+$f$ over $Q$} and denoted by $\int_Q f$.
 \end{defi}
 
 
@@ -187,7 +204,6 @@ for $\varepsilon_0$, proving the contrapositive.
 \end{proof}
 
 
-\paragraph*{Constant functions and rectangle volume.}
 The Riemann condition immediately handles constant functions.
 It also identifies volume with the integral of $1$, giving
 additivity over the subrectangles of any partition.
@@ -296,7 +312,9 @@ v(Q)\le\sum_{j=1}^{m}v(R_{i_j})
 Let $\varepsilon\to0$.
 \end{proof}
 
-\paragraph*{Monotonicity and continuous integrands.}
+Pointwise inequalities are preserved by lower and upper sums,
+and hence by the corresponding integrals.
+
 \begin{prop}[Monotonicity of integrals]
 \label{ana:prop:integral-monotonicity}
 Let $Q\subseteq\mathbb R^n$ be a rectangle and let
@@ -346,7 +364,10 @@ The Riemann condition applies.
 \end{proof}
 
 
-\paragraph*{Fine partitions and Riemann sums.}
+To recover integration as a limit of sampled sums, we need a
+version of the Riemann condition that applies to every sufficiently
+fine partition.
+
 \begin{lemma}[Mesh criterion for integrability]
 \label{ana:lem:mesh-criterion}
 A bounded function $f:Q\to\mathbb R$ is integrable if and only if,
@@ -415,22 +436,34 @@ but need not be attained.
 \begin{thm}[11.1: Properties of measure-zero sets]
 \munkreslabel{11.1}{ana:thm:measure-zero-properties}
 \begin{enumerate}
-\item[(a)] \textbf{Subsets.} If $B\subseteq A\subseteq\mathbb R^n$ and $A$ has measure zero, then $B$ has measure zero.
-\item[(b)] \textbf{Countable unions.} A countable union of measure-zero subsets of $\mathbb R^n$ has measure zero.
-\item[(c)] \textbf{Open rectangular coverings.} A set $A\subseteq\mathbb R^n$ has measure zero if and only if, for every $\varepsilon>0$, there are countably many rectangles $Q_i$ such that
+\item[(a)] \textbf{Subsets.} If $B\subseteq A\subseteq\mathbb R^n$
+and $A$ has measure zero, then $B$ has measure zero.
+\item[(b)] \textbf{Countable unions.} A countable union of
+measure-zero subsets of $\mathbb R^n$ has measure zero.
+\item[(c)] \textbf{Open rectangular coverings.} A set
+$A\subseteq\mathbb R^n$ has measure zero if and only if, for every
+$\varepsilon>0$, there are countably many rectangles $Q_i$ such that
 \[
 A\subseteq\bigcup_i\operatorname{Int}Q_i,
 \qquad \sum_i v(Q_i)<\varepsilon.
 \]
-\begin{remark}
-The original definition covers $A$ by rectangles $Q_i$; part (c) requires their \emph{interiors} to cover $A$, with the same arbitrarily small total-volume condition. The interiors are open rectangles. Conversely, every bounded open rectangle
+
+\item[(d)] \textbf{Rectangle boundaries and positive volume.}
+The boundary of any rectangle $Q\subseteq\mathbb R^n$ has measure
+zero. If $v(Q)>0$, then $Q$ itself does not have measure zero.
+\end{enumerate}
+\end{thm}
+
+\begin{remark}[Open rectangular coverings]
+The definition covers $A$ by rectangles $Q_i$; part (c) requires
+their \emph{interiors} to cover $A$, still with arbitrarily small
+total volume. These interiors are open rectangles.
+
+Conversely, every bounded open rectangle
 $(a_1,b_1)\times\cdots\times(a_n,b_n)$ is the interior of the rectangle
 $[a_1,b_1]\times\cdots\times[a_n,b_n]$.
 Thus the condition is equivalently a covering by open rectangles.
 \end{remark}
-\item[(d)] \textbf{Rectangle boundaries and positive volume.} The boundary of any rectangle $Q\subseteq\mathbb R^n$ has measure zero. If $v(Q)>0$, then $Q$ itself does not have measure zero.
-\end{enumerate}
-\end{thm}
 
 \begin{proof}[Proof of (a)]
 Let $\varepsilon>0$. Since $A$ has measure zero, choose a countable rectangular covering with
@@ -734,8 +767,8 @@ lies in $B_r(a)$: for $x\in Q$,
 $\lVert x-a\rVert_2\le\sqrt n\,\delta<r$.
 Since $v(Q)=(2\delta)^n>0$, $Q$ is not measure zero
 (Theorem~\ref{ana:thm:measure-zero-properties}(d)).
-By the subset property (part (a)), $U$ cannot have
-measure zero either.
+By Theorem~\ref{ana:thm:measure-zero-properties}(a), $U$
+cannot have measure zero either.
 
 (c) For each integer $k\ge1$, let
 \[
@@ -772,7 +805,7 @@ and let $D$ be its set of discontinuities (relative to $Q$). Then
 \]
 \end{thm}
 
-\begin{remark}[Significance and proof idea]
+\begin{remark}[Riemann and Lebesgue criteria]
 Riemann's criterion asks for a partition $P$ with
 \[
 U(f,P)-L(f,P)=\sum_{R\in P}
@@ -787,11 +820,9 @@ oscillation. The proof makes this trade-off precise in both directions.
 \end{remark}
 
 \begin{proof}[Proof of $(\Leftarrow)$]
-\emph{Discontinuities of measure zero imply integrability.}
-\emph{Goal: construct a partition with a small upper--lower gap.}
-Assume the discontinuity set $D$ has measure zero. By the Riemann
-criterion, our goal is: given $\varepsilon>0$, construct a
-partition $P$ of $Q$ for which
+Suppose the discontinuity set $D$ has measure zero. By the Riemann
+condition, it suffices, for each $\varepsilon>0$, to construct a
+partition $P$ of $Q$ such that
 \[
 \boxed{U(f,P)-L(f,P)
 =\sum_{R\in P}\bigl(M_R(f)-m_R(f)\bigr)v(R)<\varepsilon.}
@@ -808,7 +839,7 @@ $R\subseteq Q$:
 M_R(f)-m_R(f)\le 2M,
 \]
 since all values of $f$ lie between $-M$ and $M$.
-We anticipate two contributions to the upper--lower gap:
+We will bound the two contributions to the upper--lower gap by
 $2M\varepsilon'$ from cells of small total volume, and
 $2v(Q)\varepsilon'$ from cells of small oscillation. Thus set
 \[
@@ -817,9 +848,8 @@ $2v(Q)\varepsilon'$ from cells of small oscillation. Thus set
 2M\varepsilon'+2v(Q)\varepsilon'=\varepsilon.
 \]
 
-\medskip
-\emph{Goal: construct two covering families with complementary bounds.}
-By Theorem~\ref{ana:thm:measure-zero-properties}(c), cover $D$
+To obtain the two bounds, first apply
+Theorem~\ref{ana:thm:measure-zero-properties}(c) to cover $D$
 by open rectangles $\operatorname{Int}Q_i$ with
 $\sum_i v(Q_i)<\varepsilon'$. For each $a\in Q\setminus D$,
 continuity supplies a rectangle $Q'_a$ with
@@ -835,18 +865,15 @@ For $x,y\in Q'_a\cap Q$, the triangle inequality therefore gives
 Thus we have two open covering families: one has small total
 volume; on each rectangle of the other, oscillation is small.
 
-\medskip
-\emph{Goal: reduce the open covering to finitely many rectangles.}
-The interiors of both families form an open cover of compact $Q$,
+The interiors of these two families form an open cover of compact $Q$,
 so choose a finite subcover $Q_1,\ldots,Q_k,Q'_1,\ldots,Q'_\ell$.
 Intersect the chosen rectangles with $Q$: they still cover $Q$,
 while intersection cannot increase volume or oscillation.
 Thus the first group retains total volume $<\varepsilon'$, and
 each rectangle in the second retains oscillation $\le2\varepsilon'$.
 
-\medskip
-\emph{Goal: make one partition whose cells inherit these bounds.}
-Partition $Q$ at the coordinate endpoints of these rectangles
+To make the partition cells inherit these bounds, partition $Q$
+at the coordinate endpoints of the chosen rectangles
 (and of $Q$). Each resulting cell $R$ lies in at least one of
 the covering rectangles. Assign cells covered by a $Q_i$ to
 $\mathcal R$, and all remaining cells to $\mathcal R'$.
@@ -857,10 +884,9 @@ Then
 \qquad
 \sum_{R\in\mathcal R'}v(R)\le v(Q).
 \]
-\medskip
-\emph{Goal: verify the Riemann criterion using the two bounds.}
-The oscillation is at most $2M$ on $\mathcal R$ and at most
-$2\varepsilon'$ on $\mathcal R'$. Hence
+
+On the cells in $\mathcal R$, oscillation is at most $2M$;
+on those in $\mathcal R'$, it is at most $2\varepsilon'$. Hence
 \[
 \boxed{
 \begin{aligned}
@@ -875,13 +901,11 @@ This is the required Riemann criterion, so $f$ is integrable.
 
 \end{proof}
 
-\paragraph{Why oscillation at a point?}
-For the converse of Lebesgue's criterion, integrability gives control
-of the oscillation on partition rectangles, but discontinuity is a
-property of individual points. We therefore need to express
-continuity in terms of oscillation. Informally, the oscillation at
-$a$ asks: \emph{as we look at smaller and smaller neighborhoods of
-$a$, how much variation in $f$ necessarily remains?}
+For the converse, the Riemann condition controls oscillation on
+partition rectangles, whereas discontinuity is a property of
+individual points. We therefore introduce pointwise oscillation:
+the variation in $f$ that persists in arbitrarily small
+neighborhoods of a point.
 
 \begin{defi}[Oscillation at a point]
 \label{ana:def:oscillation-at-a-point}
@@ -914,8 +938,8 @@ $A_{\delta_1}(a)\subseteq A_{\delta_2}(a)$; therefore
 \le M_{\delta_2}(f;a)-m_{\delta_2}(f;a).
 \]
 Shrinking the neighborhood can only decrease its oscillation.
-The infimum records the variation that cannot be eliminated by
-zooming in. In particular, $\omega(f;a)=0$ means that for
+The infimum records the variation that remains in arbitrarily
+small neighborhoods. In particular, $\omega(f;a)=0$ means that for
 \emph{every} $\varepsilon>0$ there is $\delta>0$ with
 $M_\delta(f;a)-m_\delta(f;a)<\varepsilon$.
 \end{remark}
@@ -955,15 +979,13 @@ Thus $f$ is continuous at $a$.
 
 \begin{remark}
 Equivalently, $f$ is discontinuous at $a$ precisely when
-$\omega(f;a)>0$. This is the bridge to the converse of
-Lebesgue's criterion: a positive pointwise oscillation
-gives a definite lower bound to compare with the
-oscillation on partition rectangles.
+$\omega(f;a)>0$. A positive pointwise oscillation therefore supplies the lower
+bound on rectangular oscillation needed in the converse of
+Lebesgue's criterion.
 \end{remark}
 
 \begin{proof}[Proof of $(\Rightarrow)$]
-\emph{Integrability implies discontinuities of measure zero.}
-For $m\ge1$ define
+Suppose $f$ is integrable. For $m\ge1$, define
 \[
 D_m=\{a\in Q:\omega(f;a)\ge1/m\}.
 \]
@@ -977,11 +999,15 @@ $P$ with
 \[
 U(f,P)-L(f,P)<\frac{\varepsilon}{2m}.
 \]
-Split $D_m$ into points lying on boundaries of partition cells and
-the remaining points. The first set has measure zero: cell boundaries are measure zero by
-Theorem~\ref{ana:thm:measure-zero-properties}(d); their finite union
-is measure zero by (b), and any subset is measure zero by (a), so it has a
-countable rectangular cover of total volume $<\varepsilon/2$.
+Separate the points of $D_m$ on partition-cell boundaries from
+those in cell interiors. Each boundary has measure zero by
+Theorem~\ref{ana:thm:measure-zero-properties}(d). Their finite
+union has measure zero by (b), and any subset of that union has
+measure zero by (a).
+
+The boundary points of $D_m$ therefore have a countable rectangular
+cover of total volume $<\varepsilon/2$. It remains to cover the
+points in cell interiors.
 
 Let $R_1,\ldots,R_s$ be the partition cells containing a point of
 the remaining set. Such a point $a$ lies in the interior of its cell,
@@ -1091,15 +1117,16 @@ Therefore $f$ vanishes except on a set of measure zero.
 \end{proof}
 
 
-\begin{remark}[How Theorems 11.2 and 11.3 work together]
+\begin{remark}[Integrability and the value of the integral]
 Both $d$ and $t$ above are nonzero only at rational points.
 Theorem~\ref{ana:thm:lebesgue-criterion} first distinguishes them:
 $t$ is Riemann integrable, while $d$ is not.
 Theorem~\ref{ana:thm:vanishing-ae}(a) then gives
 $\int_0^1 t=0$. It cannot be applied to $d$, since
 $\int_0^1 d$ does not exist as a Riemann integral.
-Thus a measure-zero nonzero set determines the value of the
-integral, not its existence.
+Vanishing outside a measure-zero set determines the value of the
+integral once integrability has been established; it does not
+itself imply integrability.
 \end{remark}
 
 
@@ -1159,8 +1186,9 @@ $[0,1]$ has positive length in $\mathbb R$.
 \end{eg}
 
 
-\paragraph{Main point of Fubini's theorem.}
-If $f$ is Riemann integrable on $Q=A\times B$, then
+Fubini's theorem resolves this difficulty using lower and upper
+integrals of the slices. If $f$ is Riemann integrable on
+$Q=A\times B$, then
 taking the \emph{lower} or \emph{upper} integral over $B$
 for each fixed $x\in A$ produces a function of $x$
 that is Riemann integrable over $A$.
@@ -1190,14 +1218,13 @@ functions of $x$ are Riemann integrable over $A$, and
 \]
 \end{thm}
 
-\paragraph{Unpacking the inner lower integral.}
-Consider the first expression in the theorem,
+To interpret the inner lower integral, consider
 \[
 \underline{\int_{y\in B}} f(x,y).
 \]
-Here $x\in A$ is \emph{fixed}: we do not integrate with
-respect to $x$. Holding this value of $x$ constant leaves a
-bounded function of $y$ alone, called the \emph{slice}
+Fix $x\in A$. The variable $x$ is a parameter, rather than a
+variable of integration. The remaining bounded function of $y$
+is the \emph{slice}
 \[
 f_x:B\to\mathbb R,\qquad f_x(y)=f(x,y).
 \]
@@ -1219,17 +1246,16 @@ where $P_B$ ranges over partitions of $B$ (not of $A$ or $Q$).
 Because $f$ is bounded, this supremum is defined even if
 the slice $f_x$ is not Riemann integrable.
 
-Finally, we can repeat this construction for each $x\in A$.
-Each choice of $x$ gives one real number; allowing $x$ to
-vary defines a new function on $A$:
+Repeating the construction for each $x\in A$ defines a
+real-valued function on $A$:
 \[
 \boxed{
 \underline I:A\to\mathbb R,\qquad
 \underline I(x)=\underline{\int_B}f_x.
 }
 \]
-It is this resulting function of $x$ that the theorem
-subsequently integrates over $A$.
+The outer integral in the theorem is the integral of this
+function over $A$.
 
 \begin{eg}[A three-dimensional product: identifying the objects]
 Let
@@ -1282,8 +1308,8 @@ L(f,P)&\le L(\underline I,P_A)
 \le U(\overline I,P_A)\le U(f,P).
 \end{aligned}
 \]
-We will justify the individual inequalities below; first,
-observe why they suffice.
+Once these comparisons are established, the conclusion follows
+from the Riemann condition as follows.
 
 Since $f$ is integrable, for every $\varepsilon>0$ there is
 a partition $P$ with
@@ -1305,6 +1331,10 @@ be made arbitrarily short, they must coincide:
 \boxed{\int_A\underline I=\int_Q f=\int_A\overline I.}
 \]
 \end{proof}
+\todo{Complete the proof of Theorem~\ref{ana:thm:fubini} by
+establishing the displayed comparisons between sums on
+$A\times B$ and sums of the lower and upper slice integrals.}
+
 
 
 \begin{cor}[12.3: Ordinary iterated integrals]
@@ -1400,10 +1430,9 @@ since $\|(x,t)-(x',t)\|=\|x-x'\|$.
 Consequently $|g(x)-g(x')|<\varepsilon$
 (if $a=b$, then $g=0$). Thus $g$ is continuous.
 
-We are now in exactly the same situation as before:
-continuity of $g$ guarantees both integrability of $g$
-and integrability of its one-variable slices.
-Apply Corollary~\ref{ana:cor:fubini-ordinary} to $g$,
+Continuity of $g$ gives integrability over $A$ and integrability
+of each of its one-variable slices. We may therefore apply
+Corollary~\ref{ana:cor:fubini-ordinary} to $g$,
 splitting $A$ into
 $(I_1\times\cdots\times I_{n-2})\times I_{n-1}$.
 Repeating this argument proves the stated iterated-integral
@@ -1436,11 +1465,9 @@ Choose a rectangle $Q\supseteq S$ and set
 provided the integral on the right exists.
 \end{defi}
 
-\paragraph{Well-definedness is the key issue.}
-The containing rectangle $Q$ is arbitrary. To make this a
-valid definition, we must show that changing $Q$ neither
-changes whether the integral exists nor changes its value.
-This is exactly the role of the following lemma.
+The containing rectangle is arbitrary. The next lemma shows that
+changing it affects neither existence nor the value of the
+integral, so the definition is independent of this choice.
 
 \begin{lemma}[13.1: Independence of the containing rectangle]
 \munkreslabel{13.1}{ana:lem:bounded-set-rectangle}
@@ -1500,17 +1527,22 @@ both, then apply the nested case twice:
 \]
 \end{proof}
 
-In particular, a zero extension $f_S$ vanishes outside
-$Q\cap Q'$ whenever $S\subseteq Q\cap Q'$. Once equality of the integral values is established, the lemma
-shows that both existence and value of $\int_S f$ are independent
-of the chosen containing rectangle.
+In particular, if $S\subseteq Q\cap Q'$, then $f_S$ vanishes
+outside $Q\cap Q'$. The lemma therefore shows that both existence
+and the value of $\int_S f$ are independent of the containing
+rectangle.
 
 
 \begin{lemma}[13.2: Maxima and minima]
 \munkreslabel{13.2}{ana:lem:max-min}
-Let $F=\max\{f,g\}$ and $G=\min\{f,g\}$ on $S$.
-If $f,g$ are continuous at a point, so are $F,G$;
-if $f,g$ are integrable over bounded $S$, so are $F,G$.
+Let $f,g:S\to\mathbb R$, and put $F=\max\{f,g\}$ and
+$G=\min\{f,g\}$.
+\begin{enumerate}
+\item[(a)] If $f,g$ are continuous at $x_0\in S$, then $F,G$
+are continuous at $x_0$.
+\item[(b)] If $S$ is bounded and $f,g$ are integrable over $S$,
+then $F,G$ are integrable over $S$.
+\end{enumerate}
 \end{lemma}
 \begin{proof}
 For (a), fix $x_0\in S$. If $f(x_0)=g(x_0)=r$,
@@ -1660,9 +1692,13 @@ aL(f,P)+bL(g,P')
 \le aU(f,P)+bU(g,P').
 \]
 By the definition of the integral,
-$L(f,P)\le\int_Q f\le U(f,P)$ and
-$L(g,P')\le\int_Q g\le U(g,P')$. Multiplying by
-$a,b\ge0$ and adding shows that
+\[
+\begin{aligned}
+L(f,P)&\le\int_Q f\le U(f,P),\\
+L(g,P')&\le\int_Q g\le U(g,P').
+\end{aligned}
+\]
+Multiplying these inequalities by $a,b\ge0$ and adding gives
 \[
 aL(f,P)+bL(g,P')
 \le a\int_Q f+b\int_Q g
@@ -1746,11 +1782,11 @@ $(S_1\cup\cdots\cup S_{k-1})\cap S_k$ is a finite
 union of measure-zero sets.
 \end{proof}
 
-\paragraph{Continuity alone does not settle integrability.}
-Even for continuous $f:S\to\mathbb R$, the zero extension
-$f_S$ may be discontinuous at $\partial S$.
-We henceforth focus on continuous functions, but still
-need conditions on the boundary of $S$.
+We now consider bounded continuous functions on bounded sets.
+Their zero extensions may fail to be continuous on the boundary,
+so continuity on $S$ alone does not guarantee integrability.
+The next theorem gives a sufficient condition on this boundary
+behaviour.
 
 
 \begin{thm}[13.5: Integrability of a continuous function]
@@ -1761,17 +1797,50 @@ Let $E$ consist of points $x_0\in\partial S$ where
 $\lim_{x\to x_0,\ x\in S}f(x)=0$ fails.
 If $E$ has measure zero, then $f$ is integrable over $S$.
 \end{thm}
-\emph{Idea.} The boundary $\partial S$ need not have measure zero, so locating all possible discontinuities of $f_S$ on the boundary is insufficient. The hypothesis controls the points where the extension can actually be discontinuous.
+\begin{proof}
+The boundary $\partial S$ need not have measure zero. We must
+therefore locate the points where the zero extension is actually
+discontinuous, rather than merely place them on the boundary.
+Choose a rectangle $Q$ with
+$\overline S\subseteq\operatorname{Int}Q$.
 
-The zero extension $f_S$ is continuous in
-$\operatorname{Int}S$ (it agrees with $f$) and in
-$\operatorname{Ext}S$ (it is zero). At boundary points
-outside $E$, $f$ approaches zero from within $S$,
-so $f_S$ is continuous there too. Conversely, failure
-of the limit to be zero prevents continuity of $f_S$
-at a boundary point, since points outside $S$ approach
-that point as well. Hence $D(f_S)=E$, and the
-Lebesgue criterion proves integrability.
+On $\operatorname{Int}S$, the extension $f_S$ agrees locally with
+$f$ and is continuous. On $\operatorname{Ext}S$, it is locally
+zero and hence continuous.
+
+Let $x_0\in\partial S\setminus E$. The boundary limit is zero.
+If $x_0\in S$, continuity of $f$ gives $f(x_0)=0$; if
+$x_0\notin S$, the zero extension vanishes there by definition.
+In either case, $f_S(x_0)=0$.
+
+Given $\varepsilon>0$, choose $\delta>0$ so that
+$|f(x)|<\varepsilon$ for $x\in S$ with $\|x-x_0\|<\delta$.
+Since $f_S(x)$ is either $f(x)$ or zero,
+\[
+|f_S(x)-f_S(x_0)|=|f_S(x)|<\varepsilon
+\qquad (\|x-x_0\|<\delta).
+\]
+Thus $f_S$ is continuous at $x_0$, and
+\[
+D(f_S)\subseteq E.
+\]
+The discontinuity set therefore has measure zero, so
+Theorem~\ref{ana:thm:lebesgue-criterion} gives integrability
+of $f_S$ over $Q$, and hence of $f$ over $S$.
+\end{proof}
+
+\begin{remark}[Boundary limits and isolated points]
+At a boundary point that is a limit point of $S$, continuity of
+$f_S$ also forces the boundary limit of $f$ to be zero: points
+outside $S$ approach the boundary point and have extension value
+zero.
+
+At an isolated point of $S$, the limit through $S$ is undefined
+under Munkres's convention, so the point belongs to $E$ even if
+$f_S$ is continuous there with value zero. Thus the equality
+$D(f_S)=E$ requires this qualification; the proof above uses only
+$D(f_S)\subseteq E$.
+\end{remark}
 
 \begin{thm}[13.6: Passing to the interior]
 \munkreslabel{13.6}{ana:thm:bounded-interior}
@@ -1784,8 +1853,9 @@ then it is integrable over $A$, and
 \]
 \end{thm}
 \begin{proof}
-Choose a rectangle $Q\supseteq S$ and consider the zero
-extensions $f_S$ and $f_A$ on $Q$. Since $f$ is integrable
+Choose a rectangle $Q$ with
+$\overline S\subseteq\operatorname{Int}Q$, and consider the
+zero extensions $f_S$ and $f_A$ on $Q$. Since $f$ is integrable
 over $S$, the discontinuity set $D(f_S)$ has measure zero.
 
 We show that $f_A$ is continuous wherever $f_S$ is.
