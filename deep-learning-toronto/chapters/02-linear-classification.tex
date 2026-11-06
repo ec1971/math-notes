@@ -200,3 +200,54 @@ Because $t\in\{0,1\}$, the two cases combine into
   \boxed{\mathcal L_{\mathrm{CE}}(y,t)
   =-t\log y-(1-t)\log(1-y).}
 \]
+
+
+\subsection{Logistic Regression: Gradient}
+
+Combining a linear score, logistic activation, and cross-entropy loss
+gives logistic regression:
+\[
+  z=\mathbf w^\top\mathbf x,\qquad
+  y=\sigma(z),\qquad
+  \mathcal L_{\mathrm{CE}}(y,t)
+  =-t\log y-(1-t)\log(1-y).
+\]
+As before, differentiate in stages, treating the target $t$ as fixed.
+First,
+\[
+  \frac{d\mathcal L_{\mathrm{CE}}}{dy}
+  =-\frac{t}{y}+\frac{1-t}{1-y}.
+\]
+Combining this with $dy/dz=y(1-y)$ gives
+\[
+\begin{aligned}
+  \frac{d\mathcal L_{\mathrm{CE}}}{dz}
+  &=\frac{d\mathcal L_{\mathrm{CE}}}{dy}\frac{dy}{dz}\\
+  &=\left(-\frac{t}{y}+\frac{1-t}{1-y}\right)y(1-y)\\
+  &=-t(1-y)+(1-t)y\\
+  &=\boxed{y-t}.
+\end{aligned}
+\]
+Finally,
+\[
+  \frac{\partial\mathcal L_{\mathrm{CE}}}{\partial w_j}
+    =\frac{d\mathcal L_{\mathrm{CE}}}{dz}
+       \frac{\partial z}{\partial w_j}
+    =(y-t)x_j,\qquad
+  \nabla_{\mathbf w}\mathcal L_{\mathrm{CE}}=(y-t)\mathbf x.
+\]
+The sigmoid derivative cancels with the denominators in the
+cross-entropy derivative. Compare the score derivatives:
+\[
+  \underbrace{\frac{d\mathcal L_{\mathrm{SE}}}{dz}
+    =(y-t)y(1-y)}_{\text{sigmoid + squared error}},
+  \qquad
+  \underbrace{\frac{d\mathcal L_{\mathrm{CE}}}{dz}
+    =y-t}_{\text{sigmoid + cross-entropy}}.
+\]
+For the confidently incorrect prediction $t=1$, $z=-5$
+($y\approx0.0067$), these are approximately $-0.0066$
+and $-0.9933$, respectively: cross-entropy retains a strong
+\emph{gradient signal} with respect to $z$. The actual weight
+gradient also depends on the features through
+$\nabla_{\mathbf w}\mathcal L=(y-t)\mathbf x$.
