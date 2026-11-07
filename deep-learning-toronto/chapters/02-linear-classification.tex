@@ -255,25 +255,19 @@ $\nabla_{\mathbf w}\mathcal L=(y-t)\mathbf x$.
 
 \subsection{Multiclass Classification}
 
-Suppose each input $\mathbf x\in\mathbb R^D$ belongs to one
-of $K$ classes, labelled $1,\ldots,K$.
+Let $\mathbf x\in\mathbb R^D$ and let the class labels be
+$c\in\{1,\ldots,K\}$.
 
 \begin{defi}[One-of-$K$ encoding]
-Represent the true class $c\in\{1,\ldots,K\}$ by the
-\emph{one-of-$K$} (or \emph{one-hot}) target vector
+The \emph{one-of-$K$} (or \emph{one-hot}) encoding of class $c$ is
 \[
  \mathbf t=(0,\ldots,0,\underbrace{1}_{\text{$c$th entry}},
             0,\ldots,0)^\top\in\{0,1\}^K.
 \]
-Equivalently, $t_c=1$ and $t_k=0$ for every $k\ne c$.
+Equivalently, $t_k=\mathbf 1_{\{k=c\}}$.
 \end{defi}
 
-The model computes a score and a predicted probability
-for each class, while the eventual predicted class is
-a single label.
-
-For each class $k$, choose a weight vector
-$\mathbf w_k\in\mathbb R^D$ and define the linear score
+For class $k$, let $\mathbf w_k\in\mathbb R^D$ and define
 \[
  z_k=\mathbf w_k^\top\mathbf x
      =\sum_{j=1}^D w_{kj}x_j.
@@ -288,18 +282,14 @@ Stacking these weight vectors as rows gives
  =\underbrace{W}_{K\times D}
   \underbrace{\mathbf x}_{D\times1}.
 \]
-There are $D$ weights per class, hence $KD$ in total.
-A separate bias $\mathbf b\in\mathbb R^K$ gives
-$\mathbf z=W\mathbf x+\mathbf b$; as before, it may be
-absorbed by augmenting the input.
-
-The sigmoid converts a single score into a probability.
-For several classes, we instead normalize the exponentials
-of all the scores.
+Each class uses the same $D$ features with a distinct weight
+vector, giving $KD$ weights in total. A bias
+$\mathbf b\in\mathbb R^K$ may be absorbed by augmenting
+$\mathbf x$, as before.
 
 \begin{defi}[Softmax]
-For $\mathbf z\in\mathbb R^K$, the \emph{softmax} output is
-$\mathbf y\in\mathbb R^K$ with components
+For $\mathbf z\in\mathbb R^K$, define
+$\mathbf y=\operatorname{softmax}(\mathbf z)\in\mathbb R^K$ by
 \[
  y_k=\operatorname{softmax}(\mathbf z)_k
      =\frac{e^{z_k}}{\sum_{\ell=1}^K e^{z_\ell}}.
@@ -316,13 +306,10 @@ For an input $\mathbf x=(x_1,x_2,x_3)^\top$, the scores are
  z_{\mathrm{bird}}&=w_{31}x_1+w_{32}x_2+w_{33}x_3.
 \end{aligned}
 \]
-Each class uses the same features with its own weights.
-For example, the probability vector
+For instance,
 \[
- \mathbf y=(0.2,0.7,0.1)^\top
+ \mathbf y=(0.2,0.7,0.1)^\top,
+ \qquad \widehat c=\arg\max_k y_k=2\quad\text{(dog)}.
 \]
-predicts dog since $\widehat c=\arg\max_k y_k=2$. If dog is the true class,
-the training target is $\mathbf t=(0,1,0)^\top$.
-Thus $\mathbf z$ contains three raw scores and $\mathbf y$
-three probabilities, while $\widehat c$ is a single class label.
+If dog is the true class, $\mathbf t=(0,1,0)^\top$.
 \end{eg}
