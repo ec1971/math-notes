@@ -255,73 +255,81 @@ $\nabla_{\mathbf w}\mathcal L=(y-t)\mathbf x$.
 
 \subsection{Multiclass Classification}
 
-\noindent\textbf{Setup.}
 Suppose each input $\mathbf x\in\mathbb R^D$ belongs to one of
-$K$ classes, labeled $1,\ldots,K$. The true class is a single
-label $c\in\{1,\ldots,K\}$, represented during training by its
-\emph{one-hot} target vector $\mathbf t\in\{0,1\}^K$:
-$t_c=1$ and $t_k=0$ for $k\ne c$.
-Unlike binary classification, the model will compute a score
-and a predicted probability for \emph{each} class; the final
-prediction is still a single class label.
+$K$ classes, labelled $1,\ldots,K$. If the true class is $c$,
+its \emph{one-hot} target vector $\mathbf t\in\{0,1\}^K$ is
+\[
+ t_c=1,\qquad t_k=0\quad(k\ne c).
+\]
+The model assigns a score and a probability to each class;
+the predicted class is still a single label.
 
-\medskip
-\noindent\textbf{Linear model.}
-For each class $k$, introduce a weight vector
-$\mathbf w_k\in\mathbb R^D$ and a score
+For each class $k$, choose a weight vector
+$\mathbf w_k\in\mathbb R^D$ and define the linear score
 \[
-  z_k=\mathbf w_k^\top\mathbf x
-      =\sum_{j=1}^D w_{kj}x_j.
+ z_k=\mathbf w_k^\top\mathbf x
+     =\sum_{j=1}^D w_{kj}x_j.
 \]
-Stack the class-specific weight vectors as rows of
-$W\in\mathbb R^{K\times D}$:
+Stacking these weight vectors as rows gives
 \[
-  W=\begin{pmatrix}
-    \mathbf w_1^\top\\ \vdots\\ \mathbf w_K^\top
-  \end{pmatrix},
-  \qquad
-  \underbrace{\mathbf z}_{K\times1}
-  =\underbrace{W}_{K\times D}
-   \underbrace{\mathbf x}_{D\times1}.
+ W=\begin{pmatrix}
+   \mathbf w_1^\top\\ \vdots\\ \mathbf w_K^\top
+ \end{pmatrix}\in\mathbb R^{K\times D},
+ \qquad
+ \underbrace{\mathbf z}_{K\times1}
+ =\underbrace{W}_{K\times D}
+  \underbrace{\mathbf x}_{D\times1}.
 \]
-Thus the model has $D$ weights per class, or $KD$ in all.
-For a separate bias $\mathbf b\in\mathbb R^K$, the model is
-$\mathbf z=W\mathbf x+\mathbf b$; as before, we may absorb
-the bias by augmenting the input.
+There are $D$ weights per class, hence $KD$ in total.
+A separate bias $\mathbf b\in\mathbb R^K$ gives
+$\mathbf z=W\mathbf x+\mathbf b$; as before, it may be
+absorbed by augmenting the input.
 
-\medskip
-\noindent\textbf{Softmax activation.}
-Transform the scores into a predicted probability vector
-$\mathbf y\in\mathbb R^K$:
+The sigmoid converts a single score into a probability.
+For several classes, we instead normalize the exponentials
+of all the scores.
+
+\begin{defi}[Softmax]
+For $\mathbf z\in\mathbb R^K$, the \emph{softmax} output is
+$\mathbf y\in\mathbb R^K$ with components
 \[
-  y_k=\operatorname{softmax}(\mathbf z)_k
-  =\frac{e^{z_k}}{\sum_{\ell=1}^K e^{z_\ell}}.
+ y_k=\operatorname{softmax}(\mathbf z)_k
+     =\frac{e^{z_k}}{\sum_{\ell=1}^K e^{z_\ell}}.
 \]
-Since $y_k>0$ and $\sum_{k=1}^K y_k=1$, the outputs
-form a probability distribution over classes.
-The predicted class is the single label
+\end{defi}
+
+Since $y_k>0$ and $\sum_{k=1}^K y_k=1$, the output is a
+probability distribution over the classes. Exponentiation
+preserves the ordering of the scores, and the denominator is
+common to all classes, so the predicted class is
 \[
-  \widehat c=\arg\max_k y_k=\arg\max_k z_k.
+ \widehat c=\arg\max_k y_k=\arg\max_k z_k.
 \]
 
-\medskip
-\noindent\textbf{Multiclass cross-entropy.}
-For one-hot $\mathbf t$, define
+\begin{defi}[Multiclass cross-entropy]
+For a probability vector $\mathbf y$ with positive components
+and a one-hot target $\mathbf t$ for class $c$, define
 \[
-  \mathcal L_{\mathrm{CE}}(\mathbf y,\mathbf t)
-  =-\sum_{k=1}^K t_k\log y_k
-  =-\log y_c.
+ \mathcal L_{\mathrm{CE}}(\mathbf y,\mathbf t)
+ =-\sum_{k=1}^K t_k\log y_k
+ =-\log y_c.
 \]
-Only the component corresponding to the true class remains;
-the loss penalizes assigning low probability to that class.
-The score gradient again simplifies to
-$\nabla_{\mathbf z}\mathcal L_{\mathrm{CE}}=\mathbf y-\mathbf t$;
-we will derive this separately.
+\end{defi}
 
-\medskip
-\noindent\textbf{Example: three classes and three features.}
-Let the classes be cat, dog, and bird, and let $D=K=3$.
-For the same input $\mathbf x=(x_1,x_2,x_3)^\top$,
+Only the true-class component contributes to the loss, which
+penalizes assigning low probability to that class. Combined
+with softmax, the score gradient has the same form as in
+binary logistic regression:
+\[
+ \nabla_{\mathbf z}\mathcal L_{\mathrm{CE}}
+ =\mathbf y-\mathbf t.
+\]
+\todo{Derive the score gradient for softmax with multiclass
+cross-entropy.}
+
+\begin{eg}[Three classes and three features]
+Let the classes be cat, dog, and bird, with $D=K=3$.
+For an input $\mathbf x=(x_1,x_2,x_3)^\top$, the scores are
 \[
 \begin{aligned}
  z_{\mathrm{cat}}&=w_{11}x_1+w_{12}x_2+w_{13}x_3,\\
@@ -329,41 +337,48 @@ For the same input $\mathbf x=(x_1,x_2,x_3)^\top$,
  z_{\mathrm{bird}}&=w_{31}x_1+w_{32}x_2+w_{33}x_3.
 \end{aligned}
 \]
-Each class uses the same features but different weights.
-For example,
+Each class uses the same features with its own weights.
+For example, the probability vector
 \[
-  \mathbf y=(0.2,0.7,0.1)^\top
-  \quad\Longrightarrow\quad
-  \widehat c=2\quad\text{(dog)},
-  \qquad
-  \mathbf t=(0,1,0)^\top\quad\text{if dog is correct}.
+ \mathbf y=(0.2,0.7,0.1)^\top
 \]
-Here $\mathbf z$ denotes three raw scores, $\mathbf y$
-three probabilities, and $\widehat c$ only one predicted
-class label.
+gives $\widehat c=2$, predicting dog. If dog is the true class,
+the training target is $\mathbf t=(0,1,0)^\top$.
+Thus $\mathbf z$ contains three raw scores and $\mathbf y$
+three probabilities, while $\widehat c$ is a single class label.
+\end{eg}
 
-\medskip
-\noindent\textbf{Why multiple outputs rather than a class number?}
-In binary classification, one scalar probability suffices:
-$P(t=0\mid\mathbf x)=1-P(t=1\mid\mathbf x)$.
-With several classes, one probability alone cannot specify
-the distribution over all classes. Moreover, regressing
-directly to labels such as $1$ (cat), $2$ (dog), and $3$
-(bird) with squared error would impose artificial distances
-and ordering: confusing cat with bird would cost more than
-confusing cat with dog solely because of the chosen labels.
-Class-specific scores avoid this arbitrary structure.
-
-\medskip
-\noindent\textbf{Binary classification as a special case.}
-When $K=2$, softmax becomes
+\begin{remark}[Why not predict the class number directly?]
+In binary classification, one scalar probability determines
+both class probabilities, since
 \[
-  y_1=\frac{e^{z_1}}{e^{z_1}+e^{z_2}}
-     =\frac{1}{1+e^{-(z_1-z_2)}}
-     =\sigma(z_1-z_2).
+ P(t=0\mid\mathbf x)=1-P(t=1\mid\mathbf x).
 \]
-Since $z_1-z_2=(\mathbf w_1-\mathbf w_2)^\top\mathbf x$,
-only the \emph{difference} of the two weight vectors matters
-(and $y_2=1-y_1$). Thus one $D$-dimensional weight vector
-suffices for binary logistic regression; a $2\times D$
-representation would be redundant.
+For more than two classes, one probability no longer specifies
+the whole distribution.
+
+Regressing directly to labels such as $1$ (cat), $2$ (dog),
+and $3$ (bird) with squared error would also impose an
+artificial ordering and distance: confusing cat with bird
+would cost more than confusing cat with dog solely because
+of the chosen labels. Class-specific scores avoid this
+arbitrary structure.
+\end{remark}
+
+\begin{remark}[Binary classification as a special case]
+When $K=2$, softmax gives
+\[
+ y_1=\frac{e^{z_1}}{e^{z_1}+e^{z_2}}
+    =\frac{1}{1+e^{-(z_1-z_2)}}
+    =\sigma(z_1-z_2),
+ \qquad y_2=1-y_1.
+\]
+Since
+\[
+ z_1-z_2=(\mathbf w_1-\mathbf w_2)^\top\mathbf x,
+\]
+only the difference of the weight vectors matters.
+A single $D$-dimensional weight vector therefore suffices
+for binary logistic regression; a $2\times D$ representation
+is redundant.
+\end{remark}
