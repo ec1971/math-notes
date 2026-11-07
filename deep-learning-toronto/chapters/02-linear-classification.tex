@@ -251,3 +251,117 @@ and $-0.9933$, respectively: cross-entropy retains a strong
 \emph{gradient signal} with respect to $z$. The actual weight
 gradient also depends on the features through
 $\nabla_{\mathbf w}\mathcal L=(y-t)\mathbf x$.
+
+
+\subsection{Multiclass Classification}
+
+\noindent\textbf{Why multiple outputs?}
+For binary classification, one scalar score suffices:
+\[
+  z=\mathbf w^\top\mathbf x,\qquad
+  P(t=1\mid\mathbf x)=\sigma(z),\qquad
+  P(t=0\mid\mathbf x)=1-\sigma(z).
+\]
+The probability of one class determines that of the other.
+With $K>2$ classes, however, we want a probability for \emph{each}
+class. The predicted class is ultimately one label, but the model
+first computes a vector of scores and then a vector of probabilities.
+
+\medskip
+\noindent\textbf{One set of weights per class.}
+Let $\mathbf x\in\mathbb R^D$ contain $D$ input features.
+For every class $k\in\{1,\ldots,K\}$, introduce its own weight
+vector $\mathbf w_k\in\mathbb R^D$ and score
+\[
+  z_k=\mathbf w_k^\top\mathbf x
+      =\sum_{j=1}^D w_{kj}x_j.
+\]
+Stack the class-specific weight vectors as rows of a matrix:
+\[
+  W=\begin{pmatrix}
+    \mathbf w_1^\top\\ \vdots\\ \mathbf w_K^\top
+  \end{pmatrix}\in\mathbb R^{K\times D},
+  \qquad
+  \underbrace{\mathbf z}_{K\times1}
+  =\underbrace{W}_{K\times D}
+   \underbrace{\mathbf x}_{D\times1}.
+\]
+Thus there are $D$ weights \emph{per class}, or $KD$ in all.
+As in binary classification, a separate bias $\mathbf b\in\mathbb
+R^K$ may instead be absorbed by augmenting $\mathbf x$ with a
+constant feature and increasing the number of columns of $W$ by one.
+
+For example, with three input features and three classes
+(cat, dog, bird), the three scores are
+\[
+\begin{aligned}
+ z_{\mathrm{cat}}&=w_{11}x_1+w_{12}x_2+w_{13}x_3,\\
+ z_{\mathrm{dog}}&=w_{21}x_1+w_{22}x_2+w_{23}x_3,\\
+ z_{\mathrm{bird}}&=w_{31}x_1+w_{32}x_2+w_{33}x_3.
+\end{aligned}
+\]
+Every score uses the \emph{same input} but different weights.
+
+\medskip
+\noindent\textbf{Softmax and the final class prediction.}
+Convert the scores to probabilities using the
+multiclass generalization of the sigmoid:
+\[
+  y_k=\operatorname{softmax}(\mathbf z)_k
+  =\frac{e^{z_k}}{\sum_{\ell=1}^K e^{z_\ell}}.
+\]
+Each $y_k>0$, and
+$\sum_{k=1}^K y_k=1$, so the vector
+$\mathbf y\in\mathbb R^K$ represents a distribution over classes.
+For instance, for cat, dog, and bird,
+\[
+  \mathbf y=(0.2,0.7,0.1)^\top
+  \quad\Longrightarrow\quad
+  \widehat c=\arg\max_k y_k=2
+  \quad\text{(dog)}.
+\]
+The distinction is important: $\mathbf z$ holds $K$ raw scores,
+$\mathbf y$ holds $K$ probabilities, but $\widehat c$ is a
+\emph{single} predicted class label. Since softmax is
+order-preserving, $\arg\max_k y_k=\arg\max_k z_k$.
+
+\medskip
+\noindent\textbf{Why not regress directly to the class number?}
+Encoding cat, dog, bird as scalar targets $1,2,3$ and applying
+squared error would invent an ordering and distances between
+otherwise unordered categories: confusing cat with bird would
+receive a larger penalty than confusing cat with dog merely
+because of the chosen numeric labels. Class-specific scores
+avoid this artificial structure.
+
+\medskip
+\noindent\textbf{Targets and cross-entropy.}
+Represent the true class $c$ by a \emph{one-hot} vector
+$\mathbf t\in\{0,1\}^K$, where $t_c=1$ and all other entries
+vanish. For example, dog corresponds to
+$\mathbf t=(0,1,0)^\top$.
+The multiclass cross-entropy is
+\[
+  \mathcal L_{\mathrm{CE}}(\mathbf y,\mathbf t)
+  =-\sum_{k=1}^K t_k\log y_k
+  =-\log y_c.
+\]
+Thus, as in the binary case, assigning low probability to the
+correct class incurs a large penalty. The softmax--cross-entropy
+gradient has the analogous form
+$\nabla_{\mathbf z}\mathcal L_{\mathrm{CE}}=\mathbf y-\mathbf t$;
+its derivation will be considered separately.
+
+\medskip
+\noindent\textbf{Binary classification as a special case.}
+For two classes,
+\[
+  y_1=\frac{e^{z_1}}{e^{z_1}+e^{z_2}}
+     =\frac{1}{1+e^{-(z_1-z_2)}}
+     =\sigma(z_1-z_2).
+\]
+Since $z_1-z_2=(\mathbf w_1-\mathbf w_2)^\top\mathbf x$,
+only the \emph{difference} of the two weight vectors matters
+(and $y_2=1-y_1$). Hence one $D$-dimensional weight vector
+suffices in the binary formulation; using a $2\times D$ matrix
+would be redundant.
