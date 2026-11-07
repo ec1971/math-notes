@@ -1,0 +1,103 @@
+\section{Support Vector Machines}
+
+Support vector machines (SVMs) are linear classifiers that choose a
+separating hyperplane by \emph{maximizing the margin} between the two
+classes. Unlike the perceptron, which seeks any separator, an SVM
+distinguishes among separators by their distance from the closest
+training examples. The margin is a geometric way to favor a less
+precarious decision boundary.
+
+\subsection{Linear Separators and Margins}
+
+Let $D=\{(\mathbf x_i,y_i)\}_{i=1}^n$, with
+$\mathbf x_i\in\mathbb R^d$ and $y_i\in\{-1,+1\}$.
+A linear classifier predicts
+\[
+ \widehat y=\operatorname{sign}(\mathbf w^\top\mathbf x+b),
+ \qquad
+ H=\{\mathbf x:\mathbf w^\top\mathbf x+b=0\},
+\]
+where $\mathbf w\ne\mathbf0$ is normal to the decision
+hyperplane $H$. The sample is strictly linearly separable
+if there exist $\mathbf w,b$ such that
+\[
+ y_i(\mathbf w^\top\mathbf x_i+b)>0
+ \qquad\text{for all }i.
+\]
+
+The signed distance of a correctly classified point to
+$H$ is
+\[
+ \frac{y_i(\mathbf w^\top\mathbf x_i+b)}
+      {\|\mathbf w\|_2}.
+\]
+Consequently the \emph{geometric margin} of a separating
+hyperplane on the sample is
+\[
+ \gamma(\mathbf w,b)
+ =\min_i\frac{y_i(\mathbf w^\top\mathbf x_i+b)}
+                 {\|\mathbf w\|_2}.
+\]
+The maximum-margin separator maximizes $\gamma$.
+Multiplying $(\mathbf w,b)$ by a positive constant changes
+neither the hyperplane nor its geometric margin.
+
+\subsection{Hard-Margin SVM}
+
+For separable data we may rescale $(\mathbf w,b)$ so that
+$\min_i y_i(\mathbf w^\top\mathbf x_i+b)=1$.
+The geometric margin is then $1/\|\mathbf w\|_2$.
+Thus maximizing it is equivalent to
+\[
+ \boxed{
+ \begin{aligned}
+  \min_{\mathbf w,b}\quad&
+       \frac12\|\mathbf w\|_2^2\\
+  \text{subject to}\quad&
+       y_i(\mathbf w^\top\mathbf x_i+b)\ge1
+       \quad(1\le i\le n).
+ \end{aligned}}
+\]
+The factor $1/2$ simplifies derivatives and does not
+change the minimizer. The two margin hyperplanes are
+$\mathbf w^\top\mathbf x+b=\pm1$, separated by a
+distance $2/\|\mathbf w\|_2$. At an optimum, training
+points satisfying
+$y_i(\mathbf w^\top\mathbf x_i+b)=1$
+lie on these hyperplanes; these are the
+\emph{support vectors} in the hard-margin case.
+
+\subsection{Nonseparable Data and Hinge Loss}
+
+Real datasets need not be linearly separable. A
+\emph{soft-margin SVM} permits violations of the margin
+constraints through slack variables $\xi_i\ge0$:
+\[
+ \begin{aligned}
+ \min_{\mathbf w,b,\boldsymbol\xi}\quad&
+ \frac12\|\mathbf w\|_2^2+C\sum_{i=1}^n\xi_i\\
+ \text{subject to}\quad&
+ y_i(\mathbf w^\top\mathbf x_i+b)\ge1-\xi_i.
+ \end{aligned}
+\]
+Equivalently, eliminating the slack variables gives
+a regularized objective with \emph{hinge loss}
+\[
+ \ell_{\mathrm{hinge}}(y,f)
+ =\max\{0,1-yf\},\qquad
+ f=\mathbf w^\top\mathbf x+b.
+\]
+Unlike logistic loss
+$\log(1+e^{-yf})$, hinge loss is exactly zero when
+the signed score $yf$ is at least $1$.
+The parameter $C>0$ controls the tradeoff between
+margin size and margin violations.
+
+\begin{remark}
+The perceptron finds a separator when the data are
+separable; the hard-margin SVM selects a maximum-margin
+separator. Logistic regression and soft-margin SVMs both
+learn linear decision boundaries, but optimize different
+losses. Kernels can later replace ordinary inner products
+to obtain nonlinear boundaries.
+\end{remark}
