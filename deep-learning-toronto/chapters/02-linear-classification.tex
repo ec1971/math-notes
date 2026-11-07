@@ -349,3 +349,30 @@ The general formula then gives
 exactly the binary cross-entropy loss. The scalar notation
 simply omits the redundant second class probability.
 \end{remark}
+
+
+\medskip
+\noindent\textbf{Softmax regression (multiclass logistic regression).}
+For a single input and its one-of-$K$ target, the complete model is
+\[
+  \boxed{
+  \begin{aligned}
+    \mathbf z&=W\mathbf x,\\
+    \mathbf y&=\operatorname{softmax}(\mathbf z),\\
+    \mathcal L_{\mathrm{CE}}(\mathbf y,\mathbf t)
+      &=-\mathbf t^\top(\log\mathbf y).
+  \end{aligned}}
+\]
+Here $\log\mathbf y$ is taken componentwise.
+As in binary logistic regression, softmax and cross-entropy
+combine to give the simple score gradient
+\[
+  \boxed{
+    \frac{\partial\mathcal L_{\mathrm{CE}}}{\partial z_k}
+      =y_k-t_k,\qquad
+    \nabla_{\mathbf z}\mathcal L_{\mathrm{CE}}
+      =\mathbf y-\mathbf t.}
+\]
+For numerical stability, implementations combine softmax and
+cross-entropy into a single softmax--cross-entropy operation,
+rather than first computing probabilities and then taking logs.
