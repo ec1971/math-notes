@@ -153,8 +153,9 @@ The input, hidden, and output layers have widths $3$, $4$, $3$, and $2$,
 respectively.}
 \end{figure}
 
-\medskip
-\noindent\textbf{Example (XOR).}
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\begin{eg}[XOR]
 An MLP with two hidden units computes XOR on $\{0,1\}^2$.
 Use the hard threshold $\phi(z)=1$ for $z>0$ and $0$ otherwise.
 The hidden units detect OR and AND, respectively:
@@ -172,30 +173,35 @@ biases determine the thresholds. The output unit computes
    =x_1\oplus x_2.
 \]
 
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[>=stealth,scale=1.0,
-  every node/.style={font=\small}]
-  \node[circle,draw,minimum size=8mm] (x1) at (-1.5,-1.8) {$x_1$};
-  \node[circle,draw,minimum size=8mm] (x2) at ( 1.5,-1.8) {$x_2$};
-  \node[circle,draw,fill=blue!8,minimum size=8mm] (h1)
-    at (-1,0) {$h_1$};
-  \node[circle,draw,fill=blue!8,minimum size=8mm] (h2)
-    at (1,0) {$h_2$};
-  \node[circle,draw,minimum size=8mm] (y) at (0,1.65) {$y$};
-  % Labels on edges are weights; biases appear beside receiving units.
-  \draw[->] (x1) -- node[left,pos=.38] {$1$} (h1);
-  \draw[->] (x2) -- node[above,pos=.47] {$1$} (h1);
-  \draw[->] (x1) -- node[below,pos=.47] {$1$} (h2);
-  \draw[->] (x2) -- node[right,pos=.38] {$1$} (h2);
-  \draw[->] (h1) -- node[left,pos=.5] {$1$} (y);
-  \draw[->] (h2) -- node[right,pos=.5] {$-1$} (y);
-  \node[anchor=east,blue!60!black] at (-1.42,.15) {$b=-\tfrac12$};
-  \node[anchor=west,blue!60!black] at (1.42,.15) {$b=-\tfrac32$};
-  \node[anchor=west,blue!60!black] at (.34,1.65) {$b=-\tfrac12$};
-  \node[below=3pt] at (h1.south) {\scriptsize OR};
-  \node[below=3pt] at (h2.south) {\scriptsize AND};
+\begin{center}
+\begin{tikzpicture}[
+ x=1cm,y=1cm,>=stealth,font=\small,
+ input/.style={circle,draw=black!65,fill=white,minimum size=9mm,inner sep=0pt},
+ unit/.style={circle,draw=blue!65!black,fill=blue!7,minimum size=9mm,inner sep=0pt},
+ weight/.style={fill=white,inner sep=1.5pt,font=\small},
+ bias/.style={font=\small,text=blue!65!black}]
+ \node[input] (x1) at (0,1) {$x_1$};
+ \node[input] (x2) at (0,-1) {$x_2$};
+ \node[unit] (h1) at (3.1,1) {$h_1$};
+ \node[unit] (h2) at (3.1,-1) {$h_2$};
+ \node[unit] (out) at (6.2,0) {$y$};
+ % Labels precede the crossing, leaving the middle of the diagram clear.
+ \draw[->,black!65] (x1)--node[weight,above,pos=.28] {$1$} (h1);
+ \draw[->,black!65] (x2)--node[weight,below,pos=.28] {$1$} (h2);
+ \draw[->,black!65] (x1)--node[weight,above,pos=.28] {$1$} (h2);
+ \draw[->,black!65] (x2)--node[weight,below,pos=.28] {$1$} (h1);
+ \draw[->,black!65] (h1)--node[weight,above,pos=.55] {$1$} (out);
+ \draw[->,black!65] (h2)--node[weight,below,pos=.55] {$-1$} (out);
+ \node[bias,above=5pt] at (h1.north) {$b=-\tfrac12$};
+ \node[bias,below=5pt] at (h2.south) {$b=-\tfrac32$};
+ \node[bias,below=5pt] at (out.south) {$b=-\tfrac12$};
+ \node[below=3pt] at (h1.south) {OR};
+ \node[above=3pt] at (h2.north) {AND};
 \end{tikzpicture}
-\caption{A hard-threshold network for XOR. Edge labels are weights,
-and each bias is shown beside the unit receiving those inputs.}
-\end{figure}
+\captionof{figure}{The XOR network, read from left to right.
+Arrow labels are weights; each bias belongs to the adjacent unit.
+Both hidden units and the output use the hard threshold $\phi$.}
+\end{center}
+\end{eg}
+\end{minipage}
+\par\medskip
