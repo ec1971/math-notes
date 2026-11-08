@@ -8,6 +8,8 @@ features must be chosen in advance, and their number may be large.
 A \emph{multilayer perceptron} (MLP) instead combines simple processing
 units, allowing intermediate representations to be learned from data.
 
+\subsection{Units and Activation Functions}
+
 \begin{defi}[Unit and activation]
 An idealized neuron, or \emph{unit}, applies an affine transformation
 to its inputs, followed by an activation function:
@@ -20,23 +22,20 @@ is the \emph{pre-activation}, $\phi$ is the \emph{activation function},
 and its value $a$ is the \emph{activation}, or unit output.
 \end{defi}
 
-The following activation functions appear in the lecture slides:
-\[
-\begin{array}{@{}ll@{}}
-\textbf{Linear} &
-  \phi(z)=z,\\[3pt]
-\textbf{ReLU} &
-  \phi(z)=\max\{0,z\},\\[3pt]
-\textbf{Soft ReLU (softplus)} &
-  \phi(z)=\log(1+e^z),\\[3pt]
-\textbf{Hard threshold} &
-  \displaystyle\phi(z)=\begin{cases}1,&z>0,\\0,&z\leq0,\end{cases}\\[7pt]
-\textbf{Logistic sigmoid} &
-  \displaystyle\phi(z)=\sigma(z)=\frac{1}{1+e^{-z}},\\[8pt]
-\textbf{Hyperbolic tangent} &
-  \displaystyle\phi(z)=\tanh(z)=\frac{e^z-e^{-z}}{e^z+e^{-z}}.
-\end{array}
-\]
+The lecture uses the following activation functions.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Linear & $\phi(z)=z$ \\[5pt]
+ReLU & $\phi(z)=\max\{0,z\}$ \\[5pt]
+Soft ReLU (softplus) & $\phi(z)=\log(1+e^z)$ \\[5pt]
+Hard threshold &
+ $\displaystyle\phi(z)=\begin{cases}1,&z>0,\\0,&z\leq0\end{cases}$ \\[5pt]
+Logistic sigmoid &
+ $\displaystyle\phi(z)=\sigma(z)=\frac{1}{1+e^{-z}}$ \\[8pt]
+Hyperbolic tangent &
+ $\displaystyle\phi(z)=\tanh(z)=\frac{e^z-e^{-z}}{e^z+e^{-z}}$
+\end{tabular}
+\end{center}
 
 \begin{figure}[htbp]
 \centering
@@ -97,7 +96,7 @@ The following activation functions appear in the lecture slides:
 \end{axis}
 \end{tikzpicture}
 \end{tabular}
-\caption{Six activation functions from the lecture slides.
+\caption{The six activation functions listed above.
 Soft ReLU smooths the corner of ReLU; logistic and tanh are smooth,
 bounded alternatives to a hard threshold.}
 \end{figure}
@@ -108,11 +107,27 @@ activations, adding layers therefore does not overcome the limitations
 of a linear model.
 \end{remark}
 
+\subsection{Network Architecture}
+
 \begin{defi}[Feed-forward network and multilayer perceptron]
 A \emph{feed-forward network} connects units in a directed acyclic
 graph, permitting sequential evaluation. A \emph{multilayer perceptron}
 arranges units in \emph{fully connected} layers: every unit in one
 layer connects to every unit in the next.
+\end{defi}
+
+\begin{defi}[Layers, width, and depth]
+A layered network consists of:
+\begin{itemize}[itemsep=3pt,topsep=4pt,parsep=0pt]
+ \item The \emph{input layer} holds the input features.
+ \item The \emph{hidden layers} compute intermediate representations
+       learned from data rather than specified in advance.
+ \item The \emph{output layer} has one unit per output value: one for
+       regression or binary classification, or $K$ for $K$-class classification.
+\end{itemize}
+The \emph{width} of a layer is its number of units.
+The \emph{depth} of a network is its number of layers; conventions
+differ on whether the input layer is counted.
 \end{defi}
 
 \begin{figure}[htbp]
@@ -149,19 +164,7 @@ layer connects to every unit in the next.
   \node[font=\footnotesize,align=center] at (3,-2.12) {Hidden 2};
   \node[font=\footnotesize,align=center] at (4.5,-2.12) {Output};
 \end{tikzpicture}
-\caption{A fully connected feed-forward network with two hidden layers.}
+\caption{A fully connected feed-forward network with two hidden layers.
+The input, hidden, and output layers have widths $3$, $4$, $3$, and $2$,
+respectively.}
 \end{figure}
-
-\begin{defi}[Layers, width, and depth]
-The layers of a network have the following roles:
-\begin{itemize}[itemsep=3pt,topsep=4pt,parsep=0pt]
- \item The \emph{input layer} holds the input features.
- \item The \emph{hidden layers} compute intermediate representations
-       learned from data rather than specified in advance.
- \item The \emph{output layer} has one unit per output value: one for
-       regression or binary classification, or $K$ for $K$-class classification.
-\end{itemize}
-The \emph{width} of a layer is its number of units. The \emph{depth}
-of a network is its number of layers; conventions differ on whether
-the input layer is counted.
-\end{defi}
