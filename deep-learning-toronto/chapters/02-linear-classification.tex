@@ -2,6 +2,55 @@
 
 \section{Linear Classification}
 
+\subsection{Binary Linear Classifiers and Their Geometry}
+
+A binary classification problem consists of labeled examples
+$(\mathbf x^{(i)},t^{(i)})$, where
+$\mathbf x^{(i)}\in\mathbb R^D$ and $t^{(i)}\in\{0,1\}$.
+The labels $1$ and $0$ denote the \emph{positive} and
+\emph{negative} classes, respectively.
+
+\begin{defi}[Binary linear classifier]
+For $\mathbf w\in\mathbb R^D$ and $b\in\mathbb R$, define the
+linear score $z=\mathbf w^\top\mathbf x+b$ and prediction
+\[
+  y=
+  \begin{cases}
+    1, & z\geq0,\\
+    0, & z<0.
+  \end{cases}
+\]
+Any threshold $r$ can be reduced to zero by replacing $b$ with
+$b-r$. Alternatively, the bias may be absorbed into $\mathbf w$
+by adjoining a constant input feature $x_0=1$.
+\end{defi}
+
+\begin{defi}[Input space and decision regions]
+The \emph{input space} (or \emph{data space}) is $\mathbb R^D$,
+whose points represent possible input vectors. For fixed
+$(\mathbf w,b)$, the \emph{decision boundary} is the hyperplane
+\[
+  \{\mathbf x:\mathbf w^\top\mathbf x+b=0\}.
+\]
+It determines the \emph{positive region}
+$\{\mathbf x:\mathbf w^\top\mathbf x+b\geq0\}$
+and \emph{negative region}
+$\{\mathbf x:\mathbf w^\top\mathbf x+b<0\}$,
+which are half-spaces.
+\end{defi}
+
+\begin{defi}[Weight space and feasible region]
+The \emph{weight space} is the space of possible classifier
+parameters: $\mathbb R^{D+1}$ for $(\mathbf w,b)$, or
+$\mathbb R^D$ if the bias has been absorbed into the weights.
+For each labeled example, the parameters that classify it
+correctly form its \emph{good region}, a half-space in weight
+space. The intersection of the good regions for all training
+examples is the \emph{feasible region}. The training set is
+\emph{linearly separable} precisely when this intersection
+is nonempty.
+\end{defi}
+
 \subsection{Logistic Nonlinearity}
 
 Directly minimizing classification (0--1) loss is unsuitable for
@@ -379,10 +428,9 @@ rather than first computing probabilities and then taking logs.
 
 \subsection{Limits of Linear Classification}
 
-A linear classifier partitions the input space using a hyperplane
-$\mathbf w^\top\mathbf x+b=0$. Consequently, some binary
-classification problems cannot be represented by any choice of
-weights and bias. A standard example is the \emph{exclusive OR}
+As defined above, a linear classifier partitions input space into
+two half-spaces. Consequently, some binary classification problems
+cannot be represented by any choice of weights and bias. A standard example is the \emph{exclusive OR}
 (XOR) function on $\{0,1\}^2$:
 \[
   t(x_1,x_2)=
