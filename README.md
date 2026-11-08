@@ -8,6 +8,7 @@ not a record of completed study.
 
 - [Topology](topology/main.tex)
 - [Analysis](analysis/main.tex)
+- [Probability](probability/main.tex)
 - [Number theory](number-theory/main.tex)
 - [Putnam and Beyond](putnam/main.tex) — paused
 - [AI and machine learning](ai/main.tex)
