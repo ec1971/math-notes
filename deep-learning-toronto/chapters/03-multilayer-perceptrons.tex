@@ -152,3 +152,50 @@ differ on whether the input layer is counted.
 The input, hidden, and output layers have widths $3$, $4$, $3$, and $2$,
 respectively.}
 \end{figure}
+
+\medskip
+\noindent\textbf{Example (XOR).}
+An MLP with two hidden units computes XOR on $\{0,1\}^2$.
+Use the hard threshold $\phi(z)=1$ for $z>0$ and $0$ otherwise.
+The hidden units detect OR and AND, respectively:
+\[
+  h_1=\phi(x_1+x_2-\tfrac12)
+      =x_1\lor x_2,\qquad
+  h_2=\phi(x_1+x_2-\tfrac32)
+      =x_1\land x_2.
+\]
+Both hidden units have input weights $(1,1)$; their different
+biases determine the thresholds. The output unit computes
+\[
+  y=\phi(h_1-h_2-\tfrac12)
+   =(x_1\lor x_2)\land\neg(x_1\land x_2)
+   =x_1\oplus x_2.
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth,scale=1.0,
+  every node/.style={font=\small}]
+  \node[circle,draw,minimum size=8mm] (x1) at (-1.5,-1.8) {$x_1$};
+  \node[circle,draw,minimum size=8mm] (x2) at ( 1.5,-1.8) {$x_2$};
+  \node[circle,draw,fill=blue!8,minimum size=8mm] (h1)
+    at (-1,0) {$h_1$};
+  \node[circle,draw,fill=blue!8,minimum size=8mm] (h2)
+    at (1,0) {$h_2$};
+  \node[circle,draw,minimum size=8mm] (y) at (0,1.65) {$y$};
+  % Labels on edges are weights; biases appear beside receiving units.
+  \draw[->] (x1) -- node[left,pos=.38] {$1$} (h1);
+  \draw[->] (x2) -- node[above,pos=.47] {$1$} (h1);
+  \draw[->] (x1) -- node[below,pos=.47] {$1$} (h2);
+  \draw[->] (x2) -- node[right,pos=.38] {$1$} (h2);
+  \draw[->] (h1) -- node[left,pos=.5] {$1$} (y);
+  \draw[->] (h2) -- node[right,pos=.5] {$-1$} (y);
+  \node[anchor=east,blue!60!black] at (-1.42,.15) {$b=-\tfrac12$};
+  \node[anchor=west,blue!60!black] at (1.42,.15) {$b=-\tfrac32$};
+  \node[anchor=west,blue!60!black] at (.34,1.65) {$b=-\tfrac12$};
+  \node[below=3pt] at (h1.south) {\scriptsize OR};
+  \node[below=3pt] at (h2.south) {\scriptsize AND};
+\end{tikzpicture}
+\caption{A hard-threshold network for XOR. Edge labels are weights,
+and each bias is shown beside the unit receiving those inputs.}
+\end{figure}
