@@ -63,7 +63,7 @@ is a concrete reference for the intended style.
 ## Repository conventions
 
 Start with topology. Add subjects when requested. Use the shared preamble and
-one root-level subject document per PDF. Keep quick capture in `scratch.md`.
+one root-level subject document per PDF.
 Mark unresolved mathematics with `\todo{...}` rather than asserting a result.
 Never invent exercise numbers, source attributions, or completed review history.
 Distinguish illustrative content from the owner's demonstrated knowledge.

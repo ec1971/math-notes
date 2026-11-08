@@ -11,7 +11,8 @@ The owner is transitioning from senior software engineering toward possible
 AI / ML research engineering. The long-term goal is to combine rigorous
 mathematical understanding, programming, and empirical investigation.
 
-Study follows the repository-wide `STUDY_ROUTINE.md`:
+Study follows the collaboration principles in `STUDY_WORKFLOW.md`,
+with the following study priorities:
 - **Morning:** TWO protected deep-focus sessions of systematic pure
   mathematics (currently Munkres compactness; next advanced analysis and
   linear algebra). This develops mathematical depth for its own sake **and**
@@ -39,8 +40,7 @@ neural networks, training, evaluation, or architectures), not by books,
 courses, or papers.
 
 - **Current course guide:** Cornell CS 4780, using the Spring 2024 topic
-  sequence with Fall 2018 notes and linked recordings. The combined self-study
-  schedule is the Cornell tab in `LEARNING_ROADMAP.html`; source links are in
+  sequence with Fall 2018 notes and linked recordings. Source links are in
   `ai/README.md`. Archived course dates are source context, not personal
   deadlines. The course guides study, **not** the structure of the notes.
 - **Supplementary course reference:** Princeton COS 324's open notes,
@@ -170,7 +170,6 @@ ai/
   AGENTS.md                # Instructions for the combined subject
   main.tex                 # One LaTeX root and table of contents
   chapters/                # Stable, concept-oriented chapters
-  scratch.md               # Questions and rough insights
   exercises/               # Optional longer derivations or exercise work
 ~~~
 
@@ -181,8 +180,8 @@ Create or split chapters only when the conceptual structure warrants it.
 Preserve accurate source references and existing internal labels while
 reorganizing. Do not commit build artifacts.
 
-The scratch file holds rough attempts, questions, and reminders until
-verified and synthesized. Do not interpret placeholders as completed learning.
+Keep rough attempts, questions, and reminders distinct from verified
+exposition. Do not interpret placeholders as completed learning.
 
 ## Working with ChatGPT / coding assistants
 

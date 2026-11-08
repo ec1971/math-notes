@@ -6,28 +6,8 @@ proofs, and the insights from exercises that would otherwise be easy to forget.
 The [guiding principles in AGENTS.md](AGENTS.md#guiding-principle) define how
 source material and personal insights become rigorous, compact notes.
 
-Open [LEARNING_ROADMAP.html](LEARNING_ROADMAP.html) in your browser for the
-learning queue and current AI focus. Edit cards as your direction changes;
-browser edits can be exported and imported as JSON backups. In the Cornell
-schedule, check a topic to mark it complete and uncheck it to revisit. Completion
-marks are saved in this browser and included in those backups.
-The adjacent Stanford schedule tab preserves STATS 315a's Winter 2026 topics,
-course dates, and reading links from the saved syllabus. Its 18 lectures can
-also be marked complete, with marks saved in the browser and roadmap backups.
-The Progress tab shows reviewed milestones from Git history, with direct note
-links, optional recall questions, and subject/month filters. Compact Gantt-style
-bars show dated commit spans by subject. These spans do not measure study
-hours or continuous activity. A daily card grid shows compact idea titles with
-expandable details, and a separate timeline summarizes progress in one card
-per day. It opens on the
-latest 30 days of curated material. PDF links use local builds; the source-section
-links remain available on GitHub. Refresh its offline history with
-`python3 scripts/update-roadmap-progress.py`; the script contains the reviewed
-summaries, note locations, recall prompts, and explicit editorial coverage date.
-Refreshing history does not add milestones or advance that review date. Repeated
-commit messages are grouped with every distinct commit retained. Roadmap backups
-contain browser edits, course completion marks, and transitions, while the Git
-snapshot lives in the HTML.
+The [study workflow](STUDY_WORKFLOW.md) describes how reading, discussion,
+proof review, and editing become durable notes.
 
 The workflow follows [this planning conversation](https://chatgpt.com/share/6acbb5dd-7030-83ea-b59a-941025ccad73):
 LaTeX + VS Code + Git, one document per subject, starting with topology.
@@ -107,10 +87,9 @@ pdfs/                       Subject-named links to all built PDFs
 vendor/cam-notes/header.tex  Dexter Chua's unchanged formatting and notation
 topology/main.tex           Subject entry point and contents
 topology/chapters/           Coherent mathematical exposition
-topology/scratch.md          Capture queue and review log
 analysis/                   Analysis notes, initially Analysis on Manifolds
-number-theory/              Niven--Zuckerman--Montgomery notes and scratch.md
-putnam/                     Putnam and Beyond notes, chapters, and scratch.md
+number-theory/              Niven--Zuckerman--Montgomery notes
+putnam/                     Putnam and Beyond notes and chapters
 ai/                         One AI/ML reference, organized by concept across sources
 templates/chapter.tex       Prompts for a new chapter
 templates/subject/          Starter for another subject

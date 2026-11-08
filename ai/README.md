@@ -4,14 +4,12 @@ The permanent reference is [`main.tex`](main.tex): **one PDF organized by
 mathematical concept**, never by textbook, lecture, or blog post.
 Cornell CS 4780 is the current **reading and discovery curriculum**, using
 the Spring 2024 topic sequence with Fall 2018 notes and linked recordings.
-The [Cornell tab in the learning roadmap](../LEARNING_ROADMAP.html#cornell)
-combines these resources for self-study. Princeton's open notes and Bishop
-provide supplementary explanations, with precise citations where used.
+Princeton's open notes and Bishop provide supplementary explanations,
+with precise citations where used.
 The course sequence does not determine the taxonomy of the notes.
 
 ## Course resources
 
-- [Cornell CS 4780 — combined self-study schedule](../LEARNING_ROADMAP.html#cornell)
 - [Cornell Spring 2024 schedule and materials](https://www.cs.cornell.edu/courses/cs4780/2024sp/#Schedule)
 - [Cornell Fall 2018 course and linked recordings](https://www.cs.cornell.edu/courses/cs4780/2018fa/)
 - [Cornell Fall 2018 topic guide](https://www.cs.cornell.edu/courses/cs4780/2018fa/page18/)
@@ -24,8 +22,8 @@ Supplementary references:
 - Christopher M. Bishop and Hugh Bishop, *Deep Learning: Foundations and Concepts* (2024), for complementary mathematical explanations when useful.
 
 **Source/version distinction:** The Cornell resources come from different
-course offerings. Use the combined schedule's topic matches rather than
-assuming lecture numbers coincide. Historical dates identify source lectures,
+course offerings. Match topics rather than assuming lecture numbers coincide.
+Historical dates identify source lectures,
 not personal deadlines. Princeton's Fall 2026 course schedule and its 2024
 open textbook are also distinct sources. Some assignment resources require
 course enrollment.
@@ -64,9 +62,8 @@ order or names of chapters.
 ## Project-guided study
 
 The [calibration project](projects/calibration/README.md) groups the project
-overview, [detailed syllabus](projects/calibration/syllabus.md), and
-[Session 1 handout](projects/calibration/session-01.tex). Build the handout
-from the repository root with `make ai-session-01`. Its PDF is generated at
+overview and [Session 1 handout](projects/calibration/session-01.tex).
+Build the handout from the repository root with `make ai-session-01`. Its PDF is generated at
 `ai/projects/calibration/build/session-01.pdf`, matching LaTeX Workshop's
 preview path. The permanent reference remains organized by concept here.
 
@@ -96,8 +93,8 @@ source clarifications. They leave the current Chapter 1 exercise set intact.
    polished notes. Fill in missing mathematics as needed rather than
    treating terse textbook passages as self-evident.
 3. Do selected written problems and small implementations to test
-   understanding. Record attempts and unanswered questions in
-   [`scratch.md`](scratch.md); do not mark work complete prematurely.
+   understanding. Keep attempts and unanswered questions distinct from
+   verified results; do not mark work complete prematurely.
 4. Integrate durable ideas into **existing concept chapters** of
    [`main.tex`](main.tex), or create a new concept chapter when warranted.
    Cite the exact sources near the relevant mathematics. Reuse the existing
@@ -126,4 +123,4 @@ or completed coursework.
 - [ ] Compare a small implementation against the analytical calculation
       when useful; no completed coding experiment is recorded here.
 
-Keep specific unresolved questions in [`scratch.md`](scratch.md).
+Mark specific unresolved questions explicitly in the relevant notes.

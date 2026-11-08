@@ -61,8 +61,7 @@ The SHA-256 of the concatenated chapter fragments is
 
 ## Exercise sources and adaptations
 
-Each exercise has its source beside it in the PDF. The selection follows
-[`EXERCISE_COMPANION_GUIDELINES.md`](../EXERCISE_COMPANION_GUIDELINES.md).
+Each exercise has its source beside it in the PDF.
 
 - Daniel Bump, *Group Theory*, [Section 1.5, Exercise 1.5.3](https://sporadic.stanford.edu/bump/group/gr1_5.html):
   the inverse in right translation. The exact criterion without the inverse is added.
