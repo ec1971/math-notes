@@ -1,138 +1,44 @@
 # Math notes
 
-A growing personal mathematics reference: precise statements, reconstructible
-proofs, and the insights from exercises that would otherwise be easy to forget.
+Jingchao Liu's personal mathematics and machine-learning notes: definitions,
+proofs, worked examples, and insights from exercises. These are working notes,
+not a record of completed study.
 
-The [guiding principles in AGENTS.md](AGENTS.md#guiding-principle) define how
-source material and personal insights become rigorous, compact notes.
+## Subjects
 
-The [study workflow](STUDY_WORKFLOW.md) describes how reading, discussion,
-proof review, and editing become durable notes.
+- [Topology](topology/main.tex)
+- [Analysis](analysis/main.tex)
+- [Algebra](algebra/main.tex)
+- [Number theory](number-theory/main.tex)
+- [Statistics](statistics/main.tex)
+- [Putnam and Beyond](putnam/main.tex)
+- [AI and machine learning](ai/main.tex)
+- [Toronto neural networks and deep learning](deep-learning-toronto/main.tex)
 
-The workflow follows [this planning conversation](https://chatgpt.com/share/6acbb5dd-7030-83ea-b59a-941025ccad73):
-LaTeX + VS Code + Git, one document per subject, starting with topology.
-The subjects are topology (Munkres), analysis (initially Munkres's
-*Analysis on Manifolds*),
-number theory (Ivan Niven, Herbert S. Zuckerman, and Hugh L. Montgomery's
-*An Introduction to the Theory of Numbers*, fifth edition),
-and problem solving (Răzvan Gelca and Titu Andreescu's
-[*Putnam and Beyond*](https://link.springer.com/book/10.1007/978-0-387-68445-1)).
-The analysis document develops norms, vector convergence, and multivariable
-limits before differentiation. Derivative arguments refer back to these shared
-foundations. The Putnam document follows
-the book's sections, boxing each problem's heading and statement with separate solution
-and observations blocks. Solutions address the specific question; observations
-capture reusable ideas for future synthesis.
-Section 1.1 starts with Problems 1 and 2, awaiting solutions.
-The **AI and machine learning** notes in `ai/` combine multiple books, papers,
-courses, and experiments into one concept-organized PDF. Bishop's *Deep
-Learning: Foundations and Concepts* is the initial source, not the document's
-organizing structure.
-Cornell CS 4780 is the current course guide; Princeton's open notes and Bishop
-provide supplementary explanations. The AI reference includes supervised
-learning and empirical risk, probability and Bayes, and simple least-squares
-derivations and geometry; multiple regression currently has its model and loss
-formulation. These describe material in the notes, not completed coursework.
-Topology covers Munkres Sections 12--29 in 11 concept chapters, ordered by
-each concept's first appearance. Product topology, metric topology,
-connectedness, and compactness each have a single chapter.
-Existing notes cover bases, subspaces, closed sets, products, and connected
-spaces; the remaining sections have study placeholders. Source references
-retain the book's original section and theorem numbers.
-Number theory starts with Section 1.2, Divisibility, through Theorem 1.1.
+## Build and read
 
-Formatting uses [Dexter Chua's actual shared header](vendor/cam-notes/README.md),
-pinned and copied without changes: A4, 10-point Computer Modern, unnumbered
-upright theorem environments, running headers, and a new page for each section.
-The title block uses personal-study wording and accurate author/source metadata.
-The typography follows the full A4 source of the linked Analysis I notes.
-The shared preamble retains the reference's default A4 article margins and
-text area, without a geometry override.
-
-## Start here
-
-Open this folder in VS Code and install the recommended **LaTeX Workshop**
-extension. Install a TeX distribution providing `pdflatex` and `latexmk`
-(on macOS, [MacTeX](https://www.tug.org/mactex/) provides both), then restart
-VS Code so it sees the new executables.
+Install a TeX distribution with `pdflatex` and `latexmk`, such as
+[MacTeX](https://www.tug.org/mactex/) on macOS. From the repository root:
 
 ```sh
-make topology             # also available as pdfs/topology.pdf
-make analysis             # also available as pdfs/analysis.pdf
-make putnam               # also available as pdfs/putnam.pdf
-make number-theory        # also available as pdfs/number-theory.pdf
-make ai                   # also available as pdfs/ai.pdf (all AI/ML notes)
-make ai-session-01        # calibration project handout, in ai/projects/calibration/build/
-make                     # builds every subject
-make pdfs                # links existing PDFs into pdfs/ without rebuilding
-make clean               # removes auxiliary files; preserves PDFs
+make analysis                # build one subject; use any subject directory name
+make deep-learning-toronto   # build the Toronto course notes
+make                        # build all subjects
+make pdfs                   # collect links to existing PDFs without rebuilding
+make clean                  # remove auxiliary files; preserve PDFs
 ```
 
-Open [`pdfs/`](pdfs/) to find all built subject PDFs in one place.
-Each subject build creates a relative symlink named after the subject, such as
-`pdfs/analysis.pdf`, pointing to `analysis/build/main.pdf`. The links always
-show the current PDFs, including after LaTeX Workshop rebuilds them.
-Run `make pdfs` to collect existing builds without compiling them again.
-The folder and its links are generated locally and ignored by Git.
+Built PDFs are available in `pdfs/` and in each subject's `build/main.pdf`.
+PDFs and build files are generated locally and are not committed.
 
-In VS Code, open `topology/main.tex` and run **LaTeX Workshop: Build LaTeX
-project**, then **View LaTeX PDF file**. Saving a source file rebuilds the PDF.
-Chapter files include a root directive so they build the whole subject too.
+In VS Code, use **LaTeX Workshop** to build and preview a subject's `main.tex`.
 
-## Layout
+## Organization and workflow
 
-```text
-preamble.tex                Personal metadata and capture helpers
-pdfs/                       Subject-named links to all built PDFs
-vendor/cam-notes/header.tex  Dexter Chua's unchanged formatting and notation
-topology/main.tex           Subject entry point and contents
-topology/chapters/           Coherent mathematical exposition
-analysis/                   Analysis notes, initially Analysis on Manifolds
-number-theory/              Niven--Zuckerman--Montgomery notes
-putnam/                     Putnam and Beyond notes and chapters
-ai/                         One AI/ML reference, organized by concept across sources
-templates/chapter.tex       Prompts for a new chapter
-templates/subject/          Starter for another subject
-.vscode/                    Build recipe and writing snippets
-Makefile                    Builds one PDF per subject
-```
+Each subject has a `main.tex` entry point and sources in `chapters/`.
+Shared formatting lives in [preamble.tex](preamble.tex), using
+[Dexter Chua's pinned header](vendor/cam-notes/README.md).
+Templates for new subjects and chapters are in [templates/](templates/).
 
-Detailed exercise solutions can live in a subject's
-`exercises/` directory when needed; integrate their lasting insights into chapters.
-
-## Add a subject or chapter
-
-```sh
-cp -R templates/subject new-subject
-# Set the title in new-subject/main.tex and replace its starter chapter.
-make new-subject
-
-cp templates/chapter.tex topology/chapters/12-next-topic.tex
-# Set the title and add \input{chapters/12-next-topic} to topology/main.tex.
-```
-
-Subject directories must sit at the repository root. Keep the shared preamble
-small; introduce notation only as it becomes useful. PDFs and build files are
-ignored by Git; the LaTeX sources are the durable record.
-
-You can also preview `templates/subject/main.tex` directly in LaTeX Workshop;
-its input paths work both in the template directory and in a new subject folder.
-
-Use Dexter's environment names (`defi`, `thm`, `prop`, `lemma`, `cor`, `eg`,
-`remark`); the VS Code snippets insert these automatically. Preserve the
-vendored header and put personal additions in `preamble.tex`.
-
-## Modular subjects and cross-references
-
-Keep one knowledge base, with concept-based chapters and a standalone PDF per
-major subject. Every subject uses `preamble.tex`; each `main.tex` contains its
-own metadata and includes its chapter sources. All subjects produce
-`build/main.pdf`, matching LaTeX Workshop's preview and SyncTeX paths.
-Generated files remain ignored. Add `linear-algebra/` when study begins.
-The `pdfs/` folder provides subject-named links to these same builds.
-
-Within a subject, use ordinary labels and references. Across subjects, start
-with a readable reference such as “See Topology, Compactness,” adding a short
-recap when helpful. New analysis labels use the `ana:` prefix. External-label
-imports and an optional master PDF can wait until needed; a master should reuse
-the same chapter files rather than duplicate mathematical content.
+- [Study workflow](STUDY_WORKFLOW.md): reading, discussion, proof review, and note-taking.
+- [Editing guidelines](AGENTS.md): mathematical exposition, formatting, and repository conventions.
