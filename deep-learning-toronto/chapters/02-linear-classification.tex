@@ -503,16 +503,25 @@ examples are $(0,0)$ and $(1,1)$.
   legend style={at={(0.5,-0.19)},anchor=north,
     draw=none,fill=none,legend columns=2,font=\small},
 ]
+% By convexity, the complete segment between two same-class examples
+% must lie in that class's half-space.
+\addplot[thick,green!55!black] coordinates {(0,1) (1,0)};
+\addplot[thick,red!75!black] coordinates {(0,0) (1,1)};
 \addplot[only marks,mark=+,mark size=5pt,very thick,green!55!black]
   coordinates {(0,1) (1,0)};
 \addlegendentry{$t=1$}
 \addplot[only marks,mark=x,mark size=4pt,very thick,red!75!black]
   coordinates {(0,0) (1,1)};
 \addlegendentry{$t=0$}
+\addplot[only marks,mark=*,mark size=2pt,black]
+  coordinates {(0.5,0.5)};
+\node[anchor=west,font=\small,fill=white,inner sep=1pt]
+  at (axis cs:0.55,0.57) {$(\frac12,\frac12)$};
 \end{axis}
 \end{tikzpicture}
-\caption{The XOR dataset in input space. No single linear
-decision boundary separates the positive and negative examples.}
+\caption{The XOR dataset. Convexity would force each colored
+segment into its corresponding classification region, but the
+segments meet at $(1/2,1/2)$.}
 \end{figure}
 
 \begin{defi}[Convex set]
@@ -547,4 +556,17 @@ The proof for a strict inequality is identical.
 
 In particular, the positive and negative regions of a linear
 classifier are convex.
+
+\begin{prop}[XOR is not linearly separable]
+No linear classifier separates the positive and negative
+examples of the XOR function.
+\end{prop}
+\begin{proof}
+Suppose such a classifier exists. Since its positive region is
+convex and contains $(0,1)$ and $(1,0)$, it also contains
+their midpoint $(1/2,1/2)$. Likewise, its negative region is
+convex and contains $(0,0)$ and $(1,1)$, so it contains the
+same midpoint. This is impossible, since the positive and
+negative regions are disjoint.
+\end{proof}
 
