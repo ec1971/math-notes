@@ -1,158 +1,257 @@
 \section{Support Vector Machines}
 
-Support vector machines (SVMs) are linear classifiers that choose a
-separating hyperplane by \emph{maximizing the margin} between the two
-classes. Unlike the perceptron, which seeks any separator, an SVM
-distinguishes among separators by their distance from the closest
-training examples. The margin is a geometric way to favor a less
-precarious decision boundary.
+The support vector machine (SVM) extends the perceptron:
+rather than finding any separating hyperplane when one exists,
+it chooses the one with the largest \emph{margin}, the distance
+to the closest training observations from either class.
+We follow Cornell CS 4780, Lecture 9,
+\href{https://courses.cs.cornell.edu/cs4780/2024sp/lectures/lecturenote09.html}
+{Support Vector Machines}, and retain the additional
+projection argument below.
 
-\subsection{Linear Separators and Margins}
+\subsection{Margin}
 
 Let $D=\{(\mathbf x_i,y_i)\}_{i=1}^n$, with
 $\mathbf x_i\in\mathbb R^d$ and $y_i\in\{-1,+1\}$.
-A linear classifier predicts
+A linear classifier has prediction and decision hyperplane
 \[
- \widehat y=\operatorname{sign}(\mathbf w^\top\mathbf x+b),
+ h(\mathbf x)=\operatorname{sign}(\mathbf w^\top\mathbf x+b),
  \qquad
  H=\{\mathbf x:\mathbf w^\top\mathbf x+b=0\},
+ \qquad \mathbf w\ne\mathbf0.
 \]
-where $\mathbf w\ne\mathbf0$ is normal to the decision
-hyperplane $H$. The sample is strictly linearly separable
-if there exist $\mathbf w,b$ such that
+The vector $\mathbf w$ is normal to $H$.
+In general, position vectors of points on $H$ need not be
+orthogonal to $\mathbf w$: if $\mathbf x_0,\mathbf x_1\in H$,
+subtracting their equations gives
+$\mathbf w^\top(\mathbf x_1-\mathbf x_0)=0$.
+It is their \emph{difference} that lies in the direction of $H$.
+
+\paragraph*{Distance by orthogonal projection.}
+The lecture writes $\mathbf x^P$ for the closest point on
+$H$ to $\mathbf x$ and $\mathbf d=\mathbf x-\mathbf x^P$.
+As $\mathbf d$ is parallel to $\mathbf w$, write
+$\mathbf d=\alpha\mathbf w$. From
+$\mathbf w^\top\mathbf x^P+b=0$ we obtain
 \[
- y_i(\mathbf w^\top\mathbf x_i+b)>0
- \qquad\text{for all }i.
+ 0=\mathbf w^\top(\mathbf x-\alpha\mathbf w)+b,
+ \qquad
+ \alpha=\frac{\mathbf w^\top\mathbf x+b}{\|\mathbf w\|_2^2}.
+\]
+Thus
+\[
+ \boxed{d(\mathbf x,H)=\|\mathbf d\|_2
+ =\frac{|\mathbf w^\top\mathbf x+b|}{\|\mathbf w\|_2}.}
 \]
 
-\paragraph*{Distance to a hyperplane by projection.}
-When $b=0$, the origin lies on $H$, and the distance
-from an arbitrary point $\mathbf x$ to $H$ is the length
-of its projection onto the normal direction $\mathbf w$.
-For $b\ne0$, the direction $\mathbf w$ is still normal,
-but projecting $\mathbf x$ itself measures displacement
-relative to the origin, rather than to $H$.
-
-Choose \emph{any} point $\mathbf x_0\in H$. The
-displacement $\mathbf x-\mathbf x_0$ runs from the
-hyperplane to $\mathbf x$; its component along $\mathbf w$
-is perpendicular to $H$. Thus
+\paragraph*{Alternative derivation: project a displacement.}
+For a hyperplane through the origin we can project
+$\mathbf x$ directly onto $\mathbf w$. When $b\ne0$,
+that projection is measured relative to the origin
+rather than to $H$. Instead, choose \emph{any}
+$\mathbf x_0\in H$. The component of
+$\mathbf x-\mathbf x_0$ normal to $H$ is
 \[
  \operatorname{proj}_{\mathbf w}(\mathbf x-\mathbf x_0)
  =\frac{(\mathbf x-\mathbf x_0)^\top\mathbf w}
-        {\|\mathbf w\|_2^2}\mathbf w,
+        {\|\mathbf w\|_2^2}\mathbf w.
 \]
-and the distance is the length of this projection:
+Taking its length and using
+$\mathbf w^\top\mathbf x_0=-b$ gives
 \[
  \begin{aligned}
  d(\mathbf x,H)
- &=\bigl\|\operatorname{proj}_{\mathbf w}
-           (\mathbf x-\mathbf x_0)\bigr\|_2\
+ &=\|\operatorname{proj}_{\mathbf w}
+           (\mathbf x-\mathbf x_0)\|_2\\
  &=\frac{|\mathbf w^\top(\mathbf x-\mathbf x_0)|}
-         {\|\mathbf w\|_2}.
+         {\|\mathbf w\|_2}\\
+ &=\frac{|\mathbf w^\top\mathbf x+b|}{\|\mathbf w\|_2}.
  \end{aligned}
 \]
-Since $\mathbf x_0$ lies on $H$, we have
-$\mathbf w^\top\mathbf x_0+b=0$, or
-$\mathbf w^\top\mathbf x_0=-b$. Therefore
-\[
- \boxed{
- d(\mathbf x,H)
- =\frac{|\mathbf w^\top\mathbf x-\mathbf w^\top\mathbf x_0|}
-        {\|\mathbf w\|_2}
- =\frac{|\mathbf w^\top\mathbf x+b|}{\|\mathbf w\|_2}.}
-\]
-The point $\mathbf x_0$ need not be the closest point:
-any point on $H$ gives the same perpendicular component.
-Geometrically, differences between two points on $H$
-are perpendicular to $\mathbf w$, even though their
-position vectors need not be.
+The chosen $\mathbf x_0$ need not be the nearest point:
+the tangential component disappears under projection.
 
-The signed distance of a correctly classified point to
-$H$ is
+Following the lecture, define the \emph{margin} as the
+smallest \emph{unsigned} distance to a training point:
 \[
- \frac{y_i(\mathbf w^\top\mathbf x_i+b)}
-      {\|\mathbf w\|_2}.
+ \boxed{\gamma(\mathbf w,b)
+ =\min_{1\le i\le n}
+   \frac{|\mathbf w^\top\mathbf x_i+b|}{\|\mathbf w\|_2}.}
 \]
-Consequently the \emph{geometric margin} of a separating
-hyperplane on the sample is
+Both $H$ and $\gamma$ are invariant under simultaneous
+nonzero scaling:
 \[
- \gamma(\mathbf w,b)
- =\min_i\frac{y_i(\mathbf w^\top\mathbf x_i+b)}
-                 {\|\mathbf w\|_2}.
+ H_{\beta\mathbf w,\beta b}=H_{\mathbf w,b},
+ \qquad
+ \gamma(\beta\mathbf w,\beta b)=\gamma(\mathbf w,b)
+ \quad(\beta\ne0).
 \]
-The maximum-margin separator maximizes $\gamma$.
-We cannot simply maximize the smallest \emph{unsigned}
-distance to the hyperplane: a hyperplane far from both classes,
-even one placing them on the same side, could have a large
-distance without separating them. We must require correct
-classification, equivalently a strictly positive signed margin,
-\[
- y_i(\mathbf w^\top\mathbf x_i+b)>0
- \qquad\text{for every }i.
-\]
-Thus the margin is maximized \emph{subject to separation};
-the hard-margin formulation below expresses this requirement
-as normalized inequalities. Multiplying $(\mathbf w,b)$ by
-a positive constant changes neither the hyperplane nor its
-geometric margin.
+Indeed the equation of $H$ is multiplied by $\beta$,
+while numerator and denominator of the distance are
+both multiplied by $|\beta|$. If $\beta<0$, the
+predicted class signs reverse even though $H$ does not move.
+A maximum-margin \emph{separating} hyperplane lies
+midway between its closest points of the two classes:
+otherwise translating it slightly toward the farther
+class would increase the smaller of those distances.
 
-\subsection{Hard-Margin SVM}
+\subsection{Maximum-Margin Classifier}
 
-For separable data we may rescale $(\mathbf w,b)$ so that
-$\min_i y_i(\mathbf w^\top\mathbf x_i+b)=1$.
-The geometric margin is then $1/\|\mathbf w\|_2$.
-Thus maximizing it is equivalent to
+Unsigned distance by itself does not enforce
+classification: even a line far from both classes could
+have a large margin. We therefore require a separating
+hyperplane. For strictly separable data this is
+$y_i(\mathbf w^\top\mathbf x_i+b)>0$ for every $i$.
+The initial constrained objective is
+\[
+ \max_{\mathbf w,b}\ \gamma(\mathbf w,b)
+ \quad\text{subject to}\quad
+ y_i(\mathbf w^\top\mathbf x_i+b)>0\quad(1\le i\le n).
+\]
+Since the positive scaling of $(\mathbf w,b)$ does
+not change the separator or its margin, we may fix
+its scale by imposing
+\[
+ \min_i|\mathbf w^\top\mathbf x_i+b|=1.
+\]
+On this normalized set,
+$\gamma=1/\|\mathbf w\|_2$; maximizing it is
+equivalent to minimizing
+$\|\mathbf w\|_2$, or equivalently
+$\mathbf w^\top\mathbf w$. Thus the normalized problem is
+\[
+ \begin{aligned}
+ \min_{\mathbf w,b}\quad&\mathbf w^\top\mathbf w\\
+ \text{subject to}\quad&
+  y_i(\mathbf w^\top\mathbf x_i+b)>0\quad\forall i,\\
+ &\min_i|\mathbf w^\top\mathbf x_i+b|=1.
+ \end{aligned}
+\]
+
+\paragraph*{Replacing the normalization by linear constraints.}
+For a correctly classified observation,
+$y_i(\mathbf w^\top\mathbf x_i+b)
+=|\mathbf w^\top\mathbf x_i+b|$.
+Hence the two conditions above imply
+$y_i(\mathbf w^\top\mathbf x_i+b)\ge1$
+for all $i$. Conversely, these inequalities
+imply correct separation and
+$\min_i|\mathbf w^\top\mathbf x_i+b|\ge1$.
+If the last inequality were strict for every point,
+we could divide both $\mathbf w$ and $b$ by
+$m=\min_i y_i(\mathbf w^\top\mathbf x_i+b)>1$,
+preserving feasibility and decreasing
+$\mathbf w^\top\mathbf w$ by a factor $m^2$.
+Therefore \emph{at the optimum} the minimum equals $1$.
+The formulations have the same optimum, although their
+feasible sets are not identical.
+
+The standard hard-margin SVM can consequently be written
 \[
  \boxed{
  \begin{aligned}
-  \min_{\mathbf w,b}\quad&
-       \frac12\|\mathbf w\|_2^2\\
-  \text{subject to}\quad&
-       y_i(\mathbf w^\top\mathbf x_i+b)\ge1
-       \quad(1\le i\le n).
+ \min_{\mathbf w,b}\quad&\mathbf w^\top\mathbf w\\
+ \text{subject to}\quad&
+ y_i(\mathbf w^\top\mathbf x_i+b)\ge1
+ \qquad(1\le i\le n).
  \end{aligned}}
 \]
-The factor $1/2$ simplifies derivatives and does not
-change the minimizer. The two margin hyperplanes are
-$\mathbf w^\top\mathbf x+b=\pm1$, separated by a
-distance $2/\|\mathbf w\|_2$. At an optimum, training
-points satisfying
-$y_i(\mathbf w^\top\mathbf x_i+b)=1$
-lie on these hyperplanes; these are the
-\emph{support vectors} in the hard-margin case.
+This is a convex quadratic program: a quadratic objective
+with affine inequality constraints. The optimal normal
+$\mathbf w$ is unique, although the intercept $b$ need
+not always be unique. The constraints specify a
+\emph{functional} margin of at least $1$, not a Euclidean
+distance of $1$: the geometric margin is
+$1/\|\mathbf w\|_2$.
+Using $\frac12\|\mathbf w\|_2^2$ instead of
+$\mathbf w^\top\mathbf w$ in the hard-margin objective
+does not change its minimizers. The two supporting
+hyperplanes
+$\mathbf w^\top\mathbf x+b=\pm1$
+are $2/\|\mathbf w\|_2$ apart.
 
-\subsection{Nonseparable Data and Hinge Loss}
+\subsection{Support Vectors}
 
-Real datasets need not be linearly separable. A
-\emph{soft-margin SVM} permits violations of the margin
-constraints through slack variables $\xi_i\ge0$:
+At an optimum some constraints are tight:
 \[
+ y_i(\mathbf w^\top\mathbf x_i+b)=1.
+\]
+Otherwise all signed scores would exceed $1$;
+scaling $(\mathbf w,b)$ down until the smallest
+score became $1$ would lower the objective, a
+contradiction. The corresponding observations are
+the \emph{support vectors}. They attain the minimum
+distance and constrain the optimal boundary.
+Moving a non-support vector sufficiently little
+does not affect the solution; changing support vectors
+can affect it. Their role becomes especially clear
+in the dual and kernel formulations.
+
+\subsection{Soft-Margin SVM}
+
+For nonseparable data the hard-margin constraints cannot
+all hold. Introduce $\xi_i\ge0$ to allow violations:
+\[
+ \boxed{
  \begin{aligned}
  \min_{\mathbf w,b,\boldsymbol\xi}\quad&
- \frac12\|\mathbf w\|_2^2+C\sum_{i=1}^n\xi_i\\
+     \mathbf w^\top\mathbf w+C\sum_{i=1}^n\xi_i\\
  \text{subject to}\quad&
- y_i(\mathbf w^\top\mathbf x_i+b)\ge1-\xi_i.
- \end{aligned}
+     y_i(\mathbf w^\top\mathbf x_i+b)\ge1-\xi_i
+     \qquad\forall i,\\
+ &\xi_i\ge0\qquad\forall i.
+ \end{aligned}}
 \]
-Equivalently, eliminating the slack variables gives
-a regularized objective with \emph{hinge loss}
+Here $C>0$ trades a smaller norm against margin
+violations: large $C$ penalizes violations strongly;
+small $C$ permits more slack in exchange for a smaller
+$\|\mathbf w\|_2^2$. A point with $\xi_i>0$
+lies inside its designated margin boundary;
+$\xi_i>1$ permits misclassification.
+
+\paragraph*{Eliminating the slack variables.}
+Fix $(\mathbf w,b)$. The constraints require
 \[
- \ell_{\mathrm{hinge}}(y,f)
- =\max\{0,1-yf\},\qquad
- f=\mathbf w^\top\mathbf x+b.
+ \xi_i\ge
+ 1-y_i(\mathbf w^\top\mathbf x_i+b),
+ \qquad \xi_i\ge0.
 \]
-Unlike logistic loss
-$\log(1+e^{-yf})$, hinge loss is exactly zero when
-the signed score $yf$ is at least $1$.
-The parameter $C>0$ controls the tradeoff between
-margin size and margin violations.
+Since $C>0$, the objective chooses the smallest
+feasible slack, namely
+\[
+ \xi_i=
+ \begin{cases}
+ 1-y_i(\mathbf w^\top\mathbf x_i+b),
+   &y_i(\mathbf w^\top\mathbf x_i+b)<1,\\
+ 0,&y_i(\mathbf w^\top\mathbf x_i+b)\ge1,
+ \end{cases}
+\]
+or equivalently
+\[
+ \xi_i=\max\{0,1-y_i(\mathbf w^\top\mathbf x_i+b)\}.
+\]
+Substitution yields the unconstrained formulation
+\[
+ \boxed{
+ \min_{\mathbf w,b}
+ \underbrace{\mathbf w^\top\mathbf w}_{L^2\text{ penalty}}
+ +C\sum_{i=1}^n
+ \underbrace{\max\{0,1-y_i(\mathbf w^\top\mathbf x_i+b)\}}
+            _{\text{hinge loss}}.
+ }
+\]
+The hinge loss vanishes once the signed score is
+at least $1$. Logistic regression instead uses
+$\log(1+e^{-yf})$; both fit linear boundaries
+using a loss and can be optimized numerically.
+Hinge loss is convex but nondifferentiable at
+$yf=1$, so subgradient methods are among the
+available techniques.
 
 \begin{remark}
-The perceptron finds a separator when the data are
-separable; the hard-margin SVM selects a maximum-margin
-separator. Logistic regression and soft-margin SVMs both
-learn linear decision boundaries, but optimize different
-losses. Kernels can later replace ordinary inner products
-to obtain nonlinear boundaries.
+Cornell's lecture illustrates how the learned boundary
+changes for $C=0.01,0.1,1,10,100$. Increasing $C$
+prioritizes avoiding margin violations rather than
+minimizing the weight norm. Kernels are a subsequent
+extension that permits nonlinear decision boundaries.
 \end{remark}
