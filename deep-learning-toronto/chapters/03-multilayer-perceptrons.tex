@@ -2,16 +2,11 @@
 
 \section{Multilayer Perceptrons}
 
-\subsection{Motivation}
-
 Linear models cannot represent certain nonlinear functions (e.g., XOR).
 A fixed nonlinear feature map can overcome this limitation, but useful
-features must be chosen in advance, and the number required may be large.
-A \emph{multilayer perceptron} (MLP) instead composes simple processing
-units to represent nonlinear functions, allowing the intermediate
-representations to be learned from data.
-
-\subsection{Units and Activation Functions}
+features must be chosen in advance, and their number may be large.
+A \emph{multilayer perceptron} (MLP) instead combines simple processing
+units, allowing intermediate representations to be learned from data.
 
 An idealized neuron, or \emph{unit}, computes an affine transformation of its
 inputs followed by an activation function:
@@ -19,33 +14,67 @@ inputs followed by an activation function:
   z=\sum_j w_jx_j+b=\mathbf w^\top\mathbf x+b,
   \qquad a=\phi(z).
 \]
-Here $w_j$ are weights, $b$ is the bias, $z$ is the \emph{pre-activation},
-and $a$ is the \emph{activation} (the unit's output). Common choices of
-$\phi$ include the logistic sigmoid
+Here $w_j$ are weights, $b$ is the bias, $z$ is the
+\textbf{pre-activation}, $\phi$ the \textbf{activation function},
+and $a$ the \textbf{activation} (the unit's output).
+Common choices are the logistic sigmoid
 $\sigma(z)=1/(1+e^{-z})$ and the rectified linear unit
 $\operatorname{ReLU}(z)=\max\{0,z\}$.
+Nonlinearity is essential: without nonlinear activations,
+a composition of affine layers is itself affine.
 
-The nonlinearity is essential in multilayer networks: without nonlinear
-activations, a composition of affine layers is itself affine, regardless
-of the number of layers.
+\medskip
+\noindent\textbf{Architecture.}
+A \emph{feed-forward network} connects units in a directed acyclic graph,
+so computations proceed sequentially. An MLP arranges its units in
+layers, with every unit in one layer connected to every unit in the next
+(\emph{fully connected}).
 
-\subsection{Network Architecture}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.55cm,y=0.85cm,>=stealth]
+  % Unit locations; edges are drawn first so they stay behind the units.
+  \foreach \i/\y in {1/-1,2/0,3/1}
+    \coordinate (I\i) at (0,\y);
+  \foreach \i/\y in {1/-1.5,2/-0.5,3/0.5,4/1.5}
+    \coordinate (A\i) at (1.5,\y);
+  \foreach \i/\y in {1/-1,2/0,3/1}
+    \coordinate (B\i) at (3,\y);
+  \foreach \i/\y in {1/-0.5,2/0.5}
+    \coordinate (O\i) at (4.5,\y);
+  \foreach \i in {1,2,3}
+    \foreach \j in {1,2,3,4}
+      \draw[black!25,thin] (I\i) -- (A\j);
+  \foreach \i in {1,2,3,4}
+    \foreach \j in {1,2,3}
+      \draw[black!25,thin] (A\i) -- (B\j);
+  \foreach \i in {1,2,3}
+    \foreach \j in {1,2}
+      \draw[black!25,thin] (B\i) -- (O\j);
+  \foreach \i in {1,2,3}
+    \node[circle,draw=black!60,fill=white,minimum size=6mm,inner sep=0pt] at (I\i) {};
+  \foreach \i in {1,2,3,4}
+    \node[circle,draw=blue!60!black,fill=blue!8,minimum size=6mm,inner sep=0pt] at (A\i) {};
+  \foreach \i in {1,2,3}
+    \node[circle,draw=blue!60!black,fill=blue!8,minimum size=6mm,inner sep=0pt] at (B\i) {};
+  \foreach \i in {1,2}
+    \node[circle,draw=black!60,fill=white,minimum size=6mm,inner sep=0pt] at (O\i) {};
+  \node[font=\footnotesize,align=center] at (0,-2.12) {Input};
+  \node[font=\footnotesize,align=center] at (1.5,-2.12) {Hidden 1};
+  \node[font=\footnotesize,align=center] at (3,-2.12) {Hidden 2};
+  \node[font=\footnotesize,align=center] at (4.5,-2.12) {Output};
+\end{tikzpicture}
+\caption{A fully connected feed-forward network with two hidden layers.}
+\end{figure}
 
-A \emph{feed-forward neural network} connects units in a directed
-acyclic graph, so its computations can be evaluated sequentially.
-An MLP arranges units into layers, with every unit in one layer
-connected to every unit in the next; such a network is
-\emph{fully connected}.
-
-The \textbf{input layer} holds the input features; the
-\textbf{output layer} contains one unit per output value
-(e.g., one for regression or binary classification, and $K$ for
-$K$-class classification). Intermediate layers are
-\textbf{hidden layers}; their outputs are not specified in advance,
-but are learned as part of the model. Accordingly, units are called
-\emph{input}, \emph{hidden}, or \emph{output} units.
-
-The \textbf{width} of a layer is its number of units, and the
-\textbf{depth} describes the number of layers. Conventions for
-counting depth vary, particularly as to whether the input layer
-is included.
+\noindent\textbf{Layer terminology.}
+\begin{itemize}
+  \item \textbf{Input layer:} holds the input features.
+  \item \textbf{Hidden layers:} intermediate units whose computations are
+        learned rather than specified in advance.
+  \item \textbf{Output layer:} one unit per output value (one for regression
+        or binary classification; $K$ for $K$-class classification).
+\end{itemize}
+The \textbf{width} is the number of units in a layer; the
+\textbf{depth} is the number of layers, with conventions differing
+on whether the input layer is counted.
