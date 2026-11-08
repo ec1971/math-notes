@@ -8,27 +8,38 @@ features must be chosen in advance, and their number may be large.
 A \emph{multilayer perceptron} (MLP) instead combines simple processing
 units, allowing intermediate representations to be learned from data.
 
-An idealized neuron, or \emph{unit}, computes an affine transformation of its
-inputs followed by an activation function:
+\begin{defi}[Unit and activation]
+An idealized neuron, or \emph{unit}, applies an affine transformation
+to its inputs, followed by an activation function:
 \[
-  z=\sum_j w_jx_j+b=\mathbf w^\top\mathbf x+b,
-  \qquad a=\phi(z).
+ z=\mathbf w^\top\mathbf x+b=\sum_j w_jx_j+b,
+ \qquad a=\phi(z).
 \]
-Here $w_j$ are weights, $b$ is the bias, $z$ is the
-\textbf{pre-activation}, $\phi$ the \textbf{activation function},
-and $a$ the \textbf{activation} (the unit's output).
-Common choices are the logistic sigmoid
-$\sigma(z)=1/(1+e^{-z})$ and the rectified linear unit
-$\operatorname{ReLU}(z)=\max\{0,z\}$.
-Nonlinearity is essential: without nonlinear activations,
-a composition of affine layers is itself affine.
+Here $w_j$ are the weights and $b$ is the bias. The affine score $z$
+is the \emph{pre-activation}, $\phi$ is the \emph{activation function},
+and its value $a$ is the \emph{activation}, or unit output.
+\end{defi}
 
-\medskip
-\noindent\textbf{Architecture.}
-A \emph{feed-forward network} connects units in a directed acyclic graph,
-so computations proceed sequentially. An MLP arranges its units in
-layers, with every unit in one layer connected to every unit in the next
-(\emph{fully connected}).
+Common activation functions include the logistic sigmoid and the
+rectified linear unit:
+\[
+ \sigma(z)=\frac{1}{1+e^{-z}},
+ \qquad
+ \operatorname{ReLU}(z)=\max\{0,z\}.
+\]
+
+\begin{remark}[Why nonlinearity is needed]
+A composition of affine layers is itself affine. Without nonlinear
+activations, adding layers therefore does not overcome the limitations
+of a linear model.
+\end{remark}
+
+\begin{defi}[Feed-forward network and multilayer perceptron]
+A \emph{feed-forward network} connects units in a directed acyclic
+graph, permitting sequential evaluation. A \emph{multilayer perceptron}
+arranges units in \emph{fully connected} layers: every unit in one
+layer connects to every unit in the next.
+\end{defi}
 
 \begin{figure}[htbp]
 \centering
@@ -67,14 +78,16 @@ layers, with every unit in one layer connected to every unit in the next
 \caption{A fully connected feed-forward network with two hidden layers.}
 \end{figure}
 
-\noindent\textbf{Layer terminology.}
-\begin{itemize}
-  \item \textbf{Input layer:} holds the input features.
-  \item \textbf{Hidden layers:} intermediate units whose computations are
-        learned rather than specified in advance.
-  \item \textbf{Output layer:} one unit per output value (one for regression
-        or binary classification; $K$ for $K$-class classification).
+\begin{defi}[Layers, width, and depth]
+The layers of a network have the following roles:
+\begin{itemize}[itemsep=3pt,topsep=4pt,parsep=0pt]
+ \item The \emph{input layer} holds the input features.
+ \item The \emph{hidden layers} compute intermediate representations
+       learned from data rather than specified in advance.
+ \item The \emph{output layer} has one unit per output value: one for
+       regression or binary classification, or $K$ for $K$-class classification.
 \end{itemize}
-The \textbf{width} is the number of units in a layer; the
-\textbf{depth} is the number of layers, with conventions differing
-on whether the input layer is counted.
+The \emph{width} of a layer is its number of units. The \emph{depth}
+of a network is its number of layers; conventions differ on whether
+the input layer is counted.
+\end{defi}
