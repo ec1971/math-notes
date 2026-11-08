@@ -12,40 +12,76 @@ We distinguish the geometry of the inputs from that of
 the classifier parameters.
 
 \begin{defi}[Data space]
-The \emph{data space} (or \emph{input space}) is
+The \textbf{data space} (or \textbf{input space}) is
 $\mathbb R^D$, with each point representing a possible
 input vector. For fixed $\mathbf w,b$, the
-\emph{decision boundary} is the hyperplane
+\textbf{decision boundary} is the hyperplane
 \[
   \{\mathbf x\in\mathbb R^D:
        \mathbf w^\top\mathbf x+b=0\}.
 \]
-The \emph{positive region}
+The \textbf{positive region}
 $\{\mathbf x:\mathbf w^\top\mathbf x+b\geq0\}$
-and \emph{negative region}
+and \textbf{negative region}
 $\{\mathbf x:\mathbf w^\top\mathbf x+b<0\}$
-are the half-spaces on either side of this boundary.
-The training set is \emph{linearly separable} if some
+are the two \textbf{half-spaces} determined by this boundary.
+The training set is \textbf{linearly separable} if some
 choice of $\mathbf w,b$ correctly classifies every example.
 \end{defi}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.72\linewidth,height=6.2cm,
+  xlabel={$x_1$},ylabel={$x_2$},
+  xmin=0,xmax=2.4,ymin=0,ymax=2.4,
+  axis lines=left,axis equal image,
+  xtick={0,1,2},ytick={0,1,2},
+  grid=major,grid style={black!8},
+  clip=true,
+]
+% Example classifier: x_1+x_2-2 >= 0.
+\addplot[draw=none,fill=red!9] coordinates
+  {(0,0) (2,0) (0,2)} \closedcycle;
+\addplot[draw=none,fill=green!10] coordinates
+  {(0,2) (0,2.4) (2.4,2.4) (2.4,0) (2,0)} \closedcycle;
+\addplot[thick,black,domain=0:2,samples=2] {2-x};
+\addplot[only marks,mark=+,very thick,mark size=5pt,green!50!black]
+  coordinates {(1.65,1.65)};
+\addplot[only marks,mark=x,very thick,mark size=4pt,red!75!black]
+  coordinates {(0.55,0.55)};
+\node[font=\small,align=center] at (axis cs:1.70,2.00)
+  {$H_+$};
+\node[font=\small,align=center] at (axis cs:0.55,0.85)
+  {$H_-$};
+\node[font=\scriptsize,rotate=-39,fill=white,inner sep=1pt]
+  at (axis cs:1.05,0.95) {$x_1+x_2=2$};
+\end{axis}
+\end{tikzpicture}
+\caption{Data-space geometry for $z=x_1+x_2-2$.
+The decision boundary $z=0$ separates the positive
+half-space $H_+=\{z\geq0\}$ from the negative
+half-space $H_-=\{z<0\}$.}
+\end{figure}
+
 \begin{defi}[Weight space]
-The \emph{weight space} is the space of possible weight
+The \textbf{weight space} is the space of possible weight
 vectors $\mathbf w\in\mathbb R^D$. When the bias is explicit,
 we may instead regard $(\mathbf w,b)\in\mathbb R^{D+1}$
 as the parameter vector. Each point of this space
 represents a possible classifier.
 
 For a fixed positive training example $(\mathbf x,1)$,
-the \emph{good region} of parameters is the half-space
+the \textbf{good region} of parameters is the half-space
 \[
   \{(\mathbf w,b):\mathbf w^\top\mathbf x+b\geq0\},
 \]
 and for a negative example $(\mathbf x,0)$ it is
 $\{(\mathbf w,b):\mathbf w^\top\mathbf x+b<0\}$.
 The complement of each good region is its
-\emph{bad region}.
-The \emph{feasible region} is the intersection of the
+\textbf{bad region}.
+The \textbf{feasible region} is the intersection of the
 good regions for all training examples. Thus linear
 separability is equivalent to this intersection being
 nonempty.
