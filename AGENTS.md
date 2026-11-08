@@ -152,8 +152,6 @@ is a concrete reference for the intended style.
   following the text closely. Preserve exact statements, theorem dependencies,
   proofs, and reasoning exposed by exercises. Use the Analysis numbering and
   label conventions below.
-- **Algebra:** use the current lecture/book sequence as a guide; explain why
-  constructions matter, their relation to earlier objects, and reusable proofs.
 - **Cornell ML:** use the professor's notes for baseline coverage. Add concise
   derivations and insights where needed without rewriting adequate explanations.
 - **Toronto deep learning:** retain essential definitions, equations, losses,

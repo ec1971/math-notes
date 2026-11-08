@@ -24,7 +24,6 @@ if ! git diff --cached --quiet; then
     while IFS= read -r -d '' path; do
       case "$path" in
         topology/*) topic='topology notes' ;;
-        algebra/*) topic='algebra notes' ;;
         ai/*) topic='AI/ML notes' ;;
         putnam/*) topic='Putnam notes' ;;
         preamble.tex|vendor/*) topic='shared formatting' ;;
