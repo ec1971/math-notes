@@ -376,3 +376,47 @@ combine to give the simple score gradient
 For numerical stability, implementations combine softmax and
 cross-entropy into a single softmax--cross-entropy operation,
 rather than first computing probabilities and then taking logs.
+
+\subsection{Limits of Linear Classification}
+
+A linear classifier partitions the input space using a hyperplane
+$\mathbf w^\top\mathbf x+b=0$. Consequently, some binary
+classification problems cannot be represented by any choice of
+weights and bias. A standard example is the \emph{exclusive OR}
+(XOR) function on $\{0,1\}^2$:
+\[
+  t(x_1,x_2)=
+  \begin{cases}
+    1, & x_1\ne x_2,\\
+    0, & x_1=x_2.
+  \end{cases}
+\]
+Its positive examples are $(0,1)$ and $(1,0)$, while its negative
+examples are $(0,0)$ and $(1,1)$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.62\linewidth,height=6cm,
+  xlabel={$x_1$},ylabel={$x_2$},
+  xmin=-0.25,xmax=1.35,ymin=-0.25,ymax=1.35,
+  xtick={0,1},ytick={0,1},
+  axis lines=middle,
+  axis equal image,
+  grid=major,grid style={black!8},
+  legend style={at={(0.5,-0.19)},anchor=north,
+    draw=none,fill=none,legend columns=2,font=\small},
+]
+\addplot[only marks,mark=+,mark size=5pt,very thick,green!55!black]
+  coordinates {(0,1) (1,0)};
+\addlegendentry{$t=1$}
+\addplot[only marks,mark=x,mark size=4pt,very thick,red!75!black]
+  coordinates {(0,0) (1,1)};
+\addlegendentry{$t=0$}
+\end{axis}
+\end{tikzpicture}
+\caption{The XOR dataset in input space. No single linear
+decision boundary separates the positive and negative examples.}
+\end{figure}
+
