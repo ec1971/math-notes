@@ -11,7 +11,7 @@ The owner is transitioning from senior software engineering toward possible
 AI / ML research engineering. The long-term goal is to combine rigorous
 mathematical understanding, programming, and empirical investigation.
 
-Study follows the collaboration principles in `STUDY_WORKFLOW.md`,
+Study follows the collaboration principles in the repository-root `AGENTS.md`,
 with the following study priorities:
 - **Morning:** TWO protected deep-focus sessions of systematic pure
   mathematics (currently Munkres compactness; next advanced analysis and

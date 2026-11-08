@@ -40,5 +40,5 @@ Shared formatting lives in [preamble.tex](preamble.tex), using
 [Dexter Chua's pinned header](vendor/cam-notes/README.md).
 Templates for new subjects and chapters are in [templates/](templates/).
 
-- [Study workflow](STUDY_WORKFLOW.md): reading, discussion, proof review, and note-taking.
-- [Editing guidelines](AGENTS.md): mathematical exposition, formatting, and repository conventions.
+See [AGENTS.md](AGENTS.md) for the study workflow, mathematical exposition,
+formatting, and repository conventions.

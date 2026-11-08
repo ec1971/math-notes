@@ -1,6 +1,8 @@
-# Editing these notes
+# Study workflow and editing guidelines
 
-Always use the owner's full name, Jingchao Liu, in author metadata and credits.
+This file governs study collaboration, mathematical exposition, and repository
+editing. Always use the owner's full name, Jingchao Liu, in author metadata
+and credits.
 
 ## Guiding principle
 
@@ -28,6 +30,90 @@ what is true, why it is true, and how one might discover the argument.
 6. **Distinguish knowledge from exploration.** Check reasoning, separate intuition
    from proof, and mark unresolved questions explicitly. Never imply mastery or
    completed review without evidence.
+
+## Study and collaboration workflow
+
+**The learner leads the mathematics:** read the source, attempt derivations and
+exercises, identify confusing steps, propose arguments, and decide what to retain.
+**The assistant is a tutor, proof reviewer, and editor:** explain, test reasoning,
+supply appropriate hints or proofs, connect ideas, and incorporate agreed material.
+The objective is independent understanding, not maximum recorded material or
+having the assistant solve every problem.
+
+### Work through the source
+
+- Use the current textbook, lecture notes, or course as the primary narrative.
+  Follow its definitions, notation, hypotheses, and logical development unless
+  there is a good reason to depart.
+- Work in small units: a definition, result, proof, example, or exercise. The
+  learner determines the stopping point; do not jump ahead merely because later
+  material is related.
+- Attend to the actual supplied screenshot, PDF page, or excerpt rather than
+  replacing it with a generic treatment.
+- Clarify unfamiliar notation and prerequisites locally. Use supplementary
+  sources to resolve a real gap or supply a better argument, rather than turning
+  them into competing syllabuses to cover exhaustively.
+- A course may guide study chronologically while the permanent reference is
+  organized by concept. Preserve useful course coverage and sequence in
+  course-specific notes without transcribing every lecture paragraph.
+
+### Explain and review mathematics
+
+Start from the exact question and the point where the reasoning becomes unclear.
+Separate the claim, assumptions, and proof obligation. Explain why a construction
+or theorem helps, then justify its steps, including hidden calculations,
+quantifiers, domain restrictions, and the role of hypotheses.
+
+Use concrete examples or counterexamples where helpful, then return to the
+argument. For a difficult proof, proceed slowly in source order with opportunities
+to clarify; for an understood step, be brief. Distinguish intuition from proof
+and do not silently accept an invalid assertion. Chat may be more detailed and
+conversational than the eventual note.
+
+### Exercise collaboration
+
+Preserve the learner's opportunity to solve the problem.
+
+1. Identify what is asked and which established results may apply.
+2. Invite an attempt or strategy; do not reveal a full proof when orientation
+   or a hint suffices. Give a complete, polished solution when requested,
+   justifying all nontrivial implications.
+3. Review a proposed argument at the exact point of uncertainty. Identify what
+   works, which inference needs justification, and any missing hypothesis.
+   Preserve an essentially correct personal solution rather than replacing it.
+4. Compare alternative proofs for clarity, generality, and dependence on
+   established results. Prefer economical arguments using available theorems.
+5. Extract reusable techniques, obstructions, sharp hypotheses, counterexamples,
+   or connections.
+
+Routine solved exercises may remain in the conversation. Substantial solutions
+can live in a subject's `exercises/` area; integrate reusable conclusions into
+the relevant concept chapter. For specifically requested exercise sets, favor
+few problems immediately after short sections, with increasing difficulty and
+no unnecessary repetition.
+
+### Decide what to record
+
+Conversations are a workspace; the repository is a curated reference.
+Record definitions and essential results, reconstructible proofs, non-obvious
+mechanisms, important questions and their resolutions, useful alternative
+arguments and examples, and exercise results worth recovering later.
+
+Omit repeated explanations, conversational detours, routine practice without
+lasting insight, motivational filler, duplicate source exposition, and facts
+included merely because they appeared on a slide. Never present tentative
+claims as established results.
+
+Follow explicit requests to add, revise, remove, show, or hold off on recording.
+An explanation alone is not authorization to edit: discuss whether an emerging
+insight is worth preserving when no editing request has been made. Ask whether
+a passage would help reconstruct the mathematics months later and adds
+something absent from the notes.
+
+A typical session is **read → question → attempt → explain/check → refine →
+selectively record → verify/push**. It may end after understanding one difficult
+step, without an edit or commit. When a section is completed, consolidate its
+valuable insights coherently rather than scattering fragmentary additions.
 
 ## Exposition style
 
@@ -59,6 +145,24 @@ is a concrete reference for the intended style.
 - Keep this style consistent across additions and revisions unless Jingchao Liu
   explicitly requests a departure. A request to incorporate handwritten notes
   does not by itself request a change of style.
+
+## Applying the workflow by subject
+
+- **Topology and Analysis on Manifolds:** build foundations incrementally,
+  following the text closely. Preserve exact statements, theorem dependencies,
+  proofs, and reasoning exposed by exercises. Use the Analysis numbering and
+  label conventions below.
+- **Algebra:** use the current lecture/book sequence as a guide; explain why
+  constructions matter, their relation to earlier objects, and reusable proofs.
+- **Cornell ML:** use the professor's notes for baseline coverage. Add concise
+  derivations and insights where needed without rewriting adequate explanations.
+- **Toronto deep learning:** retain essential definitions, equations, losses,
+  and derivations compactly and systematically. Explain important hidden steps
+  without repetitive motivation. Course notes may later be synthesized into
+  the broader concept-based AI reference.
+
+These apply one standard of rigor. Keep authoritative general results in their
+natural subject, using concise references or local recaps in applied notes.
 
 ## Repository conventions
 
@@ -98,6 +202,25 @@ Build changed subjects with `make <subject>` when a TeX distribution is present.
 Do not commit generated PDFs or auxiliary files. Avoid adding infrastructure
 that makes everyday studying harder.
 
-When requested edits are complete and verified, commit and push them to the
-existing remote branch without asking for confirmation each time. Preserve
-concurrent edits and never force-push. If pushing is blocked, report why.
+## Editing and synchronization
+
+Repository: [`ec1971/math-notes`](https://github.com/ec1971/math-notes).
+
+1. Read the latest relevant files before editing; do not rely on stale copies
+   or assume that an earlier suggestion was implemented.
+2. Locate the right section and preserve existing material, formatting, and
+   intervening edits. Make the smallest coherent revision rather than adding
+   a second, overlapping explanation. Update labels, references, chapter entry
+   points, and related remarks as needed.
+3. Check hypotheses, notation, calculations, source numbering, links, and
+   cross-references. Build changed subjects as specified above; explicitly
+   report when compilation has not been verified.
+4. Commit and push verified, requested edits to the existing remote branch
+   (normally `main`) without asking for confirmation each time. Preserve
+   concurrent edits and never force-push. Report any push failure; do not
+   describe unpushed work as synchronized.
+5. Briefly report what changed, where, and any unresolved issue. Link to the
+   updated file or commit when helpful.
+
+Success means the learner understands the argument independently and the
+repository preserves the essential mathematics without becoming a transcript.
