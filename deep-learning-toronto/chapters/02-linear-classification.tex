@@ -2,53 +2,53 @@
 
 \section{Linear Classification}
 
-\subsection{Binary Linear Classifiers and Their Geometry}
+\subsection{The Geometric Picture}
 
-A binary classification problem consists of labeled examples
-$(\mathbf x^{(i)},t^{(i)})$, where
+Consider labeled examples $(\mathbf x^{(i)},t^{(i)})$ with
 $\mathbf x^{(i)}\in\mathbb R^D$ and $t^{(i)}\in\{0,1\}$.
-The labels $1$ and $0$ denote the \emph{positive} and
-\emph{negative} classes, respectively.
+A binary linear classifier predicts class $1$ when
+$\mathbf w^\top\mathbf x+b\geq0$, and class $0$ otherwise.
+We distinguish the geometry of the inputs from that of
+the classifier parameters.
 
-\begin{defi}[Binary linear classifier]
-For $\mathbf w\in\mathbb R^D$ and $b\in\mathbb R$, define the
-linear score $z=\mathbf w^\top\mathbf x+b$ and prediction
+\begin{defi}[Data space]
+The \emph{data space} (or \emph{input space}) is
+$\mathbb R^D$, with each point representing a possible
+input vector. For fixed $\mathbf w,b$, the
+\emph{decision boundary} is the hyperplane
 \[
-  y=
-  \begin{cases}
-    1, & z\geq0,\\
-    0, & z<0.
-  \end{cases}
+  \{\mathbf x\in\mathbb R^D:
+       \mathbf w^\top\mathbf x+b=0\}.
 \]
-Any threshold $r$ can be reduced to zero by replacing $b$ with
-$b-r$. Alternatively, the bias may be absorbed into $\mathbf w$
-by adjoining a constant input feature $x_0=1$.
-\end{defi}
-
-\begin{defi}[Input space and decision regions]
-The \emph{input space} (or \emph{data space}) is $\mathbb R^D$,
-whose points represent possible input vectors. For fixed
-$(\mathbf w,b)$, the \emph{decision boundary} is the hyperplane
-\[
-  \{\mathbf x:\mathbf w^\top\mathbf x+b=0\}.
-\]
-It determines the \emph{positive region}
+The \emph{positive region}
 $\{\mathbf x:\mathbf w^\top\mathbf x+b\geq0\}$
 and \emph{negative region}
-$\{\mathbf x:\mathbf w^\top\mathbf x+b<0\}$,
-which are half-spaces.
+$\{\mathbf x:\mathbf w^\top\mathbf x+b<0\}$
+are the half-spaces on either side of this boundary.
+The training set is \emph{linearly separable} if some
+choice of $\mathbf w,b$ correctly classifies every example.
 \end{defi}
 
-\begin{defi}[Weight space and feasible region]
-The \emph{weight space} is the space of possible classifier
-parameters: $\mathbb R^{D+1}$ for $(\mathbf w,b)$, or
-$\mathbb R^D$ if the bias has been absorbed into the weights.
-For each labeled example, the parameters that classify it
-correctly form its \emph{good region}, a half-space in weight
-space. The intersection of the good regions for all training
-examples is the \emph{feasible region}. The training set is
-\emph{linearly separable} precisely when this intersection
-is nonempty.
+\begin{defi}[Weight space]
+The \emph{weight space} is the space of possible weight
+vectors $\mathbf w\in\mathbb R^D$. When the bias is explicit,
+we may instead regard $(\mathbf w,b)\in\mathbb R^{D+1}$
+as the parameter vector. Each point of this space
+represents a possible classifier.
+
+For a fixed positive training example $(\mathbf x,1)$,
+the \emph{good region} of parameters is the half-space
+\[
+  \{(\mathbf w,b):\mathbf w^\top\mathbf x+b\geq0\},
+\]
+and for a negative example $(\mathbf x,0)$ it is
+$\{(\mathbf w,b):\mathbf w^\top\mathbf x+b<0\}$.
+The complement of each good region is its
+\emph{bad region}.
+The \emph{feasible region} is the intersection of the
+good regions for all training examples. Thus linear
+separability is equivalent to this intersection being
+nonempty.
 \end{defi}
 
 \subsection{Logistic Nonlinearity}
