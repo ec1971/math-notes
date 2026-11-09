@@ -69,15 +69,19 @@ in the interior of the next.
 If $A=\varnothing$, take $C_N=\varnothing$; if
 $A=\mathbb R^n$, take $C_N=[-N,N]^n$. Otherwise,
 let $B=\mathbb R^n\setminus A$, which is nonempty.
+We first construct compact inner approximations $D_N$,
+then replace them by finite unions of cubes to ensure rectifiability.
+
+\medskip
+\noindent\textbf{Compact inner approximations.}
 Use the sup metric and the distance to a set:
 \[
 d(x,y)=\max_{1\le i\le n}|x_i-y_i|,
 \qquad
 d(x,B)=\inf_{b\in B}d(x,b).
 \]
-We first verify that $x\mapsto d(x,B)$ and $x\mapsto
-d(x,0)$ are continuous. For every $b\in B$, the
-triangle inequality gives
+Both distance functions used below are continuous. Indeed,
+for every $b\in B$, the triangle inequality gives
 \[
 d(x,B)-d(x,y)
 \le d(x,b)-d(x,y)\le d(y,b).
@@ -87,124 +91,203 @@ $x$ and $y$, we obtain
 \[
 |d(x,B)-d(y,B)|\le d(x,y).
 \]
-Continuity follows (take $\delta=\varepsilon$);
-the function $x\mapsto d(x,0)$ is the special case
-$B=\{0\}$.
+Continuity follows with $\delta=\varepsilon$; the function
+$x\mapsto d(x,0)$ is the special case $B=\{0\}$.
 
-To approximate $A$ from within, define
+Define
 \[
 D_N=\{x:d(x,B)\ge 1/N,\quad d(x,0)\le N\}.
 \]
-The first inequality keeps points away from the
-complement of $A$, while the second confines them to
-$[-N,N]^n$. Both restrictions relax as $N$ grows;
-some initial $D_N$ may be empty.
+The first condition keeps points away from the complement of $A$;
+the second confines them to $[-N,N]^n$. Both restrictions relax
+as $N$ grows, though some initial $D_N$ may be empty.
 
-We show first that each $D_N$ is compact. Indeed,
+Each $D_N$ is compact: continuity makes
 \[
 D_N=d(\cdot,B)^{-1}([1/N,\infty))
 \cap d(\cdot,0)^{-1}((-\infty,N])
 \]
-is closed, being an intersection of preimages of closed
-sets under continuous functions. Since
-$D_N\subseteq[-N,N]^n$, it is also bounded, hence
-compact by Heine--Borel.
+closed, and $D_N\subseteq[-N,N]^n$ makes it bounded.
+Apply Heine--Borel.
 
-Next, the $D_N$ exhaust $A$. Each $D_N\subseteq A$:
-if $x\in B$, then $d(x,B)=0$. Conversely, for
-$x\in A$, openness gives $d(x,B)>0$, and
-$d(x,0)<\infty$. For sufficiently large $N$,
+These sets exhaust $A$. If $x\in B$, then $d(x,B)=0$,
+so $D_N\subseteq A$. Conversely, if $x\in A$, openness gives
+$d(x,B)>0$, while $d(x,0)<\infty$. For sufficiently large $N$,
 \[
 1/N\le d(x,B),\qquad d(x,0)\le N,
 \]
-so $x\in D_N$. Therefore $\bigcup_N D_N=A$.
+so $x\in D_N$. Thus $\bigcup_N D_N=A$.
 
-We also need $D_N\subseteq\operatorname{Int}D_{N+1}$.
-Following the strict inequalities, introduce the open set
+\medskip
+\noindent\textbf{An open buffer between successive sets.}
+To fit cubes around $D_N$ while remaining inside the next set, put
 \[
 A_{N+1}=\{x:d(x,B)>1/(N+1),\quad d(x,0)<N+1\}.
 \]
-It is open by continuity of both distance functions.
+This set is open by continuity of the distance functions.
 For $x\in D_N$,
 \[
 d(x,B)\ge 1/N>1/(N+1),
 \qquad d(x,0)\le N<N+1.
 \]
-Thus
+Consequently,
 \[
-D_N\subseteq A_{N+1}\subseteq D_{N+1},
+D_N\subseteq A_{N+1}\subseteq D_{N+1}.
 \]
-and, since $A_{N+1}$ is open,
+Since $A_{N+1}$ is open, it is contained in
+$\operatorname{Int}D_{N+1}$; in particular,
 $D_N\subseteq\operatorname{Int}D_{N+1}$.
 
-The $D_N$ need not be rectifiable. To obtain the
-required $C_N$, for each $x\in D_N$ choose a small
-closed coordinate cube $Q_x$ centered at $x$ and
-contained in $\operatorname{Int}D_{N+1}$. This is
-possible because $x$ lies in that open set.
-The interiors $\operatorname{Int}Q_x$ cover $D_N$;
-compactness yields a finite subcover
-$\operatorname{Int}Q_{x_1},\ldots,
-\operatorname{Int}Q_{x_k}$. Set
+\medskip
+\noindent\textbf{Rectifiable approximations.}
+The $D_N$ need not be rectifiable. For each $x\in D_N$,
+choose a small closed coordinate cube $Q_x$, centered at $x$,
+with $Q_x\subseteq A_{N+1}$. The open buffer makes this possible.
+The interiors $\operatorname{Int}Q_x$ cover $D_N$, so compactness
+gives a finite subcover. Set
 \[
 C_N=\bigcup_{i=1}^k Q_{x_i}.
 \]
-(If $D_N=\varnothing$, take $C_N=\varnothing$.)
-As a finite union of closed cubes, $C_N$ is compact
-and rectifiable. By construction,
+If $D_N=\varnothing$, take $C_N=\varnothing$.
+A finite union of closed cubes is compact and rectifiable
+(Theorem~\ref{ana:thm:rectifiable-volume-properties}(c)).
+The construction gives the inclusions
 \[
+\boxed{
 D_N\subseteq\operatorname{Int}C_N
-\subseteq C_N\subseteq\operatorname{Int}D_{N+1}.
+\subseteq C_N\subseteq A_{N+1}
+\subseteq\operatorname{Int}D_{N+1}.
+}
 \]
-These inclusions give both conclusions of the lemma:
+
+It remains to check that replacing $D_N$ by $C_N$ preserves
+exhaustion and gives the required interior nesting. First,
 \[
 A=\bigcup_N D_N\subseteq\bigcup_N C_N
-\subseteq\bigcup_N D_{N+1}\subseteq A,
+\subseteq\bigcup_N D_{N+1}\subseteq A.
 \]
-and, using the same inclusion for $N+1$,
+Next, the same construction at index $N+1$ gives
+$D_{N+1}\subseteq\operatorname{Int}C_{N+1}$, so
 \[
-C_N\subseteq\operatorname{Int}D_{N+1}
+C_N\subseteq A_{N+1}\subseteq D_{N+1}
 \subseteq\operatorname{Int}C_{N+1}.
 \]
+These are the two conclusions of the lemma.
 \end{proof}
 
-\begin{eg}[The sets $D_N$ for $A=(0,1)$]
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\begin{eg}[The construction for $A=(0,1)$]
 Here $B=(-\infty,0]\cup[1,\infty)$ and
-$d(x,B)=\min\{x,1-x\}$ for $x\in A$. Hence, for $N\ge2$,
+$d(x,B)=\min\{x,1-x\}$ for $x\in A$. For $N\ge2$,
 \[
 D_N=[1/N,\,1-1/N],
 \]
-since $d(x,0)\le N$ is automatic. The intervals expand
-toward both endpoints without including them:
+since the bound $d(x,0)\le N$ is automatic on these intervals.
+They expand toward both endpoints without including them:
 \[
 \bigcup_{N\ge2}D_N=(0,1).
 \]
 
 \begin{center}
-\begin{tikzpicture}[x=9cm,y=0.8cm,font=\small]
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=8cm,y=.7cm,font=\small]
+  \draw[thick,black!65] (0,3.1)--(1,3.1);
+  \foreach \xx in {0,1}
+    \draw[black!65,fill=white] (\xx,3.1) circle (2pt);
+  \node[left] at (-.04,3.1) {$A$};
   \foreach \yy/\nn in {2/2,1/3,0/6}{
     \pgfmathsetmacro{\outeredge}{1/(\nn+1)}
     \pgfmathsetmacro{\inneredge}{1/\nn}
-    \draw[black!45] (0,\yy)--(1,\yy);
-    \draw[fill=white] (0,\yy) circle (1.4pt);
-    \draw[fill=white] (1,\yy) circle (1.4pt);
-    % Wider interval D_{N+1}, then D_N overlaid.
-    \draw[line width=5pt,blue!25] (\outeredge,\yy)--({1-\outeredge},\yy);
-    \draw[very thick,blue!75!black] (\inneredge,\yy)--({1-\inneredge},\yy);
-    \fill[blue!75!black] (\inneredge,\yy) circle (1.5pt);
-    \fill[blue!75!black] ({1-\inneredge},\yy) circle (1.5pt);
-    \node[left] at (0,\yy) {$N=\nn$};
+    \draw[black!20] (0,\yy)--(1,\yy);
+    % Wider D_{N+1}, with D_N overlaid in darker blue.
+    \draw[line width=5pt,blue!20]
+      (\outeredge,\yy)--({1-\outeredge},\yy);
+    \fill[blue!40] (\outeredge,\yy) circle (1.6pt)
+      ({1-\outeredge},\yy) circle (1.6pt);
+    \draw[very thick,blue!75!black]
+      (\inneredge,\yy)--({1-\inneredge},\yy);
+    \fill[blue!75!black] (\inneredge,\yy) circle (1.7pt)
+      ({1-\inneredge},\yy) circle (1.7pt);
+    \node[left] at (-.04,\yy) {$N=\nn$};
   }
-  \node[below] at (0,-.15) {$0$};
-  \node[below] at (1,-.15) {$1$};
-  \draw[line width=5pt,blue!25] (.33,-.65)--(.40,-.65);
-  \node[right] at (.41,-.65) {$D_{N+1}$};
-  \draw[very thick,blue!75!black] (.62,-.65)--(.69,-.65);
-  \node[right] at (.70,-.65) {$D_N$};
+  \node[below] at (0,-.12) {$0$};
+  \node[below] at (1,-.12) {$1$};
+  \draw[line width=5pt,blue!20] (.23,-.8)--(.31,-.8);
+  \node[right] at (.33,-.8) {$D_{N+1}$};
+  \draw[very thick,blue!75!black] (.61,-.8)--(.69,-.8);
+  \node[right] at (.71,-.8) {$D_N$};
 \end{tikzpicture}
 
-{\small For each indicated $N$, the darker interval $D_N$
-lies in the interior of the lighter interval $D_{N+1}$.}
+\smallskip
+{\small The compact intervals expand inside $A=(0,1)$.
+For $N=2$, $D_2=\{1/2\}$ is a single point.}
+\end{minipage}
+\end{center}
+
+In this example the open buffer is
+\[
+A_{N+1}=\left(\frac1{N+1},\,1-\frac1{N+1}\right)
+=\operatorname{Int}D_{N+1}.
+\]
+The rectifiable sets $C_N$ are not unique. One possible choice is
+\[
+r_N=\frac12\left(\frac1N+\frac1{N+1}\right),
+\qquad C_N=[r_N,1-r_N]\quad(N\ge2),
+\]
+with $C_1=\varnothing$. Since
+$1/(N+1)<r_N<1/N$, these intervals satisfy
+\[
+D_N\subseteq\operatorname{Int}C_N
+\subseteq C_N\subseteq A_{N+1}\subseteq D_{N+1}.
+\]
+They also exhaust $A$, and $r_{N+1}<r_N$ gives
+$C_N\subseteq\operatorname{Int}C_{N+1}$.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=8cm,y=.7cm,font=\small]
+  % The shaded band aligns the open buffer across all the lower rows.
+  \fill[blue!5] (.25,-.3) rectangle (.75,3.3);
+  \draw[dashed,blue!35] (.25,-.3)--(.25,3.3)
+    (.75,-.3)--(.75,3.3);
+  \foreach \yy in {0,1,2,3,4.2}
+    \draw[black!20] (0,\yy)--(1,\yy);
+  \draw[thick,black!65] (0,4.2)--(1,4.2);
+  \foreach \xx in {0,1}
+    \draw[black!65,fill=white] (\xx,4.2) circle (2pt);
+  \node[left] at (-.04,4.2) {$A$};
+  \draw[line width=4pt,blue!25] (.25,3)--(.75,3);
+  \fill[blue!45] (.25,3) circle (2pt) (.75,3) circle (2pt);
+  \node[left] at (-.04,3) {$D_4$};
+  \draw[thick,blue!65!black] (.25,2)--(.75,2);
+  \foreach \xx in {.25,.75}
+    \draw[blue!65!black,fill=white] (\xx,2) circle (2pt);
+  \node[left] at (-.04,2) {$A_4$};
+  \draw[very thick,orange!85!black]
+    ({7/24},1)--({17/24},1);
+  \fill[orange!85!black] ({7/24},1) circle (2pt)
+    ({17/24},1) circle (2pt);
+  \node[left] at (-.04,1) {$C_3$};
+  \draw[very thick,blue!75!black] ({1/3},0)--({2/3},0);
+  \fill[blue!75!black] ({1/3},0) circle (2pt)
+    ({2/3},0) circle (2pt);
+  \node[left] at (-.04,0) {$D_3$};
+  \node[below] at (0,-.12) {$0$};
+  \node[below] at (1,-.12) {$1$};
+  \node[above,blue!65!black] at (.25,3.35) {$\tfrac14$};
+  \node[above,blue!65!black] at (.75,3.35) {$\tfrac34$};
+\end{tikzpicture}
+
+\smallskip
+{\small The construction at $N=3$:
+$D_3=[1/3,2/3]$, $C_3=[7/24,17/24]$, and
+$A_4=(1/4,3/4)$ inside $D_4=[1/4,3/4]$.
+Hollow endpoints are excluded; filled endpoints are included.}
+\end{minipage}
 \end{center}
 \end{eg}
-
+\end{minipage}
+\par\medskip
