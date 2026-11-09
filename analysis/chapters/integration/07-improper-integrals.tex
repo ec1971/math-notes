@@ -126,6 +126,22 @@ d(x,0)\le N.
 \]
 Then $x\in D_N$, proving the reverse inclusion.
 
+We also show that
+\[
+D_N\subseteq\operatorname{Int}D_{N+1}.
+\]
+Indeed, if $x\in D_N$, then
+\[
+d(x,B)\ge\frac1N>\frac1{N+1},
+\qquad
+d(x,0)\le N<N+1.
+\]
+Thus both inequalities defining $D_{N+1}$ hold strictly
+at $x$. By continuity of the distance functions, they
+continue to hold on some neighborhood $U$ of $x$.
+Hence $U\subseteq D_{N+1}$, proving that
+$x\in\operatorname{Int}D_{N+1}$.
+
 \begin{eg}[The sets $D_N$ for $A=(0,1)$]
 Here $B=(-\infty,0]\cup[1,\infty)$ and
 $d(x,B)=\min\{x,1-x\}$ for $x\in A$. Hence, for $N\ge2$,
@@ -139,22 +155,30 @@ toward both endpoints without including them:
 \]
 
 \begin{center}
-\begin{tikzpicture}[x=9cm,y=0.67cm,font=\small]
-  \foreach \yy/\nn/\aa/\bb in {2/2/.5/.5,1/3/.3333/.6667,0/6/.1667/.8333}{
+\begin{tikzpicture}[x=9cm,y=0.8cm,font=\small]
+  \foreach \yy/\nn in {2/2,1/3,0/6}{
+    \pgfmathsetmacro{\next}{1/(\nn+1)}
+    \pgfmathsetmacro{\prev}{1/\nn}
     \draw[black!45] (0,\yy)--(1,\yy);
     \draw[fill=white] (0,\yy) circle (1.4pt);
     \draw[fill=white] (1,\yy) circle (1.4pt);
-    \draw[very thick,blue!75!black] (\aa,\yy)--(\bb,\yy);
-    \fill[blue!75!black] (\aa,\yy) circle (1.5pt);
-    \fill[blue!75!black] (\bb,\yy) circle (1.5pt);
-    \node[left] at (0,\yy) {$D_{\nn}$};
+    % Wider interval D_{N+1}, then D_N overlaid.
+    \draw[line width=5pt,blue!25] (\next,\yy)--({1-\next},\yy);
+    \draw[very thick,blue!75!black] (\prev,\yy)--({1-\prev},\yy);
+    \fill[blue!75!black] (\prev,\yy) circle (1.5pt);
+    \fill[blue!75!black] ({1-\prev},\yy) circle (1.5pt);
+    \node[left] at (0,\yy) {$N=\nn$};
   }
   \node[below] at (0,-.15) {$0$};
   \node[below] at (1,-.15) {$1$};
+  \draw[line width=5pt,blue!25] (.33,-.65)--(.40,-.65);
+  \node[right] at (.41,-.65) {$D_{N+1}$};
+  \draw[very thick,blue!75!black] (.62,-.65)--(.69,-.65);
+  \node[right] at (.70,-.65) {$D_N$};
 \end{tikzpicture}
 
-{\small Each $D_N$ stays inside $A$, while allowing
-points progressively closer to its boundary.}
+{\small For each indicated $N$, the darker interval $D_N$
+lies in the interior of the lighter interval $D_{N+1}$.}
 \end{center}
 \end{eg}
 \todo{Complete the remaining proof of Lemma 15.1 after studying it.}
