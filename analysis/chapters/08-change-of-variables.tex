@@ -60,6 +60,63 @@ $x\in\operatorname{Int}Q$. On the boundary or outside
 $Q$, at least one factor vanishes, so $\phi=0$.
 \end{proof}
 
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+% Adapted from the bump-function visualizations in
+% math-viz/notebooks/01-change-of-variables.ipynb.
+\begin{tikzpicture}
+ \begin{axis}[
+  name=intervalbump,
+  width=5.4cm,height=4.5cm,
+  axis lines=left,
+  xmin=-.2,xmax=1.2,ymin=0,ymax=1.15,
+  xtick={0,.5,1},xticklabels={$0$,$\frac12$,$1$},
+  ytick={0,1},
+  xlabel={$t$},ylabel={$e^4g(t)$},
+  tick label style={font=\footnotesize},
+  label style={font=\small},
+  title={$g(t)=h(t)h(1-t)$},title style={font=\small}
+ ]
+  \addplot[blue!70!black,very thick,domain=-.2:1.2,samples=201]
+   {exp(4-1/max(x*(1-x),.001))};
+  \addplot[only marks,mark=*,mark size=1.5pt,blue!70!black]
+   coordinates {(.5,1)};
+ \end{axis}
+ \begin{axis}[
+  at={(intervalbump.outer east)},anchor=outer west,xshift=.4cm,
+  width=6.3cm,height=5cm,
+  view={-45}{28},
+  xmin=-.2,xmax=1.2,ymin=-.2,ymax=1.2,zmin=0,zmax=1.1,
+  xtick={0,1},ytick={0,1},ztick={0,1},
+  xlabel={$x$},ylabel={$y$},zlabel={$e^8\phi(x,y)$},
+  tick label style={font=\footnotesize},
+  label style={font=\small},
+  title={$\phi(x,y)=g(x)g(y)$},title style={font=\small},
+  colormap={bump}{color(0cm)=(blue!8);color(1cm)=(blue!70!black)}
+ ]
+  \addplot3[surf,shader=interp,domain=-.2:1.2,y domain=-.2:1.2,
+   samples=41,samples y=41]
+   {exp(8-1/max(x*(1-x),.001)-1/max(y*(1-y),.001))};
+  \addplot3[black!65,dashed,thick]
+   coordinates {(0,0,0) (1,0,0) (1,1,0) (0,1,0) (0,0,0)};
+  \addplot3[red!70!black,thick,domain=-.2:1.2,samples=201,samples y=1]
+   (x,.5,{exp(4-1/max(x*(1-x),.001))});
+ \end{axis}
+\end{tikzpicture}
+
+\begin{minipage}{.95\linewidth}
+\small
+The interval bump and its product on $Q=[0,1]^2$.
+Heights are divided by their maxima, $e^{-4}$ and $e^{-8}$.
+The dashed square marks $\partial Q$: the product is positive
+inside and zero on and outside it. The red curve is the slice
+$y=\frac12$. Every fixed-$y$ slice is
+the same interval bump multiplied by $g(y)$; if either factor
+vanishes, so does the product.
+\end{minipage}
+\par\medskip
+\raggedright
 \begin{remark}[Purpose of the construction]
 The function vanishes outside the rectangle without
 losing differentiability at its boundary: all derivatives
@@ -67,3 +124,5 @@ match the zero function there. Such smooth \emph{bump
 functions} are the building blocks for partitions of unity,
 which decompose functions into localized pieces.
 \end{remark}
+\end{minipage}
+\end{center}
