@@ -41,3 +41,28 @@ Templates for new subjects and chapters are in [templates/](templates/).
 
 See [AGENTS.md](AGENTS.md) for the study workflow, mathematical exposition,
 formatting, and repository conventions.
+
+## Interactive notebooks
+
+Study notebooks live alongside each subject's chapters. The current analysis
+notebook is [Change of variables](analysis/notebooks/01-change-of-variables.ipynb).
+Open the notes, PDF preview, and notebook together in VS Code, or run:
+
+```sh
+./scripts/launch.sh
+```
+
+This opens JupyterLab at the math-notes root using the existing `math-viz`
+Conda environment. Select the **Python (math-viz)** kernel. The terminal shortcut
+`launch math-viz` also opens this workspace.
+
+For a new machine, create the environment from `environment.yml` and register it:
+
+```sh
+conda env create -f environment.yml
+conda run -n math-viz python -m ipykernel install --user --name math-viz --display-name "Python (math-viz)"
+```
+
+Generated notebook figures belong in `analysis/exports/` (ignored by Git).
+The original [math-viz repository](https://github.com/ec1971/math-viz) is retained
+as an archive of the notebook's earlier history; continue study work here.
