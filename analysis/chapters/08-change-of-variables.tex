@@ -190,31 +190,90 @@ $\mathcal C_1,\ldots,\mathcal C_{i+1}$, a finite
 collection. Hence $\mathcal C$ is locally finite.
 \end{proof}
 
+% Adapted from the nested-disk and closed-layer illustrations in
+% math-viz/notebooks/01-change-of-variables.ipynb.
 \begin{center}
-\begin{tikzpicture}[scale=.85]
-  % Schematic nested exhaustion and a finite cube cover of one shell.
-  \fill[blue!10] (0,0) circle (2);
-  \fill[white] (0,0) circle (1.4);
-  \draw[black!50,thick] (0,0) circle (2);
-  \draw[black!65,thick] (0,0) circle (1.4);
-  \draw[red!65!black,thick,dashed] (0,0) circle (.73);
-  \foreach \a in {0,45,...,315}{
-    \begin{scope}[rotate=\a]
-      \draw[blue!70!black,fill=blue!14,fill opacity=.5]
-        (1.42,-.39) rectangle (2.11,.39);
-    \end{scope}
+\begin{minipage}[t]{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=2.25cm,y=2.25cm,font=\scriptsize]
+  \fill[blue!4] (0,0) circle (1);
+  \draw[black!55,dashed] (0,0) circle (1);
+  \foreach \r/\k/\a in {.5/1/225,.666667/2/165,.75/3/110,.8/4/55,.833333/5/0}{
+    \draw[blue!65!black,thick] (0,0) circle (\r);
+    \node[fill=blue!4,inner sep=1pt,text=blue!65!black]
+      at (\a:\r) {$D_{\k}$};
   }
-  \node[font=\scriptsize] at (0,0) {$D_{i-2}$};
-  \node[font=\scriptsize,fill=white,inner sep=1pt] at (0,1.05) {$D_{i-1}$};
-  \node[font=\scriptsize] at (0,2.32) {$D_i$};
-  \node[font=\scriptsize,anchor=west,blue!70!black]
-     at (2.35,.55) {cubes for $B_i$};
-  \draw[->,blue!70!black] (2.3,.4)--(1.8,.24);
+  \node[anchor=south] at (0,1.08) {Nested compact disks};
+  \node[anchor=north] at (0,-1.08) {$\partial A$ is excluded (dashed)};
 \end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=2.25cm,y=2.25cm,font=\scriptsize]
+  \draw[black!55,dashed] (0,0) circle (1);
+  \fill[orange!25,even odd rule]
+    (0,0) circle (.75) (0,0) circle (.666667);
+  \draw[orange!80!black,thick] (0,0) circle (.75);
+  \draw[orange!80!black,thick] (0,0) circle (.666667);
+  \node at (0,.12) {$\operatorname{Int}D_2$ removed};
+  \node[text=orange!80!black] at (0,-.15) {$B_3=D_3\setminus\operatorname{Int}D_2$};
+  \node[anchor=south] at (0,1.08) {One closed layer};
+  \node[anchor=north] at (0,-1.08) {Both solid circles belong to $B_3$};
+  \draw[<-,orange!80!black] (125:.75)--(125:.94)
+    node[above] {$\partial D_3$};
+  \draw[<-,orange!80!black] (-55:.666667)--(-55:.93)
+    node[below right] {$\partial D_2$};
+\end{tikzpicture}
+\end{minipage}
 \par\smallskip
-{\small Schematic: finitely many cubes cover
-$B_i=D_i\setminus\operatorname{Int}D_{i-1}$;
-they can be chosen to avoid the earlier set $D_{i-2}$.}
+\begin{minipage}{.95\linewidth}
+\small
+For the open unit disk $A$, take
+$D_i=\{x:\lVert x\rVert\le i/(i+1)\}$.
+Then $D_i\subseteq\operatorname{Int}D_{i+1}$ and
+$\bigcup_iD_i=A$. The layers fill these disks:
+$B_1\cup\cdots\cup B_m=D_m$, with $B_1=D_1$.
+Adjacent layers share their boundary circle; in particular,
+$B_2\cap B_3=\partial D_2$.
+\end{minipage}
+\end{center}
+
+\begin{center}
+\begin{minipage}{.48\linewidth}
+\centering
+\begin{tikzpicture}[x=2.25cm,y=2.25cm,font=\scriptsize]
+  \draw[black!55,dashed] (0,0) circle (1);
+  \fill[orange!25,even odd rule]
+    (0,0) circle (.75) (0,0) circle (.666667);
+  % Axis-aligned squares: centers have radius 17/24, half-side 1/10.
+  % With 32 equally spaced centers, every point of the annulus lies
+  % within distance < .084 of a center, hence in a square's interior.
+  % Every square avoids D_1 since 17/24 - sqrt(2)/10 > 1/2.
+  \foreach \k in {0,...,31}{
+    \pgfmathsetmacro{\cx}{(17/24)*cos(360*\k/32)}
+    \pgfmathsetmacro{\cy}{(17/24)*sin(360*\k/32)}
+    \draw[blue!65!black,thin]
+      ({\cx-.1},{\cy-.1}) rectangle ({\cx+.1},{\cy+.1});
+  }
+  \draw[orange!80!black,thick] (0,0) circle (.75);
+  \draw[orange!80!black,thick] (0,0) circle (.666667);
+  \filldraw[fill=red!6,draw=red!65!black,thick] (0,0) circle (.5);
+  \node[text=red!65!black] at (0,0) {$D_1=D_{3-2}$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}
+\small
+The interiors of these finitely many squares cover $B_3$,
+including both boundary circles, while every square avoids
+$D_1$. The gap between $B_3$ and $D_1$ makes this possible.
+
+\medskip
+Here the prescribed cover is $\mathcal A=\{A\}$.
+For a general open cover, the proof chooses smaller cubes
+as necessary so that each lies in a single prescribed open set.
+Later layers avoid larger $D_i$, which keeps infinitely many
+cubes from accumulating near a point of $A$.
+\end{minipage}
 \end{center}
 
 \begin{remark}[The three covering conditions]
