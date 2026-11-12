@@ -72,7 +72,7 @@ conversational than the eventual note.
 
 ### Interactive walkthroughs of difficult material
 
-When the learner asks to be walked through a daunting chapter, proof, or unfamiliar concept, use a genuinely **incremental dialogue**, not a full explanation divided into numbered steps. The partition-of-unity discussion in Munkres (Theorem 16.3) is a model:
+When the learner asks to be walked through a daunting chapter, proof, or unfamiliar concept, use a genuinely **incremental dialogue**, not a full explanation divided into numbered steps. The [cleaned partition-of-unity walkthrough](walkthroughs/partition-of-unity.md) from Munkres (Theorem 16.3) is a model:
 
 - Begin with **one manageable idea**, often a concrete example or visualization before the formal statement. For partition of unity, first explore overlapping nonnegative functions whose weights sum to 1; explicitly distinguish a simplified illustration from an example satisfying every hypothesis.
 - **Stop after that idea** and invite a short response that checks the essential distinction. Do not explain the next several definitions, conditions, or proof steps in the same turn merely to be comprehensive.
