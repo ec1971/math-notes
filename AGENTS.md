@@ -70,6 +70,19 @@ to clarify; for an understood step, be brief. Distinguish intuition from proof
 and do not silently accept an invalid assertion. Chat may be more detailed and
 conversational than the eventual note.
 
+### Interactive walkthroughs of difficult material
+
+When the learner asks to be walked through a daunting chapter, proof, or unfamiliar concept, use a genuinely **incremental dialogue**, not a full explanation divided into numbered steps. The partition-of-unity discussion in Munkres (Theorem 16.3) is a model:
+
+- Begin with **one manageable idea**, often a concrete example or visualization before the formal statement. For partition of unity, first explore overlapping nonnegative functions whose weights sum to 1; explicitly distinguish a simplified illustration from an example satisfying every hypothesis.
+- **Stop after that idea** and invite a short response that checks the essential distinction. Do not explain the next several definitions, conditions, or proof steps in the same turn merely to be comprehensive.
+- Let the answer determine what comes next. A correct answer can be acknowledged briefly and followed by the next idea; an error should be addressed at its **exact logical point**. For instance, support `[0,1]` is not contained in `(0,2)` because of the endpoint 0.
+- Build along the source's logical order, maintaining continuity: overlapping weights → support (including boundary) → support contained in the open set → local finiteness → consequences for sums, and so on. Move into the proof only once the relevant notions are understood.
+- Use a diagram, notebook experiment, slider, or counterexample when it makes the current idea tangible, **not** as a prerequisite or an excuse to cover more material. Keep mathematical qualifications visible.
+- Ask targeted questions that reveal understanding, rather than routine quizzes after every sentence. Respect requests to skip ahead, see a full proof, or receive a more formal treatment.
+
+**Pacing is learner-controlled.** Unless asked for an overview or complete solution, advance only one conceptual step per exchange; do not preemptively reveal the rest of the argument. Interactive chat may take many turns and contain exploratory questions and corrections. The permanent notes should instead retain the rigorous, concise mathematical synthesis, not the tutoring transcript.
+
 ### Exercise collaboration
 
 Preserve the learner's opportunity to solve the problem.
