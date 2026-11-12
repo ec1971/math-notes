@@ -337,3 +337,148 @@ finitely many rectangles near each layer, avoiding
 accumulation in the interior of $A$.
 \end{remark}
 
+\begin{defi}[Support]
+For a continuous function $\phi:\mathbb R^n\to\mathbb R$, its
+\emph{support} is
+\[
+\operatorname{supp}\phi
+=\overline{\{x\in\mathbb R^n:\phi(x)\ne0\}}.
+\]
+We say that $\phi$ has \emph{compact support} if this set is compact.
+\end{defi}
+
+The closure includes boundary points where the function may vanish.
+For example, the interval bump $g$ above has support $[0,1]$,
+although $g(0)=g(1)=0$. Thus its support is not contained in
+the open set $(0,2)$: the endpoint $0$ is the obstruction.
+Since a support is already closed, in $\mathbb R^n$ compactness
+amounts to its being bounded.
+
+\begin{thm}[16.3: Existence of a partition of unity]
+\munkreslabel{16.3}{ana:thm:partition-of-unity}
+Let $\mathcal A$ be a collection of open subsets of $\mathbb R^n$,
+and let $A$ be their union. There exists a sequence of continuous
+functions $\phi_i:\mathbb R^n\to\mathbb R$ such that, writing
+$S_i=\operatorname{supp}\phi_i$:
+\begin{enumerate}[label=(\arabic*)]
+\item $\phi_i(x)\ge0$ for every $x\in\mathbb R^n$.
+\item $S_i\subseteq A$.
+\item Each point of $A$ has a neighborhood meeting only finitely
+many of the sets $S_i$.
+\item $\sum_{i=1}^\infty\phi_i(x)=1$ for every $x\in A$.
+\item Each $\phi_i$ is of class $C^\infty$.
+\item Each $S_i$ is compact.
+\item For each $i$, there exists $U\in\mathcal A$ with $S_i\subseteq U$.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+Choose rectangles $Q_i$ as in
+Lemma~\ref{ana:lem:locally-finite-rectangular-cover}.
+By Lemma~\ref{ana:lem:rectangle-bump}, choose smooth functions
+$\psi_i$ positive on $\operatorname{Int}Q_i$ and zero elsewhere.
+Then $\operatorname{supp}\psi_i=Q_i$, so these functions satisfy
+every condition except possibly (4). We will divide each bump
+by their total height at the same point.
+
+For $x\in A$, put
+\[
+\lambda(x)=\sum_{i=1}^\infty\psi_i(x).
+\]
+Local finiteness gives a neighborhood of $x$ meeting only finitely
+many $Q_i$. Throughout that neighborhood, $\lambda$ is one fixed
+finite sum of smooth functions; hence $\lambda\in C^\infty(A)$.
+This uses finiteness on a neighborhood, not merely finiteness
+of the nonzero values at a single point.
+Since the interiors of the $Q_i$ cover $A$, some $j$ satisfies
+$x\in\operatorname{Int}Q_j$, and therefore
+$\lambda(x)\ge\psi_j(x)>0$.
+
+Define
+\[
+\phi_i(x)=
+\begin{cases}
+\psi_i(x)/\lambda(x),&x\in A,\\
+0,&x\notin A.
+\end{cases}
+\]
+The quotient is smooth on $A$. If $x\notin A$, then $x\notin Q_i$;
+since $Q_i$ is closed, a neighborhood of $x$ misses $Q_i$.
+On this neighborhood the fixed function $\phi_i$ is identically
+zero. Thus $\phi_i$ is smooth on all of $\mathbb R^n$, including
+across $\partial A$; no smooth extension of $\lambda$ is needed.
+
+Division by the positive function $\lambda$ preserves the nonzero
+set, so $\operatorname{supp}\phi_i=Q_i$.
+Consequently (2), (3), (6), and (7) are inherited from the rectangles.
+Nonnegativity gives (1), and for $x\in A$,
+\[
+\sum_{i=1}^\infty\phi_i(x)
+=\frac{\sum_{i=1}^\infty\psi_i(x)}{\lambda(x)}=1.
+\]
+This proves (4), and smoothness proves (5).
+\end{proof}
+
+\begin{defi}[Partition of unity]
+A family of continuous functions satisfying (1)--(4) of
+Theorem~\ref{ana:thm:partition-of-unity} is a
+\emph{partition of unity on $A$}. It is of \emph{class $C^\infty$}
+if it satisfies (5), has \emph{compact supports} if it satisfies
+(6), and is \emph{dominated by $\mathcal A$} if it satisfies (7).
+\end{defi}
+
+Here ``unity'' is the number $1$: the functions share a total
+weight, rather than divide $A$ into disjoint sets. Several
+weights may be positive at the same point; for example, heights
+$0.2$ and $0.3$ become $0.4$ and $0.6$ after division by their
+sum. A support meeting a neighborhood need not contribute a
+positive value at every point of that neighborhood.
+
+\begin{center}
+% Adapted from the normalization illustration in
+% math-viz/notebooks/01-change-of-variables.ipynb.
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}
+ \pgfmathdeclarefunction{unitybump}{1}{%
+  \pgfmathparse{exp(4-1/max((#1/2)*(1-#1/2),.001))}%
+ }
+ \begin{axis}[
+  name=rawbumps,width=5.4cm,height=3.7cm,
+  axis lines=left,xmin=.5,xmax=2.5,ymin=0,ymax=1.25,
+  xtick={.5,1.5,2.5},ytick={0,1},xlabel={$x$},
+  title={Before normalization},title style={font=\small},
+  tick label style={font=\footnotesize},label style={font=\small}
+ ]
+  \addplot[blue!70!black,thick,domain=.5:2.5,samples=151]
+   {unitybump(x)};
+  \addplot[orange!80!black,thick,domain=.5:2.5,samples=151]
+   {unitybump(x-1)};
+  \addplot[black!65,dashed,domain=.5:2.5,samples=151]
+   {unitybump(x)+unitybump(x-1)};
+ \end{axis}
+ \begin{axis}[
+  at={(rawbumps.outer east)},anchor=outer west,xshift=.4cm,
+  width=5.4cm,height=3.7cm,
+  axis lines=left,xmin=.5,xmax=2.5,ymin=0,ymax=1.25,
+  xtick={.5,1.5,2.5},ytick={0,1},xlabel={$x$},
+  title={After normalization},title style={font=\small},
+  tick label style={font=\footnotesize},label style={font=\small}
+ ]
+  \addplot[blue!70!black,thick,domain=.5:2.5,samples=151]
+   {unitybump(x)/(unitybump(x)+unitybump(x-1))};
+  \addplot[orange!80!black,thick,domain=.5:2.5,samples=151]
+   {unitybump(x-1)/(unitybump(x)+unitybump(x-1))};
+  \addplot[black!65,dashed,domain=.5:2.5] {1};
+ \end{axis}
+\end{tikzpicture}
+\par\smallskip
+\begin{minipage}{.95\linewidth}
+\small
+Two bumps with supports $[0,2]$ and $[1,3]$ (blue and orange),
+with their sums dashed. Normalization makes the total $1$.
+This is a local illustration: on $A=(0,3)$ the original supports
+would violate (2) by containing the excluded endpoints.
+\end{minipage}
+\end{minipage}
+\end{center}
