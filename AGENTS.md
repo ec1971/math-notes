@@ -278,8 +278,10 @@ Repository: [`ec1971/math-notes`](https://github.com/ec1971/math-notes).
    auxiliary files. Include related py-notebook progress in the same commit
    when appropriate. Py-only learning edits do not require a separate commit;
    they may remain in the working tree until the next tex/PDF update.
-   Commit requested repository-instruction changes as well. Push verified
-   commits to the existing remote branch (normally `main`) when authorized.
+   Commit requested repository-instruction changes as well. Always push
+   commits to the existing remote branch (normally `main`) after committing;
+   the owner has authorized this without further confirmation. Py-only edits
+   still do not require a commit, but any commit made must also be pushed.
    Preserve unrelated concurrent edits and never force-push. Report any push
    failure; do not describe unpushed work as synchronized.
 5. Briefly report what changed, where, and any unresolved issue. Link to the
