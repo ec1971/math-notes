@@ -40,6 +40,45 @@ supply appropriate hints or proofs, connect ideas, and incorporate agreed materi
 The objective is independent understanding, not maximum recorded material or
 having the assistant solve every problem.
 
+### Py notebook to tex/pdf notebook
+
+The current learning flow is **read/discuss → explore and draft in the py
+notebook → consolidate a small section into the tex/pdf notebook**. The goal
+is understanding; polished output follows the learning rather than driving it.
+
+Use explicit names to avoid ambiguity:
+
+- **Py notebook**: the Jupyter `.ipynb` file used as a staging, drafting, and
+  playground area while learning.
+- **Tex notebook**: the curated LaTeX reference; **PDF notebook**: its compiled
+  reading version. These are two forms of the same lasting notes.
+
+Use the active py notebook during walkthroughs, not only after chat is finished
+or when code is needed. It may contain free-form explanations, questions,
+rough derivations, learner attempts, failed approaches, examples, diagrams,
+code, sliders, and observations. Markdown-only exploration is welcome; do not
+force every idea into a Python experiment. Capture useful reasoning as it
+emerges, preserving learner edits and clearly marking tentative claims and
+unresolved questions. Do not impose the tex notebook's polished exposition
+style on this learning space. Numerical or visual evidence is not a proof.
+
+An active py-notebook walkthrough authorizes small, relevant additions to that
+py notebook as we learn, without asking about every cell. Continue one
+conceptual step at a time; do not prewrite the rest of the section or let
+notebook preparation replace dialogue. Chat and the py notebook support each
+other, and an exchange need not always produce a file edit.
+
+After a small, coherent section has been worked through, consolidate its
+selected mathematical content into the tex notebook at a natural stopping
+point, following the learner's pacing. Do not wait for an entire chapter or
+automatically polish every chat exchange. Synthesize rather than transcribe: retain precise statements,
+reconstructible proofs, useful intuition, examples, and resolved difficulties;
+leave exploratory clutter in the py notebook. Keep useful experiments there
+and link to them when helpful. Preserve the existing tex/PDF style and shared
+formatting, check the mathematics, and compile the affected subject. Retain
+the py notebook as the learning record; consolidation does not erase it or
+imply mastery beyond what the learner has demonstrated.
+
 ### Work through the source
 
 - Use the current textbook, lecture notes, or course as the primary narrative.
@@ -78,10 +117,10 @@ When the learner asks to be walked through a daunting chapter, proof, or unfamil
 - **Stop after that idea** and invite a short response that checks the essential distinction. Do not explain the next several definitions, conditions, or proof steps in the same turn merely to be comprehensive.
 - Let the answer determine what comes next. A correct answer can be acknowledged briefly and followed by the next idea; an error should be addressed at its **exact logical point**. For instance, support `[0,1]` is not contained in `(0,2)` because of the endpoint 0.
 - Build along the source's logical order, maintaining continuity: overlapping weights → support (including boundary) → support contained in the open set → local finiteness → consequences for sums, and so on. Move into the proof only once the relevant notions are understood.
-- Use a diagram, notebook experiment, slider, or counterexample when it makes the current idea tangible, **not** as a prerequisite or an excuse to cover more material. Keep mathematical qualifications visible.
+- Use a diagram, py-notebook experiment, slider, or counterexample when it makes the current idea tangible, **not** as a prerequisite or an excuse to cover more material. Keep mathematical qualifications visible.
 - Ask targeted questions that reveal understanding, rather than routine quizzes after every sentence. Respect requests to skip ahead, see a full proof, or receive a more formal treatment.
 
-**Pacing is learner-controlled.** Unless asked for an overview or complete solution, advance only one conceptual step per exchange; do not preemptively reveal the rest of the argument. Interactive chat may take many turns and contain exploratory questions and corrections. The permanent notes should instead retain the rigorous, concise mathematical synthesis, not the tutoring transcript.
+**Pacing is learner-controlled.** Unless asked for an overview or complete solution, advance only one conceptual step per exchange; do not preemptively reveal the rest of the argument. Interactive chat may take many turns and contain exploratory questions and corrections. The tex/pdf notebook should retain the rigorous, concise mathematical synthesis; the py notebook may keep exploratory reasoning and questions.
 
 ### Exercise collaboration
 
@@ -107,7 +146,9 @@ no unnecessary repetition.
 
 ### Decide what to record
 
-Conversations are a workspace; the repository is a curated reference.
+Chat and py notebooks are learning workspaces; the tex/pdf notebook is the
+curated reference. The following selection rules govern consolidation into
+the tex notebook, not what may be explored in a py notebook.
 Record definitions and essential results, reconstructible proofs, non-obvious
 mechanisms, important questions and their resolutions, useful alternative
 arguments and examples, and exercise results worth recovering later.
@@ -118,17 +159,23 @@ included merely because they appeared on a slide. Never present tentative
 claims as established results.
 
 Follow explicit requests to add, revise, remove, show, or hold off on recording.
-An explanation alone is not authorization to edit: discuss whether an emerging
-insight is worth preserving when no editing request has been made. Ask whether
-a passage would help reconstruct the mathematics months later and adds
-something absent from the notes.
+An explanation alone does not call for an immediate tex-notebook edit: follow
+the section-level consolidation workflow or an explicit request. This does not
+prevent incremental drafting in an active py notebook as described above.
+For the tex notebook, ask whether a passage would help reconstruct the
+mathematics months later and adds something absent from the notes.
 
-A typical session is **read → question → attempt → explain/check → refine →
-selectively record → verify/push**. It may end after understanding one difficult
-step, without an edit or commit. When a section is completed, consolidate its
-valuable insights coherently rather than scattering fragmentary additions.
+A typical session is **read → question/attempt → explain/check and explore in
+the py notebook → consolidate a small section into the tex notebook →
+verify/compile**. A session may stop after understanding one difficult step,
+with only a py-notebook draft or no file edit. Consolidate valuable insights
+coherently rather than scattering fragmentary additions through the tex notebook.
 
 ## Exposition style
+
+These exposition requirements apply to the tex/pdf notebook. Py notebooks
+remain free-form learning and drafting spaces, while maintaining mathematical
+honesty and distinguishing conjectures, experiments, and proofs.
 
 Use the established topology notes and the exposition of Dexter Chua and
 Munkres as the default prose models for every subject, as well as retaining
