@@ -44,8 +44,10 @@ formatting, and repository conventions.
 
 ## Interactive notebooks
 
-Study notebooks live alongside each subject's chapters. The current analysis
-notebook is [Change of variables](analysis/notebooks/01-change-of-variables.ipynb).
+Study notebooks live alongside each subject's chapters. Analysis notebooks:
+
+- [Earlier sections: integration and partitions of unity](analysis/notebooks/01-change-of-variables.ipynb)
+- [§17: The Change of Variables Theorem](analysis/notebooks/02-section-17-change-of-variables.ipynb)
 Open the notes, PDF preview, and notebook together in VS Code, or run:
 
 ```sh
