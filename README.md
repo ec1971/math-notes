@@ -8,6 +8,7 @@ not a record of completed study.
 
 - [Topology](topology/main.tex)
 - [Analysis](analysis/main.tex)
+- [Measure theory](measure-theory/main.tex) — following Terence Tao
 - [Probability](probability/main.tex)
 - [Number theory](number-theory/main.tex)
 - [Putnam and Beyond](putnam/main.tex) — paused
@@ -21,6 +22,7 @@ Install a TeX distribution with `pdflatex` and `latexmk`, such as
 
 ```sh
 make analysis                # build one subject; use any subject directory name
+make measure-theory          # build the measure theory notebook
 make deep-learning-toronto   # build the Toronto course notes
 make                        # build all subjects
 make pdfs                   # collect links to existing PDFs without rebuilding
@@ -48,6 +50,11 @@ Study notebooks live alongside each subject's chapters. Analysis notebooks:
 
 - [Earlier sections: integration and partitions of unity](analysis/notebooks/01-change-of-variables.ipynb)
 - [§17: The Change of Variables Theorem](analysis/notebooks/02-section-17-change-of-variables.ipynb)
+
+Measure theory notebooks:
+
+- [Tao §1.1: Prologue — The problem of measure](measure-theory/notebooks/01-problem-of-measure.ipynb)
+
 Open the notes, PDF preview, and notebook together in VS Code, or run:
 
 ```sh
