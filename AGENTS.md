@@ -54,7 +54,11 @@ Use explicit names to avoid ambiguity:
   reading version. These are two forms of the same lasting notes.
 
 Use the active py notebook during walkthroughs, not only after chat is finished
-or when code is needed. It may contain free-form explanations, questions,
+or when code is needed. Proactively add a py visualization whenever it helps
+understanding; do not wait for the learner to ask again. For coordinate changes,
+show both domains and corresponding points, curves, or cells, with excluded
+boundaries and singularities explicit. Keep the experiment focused on the
+current idea. It may contain free-form explanations, questions,
 rough derivations, learner attempts, failed approaches, examples, diagrams,
 code, sliders, and observations. Markdown-only exploration is welcome; do not
 force every idea into a Python experiment. Capture useful reasoning as it
@@ -195,7 +199,11 @@ is a concrete reference for the intended style.
 - Preserve the details needed to reconstruct a proof, including motivations,
   intermediate calculations, the role of hypotheses, and useful intuitions.
   Compactness means removing redundant phrasing, not compressing away the
-  mathematical mechanism. A natural conversational sentence or question is
+  mathematical mechanism. When revising learner-added motivation, integrate
+  it into the proof's main argument, combine duplicate explanations, and
+  compress routine calculations while preserving the information. Explain
+  why a construction is chosen as well as why it works; avoid annotating
+  every algebraic step. A natural conversational sentence or question is
   welcome when it serves the argument; do not impose a uniformly formal tone.
 - Treat handwritten notes, screenshots, drafts, and discussion as sources of
   mathematical content, not as prose templates. Retain their specific insights,
