@@ -53,7 +53,8 @@ Study notebooks live alongside each subject's chapters. Analysis notebooks:
 
 Measure theory notebooks:
 
-- [Tao §1.1: Prologue — The problem of measure](measure-theory/notebooks/01-problem-of-measure.ipynb)
+- [Elementary measure: prologue and walkthrough](measure-theory/notebooks/01-problem-of-measure.ipynb)
+- [Jordan measure: outline and walkthrough](measure-theory/notebooks/02-jordan-measure.ipynb)
 
 Open the notes, PDF preview, and notebook together in VS Code, or run:
 
