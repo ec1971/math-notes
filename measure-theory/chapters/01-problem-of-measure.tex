@@ -298,48 +298,85 @@ The same argument covers degenerate intervals, which are either empty
 or singletons.
 
 \begin{eg}
-The approximation is not generally exact for a fixed $N$. Take
-$I=[\frac15,\frac45)$, whose length is $\frac35$. For $N=4$,
-the lattice points in $I$ are $\frac14,\frac12,\frac34$, giving
-$q_4(I)=3/4$, rather than $3/5$. For $N=8$, there are five
-lattice points in $I$, giving $q_8(I)=5/8$.
-The discrepancy comes from the endpoints not necessarily agreeing
-with lattice points.
-\end{eg}
+For the unit interval, the effect of normalisation is particularly
+visible. The grid points in $[0,1]$ are $0,1/N,\ldots,N/N$:
+their number $N+1$ grows without bound, but
+\[
+q_N([0,1])=\frac{N+1}{N}=1+\frac1N\longrightarrow1.
+\]
+Excluding both endpoints leaves $N-1$ points, so
+$q_N((0,1))=1-1/N\to1$ as well. The half-open interval $[0,1)$
+has exactly $N$ points and $q_N([0,1))=1$ for every $N$.
+Thus changing endpoint inclusion can change the finite count,
+while leaving the limiting length unchanged.
+
+Attach a tile $[r/N,(r+1)/N)$ to each counted point $r/N$.
+The total tile length is $q_N(I)$. For $[0,1]$, the point at $1$
+contributes an extra tile beyond the interval. For $(0,1)$, the
+first tile is missing. In either case the discrepancy has length
+$1/N$, which shrinks as the grid becomes finer.
 
 \begin{center}
-\begin{tikzpicture}[x=9cm,y=1cm,font=\small]
-  % Interval and its lattice-point approximation for N=4.
-  \draw[->] (-.04,0)--(1.08,0);
-  \foreach \x/\lab in {0/0,.25/{\frac14},.5/{\frac12},.75/{\frac34},1/1} {
-    \draw[black!45] (\x,-.055)--(\x,.055);
-    \node[below] at (\x,-.11) {$\lab$};
+\begin{tikzpicture}[x=4cm,y=1cm,font=\small]
+  \foreach \offset/\closed in {0/1,6/0} {
+    \begin{scope}[xshift=\offset cm]
+      \ifnum\closed=1
+        \node at (.6,.85) {$I=[0,1]$: one extra tile};
+      \else
+        \node at (.6,.85) {$I=(0,1)$: one missing tile};
+      \fi
+      \draw[black!35,dotted] (0,.45)--(0,-2.7);
+      \draw[black!35,dotted] (1,.45)--(1,-2.7);
+      \node[above] at (0,.45) {$0$};
+      \node[above] at (1,.45) {$1$};
+      \foreach \N/\yy in {4/0,8/-1.1,16/-2.2} {
+        \node[left,font=\scriptsize] at (-.04,\yy+.11) {$N=\N$};
+        \ifnum\closed=1
+          \pgfmathtruncatemacro{\last}{\N-1}
+          \foreach \r in {0,...,\last} {
+            \filldraw[fill=blue!20,draw=white,line width=.5pt]
+              ({\r/\N},\yy) rectangle ({(\r+1)/\N},\yy+.22);
+            \fill[blue!65!black] ({\r/\N},\yy+.22) circle (1pt);
+          }
+          \filldraw[fill=orange!55,draw=white,line width=.5pt]
+            (1,\yy) rectangle ({1+1/\N},\yy+.22);
+          \fill[orange!80!black] (1,\yy+.22) circle (1pt);
+          \pgfmathtruncatemacro{\counted}{\N+1}
+          \node[below,font=\scriptsize] at (.6,\yy-.1)
+            {$q_{\N}=\counted/\N=1+1/\N$};
+        \else
+          \pgfmathtruncatemacro{\last}{\N-1}
+          \foreach \r in {1,...,\last} {
+            \filldraw[fill=blue!20,draw=white,line width=.5pt]
+              ({\r/\N},\yy) rectangle ({(\r+1)/\N},\yy+.22);
+            \fill[blue!65!black] ({\r/\N},\yy+.22) circle (1pt);
+          }
+          \filldraw[fill=orange!8,draw=orange!80!black,dashed]
+            (0,\yy) rectangle ({1/\N},\yy+.22);
+          \foreach \xx in {0,1} {
+            \draw[blue!65!black,fill=white] (\xx,\yy+.22) circle (1.5pt);
+          }
+          \node[below,font=\scriptsize] at (.6,\yy-.1)
+            {$q_{\N}=\last/\N=1-1/\N$};
+        \fi
+      }
+    \end{scope}
   }
-  \draw[very thick,blue!70!black] (.2,.6)--(.8,.6);
-  \fill[blue!70!black] (.2,.6) circle (.025);
-  \draw[blue!70!black,fill=white,line width=.9pt] (.8,.6) circle (.025);
-  \node[left,blue!70!black] at (.2,.6) {$I$};
-  \foreach \x in {.25,.5,.75} {
-    \fill[orange!85!black] (\x,0) circle (.022);
-    \fill[orange!30] (\x,-.85) rectangle ++(.25,.27);
-    \draw[orange!85!black] (\x,-.85) rectangle ++(.25,.27);
-  }
-  \node[left] at (.23,-.72) {\scriptsize tiles};
-  \draw[<->] (.5,.95)--(.75,.95) node[midway,above] {$1/N=1/4$};
 \end{tikzpicture}
 
-\small For $N=4$, three lattice points lie in $I=[1/5,4/5)$.
-Each contributes a tile of length $1/4$, so the total tile length
-is $3/4$. The tiles omit a short piece at the left and extend
-beyond $I$ at the right.
+\small Dots mark counted points; hollow circles mark excluded endpoints.
+Blue tiles are counted, as is the orange extra tile on the left.
+The dashed pale tile on the right marks the missing tile and is not
+counted. The dotted lines locate the actual interval endpoints.
 \end{center}
 
-In general, attach the tile $[r/N,(r+1)/N)$ to each counted point
-$r/N$. The total tile length is $q_N(I)$. Only the tiles near
-the two endpoints can cause a discrepancy, and their widths
-shrink as $N\to\infty$. This illustrates the error estimate above;
-individual lattice points themselves are not being assigned
-positive length.
+The drawings compare different $N$: the number of points increases,
+but each point contributes a smaller weight $1/N$ to the approximation.
+The tiles illustrate this weighting; individual points themselves
+have length zero. For general intervals, the tiles need not align
+with the endpoints, but their discrepancy is still confined to the
+ends, as quantified by the estimate above.
+\end{eg}
 
 \todo{Continue part (ii) by passing to Cartesian products and using
 finite additivity of lattice-point counts to prove independence of
