@@ -2,8 +2,8 @@
 % Unit disk; grid cells [i/8,(i+1)/8) x [j/8,(j+1)/8).
 % D: closures inside the disk. B: closures meet the disk.
 % A: centers inside the disk. C = B minus D. Lists use integer grid units.
+% Define \jordanStatementFigure locally to label the two conditions themselves.
 \begingroup
-\usetikzlibrary{patterns}
 \definecolor{jordanblue}{HTML}{BAD8EC}
 \definecolor{jordangold}{HTML}{FFE4B8}
 \definecolor{jordanmissed}{HTML}{D86170}
@@ -21,11 +21,19 @@
       (\i,\j) rectangle ++(1,1);
   }
   \draw[black,thick] (0,0) circle (8);
-  \node[align=center] at (0,11)
-    {$D\subseteq E\subseteq B$\\[-1pt]
-     \scriptsize $D=A\setminus C,\quad B=A\cup C$};
-  \node[font=\scriptsize] at (0,-10.5)
-    {$C$: 68 cells, $m(C)=68/64=1.0625$};
+  \ifdefined\jordanStatementFigure
+    \node[align=center] at (0,11)
+      {(ii) $A\subseteq E\subseteq B$\\[-1pt]
+       \scriptsize elementary bounds with small gap};
+    \node[font=\scriptsize] at (0,-10.5)
+      {$m(B\setminus A)=68/64$};
+  \else
+    \node[align=center] at (0,11)
+      {$D\subseteq E\subseteq B$\\[-1pt]
+       \scriptsize $D=A\setminus C,\quad B=A\cup C$};
+    \node[font=\scriptsize] at (0,-10.5)
+      {$C$: 68 cells, $m(C)=68/64=1.0625$};
+  \fi
   \begin{scope}[xshift=6.3cm]
     \foreach \i/\j in \jordanShellCells {
       \fill[black!2] (\i,\j) rectangle ++(1,1);
@@ -44,11 +52,19 @@
       }
     \end{scope}
     \draw[black,thick] (0,0) circle (8);
-    \node[align=center] at (0,11)
-      {$E\triangle A\subseteq C$\\[-1pt]
-       \scriptsize red: missed; orange: excess};
-    \node[font=\scriptsize] at (0,-10.5)
-      {$m^{*,(J)}(E\triangle A)\leq m(C)$};
+    \ifdefined\jordanStatementFigure
+      \node[align=center] at (0,11)
+        {(iii) $E\triangle A$\\[-1pt]
+         \scriptsize elementary approximation with small error};
+      \node[font=\scriptsize] at (0,-10.5)
+        {$m^{*,(J)}(E\triangle A)\leq68/64$};
+    \else
+      \node[align=center] at (0,11)
+        {$E\triangle A\subseteq C$\\[-1pt]
+         \scriptsize red: missed; orange: excess};
+      \node[font=\scriptsize] at (0,-10.5)
+        {$m^{*,(J)}(E\triangle A)\leq m(C)$};
+    \fi
   \end{scope}
 \end{tikzpicture}
 \endgroup
