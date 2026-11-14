@@ -298,31 +298,48 @@ The same argument covers degenerate intervals, which are either empty
 or singletons.
 
 \begin{eg}
-For $I=[0,1)$, the lattice points are
-$0,1/N,\ldots,(N-1)/N$, so $q_N(I)=1$ for every $N$.
-Including $1$ adds one point, while excluding $0$ removes one:
-$q_N([0,1])=1+1/N$ and $q_N((0,1))=1-1/N$.
-All three quantities converge to $1$.
+The approximation is not generally exact for a fixed $N$. Take
+$I=[\frac15,\frac45)$, whose length is $\frac35$. For $N=4$,
+the lattice points in $I$ are $\frac14,\frac12,\frac34$, giving
+$q_4(I)=3/4$, rather than $3/5$. For $N=8$, there are five
+lattice points in $I$, giving $q_8(I)=5/8$.
+The discrepancy comes from the endpoints not necessarily agreeing
+with lattice points.
 \end{eg}
 
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
-  \draw[->] (-.45,0)--(6.2,0);
-  \draw[very thick,blue!65!black] (0,0)--(5,0);
-  \foreach \x/\lab in {0/0,1.25/{\frac14},2.5/{\frac12},3.75/{\frac34}} {
-    \fill[blue!65!black] (\x,0) circle (2.8pt);
-    \node[below] at (\x,-.13) {$\lab$};
+\begin{tikzpicture}[x=9cm,y=1cm,font=\small]
+  % Interval and its lattice-point approximation for N=4.
+  \draw[->] (-.04,0)--(1.08,0);
+  \foreach \x/\lab in {0/0,.25/{\frac14},.5/{\frac12},.75/{\frac34},1/1} {
+    \draw[black!45] (\x,-.055)--(\x,.055);
+    \node[below] at (\x,-.11) {$\lab$};
   }
-  \draw[blue!65!black,fill=white,line width=.9pt] (5,0) circle (3pt);
-  \node[below] at (5,-.13) {$1$};
-  \draw[<->] (1.25,.45)--(2.5,.45)
-    node[midway,above] {$1/N=1/4$};
-  \node[above] at (2.5,1.05) {$I=[0,1),\quad N=4$};
+  \draw[very thick,blue!70!black] (.2,.6)--(.8,.6);
+  \fill[blue!70!black] (.2,.6) circle (.025);
+  \draw[blue!70!black,fill=white,line width=.9pt] (.8,.6) circle (.025);
+  \node[left,blue!70!black] at (.2,.6) {$I$};
+  \foreach \x in {.25,.5,.75} {
+    \fill[orange!85!black] (\x,0) circle (.022);
+    \fill[orange!30] (\x,-.85) rectangle ++(.25,.27);
+    \draw[orange!85!black] (\x,-.85) rectangle ++(.25,.27);
+  }
+  \node[left] at (.23,-.72) {\scriptsize tiles};
+  \draw[<->] (.5,.95)--(.75,.95) node[midway,above] {$1/N=1/4$};
 \end{tikzpicture}
 
-\small Four lattice points belong to $[0,1)$ when $N=4$.
-The open circle at $1$ indicates that this endpoint is excluded.
+\small For $N=4$, three lattice points lie in $I=[1/5,4/5)$.
+Each contributes a tile of length $1/4$, so the total tile length
+is $3/4$. The tiles omit a short piece at the left and extend
+beyond $I$ at the right.
 \end{center}
+
+In general, attach the tile $[r/N,(r+1)/N)$ to each counted point
+$r/N$. The total tile length is $q_N(I)$. Only the tiles near
+the two endpoints can cause a discrepancy, and their widths
+shrink as $N\to\infty$. This illustrates the error estimate above;
+individual lattice points themselves are not being assigned
+positive length.
 
 \todo{Continue part (ii) by passing to Cartesian products and using
 finite additivity of lattice-point counts to prove independence of
