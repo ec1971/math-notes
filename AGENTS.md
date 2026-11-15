@@ -187,14 +187,14 @@ the shared LaTeX formatting. Dexter's pinned
 [Analysis I source](https://github.com/ec1971/cam-notes/blob/0c1046b9244d84f65df513b14f22d26c51fd78b5/IA_L/analysis_i.tex)
 is a concrete reference for the intended style.
 
-For local examples at different levels of detail, consult the curated
-[writing samples](writing-samples.md). Use **brief**, **standard**, or
-**expanded**, optionally with a sample name such as `tube-lemma`, as shared
-references when discussing exposition. Match the relevant reasoning, not the
-sample's length: vary detail within a proof, keeping difficult mechanisms and
-the justification that a construction establishes the claim explicit. The
-selection is provisional and should evolve with Jingchao Liu's feedback;
-explicit requests about detail take precedence over any sample.
+For examples selected by Jingchao Liu, consult the
+[writing samples](writing-samples.md). The current reference is `vanishing-ae`
+(Theorem 11.3): compact exposition that explicitly identifies the established
+results being appealed to. Add samples as Jingchao Liu supplies them, and
+refine the references and descriptions with his feedback. Match the relevant
+reasoning rather than the sample's length; retain difficult mechanisms and
+the justification that a construction establishes the claim. Explicit requests
+about detail take precedence over any sample.
 
 - Write a connected mathematical narrative: precise statements, direct proofs,
   well-chosen examples, and short explanations of the ideas behind them.
