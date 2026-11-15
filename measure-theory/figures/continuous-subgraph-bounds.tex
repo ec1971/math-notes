@@ -1,0 +1,43 @@
+% !TeX root = ../main.tex
+% Lower and upper closed rectangular bounds for the region under x^2.
+\begingroup
+\definecolor{subgraphfill}{HTML}{C8DFF0}
+\definecolor{subgraphedge}{HTML}{4C82AA}
+\definecolor{subgraphgap}{HTML}{FFE1AD}
+\begin{tikzpicture}[x=9cm,y=4cm,font=\footnotesize]
+  \foreach \k in {0,...,13} {
+    \pgfmathsetmacro{\a}{\k/14}
+    \pgfmathsetmacro{\b}{(\k+1)/14}
+    \pgfmathsetmacro{\lo}{\a*\a}
+    \pgfmathsetmacro{\hi}{\b*\b}
+    \fill[subgraphgap] (\a,0) rectangle (\b,\hi);
+    \filldraw[fill=subgraphfill,draw=subgraphedge,line width=.35pt]
+      (\a,0) rectangle (\b,\lo);
+    \ifnum\k=7
+      \filldraw[fill=orange!40,draw=orange!80!black,line width=.7pt]
+        (\a,\lo) rectangle (\b,\hi);
+    \else
+      \draw[orange!65!black,line width=.4pt]
+        (\a,\lo)--(\a,\hi)--(\b,\hi)--(\b,\lo);
+    \fi
+  }
+  \draw[black,thick] plot[domain=0:1,samples=100] (\x,{\x*\x});
+  \draw[->,black!70] (-.025,0)--(1.055,0) node[right] {$x$};
+  \draw[->,black!70] (0,-.025)--(0,1.085) node[above] {$t$};
+  \foreach \x/\lab in {0/0,.2/{0.2},.4/{0.4},.6/{0.6},.8/{0.8},1/1} {
+    \draw[black!60] (\x,-.015)--(\x,.015);
+    \node[below] at (\x,-.025) {$\lab$};
+  }
+  \foreach \y/\lab in {.2/{0.2},.4/{0.4},.6/{0.6},.8/{0.8},1/1} {
+    \draw[black!60] (-.007,\y)--(.007,\y);
+    \node[left] at (-.012,\y) {$\lab$};
+  }
+  \node[anchor=west,text=orange!80!black] at (.07,.84)
+    {gap $B\setminus A\subseteq C$};
+  \draw[->,orange!80!black] (.27,.79)--({7.5/14},{((7/14)^2+(8/14)^2)/2});
+  \node[text=subgraphedge] at (.57,.12) {$A$};
+  \draw[<-,black!65] (.89,{(13/14)^2})--(.77,1)
+    node[left] {$B$};
+  \node[anchor=west] at (.76,.13) {$f(x)=x^2$};
+\end{tikzpicture}
+\endgroup
