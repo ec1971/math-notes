@@ -1,0 +1,36 @@
+% !TeX root = ../main.tex
+% Closed rectangular cover of the graph of x^2, with fourteen base intervals.
+\begingroup
+\definecolor{graphcoverfill}{HTML}{C8DFF0}
+\definecolor{graphcoveredge}{HTML}{4C82AA}
+\begin{tikzpicture}[x=9cm,y=4cm,font=\footnotesize]
+  \foreach \k in {0,...,13} {
+    \pgfmathsetmacro{\a}{\k/14}
+    \pgfmathsetmacro{\b}{(\k+1)/14}
+    \pgfmathsetmacro{\lo}{\a*\a}
+    \pgfmathsetmacro{\hi}{\b*\b}
+    \ifnum\k=7
+      \filldraw[fill=orange!35,draw=orange!80!black,line width=.7pt]
+        (\a,\lo) rectangle (\b,\hi);
+    \else
+      \filldraw[fill=graphcoverfill,draw=graphcoveredge,line width=.5pt]
+        (\a,\lo) rectangle (\b,\hi);
+    \fi
+  }
+  \draw[black,thick] plot[domain=0:1,samples=100] (\x,{\x*\x});
+  \draw[->,black!70] (-.025,0)--(1.055,0) node[right] {$x$};
+  \draw[->,black!70] (0,-.025)--(0,1.085) node[above] {$t$};
+  \foreach \x/\lab in {0/0,.2/{0.2},.4/{0.4},.6/{0.6},.8/{0.8},1/1} {
+    \draw[black!60] (\x,-.015)--(\x,.015);
+    \node[below] at (\x,-.025) {$\lab$};
+  }
+  \foreach \y/\lab in {.2/{0.2},.4/{0.4},.6/{0.6},.8/{0.8},1/1} {
+    \draw[black!60] (-.007,\y)--(.007,\y);
+    \node[left] at (-.012,\y) {$\lab$};
+  }
+  \node[anchor=west,text=orange!80!black] at (.07,.84)
+    {$Q_i\times[m_i,M_i]$};
+  \draw[->,orange!80!black] (.27,.79)--({7.5/14},{((7/14)^2+(8/14)^2)/2});
+  \node[anchor=west] at (.76,.13) {$f(x)=x^2$};
+\end{tikzpicture}
+\endgroup
