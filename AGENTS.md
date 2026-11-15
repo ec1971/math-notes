@@ -190,7 +190,7 @@ is a concrete reference for the intended style.
 For concrete exposition references, consult the
 [writing samples](writing-samples.md). Jingchao Liu's chosen reference is `vanishing-ae`
 (Theorem 11.3): compact exposition that explicitly identifies the established
-results being appealed to. The guide also links selected Dexter Chua examples:
+results being appealed to. The guide reproduces this sample and includes adapted Dexter Chua examples:
 `dexter-monotone`, `dexter-absolute-convergence`, and `dexter-mean-value`.
 Add samples as Jingchao Liu supplies or requests them, and refine the
 references and descriptions with his feedback. Match the relevant
