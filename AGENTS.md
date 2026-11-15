@@ -187,6 +187,15 @@ the shared LaTeX formatting. Dexter's pinned
 [Analysis I source](https://github.com/ec1971/cam-notes/blob/0c1046b9244d84f65df513b14f22d26c51fd78b5/IA_L/analysis_i.tex)
 is a concrete reference for the intended style.
 
+For local examples at different levels of detail, consult the curated
+[writing samples](writing-samples.md). Use **brief**, **standard**, or
+**expanded**, optionally with a sample name such as `tube-lemma`, as shared
+references when discussing exposition. Match the relevant reasoning, not the
+sample's length: vary detail within a proof, keeping difficult mechanisms and
+the justification that a construction establishes the claim explicit. The
+selection is provisional and should evolve with Jingchao Liu's feedback;
+explicit requests about detail take precedence over any sample.
+
 - Write a connected mathematical narrative: precise statements, direct proofs,
   well-chosen examples, and short explanations of the ideas behind them.
   Lead reductions and arguments with their purpose or conclusion, then give
