@@ -187,11 +187,13 @@ the shared LaTeX formatting. Dexter's pinned
 [Analysis I source](https://github.com/ec1971/cam-notes/blob/0c1046b9244d84f65df513b14f22d26c51fd78b5/IA_L/analysis_i.tex)
 is a concrete reference for the intended style.
 
-For examples selected by Jingchao Liu, consult the
-[writing samples](writing-samples.md). The current reference is `vanishing-ae`
+For concrete exposition references, consult the
+[writing samples](writing-samples.md). Jingchao Liu's chosen reference is `vanishing-ae`
 (Theorem 11.3): compact exposition that explicitly identifies the established
-results being appealed to. Add samples as Jingchao Liu supplies them, and
-refine the references and descriptions with his feedback. Match the relevant
+results being appealed to. The guide also links selected Dexter Chua examples:
+`dexter-monotone`, `dexter-absolute-convergence`, and `dexter-mean-value`.
+Add samples as Jingchao Liu supplies or requests them, and refine the
+references and descriptions with his feedback. Match the relevant
 reasoning rather than the sample's length; retain difficult mechanisms and
 the justification that a construction establishes the claim. Explicit requests
 about detail take precedence over any sample.
