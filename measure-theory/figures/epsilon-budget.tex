@@ -1,0 +1,61 @@
+% !TeX root = ../main.tex
+% Volume budgets, with epsilon left symbolic and N=5 highlighted.
+\begingroup
+\definecolor{budgetblue}{HTML}{3976A0}
+\definecolor{budgetgold}{HTML}{CB842C}
+\begin{tikzpicture}[x=.8cm,y=2.8cm,font=\footnotesize]
+  \node[anchor=west] at (0,1.95) {Divide the total budget $\varepsilon$};
+  \foreach \n in {1,...,5} {
+    \pgfmathsetmacro{\leftedge}{12*(1-pow(2,1-\n))}
+    \pgfmathsetmacro{\rightedge}{12*(1-pow(2,-\n))}
+    \pgfmathtruncatemacro{\shade}{100-14*(\n-1)}
+    \filldraw[fill=budgetblue!\shade,draw=white,line width=.5pt]
+      (\leftedge,1.5) rectangle (\rightedge,1.67);
+    \ifnum\n<5
+      \pgfmathtruncatemacro{\denom}{pow(2,\n)}
+      \ifnum\n<3
+        \node[text=white] at ({(\leftedge+\rightedge)/2},1.585)
+          {$\varepsilon/\denom$};
+      \else
+        \node[font=\scriptsize] at ({(\leftedge+\rightedge)/2},1.585)
+          {$\varepsilon/\denom$};
+      \fi
+    \fi
+  }
+  \fill[budgetgold!20] (11.625,1.5) rectangle (12,1.67);
+  \fill[pattern=north east lines,pattern color=budgetgold!75]
+    (11.625,1.5) rectangle (12,1.67);
+  \draw[budgetgold!80] (11.625,1.5) rectangle (12,1.67);
+  \node[below] at (0,1.49) {$0$};
+  \node[below] at (12,1.49) {$\varepsilon$};
+  \node[anchor=east,text=budgetgold!85!black] at (11,1.91)
+    {tail for $n>5$: $\varepsilon/32$};
+  \draw[->,budgetgold!85!black] (10.9,1.86)--(11.8125,1.68);
+
+  \foreach \y in {.5,1} {
+    \draw[black!12] (0,\y)--(12.3,\y);
+  }
+  \draw[black!55,dashed] (0,1)--(12.3,1)
+    node[right] {$\varepsilon$};
+  \draw[->,black!65] (0,0)--(12.5,0) node[right] {$N$};
+  \draw[->,black!65] (0,0)--(0,1.15);
+  \node[left] at (0,0) {$0$};
+  \node[left] at (0,.5) {$\varepsilon/2$};
+  \foreach \n in {2,4,6,8,10,12} {
+    \draw[black!55] (\n,0)--(\n,-.025);
+    \node[below] at (\n,-.025) {$\n$};
+  }
+  \draw[budgetblue,thick] plot[domain=1:12,samples=12]
+    (\x,{1-pow(2,-\x)});
+  \foreach \n in {1,...,12} {
+    \fill[budgetblue] (\n,{1-pow(2,-\n)}) circle (1.4pt);
+  }
+  \fill[budgetgold] (5,{1-pow(2,-5)}) circle (2.5pt);
+  \draw[budgetgold,thick] (5,{1-pow(2,-5)})--(5,1);
+  \node[anchor=west,text=budgetblue!85!black] at (7,.26)
+    {$S_N=\displaystyle\sum_{n=1}^N\frac{\varepsilon}{2^n}$};
+  \node[anchor=west] at (6.4,.59)
+    {$\varepsilon-S_N=\varepsilon/2^N$};
+  \draw[->,budgetgold!85!black] (7.15,.69)--(5,.984375);
+\end{tikzpicture}
+\endgroup
