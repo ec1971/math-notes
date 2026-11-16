@@ -1,0 +1,144 @@
+% !TeX root = ../main.tex
+
+\section{Endomorphisms}
+
+\begin{defi}
+  Let $V$ be a finite-dimensional vector space over $\F$. An
+  \emph{endomorphism} of $V$ is a linear map $\alpha:V\to V$.
+  The endomorphisms form an $\F$-vector space $\End(V)$; write $I$ for
+  the identity map on $V$.
+\end{defi}
+
+For a general linear map $T:V\to W$, bases of the domain and codomain
+can be chosen independently. Suitable choices put its matrix into the form
+\[
+  \begin{pmatrix}I_r&0\\0&0\end{pmatrix},
+  \qquad r=\rank T.
+\]
+Thus, for fixed dimensions, rank classifies matrices under independent
+changes of the two bases.
+
+An endomorphism has additional structure: its input and output belong to
+the same space, so we can compare $v$ with $\alpha(v)$ and apply $\alpha$
+repeatedly. We use one basis for both input and output to express these
+relationships in a common coordinate system. This is a convention for
+representing an endomorphism, not a condition in its definition.
+
+\begin{eg}
+  Let $\alpha:\R^2\to\R^2$ be given by $\alpha(v)=2v$.
+  In any shared basis $G=(g_1,g_2)$, we have $\alpha(g_i)=2g_i$, so
+  its matrix is $2I$.
+
+  If instead the input basis is $E=(e_1,e_2)$ and the output basis is
+  $F=(2e_1,2e_2)$, its matrix is $I$. This says
+  $[\alpha(v)]_F=[v]_E$, which does not imply $\alpha(v)=v$:
+  the two coordinate columns are interpreted in different bases.
+  Independent choices can therefore hide the distinction between
+  the identity map and the doubling map, both of which have rank $2$.
+\end{eg}
+
+\begin{lemma}[Change of basis]
+  Let $E=(e_1,\ldots,e_n)$ and $F=(f_1,\ldots,f_n)$ be bases of $V$,
+  and let $A$ and $B$ represent $\alpha\in\End(V)$ using $E$ and $F$,
+  respectively, for both input and output. Define $P$ by
+  \[
+    f_i=P_{ji}e_j.
+  \]
+  Then $P$ is invertible and $B=P^{-1}AP$.
+\end{lemma}
+
+\begin{proof}
+  The columns of $P$ are the coordinates of a basis, so $P$ is invertible
+  and $[v]_E=P[v]_F$. To compute the output in $F$-coordinates, convert
+  the input to $E$-coordinates, apply $A$, and convert back:
+  \[
+    [\alpha(v)]_F
+    =P^{-1}[\alpha(v)]_E
+    =P^{-1}A[v]_E
+    =P^{-1}AP[v]_F.
+  \]
+  Hence $B=P^{-1}AP$. Each representation uses a shared basis;
+  the calculation compares the representation in $E$ with that in $F$.
+\end{proof}
+
+\begin{defi}[Similar matrices]
+  Matrices $A,B\in\Mat_n(\F)$ are \emph{similar}, or \emph{conjugate},
+  if $B=P^{-1}AP$ for some invertible $P$.
+\end{defi}
+
+Thus similar matrices represent the same endomorphism in different
+shared bases. For comparison, independent changes of input and output
+bases give $Q^{-1}AP$, with $P$ and $Q$ chosen independently.
+
+The group $\GL_n(\F)$ acts on $\Mat_n(\F)$ by conjugation:
+\[
+  P\cdot A=PAP^{-1}.
+\]
+This order gives a left action, since $I\cdot A=A$ and
+\[
+  P\cdot(Q\cdot A)
+  =P(QAQ^{-1})P^{-1}
+  =(PQ)A(PQ)^{-1}
+  =(PQ)\cdot A.
+\]
+The expression $P^{-1}AP$ instead defines a right action:
+if $A\cdot P=P^{-1}AP$, then
+\[
+  (A\cdot P)\cdot Q
+  =Q^{-1}P^{-1}APQ
+  =(PQ)^{-1}A(PQ)
+  =A\cdot(PQ).
+\]
+Both actions have the same orbits, since inversion permutes
+$\GL_n(\F)$. These orbits are precisely the similarity classes, so
+similarity is an equivalence relation. Classifying endomorphisms up to
+change of basis amounts to finding a convenient representative of each
+class.
+
+\subsection{Invariants}
+
+An \emph{invariant} is a quantity unchanged by a change of the shared
+basis, hence constant on similarity classes. We begin with trace and
+determinant.
+
+\begin{defi}[Trace]
+  The \emph{trace} of $A\in\Mat_n(\F)$ is
+  \[
+    \tr A=A_{ii}.
+  \]
+\end{defi}
+
+\begin{lemma}
+  \leavevmode
+  \begin{enumerate}
+    \item If $A\in\Mat_{m,n}(\F)$ and $B\in\Mat_{n,m}(\F)$, then
+      $\tr(AB)=\tr(BA)$.
+    \item Similar matrices have the same trace.
+    \item Similar matrices have the same determinant.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \leavevmode
+  \begin{enumerate}
+    \item Expanding the diagonal entries gives
+      \[
+        \tr(AB)=(AB)_{ii}=A_{ij}B_{ji}
+        =B_{ji}A_{ij}=(BA)_{jj}=\tr(BA).
+      \]
+      Here $i$ ranges from $1$ to $m$ and $j$ from $1$ to $n$;
+      the equality uses commutativity in $\F$ and reordering finite sums.
+      The matrices $AB$ and $BA$ need not have the same size.
+    \item If $B=P^{-1}AP$, part (i), applied to $P^{-1}$ and $AP$, gives
+      \[
+        \tr B=\tr\bigl(P^{-1}(AP)\bigr)
+        =\tr\bigl((AP)P^{-1}\bigr)=\tr A.
+      \]
+    \item By multiplicativity of the determinant,
+      \[
+        \det B=\det(P^{-1})\det A\det P
+        =(\det P)^{-1}\det A\det P=\det A.
+      \]
+      Invertibility of $P$ ensures $\det P\ne0$.\qedhere
+  \end{enumerate}
+\end{proof}

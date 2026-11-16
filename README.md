@@ -8,6 +8,7 @@ not a record of completed study.
 
 - [Topology](topology/main.tex)
 - [Analysis](analysis/main.tex)
+- [Linear algebra](linear-algebra/main.tex) — following Dexter Chua, beginning with endomorphisms
 - [Measure theory](measure-theory/main.tex) — following Terence Tao
 - [Probability](probability/main.tex)
 - [Number theory](number-theory/main.tex)
@@ -45,6 +46,10 @@ See [AGENTS.md](AGENTS.md) for the study workflow, mathematical exposition,
 formatting, and repository conventions.
 
 ## Interactive notebooks
+
+Linear algebra:
+
+- [Endomorphisms and invariants](linear-algebra/notebooks/01-endomorphisms.ipynb)
 
 Study notebooks live alongside each subject's chapters. Analysis notebooks:
 
