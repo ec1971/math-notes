@@ -1,0 +1,154 @@
+% !TeX root = ../main.tex
+
+\section{Three eigenvalues: a worked example}
+\label{la:app:three-eigenvalues}
+
+The heart of the direct-sum proof is that each component can be recovered
+from the total vector. We illustrate this by constructing every factor
+and every map $\beta_j$ for
+\[
+  \alpha:\R^3\to\R^3,\qquad \alpha(a,b,c)=(2a,3b,5c).
+\]
+Write $\lambda_1=2$, $\lambda_2=3$, $\lambda_3=5$, and
+\[
+  \begin{aligned}
+    E_1=E_\alpha(2)&=\{(a,0,0):a\in\R\},\\
+    E_2=E_\alpha(3)&=\{(0,b,0):b\in\R\},\\
+    E_3=E_\alpha(5)&=\{(0,0,c):c\in\R\}.
+  \end{aligned}
+\]
+Here the eigenspaces happen to span all of $\R^3$. The general lemma
+only asserts uniqueness of decomposition within their sum.
+
+\subsection{Constructing the factors and their compositions}
+
+First form the three maps $D_r=\alpha-\lambda_r\iota$, each from
+$\R^3$ to itself. Their actions are
+\[
+  \begin{aligned}
+    D_1(a,b,c)&=(2a,3b,5c)-2(a,b,c)=(0,b,3c),\\
+    D_2(a,b,c)&=(2a,3b,5c)-3(a,b,c)=(-a,0,2c),\\
+    D_3(a,b,c)&=(2a,3b,5c)-5(a,b,c)=(-3a,-2b,0).
+  \end{aligned}
+\]
+Thus $D_1$ kills $E_1$, $D_2$ kills $E_2$, and $D_3$ kills $E_3$.
+Each factor scales the other two eigenspaces by nonzero scalars. For
+example, $D_2(0,b,0)=0$, but $D_2$ is not the zero map on $\R^3$.
+
+To retain the first component, omit $D_1$ and compose the other factors:
+\[
+  \beta_1=D_2\circ D_3=(\alpha-3\iota)(\alpha-5\iota).
+\]
+Applying the rightmost factor first gives
+\[
+  (a,b,c)\xrightarrow{D_3}(-3a,-2b,0)
+  \xrightarrow{D_2}(3a,0,0),
+\]
+so $\beta_1(a,b,c)=(3a,0,0)$.
+
+To retain the second component, omit $D_2$:
+\[
+  \beta_2=D_1\circ D_3=(\alpha-2\iota)(\alpha-5\iota).
+\]
+Now
+\[
+  (a,b,c)\xrightarrow{D_3}(-3a,-2b,0)
+  \xrightarrow{D_1}(0,-2b,0),
+\]
+so $\beta_2(a,b,c)=(0,-2b,0)$.
+
+To retain the third component, omit $D_3$:
+\[
+  \beta_3=D_1\circ D_2=(\alpha-2\iota)(\alpha-3\iota).
+\]
+Here
+\[
+  (a,b,c)\xrightarrow{D_2}(-a,0,2c)
+  \xrightarrow{D_1}(0,0,6c),
+\]
+so $\beta_3(a,b,c)=(0,0,6c)$.
+
+The family $(\beta_1,\beta_2,\beta_3)$ consists of three different linear
+maps $\R^3\to\R^3$. The subscript selects which component to retain;
+the vector in $\beta_j(v)$ is the input. Their restrictions are
+\[
+  \begin{array}{c|ccc}
+    &x_1\in E_1&x_2\in E_2&x_3\in E_3\\\hline
+    \beta_1&3x_1&0&0\\
+    \beta_2&0&-2x_2&0\\
+    \beta_3&0&0&6x_3
+  \end{array}
+\]
+The surviving scalar is the product of the differences between the
+retained eigenvalue and the other two:
+\[
+  \begin{aligned}
+    c_1&=(2-3)(2-5)=3,\\
+    c_2&=(3-2)(3-5)=-2,\\
+    c_3&=(5-2)(5-3)=6.
+  \end{aligned}
+\]
+None is zero because the eigenvalues are distinct.
+
+\subsection{Recovering a vector's components}
+
+Take
+\[
+  v=(1,2,3)
+  =\underbrace{(1,0,0)}_{x_1}
+  +\underbrace{(0,2,0)}_{x_2}
+  +\underbrace{(0,0,3)}_{x_3}.
+\]
+Each map acts on the same original vector $v$:
+\[
+  \begin{aligned}
+    \beta_1(v)&=(3,0,0)=3x_1,\\
+    \beta_2(v)&=(0,-4,0)=-2x_2,\\
+    \beta_3(v)&=(0,0,18)=6x_3.
+  \end{aligned}
+\]
+Dividing by the respective nonzero scalars recovers all three components:
+\[
+  \begin{aligned}
+    x_1&=\tfrac13\beta_1(v)=(1,0,0),\\
+    x_2&=-\tfrac12\beta_2(v)=(0,2,0),\\
+    x_3&=\tfrac16\beta_3(v)=(0,0,3).
+  \end{aligned}
+\]
+Thus the total $v$ determines each component. We apply the three maps
+separately to $v$, not successively to one another's outputs.
+
+\subsection{Why recovery proves uniqueness}
+
+Suppose two decompositions have the same total:
+\[
+  x_1+x_2+x_3=y_1+y_2+y_3,
+  \qquad x_i,y_i\in E_i.
+\]
+Apply $\beta_1$ to both sides. Linearity and its action on the three
+eigenspaces give
+\[
+  3x_1+0+0=3y_1+0+0,
+\]
+so multiplication by $1/3$ yields $x_1=y_1$.
+Applying $\beta_2$ to the original equality gives
+\[
+  0-2x_2+0=0-2y_2+0,
+\]
+so multiplication by $-1/2$ yields $x_2=y_2$.
+Finally, applying $\beta_3$ gives
+\[
+  0+0+6x_3=0+0+6y_3,
+\]
+so multiplication by $1/6$ yields $x_3=y_3$.
+Every component agrees, proving uniqueness.
+
+In the general proof, fixing an arbitrary $j$ packages these separate
+calculations into
+\[
+  \beta_j=\prod_{r\ne j}(\alpha-\lambda_r\iota),\qquad
+  \beta_j\left(\sum_{i=1}^k x_i\right)=c_jx_j,
+\]
+where $j$ selects the component to retain, $r$ runs through the factors,
+and $i$ runs through the components of the sum. Repeating the argument
+for each $j$ recovers every component.
