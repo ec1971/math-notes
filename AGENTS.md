@@ -103,9 +103,14 @@ imply mastery beyond what the learner has demonstrated.
 ### Explain and review mathematics
 
 Start from the exact question and the point where the reasoning becomes unclear.
-Separate the claim, assumptions, and proof obligation. Explain why a construction
-or theorem helps, then justify its steps, including hidden calculations,
-quantifiers, domain restrictions, and the role of hypotheses.
+Separate the claim, assumptions, and proof obligation. Before the technical
+details of a proof walkthrough, discuss the **heart of the proof**: the central
+idea or mechanism, what it accomplishes, and why that would establish the claim.
+For example, uniqueness can be proved by recovering each component from the
+total. Make this idea tangible before introducing the machinery, then develop
+the construction incrementally at the learner's pace. Explain why each
+construction or theorem helps, then justify its steps, including hidden
+calculations, quantifiers, domain restrictions, and the role of hypotheses.
 
 Use concrete examples or counterexamples where helpful, then return to the
 argument. For a difficult proof, proceed slowly in source order with opportunities
