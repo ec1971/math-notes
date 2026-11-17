@@ -260,3 +260,89 @@ zero.
 
 Thus the characteristic polynomial of an endomorphism is independent of
 the shared basis used to represent it.
+
+\subsection{Direct sums of eigenspaces}
+
+\begin{lemma}
+  Let $\alpha\in\End(V)$ and let $\lambda_1,\ldots,\lambda_k$ be distinct
+  eigenvalues of $\alpha$. Then the sum of their eigenspaces is direct:
+  \[
+    E_\alpha(\lambda_1)+\cdots+E_\alpha(\lambda_k)
+    =\bigoplus_{i=1}^k E_\alpha(\lambda_i).
+  \]
+  This sum need not be all of $V$.
+\end{lemma}
+
+\begin{proof}
+  Every vector in the sum has a decomposition by definition; we need only
+  prove uniqueness. Suppose
+  \[
+    \sum_{i=1}^k x_i=\sum_{i=1}^k y_i,
+    \qquad x_i,y_i\in E_\alpha(\lambda_i).
+  \]
+  We will recover each component from the total by constructing a linear
+  map that kills all the other components.
+
+  Fix $j\in\{1,\ldots,k\}$, the component we want to keep. For each
+  $r\ne j$, consider the factor $\alpha-\lambda_r\iota$. On a vector
+  $u\in E_\alpha(\lambda_i)$ it acts as
+  \[
+    (\alpha-\lambda_r\iota)(u)
+    =\lambda_i u-\lambda_r u
+    =(\lambda_i-\lambda_r)u.
+  \]
+  Thus it kills $E_\alpha(\lambda_r)$ and scales every other eigenspace
+  by a nonzero scalar. In particular, it preserves each eigenspace, so
+  each successive factor again acts by scalar multiplication.
+
+  To kill every eigenspace except $E_\alpha(\lambda_j)$, compose all
+  these factors, omitting $\alpha-\lambda_j\iota$, which would kill the
+  component we want to keep. Define
+  \[
+    \beta_j:V\to V,\qquad
+    \beta_j=\prod_{\substack{1\le r\le k\\r\ne j}}
+      (\alpha-\lambda_r\iota).
+  \]
+  The product means composition, with factors written in increasing
+  order of $r$ and the rightmost applied first. The index $j$ selects one
+  map from the family $\beta_1,\ldots,\beta_k$; it remains fixed while
+  $r$ runs through the factors. For $k=1$, the empty product is $\iota$.
+  Successive application to $u\in E_\alpha(\lambda_i)$ gives
+  \[
+    \beta_j(u)=\left[\prod_{r\ne j}(\lambda_i-\lambda_r)\right]u.
+  \]
+  If $i\ne j$, the product includes $r=i$, so it is zero. If $i=j$,
+  none of the factors is zero, since the eigenvalues are distinct. Write
+  \[
+    c_j=\prod_{r\ne j}(\lambda_j-\lambda_r)\ne0.
+  \]
+
+  By linearity, applying $\beta_j$ to the first decomposition gives
+  \[
+    \begin{aligned}
+      \beta_j\left(\sum_{i=1}^k x_i\right)
+      &=\sum_{i=1}^k\beta_j(x_i)\\
+      &=\sum_{i=1}^k
+        \left[\prod_{r\ne j}(\lambda_i-\lambda_r)\right]x_i\\
+      &=c_jx_j.
+    \end{aligned}
+  \]
+  The same calculation gives
+  \[
+    \beta_j\left(\sum_{i=1}^k y_i\right)=c_jy_j.
+  \]
+  Since the original sums agree, $c_jx_j=c_jy_j$. The nonzero scalar
+  $c_j\in\F$ has an inverse; multiplying by $c_j^{-1}$ gives $x_j=y_j$.
+  The index $j$ was arbitrary, so this holds for every $j$. Hence the
+  decomposition is unique and the sum is direct.
+\end{proof}
+
+The construction gives an explicit recovery formula: if
+$v=\sum_{i=1}^k x_i$ with $x_i\in E_\alpha(\lambda_i)$, then
+\[
+  x_j=c_j^{-1}\beta_j(v).
+\]
+Each component is therefore determined by $v$ and $\alpha$, independently
+of the chosen decomposition. The three-eigenvalue example in the
+\href{../notebooks/01-endomorphisms.ipynb}{py notebook} spells out each
+factor and each map $\beta_j$.
