@@ -5,8 +5,8 @@
 \begin{defi}
   Let $V$ be a finite-dimensional vector space over $\F$. An
   \emph{endomorphism} of $V$ is a linear map $\alpha:V\to V$.
-  The endomorphisms form an $\F$-vector space $\End(V)$; write $I$ for
-  the identity map on $V$.
+  The endomorphisms form an $\F$-vector space $\End(V)$; write $\iota$ for
+  the identity map on $V$ and $I$ for its matrix in any shared basis.
 \end{defi}
 
 For a general linear map $T:V\to W$, bases of the domain and codomain
@@ -145,3 +145,93 @@ determinant.
       \]
   \end{enumerate}
 \end{proof}
+
+\begin{defi}[Trace and determinant of an endomorphism]
+  If $A$ represents $\alpha\in\End(V)$ in a shared basis, define
+  \[
+    \tr\alpha=\tr A,\qquad \det\alpha=\det A.
+  \]
+  The preceding lemma ensures that these quantities are independent of
+  the chosen basis.
+\end{defi}
+
+\subsection{Eigenvalues and the characteristic polynomial}
+
+\begin{defi}[Eigenvalue and eigenvector]
+  A scalar $\lambda\in\F$ is an \emph{eigenvalue} of
+  $\alpha\in\End(V)$ if there is a nonzero $v\in V$ with
+  $\alpha(v)=\lambda v$. Such a vector is a
+  \emph{$\lambda$-eigenvector}. The \emph{$\lambda$-eigenspace} is
+  \[
+    E_\alpha(\lambda)=\ker(\lambda\iota-\alpha)
+    =\{v\in V:\alpha(v)=\lambda v\}.
+  \]
+  It is a subspace consisting of the $\lambda$-eigenvectors together
+  with zero; zero itself is not an eigenvector.
+\end{defi}
+
+\begin{eg}
+  For $\alpha:\R^2\to\R^2$ given by $\alpha(x,y)=(2x,3y)$,
+  the equation $\alpha(x,y)=2(x,y)$ is equivalent to $y=0$, so
+  \[
+    E_\alpha(2)=\{(x,0):x\in\R\}
+    =\spn\{(1,0)\}.
+  \]
+  Likewise $E_\alpha(3)=\spn\{(0,1)\}$.
+  The vector $(1,1)$ is not an eigenvector: $(2,3)=\lambda(1,1)$
+  would require both $\lambda=2$ and $\lambda=3$.
+\end{eg}
+
+\begin{defi}[Characteristic polynomial]
+  The \emph{characteristic polynomial} of $\alpha\in\End(V)$ is
+  \[
+    \chi_\alpha(t)=\det(t\iota-\alpha).
+  \]
+  If $A$ represents $\alpha$ in a shared basis, the corresponding matrix
+  expression is
+  \[
+    \chi_A(t)=\det(tI-A).
+  \]
+\end{defi}
+
+Here $t$ is the polynomial variable; $\lambda\in\F$ denotes a scalar
+at which we evaluate the polynomial. The map $t\iota-\alpha$ is represented
+by $tI-A$, keeping the identity map $\iota$ distinct from the identity
+matrix $I$.
+
+For $n=\dim V$, the polynomial $\det(tI-A)$ is monic of degree $n$:
+the term of degree $n$ comes from selecting $t$ from each diagonal
+entry, giving $t^n$. The alternative convention satisfies
+\[
+  \det(A-tI)=(-1)^n\det(tI-A),
+\]
+so it has the same roots, although its leading coefficient is $(-1)^n$.
+It can be convenient in calculations because only $t$, rather than the
+entries of $A$, is negated.
+
+The eigenvalues are precisely the roots of $\chi_\alpha$ in $\F$.
+Indeed, rank--nullity and the determinant criterion for singularity give
+\[
+  \begin{aligned}
+    \lambda\text{ is an eigenvalue}
+    &\iff \ker(\alpha-\lambda\iota)\ne\{0\}\\
+    &\iff \rank(\alpha-\lambda\iota)<n\\
+    &\iff \det(\lambda\iota-\alpha)=0\\
+    &\iff \chi_\alpha(\lambda)=0.
+  \end{aligned}
+\]
+Changing the sign of the map does not affect whether its determinant is
+zero. Dexter's notation $n(\alpha-\lambda\iota)$ denotes its
+\emph{nullity}, $\dim\ker(\alpha-\lambda\iota)$, rather than the kernel
+itself.
+
+\begin{eg}
+  For the map $\alpha(x,y)=(2x,3y)$ above,
+  \[
+    A=\begin{pmatrix}2&0\\0&3\end{pmatrix},\qquad
+    \chi_\alpha(t)
+    =\det\begin{pmatrix}t-2&0\\0&t-3\end{pmatrix}
+    =(t-2)(t-3).
+  \]
+  This is monic, and its roots recover the eigenvalues $2$ and $3$.
+\end{eg}
