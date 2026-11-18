@@ -10,6 +10,7 @@ not a record of completed study.
 - [Analysis](analysis/main.tex)
 - [Linear algebra](linear-algebra/main.tex) — following Dexter Chua, beginning with endomorphisms
 - [Measure theory](measure-theory/main.tex) — following Terence Tao
+- [IMPA measure theory lectures](impa-measure-theory/main.tex) — Claudio Landim's recordings with Hubert Lacoin's commentary
 - [Probability](probability/main.tex)
 - [Number theory](number-theory/main.tex)
 - [Putnam and Beyond](putnam/main.tex) — paused
