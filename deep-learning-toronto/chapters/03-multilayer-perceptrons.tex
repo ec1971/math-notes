@@ -219,3 +219,68 @@ Both hidden units and the output use the hard threshold $\phi$.}
 \end{eg}
 \end{minipage}
 \par\medskip
+
+\subsection{Forward Computation and Notation}
+
+Let layer $\ell$ have width $d_\ell$, with
+$\mathbf h^{(0)}=\mathbf x\in\mathbb R^{d_0}$ and
+$\mathbf h^{(L)}=\mathbf y\in\mathbb R^{d_L}$.
+The superscript $(\ell)$ identifies a layer, not a power.
+Write $w_{ij}^{(\ell)}$ for the weight from unit $j$ in
+layer $\ell-1$ to unit $i$ in layer $\ell$. For an elementwise
+activation, the computation of one unit is
+\[
+ h_i^{(\ell)}=\phi^{(\ell)}\!\left(
+   \sum_{j=1}^{d_{\ell-1}}w_{ij}^{(\ell)}h_j^{(\ell-1)}
+   +b_i^{(\ell)}\right).
+\]
+Different layers may use different activation functions.
+
+Collecting the units into column vectors gives
+\[
+ \mathbf h^{(\ell)}
+ =\phi^{(\ell)}\!\left(
+   W^{(\ell)}\mathbf h^{(\ell-1)}+\mathbf b^{(\ell)}\right),
+ \qquad
+ W^{(\ell)}\in\mathbb R^{d_\ell\times d_{\ell-1}},
+ \quad \mathbf b^{(\ell)}\in\mathbb R^{d_\ell}.
+\]
+Each row of $W^{(\ell)}$ contains the incoming weights of one
+unit. In particular, a network with two hidden layers computes
+\[
+\begin{aligned}
+ \mathbf h^{(1)}
+   &=\phi^{(1)}\!\left(W^{(1)}\mathbf x+\mathbf b^{(1)}\right),\\
+ \mathbf h^{(2)}
+   &=\phi^{(2)}\!\left(W^{(2)}\mathbf h^{(1)}+\mathbf b^{(2)}\right),\\
+ \mathbf y
+   &=\phi^{(3)}\!\left(W^{(3)}\mathbf h^{(2)}+\mathbf b^{(3)}\right).
+\end{aligned}
+\]
+The scalar activations listed above act independently on each
+entry. A softmax output instead acts jointly on the output vector.
+
+To evaluate $N$ examples together, store them as the rows of
+$X\in\mathbb R^{N\times d_0}$. Similarly, let row $n$ of
+$H^{(\ell)}\in\mathbb R^{N\times d_\ell}$ contain the transpose
+of the activation vector for example $n$. With $H^{(0)}=X$
+and $H^{(L)}=Y$, the same computation becomes
+\[
+ \boxed{
+ H^{(\ell)}=\phi^{(\ell)}\!\left(
+ H^{(\ell-1)}(W^{(\ell)})^\top
+ +\mathbf 1(\mathbf b^{(\ell)})^\top\right),}
+ \qquad \mathbf 1\in\mathbb R^{N}.
+\]
+Here $\mathbf 1$ is the all-ones column vector, so that
+$\mathbf 1(\mathbf b^{(\ell)})^\top$ repeats the bias in every row.
+The transpose of $W^{(\ell)}$ is needed because examples are now
+rows: transposing the single-example pre-activation gives
+\[
+ \left(W^{(\ell)}\mathbf h^{(\ell-1)}+\mathbf b^{(\ell)}\right)^\top
+ =(\mathbf h^{(\ell-1)})^\top(W^{(\ell)})^\top
+  +(\mathbf b^{(\ell)})^\top.
+\]
+Thus both terms in the batched pre-activation have shape
+$N\times d_\ell$. Elementwise activations act on every entry;
+a softmax output is applied separately to each row.
