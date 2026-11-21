@@ -94,7 +94,8 @@ The rank--nullity theorem states that
 \end{lemma}
 
 \begin{proof}
-  Write $A=(a_{ij})$, $B=(b_{ij})$, and let their sizes be $r$ and $s$.
+  Let $X=\begin{pmatrix}A&C\\0&B\end{pmatrix}$, where $A=(a_{ij})$
+  and $B=(b_{ij})$ have sizes $r$ and $s$, respectively.
   In the determinant expansion, a term vanishes if any of the
   bottom $s$ rows uses one of the first $r$ columns, because that entry
   lies in the zero block. Thus the bottom rows must use all the last
@@ -105,10 +106,24 @@ The rank--nullity theorem states that
   Every pair $(\sigma,\tau)$ is allowed. Extending each permutation by
   fixing the other block preserves its sign. The full permutation is
   the composition of these extensions, so its sign is
-  $\sgn(\sigma)\sgn(\tau)$. By distributivity, the sum over all pairs is
+  $\sgn(\sigma)\sgn(\tau)$. Each summand therefore includes one
+  entry product from each block.
   \[
-    \left(\sum_{\sigma\in S_r}\sgn(\sigma)\prod_{i=1}^r a_{i,\sigma(i)}\right)
-    \left(\sum_{\tau\in S_s}\sgn(\tau)\prod_{j=1}^s b_{j,\tau(j)}\right)
-    =\det A\,\det B.
+    \det X
+    = \sum_{\sigma\in S_r}\sum_{\tau\in S_s}
+      \sgn(\sigma)\sgn(\tau)
+      \left(\prod_{i=1}^r a_{i,\sigma(i)}\right)
+      \left(\prod_{j=1}^s b_{j,\tau(j)}\right).
   \]
+  For fixed $\sigma$, the sign and entry product from $A$ are constant
+  as $\tau$ varies. Pulling them outside the inner sum gives
+  \[
+    \det X =
+    \sum_{\sigma\in S_r}
+    \sgn(\sigma)\left(\prod_{i=1}^r a_{i,\sigma(i)}\right)
+    \underbrace{\left(\sum_{\tau\in S_s}\sgn(\tau)
+      \prod_{j=1}^s b_{j,\tau(j)}\right)}_{\det B}.
+  \]
+  The inner sum is the same $\det B$ for every $\sigma$. Factoring it
+  out leaves the determinant sum for $A$, so $\det X=\det A\,\det B$.
 \end{proof}
