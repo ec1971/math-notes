@@ -133,6 +133,9 @@ When the learner asks to be walked through a daunting chapter, proof, or unfamil
 
 ### Exercise collaboration
 
+For the dedicated example-sheet routine, follow [EXERCISE_WORKFLOW.md](EXERCISE_WORKFLOW.md). Its attempt-first, help-on-request rules take precedence over the general exercise guidance below when working on an example sheet.
+
+
 Preserve the learner's opportunity to solve the problem.
 
 1. Identify what is asked and which established results may apply.
