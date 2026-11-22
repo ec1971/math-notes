@@ -8,7 +8,7 @@ not a record of completed study.
 
 - [Topology](topology/main.tex)
 - [Analysis](analysis/main.tex)
-- [Linear algebra](linear-algebra/main.tex) — following Dexter Chua, beginning with endomorphisms
+- [Linear algebra](linear-algebra/main.tex) — following Dexter Chua’s chapter structure; current study focuses on endomorphisms
 - [Measure theory](measure-theory/main.tex) — following Terence Tao
 - [IMPA measure theory lectures](impa-measure-theory/main.tex) — Claudio Landim's recordings with Hubert Lacoin's commentary
 - [Probability](probability/main.tex)
