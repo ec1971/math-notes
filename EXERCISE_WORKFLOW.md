@@ -4,8 +4,8 @@ This is the default protocol when working through Cambridge example sheets or ot
 
 ## Standing references
 
-- Use **the latest merged TeX/PDF notes in `math-notes`** as the single default reference for definitions, notation, theorems, and prior explanations. Earlier Dexter Chua material has been merged into these notes; consult the relevant chapter directly rather than routinely looking up both copies.
-- Consult Dexter Chua's pinned [original Cambridge notes](https://github.com/ec1971/cam-notes/tree/0c1046b9244d84f65df513b14f22d26c51fd78b5) only when checking provenance, resolving a discrepancy, or recovering something missing from the merged notes.
+- Use **the learner's latest TeX/PDF notes in `math-notes`** as the record of material actually developed and insights to preserve. These notes are deliberately built incrementally, not a wholesale copy of the lecture notes.
+- Consult **Dexter Chua's pinned [original Cambridge notes](https://github.com/ec1971/cam-notes/tree/0c1046b9244d84f65df513b14f22d26c51fd78b5)** as needed for definitions, notation, theorem statements, and proof techniques that have not yet been developed in the learner's notes. Check the relevant source section rather than assuming its contents.
 - Read the **actual exercise statement** from the supplied example sheet. Preserve its hypotheses, numbering, notation, and intended scope. If a referenced source or specific exercise is unavailable, say so rather than claiming to have checked it.
 - When the references differ, explain the difference and choose an approach consistent with the exercise and the learner's established notes. Do not assume either contains everything needed.
 
