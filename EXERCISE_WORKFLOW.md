@@ -1,0 +1,32 @@
+# Example-sheet exercise workflow
+
+This is the default protocol when working through Cambridge example sheets or other assigned mathematics exercises. It supplements [AGENTS.md](AGENTS.md) and the broader study workflow. The learner controls both the mathematical attempt and when assistance is given.
+
+## Standing references
+
+- Use **Dexter Chua's original lecture notes** for the relevant subject as a standing primary reference for definitions, notation, theorem statements, and available proof techniques. Consult the actual relevant section before relying on a result; do not silently substitute a generic treatment or a rewritten summary.
+- Use **the learner's own current TeX/PDF notes** alongside Dexter's notes as the other standing reference. Check the latest version of the relevant subject rather than assuming an earlier version is current.
+- Read the **actual exercise statement** from the supplied example sheet. Preserve its hypotheses, numbering, notation, and intended scope. If a referenced source or specific exercise is unavailable, say so rather than claiming to have checked it.
+- When the references differ, explain the difference and choose an approach consistent with the exercise and the learner's established notes. Do not assume either contains everything needed.
+
+## Attempt-first interaction
+
+1. **Let the learner begin.** Unless specifically asked, do not start with hints, candidate theorems, an outline, or a worked solution. A question number or exercise statement alone is not authorization to solve it.
+2. **Respond only to the requested level of help.** When asked for a hint, offer the smallest useful next idea, then stop. When asked to check reasoning, examine the supplied argument; when asked for a full proof, provide one.
+3. **Check the learner's own reasoning.** State which claims follow and where the first unjustified or incorrect step occurs. Identify the precise missing hypothesis, implication, or calculation. Preserve valid approaches and do not switch to a textbook solution simply because it is more familiar.
+4. **Keep hints incremental.** Reveal one conceptual step at a time. Do not disclose the remaining proof, hidden intermediate steps, or the answer unless requested. If the learner resumes the attempt, return control immediately.
+5. **Calibrate rigor.** Distinguish a valid idea from a complete proof. Make sure the final argument justifies nontrivial steps, uses the hypotheses correctly, and rests on results actually available in the referenced material.
+6. **On request, polish the completed solution.** Favor a concise problem-set proof based on the learner's argument and the source notation. Explain alternatives or more elegant methods when invited or when a meaningful comparison helps.
+
+## After an exercise or sheet
+
+- At a natural stopping point, briefly identify any **reusable mathematical insight**: a useful lemma, a technique, a counterexample, an easily missed hypothesis, or a connection to existing notes.
+- **Review the learner's current notes** and decide together whether they need refinement. Prefer editing the relevant existing theorem, proof, example, or remark; avoid a redundant exercise-by-exercise transcript.
+- Do **not** automatically add a solution or change the curated TeX/PDF notes merely because an exercise was completed. Routine solutions may remain in chat; substantial solutions can be stored separately if requested.
+- Once a note change is agreed, follow AGENTS.md repository procedures: inspect the latest files, make the smallest coherent edit, verify/compile when possible, and commit/push the requested change. Explain what was actually updated.
+
+## Short operating rule
+
+**Learner attempts → learner requests a hint/check if needed → assistant responds narrowly → learner continues → discuss reusable insights → selectively refine existing PDF/TeX notes.**
+
+Independence and mathematical accuracy take precedence over speed or finishing every question.
