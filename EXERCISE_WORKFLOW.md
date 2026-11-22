@@ -4,7 +4,7 @@ This is the default protocol when working through Cambridge example sheets or ot
 
 ## Standing references
 
-- Use **Dexter Chua's original lecture notes** for the relevant subject as a standing primary reference for definitions, notation, theorem statements, and available proof techniques. Consult the actual relevant section before relying on a result; do not silently substitute a generic treatment or a rewritten summary.
+- Use **Dexter Chua's original lecture notes** from the pinned [complete Cambridge notes repository](https://github.com/ec1971/cam-notes/tree/0c1046b9244d84f65df513b14f22d26c51fd78b5) (commit `0c1046b9244d84f65df513b14f22d26c51fd78b5`) for the relevant subject as a standing primary reference for definitions, notation, theorem statements, and available proof techniques. Consult the actual relevant section before relying on a result; do not silently substitute a generic treatment or a rewritten summary.
 - Use **the learner's own current TeX/PDF notes** alongside Dexter's notes as the other standing reference. Check the latest version of the relevant subject rather than assuming an earlier version is current.
 - Read the **actual exercise statement** from the supplied example sheet. Preserve its hypotheses, numbering, notation, and intended scope. If a referenced source or specific exercise is unavailable, say so rather than claiming to have checked it.
 - When the references differ, explain the difference and choose an approach consistent with the exercise and the learner's established notes. Do not assume either contains everything needed.
