@@ -4,8 +4,8 @@ This is the default protocol when working through Cambridge example sheets or ot
 
 ## Standing references
 
-- Use **Dexter Chua's original lecture notes** from the pinned [complete Cambridge notes repository](https://github.com/ec1971/cam-notes/tree/0c1046b9244d84f65df513b14f22d26c51fd78b5) (commit `0c1046b9244d84f65df513b14f22d26c51fd78b5`) for the relevant subject as a standing primary reference for definitions, notation, theorem statements, and available proof techniques. Consult the actual relevant section before relying on a result; do not silently substitute a generic treatment or a rewritten summary.
-- Use **the learner's own current TeX/PDF notes** alongside Dexter's notes as the other standing reference. Check the latest version of the relevant subject rather than assuming an earlier version is current.
+- Use **the latest merged TeX/PDF notes in `math-notes`** as the single default reference for definitions, notation, theorems, and prior explanations. Earlier Dexter Chua material has been merged into these notes; consult the relevant chapter directly rather than routinely looking up both copies.
+- Consult Dexter Chua's pinned [original Cambridge notes](https://github.com/ec1971/cam-notes/tree/0c1046b9244d84f65df513b14f22d26c51fd78b5) only when checking provenance, resolving a discrepancy, or recovering something missing from the merged notes.
 - Read the **actual exercise statement** from the supplied example sheet. Preserve its hypotheses, numbering, notation, and intended scope. If a referenced source or specific exercise is unavailable, say so rather than claiming to have checked it.
 - When the references differ, explain the difference and choose an approach consistent with the exercise and the learner's established notes. Do not assume either contains everything needed.
 
@@ -21,12 +21,13 @@ This is the default protocol when working through Cambridge example sheets or ot
 ## After an exercise or sheet
 
 - At a natural stopping point, briefly identify any **reusable mathematical insight**: a useful lemma, a technique, a counterexample, an easily missed hypothesis, or a connection to existing notes.
-- **Review the learner's current notes** and decide together whether they need refinement. Prefer editing the relevant existing theorem, proof, example, or remark; avoid a redundant exercise-by-exercise transcript.
-- Do **not** automatically add a solution or change the curated TeX/PDF notes merely because an exercise was completed. Routine solutions may remain in chat; substantial solutions can be stored separately if requested.
+- **Review the learner's current notes** and decide together whether they need refinement. For selected exercises worth preserving, place the **complete polished problem-set solution** in a dedicated *Selected exercise solutions* appendix section at the end of the subject PDF, retaining its exercise identifier.
+- Also add a **short remark or example at the appropriate conceptual location in the main notes**, linked by a LaTeX cross-reference to the appendix solution. Keep the main exposition concise and avoid duplicating the full proof.
+- Selection remains deliberate: routine exercises need not be recorded, and an exercise being solved does not automatically authorize an edit. Discuss what to retain first.
 - Once a note change is agreed, follow AGENTS.md repository procedures: inspect the latest files, make the smallest coherent edit, verify/compile when possible, and commit/push the requested change. Explain what was actually updated.
 
 ## Short operating rule
 
-**Learner attempts → learner requests a hint/check if needed → assistant responds narrowly → learner continues → discuss reusable insights → selectively refine existing PDF/TeX notes.**
+**Learner attempts → learner requests a hint/check if needed → assistant responds narrowly → learner continues → select exercises to preserve → full appendix solution plus linked main-text remark/example.**
 
 Independence and mathematical accuracy take precedence over speed or finishing every question.
