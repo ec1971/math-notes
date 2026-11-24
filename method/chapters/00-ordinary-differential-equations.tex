@@ -1,0 +1,337 @@
+% !TeX root = ../main.tex
+
+\section{Ordinary differential equations}
+\subsection{Definitions and classification}
+
+\begin{defi}[Ordinary differential equation]
+An ordinary differential equation (ODE) relates an unknown function
+$y=y(t)$ of one independent variable to its derivatives. Its general
+form is
+\[
+    F(t,y,y',\ldots,y^{(n)})=0.
+\]
+Here $t$ is the independent variable and $y$ is the dependent variable.
+A solution is a sufficiently differentiable function satisfying the
+equation throughout its interval of definition.
+\end{defi}
+
+\begin{defi}[Order]
+The order of a differential equation is the highest order of derivative
+appearing in it.
+\end{defi}
+
+\begin{defi}[Linear ODE]
+An $n$th-order ODE is linear if it can be written in the form
+\[
+    \boxed{\sum_{k=0}^{n} a_k(t)y^{(k)}(t)=g(t),}
+\]
+where $y^{(0)}=y$ and $a_n$ is not identically zero.
+In particular, a second-order linear ODE has the form
+\[
+    a_2(t)y''+a_1(t)y'+a_0(t)y=g(t).
+\]
+Each $a_k:I\to\R$ is a fixed coefficient function on the interval
+$I$, possibly a constant function. The choice of $a_k$ is fixed
+independently of the unknown function $y$ and its derivatives.
+Thus a fixed coefficient function need not be constant: its value
+may vary with $t$.
+\end{defi}
+
+\begin{defi}[Homogeneous and inhomogeneous equations]
+A linear ODE is homogeneous if $g\equiv0$, or equivalently, if the
+zero function is a solution. Otherwise it is inhomogeneous. The
+function $g$ is called the \emph{forcing term}.
+\end{defi}
+
+\begin{defi}[Constant coefficients]
+A linear ODE has constant coefficients if each $a_k$ is constant.
+Otherwise it has variable coefficients. The forcing term $g(t)$
+need not be constant.
+\end{defi}
+
+\begin{remark}[Recognizing linearity and constant coefficients]
+In a linear ODE, the unknown function and its derivatives enter
+only as a linear combination: there are no products between them,
+higher powers, or nonlinear functions of them. This does not mean
+that $y,y',y'',\ldots$ are independent of one another.
+
+\begin{center}
+\small
+\begin{tabular}{lll}
+\hline
+Term & Linear in $y$? & Reason\\
+\hline
+$3y'$ & Yes & Constant coefficient\\
+$t^2y'$ & Yes & Coefficient depends only on $t$\\
+$(\sin t)y$ & Yes & Coefficient depends only on $t$\\
+$yy'$ & No & Product of $y$ and $y'$\\
+$(y')^2$ & No & Squared derivative\\
+$y^2$ & No & Squared unknown function\\
+$\sin y$ & No & Nonlinear function of $y$\\
+\hline
+\end{tabular}
+\end{center}
+
+For a linear ODE, the coefficients must be independent of both $t$
+and $y$ to be constant. The forcing term is not a coefficient.
+
+\begin{center}
+\small
+\begin{tabular}{lll}
+\hline
+Equation & Coefficients & Reason\\
+\hline
+$y''+3y'+2y=0$ & Constant & $1,3,2$ are constants\\
+$y''+ty'+2y=0$ & Variable & Coefficient of $y'$ is $t$\\
+$y''+(\sin t)y=0$ & Variable & Coefficient of $y$ varies\\
+$y''+3y'+2y=\sin t$ & Constant & Only the forcing varies\\
+$y''+yy'+2y=0$ & Not applicable & Nonlinear equation\\
+\hline
+\end{tabular}
+\end{center}
+\end{remark}
+
+\subsection{Linear differential operators}
+
+\begin{defi}[Linear differential operator]
+Let $I\subseteq\R$ be an interval and let $a_0,\ldots,a_n\in C(I)$
+be fixed coefficient functions, with $a_n\not\equiv0$.
+Define the differential operator
+\[
+    L:C^n(I)\longrightarrow C(I)
+\]
+by
+\[
+    \boxed{L[y](t)=\sum_{k=0}^{n}a_k(t)y^{(k)}(t).}
+\]
+Each operator $L$ comes with its own fixed collection of coefficient
+functions $a_0,\ldots,a_n$. The input function $y$ may vary, but
+the coefficient functions defining $L$ remain unchanged.
+Fixed does not mean constant: each $a_k(t)$ may vary with $t$.
+\end{defi}
+
+Using this notation, a linear ODE is written as $L[y]=g$,
+and a homogeneous linear ODE as $L[y]=0$.
+
+\begin{prop}[Linearity of $L$]
+The differential operator $L:C^n(I)\to C(I)$ is linear.
+\end{prop}
+\begin{proof}
+For $u,v\in C^n(I)$ and $\alpha,\beta\in\R$, by linearity of
+differentiation,
+\begin{align*}
+L[\alpha u+\beta v]
+&=\sum_{k=0}^n a_k(\alpha u+\beta v)^{(k)}\\
+&=\sum_{k=0}^n a_k(\alpha u^{(k)}+\beta v^{(k)})\\
+&=\alpha L[u]+\beta L[v].
+\end{align*}
+\end{proof}
+
+\begin{remark}
+Linearity does not require constant or continuous coefficients.
+Continuity ensures that $L$ maps $C^n(I)$ into $C(I)$.
+\end{remark}
+
+\subsection{Homogeneous solution space}
+
+\begin{prop}[Superposition principle]
+The solution set of a homogeneous linear ODE is
+\[
+    \boxed{S=\{y\in C^n(I):L[y]=0\}=\ker L.}
+\]
+In particular, $S$ is a vector subspace of $C^n(I)$.
+\end{prop}
+\begin{proof}
+Since $L$ is a linear map, its kernel is a vector subspace.
+Explicitly, for $u,v\in S$ and $\alpha,\beta\in\R$,
+\[
+    L[\alpha u+\beta v]=\alpha L[u]+\beta L[v]=0.
+\]
+\end{proof}
+
+\begin{remark}
+The logical structure is
+\[
+    \text{function spaces}
+    \longrightarrow \text{linear map }L
+    \longrightarrow S=\ker L
+    \longrightarrow \text{vector subspace}.
+\]
+Thus the usual results on linear independence, span, and bases
+apply directly to the homogeneous solution space. Its dimension
+requires additional ODE theory.
+\end{remark}
+
+\paragraph{Next up (study outline).}
+\begin{itemize}
+  \item Dimension of the homogeneous solution space: initial-value
+  existence and uniqueness; the initial-value map
+  $\ker L\to\R^n$ is an isomorphism when $a_n$ is nowhere zero.
+  \item Inhomogeneous equations: particular solutions and the affine
+  solution set $y_p+\ker L$.
+  \item Constant coefficients: differentiation eigenfunctions,
+  characteristic polynomial, distinct, repeated and complex roots.
+  \item Initial conditions and amplitude-phase form for simple
+  harmonic motion.
+\end{itemize}
+For the current Fourier-series study, prioritize the constant-coefficient
+homogeneous second-order case; return to the general theory later.
+
+\subsection{Complementary functions}
+\label{method:complementary-functions}
+
+Consider the homogeneous, constant-coefficient second-order ODE
+\[
+  ay''+by'+cy=0,\qquad a,b,c\in\R,\quad a\neq0.
+\]
+The general solution of the homogeneous equation is called the
+\emph{complementary function}. For the corresponding inhomogeneous
+equation $ay''+by'+cy=g(t)$, the general solution is the sum of a
+complementary function and one particular solution.
+
+Try $y(t)=e^{rt}$. Since $y'=re^{rt}$ and $y''=r^2e^{rt}$,
+\[
+  (ar^2+br+c)e^{rt}=0.
+\]
+As $e^{rt}\neq0$, we obtain the \emph{characteristic equation}
+\[
+  ar^2+br+c=0.
+\]
+The differential operator $L[y]=ay''+by'+cy$ is linear; hence linear
+combinations of solutions are also solutions.
+
+\paragraph{Two distinct real roots $r_1\neq r_2$.}
+Both $e^{r_1t}$ and $e^{r_2t}$ are solutions, giving
+\[
+  y(t)=Ae^{r_1t}+Be^{r_2t},\qquad A,B\in\R.
+\]
+They are linearly independent: evaluating
+$Ae^{r_1t}+Be^{r_2t}=0$ and its derivative at $t=0$ yields
+$A+B=0$ and $r_1A+r_2B=0$, forcing $A=B=0$.
+
+\paragraph{Repeated real root $r$.}
+Here $ar^2+br+c=a(\lambda-r)^2$ as a polynomial in $\lambda$.
+The exponential $e^{rt}$ supplies one solution. To find another,
+write $y(t)=u(t)e^{rt}$. Substitution gives
+\[
+  L[ue^{rt}]
+  =e^{rt}\left(a u''+(2ar+b)u'
+                     +(ar^2+br+c)u\right)
+  =ae^{rt}u'',
+\]
+because $2ar+b=0$ and $ar^2+br+c=0$ for a double root.
+Thus $u''=0$ and $u=A+Bt$, so
+\[
+  y(t)=(A+Bt)e^{rt},\qquad A,B\in\R.
+\]
+
+\paragraph{Complex-conjugate roots $r=\alpha\pm i\beta$, $\beta>0$.}
+The two exponential solutions are
+\[
+  z_+(t)=e^{(\alpha+i\beta)t},\qquad
+  z_-(t)=e^{(\alpha-i\beta)t}.
+\]
+We first work with complex-valued solutions:
+\[
+  y(t)=Cz_+(t)+Dz_-(t),\qquad C,D\in\C.
+\]
+By Euler's formula,
+\[
+  z_\pm(t)=e^{\alpha t}
+     \bigl(\cos(\beta t)\pm i\sin(\beta t)\bigr),
+\]
+and therefore
+\[
+  y(t)=e^{\alpha t}
+       \bigl((C+D)\cos(\beta t)+i(C-D)\sin(\beta t)\bigr).
+\]
+To obtain a \emph{real-valued} solution, the coefficients of the
+independent real functions $\cos(\beta t)$ and $\sin(\beta t)$
+must be real:
+\[
+  C+D\in\R,\qquad i(C-D)\in\R.
+\]
+Why is this equivalent to $D=\overline C$? Write
+$C=a+bi$ and $D=c+di$, with $a,b,c,d\in\R$. Then
+\[
+  \begin{aligned}
+    C+D&=(a+c)+(b+d)i,\\
+    i(C-D)&=-(b-d)+(a-c)i.
+  \end{aligned}
+\]
+Both coefficients are real precisely when
+$b+d=0$ and $a-c=0$, i.e.\ $c=a$ and $d=-b$.
+Thus $D=a-bi=\overline C$; conjugacy is a consequence of
+requiring $y$ to be real-valued, not an additional assumption.
+
+Substituting $C=a+bi$ and $D=a-bi$ now gives
+\[
+  y(t)=e^{\alpha t}
+       \bigl(2a\cos(\beta t)-2b\sin(\beta t)\bigr).
+\]
+Since $a,b$ are arbitrary real numbers, so are
+$u=2a$ and $v=-2b$. Conversely, for any prescribed
+$u,v\in\R$, choose $a=u/2$ and $b=-v/2$ (equivalently,
+$C=(u-iv)/2$ and $D=(u+iv)/2$). Hence the
+\emph{real-valued solutions are exactly}
+\[
+  \boxed{y(t)=e^{\alpha t}
+    \bigl(u\cos(\beta t)+v\sin(\beta t)\bigr)},
+  \qquad u,v\in\R.
+\]
+
+This is a change of basis for the solution space: over $\C$ we
+may use $\{z_+,z_-\}$; over $\R$ the real-valued solutions have
+basis
+\[
+  \left\{
+    e^{\alpha t}\cos(\beta t),
+    \ e^{\alpha t}\sin(\beta t)
+  \right\}.
+\]
+The latter functions are independent: evaluating a zero linear
+combination and its derivative at $t=0$ forces first the cosine
+coefficient, then the sine coefficient, to vanish (as $\beta\neq0$).
+
+\paragraph{Example: simple harmonic motion.}
+For
+\[
+  y''+y=0
+\]
+the characteristic equation is $r^2+1=0$, with roots $\pm i$.
+Taking $\alpha=0$ and $\beta=1$ yields
+\[
+  \boxed{y(t)=u\cos t+v\sin t},\qquad u,v\in\R.
+\]
+The functions $\cos t$ and $\sin t$ are linearly independent:
+if $u\cos t+v\sin t=0$ for every $t$, evaluating the function
+and its derivative at $t=0$ gives $u=0$ and $v=0$.
+They therefore form a basis for the real solution space, which is
+isomorphic to $\R^2$.
+
+In each of the three cases above, the two independent solutions
+exhaust the solution space: any initial values $y(0)$ and $y'(0)$
+determine a unique solution of the second-order linear ODE.
+
+\section{Trigonometric identities}
+\label{method:prelim-trig}
+
+The product-to-sum identities used in the Fourier-series
+orthogonality calculations (Lecture 1, p.~6) are
+\begin{align*}
+\cos A\cos B
+  &=\tfrac12\bigl(\cos(A-B)+\cos(A+B)\bigr),\\
+\sin A\sin B
+  &=\tfrac12\bigl(\cos(A-B)-\cos(A+B)\bigr),\\
+\sin A\cos B
+  &=\tfrac12\bigl(\sin(A+B)+\sin(A-B)\bigr).
+\end{align*}
+In particular, setting $A=B=\theta$ in the second identity gives
+\[
+\boxed{\sin^2\theta=\tfrac12(1-\cos 2\theta).}
+\]
+Similarly,
+\[
+\cos^2\theta=\tfrac12(1+\cos 2\theta).
+\]
+These identities will be supplemented as needed.
