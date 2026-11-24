@@ -21,9 +21,13 @@ not a record of completed study.
 ## Math progress
 
 Open [the math progress tracker](study-tracker/index.html) in a browser. It is a
-compact offline page styled after One Pager, with a subject sidebar and one
-weekly/monthly period at a time. Summary rows expand to show the full account,
-recall questions, source links, and Git evidence. No server
+compact offline page styled after One Pager, with a Gantt-style subject timeline
+and a GitHub-style yearly activity grid. Select a subject or week in the timeline,
+or select a day in the grid to see its Git activity and any broader summaries
+covering that day. The year selector, subject filter, and idea search update the
+charts. Summary rows expand to show the full account, recall questions, source
+links, and Git evidence. Grid shading counts commits; timeline bars mark weeks
+with recorded work, leaving inactive weeks empty. No server
 or installation is needed. Commit counts describe recorded activity, not mastery.
 The [21-day study-cycle log](study-tracker/2026-11-16-21-day-cycle.md) remains a
 separate, manually filled session record.
