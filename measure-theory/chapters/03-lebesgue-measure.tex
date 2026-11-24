@@ -1386,7 +1386,136 @@ underlying sets. Hence the same countable union of countable
 intersections represents $E$, proving measurability.
 \end{proof}
 
-\todo{Exercise 1.2.13: proof of (ii) and counterexample for (iii) pending.}
+\begin{proof}[Proof of (ii): squeeze by tail sets]
+Put
+\[
+A_N=\bigcap_{m=N}^{\infty}E_m,
+\qquad
+B_N=\bigcup_{m=N}^{\infty}E_m.
+\]
+These sets are measurable and satisfy
+\[
+A_N\subseteq E_N\subseteq B_N.
+\]
+The tail intersections increase, while the tail unions decrease:
+$A_N\uparrow E$ and $B_N\downarrow E$. Indeed, pointwise
+convergence means that for each $x$, membership in $E_m$
+eventually agrees with membership in $E$. Consequently,
+$x\in E$ exactly when it belongs to every sufficiently late
+$E_m$ (hence to $\bigcup_N A_N$), and exactly when it belongs
+to arbitrarily late $E_m$ (hence to $\bigcap_N B_N$).
+
+By continuity from below (Exercise~\ref{mt:prop:continuity-below}(i)),
+$m(A_N)\to m(E)$. Also $B_N\subseteq F$, so
+$m(B_1)\leq m(F)<\infty$. Continuity from above
+(Exercise~\ref{mt:prop:continuity-below}(ii)) yields
+$m(B_N)\to m(E)$. Monotonicity then gives
+\[
+m(A_N)\leq m(E_N)\leq m(B_N).
+\]
+Both bounds converge to $m(E)$, so the squeeze theorem implies
+\[
+\boxed{\lim_{N\to\infty}m(E_N)=m(E).}
+\]
+The finite-measure hypothesis is needed for continuity from
+above, not for continuity from below.
+\end{proof}
+
+\begin{proof}[Proof of (iii): mass escaping to infinity]
+In $\R$, take $E_n=[n,n+1]$. Each set is Lebesgue measurable and
+\[
+m(E_n)=1\qquad(n\geq1),
+\]
+so the measures are uniformly bounded. For every fixed $x\in\R$,
+choose an integer $N>x$. Then $x\notin E_n$ whenever $n\geq N$;
+hence $\mathbf 1_{E_n}(x)\to0=\mathbf 1_{\varnothing}(x)$.
+Thus $E_n\to\varnothing$ pointwise, yet
+\[
+\lim_{n\to\infty}m(E_n)=1\ne0=m(\varnothing).
+\]
+The sets escape to infinity: their individual measures remain
+$1$, but no finite-measure measurable set contains them all.
+Indeed, for the decreasing tail unions from (ii),
+\[
+B_N=\bigcup_{m=N}^{\infty}E_m=[N,\infty),
+\qquad B_N\downarrow\varnothing,
+\qquad m(B_N)=\infty.
+\]
+Thus continuity from above cannot be applied to $B_N$,
+which is exactly where the squeeze argument in (ii) breaks down.
+\end{proof}
+
+\begin{prop}[Measurable envelope (Exercise 1.2.14)]
+\booklabel{1.2.14}{mt:prop:measurable-envelope}
+For every $E\subseteq\R^d$ there exists a Lebesgue measurable
+set $F\supseteq E$ such that
+\[
+\boxed{m(F)=m^*(E).}
+\]
+\end{prop}
+\begin{proof}
+If $m^*(E)=\infty$, take $F=\R^d$, which is measurable and
+has infinite measure.
+
+Suppose $m^*(E)<\infty$. By outer regularity
+(Lemma~\ref{mt:lem:outer-regularity}), for every $n\geq1$
+choose an open set $U_n\supseteq E$ such that
+\[
+m(U_n)\leq m^*(E)+\frac1n.
+\]
+Put $F=\bigcap_{n=1}^{\infty}U_n$. As a countable intersection
+of measurable sets, $F$ is measurable, and $E\subseteq F$.
+Moreover, $F\subseteq U_n$ for every $n$, so monotonicity yields
+\[
+m^*(E)\leq m(F)\leq m(U_n)\leq m^*(E)+\frac1n
+\qquad(n\geq1).
+\]
+Letting $n\to\infty$ gives $m(F)=m^*(E)$.
+\end{proof}
+
+\begin{prop}[Inner regularity by compact sets (Exercise 1.2.15)]
+\booklabel{1.2.15}{mt:prop:inner-regularity-compact}
+For every Lebesgue measurable set $E\subseteq\R^d$,
+\[
+\boxed{m(E)=\sup_{\substack{K\subseteq E\\K\text{ compact}}}m(K).}
+\]
+\end{prop}
+\begin{proof}
+First suppose $E$ is bounded. Given $\varepsilon>0$,
+Exercise~\ref{mt:prop:measurability-criteria}(iv) supplies a
+closed $K\subseteq E$ with
+$m^*(E\setminus K)\leq\varepsilon$.
+Since $K$ is also bounded, it is compact by Heine--Borel.
+The sets $K$ and $E\setminus K$ are measurable, so finite
+additivity gives
+\[
+m(E)=m(K)+m(E\setminus K)\leq m(K)+\varepsilon.
+\]
+As $m(E)<\infty$ (because $E$ is bounded), we obtain
+$m(K)\geq m(E)-\varepsilon$. Hence
+\[
+m(E)=\sup_{\substack{K\subseteq E\\K\text{ compact}}}m(K)
+\quad\text{when }E\text{ is bounded},
+\]
+where the opposite inequality follows from monotonicity.
+
+For arbitrary measurable $E$, put $E_n=E\cap[-n,n]^d$.
+Then each $E_n$ is bounded and measurable, and $E_n\uparrow E$.
+Let
+\[
+S=\sup_{\substack{K\subseteq E\\K\text{ compact}}}m(K).
+\]
+Every compact subset of $E_n$ is also a compact subset of
+$E$, so the bounded case gives $m(E_n)\leq S$ for each $n$.
+Continuity from below
+(Exercise~\ref{mt:prop:continuity-below}(i)) yields
+\[
+m(E)=\lim_{n\to\infty}m(E_n)\leq S.
+\]
+Conversely, monotonicity gives $m(K)\leq m(E)$ for every
+compact $K\subseteq E$, hence $S\leq m(E)$.
+This also covers $m(E)=\infty$, without a separate case.
+\end{proof}
 
 \clearpage
 \subsubsection{Reference of results}
