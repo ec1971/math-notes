@@ -18,6 +18,42 @@ not a record of completed study.
 - [AI and machine learning](ai/main.tex)
 - [Toronto neural networks and deep learning](deep-learning-toronto/main.tex)
 
+## Math progress
+
+Open [the math progress tracker](study-tracker/index.html) in a browser. It is a
+single offline HTML file with subject filters, weekly/monthly periods, checked
+mathematical summaries, recall questions, and expandable Git evidence. No server
+or installation is needed. Commit counts describe recorded activity, not mastery.
+The [21-day study-cycle log](study-tracker/2026-11-16-21-day-cycle.md) remains a
+separate, manually filled session record.
+
+Refresh activity after committing study work:
+
+```sh
+python3 scripts/update-math-progress.py
+```
+
+For a period review, gather the relevant commits and source paths (inclusive
+New York dates):
+
+```sh
+python3 scripts/update-math-progress.py --draft --since 2026-11-16 --until 2026-11-24
+```
+
+The draft prints JSON to standard output and changes no files. Review the cited
+diffs and current notes, then add selected summaries to
+[study-tracker/milestones.json](study-tracker/milestones.json). Each entry has a
+unique `id`, a subject directory name in `subject`, ISO `start`/`end` dates,
+`title`, `summary`, evidence commit refs in `evidence`, note paths in `sources`,
+and optional `question` and `origin`. Omit the draft's `commits` field. Run the
+refresh command again to embed the summaries. It validates evidence ancestry
+and source links before changing the page; it never writes to the notebooks.
+
+Earlier math summaries were recovered from the deleted `LEARNING_ROADMAP.html`.
+The old `scripts/update-roadmap-progress.py` used the same separation between
+editorial summaries and automatic Git history. Unwritten summaries remain
+explicitly marked; recent entries describe note contents, not assessed recall.
+
 ## Build and read
 
 Install a TeX distribution with `pdflatex` and `latexmk`, such as
