@@ -21,8 +21,9 @@ not a record of completed study.
 ## Math progress
 
 Open [the math progress tracker](study-tracker/index.html) in a browser. It is a
-single offline HTML file with subject filters, weekly/monthly periods, checked
-mathematical summaries, recall questions, and expandable Git evidence. No server
+compact offline page styled after One Pager, with a subject sidebar and one
+weekly/monthly period at a time. Summary rows expand to show the full account,
+recall questions, source links, and Git evidence. No server
 or installation is needed. Commit counts describe recorded activity, not mastery.
 The [21-day study-cycle log](study-tracker/2026-11-16-21-day-cycle.md) remains a
 separate, manually filled session record.
