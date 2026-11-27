@@ -1,0 +1,74 @@
+\section{Mathematical framework}
+
+Let $(\Omega,\mathcal F,\mathbb P)$ be a probability space, where
+$\Omega$ is the sample space, $\mathcal F$ the $\sigma$-algebra of events,
+and $\mathbb P$ the probability measure.
+
+\begin{defi}[Stochastic process]
+A discrete-time stochastic process with state space $I$ is a sequence
+$(X_n)_{n\geq0}$ of random variables $X_n:\Omega\to I$. Throughout,
+$I$ is finite or countably infinite.
+For a fixed $\omega\in\Omega$, the sequence
+\[
+    (X_0(\omega),X_1(\omega),X_2(\omega),\ldots)
+\]
+is called a \emph{sample path} or \emph{trajectory}.
+\end{defi}
+
+\begin{eg}[Simple symmetric random walk]
+Start at $0$ and toss an independent fair coin at every step, moving
+one unit to the right for heads and one to the left for tails.
+Take
+\[
+    \Omega=\{H,T\}^{\{1,2,\ldots\}},\qquad I=\mathbb Z.
+\]
+An outcome $\omega=(\omega_1,\omega_2,\ldots)$ is an entire sequence
+of tosses, whereas a state is a single integer. Define the increments
+\[
+    \xi_k(\omega)=
+    \begin{cases}
+        1 & \omega_k=H,\\
+        -1 & \omega_k=T,
+    \end{cases}
+\]
+and the positions
+\[
+    X_0(\omega)=0,\qquad X_n(\omega)=\sum_{k=1}^n\xi_k(\omega).
+\]
+For instance, if $\omega=(H,H,T,H,T,\ldots)$, then
+\[
+\begin{array}{c|rrrrrr}
+    n & 0 & 1 & 2 & 3 & 4 & 5\\ \hline
+    \omega_n & - & H & H & T & H & T\\
+    X_n(\omega) & 0 & 1 & 2 & 1 & 2 & 1
+\end{array}
+\]
+Two different outcomes beginning with $(H,H,T)$ and $(H,T,H)$
+both give $X_3=1$. Thus the state need not identify the underlying
+outcome or even the history of states.
+
+Every $X_n$ has the entire sample space as its domain; the subscript
+$n$ indexes the function, not its input. In this example $\xi_n$ reads
+only the $n$th toss, while $X_n$ depends on the first $n$ tosses.
+Nevertheless, we can evaluate $X_n$ recursively:
+\[
+    X_n(\omega)=X_{n-1}(\omega)+\xi_n(\omega).
+\]
+For the outcome above, $X_4(\omega)=1+1-1+1=2$, or equivalently
+$X_4(\omega)=X_3(\omega)+\xi_4(\omega)=1+1$.
+
+The current position summarizes all the earlier tosses needed to
+compute the next position. Since the next increment is independent
+of the earlier tosses, the conditional law of the next position given
+the state history depends only on the current position. This is the
+mechanism behind the Markov property in this example.
+\end{eg}
+
+\begin{remark}
+In general, an outcome need not itself be a sequence: this is a choice
+of sample space for the random walk. Fixing an outcome determines an
+entire trajectory, whereas fixing a time selects a random variable
+$X_n$. The value $X_n(\omega)$ is a state, not a random variable.
+The domain of a random variable does not specify how much of the
+underlying outcome must be inspected to evaluate it.
+\end{remark}
