@@ -8,49 +8,46 @@ We therefore seek a tractable structure for dependence.
 
 \subsection{Conditional independence and the Markov assumption}
 
-\begin{defi}
-For discrete random variables $A,B,C$, the notation $A\perp B$ means
-independence:
-\[
-  \mathbb P(A=a,B=b)=\mathbb P(A=a)\mathbb P(B=b).
-\]
-The notation $A\perp B\mid C$ means conditional independence given $C$:
-for every $c$ with $\mathbb P(C=c)>0$,
+\begin{defi}[Conditional independence]
+Discrete random variables $A,B$ are \emph{conditionally independent}
+given $C$, written $A\perp B\mid C$, if
 \[
   \mathbb P(A=a,B=b\mid C=c)
   =\mathbb P(A=a\mid C=c)\mathbb P(B=b\mid C=c)
 \]
-for all $a,b$. Equivalently, whenever the conditioning event has positive
-probability,
+for all $a,b,c$ with $\mathbb P(C=c)>0$. Equivalently,
 \[
   \mathbb P(B=b\mid A=a,C=c)=\mathbb P(B=b\mid C=c).
 \]
+The latter equality is required only when
+$\mathbb P(A=a,C=c)>0$: divide the factorization by
+$\mathbb P(A=a\mid C=c)$; if this is zero, the factorization is automatic.
+Ordinary independence, written $A\perp B$, is the same factorization
+without conditioning on $C$.
 \end{defi}
 
-The equivalence follows by dividing the factorization by
-$\mathbb P(A=a\mid C=c)$ when this is positive; when it is zero, both sides
-of the factorization vanish.
-
-The Markov assumption is informally expressed as
+\begin{keyinsights}
+\textbf{Markov assumption.} The present contains all the information
+from the past needed to predict the next state:
 \[
   \text{Past}\perp\text{Future}\mid\text{Present}.
 \]
-Here $\perp$ denotes independence and the vertical bar means given.
-For the next state, this says
+For a discrete process $(X_n)_{n\geq0}$, the next-step formulation is
 \begin{align*}
  &\mathbb P(X_{n+1}=y\mid X_0=x_0,\ldots,X_n=x_n)\\
  &\qquad=\mathbb P(X_{n+1}=y\mid X_n=x_n).
 \end{align*}
-The past and future need not be independent unconditionally; the present
-contains all the information from the past needed to predict the next
-state. The extension to the entire future will be justified later.
+This holds for every $n\geq0$, state $y$, and history of positive probability.
+\end{keyinsights}
+The past and future need not be independent unconditionally. The extension
+from the next state to the entire future will be justified later.
 
 \begin{eg}
 For a random walk $X_{n+1}=X_n+\xi_{n+1}$ with independent fair
 $\pm1$ increments independent of the initial state, two different histories
 ending at $X_n=3$ give the same next-step probabilities:
-$1/2$ each for states $2$ and $4$. Successive positions are nevertheless
-dependent.
+$1/2$ each for states $2$ and $4$. Positions at different times need not
+be independent.
 \end{eg}
 
 \subsection{PageRank}
@@ -68,9 +65,7 @@ outgoing link, or chooses a uniformly random page when no link exists:
 \]
 To avoid becoming trapped in a subset of pages, choose the hyperlink
 rule with probability $\alpha\in(0,1)$ and teleport uniformly with
-probability $1-\alpha$. Conditional on the current page being $i$,
-partition according to the two mutually exclusive mechanisms. The law of
-total probability gives
+probability $1-\alpha$. By the law of total probability,
 \[
  p_{ij}=\alpha\widehat p_{ij}+\frac{1-\alpha}{N}.
 \]
@@ -80,8 +75,6 @@ Thus the $N\times N$ transition matrix $P=(p_{ij})$ satisfies
  p_{ij}\geq \frac{1-\alpha}{N}>0.
 \]
 
-\subsubsection{Evolution of distributions}
-
 Let $\lambda_n=(\mathbb P(X_n=i):i\in V)$ be the row vector giving
 the distribution at time $n$. The initial distribution $\lambda_0$ is
 specified separately from $P$. By the law of total probability,
@@ -90,32 +83,28 @@ specified separately from $P$. By the law of total probability,
  =\sum_{i\in V}\mathbb P(X_n=i)p_{ij}
  =\sum_{i\in V}(\lambda_n)_i p_{ij}.
 \]
-Hence
+Thus
 \[
  \lambda_{n+1}=\lambda_n P,\qquad \lambda_n=\lambda_0P^n.
 \]
-Matrix multiplication is precisely the law of total probability in
-this setting.
-
-\subsubsection{Motivation for invariant distributions}
-
 The natural importance score is the empirical visit frequency
 \[
  \widehat\pi_i^{(n)}=\frac1n\sum_{k=0}^{n-1}
  \mathbf 1_{\{X_k=i\}}.
 \]
-Counting visits by simulating a surfer is a natural way to estimate this
-quantity, but convergence and independence of the starting page need
-justification because the observations are dependent.
+Simulating a surfer gives these frequencies, but their convergence to a
+limit independent of the starting page requires justification.
 
-Instead, seek a probability distribution $\pi$ unchanged by one step:
+\begin{defi}[Invariant distribution]
+A probability distribution $\pi$ is \emph{invariant} if it is unchanged
+by one step:
 \[
  \pi P=\pi,\qquad \pi_i\geq0,\qquad \sum_i\pi_i=1.
 \]
+\end{defi}
 This is a normalized nonnegative left eigenvector of $P$ with
-eigenvalue $1$. If the distribution has a limit, the evolution equation
-motivates this fixed-point equation (passing to the limit is immediate
-for finite $V$).
+eigenvalue $1$. If $\lambda_n\to\pi$, passing to the limit in
+$\lambda_{n+1}=\lambda_nP$ gives $\pi=\pi P$, since $V$ is finite.
 
 \begin{remark}
 Distinguish three notions:
@@ -125,10 +114,10 @@ Distinguish three notions:
  \text{Long-run visit frequency:}\quad
  &\widehat\pi_i^{(n)}\to\pi_i\quad\text{almost surely}.
 \end{align*}
-These need not coincide in general. The convergence and ergodic
-theorems will establish the conditions under which they agree.
-For the finite PageRank chain, teleportation ensures the relevant
-conditions; the justification is deferred. In particular, the ergodic
-theorem links the empirical frequencies we originally wanted to measure
-to the invariant distribution that we can compute from $P$.
+Stationarity alone does not imply either convergence statement. The
+convergence and ergodic theorems will give conditions under which all
+three agree: the former concerns the law at a late time, the latter the
+frequencies along a sample path. Teleportation ensures these conditions
+for the finite PageRank chain, as we will justify later. Its invariant
+distribution therefore gives the long-run importance scores.
 \end{remark}
