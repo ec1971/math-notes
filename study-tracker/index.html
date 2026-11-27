@@ -51,6 +51,21 @@
 }
 @media print{.record{box-shadow:none}.subject-highlight:before{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
+/* One notebook line per subject; expand only when revisiting the commits. */
+.journal-day{padding:0 0 28px;border-bottom:0}
+.journal-date strong{font-size:17px;white-space:nowrap}
+.journal-subject{margin:0}
+.subject-line{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:baseline;gap:14px;list-style:none;min-height:28px;line-height:28px}
+.subject-line::-webkit-details-marker{display:none}
+.subject-line .subject-tag{font-size:14px;white-space:nowrap}
+.subject-description{font-family:Georgia,"Times New Roman",serif;font-size:16px;color:var(--ink);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.subject-description:hover{text-decoration:underline;text-underline-offset:3px}
+.subject-line .commit-count{margin:0;font:12px/28px ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap;color:var(--muted)}
+.subject-line .commit-count:after{content:' +';font-family:inherit}
+.journal-subject[open] .subject-line .commit-count:after{content:' −'}
+.journal-subject>.commit-lines{padding:0 0 14px 12px;border-left:1px solid var(--line);margin:0 0 14px 0}
+@media(max-width:720px){.journal-day{padding:0 0 28px}.journal-date strong{font-size:16px}.subject-line{gap:8px}.subject-line .subject-tag{font-size:12px}.subject-description{font-size:16px}}
+
 </style>
 </head>
 <body>
@@ -67,7 +82,7 @@
 <section class="record panel" aria-label="Daily study journal">
 <div class="toolbar"><label class="sr-only" for="subject-select">Subject</label><select id="subject-select"></select><label class="sr-only" for="group">Browse by</label><select id="group"><option value="week">Weekly</option><option value="month">Monthly</option></select><button id="reset" type="button">Reset</button></div>
 <div class="period-nav" id="period-nav"><button id="older" type="button">Older</button><label class="sr-only" for="period">Period</label><select id="period"></select><button id="newer" type="button">Newer</button></div>
-<div class="period-meta"><div class="record-heading"><h2 id="subject-title">Daily journal</h2><button id="clear-day" type="button" hidden>Back to journal</button></div><span id="result-count" role="status" aria-live="polite"></span></div><p class="journal-intro">• Work recorded in the notes &nbsp; · &nbsp; Follow a commit to revisit the details.</p>
+<div class="period-meta"><div class="record-heading"><h2 id="subject-title">Daily journal</h2><button id="clear-day" type="button" hidden>Back to journal</button></div><span id="result-count" role="status" aria-live="polite"></span></div><p class="journal-intro">One line per subject · Expand for commits.</p>
 <div id="timeline"></div>
 <p class="record-note">Entries reflect committed work, including exploration and revisions. Dates use New York time; weeks start Monday.</p>
 </section>
@@ -154,18 +169,30 @@ function commitLine(c){
  const li=node('li'),a=link(c.title,c.url);a.title=c.sha+' · '+c.files.join(', ');
  li.append(a,node('span',c.sha.slice(0,7),'commit-sha'));return li;
 }
+function compactTitle(title){
+ let text=title.replace(/^(?:Add|Introduce|Record|Include|Clarify|Define|Prove|Explain|Refine|Expand|Consolidate|Update|Document|Illustrate|Connect|Collect|Simplify|Streamline|Organize|Rewrite|Annotate)\s+/i,'');
+ text=text.replace(/\s+(?:in|to) (?:the )?(?:math |Markov |Fourier )?(?:notes|PDF source)$/i,'');
+ text=text.charAt(0).toUpperCase()+text.slice(1);
+ if(text.length>50){const cut=text.slice(0,47);text=cut.slice(0,cut.lastIndexOf(' '))+'…';}
+ return text;
+}
 function renderDay(day,commits){
  const entry=node('article',undefined,'journal-day');entry.setAttribute('aria-label',pretty(day.date));
- const time=node('time',undefined,'journal-date');time.dateTime=day.date;
- time.append(node('strong',shortDate(day.date)),node('span',asDate(day.date).toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'})));
+ const time=node('time',undefined,'journal-date');time.dateTime=day.date;time.title=pretty(day.date);
+ time.append(node('strong',shortDate(day.date)));
  entry.append(time);const body=node('div');
  const ids=[...new Set(commits.flatMap(c=>c.subjects))].filter(id=>subject==='all'||subject===id);
  for(const id of ids){
   const matches=commits.filter(c=>c.subjects.includes(id));
-  const bullet=node('section',undefined,'journal-subject');bullet.style.setProperty('--subject-color',colors[id]||'#386b59');bullet.style.setProperty('--subject-highlight',highlights[id]||'#d5edbc');
-  const heading=node('h3',undefined,'subject-tag');heading.append(node('mark',data.subjects[id],'subject-highlight'),node('span',plural(matches.length,'edit'),'commit-count'));bullet.append(heading);
-  const lines=node('ul',undefined,'commit-lines');for(const c of matches.slice(0,2))lines.append(commitLine(c));bullet.append(lines);
-  if(matches.length>2){const more=node('details',undefined,'more-edits');more.append(node('summary',plural(matches.length-2,'more edit')));const rest=node('ul',undefined,'commit-lines');for(const c of matches.slice(2))rest.append(commitLine(c));more.append(rest);bullet.append(more);}
+  const bullet=node('details',undefined,'journal-subject');bullet.style.setProperty('--subject-color',colors[id]||'#386b59');bullet.style.setProperty('--subject-highlight',highlights[id]||'#d5edbc');
+  const row=node('summary',undefined,'subject-line');
+  const heading=node('span',undefined,'subject-tag');heading.append(node('mark',data.subjects[id],'subject-highlight'));
+  const preview=matches.find(c=>! /^(?:Remove|Rename|Style|Format|Refine|Streamline|Organize)\b/i.test(c.title))||matches[0];
+  const description=link(compactTitle(preview.title),preview.url);description.className='subject-description';description.title=preview.title;
+  const count=node('span',String(matches.length),'commit-count');count.title=plural(matches.length,'commit')+' · expand for details';
+  count.setAttribute('aria-label',plural(matches.length,'commit'));
+  row.append(heading,description,count);bullet.append(row);
+  const lines=node('ul',undefined,'commit-lines');for(const c of matches)lines.append(commitLine(c));bullet.append(lines);
   body.append(bullet);
  }
  if(day.reflection)body.append(node('p',day.reflection,'reflection'));

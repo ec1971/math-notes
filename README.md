@@ -23,8 +23,8 @@ not a record of completed study.
 
 Open [the study journal](study-tracker/index.html) in a browser. It is a compact,
 offline notebook-style bullet journal with a Gantt subject timeline and a yearly daily-activity
-grid. Each date groups recorded work into subject-highlighted bullets, with direct
-commit links and expandable details for additional edits. Select a subject, a
+grid. Each date uses one highlighted line per subject, with a shortened commit-title
+preview. Follow the preview link or expand the line for all commits. Select a subject, a
 week, or a day in the charts to focus the journal; browse by week or month.
 Earlier editorial summaries remain available as expandable context.
 No server or installation is needed. Recorded edits describe work, not mastery.
