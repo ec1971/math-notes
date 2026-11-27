@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Embed math activity and checked summaries in the offline progress page.
+"""Refresh the daily journal, Git activity, and checked summaries offline.
 
 --draft --since YYYY-MM-DD --until YYYY-MM-DD prints period evidence for review.
 Only milestones.json supplies summaries; Git activity never implies mastery.
@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / 'study-tracker/index.html'
 CATALOG = ROOT / 'study-tracker/milestones.json'
+JOURNAL = ROOT / 'study-tracker/journal.json'
 ZONE = ZoneInfo('America/New_York')
 REPO = 'https://github.com/ec1971/math-notes'
 SUBJECTS = {
@@ -23,6 +24,7 @@ SUBJECTS = {
     'linear-algebra': 'Linear algebra', 'measure-theory': 'Measure theory · Tao',
     'impa-measure-theory': 'Measure theory · IMPA',
     'fourier-analysis': 'Fourier analysis', 'probability': 'Probability',
+    'markov-chains': 'Markov chains',
     'number-theory': 'Number theory', 'putnam': 'Putnam',
 }
 
@@ -58,10 +60,10 @@ def activity():
         if not files:
             continue
         stamp = dt.datetime.fromisoformat(timestamp.replace('Z', '+00:00')).astimezone(ZONE)
-        result.append(dict(sha=sha, date=stamp.date().isoformat(), title=title,
+        result.append(dict(sha=sha, date=stamp.date().isoformat(), timestamp=stamp.isoformat(), title=title,
                            files=files, subjects=sorted({p.split('/')[0] for p in files}),
                            url=f'{REPO}/commit/{sha}'))
-    return sorted(result, key=lambda c: (c['date'], c['sha']), reverse=True)
+    return sorted(result, key=lambda c: (c['timestamp'], c['sha']), reverse=True)
 
 
 def milestones(head):
@@ -89,6 +91,30 @@ def milestones(head):
             sources.append(dict(path=value, url=f'{REPO}/blob/{revision}/{value}'))
         result.append({**entry, 'evidence': evidence, 'sources': sources})
     return result
+
+
+def journal(commits):
+    """Append recorded days and commits, preserving the learner's own notes."""
+    catalog = json.loads(JOURNAL.read_text()) if JOURNAL.exists() else {
+        'author': 'Jingchao Liu', 'timezone': str(ZONE), 'days': []}
+    days = {}
+    for entry in catalog['days']:
+        day = entry['date']
+        date(day)
+        if day in days:
+            raise ValueError(f'Duplicate journal date: {day}')
+        if not all(isinstance(entry.get(key, ''), str) for key in ('reflection', 'next')):
+            raise ValueError(f'Journal notes must be text: {day}')
+        if not isinstance(entry.get('commits', []), list):
+            raise ValueError(f'Journal commits must be a list: {day}')
+        days[day] = {**entry, 'commits': list(entry.get('commits', []))}
+    for commit in reversed(commits):
+        entry = days.setdefault(commit['date'], dict(
+            date=commit['date'], reflection='', next='', commits=[]))
+        if commit['sha'] not in entry['commits']:
+            entry['commits'].append(commit['sha'])
+    catalog['days'] = [days[day] for day in sorted(days)]
+    return catalog
 
 
 def main():
@@ -119,16 +145,20 @@ def main():
                           'periods': drafts}, ensure_ascii=False, indent=2))
         return
     head = git('rev-parse', 'HEAD')
+    checked = milestones(head)
+    daily = journal(commits)
     data = dict(author='Jingchao Liu', timezone=str(ZONE), head=head,
-                subjects=SUBJECTS, milestones=milestones(head), activity=commits)
+                subjects=SUBJECTS, milestones=checked, activity=commits,
+                journal=daily['days'])
     encoded = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     html = PAGE.read_text()
     pattern = r'(<script id="progress-data" type="application/json">)[\s\S]*?(</script>)'
     updated, count = re.subn(pattern, lambda m: m[1] + '\n' + encoded + '\n' + m[2], html)
     if count != 1:
         raise ValueError('Expected exactly one progress-data placeholder; no files changed')
+    JOURNAL.write_text(json.dumps(daily, ensure_ascii=False, indent=2) + '\n')
     PAGE.write_text(updated)
-    print(f'Updated {PAGE.relative_to(ROOT)}: {len(data["milestones"])} summaries, {len(commits)} math commits, snapshot {head[:7]}.')
+    print(f'Updated {PAGE.relative_to(ROOT)}: {len(daily["days"])} journal days, {len(commits)} math commits, snapshot {head[:7]}.')
 
 
 if __name__ == '__main__':

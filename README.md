@@ -21,23 +21,28 @@ not a record of completed study.
 
 ## Math progress
 
-Open [the math progress tracker](study-tracker/index.html) in a browser. It is a
-compact offline page styled after One Pager, with a Gantt-style subject timeline
-and a GitHub-style yearly activity grid. Select a subject or week in the timeline,
-or select a day in the grid to see its Git activity and any broader summaries
-covering that day. The year selector, subject filter, and idea search update the
-charts. Summary rows expand to show the full account, recall questions, source
-links, and Git evidence. Grid shading counts commits; timeline bars mark weeks
-with recorded work, leaving inactive weeks empty. No server
-or installation is needed. Commit counts describe recorded activity, not mastery.
+Open [the study journal](study-tracker/index.html) in a browser. It is a compact,
+offline bullet journal with a Gantt subject timeline and a yearly daily-activity
+grid. Each date groups recorded work into subject-colored bullets, with direct
+commit links and expandable details for additional edits. Select a subject, a
+week, or a day in the charts to focus the journal; browse by week or month.
+Earlier editorial summaries remain available as expandable context.
+No server or installation is needed. Recorded edits describe work, not mastery.
 The [21-day study-cycle log](study-tracker/2026-11-16-21-day-cycle.md) remains a
 separate, manually filled session record.
 
-Refresh activity after committing study work:
+After committing study work, append new days and refresh the page:
 
 ```sh
 python3 scripts/update-math-progress.py
 ```
+
+The refresh updates [journal.json](study-tracker/journal.json) from Git history
+using New York dates, adding each commit once. Entries are stored in date order
+and shown newest first. To record a personal reflection or next step, edit the
+entry's `reflection` or `next` text and run the refresh again. These fields are
+preserved; the script does not invent reflections or assessments. Git activity
+includes Markov chains alongside the other mathematical subjects.
 
 For a period review, gather the relevant commits and source paths (inclusive
 New York dates):
@@ -52,7 +57,7 @@ diffs and current notes, then add selected summaries to
 unique `id`, a subject directory name in `subject`, ISO `start`/`end` dates,
 `title`, `summary`, evidence commit refs in `evidence`, note paths in `sources`,
 and optional `question` and `origin`. Omit the draft's `commits` field. Run the
-refresh command again to embed the summaries. It validates evidence ancestry
+refresh command again to embed the summaries as journal context. It validates evidence ancestry
 and source links before changing the page; it never writes to the notebooks.
 
 Earlier math summaries were recovered from the deleted `LEARNING_ROADMAP.html`.
