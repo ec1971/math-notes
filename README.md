@@ -22,8 +22,8 @@ not a record of completed study.
 ## Math progress
 
 Open [the study journal](study-tracker/index.html) in a browser. It is a compact,
-offline bullet journal with a Gantt subject timeline and a yearly daily-activity
-grid. Each date groups recorded work into subject-colored bullets, with direct
+offline notebook-style bullet journal with a Gantt subject timeline and a yearly daily-activity
+grid. Each date groups recorded work into subject-highlighted bullets, with direct
 commit links and expandable details for additional edits. Select a subject, a
 week, or a day in the charts to focus the journal; browse by week or month.
 Earlier editorial summaries remain available as expandable context.
