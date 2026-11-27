@@ -22,12 +22,12 @@ not a record of completed study.
 ## Math progress
 
 Open [the study journal](study-tracker/index.html) in a browser. It is a compact,
-offline bullet journal styled after One Pager: pale gray-lilac background, white
-panels, thin borders, compact controls, and rose accents. The journal comes first, with a Gantt
-subject timeline and yearly daily-activity grid below it. The journal uses a single page at an A5-like reading width, with dates in the
-margin and one compact line per subject. Days read chronologically, so new work
-follows earlier entries. Soft subject highlights match the One Pager / YPT palette; previews link to commits. Follow the preview link or expand the line for all commits. Select a subject, a
-week, or a day in the charts to focus the journal; browse by week or month.
+offline bullet journal styled after One Pager: gray-lilac background, white
+panels, fine borders, and rose accents. The A5-width journal comes first, with
+the Gantt timeline and daily-activity grid below it. Each date has one highlighted
+line per subject, summarizing the mathematical topics worked on. Expand a line
+for its linked commits. Days read chronologically within the selected week or
+month; select a subject, week, or day in the charts to focus the journal.
 Earlier editorial summaries remain available as expandable context.
 No server or installation is needed. Recorded edits describe work, not mastery.
 The [21-day study-cycle log](study-tracker/2026-11-16-21-day-cycle.md) remains a
@@ -40,11 +40,14 @@ python3 scripts/update-math-progress.py
 ```
 
 The refresh updates [journal.json](study-tracker/journal.json) from Git history
-using New York dates, adding each commit once. Entries are stored in date order
-and shown chronologically within each selected week or month. To record a personal reflection or next step, edit the
-entry's `reflection` or `next` text and run the refresh again. These fields are
-preserved; the script does not invent reflections or assessments. Git activity
-includes Markov chains alongside the other mathematical subjects.
+using New York dates, adding each commit once. To record a personal reflection
+or next step, edit the entry's `reflection` or `next` text. After reviewing a
+day's work, add a `summaries` object mapping subject IDs to short topic summaries,
+for example `"markov-chains": "Markov foundations & PageRank"`. Run the refresh
+again to display these edits. Personal notes and reviewed summaries are preserved;
+the script does not invent reflections or assessments. Without a reviewed
+summary, it uses changed chapter names as topic labels. Git activity includes
+Markov chains alongside the other mathematical subjects.
 
 For a period review, gather the relevant commits and source paths (inclusive
 New York dates):

@@ -2,10 +2,12 @@
 """Refresh the daily journal, Git activity, and checked summaries offline.
 
 --draft --since YYYY-MM-DD --until YYYY-MM-DD prints period evidence for review.
-Only milestones.json supplies summaries; Git activity never implies mastery.
+Daily topic summaries live in journal.json; longer reviews in milestones.json.
+Git activity never implies mastery.
 Author: Jingchao Liu
 """
 import argparse
+from collections import Counter, defaultdict
 import datetime as dt
 import json
 from pathlib import Path
@@ -107,6 +109,11 @@ def journal(commits):
             raise ValueError(f'Journal notes must be text: {day}')
         if not isinstance(entry.get('commits', []), list):
             raise ValueError(f'Journal commits must be a list: {day}')
+        summaries = entry.get('summaries', {})
+        if not isinstance(summaries, dict) or any(
+                subject not in SUBJECTS or not isinstance(text, str) or not text.strip()
+                for subject, text in summaries.items()):
+            raise ValueError(f'Invalid daily topic summaries: {day}')
         days[day] = {**entry, 'commits': list(entry.get('commits', []))}
     for commit in reversed(commits):
         entry = days.setdefault(commit['date'], dict(
@@ -115,6 +122,33 @@ def journal(commits):
             entry['commits'].append(commit['sha'])
     catalog['days'] = [days[day] for day in sorted(days)]
     return catalog
+
+
+def topic_labels(commits):
+    """Use changed chapter names as a factual fallback, rather than edit messages."""
+    paths = defaultdict(Counter)
+    for commit in commits:
+        for value in commit['files']:
+            path = Path(value)
+            subject = path.parts[0]
+            paths[commit['date'], subject][value] += 1
+    result = {}
+    for key, counts in paths.items():
+        chapters = {path: count for path, count in counts.items() if '/chapters/' in path}
+        candidates = Counter(chapters or counts)
+        labels = []
+        for value, _ in candidates.most_common():
+            stem = re.sub(r'^(?:appendix[-_])?\d+[-_]', '', Path(value).stem)
+            text = re.sub(r'[-_]+', ' ', stem).strip()
+            if not text or text.lower() in ('main', 'readme'):
+                continue
+            text = text[0].upper() + text[1:]
+            if text not in labels:
+                labels.append(text)
+            if len(labels) == 2:
+                break
+        result[key] = ' · '.join(labels) or 'Notes and exercises'
+    return result
 
 
 def main():
@@ -147,9 +181,13 @@ def main():
     head = git('rev-parse', 'HEAD')
     checked = milestones(head)
     daily = journal(commits)
+    labels = topic_labels(commits)
+    display_days = [{**entry, 'topics': {
+        subject: text for (day, subject), text in labels.items() if day == entry['date']
+    }} for entry in daily['days']]
     data = dict(author='Jingchao Liu', timezone=str(ZONE), head=head,
                 subjects=SUBJECTS, milestones=checked, activity=commits,
-                journal=daily['days'])
+                journal=display_days)
     encoded = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     html = PAGE.read_text()
     pattern = r'(<script id="progress-data" type="application/json">)[\s\S]*?(</script>)'
