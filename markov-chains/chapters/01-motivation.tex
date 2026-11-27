@@ -1,0 +1,134 @@
+\section{Motivation}
+
+One motivation for studying Markov chains is to extend results such as the
+law of large numbers beyond the IID setting. Identical distributions alone
+do not suffice: if $X$ is a fair Bernoulli variable and $X_n=X$ for every $n$,
+then the sample average is always $X$, not its expectation $1/2$.
+We therefore seek a tractable structure for dependence.
+
+\subsection{Conditional independence and the Markov assumption}
+
+\begin{defi}
+For discrete random variables $A,B,C$, the notation $A\perp B$ means
+independence:
+\[
+  \mathbb P(A=a,B=b)=\mathbb P(A=a)\mathbb P(B=b).
+\]
+The notation $A\perp B\mid C$ means conditional independence given $C$:
+for every $c$ with $\mathbb P(C=c)>0$,
+\[
+  \mathbb P(A=a,B=b\mid C=c)
+  =\mathbb P(A=a\mid C=c)\mathbb P(B=b\mid C=c)
+\]
+for all $a,b$. Equivalently, whenever the conditioning event has positive
+probability,
+\[
+  \mathbb P(B=b\mid A=a,C=c)=\mathbb P(B=b\mid C=c).
+\]
+\end{defi}
+
+The equivalence follows by dividing the factorization by
+$\mathbb P(A=a\mid C=c)$ when this is positive; when it is zero, both sides
+of the factorization vanish.
+
+The Markov assumption is informally expressed as
+\[
+  \text{Past}\perp\text{Future}\mid\text{Present}.
+\]
+Here $\perp$ denotes independence and the vertical bar means given.
+For the next state, this says
+\begin{align*}
+ &\mathbb P(X_{n+1}=y\mid X_0=x_0,\ldots,X_n=x_n)\\
+ &\qquad=\mathbb P(X_{n+1}=y\mid X_n=x_n).
+\end{align*}
+The past and future need not be independent unconditionally; the present
+contains all the information from the past needed to predict the next
+state. The extension to the entire future will be justified later.
+
+\begin{eg}
+For a random walk $X_{n+1}=X_n+\xi_{n+1}$ with independent fair
+$\pm1$ increments independent of the initial state, two different histories
+ending at $X_n=3$ give the same next-step probabilities:
+$1/2$ each for states $2$ and $4$. Successive positions are nevertheless
+dependent.
+\end{eg}
+
+\subsection{PageRank}
+
+Let $G=(V,E)$ be a finite directed graph of webpages, $N=|V|$, and
+$L(i)=|\{j:(i,j)\in E\}|$. A random surfer follows a uniformly chosen
+outgoing link, or chooses a uniformly random page when no link exists:
+\[
+ \widehat p_{ij}=
+ \begin{cases}
+  1/L(i)& L(i)>0,\ (i,j)\in E,\\
+  0& L(i)>0,\ (i,j)\notin E,\\
+  1/N& L(i)=0.
+ \end{cases}
+\]
+To avoid becoming trapped in a subset of pages, choose the hyperlink
+rule with probability $\alpha\in(0,1)$ and teleport uniformly with
+probability $1-\alpha$. Conditional on the current page being $i$,
+partition according to the two mutually exclusive mechanisms. The law of
+total probability gives
+\[
+ p_{ij}=\alpha\widehat p_{ij}+\frac{1-\alpha}{N}.
+\]
+Thus the $N\times N$ transition matrix $P=(p_{ij})$ satisfies
+\[
+ \sum_{j\in V}p_{ij}=1,\qquad
+ p_{ij}\geq \frac{1-\alpha}{N}>0.
+\]
+
+\subsubsection{Evolution of distributions}
+
+Let $\lambda_n=(\mathbb P(X_n=i):i\in V)$ be the row vector giving
+the distribution at time $n$. The initial distribution $\lambda_0$ is
+specified separately from $P$. By the law of total probability,
+\[
+ (\lambda_{n+1})_j
+ =\sum_{i\in V}\mathbb P(X_n=i)p_{ij}
+ =\sum_{i\in V}(\lambda_n)_i p_{ij}.
+\]
+Hence
+\[
+ \lambda_{n+1}=\lambda_n P,\qquad \lambda_n=\lambda_0P^n.
+\]
+Matrix multiplication is precisely the law of total probability in
+this setting.
+
+\subsubsection{Motivation for invariant distributions}
+
+The natural importance score is the empirical visit frequency
+\[
+ \widehat\pi_i^{(n)}=\frac1n\sum_{k=0}^{n-1}
+ \mathbf 1_{\{X_k=i\}}.
+\]
+Counting visits by simulating a surfer is a natural way to estimate this
+quantity, but convergence and independence of the starting page need
+justification because the observations are dependent.
+
+Instead, seek a probability distribution $\pi$ unchanged by one step:
+\[
+ \pi P=\pi,\qquad \pi_i\geq0,\qquad \sum_i\pi_i=1.
+\]
+This is a normalized nonnegative left eigenvector of $P$ with
+eigenvalue $1$. If the distribution has a limit, the evolution equation
+motivates this fixed-point equation (passing to the limit is immediate
+for finite $V$).
+
+\begin{remark}
+Distinguish three notions:
+\begin{align*}
+ \text{Invariant distribution:}\quad &\pi P=\pi;\\
+ \text{Limiting distribution:}\quad &\lambda_n\to\pi;\\
+ \text{Long-run visit frequency:}\quad
+ &\widehat\pi_i^{(n)}\to\pi_i\quad\text{almost surely}.
+\end{align*}
+These need not coincide in general. The convergence and ergodic
+theorems will establish the conditions under which they agree.
+For the finite PageRank chain, teleportation ensures the relevant
+conditions; the justification is deferred. In particular, the ergodic
+theorem links the empirical frequencies we originally wanted to measure
+to the invariant distribution that we can compute from $P$.
+\end{remark}
