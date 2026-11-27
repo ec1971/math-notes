@@ -26,7 +26,7 @@ offline bullet journal styled after One Pager: pale gray-lilac background, white
 panels, thin borders, compact controls, and rose accents. The journal comes first, with a Gantt
 subject timeline and yearly daily-activity grid below it. The journal uses a single page at an A5-like reading width, with dates in the
 margin and one compact line per subject. Days read chronologically, so new work
-follows earlier entries. Vivid highlighters identify subjects; previews link to commits. Follow the preview link or expand the line for all commits. Select a subject, a
+follows earlier entries. Soft subject highlights match the One Pager / YPT palette; previews link to commits. Follow the preview link or expand the line for all commits. Select a subject, a
 week, or a day in the charts to focus the journal; browse by week or month.
 Earlier editorial summaries remain available as expandable context.
 No server or installation is needed. Recorded edits describe work, not mastery.
