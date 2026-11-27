@@ -24,8 +24,9 @@ not a record of completed study.
 Open [the study journal](study-tracker/index.html) in a browser. It is a compact,
 offline bullet journal styled after One Pager: pale gray-lilac background, white
 panels, thin borders, compact controls, and rose accents. The journal comes first, with a Gantt
-subject timeline and yearly daily-activity grid below it. The journal uses a compact notebook spread: dated blocks, fine dividers, and
-one highlighted line per subject with a shortened commit-title preview. Follow the preview link or expand the line for all commits. Select a subject, a
+subject timeline and yearly daily-activity grid below it. The journal uses a single page at an A5-like reading width, with dates in the
+margin and one compact line per subject. Days read chronologically, so new work
+follows earlier entries. Vivid highlighters identify subjects; previews link to commits. Follow the preview link or expand the line for all commits. Select a subject, a
 week, or a day in the charts to focus the journal; browse by week or month.
 Earlier editorial summaries remain available as expandable context.
 No server or installation is needed. Recorded edits describe work, not mastery.
@@ -40,7 +41,7 @@ python3 scripts/update-math-progress.py
 
 The refresh updates [journal.json](study-tracker/journal.json) from Git history
 using New York dates, adding each commit once. Entries are stored in date order
-and shown newest first. To record a personal reflection or next step, edit the
+and shown chronologically within each selected week or month. To record a personal reflection or next step, edit the
 entry's `reflection` or `next` text and run the refresh again. These fields are
 preserved; the script does not invent reflections or assessments. Git activity
 includes Markov chains alongside the other mathematical subjects.
