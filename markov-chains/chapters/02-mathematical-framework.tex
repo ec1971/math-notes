@@ -216,3 +216,50 @@ and
 \]
 for every history of positive probability.
 \end{defi}
+
+\begin{thm}[Characterization by joint path probabilities]
+Let $\lambda$ be a probability distribution on $I$ and $P$ a
+stochastic matrix. Then $X$ is $\operatorname{Markov}(\lambda,P)$
+if and only if, for every $n\geq0$ and $x_0,\ldots,x_n\in I$,
+\[
+    \mathbb P(X_0=x_0,\ldots,X_n=x_n)
+    =\lambda(x_0)\prod_{k=1}^n p_{x_{k-1}x_k}.
+\]
+The empty product for $n=0$ is $1$.
+\end{thm}
+\begin{proof}
+($\Rightarrow$) For $n=0$, the equality is the definition of the
+initial distribution. For $n\geq1$, by conditional probability and
+the Markov property together with time-homogeneity,
+\begin{align*}
+    &\mathbb P(X_0=x_0,\ldots,X_n=x_n)\\
+    &=\mathbb P(X_0=x_0,\ldots,X_{n-1}=x_{n-1})\\
+    &\qquad{}\times
+      \underbrace{\mathbb P(X_n=x_n\mid X_0=x_0,\ldots,X_{n-1}=x_{n-1})}
+      _{p_{x_{n-1}x_n}}\\
+    &=\mathbb P(X_0=x_0,\ldots,X_{n-1}=x_{n-1})p_{x_{n-1}x_n}.
+\end{align*}
+If the preceding history has probability zero, the first and last
+expressions are both zero, so the recursion still holds.
+Iterating the recursion gives the desired product.
+
+($\Leftarrow$) Taking $n=0$ gives $\mathbb P(X_0=x_0)=\lambda(x_0)$.
+For a history of positive probability, the assumed factorization gives
+\begin{align*}
+    &\mathbb P(X_n=x_n\mid X_0=x_0,\ldots,X_{n-1}=x_{n-1})\\
+    &=\frac{\mathbb P(X_0=x_0,\ldots,X_n=x_n)}
+      {\mathbb P(X_0=x_0,\ldots,X_{n-1}=x_{n-1})}\\
+    &=\frac{\lambda(x_0)\prod_{k=1}^{n}p_{x_{k-1}x_k}}
+      {\lambda(x_0)\prod_{k=1}^{n-1}p_{x_{k-1}x_k}}\\
+    &=p_{x_{n-1}x_n}.
+\end{align*}
+Thus the defining conditions for $\operatorname{Markov}(\lambda,P)$
+hold.
+\end{proof}
+
+\begin{remark}
+The initial distribution and transition matrix determine all
+finite-dimensional joint distributions: consecutive path probabilities
+are given by the product formula, and probabilities involving only
+selected times follow by summing over the omitted states.
+\end{remark}
