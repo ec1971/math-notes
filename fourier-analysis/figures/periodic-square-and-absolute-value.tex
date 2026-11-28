@@ -1,0 +1,42 @@
+% !TeX root = ../main.tex
+% Coordinates: u=x/pi, v=F_1/pi^2 (left), v=F_2/pi (right).
+\begin{tikzpicture}[x=0.7cm,y=1.7cm,font=\small]
+  \foreach \offset/\index/\height in {0/1/{\pi^2},5.8/2/{\pi}}{
+    \begin{scope}[xshift=\offset cm]
+      \node at (0,1.45) {$F_{\index}$};
+      \draw[->,black!50] (-3.15,0) -- (3.3,0) node[right] {$x$};
+      \draw[->,black!50] (0,-0.06) -- (0,1.2);
+      \draw[black!45] (-0.06,1) -- (0.06,1);
+      \node[left,black!65] at (0,1.05) {$\height$};
+      \foreach \u/\lab in {-2/{-2\pi},-1/{-\pi},1/{\pi},2/{2\pi}}{
+        \draw[black!45] (\u,0.025) -- (\u,-0.025);
+        \node[below,black!65] at (\u,-0.025) {$\lab$};
+      }
+      \node[below left,black!65] at (0,0) {$0$};
+      \foreach \u in {-1,1}{
+        \draw[densely dotted,black!35] (\u,0) -- (\u,1.12);
+      }
+      \foreach \shift in {-2,2}{
+        \ifnum\index=1
+          \draw[thick,dashed,blue!55!black,domain=-1:1,samples=61]
+            plot ({\x+\shift},{\x*\x});
+        \else
+          \draw[thick,dashed,blue!55!black]
+            ({\shift-1},1) -- (\shift,0) -- ({\shift+1},1);
+        \fi
+      }
+      \ifnum\index=1
+        \draw[thick,blue!70!black,domain=-1:1,samples=61]
+          plot (\x,{\x*\x});
+      \else
+        \draw[thick,blue!70!black] (-1,1) -- (0,0) -- (1,1);
+        \foreach \u in {-2,0,2}{
+          \fill[blue!70!black] (\u,0) circle (1.5pt);
+        }
+      \fi
+      \foreach \u in {-1,1}{
+        \fill[blue!70!black] (\u,1) circle (1.5pt);
+      }
+    \end{scope}
+  }
+\end{tikzpicture}
