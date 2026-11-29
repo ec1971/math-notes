@@ -489,3 +489,101 @@ if $A'$ specifies only those retained states, then
 where the sum is over complete past assignments consistent with $A'$.
 Thus the two collections are independent under $\mathbb Q$.
 \hfill$\square$
+
+\paragraph{Alternative proof of part (2): consecutive segments.}
+Instead of introducing missing future states during the main proof,
+first prove independence for complete finite segments, then extend
+to arbitrary finite selections by marginalization. This separates
+the Markov-chain argument from a general probability argument.
+
+\emph{Step 1: Marginalization preserves independence.}
+Work under any probability measure $\mathbb Q$. Suppose that two
+finite collections $(U_0,\ldots,U_r)$ and $(V_0,\ldots,V_s)$ are
+independent. Let $A'$ and $B'$ specify arbitrary subsets of the
+first and second collections, respectively. Write $A_a$ and $B_b$
+for the elementary events specifying all the coordinates of the
+respective collections, where $a,b$ range over complete assignments
+consistent with $A',B'$. Then
+\[
+    A'=\bigsqcup_a A_a,\qquad B'=\bigsqcup_b B_b,
+    \qquad
+    A'\cap B'=\bigsqcup_{a,b}(A_a\cap B_b).
+\]
+These unions are countable and disjoint because the variables take
+values in countable state spaces and distinct complete assignments
+cannot occur simultaneously. By countable additivity and the
+assumed independence,
+\begin{align*}
+    \mathbb Q(A'\cap B')
+    &=\sum_{a,b}\mathbb Q(A_a\cap B_b)\\
+    &=\sum_{a,b}\mathbb Q(A_a)\mathbb Q(B_b)\\
+    &=\underbrace{\sum_a\mathbb Q(A_a)}_{\mathbb Q(A')}
+      \underbrace{\sum_b\mathbb Q(B_b)}_{\mathbb Q(B')}\\
+    &=\mathbb Q(A')\mathbb Q(B').
+\end{align*}
+The separation of the double sum is valid since the summands are
+nonnegative and each factor depends on only one summation index.
+Thus arbitrary subsets of independent collections are independent.
+In particular, for infinite sequences it suffices to establish
+independence for every pair of finite initial segments: every finite
+selection is contained in some such segment.
+
+\emph{Step 2: Choose consecutive trajectories.}
+Return to the conditional probability measure
+$\mathbb Q=\mathbb P(\,\cdot\mid C)$, where $C=\{X_m=i\}$ and
+$\mathbb P(C)>0$. For every $n\geq0$, let
+\begin{align*}
+    A&=\{\underbrace{X_0=y_0,\ldots,X_m=y_m}_{\text{past and present}}\},\\
+    B&=\{\underbrace{X_m=x_0,\ldots,X_{m+n}=x_n}_{\text{shifted trajectory}}\}.
+\end{align*}
+By step 1, it suffices to establish
+\[
+    \mathbb Q(A\cap B)=\mathbb Q(A)\mathbb Q(B)
+\]
+for these events and every choice of state values.
+If $y_m\neq i$ or $x_0\neq i$, at least one event has zero conditional
+probability, and both sides vanish. Hence assume $y_m=x_0=i$.
+
+\emph{Step 3: Factorize the joint path directly.}
+The event $A\cap B$ now specifies a complete consecutive trajectory
+from time $0$ to time $m+n$, with the shared state $X_m=i$
+specified only once. There are no missing states to sum over.
+Since $A\subseteq C$, the joint path characterization gives
+\begin{align*}
+    \mathbb Q(A\cap B)
+    &=\frac{\mathbb P(A\cap B\cap C)}{\mathbb P(C)}\\
+    &=\frac{\mathbb P(A\cap B)}{\mathbb P(C)}\\
+    &=\frac{1}{\mathbb P(C)}
+      \underbrace{\lambda(y_0)\prod_{t=1}^{m}p_{y_{t-1}y_t}}
+      _{\text{past path factors}}
+      \underbrace{\prod_{t=1}^{n}p_{x_{t-1}x_t}}
+      _{\text{future path factors}}\\
+    &=\frac{\overbrace{\lambda(y_0)\prod_{t=1}^{m}p_{y_{t-1}y_t}}
+      ^{\mathbb P(A)}}{\mathbb P(C)}
+      \underbrace{\mathbb P(B\mid C)}_{\text{by part (1)}}\\
+    &=\underbrace{\frac{\mathbb P(A)}{\mathbb P(C)}}
+      _{\mathbb P(A\mid C)}\mathbb P(B\mid C)\\
+    &=\mathbb Q(A)\mathbb Q(B).
+\end{align*}
+The past product is $\mathbb P(A)$ by the joint path characterization
+applied up to time $m$. The future product is $\mathbb P(B\mid C)$
+by part (1), since $\delta_i(x_0)=1$. Empty products are interpreted
+as one, so the argument includes $m=0$ and $n=0$.
+
+\emph{Step 4: Extend to arbitrary selections.}
+Any finite selection from the shifted process is contained in
+$X_m,\ldots,X_{m+n}$ for sufficiently large $n$. Any selection from
+the past is contained in $X_0,\ldots,X_m$. Applying step 1 under
+$\mathbb Q$ to these two finite collections gives the required
+factorization for every finite selection. This proves independence
+under the conditional measure.
+\hfill$\square$
+
+\begin{remark}[Comparison of the two proofs]
+Both proofs use the same path factorization and countable additivity.
+The direct proof marginalizes over missing future states before
+factorizing the probability. The alternative proves factorization
+for complete trajectories first and marginalizes afterward, using
+a general preservation-of-independence argument. The latter avoids
+interleaving missing-state sums with the Markov-chain calculation.
+\end{remark}
