@@ -3,6 +3,16 @@
 \section{Linear maps}
 
 \subsection{Definitions and examples}
+% Naylor, lectures 4--7; supplemented by Sheets 1 and 2.
+\begin{defi}[Linear map]
+  A map $\alpha:U\to V$ is linear if
+  $\alpha(au+bv)=a\alpha(u)+b\alpha(v)$.
+  An endomorphism has equal domain and codomain; an isomorphism is
+  a bijective linear map (its inverse is linear).
+  The image $\im\alpha=\{\alpha(u):u\in U\}$ and kernel
+  $\ker\alpha=\{u:\alpha(u)=0\}$ are subspaces.
+  Injectivity is equivalent to $\ker\alpha=\{0\}$.
+\end{defi}
 
 \begin{defi}[Addition and scalar multiplication of linear maps]
   Let $U,V$ be vector spaces over $\F$, and let
@@ -32,11 +42,106 @@
   (Exercise~4(c)).
 \end{eg}
 
-% Additional definitions and examples to be added incrementally.
+\begin{prop}
+  Composition of linear maps is linear and distributes over addition
+  and scalar multiplication in either argument, whenever defined.
+\end{prop}
+\begin{proof}
+  Evaluate at a vector; for distribution in the inner argument,
+  use linearity of the outer map. For example,
+  $(\alpha+\beta)\gamma(u)=\alpha(\gamma(u))+\beta(\gamma(u))$.
+\end{proof}
+For composable maps,
+\[
+  \im(\beta\alpha)=\beta(\im\alpha)\subseteq\im\beta.
+\]
+This is simply $\{\beta(\alpha(u)):u\in U\}$.
+In particular postcomposition with an isomorphism preserves rank,
+as does precomposition with an isomorphism (which preserves the image).
+Also
+\[
+  \im(\alpha+\beta)\subseteq\im\alpha+\im\beta,\qquad
+  \ker\alpha\cap\ker\beta\subseteq\ker(\alpha+\beta).
+\]
+Both may be strict, e.g. $\alpha=I,\beta=-I$ on a nonzero space.
+
+\begin{prop}[Maps determined by a basis]
+  Given a basis $(u_i)$ of $U$, any assignment $u_i\mapsto v_i\in V$
+  extends uniquely to a linear map $U\to V$.
+\end{prop}
+\begin{proof}
+  Define $\alpha(\sum_i a_i u_i)=\sum_i a_i v_i$ using the unique
+  basis expansion; this is linear and forced by linearity.
+\end{proof}
+If $\dim U=n$ and $\dim V=m$, then $\dim\mathcal L(U,V)=mn$:
+each of $n$ basis images is freely specified by $m$ coordinates.
+More generally, if $Y\leq U$, $Z\leq V$ have dimensions $p,q$,
+the subspace of maps with $\alpha(Y)\subseteq Z$ has dimension
+$pq+(n-p)m$. Extend a basis of $Y$ to one of $U$; the first $p$
+images lie in $Z$, and the others are unrestricted (Sheet 1, Q11).
+
+\begin{prop}[Projections]
+  If $\alpha^2=\alpha$ for an endomorphism, then
+  $V=\ker\alpha\oplus\im\alpha$. Conversely a decomposition
+  $V=K\oplus I$ defines the idempotent projection $k+i\mapsto i$.
+\end{prop}
+\begin{proof}
+  Write $v=(v-\alpha v)+\alpha v$. The first term lies in the kernel,
+  the second in the image. On the image $\alpha$ is the identity,
+  so the intersection is zero. This does not require finite dimension.
+\end{proof}
+
 
 \subsection{Linear maps and matrices}
 
-% Placeholder for future study.
+\begin{defi}[Matrix of a linear map]
+  For ordered bases $B=(u_1,\ldots,u_n)$ of $U$ and
+  $C=(v_1,\ldots,v_m)$ of $V$, define $[\alpha]_{C\leftarrow B}=(a_{ij})$
+  by $\alpha(u_j)=\sum_i a_{ij}v_i$.
+  Thus $[\alpha(u)]_C=[\alpha]_{C\leftarrow B}[u]_B$.
+\end{defi}
+The correspondence $\mathcal L(U,V)\cong\operatorname{Mat}_{m,n}(\F)$
+is linear and bijective by the basis assignment proposition.
+The matrix units $e_{ij}$ (one in entry $(i,j)$, zero elsewhere)
+form a basis of the matrix space.
+Composition corresponds to matrix multiplication:
+$[\beta\alpha]_{D\leftarrow B}=[\beta]_{D\leftarrow C}
+[\alpha]_{C\leftarrow B}$; apply both sides to coordinate columns.
+The image of a matrix acting on standard coordinate vectors is the
+span of its columns, hence its rank is the column rank.
+
+\begin{prop}[Rank factorisation; Sheet 2, Q2]
+  The rank $r$ of an $m\times n$ matrix $A$ is the least nonnegative
+  integer $k$ such that $A=BC$ for an $m\times k$ matrix $B$ and a
+  $k\times n$ matrix $C$ (allow empty matrices for $r=0$).
+\end{prop}
+\begin{proof}
+  Select $r$ independent columns $v_1,\ldots,v_r$ of $A$ spanning
+  its image. Take $B=(v_1\ \cdots\ v_r)$. Express each column
+  $a_j=\sum_i c_{ij}v_i$ and set $C=(c_{ij})$.
+  The $j$-th column of $BC$ is $a_j$, hence $A=BC$.
+  For any other factorisation $A=DE$ through $\F^k$,
+  $\im A\subseteq\im D$, giving $r\leq\rank D\leq k$.
+\end{proof}
+\begin{eg}
+  \[
+  \begin{pmatrix}1&0&2\\0&1&3\\1&1&5\end{pmatrix}
+  =\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}
+   \begin{pmatrix}1&0&2\\0&1&3\end{pmatrix}.
+  \]
+  The first factor embeds coordinate space into the actual image;
+  it is not generally an identity matrix padded with zeros.
+  The second factor supplies coordinates in the chosen image basis.
+\end{eg}
+\begin{cor}[Row rank equals column rank]
+  $\rank A^T=\rank A$.
+\end{cor}
+\begin{proof}
+  Transposing a rank factorisation gives $A^T=C^TB^T$, so
+  $\rank A^T\leq\rank A$ by minimality. Apply the same inequality
+  to $A^T$ for the reverse inequality.
+\end{proof}
+
 
 \subsection{The first isomorphism theorem and the rank-nullity theorem}
 \label{la:sec:rank-nullity}
@@ -51,15 +156,128 @@
   \]
 \end{defi}
 
+\begin{thm}[First isomorphism theorem]
+  For a linear map $\alpha:U\to V$, the map
+  $U/\ker\alpha\to\im\alpha$, $u+\ker\alpha\mapsto\alpha(u)$,
+  is an isomorphism.
+\end{thm}
+\begin{proof}
+  Two cosets coincide iff their representatives differ by a kernel
+  vector, iff their images coincide. This gives well-definedness
+  and injectivity; surjectivity and linearity are immediate.
+\end{proof}
 The rank--nullity theorem states that
 \[
   r(\alpha)+n(\alpha)=\dim U.
 \]
 
-\subsection{Change of basis}
+The dimension identity follows from the quotient dimension formula.
+Equivalently, extend a kernel basis to a basis of $U$; the images of
+the added vectors form a basis of $\im\alpha$: they span by expansion,
+and a relation among them gives a kernel vector, forcing the coefficients
+to vanish.
 
-% Placeholder for future study.
+\begin{prop}[Restriction and rank]
+  For $W\leq U$ finite-dimensional,
+  $\ker(\alpha|_W)=W\cap\ker\alpha$ and
+  \[
+    0\leq r(\alpha)-r(\alpha|_W)\leq\dim U-\dim W.
+  \]
+  Equality on the left iff the image is preserved; on the right iff
+  $\ker\alpha\subseteq W$.
+\end{prop}
+\begin{proof}
+  The image inclusion proves the lower bound. Rank--nullity gives the
+  rank loss as the codimension of $W$ minus the nullity loss, which is
+  nonnegative by kernel inclusion. Equality conditions follow directly.
+\end{proof}
+
+\begin{prop}[Rank of a composition operator; Sheet 1, Q15]
+  For fixed $\alpha:T\to U$, $\beta:V\to W$ of ranks $r,s$ in finite
+  dimensions, the linear map $\Phi:\mathcal L(U,V)\to\mathcal L(T,W)$,
+  $\theta\mapsto\beta\theta\alpha$, has rank $rs$.
+\end{prop}
+\begin{proof}
+  Linearity follows from the composition laws. Extend a kernel basis
+  of $\alpha$ to a basis of $T$ by $t_1,\ldots,t_r$; then
+  $u_i=\alpha(t_i)$ form a basis of $\im\alpha$.
+  Every $\Phi(\theta)$ kills the kernel and sends each $t_i$ into
+  $\im\beta$, so its values are determined by $r$ vectors with $s$
+  coordinates each. All choices are independent: for arbitrary
+  $y_i\in\im\beta$, choose $v_i$ with $\beta(v_i)=y_i$, extend the
+  $u_i$ to a basis of $U$, and define $\theta(u_i)=v_i$ and zero on
+  added basis vectors. Then $\Phi(\theta)(t_i)=y_i$.
+  Evaluation at the $t_i$ is therefore a linear isomorphism from
+  $\im\Phi$ to $(\im\beta)^r$, of dimension $rs$.
+\end{proof}
+The remaining basis images of $\theta$ do not affect the composition;
+the rank counts freedom in the resulting maps, not in $\theta$.
+
+\subsection{Change of basis}
+Let $P$ have columns the new domain basis in the old basis, and $Q$
+have columns the new codomain basis in the old basis. Then
+$[u]_{\rm old}=P[u]_{\rm new}$, and the new matrix of a map with old
+matrix $A$ is $Q^{-1}AP$. This follows by converting input coordinates
+to old ones, applying $A$, then converting output coordinates to new ones.
+For an endomorphism with the same basis in domain and codomain,
+the formula becomes $P^{-1}AP$ (similarity).
+
+\begin{thm}[Equivalence and rank]
+  Every rank-$r$ matrix is equivalent under independent invertible
+  left and right factors to a rectangular block matrix
+  $\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$.
+  Matrices of the same size are equivalent iff their ranks agree.
+\end{thm}
+\begin{proof}
+  Extend a kernel basis in the domain; use the images of the added
+  vectors as the first $r$ members of a codomain basis and complete
+  it. In these bases the matrix has the asserted form (order the
+  kernel vectors last). Invertible changes preserve rank.
+\end{proof}
 
 \subsection{Elementary matrix operations}
 
-% Placeholder for future study.
+\begin{defi}[Elementary matrices]
+  An elementary matrix is obtained from $I_n$ by one elementary
+  operation. For row operations, the three types and inverses are
+  \[
+  \begin{array}{c|c|c}
+  \text{Operation}&\text{Matrix}&\text{Inverse}\\ \hline
+  R_i\leftrightarrow R_j&P_{ij}&P_{ij}\\
+  R_i\leftarrow\lambda R_i&T_i(\lambda)&T_i(\lambda^{-1})\\
+  R_i\leftarrow R_i+\lambda R_j&I_n+\lambda e_{ij}&I_n-\lambda e_{ij}
+  \end{array}
+  \]
+  Here $i\ne j$ for types I and III, $\lambda\ne0$ for type II,
+  $P_{ij}$ swaps rows of the identity and
+  $T_i(\lambda)$ changes its $i$-th diagonal entry to $\lambda$.
+  For type III, $e_{ij}^2=0$.
+\end{defi}
+Left multiplication performs the corresponding row operation;
+right multiplication performs column operations (the transpose
+gives the corresponding column convention).
+Row operations preserve rank: if $E$ is elementary,
+$\ker(EA)=\ker A$ by invertibility of $E$, hence rank--nullity.
+Alternatively $\im(EA)=E(\im A)$ is isomorphic to $\im A$.
+
+Gaussian elimination produces row echelon form: select a nonzero
+pivot in the first available column, swap it into place, and eliminate
+entries below it; repeat on the remaining rows and columns.
+Scale pivots to one and eliminate above them for reduced echelon form.
+For an invertible square matrix every column has a pivot, so the
+reduced form is $I_n$.
+
+\begin{thm}[Invertible matrices and elementary operations; Sheet 2, Q1]
+  A square matrix is invertible iff it is a product of elementary
+  matrices.
+\end{thm}
+\begin{proof}
+  Products of invertible matrices are invertible, with inverse
+  given by the inverses in reverse order. Conversely, elimination
+  of an invertible $A$ gives $E_k\cdots E_1A=I_n$, so
+  $A=E_1^{-1}\cdots E_k^{-1}$, a product of elementary matrices.
+\end{proof}
+To compute the inverse, the \emph{original} operations (not their
+inverses) give $A^{-1}=E_k\cdots E_1$. Applying the same operations
+to both blocks of $(A\mid I)$ yields $(I\mid A^{-1})$.
+
