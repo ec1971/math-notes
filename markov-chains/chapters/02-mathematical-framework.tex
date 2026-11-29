@@ -408,3 +408,84 @@ Explicitly, for every such choice of indices and state values,
     &=\mathbb P(X_{i_1}=x_1,\ldots,X_{i_k}=x_k\mid X_m=i)\\
     &\qquad\times\mathbb P(X_0=y_0,\ldots,X_m=y_m\mid X_m=i).
 \end{align*}
+
+\paragraph{Proof of part (2): derivation.}
+Assume $y_m=i$; otherwise $\mathbb P(A\mid C)=0$ and both
+sides vanish. If $i_1=m$, also assume $x_1=i$; otherwise
+$\mathbb P(B\mid C)=0$ and both sides vanish.
+
+Set $z_m=i$ and $z_{i_j}=x_j$ for $1\leq j\leq k$.
+Write $\sum_{\text{missing}}$ for the sum over all values in $I$
+of the remaining unspecified $z_t$, $m<t\leq i_k$.
+If there are no missing states, the sum consists of a single term;
+empty transition products equal one.
+
+Starting from the left-hand side,
+\begin{align*}
+    &\mathbb P(A\cap B\mid C)\\
+    &=\frac{\mathbb P(A\cap B\cap C)}{\mathbb P(C)}
+      &&\text{(1)}\\
+    &=\frac{\mathbb P(A\cap B)}{\mathbb P(C)}
+      &&\text{(2)}\\
+    &=\frac{1}{\mathbb P(C)}\sum_{\text{missing}}
+      \mathbb P\big(A,X_{m+1}=z_{m+1},\ldots,X_{i_k}=z_{i_k}\big)
+      &&\text{(3)}\\
+    &=\frac{1}{\mathbb P(C)}\sum_{\text{missing}}
+      \underbrace{\lambda(y_0)\prod_{t=1}^{m}p_{y_{t-1}y_t}}
+      _{\text{past path factors}}
+      \underbrace{\prod_{t=m+1}^{i_k}p_{z_{t-1}z_t}}
+      _{\text{future path factors}}
+      &&\text{(4)}\\
+    &=\frac{\lambda(y_0)\prod_{t=1}^{m}p_{y_{t-1}y_t}}
+      {\mathbb P(C)}
+      \sum_{\text{missing}}\prod_{t=m+1}^{i_k}p_{z_{t-1}z_t}
+      &&\text{(5)}\\
+    &=\frac{\overbrace{\lambda(y_0)\prod_{t=1}^{m}p_{y_{t-1}y_t}}
+      ^{\mathbb P(A)}}{\mathbb P(C)}
+      \underbrace{\mathbb P(B\mid C)}_{\text{by part (1)}}
+      &&\text{(6)}\\
+    &=\underbrace{\frac{\mathbb P(A)}{\mathbb P(C)}}
+      _{\mathbb P(A\mid C)}\mathbb P(B\mid C)
+      &&\text{(7)}\\
+    &=\mathbb P(A\mid C)\mathbb P(B\mid C).
+\end{align*}
+The steps are justified as follows:
+\begin{enumerate}
+    \item Definition of conditional probability.
+    \item $A\subseteq C$, since $y_m=i$.
+    \item Marginalize over missing future states (countable additivity
+    over disjoint complete trajectories).
+    \item Apply the joint path characterization to each complete
+    trajectory, splitting its transition product at time $m$.
+    \item Pull out the past factors, which do not depend on the
+    summation variables.
+    \item Apply part (1) and marginalize, as detailed below.
+    \item Apply the joint path characterization to the past alone
+    and use $A\subseteq C$.
+\end{enumerate}
+
+\emph{Detail of step (6).}
+Under $\mathbb P(\,\cdot\mid C)$, part (1) says that the shifted
+process is $\operatorname{Markov}(\delta_i,P)$. Hence, by the joint
+path characterization under this conditional measure,
+\begin{align*}
+    \mathbb P(B\mid C)
+    &=\sum_{\text{missing}}
+      \mathbb P(X_{m+1}=z_{m+1},\ldots,
+      X_{i_k}=z_{i_k}\mid C)\\
+    &=\sum_{\text{missing}}\prod_{t=m+1}^{i_k}p_{z_{t-1}z_t}.
+\end{align*}
+This is exactly the sum in step (5).
+
+Finally, independence for a subset of the past follows by summing
+the established factorization over the omitted past states:
+if $A'$ specifies only those retained states, then
+\[
+    \mathbb Q(A'\cap B)
+    =\sum_{A\subseteq A'}\mathbb Q(A\cap B)
+    =\underbrace{\sum_{A\subseteq A'}\mathbb Q(A)}_{\mathbb Q(A')}
+      \mathbb Q(B),
+\]
+where the sum is over complete past assignments consistent with $A'$.
+Thus the two collections are independent under $\mathbb Q$.
+\hfill$\square$
