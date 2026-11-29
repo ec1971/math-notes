@@ -9,6 +9,7 @@
   The dual space of $V$ over $\F$ is $V^*=\mathcal L(V,\F)$.
   Its elements are called linear functionals (or linear forms).
 \end{defi}
+
 \begin{eg}
   On the real polynomial space, evaluation at a fixed scalar $x$
   defines a linear functional $\varepsilon_x(p)=p(x)$.
@@ -21,6 +22,7 @@
   satisfying $\xi_i(x_j)=\delta_{ij}$.
   In particular $\dim V^*=\dim V$.
 \end{thm}
+
 \begin{proof}
   Define $\xi_i(\sum_j a_jx_j)=a_i$. These are linear and uniquely
   determined by their values on the basis. If $\theta\in V^*$ then
@@ -30,15 +32,44 @@
   since the two sides agree on each $x_j$. Evaluating a linear
   relation among the $\xi_i$ on each $x_j$ proves independence.
 \end{proof}
-A dual basis is specific to the chosen primal basis: each functional
-extracts one coordinate in that basis.
+
+\begin{lemma}[Coordinate extraction]
+  Let $(x_1,\ldots,x_n)$ be a basis of $V$ with dual basis
+  $(\xi_1,\ldots,\xi_n)$. Then for every $v\in V$,
+  \[
+    v=\sum_{i=1}^n \xi_i(v)x_i.
+  \]
+\end{lemma}
+
+\begin{proof}
+  Write $v=\sum_{j=1}^n a_jx_j$. By linearity and the defining
+  property of the dual basis,
+  \[
+    \xi_i(v)=\sum_{j=1}^n a_j\xi_i(x_j)
+    =\sum_{j=1}^n a_j\delta_{ij}=a_i.
+  \]
+  Thus $\xi_i(v)$ is precisely the $i$-th coordinate of $v$.
+\end{proof}
 
 \subsection{Changing the dual basis}
-Let $y_j=\sum_i p_{ij}x_i$ be a new basis, and let $\eta_j$ be its
-dual basis. Permuting the primal basis induces the same permutation
-of the dual basis. Rescaling $y_j=\lambda_jx_j$ induces
-$\eta_j=\lambda_j^{-1}\xi_j$ for each nonzero $\lambda_j$.
-In both cases $\eta_i(y_j)=\delta_{ij}$ verifies the claim.
+
+Let $(y_1,\ldots,y_n)$ be a new basis, with dual basis $(\eta_1,\ldots,\eta_n)$.
+
+\begin{eg}[Permutation and rescaling]
+  If $\sigma$ is a permutation, then
+  \[
+    y_i=x_{\sigma(i)}\quad\Longrightarrow\quad
+    \eta_i=\xi_{\sigma(i)}.
+  \]
+  If $\lambda_i\ne0$, then
+  \[
+    y_i=\lambda_i x_i\quad\Longrightarrow\quad
+    \eta_i=\lambda_i^{-1}\xi_i.
+  \]
+  Both follow by checking $\eta_i(y_j)=\delta_{ij}$.
+\end{eg}
+
+Write $y_j=\sum_i p_{ij}x_i$ for the general change of basis.
 
 \begin{prop}[Dual change of basis]
   Let $P=(p_{ij})$ have columns the new primal basis in the old one.
@@ -51,14 +82,18 @@ In both cases $\eta_i(y_j)=\delta_{ij}$ verifies the claim.
   matrix whose columns are the coordinates of the new dual
   basis in the old dual basis is $P^{-T}$.
 \end{prop}
+
 \begin{proof}
   Write $\eta_i=\sum_k a_{ik}\xi_k$. Since
   $\eta_i(y_j)=\sum_k a_{ik}p_{kj}=(AP)_{ij}$, the required
   Kronecker delta condition is exactly $AP=I_n$.
 \end{proof}
-A functional acting on a coordinate column is represented by a row,
-so the rows of $P^{-1}$ are the representations of the new functionals
-in the original coordinates.
+
+\begin{remark}
+  A functional acting on a coordinate column is represented by a row.
+  Thus the rows of $P^{-1}$ represent the new functionals in the
+  original coordinates.
+\end{remark}
 
 \begin{remark}[Direct derivation without a matrix formula]
   For arbitrary $\theta\in V^*$,
@@ -73,11 +108,16 @@ in the original coordinates.
   This is the same change-of-basis identity derived without
   guessing candidate functionals (Sheet 2, Q3).
 \end{remark}
+
 \begin{eg}
   For $(y_1,y_2,y_3,y_4)=(x_1+x_2,x_2+x_3,x_3+x_4,x_4)$,
   comparing coefficients gives
-  $\xi_1=\eta_1$, $\xi_2=\eta_1+\eta_2$,
-  $\xi_3=\eta_2+\eta_3$, $\xi_4=\eta_3+\eta_4$.
+  \[
+    \begin{aligned}
+      \xi_1&=\eta_1, & \xi_2&=\eta_1+\eta_2,\\
+      \xi_3&=\eta_2+\eta_3, & \xi_4&=\eta_3+\eta_4.
+    \end{aligned}
+  \]
   Thus the new dual basis is
   \[
     (\xi_1,\ \xi_2-\xi_1,\ \xi_3-\xi_2+\xi_1,\
@@ -98,6 +138,7 @@ in the original coordinates.
           \frac{t-a_j}{a_k-a_j},\qquad 0\leq k\leq n.
   \]
 \end{prop}
+
 \begin{proof}
   To isolate one evaluation in a linear relation, choose
   $p_k(t)=\prod_{j\ne k}(t-a_j)$. It vanishes at every other
@@ -116,19 +157,29 @@ Thus polynomial interpolation is the reconstruction of a polynomial
 from its coordinates in the evaluation-based system. The exercise
 takes $a_k=k$.
 
-\subsection{Annihilators and dual maps}
-% Reference recap (Naylor, lectures 8--9); further exercise review pending.
+\subsection{Annihilators}
+% Includes Sheet 2, Q5(b).
 \begin{defi}[Annihilator]
   For $U\leq V$, define
-  $U^\circ=\{\theta\in V^*:\theta(u)=0\text{ for all }u\in U\}$.
+  \[
+    U^\circ=\{\theta\in V^*:\theta(u)=0\text{ for all }u\in U\}.
+  \]
   It is a subspace by pointwise linearity.
 \end{defi}
+
 \begin{lemma}[Dimension of the annihilator]
   Let $U\leq V$, where $V$ is finite-dimensional. Then
   \[
     \dim V=\dim U+\dim U^\circ.
   \]
+  More precisely, if $(e_1,\ldots,e_k)$ is a basis of $U$ extended
+  to a basis $(e_1,\ldots,e_n)$ of $V$ with dual basis
+  $(\varepsilon_1,\ldots,\varepsilon_n)$, then
+  \[
+    U^\circ=\langle\varepsilon_{k+1},\ldots,\varepsilon_n\rangle.
+  \]
 \end{lemma}
+
 \begin{proof}
   Write $n=\dim V$ and $k=\dim U$. Choose a basis
   $(e_1,\ldots,e_k)$ of $U$ and extend it to a basis
@@ -158,6 +209,7 @@ takes $a_k=k$.
   because they are a subset of a basis. They therefore form a basis
   of $U^\circ$, so $\dim U^\circ=n-k$.
 \end{proof}
+
 \begin{remark}
   The annihilator is a space of functionals, not the kernel of
   one functional on $V$. Alternatively, apply rank--nullity to
@@ -171,24 +223,78 @@ takes $a_k=k$.
   identity.
 \end{remark}
 
+\begin{prop}[Annihilator reverses inclusion]
+  Let $A,B\leq V$, with $V$ finite-dimensional. Then
+  \[
+    A\leq B\iff B^\circ\leq A^\circ,\qquad
+    A=V\iff A^\circ=\{0\}.
+  \]
+\end{prop}
+
+\begin{proof}
+  If $A\leq B$, every functional vanishing on $B$ also vanishes on
+  $A$, so $B^\circ\leq A^\circ$.
+
+  Conversely, suppose $B^\circ\leq A^\circ$. Extend a basis
+  $(e_1,\ldots,e_k)$ of $B$ to a basis $(e_1,\ldots,e_n)$ of $V$,
+  with dual basis $(\varepsilon_1,\ldots,\varepsilon_n)$.
+  By the annihilator dimension lemma,
+  $\varepsilon_i\in B^\circ\subseteq A^\circ$ for $i>k$.
+  Hence $\varepsilon_i(a)=0$ for all $a\in A$ and $i>k$.
+  By coordinate extraction,
+  \[
+    a=\sum_{i=1}^n\varepsilon_i(a)e_i
+      =\sum_{i=1}^k\varepsilon_i(a)e_i\in B.
+  \]
+  Thus $A\leq B$.
+
+  Finally, $V^\circ=\{0\}$ by definition. If $A^\circ=\{0\}$,
+  the dimension lemma gives $\dim A=\dim V$, hence $A=V$.
+\end{proof}
+
+\subsection{Dual maps and the double dual}
+% Reference recap; further exercise review pending.
+
 \begin{defi}[Dual map]
   For $\alpha:V\to W$ linear, define
   $\alpha^*:W^*\to V^*$ by $\alpha^*(\theta)=\theta\circ\alpha$.
   This is linear by the composition laws.
 \end{defi}
-If $\alpha$ has matrix $A$ in given primal bases, then $\alpha^*$
-has matrix $A^T$ in the corresponding dual bases (in reverse order).
-Indeed, for primal basis vectors $x_j$ and output dual functionals
-$\eta_i$, $(\alpha^*\eta_i)(x_j)=\eta_i(\alpha x_j)=a_{ij}$.
-Consequently in finite dimensions $\rank\alpha^*=\rank\alpha$.
-The identities $(\beta\alpha)^*=\alpha^*\beta^*$ and
-$(\mathrm{id}_V)^*=\mathrm{id}_{V^*}$ follow by composition.
+
+\begin{prop}[Matrix of the dual map]
+  If $\alpha$ has matrix $A$ in given finite primal bases, then
+  $\alpha^*$ has matrix $A^T$ in the corresponding dual bases
+  (in reverse order). In particular $\rank\alpha^*=\rank\alpha$.
+\end{prop}
+
+\begin{proof}
+  For primal basis vectors $x_j$ and output dual functionals $\eta_i$,
+  \[
+    (\alpha^*\eta_i)(x_j)=\eta_i(\alpha x_j)=a_{ij}.
+  \]
+  Thus the $(j,i)$ entry of the dual matrix is $a_{ij}$.
+  Equality of ranks follows from row rank equalling column rank.
+\end{proof}
+
+\begin{prop}
+  For composable linear maps $\alpha,\beta$,
+  \[
+    (\beta\alpha)^*=\alpha^*\beta^*,\qquad
+    (\mathrm{id}_V)^*=\mathrm{id}_{V^*}.
+  \]
+\end{prop}
+
+\begin{proof}
+  Both identities follow by evaluating on a functional and using
+  associativity of composition.
+\end{proof}
 
 \begin{prop}[Kernel and image of the dual map]
   In finite dimensions,
   $\ker\alpha^*=(\im\alpha)^\circ$ and
   $\im\alpha^*=(\ker\alpha)^\circ$.
 \end{prop}
+
 \begin{proof}
   The first follows directly from the definition.
   Every $\theta\circ\alpha$ vanishes on $\ker\alpha$,
@@ -201,6 +307,7 @@ $(\mathrm{id}_V)^*=\mathrm{id}_{V^*}$ follow by composition.
   $J(v)(\theta)=\theta(v)$ is linear and is an isomorphism when
   $V$ is finite-dimensional.
 \end{thm}
+
 \begin{proof}
   Linearity follows by evaluating on arbitrary $\theta$.
   For nonzero $v$, extend $v$ to a basis and take the first dual
