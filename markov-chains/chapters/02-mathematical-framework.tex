@@ -295,3 +295,67 @@ $i\in I$ with $\mathbb P(X_m=i)>0$. Conditional on $X_m=i$,
     \item $(X_{m+n})_{n\geq0}$ is independent of $X_0,\ldots,X_m$.
 \end{enumerate}
 \end{thm}
+
+\begin{proof}[Proof of part (1)]
+Let $Y_k=X_{m+k}$ for $k\geq0$. Throughout this proof, $x_k$ denotes
+a possible value of $Y_k=X_{m+k}$, not of $X_k$; in particular,
+$x_0$ is a possible value of $X_m$.
+By the joint path characterization, it suffices to show that
+\[
+    \mathbb P(X_m=x_0,\ldots,X_{m+n}=x_n\mid X_m=i)
+    =\delta_i(x_0)\prod_{k=1}^n p_{x_{k-1}x_k}
+\]
+for every $n\geq0$ and $x_0,\ldots,x_n\in I$.
+
+\emph{Step 1: Expand the conditional probability.}
+Let $A=\{X_m=x_0,\ldots,X_{m+n}=x_n\}$ and $C=\{X_m=i\}$.
+If $x_0=i$, then $A\subseteq C$ and $A\cap C=A$;
+otherwise $A\cap C=\varnothing$. Thus
+$\mathbb P(A\cap C)=\delta_i(x_0)\mathbb P(A)$, and
+\[
+    \mathbb P(A\mid C)
+    =\delta_i(x_0)\frac{\mathbb P(A)}{\mathbb P(X_m=i)}.
+    \tag{*}
+\]
+The delta encodes these two cases; it comes directly from the
+intersection in the numerator of the conditional probability.
+
+\emph{Step 2: Reintroduce the history to apply the path theorem.}
+The path characterization is stated for paths starting at time zero.
+For $m\geq1$, sum over all possible preceding states
+$y_0,\ldots,y_{m-1}\in I$ to obtain
+\begin{align*}
+    \mathbb P(A)
+    &=\sum_{y_0,\ldots,y_{m-1}\in I}
+      \mathbb P(X_0=y_0,\ldots,X_{m-1}=y_{m-1},A)\\
+    &=\sum_{y_0,\ldots,y_{m-1}\in I}
+      \underbrace{\lambda(y_0)
+      \prod_{k=1}^{m-1}p_{y_{k-1}y_k}\,p_{y_{m-1}x_0}}
+      _{\text{path probability up to time }m}
+      \prod_{k=1}^n p_{x_{k-1}x_k}\\
+    &=\underbrace{\sum_{y_0,\ldots,y_{m-1}\in I}
+      \lambda(y_0)\prod_{k=1}^{m-1}p_{y_{k-1}y_k}\,p_{y_{m-1}x_0}}
+      _{\mathbb P(X_m=x_0)}
+      \prod_{k=1}^n p_{x_{k-1}x_k}\\
+    &=\mathbb P(X_m=x_0)\prod_{k=1}^n p_{x_{k-1}x_k}.
+\end{align*}
+The first equality is countable additivity over the disjoint
+histories, and the second is the joint path characterization.
+The future transition factors do not depend on the summation
+variables, so they can be pulled outside the sum. The remaining
+sum is precisely the marginal probability of $X_m=x_0$.
+For $m=0$, the last equality is the original path characterization.
+
+\emph{Step 3: Substitute into $(*)$.}
+\begin{align*}
+    \mathbb P(A\mid C)
+    &=\delta_i(x_0)
+      \frac{\mathbb P(X_m=x_0)}{\mathbb P(X_m=i)}
+      \prod_{k=1}^n p_{x_{k-1}x_k}\\
+    &=\delta_i(x_0)\prod_{k=1}^n p_{x_{k-1}x_k},
+\end{align*}
+since the ratio is one when $x_0=i$ and the delta vanishes
+otherwise. By the joint path characterization, the shifted
+process under $\mathbb P(\,\cdot\mid X_m=i)$ is
+$\operatorname{Markov}(\delta_i,P)$.
+\end{proof}
