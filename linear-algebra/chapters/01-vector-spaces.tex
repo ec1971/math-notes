@@ -3,6 +3,13 @@
 \section{Vector spaces}
 
 \subsection{Definitions and examples}
+% Naylor, lectures 1--3; supplemented by Example Sheet 1.
+\begin{defi}[Vector space]
+  An $\F$-vector space is an abelian group $(V,+)$ with scalar multiplication
+  satisfying $\lambda(u+v)=\lambda u+\lambda v$,
+  $(\lambda+\mu)v=\lambda v+\mu v$, $(\lambda\mu)v=\lambda(\mu v)$
+  and $1v=v$.
+\end{defi}
 
 
 \begin{eg}[Spaces of functions]
@@ -50,9 +57,50 @@
   If not, $U$ cannot be a subspace; if so, closure must still be checked.
 \end{remark}
 
+\subsection{Subspace operations and quotients}
+\begin{defi}
+  For $U,W\leq V$, their sum is $U+W=\{u+w:u\in U,w\in W\}$.
+  Both $U+W$ and $U\cap W$ are subspaces, by closure under linear
+  combinations. The sum is the smallest subspace containing both.
+\end{defi}
+\begin{remark}
+  $U\cup W$ is a subspace iff one contains the other: otherwise choose
+  $u\in U\setminus W$, $w\in W\setminus U$; their sum lies in neither.
+  In general
+  \[
+    T+(U\cap W)\subseteq(T+U)\cap(T+W),\quad
+    (T\cap W)+(U\cap W)\subseteq(T+U)\cap W.
+  \]
+  Both inclusions can be strict for three distinct lines in $\R^2$
+  (Sheet 1, Q3).
+\end{remark}
+\begin{defi}[Quotient space]
+  For $U\leq V$, $V/U=\{v+U:v\in V\}$, with
+  $v+U=w+U$ iff $v-w\in U$. The operations are
+  $(v+U)+(w+U)=(v+w)+U$ and $\lambda(v+U)=\lambda v+U$.
+  They are well-defined because $U$ is closed under linear
+  combinations; the vector space axioms follow from those of $V$.
+\end{defi}
+
 \subsection{Linear independence, bases and the Steinitz exchange lemma}
 
-% Placeholder for future study.
+\begin{defi}[Span, independence and basis]
+  The span of $S\subseteq V$ consists of all finite linear combinations
+  of members of $S$ (the empty span is $\{0\}$).
+  A family is linearly independent if every finite linear combination
+  equal to zero has all coefficients zero. A basis is an independent
+  spanning family; equivalently, every vector has a unique finite
+  expansion in that family.
+\end{defi}
+
+\begin{lemma}[Steinitz exchange lemma]
+  If $v_1,\ldots,v_r$ are independent and $w_1,\ldots,w_s$ span $V$,
+  then $r\leq s$ and $r$ of the spanning vectors can be replaced by
+  the $v_i$ while retaining a spanning family.
+\end{lemma}
+\begin{proof}
+  Inductively suppose $v_1,\ldots,v_i$ together with the remaining
+  $w
 
 \subsection{Direct sums}
 
@@ -104,3 +152,136 @@ ensures uniqueness.
     v=\sum_{i=1}^k u_i,\qquad u_i\in U_i.
   \]
 \end{defi}
+s span $V$. Expand $v_{i+1}$ in this family. Some remaining
+  $w$ has nonzero coefficient, since otherwise $v_{i+1}$ lies in
+  the span of its predecessors. Solve for that $w$ and replace it by
+  $v_{i+1}$. Each step consumes one $w$, proving the claim.
+\end{proof}
+\begin{cor}
+  All bases of a finite-dimensional space have the same size, its
+  dimension. An independent family extends to a basis using vectors
+  from any prescribed spanning family; a finite spanning family
+  contains a basis. In dimension $n$, an independent family of $n$
+  vectors or a spanning family of $n$ vectors is a basis.
+\end{cor}
+\begin{proof}
+  Apply exchange in both directions to two bases. To extend an
+  independent family, append a vector of the prescribed spanning
+  family outside its current span until it spans; exchange bounds
+  the number of steps. To extract a basis, discard dependent vectors.
+\end{proof}
+
+\begin{prop}[Dimension of a sum]
+  For finite-dimensional subspaces $U,W$,
+  $\dim(U+W)=\dim U+\dim W-\dim(U\cap W)$.
+\end{prop}
+\begin{proof}
+  Extend a basis $(z_i)$ of $U\cap W$ to bases $(z_i,u_j)$ of $U$
+  and $(z_i,w_k)$ of $W$. Their combined list $(z_i,u_j,w_k)$
+  spans $U+W$. In a vanishing linear combination, the $w_k$ part
+  belongs to $U\cap W$, hence its coefficients vanish by independence
+  in $W$; independence in $U$ finishes the proof.
+\end{proof}
+\begin{remark}
+  For disjoint independent sets $X,Y$, their union is independent
+  iff their spans have trivial intersection. Testing only individual
+  vectors is insufficient: in $\F^3$, take
+  $X=\{e_1,e_2\}$ and $Y=\{e_3,e_1+e_2+e_3\}$.
+  Neither set has a member in the other's span, yet the union is
+  dependent (Sheet 1, Q13).
+\end{remark}
+
+
+\subsection{Direct sums}
+
+
+\begin{defi}[Internal direct sum]
+  Let $U,W\subseteq V$ be subspaces of a vector space over $\F$.
+  We say that $V$ is the \emph{internal direct sum} of $U$ and $W$, written
+  \[
+    V=U\oplus W,
+  \]
+  if $U+W=V$ and $U\cap W=\{0\}$.
+  In this case $U$ and $W$ are called \emph{complementary subspaces} of $V$.
+\end{defi}
+
+\begin{prop}
+  Let $U,W\subseteq V$ be subspaces. Then $U\cap W=\{0\}$ if and only if
+  every $v\in U+W$ has a unique decomposition $v=u+w$, with
+  $u\in U$ and $w\in W$.
+\end{prop}
+
+\begin{proof}
+  Suppose $U\cap W=\{0\}$. A decomposition exists by the definition of
+  $U+W$. If $v=u+w=u'+w'$, then
+  \[
+    u-u'=w'-w\in U\cap W=\{0\},
+  \]
+  so $u=u'$ and $w=w'$.
+
+  Conversely, suppose every vector in $U+W$ has a unique decomposition.
+  For $z\in U\cap W$, the decompositions
+  \[
+    0=0+0=z+(-z)
+  \]
+  have their first components in $U$ and second components in $W$.
+  Uniqueness gives $z=0$, so $U\cap W=\{0\}$.
+\end{proof}
+
+Thus $V=U\oplus W$ precisely when every vector in $V$ has a unique
+such decomposition: $U+W=V$ ensures existence, and $U\cap W=\{0\}$
+ensures uniqueness.
+
+\begin{defi}[Multiple internal direct sum]
+  Let $U_1,\ldots,U_k\subseteq V$ be subspaces. We write
+  \[
+    V=U_1\oplus\cdots\oplus U_k=\bigoplus_{i=1}^k U_i
+  \]
+  if every $v\in V$ has a unique expression
+  \[
+    v=\sum_{i=1}^k u_i,\qquad u_i\in U_i.
+  \]
+\end{defi}
+
+\begin{prop}[Criteria for a direct sum]
+  If $V=\sum_i U_i$, the sum is direct iff
+  $U_i\cap\sum_{j\ne i}U_j=\{0\}$ for every $i$.
+  Equivalently, bases of the $U_i$ are pairwise disjoint and their
+  union is a basis of $V$.
+\end{prop}
+\begin{proof}
+  Subtract two decompositions and isolate each summand to prove
+  uniqueness from the intersection condition. Conversely, a nonzero
+  vector in one such intersection gives two decompositions.
+  In a direct sum, bases cannot share a nonzero vector, and grouping
+  a linear relation by summand proves independence. Conversely,
+  disjointness and uniqueness of basis expansion imply uniqueness
+  of the grouped decomposition.
+\end{proof}
+Pairwise trivial intersections alone do not suffice: three distinct
+lines in $\R^2$ provide a counterexample (Sheet 1, Q10).
+
+\begin{prop}[Complements]
+  In finite dimensions, given $U\leq V$ and any basis $B$ of $V$,
+  there is a subset $S\subseteq B$ with $V=U\oplus\langle S\rangle$.
+\end{prop}
+\begin{proof}
+  Extend a basis of $U$ using vectors from $B$. The span of the added
+  vectors is a complement by uniqueness of basis expansions.
+\end{proof}
+In particular complements exist, but need not be unique.
+A basis of $U$ extended by $v_1,\ldots,v_k$ gives the quotient basis
+$(v_1+U,\ldots,v_k+U)$, so $\dim(V/U)=\dim V-\dim U$.
+
+\begin{prop}[Common complement]
+  Equal-dimensional subspaces $U,W$ of a finite-dimensional space
+  have a common complement.
+\end{prop}
+\begin{proof}
+  Extend a basis of $K=U\cap W$ by $u_1,\ldots,u_s$ in $U$ and
+  $w_1,\ldots,w_s$ in $W$. Set $L=\langle u_i+w_i:1\leq i\leq s\rangle$.
+  Then $U+L=U+W$, since $w_i=(u_i+w_i)-u_i$. If
+  $\sum_i a_i(u_i+w_i)\in U$, then $\sum_i a_iw_i\in K$,
+  forcing all $a_i=0$. Thus $U+W=U\oplus L=W\oplus L$ by symmetry.
+  Adjoin to $L$ any complement of $U+W$ in $V$ (Sheet 1, Q14).
+\end{proof}
