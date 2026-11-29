@@ -1,11 +1,168 @@
 % !TeX root = ../main.tex
 
 \section{Duality}
+% Naylor, lecture 8; supplemented by Sheet 2, Q3--4.
 
-\subsection{Dual space}
+\subsection{Dual space and dual bases}
 
-% Placeholder for future study.
+\begin{defi}[Dual space]
+  The dual space of $V$ over $\F$ is $V^*=\mathcal L(V,\F)$.
+  Its elements are called linear functionals (or linear forms).
+\end{defi}
+\begin{eg}
+  On the real polynomial space, evaluation at a fixed scalar $x$
+  defines a linear functional $\varepsilon_x(p)=p(x)$.
+  The input is an entire polynomial, not the evaluation point.
+\end{eg}
 
-\subsection{Dual maps}
+\begin{thm}[Dual basis]
+  Given a finite ordered basis $(x_1,\ldots,x_n)$ of $V$,
+  there is a unique dual basis $(\xi_1,\ldots,\xi_n)$ of $V^*$
+  satisfying $\xi_i(x_j)=\delta_{ij}$.
+  In particular $\dim V^*=\dim V$.
+\end{thm}
+\begin{proof}
+  Define $\xi_i(\sum_j a_jx_j)=a_i$. These are linear and uniquely
+  determined by their values on the basis. If $\theta\in V^*$ then
+  \[
+    \theta=\sum_i\theta(x_i)\xi_i,
+  \]
+  since the two sides agree on each $x_j$. Evaluating a linear
+  relation among the $\xi_i$ on each $x_j$ proves independence.
+\end{proof}
+A dual basis is specific to the chosen primal basis: each functional
+extracts one coordinate in that basis.
 
-% Placeholder for future study.
+\subsection{Changing the dual basis}
+Let $y_j=\sum_i p_{ij}x_i$ be a new basis, and let $\eta_j$ be its
+dual basis. Permuting the primal basis induces the same permutation
+of the dual basis. Rescaling $y_j=\lambda_jx_j$ induces
+$\eta_j=\lambda_j^{-1}\xi_j$ for each nonzero $\lambda_j$.
+In both cases $\eta_i(y_j)=\delta_{ij}$ verifies the claim.
+
+\begin{prop}[Dual change of basis]
+  Let $P=(p_{ij})$ have columns the new primal basis in the old one.
+  Then
+  \[
+     \eta_i=\sum_k(P^{-1})_{ik}\xi_k.
+  \]
+  Equivalently, with the basis functionals arranged as columns
+  $\boldsymbol\eta=P^{-1}\boldsymbol\xi$; the change-of-basis
+  matrix whose columns are the coordinates of the new dual
+  basis in the old dual basis is $P^{-T}$.
+\end{prop}
+\begin{proof}
+  Write $\eta_i=\sum_k a_{ik}\xi_k$. Since
+  $\eta_i(y_j)=\sum_k a_{ik}p_{kj}=(AP)_{ij}$, the required
+  Kronecker delta condition is exactly $AP=I_n$.
+\end{proof}
+A functional acting on a coordinate column is represented by a row,
+so the rows of $P^{-1}$ are the representations of the new functionals
+in the original coordinates.
+
+\begin{remark}[Direct derivation without a matrix formula]
+  For arbitrary $\theta\in V^*$,
+  \[
+    \sum_i\theta(x_i)\xi_i
+    =\sum_j\theta(y_j)\eta_j
+    =\sum_i\theta(x_i)\left(\sum_j p_{ij}\eta_j\right).
+  \]
+  The values $\theta(x_i)$ can be prescribed independently by the
+  basis assignment theorem. Comparing their coefficients gives
+  $\xi_i=\sum_jp_{ij}\eta_j$. Solve this system for the $\eta_j$.
+  This is the same change-of-basis identity derived without
+  guessing candidate functionals (Sheet 2, Q3).
+\end{remark}
+\begin{eg}
+  For $(y_1,y_2,y_3,y_4)=(x_1+x_2,x_2+x_3,x_3+x_4,x_4)$,
+  comparing coefficients gives
+  $\xi_1=\eta_1$, $\xi_2=\eta_1+\eta_2$,
+  $\xi_3=\eta_2+\eta_3$, $\xi_4=\eta_3+\eta_4$.
+  Thus the new dual basis is
+  \[
+    (\xi_1,\ \xi_2-\xi_1,\ \xi_3-\xi_2+\xi_1,\
+       \xi_4-\xi_3+\xi_2-\xi_1).
+  \]
+  Averaging adjacent old functionals would satisfy one evaluation
+  condition but generally fail the other zero conditions.
+\end{eg}
+
+\subsection{Evaluation functionals and polynomial interpolation}
+\begin{prop}[Lagrange interpolation; Sheet 2, Q4]
+  Let $P_n$ be the space of real polynomials of degree at most $n$,
+  and let $a_0,\ldots,a_n$ be distinct real numbers.
+  The functionals $\varepsilon_{a_i}(p)=p(a_i)$ form a basis of
+  $P_n^*$, dual to the polynomial basis
+  \[
+    L_k(t)=\prod_{\substack{0\leq j\leq n\\j\ne k}}
+          \frac{t-a_j}{a_k-a_j},\qquad 0\leq k\leq n.
+  \]
+\end{prop}
+\begin{proof}
+  To isolate one evaluation in a linear relation, choose
+  $p_k(t)=\prod_{j\ne k}(t-a_j)$. It vanishes at every other
+  evaluation point and is nonzero at $a_k$. Normalizing by
+  $p_k(a_k)$ gives $L_k$ with $\varepsilon_{a_i}(L_k)=\delta_{ik}$.
+  Evaluating a linear relation among the $\varepsilon_{a_i}$ at
+  each $L_k$ proves their independence. Conversely applying each
+  $\varepsilon_{a_i}$ to a relation among the $L_k$ proves independence
+  of the polynomials. Both spaces have dimension $n+1$.
+\end{proof}
+Since the dual basis extracts coordinates, every $p\in P_n$ satisfies
+\[
+  p(t)=\sum_{k=0}^n p(a_k)L_k(t).
+\]
+Thus polynomial interpolation is the reconstruction of a polynomial
+from its coordinates in the evaluation-based system. The exercise
+takes $a_k=k$.
+
+\subsection{Annihilators and dual maps}
+% Reference recap (Naylor, lectures 8--9); further exercise review pending.
+\begin{defi}[Annihilator]
+  For $U\leq V$, define
+  $U^\circ=\{\theta\in V^*:\theta(u)=0\text{ for all }u\in U\}$.
+  It is a subspace by pointwise linearity.
+\end{defi}
+If $V$ is finite-dimensional and the first $k$ vectors of a basis
+span $U$, then the last $n-k$ dual basis functionals span $U^\circ$:
+the first $k$ coefficients of a functional vanish exactly when
+it vanishes on $U$. Hence $\dim U^\circ=\dim V-\dim U$.
+
+\begin{defi}[Dual map]
+  For $\alpha:V\to W$ linear, define
+  $\alpha^*:W^*\to V^*$ by $\alpha^*(\theta)=\theta\circ\alpha$.
+  This is linear by the composition laws.
+\end{defi}
+If $\alpha$ has matrix $A$ in given primal bases, then $\alpha^*$
+has matrix $A^T$ in the corresponding dual bases (in reverse order).
+Indeed, for primal basis vectors $x_j$ and output dual functionals
+$\eta_i$, $(\alpha^*\eta_i)(x_j)=\eta_i(\alpha x_j)=a_{ij}$.
+Consequently in finite dimensions $\rank\alpha^*=\rank\alpha$.
+The identities $(\beta\alpha)^*=\alpha^*\beta^*$ and
+$(\mathrm{id}_V)^*=\mathrm{id}_{V^*}$ follow by composition.
+
+\begin{prop}[Kernel and image of the dual map]
+  In finite dimensions,
+  $\ker\alpha^*=(\im\alpha)^\circ$ and
+  $\im\alpha^*=(\ker\alpha)^\circ$.
+\end{prop}
+\begin{proof}
+  The first follows directly from the definition.
+  Every $\theta\circ\alpha$ vanishes on $\ker\alpha$,
+  giving one inclusion for the second. Both spaces have dimension
+  $\rank\alpha$ by the annihilator formula and the dual rank equality.
+\end{proof}
+
+\begin{thm}[Double dual]
+  The evaluation map $J:V\to V^{**}$ defined by
+  $J(v)(\theta)=\theta(v)$ is linear and is an isomorphism when
+  $V$ is finite-dimensional.
+\end{thm}
+\begin{proof}
+  Linearity follows by evaluating on arbitrary $\theta$.
+  For nonzero $v$, extend $v$ to a basis and take the first dual
+  functional; it evaluates to one at $v$, so $J(v)\ne0$.
+  Thus $J$ is injective and the dimensions agree.
+\end{proof}
+Unlike a choice of dual basis, this identification requires no
+choice of a basis.
