@@ -587,3 +587,93 @@ for complete trajectories first and marginalizes afterward, using
 a general preservation-of-independence argument. The latter avoids
 interleaving missing-state sums with the Markov-chain calculation.
 \end{remark}
+
+\subsection{Marginal distributions and powers of \texorpdfstring{$P$}{P}}
+
+Write $\lambda_n(x)=\mathbb P(X_n=x)$ for the distribution at time $n$.
+We regard a distribution as a row vector indexed by the state space
+$I$, and the transition matrix $P$ as indexed by $I$ in both rows
+and columns. The notation $(\lambda P^n)_x$ means the component
+\emph{corresponding to state $x$}, not necessarily the $x$-th
+component in an ordinal sense. For instance, if $I=\{-2,0,5\}$,
+then $\lambda(5)$ is the component indexed by state $5$, not
+the fifth component. Any consistent ordering of the states may be used.
+
+\begin{prop}[Distribution at time $n$]
+Suppose $X\sim\operatorname{Markov}(\lambda,P)$. Then for all $n\geq0$
+and $x\in I$,
+\[
+    \mathbb P(X_n=x)=(\lambda P^n)_x,
+    \qquad\text{equivalently}\qquad
+    \lambda_n=\lambda P^n.
+\]
+By convention, $P^0$ is the identity matrix.
+\end{prop}
+
+\begin{proof}[Inductive proof]
+For $n=0$, the definition of the initial distribution gives
+\[
+    \mathbb P(X_0=x)=\lambda(x)=(\lambda P^0)_x.
+\]
+Suppose the formula holds at time $n-1$ for every $y\in I$,
+where $n\geq1$. Marginalizing over the immediately preceding state,
+\begin{align*}
+    \mathbb P(X_n=x)
+    &=\sum_{y\in I}\mathbb P(X_{n-1}=y,X_n=x)\\
+    &=\sum_{y\in I}\mathbb P(X_{n-1}=y)
+      \mathbb P(X_n=x\mid X_{n-1}=y)\\
+    &=\sum_{y\in I}
+      \underbrace{(\lambda P^{n-1})_y}_{\text{inductive hypothesis}}
+      \underbrace{p_{yx}}_{\text{transition probability}}\\
+    &=\big((\lambda P^{n-1})P\big)_x\\
+    &=(\lambda P^n)_x.
+\end{align*}
+The penultimate equality is precisely row-vector--matrix
+multiplication. Terms for which $\mathbb P(X_{n-1}=y)=0$
+are zero; the conditional probability in the second line need
+not be evaluated for such terms. The argument establishes the
+recursion $\lambda_n=\lambda_{n-1}P$ directly.
+\end{proof}
+
+\begin{proof}[Direct proof (lecture notes)]
+For $n\geq1$, reintroduce the entire history and apply the joint
+path characterization:
+\begin{align*}
+    \mathbb P(X_n=x)
+    &=\sum_{x_0,\ldots,x_{n-1}\in I}
+      \mathbb P(X_0=x_0,\ldots,X_{n-1}=x_{n-1},X_n=x)\\
+    &=\sum_{x_0,\ldots,x_{n-1}\in I}
+      \lambda(x_0)p_{x_0x_1}\cdots p_{x_{n-1}x}\\
+    &=(\lambda P^n)_x.
+\end{align*}
+The last equality follows by successive matrix multiplications.
+For example, when $n=3$,
+\begin{align*}
+    &\sum_{x_0,x_1,x_2\in I}
+      \lambda(x_0)p_{x_0x_1}p_{x_1x_2}p_{x_2x}\\
+    &=\sum_{x_2\in I}\sum_{x_1\in I}
+      \underbrace{\left(\sum_{x_0\in I}
+      \lambda(x_0)p_{x_0x_1}\right)}_{(\lambda P)_{x_1}}
+      p_{x_1x_2}p_{x_2x}\\
+    &=\sum_{x_2\in I}
+      \underbrace{\left(\sum_{x_1\in I}
+      (\lambda P)_{x_1}p_{x_1x_2}\right)}_{(\lambda P^2)_{x_2}}
+      p_{x_2x}\\
+    &=(\lambda P^3)_x.
+\end{align*}
+The general identity follows by the same successive summations,
+or formally by induction on the number of matrix multiplications.
+The case $n=0$ is immediate from $P^0$ being the identity.
+\end{proof}
+
+\begin{remark}
+For a finite state space, one may first label the states $1,\ldots,N$
+to recover ordinary matrix notation. For an arbitrary countable
+state space the same formulas use sums over $I$. All summands are
+nonnegative, so rearrangements and iterated sums are justified by
+Tonelli's theorem for series.
+
+The direct proof reintroduces the entire history; the inductive
+proof reintroduces only the immediately preceding state and exposes
+the one-step distribution update $\lambda_n=\lambda_{n-1}P$.
+\end{remark}
