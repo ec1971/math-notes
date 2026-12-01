@@ -130,46 +130,73 @@ In both cases the new remainder lies in $[0,k-1]$.
 \end{proof}
 
 \paragraph{Euclidean algorithm.}
-Given $a,b\in\mathbb N$, repeatedly apply the division algorithm:
+Given $a,b\in\mathbb N$, put $r_{-1}=a$ and $r_0=b$.
+At each step divide the preceding pair:
+\[
+    r_{i-2}=q_i r_{i-1}+r_i,\qquad 0\le r_i<r_{i-1}.
+\]
+Stop at the first zero remainder and return the current divisor.
+
+\[
+\begin{array}{c|l|l}
+\text{Step}&\text{General algorithm}&\text{Example: }(372,162)\\
+\hline
+1&a=q_1b+r_1&372=2\cdot162+48\\
+2&b=q_2r_1+r_2&162=3\cdot48+18\\
+3&r_1=q_3r_2+r_3&48=2\cdot18+12\\
+\vdots&\vdots&\vdots\\
+n&r_{n-2}=q_nr_{n-1}+r_n&18=1\cdot12+6\\
+n+1&r_{n-1}=q_{n+1}r_n+0&12=2\cdot6+0\\
+\hline
+\text{Output}&\boxed{r_n}&\boxed{6}
+\end{array}
+\]
+In the example $n=4$; the dots represent omitted symbolic steps,
+not additional numerical divisions.
+If $r_1=0$, return $b$ immediately (i.e.\ $n=0$).
+Termination follows from $b>r_1>r_2>\cdots\ge0$:
+a strictly decreasing sequence of nonnegative integers must reach zero.
+
+\paragraph{Key invariant.}
+Write $D(x,y)=\{d\in\mathbb N:d\mid x,\ d\mid y\}$.
+Whenever $x=qy+r$ with integer $q$,
+\[
+    \boxed{D(x,y)=D(y,r).}
+\]
+Indeed, by closure under integer linear combinations,
 \[
 \begin{aligned}
-    a&=q_1b+r_1, &0\le r_1<b,\\
-    b&=q_2r_1+r_2, &0\le r_2<r_1,\\
-    &\ \vdots\\
-    r_{n-2}&=q_nr_{n-1}+r_n, &0<r_n<r_{n-1},\\
-    r_{n-1}&=q_{n+1}r_n+0.
+d\mid x,\ d\mid y&\implies d\mid(x-qy)=r,\\
+d\mid y,\ d\mid r&\implies d\mid(qy+r)=x.
 \end{aligned}
 \]
-For uniform indexing, put $r_{-1}=a$ and $r_0=b$.
-Stop at the first zero remainder and return the preceding divisor
-(the last nonzero remainder, or $b$ if $r_1=0$).
-The algorithm terminates since the nonnegative integer remainders
-strictly decrease until reaching zero.
+Thus the set of common divisors is preserved at every step.
 
 \begin{thm}[Correctness of the Euclidean algorithm]
 The output of the Euclidean algorithm with input $a,b\in\mathbb N$
 is $\gcd(a,b)$.
 \end{thm}
 \begin{proof}
-If $r_1=0$, then $b\mid a$, so $b$ is a common divisor of $a,b$,
-and every common divisor divides $b$. Hence $\gcd(a,b)=b$.
-
-Otherwise let $r_n>0$ be the last nonzero remainder, with $r_{n+1}=0$.
-We verify both conditions of the GCD definition.
+Let $r_n$ be the returned divisor, with $r_{n+1}=0$
+(including $n=0$ if $r_1=0$).
+By the invariant,
+\[
+    D(a,b)=D(r_n,0).
+\]
+Since every positive integer divides zero, $D(r_n,0)$ is exactly
+the set of positive divisors of $r_n$. Consequently:
 \begin{enumerate}
-    \item \emph{The output is a common divisor.}
-    Since $r_{n-1}=q_{n+1}r_n$, we have $r_n\mid r_{n-1}$.
-    Working backwards through
-    $r_{i-2}=q_ir_{i-1}+r_i$, closure under integer linear combinations
-    shows that if $r_n$ divides $r_{i-1}$ and $r_i$, it also divides
-    $r_{i-2}$. Thus $r_n\mid b$ and $r_n\mid a$.
-    \item \emph{Every common divisor divides the output.}
-    Suppose $d\mid a$ and $d\mid b$. Working forwards through
-    $r_i=r_{i-2}-q_ir_{i-1}$, closure under integer linear combinations
-    gives $d\mid r_1,d\mid r_2,\ldots,d\mid r_n$.
+    \item $r_n\mid a$ and $r_n\mid b$;
+    \item every positive common divisor of $a,b$ divides $r_n$,
+    and hence so does every negative common divisor.
 \end{enumerate}
-Therefore $r_n=\gcd(a,b)$.
+Thus $r_n$ satisfies the defining properties of $\gcd(a,b)$.
 \end{proof}
+
+\begin{remark}
+The two inclusions in the invariant correspond to Naylor's forward
+and backward divisibility arguments, respectively.
+\end{remark}
 
 \noindent\textit{TODO (B\'ezout's identity): coprimality, B\'ezout's identity, its proofs and integer linear equations.}
 
