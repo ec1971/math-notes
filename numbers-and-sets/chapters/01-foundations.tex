@@ -1,91 +1,58 @@
 % !TeX root = ../main.tex
+
 \section{Foundations}
+
 \subsection{Induction and well-ordering}
+
 \begin{thm}[Equivalent principles]
-Let $\mathbb N=\{1,2,\ldots\}$. The following principles are equivalent:
+Let $\mathbb N=\{1,2,\ldots\}$. The following principles are equivalent;
+all indices below range over $\mathbb N$.
 \begin{enumerate}
-\item \textbf{Weak principle of induction (WPI).}
-\[
- P(1)\land[\forall n,\ P(n)\implies P(n+1)]
-\]
-implies $P(n)$ for all $n\in\mathbb N$.
-
-\item \textbf{Strong principle of induction (SPI).}
-\[
- P(1)\land
- [\forall n,\ (\forall k\le n,\ P(k))\implies P(n+1)]
-\]
-implies $P(n)$ for all $n\in\mathbb N$.
-
-\item \textbf{Well-ordering principle (WOP).}
-Every nonempty subset of $\mathbb N$ has a least element.
+    \item \emph{Weak principle of induction (WPI).}
+    If $P(1)$ holds and $P(n)\implies P(n+1)$ for every $n$,
+    then $P(n)$ holds for every $n$.
+    \item \emph{Strong principle of induction (SPI).}
+    If $P(1)$ holds and, for every $n$, the assertions $P(k)$ for
+    all $k\le n$ imply $P(n+1)$, then $P(n)$ holds for every $n$.
+    \item \emph{Well-ordering principle (WOP).}
+    Every nonempty subset of $\mathbb N$ has a least element.
 \end{enumerate}
-All quantified indices above range over $\mathbb N$.
 \end{thm}
 
 \begin{proof}
-\textbf{WPI $\implies$ SPI.} \emph{Strengthen the predicate.}
-
-Assume the hypotheses of SPI and define
+\emph{WPI $\implies$ SPI.}
+Assume the hypotheses of SPI. To apply WPI, strengthen the predicate to
 \[
- Q(n):=[\forall k\le n,\ P(k)].
+    Q(n):=[P(k)\text{ holds for all }k\le n].
 \]
-\begin{itemize}
-\item Base case: $Q(1)$ holds because $P(1)$ holds.
-\item Inductive step: suppose $Q(n)$ holds. The SPI hypothesis
-gives $P(n+1)$. Combining this with $Q(n)$ gives $Q(n+1)$.
-\end{itemize}
-By WPI, $Q(n)$ holds for every $n$, hence so does $P(n)$.
+Then $Q(1)$ holds because $P(1)$ holds. If $Q(n)$ holds, the SPI
+hypothesis gives $P(n+1)$, and hence $Q(n+1)$. By WPI, $Q(n)$ holds
+for every $n$, so $P(n)$ does too.
 
-\medskip
-\noindent\textbf{SPI $\implies$ WPI.}
+\emph{SPI $\implies$ WPI.}
+Assume the hypotheses of WPI. If $P(k)$ holds for all $k\le n$,
+then in particular $P(n)$ holds, so the WPI hypothesis gives $P(n+1)$.
+Thus the hypotheses of SPI are satisfied, and $P(n)$ holds for every $n$.
 
-Assume the hypotheses of WPI. Since
-\[
- [\forall k\le n,\ P(k)]
- \implies P(n)\implies P(n+1),
-\]
-the hypotheses of SPI are satisfied. Applying SPI gives
-$P(n)$ for all $n\in\mathbb N$.
+\emph{WOP $\implies$ SPI.}
+Assume the hypotheses of SPI and argue by least counterexample.
+If $C=\{n\in\mathbb N:\neg P(n)\}$ is nonempty, WOP gives a least
+member $m$. Since $P(1)$ holds, $m>1$. By minimality, $P(k)$ holds
+for all $k<m$, so the SPI hypothesis at $n=m-1$ gives $P(m)$,
+a contradiction. Hence $C=\varnothing$.
 
-\medskip
-\noindent\textbf{WOP $\implies$ SPI.} \emph{Least counterexample.}
-
-Assume the hypotheses of SPI, but suppose the set of counterexamples
-\[
- C=\{n\in\mathbb N:\neg P(n)\}
-\]
-is nonempty. By WOP, $C$ has a least element $m$.
-Since $P(1)$ holds, $m>1$.
-
-By minimality of $m$, $P(k)$ holds for every $k<m$.
-The SPI hypothesis at $n=m-1$ gives
-\[
- [\forall k<m,\ P(k)]\implies P(m),
-\]
-contradicting $m\in C$. Thus $C=\varnothing$.
-
-\medskip
-\noindent\textbf{SPI $\implies$ WOP.} \emph{Inductively exclude every element.}
-
-Suppose $S\subseteq\mathbb N$ has no least element. Define
-\[
- Q(n):=[n\notin S].
-\]
-\begin{itemize}
-\item Base case: $1\notin S$, since otherwise $1$ would be its least element.
-\item Inductive step: suppose $k\notin S$ for every $k\le n$.
-If $n+1\in S$, then $n+1$ would be its least element, a contradiction.
-Thus $n+1\notin S$.
-\end{itemize}
-By SPI, $Q(n)$ holds for all $n\in\mathbb N$, so $S=\varnothing$.
-Equivalently, every nonempty subset of $\mathbb N$ has a least element.
+\emph{SPI $\implies$ WOP.}
+Suppose $S\subseteq\mathbb N$ has no least element. We use SPI to
+exclude every element of $S$. First, $1\notin S$, since otherwise
+it would be the least element. If $k\notin S$ for all $k\le n$,
+then $n+1\notin S$ as well: otherwise $n+1$ would be the least element.
+By SPI applied to $Q(n):=[n\notin S]$, we have $S=\varnothing$.
+Thus every nonempty subset of $\mathbb N$ has a least element.
 \end{proof}
 
 \begin{remark}
-The two equivalences $\mathrm{WPI}\iff\mathrm{SPI}$ and
-$\mathrm{SPI}\iff\mathrm{WOP}$ suffice; the remaining implications
-follow by transitivity. Well-ordering also supplies the useful
-least-counterexample proof technique and allows us to select a least
-positive element of a suitable set.
+The equivalences $\mathrm{WPI}\iff\mathrm{SPI}$ and
+$\mathrm{SPI}\iff\mathrm{WOP}$ give the remaining implications by
+transitivity. Well-ordering supplies the least-counterexample proof
+technique and allows us to select a least positive element of a suitable set.
 \end{remark}
