@@ -15,7 +15,7 @@ not a record of completed study.
 - [Probability](probability/main.tex)
 - [Markov chains](markov-chains/main.tex) — Cambridge Part IB
 - [Number theory](number-theory/main.tex)
-- [Problem Solving Notes](problem-solving/main.tex) — selected problems to revisit and general techniques
+- [Part IA Problem Solving Notes](part-ia-problem-solving/main.tex) — selected problems to revisit and general techniques
 - [Putnam and Beyond](putnam/main.tex) — paused
 - [AI and machine learning](ai/main.tex)
 - [Toronto neural networks and deep learning](deep-learning-toronto/main.tex)
