@@ -449,8 +449,8 @@ Applying the multivariable chain rule, first holding $y$ fixed,
  &=\frac{\partial f}{\partial x}\frac{\partial x}{\partial x}
    +\frac{\partial f}{\partial y}\frac{\partial y}{\partial x}
    +\frac{\partial f}{\partial z}\frac{\partial g}{\partial x}\\
- &=\frac{\partial f}{\partial x}\cdot1+\frac{\partial f}{\partial y}\cdot0+f_zg_x\\
- &=\frac{\partial f}{\partial x}+f_zg_x.
+ &=\frac{\partial f}{\partial x}\cdot1+\frac{\partial f}{\partial y}\cdot0+\frac{\partial f}{\partial z}\frac{\partial g}{\partial x}\\
+ &=\frac{\partial f}{\partial x}+\frac{\partial f}{\partial z}\frac{\partial g}{\partial x}.
 \end{aligned}
 \]
 Similarly, holding $x$ fixed,
@@ -460,8 +460,8 @@ Similarly, holding $x$ fixed,
  &=\frac{\partial f}{\partial x}\frac{\partial x}{\partial y}
    +\frac{\partial f}{\partial y}\frac{\partial y}{\partial y}
    +\frac{\partial f}{\partial z}\frac{\partial g}{\partial y}\\
- &=\frac{\partial f}{\partial x}\cdot0+\frac{\partial f}{\partial y}\cdot1+f_zg_y\\
- &=\frac{\partial f}{\partial y}+f_zg_y.
+ &=\frac{\partial f}{\partial x}\cdot0+\frac{\partial f}{\partial y}\cdot1+\frac{\partial f}{\partial z}\frac{\partial g}{\partial y}\\
+ &=\frac{\partial f}{\partial y}+\frac{\partial f}{\partial z}\frac{\partial g}{\partial y}.
 \end{aligned}
 \]
 Hence
@@ -481,3 +481,180 @@ differentiability of $g$; the calculation of its derivatives is
 then an application of the chain rule. The two-variable case
 $f(x,y)=c$ similarly gives $dy/dx=-(\partial f/\partial x)/(\partial f/\partial y)$ wherever the analogous
 hypotheses hold.
+
+\subsubsection{Differentiation under the integral sign}
+
+In an integral with respect to $x$, the parameter $\alpha$ is held
+fixed. The resulting integral nevertheless defines a function of
+$\alpha$. If the integration endpoints also depend on $\alpha$,
+the change in the integral has three contributions.
+
+\begin{thm}[Leibniz integral rule]
+Let $a,b$ be continuously differentiable near $\alpha_0$.
+Suppose $f$ and $\partial f/\partial\alpha$ are continuous on
+an open neighbourhood of a compact rectangle containing all
+the relevant integration intervals and parameter values.
+Define
+\[
+ I(\alpha)=\int_{a(\alpha)}^{b(\alpha)}f(x;\alpha)\,dx.
+\]
+Then, near $\alpha_0$,
+\[
+ \boxed{\begin{aligned}
+ \frac{dI}{d\alpha}
+ &=\underbrace{\int_{a(\alpha)}^{b(\alpha)}
+    \frac{\partial f}{\partial\alpha}(x;\alpha)\,dx}
+    _{\text{change in integrand}}\\
+ &\quad+\underbrace{f(b(\alpha);\alpha)\frac{db}{d\alpha}}
+    _{\text{change in upper limit}}\\
+ &\quad-\underbrace{f(a(\alpha);\alpha)\frac{da}{d\alpha}}
+    _{\text{change in lower limit}}.
+ \end{aligned}}
+\]
+\end{thm}
+
+\begin{proof}
+Fix $\alpha$ and write $h=\delta\alpha$. By definition,
+\[
+ \frac{dI}{d\alpha}=\lim_{h\to0}\frac{\Delta I}{h},
+ \qquad \Delta I=I(\alpha+h)-I(\alpha).
+\]
+For the duration of the proof, abbreviate the old and new endpoints:
+\[
+ \begin{aligned}
+ a&=a(\alpha),&\quad \widetilde a&=a(\alpha+h),\\
+ b&=b(\alpha),&\quad \widetilde b&=b(\alpha+h).
+ \end{aligned}
+\]
+
+\noindent\textbf{Decompose the increment.}
+Substituting the definition of $I$,
+\[
+ \Delta I=\int_{\widetilde a}^{\widetilde b} f(x;\alpha+h)\,dx
+ -\int_a^b f(x;\alpha)\,dx.
+\]
+By additivity of definite integrals,
+\[
+ \begin{aligned}
+ \int_{\widetilde a}^{\widetilde b} f(x;\alpha+h)\,dx
+ &=\int_a^b f(x;\alpha+h)\,dx\\
+ &\quad+\int_b^{\widetilde b} f(x;\alpha+h)\,dx\\
+ &\quad-\int_a^{\widetilde a} f(x;\alpha+h)\,dx.
+ \end{aligned}
+\]
+This identity holds regardless of the directions in which the
+endpoints move, using oriented integrals. Thus
+\[
+ \boxed{\begin{aligned}
+ \Delta I
+ &=\underbrace{\int_a^b
+ [f(x;\alpha+h)-f(x;\alpha)]\,dx}_{\Delta I_1:\ \text{change in integrand}}\\
+ &\quad+\underbrace{\int_b^{\widetilde b}
+ f(x;\alpha+h)\,dx}_{\Delta I_2:\ \text{upper endpoint}}\\
+ &\quad-\underbrace{\int_a^{\widetilde a}
+ f(x;\alpha+h)\,dx}_{\Delta I_3:\ \text{lower endpoint}}.
+ \end{aligned}}
+\]
+This is an exact equality, not a first-order approximation.
+We first change the integrand with both endpoints fixed,
+then move the upper endpoint, then move the lower endpoint.
+Both endpoint contributions use the new integrand.
+
+Write $L_i=\lim_{h\to0}\Delta I_i/h$. We evaluate each
+limit separately.
+
+\noindent\textbf{1. Change in integrand.}
+By linearity of integration,
+\[
+ \begin{aligned}
+ L_1
+ &=\lim_{h\to0}\frac1h\int_a^b
+ [f(x;\alpha+h)-f(x;\alpha)]\,dx\\
+ &=\lim_{h\to0}\int_a^b
+ \frac{f(x;\alpha+h)-f(x;\alpha)}{h}\,dx.
+ \end{aligned}
+\]
+For each fixed $x$, the mean value theorem in the parameter gives
+\[
+ \frac{f(x;\alpha+h)-f(x;\alpha)}{h}
+ =\frac{\partial f}{\partial\alpha}(x;\alpha+\theta_xh),
+ \qquad 0<\theta_x<1.
+\]
+The partial derivative is uniformly continuous on the compact
+rectangle. Since $|\theta_xh|\le |h|$, the difference quotients
+converge uniformly in $x$ to
+$\partial f/\partial\alpha(x;\alpha)$.
+Uniform convergence permits us to interchange the limit and
+integral over the fixed finite interval. Hence
+\[
+ \begin{aligned}
+ L_1
+ &=\int_a^b\underbrace{\lim_{h\to0}
+ \frac{f(x;\alpha+h)-f(x;\alpha)}{h}}
+ _{\text{definition of partial derivative}}\,dx\\
+ &=\boxed{\int_a^b\frac{\partial f}{\partial\alpha}(x;\alpha)\,dx}.
+ \end{aligned}
+\]
+
+\noindent\textbf{2. Change in upper limit.}
+By the mean value theorem for integrals,
+\[
+ \int_b^{\widetilde b} f(x;\alpha+h)\,dx
+ =f(\xi_h;\alpha+h)(\widetilde b-b),
+\]
+where $\xi_h$ lies between $b$ and $\widetilde b$ (take $\xi_h=b$
+if the endpoints coincide). Consequently,
+\[
+ \begin{aligned}
+ L_2
+ &=\lim_{h\to0}f(\xi_h;\alpha+h)
+ \frac{\widetilde b-b}{h}\\
+ &=\lim_{h\to0}f(\xi_h;\alpha+h)
+ \frac{b(\alpha+h)-b(\alpha)}{h}.
+ \end{aligned}
+\]
+Continuity of $b$ implies $\widetilde b\to b$, and hence
+$\xi_h\to b$. By continuity of $f$ the first factor tends to
+$f(b;\alpha)$; the second factor tends to $db/d\alpha$ by
+the definition of the derivative. Thus
+\[
+ L_2=\boxed{\underbrace{f(b;\alpha)}_{\text{endpoint height}}
+ \underbrace{\frac{db}{d\alpha}}_{\text{endpoint velocity}}}.
+\]
+
+\noindent\textbf{3. Change in lower limit.}
+Analogously, the integral mean value theorem gives
+\[
+ \frac{\Delta I_3}{h}
+ =f(\eta_h;\alpha+h)
+ \frac{a(\alpha+h)-a(\alpha)}{h},
+\]
+with $\eta_h$ between $a$ and $\widetilde a$.
+As $h\to0$, $\eta_h\to a$, so
+\[
+ L_3=\boxed{f(a;\alpha)\frac{da}{d\alpha}}.
+\]
+This contribution is subtracted in the increment decomposition.
+
+\noindent\textbf{Combine the limits.}
+Since each limit exists, restoring the endpoint notation gives
+\[
+ \begin{aligned}
+ \frac{dI}{d\alpha}
+ &=L_1+L_2-L_3\\
+ &=\int_{a(\alpha)}^{b(\alpha)}
+ \frac{\partial f}{\partial\alpha}(x;\alpha)\,dx\\
+ &\quad+f(b(\alpha);\alpha)\frac{db}{d\alpha}
+ -f(a(\alpha);\alpha)\frac{da}{d\alpha}.
+ \end{aligned}
+\]
+\end{proof}
+
+\noindent\textbf{Fixed endpoints.}
+If $a,b$ are constant, both endpoint derivatives vanish:
+\[
+ \boxed{\frac{d}{d\alpha}\int_a^b f(x;\alpha)\,dx
+ =\int_a^b\frac{\partial f}{\partial\alpha}(x;\alpha)\,dx.}
+\]
+The substantive analytical step is the interchange of the limit
+and integral, justified above by uniform convergence.
