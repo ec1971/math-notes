@@ -194,11 +194,73 @@ Thus $r_n$ satisfies the defining properties of $\gcd(a,b)$.
 \end{proof}
 
 \begin{remark}
-The two inclusions in the invariant correspond to Naylor's forward
-and backward divisibility arguments, respectively.
+The two inclusions in the invariant correspond to forward and
+backward propagation of divisibility through the algorithm.
 \end{remark}
 
-\noindent\textit{TODO (B\'ezout's identity): coprimality, B\'ezout's identity, its proofs and integer linear equations.}
+\begin{defi}[Coprime]
+Two natural numbers $a,b$ are coprime if $\gcd(a,b)=1$.
+\end{defi}
+
+\begin{thm}[B\'ezout's identity]
+For all $a,b\in\mathbb N$, there exist $x,y\in\mathbb Z$ such that
+\[
+    ax+by=\gcd(a,b).
+\]
+\end{thm}
+
+\begin{proof}[Proof 1: Reversing the Euclidean algorithm]
+Let $r_n=\gcd(a,b)$ be the last nonzero divisor returned by the
+Euclidean algorithm, with $r_{-1}=a$ and $r_0=b$.
+If $n=0$, then $r_n=b=0a+1b$.
+Otherwise,
+\[
+    r_n=r_{n-2}-q_nr_{n-1}.
+\]
+If $r_n=u r_{i-1}+v r_i$ for integers $u,v$, substituting
+$r_i=r_{i-2}-q_i r_{i-1}$ gives
+\[
+    r_n=v r_{i-2}+(u-vq_i)r_{i-1}.
+\]
+Repeated substitution expresses $r_n$ as an integer linear
+combination of $r_{-1}=a$ and $r_0=b$.
+\end{proof}
+
+\begin{proof}[Proof 2: Least positive linear combination]
+Let
+\[
+    S=\{ax+by:x,y\in\mathbb Z\}\cap\mathbb N.
+\]
+Since $a=1a+0b\in S$, the set is nonempty. By the well-ordering
+principle, $h=\min S$ exists. Thus $h=ax+by>0$ for some
+$x,y\in\mathbb Z$.
+
+We show that $h$ satisfies the two defining conditions of the GCD.
+\begin{enumerate}
+    \item \emph{Every common divisor divides $h$.}
+    If $d\mid a$ and $d\mid b$, then $d\mid(ax+by)=h$ by closure
+    under integer linear combinations.
+    \item \emph{$h$ is a common divisor.}
+    Suppose $h\nmid a$. By the division algorithm,
+    $a=qh+r$ with $0<r<h$. But
+    \[
+        r=a-qh=(1-qx)a-qyb
+    \]
+    is a positive integer linear combination of $a$ and $b$,
+    hence $r\in S$. This contradicts $h=\min S$.
+    Therefore $h\mid a$, and similarly $h\mid b$.
+\end{enumerate}
+Thus $h=\gcd(a,b)=ax+by$.
+\end{proof}
+
+\begin{remark}
+The first proof is constructive: reversing the Euclidean algorithm
+computes the coefficients $x,y$. The second also independently
+establishes existence of the GCD, but does not give an explicit
+algorithm for finding the coefficients.
+\end{remark}
+
+\noindent\textit{TODO (Integer linear equations): B\'ezout's theorem and proof.}
 
 \noindent\textit{TODO (Euclid's lemma): statement and proof using B\'ezout's identity.}
 
