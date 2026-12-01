@@ -5,49 +5,83 @@
 Let $\mathbb N=\{1,2,\ldots\}$. The following principles are equivalent:
 \begin{enumerate}
 \item \textbf{Weak principle of induction (WPI).}
-If $P(1)$ holds and $P(n)\implies P(n+1)$ for every $n\in\mathbb N$,
-then $P(n)$ holds for all $n\in\mathbb N$.
-\item \textbf{Strong principle of induction (SPI).}
-If $P(1)$ holds and
 \[
-  [\forall k\in\mathbb N,\ k\le n\implies P(k)]
-  \implies P(n+1)
+ P(1)\land[\forall n,\ P(n)\implies P(n+1)]
 \]
-for every $n\in\mathbb N$, then $P(n)$ holds for all $n\in\mathbb N$.
+implies $P(n)$ for all $n\in\mathbb N$.
+
+\item \textbf{Strong principle of induction (SPI).}
+\[
+ P(1)\land
+ [\forall n,\ (\forall k\le n,\ P(k))\implies P(n+1)]
+\]
+implies $P(n)$ for all $n\in\mathbb N$.
+
 \item \textbf{Well-ordering principle (WOP).}
 Every nonempty subset of $\mathbb N$ has a least element.
 \end{enumerate}
+All quantified indices above range over $\mathbb N$.
 \end{thm}
+
 \begin{proof}
-\emph{WPI $\implies$ SPI (strengthen the predicate).}
+\textbf{WPI $\implies$ SPI.} \emph{Strengthen the predicate.}
+
 Assume the hypotheses of SPI and define
-$Q(n):=(\forall k\in\mathbb N,\ k\le n\implies P(k))$.
-Then $Q(1)$ holds by the base case. If $Q(n)$ holds, the
-strong induction hypothesis gives $P(n+1)$, so $Q(n+1)$ holds.
+\[
+ Q(n):=[\forall k\le n,\ P(k)].
+\]
+\begin{itemize}
+\item Base case: $Q(1)$ holds because $P(1)$ holds.
+\item Inductive step: suppose $Q(n)$ holds. The SPI hypothesis
+gives $P(n+1)$. Combining this with $Q(n)$ gives $Q(n+1)$.
+\end{itemize}
 By WPI, $Q(n)$ holds for every $n$, hence so does $P(n)$.
 
-\emph{SPI $\implies$ WPI.}
-Assume the hypotheses of WPI. If $P(k)$ holds for all $k\le n$,
-then in particular $P(n)$ holds, so $P(n+1)$ holds.
-Thus the hypotheses of SPI are satisfied, and $P(n)$ holds for all $n$.
+\medskip
+\noindent\textbf{SPI $\implies$ WPI.}
 
-\emph{WOP $\implies$ SPI (least counterexample).}
-Assume the hypotheses of SPI. If the set
-$C=\{n\in\mathbb N:\neg P(n)\}$ is nonempty, WOP gives its
-least element $m$. Since $P(1)$ holds, $m>1$.
-By minimality, $P(k)$ holds for every $k<m$.
-The strong induction step at $n=m-1$ gives $P(m)$,
-contradicting $m\in C$.
+Assume the hypotheses of WPI. Since
+\[
+ [\forall k\le n,\ P(k)]
+ \implies P(n)\implies P(n+1),
+\]
+the hypotheses of SPI are satisfied. Applying SPI gives
+$P(n)$ for all $n\in\mathbb N$.
 
-\emph{SPI $\implies$ WOP (inductively exclude every element).}
-Suppose $S\subseteq\mathbb N$ has no least element.
-Let $Q(n)$ mean $n\notin S$. Certainly $Q(1)$ holds,
-since otherwise $1$ is the least element.
-Suppose $Q(k)$ holds for every $k\le n$. If $n+1\in S$,
-then $n+1$ is its least element, a contradiction.
-Thus $Q(n+1)$ holds. By SPI, $Q(n)$ holds for every $n$,
-so $S=\varnothing$. Equivalently, every nonempty subset has a least element.
+\medskip
+\noindent\textbf{WOP $\implies$ SPI.} \emph{Least counterexample.}
+
+Assume the hypotheses of SPI, but suppose the set of counterexamples
+\[
+ C=\{n\in\mathbb N:\neg P(n)\}
+\]
+is nonempty. By WOP, $C$ has a least element $m$.
+Since $P(1)$ holds, $m>1$.
+
+By minimality of $m$, $P(k)$ holds for every $k<m$.
+The SPI hypothesis at $n=m-1$ gives
+\[
+ [\forall k<m,\ P(k)]\implies P(m),
+\]
+contradicting $m\in C$. Thus $C=\varnothing$.
+
+\medskip
+\noindent\textbf{SPI $\implies$ WOP.} \emph{Inductively exclude every element.}
+
+Suppose $S\subseteq\mathbb N$ has no least element. Define
+\[
+ Q(n):=[n\notin S].
+\]
+\begin{itemize}
+\item Base case: $1\notin S$, since otherwise $1$ would be its least element.
+\item Inductive step: suppose $k\notin S$ for every $k\le n$.
+If $n+1\in S$, then $n+1$ would be its least element, a contradiction.
+Thus $n+1\notin S$.
+\end{itemize}
+By SPI, $Q(n)$ holds for all $n\in\mathbb N$, so $S=\varnothing$.
+Equivalently, every nonempty subset of $\mathbb N$ has a least element.
 \end{proof}
+
 \begin{remark}
 The two equivalences $\mathrm{WPI}\iff\mathrm{SPI}$ and
 $\mathrm{SPI}\iff\mathrm{WOP}$ suffice; the remaining implications
