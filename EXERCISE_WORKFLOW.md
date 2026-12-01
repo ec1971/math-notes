@@ -21,13 +21,14 @@ This is the default protocol when working through Cambridge example sheets or ot
 ## After an exercise or sheet
 
 - At a natural stopping point, briefly identify any **reusable mathematical insight**: a useful lemma, a technique, a counterexample, an easily missed hypothesis, or a connection to existing notes.
-- **Review the learner's current notes** and decide together whether they need refinement. For selected exercises worth preserving, place the **complete polished problem-set solution** in a dedicated *Selected exercise solutions* appendix section at the end of the subject PDF. Group entries by example sheet and exercise number (subsections), with individual exercise parts as subsubsections; retain the original numbering and cross-reference labels. Add only completed, selected solutions, not anticipated answers.
-- Also add a **short remark or example at the appropriate conceptual location in the main notes**, linked by a LaTeX cross-reference to the appendix solution. Keep the main exposition concise and avoid duplicating the full proof.
-- Selection remains deliberate: routine exercises need not be recorded, and an exercise being solved does not automatically authorize an edit. Discuss what to retain first.
+- Preserve only exercises worth revisiting or containing transferable insights in the shared `question-bank/` TeX document, organized by subject and example sheet. Use compact entries and mark **Revisit** where useful. Skip routine exercises entirely; no mandatory attempt logs or full solutions.
+- Collect general problem-solving techniques in the relevant question-bank chapter, with links to the corresponding question entries. Add a brief remark and reference in the theory notes only when it contributes a reusable insight there.
+- Keep the theory notes self-contained; avoid commentary on the source unless specifically requested.
+- Selection remains deliberate: solving a question does not automatically authorize an edit.
 - Once a note change is agreed, follow AGENTS.md repository procedures: inspect the latest files, make the smallest coherent edit, verify/compile when possible, and commit/push the requested change. Explain what was actually updated.
 
 ## Short operating rule
 
-**Learner attempts → learner requests a hint/check if needed → assistant responds narrowly → learner continues → select exercises to preserve → full appendix solution plus linked main-text remark/example.**
+**Learner attempts → learner requests a hint/check if needed → assistant responds narrowly → learner continues → select exercises to preserve → compact shared question-bank entry and linked theory remark when useful.**
 
 Independence and mathematical accuracy take precedence over speed or finishing every question.
