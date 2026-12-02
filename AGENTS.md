@@ -107,6 +107,49 @@ imply mastery beyond what the learner has demonstrated.
   organized by concept. Preserve useful course coverage and sequence in
   course-specific notes without transcribing every lecture paragraph.
 
+### Reconstruct lectures from lecture notes
+
+When Jingchao Liu asks to "reconstruct a lecture", "reconstruct lectures based
+on notes", or equivalent, the goal is to recreate the classroom learning
+experience when the actual spoken lecture is unavailable. This is a distinct
+mode from compact revision notes, flashcards, and the curated tex/pdf notebook.
+Default to a standalone, readable HTML lecture manuscript with expansive
+lecturer-style exposition, unless another output format is requested.
+
+- Inspect the actual supplied lecture notes and cover the requested sections
+  in their original teaching sequence. Preserve definitions, notation,
+  hypotheses, results, proofs, and worked examples. Do not replace the source
+  with a generic lecture on the same topic.
+- Develop a continuous narrative: motivate definitions, explain why each
+  question arises, connect preceding results to subsequent ones, and make
+  the mathematical ideas and transitions explicit.
+- Explain the heart of each proof before developing the details. Expand
+  compressed derivations, justify non-obvious steps, and include intermediate
+  calculations and concrete examples as needed. Keep the main derivations
+  visible in the reading flow rather than hiding them behind reveal controls.
+- Add relevant intuition, geometrical interpretations, diagrams, and
+  supplementary worked examples where they improve understanding. Clearly
+  distinguish supplementary exposition from the source's own content;
+  identify any source errors or uncertainties rather than silently changing
+  the mathematics. Never imply that reconstructed prose is a transcript of
+  the lecturer's actual speech.
+- Prefer a continuous, spacious, monochrome lecture manuscript with readable
+  mathematical notation and section navigation. Embed interactive diagrams
+  or experiments when pedagogically useful, not as a substitute for the
+  mathematical explanation. Prefer a self-contained HTML file usable offline.
+- Do not optimize for brevity, spare-time browsing, flashcard-style recall,
+  or quick revision unless explicitly requested. The intended experience is
+  attending a full lecture, not reading a summary. Match the depth to the
+  material rather than imposing a fixed word count.
+- Keep reconstructed lectures separate from the compact tex/pdf reference.
+  Creating a lecture does not by itself authorize changes to the permanent
+  notes or imply that the learner has completed the material.
+
+The incremental-dialogue pacing rules apply to live tutoring, not to a
+requested complete reconstructed lecture. For HTML lectures, check coverage
+against the source, mathematical accuracy, rendering and any interactive
+behavior where possible; report verification limitations.
+
 ### Explain and review mathematics
 
 Start from the exact question and the point where the reasoning becomes unclear.
