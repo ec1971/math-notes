@@ -16,8 +16,7 @@ not a record of completed study.
 - [Markov chains](markov-chains/main.tex) — Cambridge Part IB
 - [Number theory](number-theory/main.tex)
 - [Differential equations](differential-equations/main.tex) — Cambridge Part IA
-- [Part IA Formula Sheet](part-ia-formula-sheet/main.tex) — consolidated quick-reference formulas and identities
-- [Part IA Problem Solving Notes](part-ia-problem-solving/main.tex) — selected problems to revisit and general techniques
+- [Part IA Problem Solving Notes](part-ia-problem-solving/main.tex) — selected problems to revisit, formula sheet, and general techniques
 - [Putnam and Beyond](putnam/main.tex) — paused
 - [AI and machine learning](ai/main.tex)
 - [Toronto neural networks and deep learning](deep-learning-toronto/main.tex)

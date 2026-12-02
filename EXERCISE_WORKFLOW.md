@@ -25,6 +25,7 @@ concise exposition, see [REVISION_WORKFLOW.md](REVISION_WORKFLOW.md).
 
 - At a natural stopping point, briefly identify any **reusable mathematical insight**: a useful lemma, a technique, a counterexample, an easily missed hypothesis, or a connection to existing notes.
 - Preserve only exercises worth revisiting or containing transferable insights in the shared Part IA `part-ia-problem-solving/` TeX document, organized by subject and example sheet. Use compact entries and mark **Revisit** where useful. Skip routine exercises entirely; no mandatory attempt logs or full solutions. Keep only the problem statement and a brief reason to revisit, without answers, worked solutions or revealing hints. Reconstruct the solution independently when revisiting.
+- Keep selected quick-reference formulas and identities in a compact Formula sheet chapter of the same Part IA Problem Solving Notes, rather than a separate document.
 - Collect transferable problem-solving techniques in a single final chapter, *General problem solving techniques*, shared across subjects. Keep subject chapters before this chapter, and link each technique to the corresponding question entry (including subject and sheet number). Add a brief remark and reference in the theory notes only when it contributes a reusable insight there.
 - Keep the theory notes self-contained; avoid commentary on the source unless specifically requested.
 - Selection remains deliberate: solving a question does not automatically authorize an edit.
