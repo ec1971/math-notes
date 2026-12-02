@@ -105,9 +105,13 @@ The remainder is $R_n(h)=f(x_0+h)-T_n(h)$. Thus
  \underbrace{T_n(h)}_{\text{polynomial}}+
  \underbrace{R_n(h)}_{\text{remainder}}.}
 \]
-The remainder is not part of the polynomial. Taylor's theorem
-describes its size.
+The remainder is the exact error in approximating $f(x_0+h)$ by
+$T_n(h)$; it is not part of the polynomial.
 \end{defi}
+
+The polynomial matches the derivatives of $f$ at the expansion
+point, but its definition alone gives no estimate of the error.
+The purpose of Taylor's theorem is to control the remainder.
 
 \begin{thm}[Taylor's theorem --- little-$o$ remainder]
 Suppose $f$ is $n$ times differentiable in a neighbourhood of $x_0$.
@@ -127,10 +131,14 @@ Equivalently, in terms of the remainder,
 \]
 \end{thm}
 
-The Taylor polynomial $T_n$ retains powers up to $h^n$; the remainder
-$R_n$ is asymptotically negligible relative to $h^n$ and need not
-itself be a polynomial. For $n=1$, this recovers the linear
-approximation derived above.
+Thus, for fixed $n$, the error is asymptotically negligible relative
+to $h^n$: for every $\varepsilon>0$, we have
+$|R_n(h)|\le\varepsilon |h|^n$ for sufficiently small $|h|$.
+This justifies the finite approximation without requiring an
+infinite series. For $n=1$, it recovers the linear approximation
+derived above. The little-$o$ estimate does not itself supply an
+explicit error bound at a specified displacement. The following
+form of Taylor's theorem allows us to obtain such a bound.
 
 \begin{thm}[Taylor's theorem --- Lagrange remainder]
 Suppose $f\in C^n(I)$ on an open interval $I$ containing $x_0$,
@@ -147,14 +155,18 @@ then
 \]
 \end{thm}
 
-Indeed, if $|f^{(n+1)}(t)|\le M$ near $x_0$, then for sufficiently
-small $|h|$,
+Indeed, if $|f^{(n+1)}(t)|\le M$ throughout the interval between
+$x_0$ and $x_0+h$, then
 \[
  |R_n(h)|\le \frac{M}{(n+1)!}|h|^{n+1}.
 \]
-Continuity of $f^{(n+1)}$ at $x_0$ suffices for local boundedness;
-existence alone does not ensure local boundedness of that derivative.
+This gives a quantitative error bound at the chosen displacement
+whenever such an $M$ is known. Continuity of $f^{(n+1)}$ at $x_0$
+suffices for local boundedness; existence alone does not ensure it.
 
+If derivatives of every order exist, we may also ask whether
+increasing the order of the approximation recovers the original
+function at a fixed point.
 
 \begin{defi}[Taylor series]
 If $f$ has derivatives of every order at $x_0$, its Taylor series
@@ -167,16 +179,21 @@ The Taylor polynomial $T_n(h)$ is its partial sum through order $n$.
 When $x_0=0$, these are called the Maclaurin polynomial and series.
 \end{defi}
 
-For a fixed $h$ in the domain of $f$, the Taylor series represents
-$f(x_0+h)$ if and only if $R_n(h)\to0$ as $n\to\infty$, since
-$f(x_0+h)-T_n(h)=R_n(h)$. Convergence of the series alone does
-not guarantee that its sum equals $f(x_0+h)$; nor does existence
-of derivatives of every order.
-
-Distinguish the two limiting processes: Taylor's finite-order
-theorem controls $R_n(h)$ as $h\to0$ with $n$ fixed, whereas
-representation by the Taylor series requires $R_n(h)\to0$ as
-$n\to\infty$ with $h$ fixed.
+Existence of derivatives of every order defines the coefficients
+of the series, but does not ensure its convergence or that its sum
+equals $f$. Since $f(x_0+h)-T_n(h)=R_n(h)$, for fixed $h$ with
+$x_0+h$ in the domain of $f$,
+\[
+ \boxed{
+ f(x_0+h)=\sum_{k=0}^{\infty}\frac{f^{(k)}(x_0)}{k!}h^k
+ \iff \lim_{n\to\infty}R_n(h)=0.}
+\]
+The Lagrange remainder can be used to establish this limit by
+bounding $|R_n(h)|$ as $n$ increases. Thus Taylor's theorem serves
+two purposes: it justifies finite local approximations ($n$ fixed,
+$h\to0$), and its remainder formula can establish an exact series
+representation ($h$ fixed, $n\to\infty$). The little-$o$ estimate
+for fixed $n$ does not by itself imply the latter limit.
 
 \subsubsection{L'H\^opital's rule}
 
