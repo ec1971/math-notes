@@ -594,3 +594,103 @@ If $p$ is prime, every nonzero element of $\mathbb Z_p$ is a unit.
 If $a\not\equiv0\pmod p$, then $p\nmid a$. Since $p$ is prime,
 $\gcd(a,p)=1$, so $a$ is a unit modulo $p$.
 \end{proof}
+
+\begin{prop}[Solving linear congruences]
+Let $a,b\in\mathbb Z$, $n\ge2$, and $d=\gcd(a,n)$.
+The congruence
+\[
+    ax\equiv b\pmod n
+\]
+has an integer solution if and only if $d\mid b$.
+
+\begin{enumerate}
+    \item If $d=1$, the solution is unique modulo $n$:
+    \[
+        x\equiv a^{-1}b\pmod n.
+    \]
+    \item If $1<d<n$ and $d\mid b$, the solutions are exactly those of
+    \[
+        \frac ad x\equiv\frac bd\pmod{n/d},
+    \]
+    where $\gcd(a/d,n/d)=1$. Thus there is a unique solution modulo
+    $n/d$, giving $d$ distinct solutions modulo $n$.
+    If $d=n$ and $d\mid b$, every integer is a solution.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+By B\'ezout's theorem,
+\[
+    ax\equiv b\pmod n
+    \iff ax+ny=b\text{ for some }y\in\mathbb Z
+    \implies d\mid b.
+\]
+Conversely, if $d\mid b$, B\'ezout's theorem gives integers $x,y$
+with $ax+ny=b$, proving existence.
+\begin{enumerate}
+    \item If $d=1$, $a$ is a unit. Multiplying by $a^{-1}$ gives
+    $x\equiv a^{-1}b\pmod n$; the converse follows by multiplying by $a$.
+    \item Write $a=da'$, $b=db'$ and $n=dn'$. For $d<n$,
+    \[
+    \begin{aligned}
+        ax\equiv b\pmod n
+        &\iff d(a'x-b')=kdn'\quad(k\in\mathbb Z)\\
+        &\iff a'x-b'=kn'\\
+        &\iff a'x\equiv b'\pmod{n'}.
+    \end{aligned}
+    \]
+    Since $\gcd(a',n')=1$, part (1) gives a unique residue $x_0$ modulo
+    $n'$. The $d$ distinct residues modulo $n=dn'$ are
+    \[
+        x_0,\ x_0+n',\ \ldots,\ x_0+(d-1)n'.
+    \]
+    If $d=n$ and $d\mid b$, both $a$ and $b$ are multiples of $n$.
+\end{enumerate}
+\end{proof}
+
+\begin{remark}[Method for solving linear congruences]
+Compute $d=\gcd(a,n)$ using the Euclidean algorithm.
+If $d\nmid b$, stop: there is no solution.
+Otherwise:
+\begin{enumerate}
+    \item If $d=1$, reverse the Euclidean algorithm to obtain
+    $au+nv=1$. Then $u$ is the inverse of $a$ modulo $n$, and
+    $x\equiv ub\pmod n$.
+    \item If $1<d<n$, divide $a$, $b$ and $n$ by $d$, then apply
+    (1) to the reduced congruence. The integer solution set is unchanged,
+    but the modulus is now $n/d$.
+    If $d=n$, every integer is a solution.
+\end{enumerate}
+The division in (2) is cancellation in an ordinary integer equality,
+not cancellation modulo the original modulus.
+\end{remark}
+
+\begin{eg}
+\begin{enumerate}
+    \item Solve $7x\equiv4\pmod{30}$. Since $\gcd(7,30)=1$,
+    the Euclidean algorithm gives
+    \[
+        30=4\cdot7+2,\qquad 7=3\cdot2+1.
+    \]
+    Reversing,
+    \[
+        1=7-3(30-4\cdot7)=13\cdot7-3\cdot30.
+    \]
+    Hence $7^{-1}\equiv13\pmod{30}$, and
+    \[
+        x\equiv13\cdot4\equiv22\pmod{30}.
+    \]
+    \item Solve $10x\equiv12\pmod{34}$. Here $d=2\mid12$, so
+    \[
+        10x\equiv12\pmod{34}
+        \iff 5x\equiv6\pmod{17}.
+    \]
+    Since $5\cdot7-2\cdot17=1$,
+    \[
+        x\equiv7\cdot6\equiv8\pmod{17}.
+    \]
+    Thus $x=8+17k$ for $k\in\mathbb Z$, or
+    $x\equiv8$ or $25\pmod{34}$.
+    \item $6x\equiv5\pmod{15}$ has no solution since
+    $\gcd(6,15)=3\nmid5$.
+\end{enumerate}
+\end{eg}
