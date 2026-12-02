@@ -78,40 +78,29 @@ reduces to the ordinary product rule $(uv)'=u'v+uv'$.
 
 \begin{defi}[Taylor polynomial and remainder]
 Suppose the derivatives of $f$ through order $n$ exist at $x_0$.
-The Taylor polynomial of order $n$ about $x_0$ is
+With $h=x-x_0$, the Taylor polynomial of order $n$ about $x_0$ may
+be written in either convention:
 \[
- T_n(h)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}h^k,
- \qquad h=x-x_0.
+ \begin{aligned}
+ T_n(h)&=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}h^k,\\
+ P_n(x)&=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k.
+ \end{aligned}
 \]
-Equivalently, using the evaluation point $x$ rather than the
-displacement $h$ as the argument, write
-\[
- P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k.
-\]
-The two conventions are related by
-\[
- \boxed{P_n(x)=T_n(x-x_0),\qquad T_n(h)=P_n(x_0+h).}
-\]
-In both forms, the derivatives are evaluated at the fixed
-expansion point $x_0$, and the displacement from $x_0$ is raised
-to the $k$th power. Only the choice of argument differs.
-When $x_0=0$, we have $h=x$. We use $T_n(h)$ below.
+Thus $P_n(x)=T_n(x-x_0)$ and $T_n(h)=P_n(x_0+h)$: the
+coefficients are evaluated at the fixed point $x_0$; only the
+argument changes. When $x_0=0$, $h=x$. We use $T_n(h)$ below.
 
-The polynomial $T_n$ has degree at most $n$ and satisfies
+The polynomial has degree at most $n$ and matches the derivatives:
 $T_n^{(k)}(0)=f^{(k)}(x_0)$ for $0\le k\le n$.
-The remainder is $R_n(h)=f(x_0+h)-T_n(h)$. Thus
+Its remainder is the exact error, separate from the polynomial:
 \[
- \boxed{f(x_0+h)=
- \underbrace{T_n(h)}_{\text{polynomial}}+
- \underbrace{R_n(h)}_{\text{remainder}}.}
+ \boxed{R_n(h)=f(x_0+h)-T_n(h),\qquad
+ f(x_0+h)=T_n(h)+R_n(h).}
 \]
-The remainder is the exact error in approximating $f(x_0+h)$ by
-$T_n(h)$; it is not part of the polynomial.
 \end{defi}
 
-The polynomial matches the derivatives of $f$ at the expansion
-point, but its definition alone gives no estimate of the error.
-The purpose of Taylor's theorem is to control the remainder.
+Matching derivatives alone gives no error estimate; Taylor's theorem
+controls the remainder.
 
 \begin{thm}[Taylor's theorem --- little-$o$ remainder]
 Suppose $f$ is $n$ times differentiable in a neighbourhood of $x_0$.
@@ -120,80 +109,61 @@ Then, as $h\to0$,
  \boxed{f(x_0+h)=\sum_{k=0}^{n}
  \frac{f^{(k)}(x_0)}{k!}h^k+o(h^n).}
 \]
-Written out explicitly,
+Explicitly,
 \[
  f(x_0+h)=f(x_0)+hf'(x_0)+\frac{h^2}{2!}f''(x_0)
  +\cdots+\frac{h^n}{n!}f^{(n)}(x_0)+o(h^n).
 \]
-Equivalently, in terms of the remainder,
-\[
- \lim_{h\to0}\frac{R_n(h)}{h^n}=0.
-\]
+Equivalently, $R_n(h)/h^n\to0$: for every $\varepsilon>0$,
+$|R_n(h)|\le\varepsilon|h|^n$ for sufficiently small $|h|$.
 \end{thm}
 
-Thus, for fixed $n$, the error is asymptotically negligible relative
-to $h^n$: for every $\varepsilon>0$, we have
-$|R_n(h)|\le\varepsilon |h|^n$ for sufficiently small $|h|$.
-This justifies the finite approximation without requiring an
-infinite series. For $n=1$, it recovers the linear approximation
-derived above. The little-$o$ estimate does not itself supply an
-explicit error bound at a specified displacement. The following
-form of Taylor's theorem allows us to obtain such a bound.
+This is a finite local approximation: $n$ is fixed and $h\to0$;
+no infinite series is required. For $n=1$, it recovers the linear
+approximation above. For an explicit error bound at a specified
+displacement, use the following form.
 
 \begin{thm}[Taylor's theorem --- Lagrange remainder]
 Suppose $f\in C^n(I)$ on an open interval $I$ containing $x_0$,
 and $f^{(n+1)}$ exists on $I$. For $h\ne0$ with $x_0+h\in I$,
 \[
- f(x_0+h)=T_n(h)+R_n(h),\qquad
  \boxed{R_n(h)=\frac{h^{n+1}}{(n+1)!}f^{(n+1)}(\xi),}
 \]
 where $\xi$ lies strictly between $x_0$ and $x_0+h$.
-If, additionally, $f^{(n+1)}$ is bounded in a neighbourhood of $x_0$,
-then
+If $|f^{(n+1)}(t)|\le M$ throughout that interval, then
 \[
- \boxed{R_n(h)=O(h^{n+1})\qquad (h\to0).}
+ |R_n(h)|\le\frac{M}{(n+1)!}|h|^{n+1}.
 \]
+In particular, local boundedness of $f^{(n+1)}$ gives
+$R_n(h)=O(h^{n+1})$ as $h\to0$.
 \end{thm}
 
-Indeed, if $|f^{(n+1)}(t)|\le M$ throughout the interval between
-$x_0$ and $x_0+h$, then
-\[
- |R_n(h)|\le \frac{M}{(n+1)!}|h|^{n+1}.
-\]
-This gives a quantitative error bound at the chosen displacement
-whenever such an $M$ is known. Continuity of $f^{(n+1)}$ at $x_0$
-suffices for local boundedness; existence alone does not ensure it.
-
-If derivatives of every order exist, we may also ask whether
-increasing the order of the approximation recovers the original
-function at a fixed point.
+A known bound $M$ gives a quantitative error estimate at the chosen
+displacement. Continuity of $f^{(n+1)}$ at $x_0$ ensures local
+boundedness; existence alone does not.
 
 \begin{defi}[Taylor series]
-If $f$ has derivatives of every order at $x_0$, its Taylor series
-about $x_0$ is the power series
+If $f$ has derivatives of every order at $x_0$, its Taylor series is
 \[
  \sum_{k=0}^{\infty}\frac{f^{(k)}(x_0)}{k!}h^k,
- \qquad h=x-x_0.
+ \qquad h=x-x_0,
 \]
-The Taylor polynomial $T_n(h)$ is its partial sum through order $n$.
-When $x_0=0$, these are called the Maclaurin polynomial and series.
+with partial sums $T_n(h)$. At $x_0=0$, the polynomial and series
+are called Maclaurin polynomial and series.
 \end{defi}
 
-Existence of derivatives of every order defines the coefficients
-of the series, but does not ensure its convergence or that its sum
-equals $f$. Since $f(x_0+h)-T_n(h)=R_n(h)$, for fixed $h$ with
-$x_0+h$ in the domain of $f$,
+Derivatives of every order define the coefficients but ensure neither
+convergence nor equality with $f$. For fixed $h$ with $x_0+h$ in
+the domain of $f$, the exact remainder identity gives
 \[
  \boxed{
  f(x_0+h)=\sum_{k=0}^{\infty}\frac{f^{(k)}(x_0)}{k!}h^k
  \iff \lim_{n\to\infty}R_n(h)=0.}
 \]
-The Lagrange remainder can be used to establish this limit by
-bounding $|R_n(h)|$ as $n$ increases. Thus Taylor's theorem serves
-two purposes: it justifies finite local approximations ($n$ fixed,
-$h\to0$), and its remainder formula can establish an exact series
-representation ($h$ fixed, $n\to\infty$). The little-$o$ estimate
-for fixed $n$ does not by itself imply the latter limit.
+The Lagrange formula can establish this by bounding $|R_n(h)|$
+as $n$ increases. This is distinct from finite local approximation:
+here $h$ is fixed and $n\to\infty$. The little-$o$ estimate for
+fixed $n$ does not by itself imply this limit.
 
 \subsubsection{L'H\^opital's rule}
 
