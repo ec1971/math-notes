@@ -473,28 +473,224 @@ both differences are divisible by $n$ by closure under integer
 linear combinations.
 \end{proof}
 
+\begin{remark}[Substitution in congruences]
+Congruence is reflexive, symmetric and transitive. Indeed,
+$n\mid0$, $n\mid(x-y)\iff n\mid(y-x)$, and
+\[
+    n\mid(x-y),\quad n\mid(y-z)
+    \implies n\mid(x-z),
+\]
+the last implication following by addition.
+
+Suppose $ab\equiv c\pmod n$ and $a\equiv a'\pmod n$.
+Since $b\equiv b\pmod n$, the multiplication rule gives
+$ab\equiv a'b\pmod n$. By symmetry and transitivity,
+\[
+    a'b\equiv ab\equiv c\pmod n
+    \implies a'b\equiv c\pmod n.
+\]
+Thus one may substitute congruent terms in either or both sides
+of a congruence, using the addition, subtraction or multiplication rule.
+\end{remark}
+
+\begin{remark}[Cancellation is not valid in general]
+The implication $ab\equiv ac\pmod n\implies b\equiv c\pmod n$
+does not hold in general. For example,
+\[
+    4\cdot3\equiv4\cdot8\pmod{10},
+    \qquad 3\not\equiv8\pmod{10}.
+\]
+\end{remark}
+
 \begin{eg}[Substitution and reduction modulo $n$]
 \begin{enumerate}
-    \item Since $17\equiv2\pmod5$ and $10\equiv0\pmod5$,
-    the arithmetic of congruences allows us to substitute:
+    \item Since $17\equiv2$ and $10\equiv0$ modulo $5$,
     \[
         17^2+10\equiv2^2+0=4\pmod5.
     \]
     \item The equation $2a^2+3b^3=1$ has no integer solutions.
-    Indeed, reducing modulo $3$ gives
+    Reducing modulo $3$ and substituting $3b^3\equiv0\pmod3$ gives
     \[
-        1\equiv2a^2+3b^3\equiv2a^2\pmod3.
+        1\equiv2a^2+3b^3\equiv2a^2+0\pmod3.
     \]
-    But $a\equiv0,\pm1\pmod3$, so
-    $a^2\equiv0\text{ or }1\pmod3$, and hence
-    \[
-        2a^2\equiv0\text{ or }2\pmod3,
-    \]
-    a contradiction.
+    But $a\equiv0,\pm1\pmod3$, so $a^2\equiv0\text{ or }1\pmod3$
+    and hence $2a^2\equiv0\text{ or }2\pmod3$, a contradiction.
 \end{enumerate}
 \end{eg}
+
 \begin{remark}
 An integer solution must satisfy the equation modulo every $n\ge2$.
 Thus it suffices to find one modulus for which the resulting
 congruence has no solution.
 \end{remark}
+
+\subsection{Solving congruences}
+
+\begin{defi}[Multiplicative inverse and unit]
+Let $n\ge2$ and $a,b\in\mathbb Z$. We say that $b$ is an inverse
+of $a$ modulo $n$ if
+\[
+    ab\equiv1\pmod n.
+\]
+If such a $b$ exists, then $a$ is invertible modulo $n$, or a
+\emph{unit} in $\mathbb Z_n$.
+\end{defi}
+
+\begin{eg}
+In $\mathbb Z_{10}$, $3$ and $7$ are inverses of each other since
+$3\cdot7\equiv1\pmod{10}$. On the other hand, $4$ is not a unit:
+$4x-1$ is odd for every $x\in\mathbb Z$, so it cannot be divisible by $10$.
+\end{eg}
+
+\begin{prop}[Properties of units]
+Let $a$ be a unit modulo $n$.
+\begin{enumerate}
+    \item Its inverse is unique modulo $n$, and is denoted by $a^{-1}$.
+    \item Cancellation holds:
+    \[
+        ab\equiv ac\pmod n\implies b\equiv c\pmod n.
+    \]
+\end{enumerate}
+\end{prop}
+\begin{proof}
+\begin{enumerate}
+    \item Suppose $ab\equiv ac\equiv1\pmod n$. By substitution,
+    \[
+        b\equiv b(ac)=(ab)c\equiv c\pmod n.
+    \]
+    \item Suppose $ab\equiv ac\pmod n$. Multiplying by $a^{-1}$
+    and substituting $a^{-1}a\equiv1\pmod n$ gives
+    \[
+        b\equiv a^{-1}ab\equiv a^{-1}ac\equiv c\pmod n.
+    \]
+\end{enumerate}
+\end{proof}
+
+\begin{prop}[Characterization of units]
+Let $n\ge2$ and $a\in\mathbb Z$. Then
+\[
+    a\text{ is a unit modulo }n\iff\gcd(a,n)=1.
+\]
+\end{prop}
+\begin{proof}
+By B\'ezout's theorem,
+\[
+\begin{aligned}
+    \gcd(a,n)=1
+    &\iff ax+ny=1\quad\text{for some }x,y\in\mathbb Z\\
+    &\iff ax\equiv1\pmod n\quad\text{for some }x\in\mathbb Z\\
+    &\iff a\text{ is a unit modulo }n.
+\end{aligned}
+\]
+Here the integer version of B\'ezout's theorem follows from the
+positive-integer version by taking absolute values and adjusting signs;
+the case $a=0$ is immediate.
+\end{proof}
+
+\begin{cor}
+If $p$ is prime, every nonzero element of $\mathbb Z_p$ is a unit.
+\end{cor}
+\begin{proof}
+If $a\not\equiv0\pmod p$, then $p\nmid a$. Since $p$ is prime,
+$\gcd(a,p)=1$, so $a$ is a unit modulo $p$.
+\end{proof}
+
+\begin{prop}[Solving linear congruences]
+Let $a,b\in\mathbb Z$, $n\ge2$, and $d=\gcd(a,n)$.
+The congruence
+\[
+    ax\equiv b\pmod n
+\]
+has an integer solution if and only if $d\mid b$.
+
+\begin{enumerate}
+    \item If $d=1$, the solution is unique modulo $n$:
+    \[
+        x\equiv a^{-1}b\pmod n.
+    \]
+    \item If $1<d<n$ and $d\mid b$, the solutions are exactly those of
+    \[
+        \frac ad x\equiv\frac bd\pmod{n/d},
+    \]
+    where $\gcd(a/d,n/d)=1$. Thus there is a unique solution modulo
+    $n/d$, giving $d$ distinct solutions modulo $n$.
+    If $d=n$ and $d\mid b$, every integer is a solution.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+By B\'ezout's theorem,
+\[
+    ax\equiv b\pmod n
+    \iff ax+ny=b\text{ for some }y\in\mathbb Z
+    \implies d\mid b.
+\]
+Conversely, if $d\mid b$, B\'ezout's theorem gives integers $x,y$
+with $ax+ny=b$, proving existence.
+\begin{enumerate}
+    \item If $d=1$, $a$ is a unit. Multiplying by $a^{-1}$ gives
+    $x\equiv a^{-1}b\pmod n$; the converse follows by multiplying by $a$.
+    \item Write $a=da'$, $b=db'$ and $n=dn'$. For $d<n$,
+    \[
+    \begin{aligned}
+        ax\equiv b\pmod n
+        &\iff d(a'x-b')=kdn'\quad(k\in\mathbb Z)\\
+        &\iff a'x-b'=kn'\\
+        &\iff a'x\equiv b'\pmod{n'}.
+    \end{aligned}
+    \]
+    Since $\gcd(a',n')=1$, part (1) gives a unique residue $x_0$ modulo
+    $n'$. The $d$ distinct residues modulo $n=dn'$ are
+    \[
+        x_0,\ x_0+n',\ \ldots,\ x_0+(d-1)n'.
+    \]
+    If $d=n$ and $d\mid b$, both $a$ and $b$ are multiples of $n$.
+\end{enumerate}
+\end{proof}
+
+\begin{remark}[Method for solving linear congruences]
+Compute $d=\gcd(a,n)$ using the Euclidean algorithm.
+If $d\nmid b$, stop: there is no solution.
+Otherwise:
+\begin{enumerate}
+    \item If $d=1$, reverse the Euclidean algorithm to obtain
+    $au+nv=1$. Then $u$ is the inverse of $a$ modulo $n$, and
+    $x\equiv ub\pmod n$.
+    \item If $1<d<n$, divide $a$, $b$ and $n$ by $d$, then apply
+    (1) to the reduced congruence. The integer solution set is unchanged,
+    but the modulus is now $n/d$.
+    If $d=n$, every integer is a solution.
+\end{enumerate}
+The division in (2) is cancellation in an ordinary integer equality,
+not cancellation modulo the original modulus.
+\end{remark}
+
+\begin{eg}
+\begin{enumerate}
+    \item Solve $7x\equiv4\pmod{30}$. Since $\gcd(7,30)=1$,
+    the Euclidean algorithm gives
+    \[
+        30=4\cdot7+2,\qquad 7=3\cdot2+1.
+    \]
+    Reversing,
+    \[
+        1=7-3(30-4\cdot7)=13\cdot7-3\cdot30.
+    \]
+    Hence $7^{-1}\equiv13\pmod{30}$, and
+    \[
+        x\equiv13\cdot4\equiv22\pmod{30}.
+    \]
+    \item Solve $10x\equiv12\pmod{34}$. Here $d=2\mid12$, so
+    \[
+        10x\equiv12\pmod{34}
+        \iff 5x\equiv6\pmod{17}.
+    \]
+    Since $5\cdot7-2\cdot17=1$,
+    \[
+        x\equiv7\cdot6\equiv8\pmod{17}.
+    \]
+    Thus $x=8+17k$ for $k\in\mathbb Z$, or
+    $x\equiv8$ or $25\pmod{34}$.
+    \item $6x\equiv5\pmod{15}$ has no solution since
+    $\gcd(6,15)=3\nmid5$.
+\end{enumerate}
+\end{eg}
