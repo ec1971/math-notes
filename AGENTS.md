@@ -31,6 +31,13 @@ what is true, why it is true, and how one might discover the argument.
    from proof, and mark unresolved questions explicitly. Never imply mastery or
    completed review without evidence.
 
+## Revision mode
+
+For Cambridge revision (theory review and independent example-sheet practice),
+follow [REVISION_WORKFLOW.md](REVISION_WORKFLOW.md). It records source selection,
+learner-controlled pacing, proof feedback and writing models, and what to
+preserve. The attempt-first rules in EXERCISE_WORKFLOW.md remain in force.
+
 ## Study and collaboration workflow
 
 **The learner leads the mathematics:** read the source, attempt derivations and

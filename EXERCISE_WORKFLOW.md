@@ -9,6 +9,9 @@ This is the default protocol when working through Cambridge example sheets or ot
 - Read the **actual exercise statement** from the supplied example sheet. Preserve its hypotheses, numbering, notation, and intended scope. If a referenced source or specific exercise is unavailable, say so rather than claiming to have checked it.
 - When the references differ, explain the difference and choose an approach consistent with the exercise and the learner's established notes. Do not assume either contains everything needed.
 
+For revision-specific source choices, feedback on proof writing, and examples of
+concise exposition, see [REVISION_WORKFLOW.md](REVISION_WORKFLOW.md).
+
 ## Attempt-first interaction
 
 1. **Let the learner begin.** Unless specifically asked, do not start with hints, candidate theorems, an outline, or a worked solution. A question number or exercise statement alone is not authorization to solve it.
@@ -16,7 +19,7 @@ This is the default protocol when working through Cambridge example sheets or ot
 3. **Check the learner's own reasoning.** State which claims follow and where the first unjustified or incorrect step occurs. Identify the precise missing hypothesis, implication, or calculation. Preserve valid approaches and do not switch to a textbook solution simply because it is more familiar.
 4. **Keep hints incremental.** Reveal one conceptual step at a time. Do not disclose the remaining proof, hidden intermediate steps, or the answer unless requested. If the learner resumes the attempt, return control immediately.
 5. **Calibrate rigor.** Distinguish a valid idea from a complete proof. Make sure the final argument justifies nontrivial steps, uses the hypotheses correctly, and rests on results actually available in the referenced material.
-6. **On request, polish the completed solution.** Favor a concise problem-set proof based on the learner's argument and the source notation. Explain alternatives or more elegant methods when invited or when a meaningful comparison helps.
+6. **Model polished writing without imposing it.** Understanding remains the first priority; informal scratch work is welcome. Distinguish necessary mathematical corrections from optional improvements in precision and exposition. Offer concise improved wording when useful; give a complete polished proof on request, preserving the learner's argument and source notation. Explain alternatives when invited or when a meaningful comparison helps.
 
 ## After an exercise or sheet
 
