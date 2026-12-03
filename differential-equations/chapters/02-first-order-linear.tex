@@ -216,72 +216,92 @@ Consider the initial value problem
 \[
  5y'-3y=0,\qquad y(0)=y_0.
 \]
-We approximate the solution one step at a time on the grid $x_n=nh$,
-where $h>0$ is the step size:
-\[
- x_0=0,\qquad x_1=h,\qquad x_2=2h,\qquad x_3=3h,\quad\ldots.
-\]
+Instead of finding the function analytically, we construct
+approximate values one step at a time.
 
-The derivative of the exact solution $y$ at a fixed grid point is
+\medskip
+\noindent\textbf{1. Discretize the domain.}
+Choose a step size $h>0$ and a grid $x_n=nh$:
+\[
+ x_0=0,\quad x_1=h,\quad x_2=2h,\quad x_3=3h,\quad\ldots.
+\]
+In particular, $x_{n+1}=(n+1)h=x_n+h$.
+
+\medskip
+\noindent\textbf{2. Approximate the continuous equation.}
+For the exact solution $y$, the derivative at a fixed grid point is
 \[
  y'(x_n)=\lim_{\delta\to0^+}
  \frac{y(x_n+\delta)-y(x_n)}{\delta}.
 \]
 Using the finite step $\delta=h$ in place of the limit gives the
-\emph{forward difference approximation}. Since
-$x_{n+1}=(n+1)h=x_n+h$, this is
+\emph{forward difference approximation}:
 \[
- y'(x_n)\approx\frac{y(x_n+h)-y(x_n)}{h}
- =\frac{y(x_{n+1})-y(x_n)}{h}.
+ \begin{aligned}
+ y'(x_n)&\approx\frac{y(x_n+h)-y(x_n)}{h}\\
+ &=\frac{y(x_{n+1})-y(x_n)}{h}.
+ \end{aligned}
 \]
-The ODE gives $5y'(x_n)-3y(x_n)=0$ exactly. Replacing the derivative
-by this approximation gives
+Evaluating the ODE at $x_n$ gives an exact equality; replacing
+the derivative by the forward difference gives an approximation:
 \[
- 5\frac{y(x_{n+1})-y(x_n)}{h}-3y(x_n)\approx0.
+ \begin{aligned}
+ 5y'(x_n)-3y(x_n)&=0,\\[3pt]
+ 5\frac{y(x_{n+1})-y(x_n)}{h}-3y(x_n)&\approx0.
+ \end{aligned}
 \]
+At this stage, all function values still belong to the exact
+solution $y$.
 
-To turn this into a computable rule, define a sequence $(y_n)$ by
-requiring the corresponding discrete equation to hold exactly:
+\medskip
+\noindent\textbf{3. Construct the discrete equation.}
+Introduce a separate sequence $(y_n)$, with $y_0=y(0)$,
+by imposing the exact equation
 \[
- 5\frac{y_{n+1}-y_n}{h}-3y_n=0,
- \qquad y_0=y(0).
+ 5\frac{y_{n+1}-y_n}{h}-3y_n=0.
 \]
-Rearranging gives the \emph{forward Euler method},
+Rearranging gives the recurrence (forward Euler method)
 \[
  \boxed{y_{n+1}=\left(1+\frac{3h}{5}\right)y_n.}
 \]
-The recurrence computes each new value from the preceding one.
-Writing $q=1+3h/5$, we obtain
+The recurrence is exact by construction; the approximation is
+the relationship $y_n\approx y(x_n)$, not the recurrence itself.
+
+\medskip
+\noindent\textbf{4. Solve the recurrence.}
+Writing $q=1+3h/5$, successive substitution gives
 \[
- y_1=qy_0,\qquad y_2=qy_1=q^2y_0,\qquad
- y_3=qy_2=q^3y_0,\quad\ldots.
+ \begin{aligned}
+ y_1&=qy_0,\\
+ y_2&=qy_1=q^2y_0,\\
+ y_3&=qy_2=q^3y_0,\quad\ldots.
+ \end{aligned}
 \]
-Thus, at each grid point $x_n=nh$,
+At the grid point $x_n=nh$, compare the two values:
 \[
- \underbrace{y_n=y_0\left(1+\frac{3h}{5}\right)^n}_{\text{discrete approximation}}
- \ \approx\
- \underbrace{y(x_n)=y_0e^{3nh/5}}_{\text{exact solution value}}.
+ \underbrace{y_n=y_0\left(1+\frac{3h}{5}\right)^n}
+ _{\text{discrete approximation}}
+ \quad\approx\quad
+ \underbrace{y(x_n)=y_0e^{3nh/5}}
+ _{\text{exact solution value}}.
 \]
-The recurrence is exact for the sequence we have constructed;
-the sampled values $y(x_n)$ need not satisfy it.
 
 \input{figures/forward-euler}
 
-\paragraph{Convergence.}
+\medskip
+\noindent\textbf{5. Establish convergence.}
 Fix a destination $x>0$ and divide $[0,x]$ into $n$ equal
-steps, so $h=x/n$. For each $n$, construct a new discrete
-sequence on this grid. Its final value is
+steps, so $h=x/n$. For each $n$, $y_n$ is the $n$th term of
+the discrete sequence constructed with this step size:
 \[
  y_n=y_0\left(1+\frac{3h}{5}\right)^n
  =y_0\left(1+\frac{3x}{5n}\right)^n.
 \]
 As $n\to\infty$, the step size tends to zero while the
 destination $x$ remains fixed. By the limit representation
-of the exponential,
+of the exponential (with $t=3x/5$),
 \[
  \boxed{\lim_{n\to\infty}y_n=y_0e^{3x/5}=y(x).}
 \]
 Thus the discrete approximation converges to the exact solution
-at the fixed destination. Here $y_n$ is the final value on a new grid
-with step size $h=x/n$ each time, rather than successive terms
-of a single sequence with fixed $h$.
+at the fixed destination.
