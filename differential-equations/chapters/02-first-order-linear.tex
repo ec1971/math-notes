@@ -6,7 +6,7 @@
 For $x\in\mathbb R$, define
 \[
  \boxed{\exp(x)=\sum_{r=0}^{\infty}\frac{x^r}{r!}
- =1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots.}
+ =1+x+\frac{x^2}{2!}+\cdots.}
 \]
 The series converges absolutely for every $x$ by the ratio test.
 \end{defi}
@@ -25,15 +25,16 @@ By the binomial theorem,
  \qquad c_{k,r}=\prod_{j=0}^{r-1}\left(1-\frac{j}{k}\right).
 \]
 Set $c_{k,r}=0$ for $r>k$, with $c_{k,0}=1$ (the empty product).
-For each fixed $r$, $c_{k,r}\to1$ as $k\to\infty$, and
-$0\le c_{k,r}\le1$ for all $k,r$. Thus
-$|c_{k,r}x^r/r!|\le |x|^r/r!$, whose sum converges.
-By dominated convergence for series (or by controlling the tails
-uniformly by this convergent majorant),
+For each fixed $r$, $c_{k,r}\to1$. Since $0\le c_{k,r}\le1$,
 \[
- \lim_{k\to\infty}\sum_{r=0}^{\infty}c_{k,r}\frac{x^r}{r!}
- =\sum_{r=0}^{\infty}\frac{x^r}{r!}
- =\exp(x).
+ \left|c_{k,r}\frac{x^r}{r!}\right|\le\frac{|x|^r}{r!},
+ \qquad \sum_{r=0}^{\infty}\frac{|x|^r}{r!}<\infty.
+\]
+Dominated convergence for series therefore gives
+\[
+ \lim_{k\to\infty}\left(1+\frac{x}{k}\right)^k
+ =\lim_{k\to\infty}\sum_{r=0}^{\infty}c_{k,r}\frac{x^r}{r!}
+ =\sum_{r=0}^{\infty}\frac{x^r}{r!}=\exp(x).
 \]
 \end{proof}
 
@@ -44,99 +45,54 @@ The exponential function satisfies the initial value problem
 \]
 \end{prop}
 \begin{proof}
-By the termwise differentiation theorem, a power series may be
-differentiated term by term inside its radius of convergence.
-Since the exponential series has infinite radius of convergence,
+The exponential series has infinite radius of convergence, so
+termwise differentiation of power series gives
 \[
- \begin{aligned}
  \frac{d}{dx}\exp(x)
- &=\sum_{r=1}^{\infty}\frac{rx^{r-1}}{r!}\\
- &=\sum_{r=1}^{\infty}\frac{x^{r-1}}{(r-1)!}\\
- &=\sum_{s=0}^{\infty}\frac{x^s}{s!}
- =\exp(x),
- \end{aligned}
+ =\sum_{r=1}^{\infty}\frac{rx^{r-1}}{r!}
+ =\sum_{r=1}^{\infty}\frac{x^{r-1}}{(r-1)!}
+ =\exp(x).
 \]
-where $s=r-1$. The series definition also gives $\exp(0)=1$.
-\end{proof}
-
-\begin{prop}[Integral characterization of the exponential function]
-The initial value problem $f'=f$, $f(0)=1$ has the implicit
-solution
-\[
- \boxed{\int_1^{f(x)}\frac{dt}{t}=x}
-\]
-on any interval containing $0$ on which $f>0$.
-\end{prop}
-\begin{proof}
-Let $f$ be an arbitrary solution. By continuity and $f(0)=1$,
-$f$ is positive in a neighbourhood of $0$.
-Rather than integrating $f'=f$ directly, which leaves the unknown
-function inside the integral, separate the variables:
-\[
- \frac{f'(s)}{f(s)}=1,
- \qquad
- \int_0^x\frac{f'(s)}{f(s)}\,ds=x.
-\]
-To apply the substitution theorem
-\[
- \int_a^b g(u(s))u'(s)\,ds
- =\int_{u(a)}^{u(b)}g(t)\,dt,
-\]
-take $u(s)=f(s)$ and $g(t)=1/t$. Since $f'=f$ and $f$ is
-continuous, $u$ is continuously differentiable; $g$ is continuous
-on $(0,\infty)$, which contains the image of the integration
-interval. Hence
-\[
- \begin{aligned}
- x&=\int_0^x
- \underbrace{\frac{1}{f(s)}}_{g(u(s))}
- \underbrace{f'(s)}_{u'(s)}\,ds\\
- &=\int_{u(0)}^{u(x)}g(t)\,dt
- =\int_1^{f(x)}\frac{dt}{t}.
- \end{aligned}
-\]
+The series definition also gives $\exp(0)=1$.
 \end{proof}
 
 \begin{prop}[Exponential addition law]
-For $x_1,x_2\in\mathbb R$,
+For $x,y\in\mathbb R$,
 \[
- \boxed{\exp(x_1)\exp(x_2)=\exp(x_1+x_2).}
+ \boxed{\exp(x)\exp(y)=\exp(x+y).}
 \]
 \end{prop}
 \begin{proof}
-By absolute convergence, we may multiply the series using the
-Cauchy product. The binomial theorem gives
+By absolute convergence, the Cauchy product and the binomial
+theorem give
 \[
  \begin{aligned}
- \exp(x_1)\exp(x_2)
+ \exp(x)\exp(y)
  &=\sum_{n=0}^{\infty}\sum_{r=0}^{n}
- \frac{x_1^r x_2^{n-r}}{r!(n-r)!}\\
- &=\sum_{n=0}^{\infty}\frac{(x_1+x_2)^n}{n!}
- =\exp(x_1+x_2).
+ \frac{x^ry^{n-r}}{r!(n-r)!}\\
+ &=\sum_{n=0}^{\infty}\frac{(x+y)^n}{n!}
+ =\exp(x+y).
  \end{aligned}
 \]
 \end{proof}
 
-Since $\exp(x)\exp(-x)=\exp(0)=1$, the exponential never vanishes.
-Moreover, $\exp(x)=\exp(x/2)^2>0$. Applying the preceding integral
-characterization to $f=\exp$, we now have, for every $x\in\mathbb R$,
+Since $\exp(x)\exp(-x)=1$, the exponential never vanishes.
+Consequently,
 \[
- \boxed{\int_1^{\exp(x)}\frac{dt}{t}=x.}
+ \exp(x)=\exp(x/2)^2>0.
 \]
-Define
-\[
- e=\exp(1)=\lim_{k\to\infty}\left(1+\frac1k\right)^k
- =2.71828\ldots,
- \qquad e^x=\exp(x).
-\]
+Define $e=\exp(1)=\lim_{k\to\infty}(1+1/k)^k
+=2.71828\ldots$ and write $e^x=\exp(x)$.
+
+Since $\exp'(x)=\exp(x)>0$, the exponential is strictly increasing.
+For $x\ge0$, the series gives $\exp(x)\ge1+x$, so
+$\exp(x)\to\infty$ as $x\to\infty$. Since
+$\exp(-x)=1/\exp(x)$, we also have $\exp(x)\to0$ as $x\to-\infty$.
+By continuity, $\exp:\mathbb R\to(0,\infty)$ is a bijection.
 
 \begin{defi}[Natural logarithm]
-Since $\exp'(x)=\exp(x)>0$, the exponential is strictly increasing.
-For $x\ge0$, its series gives $\exp(x)\ge1+x$, so
-$\exp(x)\to\infty$ as $x\to\infty$. By the addition law,
-$\exp(-x)=1/\exp(x)$, so $\exp(x)\to0$ as $x\to-\infty$.
-By continuity, $\exp:\mathbb R\to(0,\infty)$ is a bijection.
-Its inverse is the natural logarithm, denoted $\ln$ or $\log_e$:
+The natural logarithm $\ln:(0,\infty)\to\mathbb R$, also denoted
+$\log_e$, is the inverse of the exponential:
 \[
  \boxed{\ln=\exp^{-1},\qquad
  \ln(\exp(x))=x,\qquad \exp(\ln y)=y}
@@ -144,10 +100,54 @@ Its inverse is the natural logarithm, denoted $\ln$ or $\log_e$:
 for $x\in\mathbb R$ and $y>0$.
 \end{defi}
 
-Putting $x=\ln y$ in the integral characterization gives
+\begin{prop}[Integral characterization]
+The initial value problem $f'=f$, $f(0)=1$ has the implicit solution
 \[
- \boxed{\ln y=\int_1^y\frac{dt}{t}\qquad(y>0).}
+ \boxed{\int_1^{f(x)}\frac{dt}{t}=x}
 \]
+on any interval containing $0$ on which $f>0$.
+In particular,
+\[
+ \boxed{\int_1^{\exp(x)}\frac{dt}{t}=x
+ \quad(x\in\mathbb R).}
+\]
+\end{prop}
+\begin{proof}
+To obtain a relation between $x$ and $f(x)$ without derivatives,
+separate variables and integrate:
+\[
+ \frac{f'(s)}{f(s)}=1,\qquad
+ x=\int_0^x\frac{f'(s)}{f(s)}\,ds.
+\]
+By the substitution theorem
+\[
+ \int_a^b g(u(s))u'(s)\,ds
+ =\int_{u(a)}^{u(b)}g(t)\,dt,
+\]
+with $u=f$ and $g(t)=1/t$, we obtain
+\[
+ \begin{aligned}
+ x&=\int_0^x
+ \underbrace{\frac{1}{f(s)}}_{g(u(s))}
+ \underbrace{f'(s)}_{u'(s)}\,ds\\
+ &=\int_{f(0)}^{f(x)}\frac{dt}{t}
+ =\int_1^{f(x)}\frac{dt}{t}.
+ \end{aligned}
+\]
+The substitution is valid since $f'=f$ is continuous and $f>0$
+on the integration interval. Taking $f=\exp$, which satisfies
+the initial value problem and is positive everywhere, gives
+the second identity.
+\end{proof}
+
+Putting $x=\ln y$ in the integral characterization, and applying
+the fundamental theorem of calculus, gives
+\[
+ \boxed{\ln y=\int_1^y\frac{dt}{t},\qquad
+ \frac{d}{dy}\ln y=\frac1y\quad(y>0).}
+\]
+In particular, $\int_a^b dt/t=\ln b-\ln a$ for $a,b>0$.
+This identity will be useful in solving separable equations.
 
 \begin{defi}[Exponentiation with an arbitrary base]
 For $a>0$ and $x\in\mathbb R$, define
@@ -157,29 +157,26 @@ For $a>0$ and $x\in\mathbb R$, define
 \end{defi}
 By the chain rule,
 \[
- \frac{d}{dx}a^x
- =(\ln a)e^{x\ln a}
- =\boxed{(\ln a)a^x}.
+ \frac{d}{dx}a^x=(\ln a)e^{x\ln a}=(\ln a)a^x.
 \]
 
 \begin{defi}[Eigenfunction of differentiation]
 Let $D:C^\infty(\mathbb R)\to C^\infty(\mathbb R)$ be the
 differentiation operator, $Df=f'$.
-A nonzero function $f$ is an eigenfunction of $D$ if there exists
-a constant $\lambda\in\mathbb R$, called its eigenvalue, such that
+A nonzero function $f$ is an eigenfunction of $D$ if
 \[
- \boxed{Df=\lambda f.}
+ \boxed{Df=\lambda f}
 \]
+for some constant $\lambda\in\mathbb R$, called its eigenvalue.
 \end{defi}
 
-As with eigenvectors in linear algebra, the operator acts on an
-eigenfunction by scalar multiplication, preserving its functional
-form. For $\alpha\ne0$,
+Differentiation preserves the functional form of exponentials:
+$D(\alpha e^{\lambda x})=\lambda\alpha e^{\lambda x}$.
+Conversely, if $f'=\lambda f$, then
+$(e^{-\lambda x}f(x))'=0$ by the product rule. Hence
 \[
- D(\alpha e^{\lambda x})=\lambda\alpha e^{\lambda x},
+ \boxed{f(x)=\alpha e^{\lambda x},\qquad \alpha\ne0}
 \]
-so $\alpha e^{\lambda x}$ is an eigenfunction with eigenvalue $\lambda$.
-Conversely, if $f'=\lambda f$, then by the product rule
-$(e^{-\lambda x}f(x))'=0$. Hence $e^{-\lambda x}f(x)$ is constant
-and every eigenfunction is of this form.
-This is why exponentials arise naturally in differential equations.
+are precisely the eigenfunctions with eigenvalue $\lambda$.
+This property makes exponentials particularly useful in solving
+linear differential equations.
