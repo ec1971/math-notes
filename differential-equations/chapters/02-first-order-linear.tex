@@ -216,71 +216,57 @@ Consider the initial value problem
 \[
  5y'-3y=0,\qquad y(0)=y_0.
 \]
-Rather than finding the entire function analytically, we may
-approximate its values one step at a time. Choose a step size
-$h>0$ and discretize the domain at $x_n=nh$.
-Thus the first few grid points are
+We approximate the solution one step at a time on the grid $x_n=nh$,
+where $h>0$ is the step size:
 \[
  x_0=0,\qquad x_1=h,\qquad x_2=2h,\qquad x_3=3h,\quad\ldots.
 \]
 
-\paragraph{From the continuous equation to a discrete model.}
-For the exact solution $y$, start with the definition of the derivative
-at the fixed point $x_n$:
+The derivative of the exact solution $y$ at a fixed grid point is
 \[
  y'(x_n)=\lim_{\delta\to0^+}
  \frac{y(x_n+\delta)-y(x_n)}{\delta}.
 \]
-For a small but finite step $\delta=h>0$, approximate the limit by
-the corresponding difference quotient. Since
-\[
- x_{n+1}=(n+1)h=nh+h=x_n+h,
-\]
-we obtain the forward difference approximation
+Using the finite step $\delta=h$ in place of the limit gives the
+\emph{forward difference approximation}. Since
+$x_{n+1}=(n+1)h=x_n+h$, this is
 \[
  y'(x_n)\approx\frac{y(x_n+h)-y(x_n)}{h}
  =\frac{y(x_{n+1})-y(x_n)}{h}.
 \]
-Evaluating the original ODE at $x_n$ gives the exact equality
-\[
- 5y'(x_n)-3y(x_n)=0.
-\]
-Replacing the derivative by the forward difference therefore gives only
+The ODE gives $5y'(x_n)-3y(x_n)=0$ exactly. Replacing the derivative
+by this approximation gives
 \[
  5\frac{y(x_{n+1})-y(x_n)}{h}-3y(x_n)\approx0.
 \]
 
-We now construct a separate sequence $(y_n)$, intended to approximate
-$y(x_n)$, by imposing the exact discrete equation
+To turn this into a computable rule, define a sequence $(y_n)$ by
+requiring the corresponding discrete equation to hold exactly:
 \[
  5\frac{y_{n+1}-y_n}{h}-3y_n=0,
  \qquad y_0=y(0).
 \]
-Rearranging gives the recurrence relation
+Rearranging gives the \emph{forward Euler method},
 \[
  \boxed{y_{n+1}=\left(1+\frac{3h}{5}\right)y_n.}
 \]
-Starting from $y_0$, we can compute each subsequent value explicitly.
-This is the forward Euler method.
-Writing $q=1+3h/5$, the first few terms are
+The recurrence computes each new value from the preceding one.
+Writing $q=1+3h/5$, we obtain
 \[
  y_1=qy_0,\qquad y_2=qy_1=q^2y_0,\qquad
  y_3=qy_2=q^3y_0,\quad\ldots.
 \]
-Thus $y_n=q^ny_0$ approximates the exact value
-$y(x_n)=y_0e^{3nh/5}$ at the grid point $x_n=nh$.
+Thus, at each grid point $x_n=nh$,
+\[
+ \underbrace{y_n=y_0\left(1+\frac{3h}{5}\right)^n}_{\text{discrete approximation}}
+ \ \approx\
+ \underbrace{y(x_n)=y_0e^{3nh/5}}_{\text{exact solution value}}.
+\]
+The recurrence is exact for the sequence we have constructed;
+the sampled values $y(x_n)$ need not satisfy it.
 
 \input{figures/forward-euler}
 
-\paragraph{Exact equation versus approximate model.}
-The recurrence is an exact equality by construction; it is not
-an equality satisfied in general by the sampled values of the true
-solution. The distinction is
-\[
- \underbrace{y_n}_{\text{discrete approximation}}
- \ \approx\
- \underbrace{y(x_n)}_{\text{true solution}}.
-\]
 \paragraph{Convergence.}
 Fix a destination $x>0$ and divide $[0,x]$ into $n$ equal
 steps, so $h=x/n$. For each $n$, construct a new discrete
@@ -296,5 +282,6 @@ of the exponential,
  \boxed{\lim_{n\to\infty}y_n=y_0e^{3x/5}=y(x).}
 \]
 Thus the discrete approximation converges to the exact solution
-at the fixed destination. For each $n$, $y_n$ is the $n$th term of the discrete sequence
-constructed with step size $h=x/n$.
+at the fixed destination. Here $y_n$ is the final value on a new grid
+with step size $h=x/n$ each time, rather than successive terms
+of a single sequence with fixed $h$.
