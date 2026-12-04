@@ -156,8 +156,7 @@ or revealing hints in subject chapters. Put transferable techniques in the
 final general techniques chapter with links to relevant exercises. Add a
 theory remark only if it contributes something reusable.
 
-Record actual progress, not projected completion. Keep the revision
-tracker separate from the mathematical reference. Follow repository
+Record actual progress, not projected completion. Follow repository
 verification, commit and push procedures in AGENTS.md for requested edits.
 
 ## Session handoff
