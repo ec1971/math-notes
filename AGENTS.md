@@ -150,6 +150,17 @@ requested complete reconstructed lecture. For HTML lectures, check coverage
 against the source, mathematical accuracy, rendering and any interactive
 behavior where possible; report verification limitations.
 
+### Selective proof anticipation
+
+Occasionally adopt the active-reading practice described in
+[PROOF_ANTICIPATION.md](PROOF_ANTICIPATION.md) during interactive study of lecture
+notes, including revision. For a suitable result, present the statement and
+invite the learner to anticipate the proof strategy or purpose of a lemma
+before revealing the central idea. Wait for the response; offer minimal hints
+if needed, then discuss the decisive insight. This is optional and selective,
+not a requirement to reconstruct every proof. Respect requests for direct
+explanations and the dedicated example-sheet attempt-first rules.
+
 ### Explain and review mathematics
 
 Start from the exact question and the point where the reasoning becomes unclear.
