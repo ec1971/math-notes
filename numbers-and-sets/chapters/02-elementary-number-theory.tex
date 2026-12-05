@@ -1183,3 +1183,137 @@ $p\equiv1\pmod4$, it provides an explicit solution
 to $x^2\equiv-1\pmod p$. For example, when $p=29$, we may
 take $x=14!$.
 \end{remark}
+
+\subsection{Public key cryptography}
+
+\paragraph{Motivation.}
+A recipient wishes to receive confidential messages over a public
+channel without first sharing a secret key with each sender.
+The idea of public key cryptography is to make the encryption key
+public while keeping the decryption key private. Encryption and
+decryption with the appropriate keys should be easy to compute,
+whereas recovering a message without the private key should be
+computationally difficult.
+
+Encode messages as sequences of integers, for example by assigning
+$A\mapsto00$, $B\mapsto01$, $\ldots$, $Z\mapsto25$. Break the
+encoded message into blocks represented by integers $0\le M<n$.
+
+\paragraph{Deriving the RSA scheme.}
+Suppose encryption raises $M$ to a positive integer power $e$
+modulo $n$, and decryption raises the result to another positive
+integer power $d$. Then
+\[
+    C\equiv M^e\pmod n,\qquad C^d\equiv M^{ed}\pmod n.
+\]
+To recover $M$, we require $M^{ed}\equiv M\pmod n$.
+For $\gcd(M,n)=1$, Fermat--Euler gives
+\[
+    M^{k\varphi(n)+1}
+    =M\bigl(M^{\varphi(n)}\bigr)^k\equiv M\pmod n
+    \qquad(k\ge0).
+\]
+Thus it suffices to choose
+\[
+    ed\equiv1\pmod{\varphi(n)}.
+\]
+In other words, $d$ is the inverse of $e$ modulo $\varphi(n)$,
+which exists if and only if $\gcd(e,\varphi(n))=1$.
+To make $\varphi(n)$ easy to compute for the recipient but
+difficult for an observer, choose $n=pq$ for distinct large
+primes $p,q$, so $\varphi(n)=(p-1)(q-1)$.
+
+\paragraph{RSA algorithm (Rivest, Shamir, Adleman).}
+\begin{enumerate}
+    \item \emph{Key generation (recipient).}
+    Choose distinct large primes $p,q$ and compute
+    \[
+        n=pq,\qquad \varphi(n)=(p-1)(q-1).
+    \]
+    Choose a positive encoding exponent $e$ coprime to
+    $\varphi(n)$. Reverse the Euclidean algorithm to find
+    a positive decoding exponent $d$ satisfying
+    \[
+        ed\equiv1\pmod{\varphi(n)}.
+    \]
+    Publish the public key $(n,e)$ and keep the private key
+    $(n,d)$ secret, along with $p,q$ and $\varphi(n)$.
+    \item \emph{Encryption (sender).}
+    For a message block $0\le M<n$, compute and transmit
+    the least nonnegative residue
+    \[
+        C=M^e\bmod n.
+    \]
+    \item \emph{Decryption (recipient).}
+    Recover the original block by computing
+    \[
+        M=C^d\bmod n.
+    \]
+\end{enumerate}
+Note the distinction between the modulus $n$ used for encryption
+and decryption and the modulus $\varphi(n)$ used to find $d$.
+
+\paragraph{Efficient modular exponentiation.}
+Neither encryption nor decryption requires computing the full
+integer power. Reduce modulo $n$ after each multiplication.
+Repeated squaring computes the powers with exponents
+$1,2,4,8,\ldots$; the binary expansion of the desired exponent
+determines which powers to multiply. For instance,
+\[
+\begin{aligned}
+    7^2&\equiv10\pmod{13},\\
+    7^4&\equiv10^2\equiv9\pmod{13},\\
+    7^8&\equiv9^2\equiv3\pmod{13},\\
+    7^{16}&\equiv3^2\equiv9\pmod{13}.
+\end{aligned}
+\]
+For a positive exponent $e$, this requires $O(\log e)$
+modular multiplications (with the case $e=1$ immediate);
+the intermediate products are less than $n^2$ when using least
+nonnegative residues.
+
+\paragraph{Correctness.}
+By construction, $ed=1+k\varphi(n)$ for some $k\ge0$.
+For $\gcd(M,n)=1$, the preceding Fermat--Euler argument gives
+\[
+    C^d\equiv M^{ed}
+    =M\bigl(M^{\varphi(n)}\bigr)^k
+    \equiv M\pmod n.
+\]
+Since $0\le M<n$, the least nonnegative residue is the original
+message. This argument alone does not cover messages not coprime
+to $n$. The extension to all messages uses CRT modulo $p$ and $q$;
+its proof is pending.
+
+\paragraph{Why keep the prime factors secret?}
+The recipient knows $p,q$ and can therefore compute $\varphi(n)$
+and the inverse $d$ of $e$. An observer knows only $(n,e)$.
+For a product of two distinct primes, computing $\varphi(n)$
+from $n$ is computationally equivalent to factoring $n$.
+
+Indeed, the factors determine the totient immediately. Conversely,
+if $n$ and $\varphi(n)$ are known, then
+\[
+    \varphi(n)=pq-p-q+1=n-(p+q)+1,
+\]
+so
+\[
+    p+q=n+1-\varphi(n),\qquad pq=n.
+\]
+Construct the polynomial $(x-p)(x-q)$, whose roots are $p,q$.
+Its coefficients are known even though the roots are not:
+\[
+    (x-p)(x-q)=x^2-(n+1-\varphi(n))x+n.
+\]
+Solving the resulting quadratic recovers both prime factors.
+
+For example, $n=77$ and $\varphi(n)=60$ give
+$x^2-18x+77=0$, whose roots are $7$ and $11$.
+
+Multiplying two large primes is easy, while factoring the product
+of appropriately chosen large primes is believed to be hard
+on classical computers. This gives the recipient a computational
+advantage. The equivalence above concerns computing the totient
+and factoring; it does not establish that every way of breaking
+RSA requires factorization. The scheme described here is textbook
+RSA, not a secure practical encryption protocol on its own.
