@@ -334,6 +334,8 @@ a \emph{solution curve} (or trajectory) in the $(t,y)$-plane.
 We seek to understand the shape and limiting behaviour of these
 curves without necessarily solving the equation.
 
+\subsubsection{Constant solutions and monotonicity}
+
 \begin{eg}[Qualitative analysis]
   Consider
   \[
@@ -359,12 +361,15 @@ curves without necessarily solving the equation.
   \]
   For $t<0$, the signs are reversed.
 
-  \textbf{3. Can solution curves intersect?}
+\end{eg}
+
+\subsubsection{Existence, uniqueness and non-intersection}
+
+\noindent\textbf{Can solution curves intersect?}
   Consider a solution starting between $y=-1$ and $y=1$.
   Although its derivative is positive for $t>0$, can it reach
   or cross $y=1$ at a finite time? Knowing the slope at each
   point is not sufficient to answer this question.
-\end{eg}
 
 \begin{thm}[Local existence and uniqueness]
   Consider the scalar first-order initial-value problem
@@ -418,7 +423,9 @@ three regions.
     (dashed).}
   \end{center}
 
-\paragraph{4. Limit of the solution.}
+\subsubsection{Limiting behaviour}
+
+\paragraph{Limit of the solution.}
   Take $y(0)=\frac12$. The preceding analysis gives
   $\frac12\le y(t)<1$ and $y'(t)>0$ for $t>0$.
   Boundedness on every finite time interval, together with the
@@ -441,7 +448,7 @@ three regions.
   would drive continued growth; only approaching $1$ can suppress
   this growth through the factor $1-y^2$.
 
-\paragraph{5. Limit of the derivative.}
+\paragraph{Limit of the derivative.}
 Although $y(t)\to1$, this alone does not imply $y'(t)\to0$, since
 \[
   y'(t)=\underbrace{t}_{\to\infty}
@@ -510,7 +517,7 @@ at a finite time. Introducing the deviation from equilibrium
 is a useful technique for studying the rate of convergence and
 motivates perturbation analysis.
 
-\paragraph{Comparison with the analytical solution.}
+\subsubsection{Comparison with the analytical solution}
 Separating variables for $y\ne\pm1$ and using partial fractions gives
 \[
   \frac12\log\left|\frac{1+y}{1-y}\right|
@@ -535,22 +542,22 @@ The two limits above follow immediately from these expressions.
 
 \subsubsection{Slope fields and isoclines}
 
-\begin{defi}[Slope field and isocline]
-  For $y'=f(t,y)$, a slope field consists of short line segments
-  with gradient $f(t,y)$ at points $(t,y)$. Solution curves are
-  tangent to these segments.
-  An \emph{isocline} is a curve (or component of a level set)
-  on which the prescribed gradient is constant:
-  \[
-    \boxed{f(t,y)=D.}
-  \]
+\begin{defi}[Slope field]
+  For a first-order ODE $y'=f(t,y)$, a slope field represents the
+  prescribed gradient $f(t,y)$ at each point $(t,y)$ by a short
+  line segment. A solution curve is tangent to the prescribed
+  direction at every point along the curve.
 \end{defi}
 
-For $y'=t(1-y^2)$, the isoclines satisfy
-$t(1-y^2)=D$, or $y^2=1-D/t$ for $t\ne0$.
-The zero-slope set consists of $t=0$ and $y=\pm1$.
-An isocline need not itself be a solution curve: it specifies
-the slope of solutions passing through it.
+We can construct the field without solving the ODE. For our example
+$y'=t(1-y^2)$, some representative points and gradients are
+\[
+  \begin{array}{c|rrrrr}
+    (t,y) & (1,0)&(2,0)&(1,1)&(1,2)&(0,2)\\ \hline
+    f(t,y)&1&2&0&-3&0
+  \end{array}
+\]
+The field provides local instructions for sketching trajectories.
 
 \begin{center}
   \begin{tikzpicture}[x=1.2cm,y=1.2cm]
@@ -574,6 +581,67 @@ the slope of solutions passing through it.
   {\small Slope field of $y'=t(1-y^2)$.}
 \end{center}
 
-To sketch solutions qualitatively, locate constant solutions,
-determine the signs of $f$, and mark representative isoclines
-to guide the shape of trajectories.
+\begin{defi}[Isocline]
+  An isocline is a curve along which the ODE prescribes a constant
+  gradient $D$. It is a curve in the level set
+  \[
+    \boxed{f(t,y)=D.}
+  \]
+\end{defi}
+
+In our example the isoclines satisfy
+\[
+  t(1-y^2)=D
+  \quad\Longleftrightarrow\quad
+  y^2=1-\frac{D}{t}\qquad(t\ne0).
+\]
+For instance, $D=1$ gives $y=\pm\sqrt{1-1/t}$ wherever the
+radicand is nonnegative. At every point on these curves the
+solution slope is $1$, even though the isocline itself may have
+a different slope.
+
+\begin{center}
+  \begin{tikzpicture}[x=1.25cm,y=1.25cm]
+    \draw[->] (-2.8,0)--(2.9,0) node[right] {$t$};
+    \draw[->] (0,-2.05)--(0,2.05) node[above] {$y$};
+    \draw[dashed,black!55] (-2.6,1)--(2.6,1);
+    \draw[dashed,black!55] (-2.6,-1)--(2.6,-1);
+    \foreach \sgn in {-1,1}{
+      \draw[thick,domain=0:0.78,samples=80,variable=\v]
+        plot ({1/(1-\v*\v)},{\sgn*\v});
+      \draw[thick,domain=1.18:1.9,samples=80,variable=\v]
+        plot ({1/(1-\v*\v)},{\sgn*\v});
+    }
+    \foreach \v in {-0.7,-0.35,0,0.35,0.7,-1.8,-1.5,1.5,1.8}{
+      \pgfmathsetmacro{\tt}{1/(1-\v*\v)}
+      \draw[black!65] ({\tt-0.10},{\v-0.10})--
+                      ({\tt+0.10},{\v+0.10});
+    }
+    \node[above right] at (1.7,0.64) {$D=1$};
+  \end{tikzpicture}
+
+  {\small The isocline $D=1$ with representative solution-slope
+  segments. The dashed lines are $y=\pm1$.}
+\end{center}
+
+\paragraph{Isoclines versus solution curves.}
+A solution curve follows the slopes prescribed by the ODE;
+an isocline connects points with the same prescribed slope.
+These are different objects.
+
+For $D=0$, return to the original equation rather than dividing
+by $t$:
+\[
+  t(1-y^2)=0
+  \quad\Longleftrightarrow\quad
+  t=0\ \text{or}\ y=\pm1.
+\]
+The horizontal lines $y=\pm1$ are also solution curves, since
+their derivative is zero for every $t$. The vertical line $t=0$
+is not a solution curve: it is not the graph of a function
+$y(t)$ on an interval. It merely indicates that solutions
+passing through it have horizontal tangents.
+
+To sketch trajectories without solving the ODE, locate constant
+solutions, determine the signs of $f$, and use representative
+isoclines to identify the local slopes.
