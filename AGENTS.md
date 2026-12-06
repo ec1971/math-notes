@@ -25,8 +25,10 @@ what is true, why it is true, and how one might discover the argument.
 4. **Explain the mechanism.** Include the nontrivial steps that make an argument
    reconstructible: why a construction helps, where an assumption enters, and
    how local observations establish the full conclusion.
-5. **Be compact without hiding difficulty.** Remove repetition and conversational
-   scaffolding; keep the details needed to understand and recover the mathematics.
+5. **Be compact but conceptually complete.** Preserve motivation, context,
+   logical transitions and the decisive mathematical ideas. Leave routine
+   calculations and readily reconstructible intermediate steps to the learner;
+   retain nontrivial reasoning, necessary hypotheses and subtle exceptions.
 6. **Distinguish knowledge from exploration.** Check reasoning, separate intuition
    from proof, and mark unresolved questions explicitly. Never imply mastery or
    completed review without evidence.
@@ -246,6 +248,18 @@ coherently rather than scattering fragmentary additions through the tex notebook
 
 ## Exposition style
 
+**Default: compact, essence-first, reconstructible exposition.** Write for a
+mathematically mature learner revisiting the material, not a reader requiring
+step-by-step instruction. Include why a topic arises, how it connects to prior
+material, and the key mechanism of a result. State precise definitions and
+hypotheses; retain decisive proof steps, useful examples and non-examples,
+and non-obvious caveats. Omit routine algebra, standard differentiations,
+mechanical substitutions, and explanations of familiar results when the
+learner can reconstruct them independently. Do not omit substantive logical
+justification. Expand a particular difficulty when requested or when it is
+essential to recovering the argument. Compress exposition, not mathematical
+substance. This is the default across subjects, not just revision.
+
 These exposition requirements apply to the tex/pdf notebook. Py notebooks
 remain free-form learning and drafting spaces, while maintaining mathematical
 honesty and distinguishing conjectures, experiments, and proofs.
@@ -277,7 +291,7 @@ about detail take precedence over any sample.
   fragmenting the exposition into repeated strategy previews, running
   commentary, or summaries of what the preceding equations already establish.
 - Preserve the details needed to reconstruct a proof, including motivations,
-  intermediate calculations, the role of hypotheses, and useful intuitions.
+  nontrivial intermediate calculations, the role of hypotheses, and useful intuitions.
   Compactness means removing redundant phrasing, not compressing away the
   mathematical mechanism. When revising learner-added motivation, integrate
   it into the proof's main argument, combine duplicate explanations, and
