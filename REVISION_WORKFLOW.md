@@ -16,8 +16,7 @@ with being able to reconstruct it independently.
 
 - Use Daniel Naylor's Cambridge lecture notes as the usual review spine:
   retain the natural course sequence and review in manageable sections.
-- Consult Dexter Chua's notes when a different derivation, synthesis, or
-  clearer explanation is useful. Use rigorous textbooks (e.g. Munkres) for
+- Consult [Zixuan Zhang's notes](https://academic.micfong.space/) as the default supplementary reference across Cambridge subjects when a different derivation, synthesis, or clearer explanation is useful. If the relevant course or topic is unavailable, consult Dexter Chua's notes or another suitable source. Use rigorous textbooks (e.g. Munkres) for
   foundations or gaps; do not require a parallel textbook reading of every
   topic. Follow the learner's current choice of source.
 - Use official Cambridge example sheets for independent practice. Prefer
