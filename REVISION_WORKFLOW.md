@@ -60,7 +60,13 @@ Consolidate on request at a natural stopping point. An exploratory exchange
 does not automatically authorize a TeX edit. The existing active py-notebook
 workflow in AGENTS.md remains applicable when explicitly working in that
 mode. Preserve all useful reasoning needed to reconstruct a proof months
-later, but omit conversational repetition and routine exposition.
+later, but omit conversational repetition and routine exposition. Use the
+compact, essence-first default in AGENTS.md: preserve motivation, context,
+transitions, exact statements and decisive reasoning, while deliberately
+leaving routine calculations and readily reconstructible steps to the learner.
+The permanent notes are a reference for active reconstruction, not a
+step-by-step tutorial; detailed walkthroughs belong in discussion or the
+py notebook unless explicitly selected for preservation.
 
 Use the existing statement environments and shared LaTeX formatting.
 Make notes self-contained: state needed hypotheses and definitions, introduce
