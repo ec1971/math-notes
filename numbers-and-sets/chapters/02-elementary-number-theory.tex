@@ -70,7 +70,6 @@ a contradiction.
 
 \subsection{GCD and the Euclidean algorithm}
 
-\paragraph{Motivation: uniqueness of prime factorization.}
 Existence alone does not establish uniqueness. Suppose
 \[
     p_1\cdots p_r=q_1\cdots q_s
@@ -85,7 +84,6 @@ Repeated application would give $p_1\mid q_j$ for some $j$,
 hence $p_1=q_j$. Matching and cancelling primes would then
 establish uniqueness.
 
-\paragraph{Roadmap.}
 To prove the lemma and complete the Fundamental Theorem of Arithmetic,
 we develop the following results in order:
 \begin{enumerate}
@@ -132,7 +130,7 @@ If $r=k-1$, then $n+1=(q+1)k+0$.
 In both cases the new remainder lies in $[0,k-1]$.
 \end{proof}
 
-\paragraph{Euclidean algorithm.}
+\begin{defi}[Euclidean algorithm]
 Given $a,b\in\mathbb N$, put $r_{-1}=a$ and $r_0=b$.
 At each step divide the preceding pair:
 \[
@@ -160,7 +158,9 @@ If $r_1=0$, return $b$ immediately (i.e.\ $n=0$).
 Termination follows from $b>r_1>r_2>\cdots\ge0$:
 a strictly decreasing sequence of nonnegative integers must reach zero.
 
-\paragraph{Key invariant.}
+\end{defi}
+
+\begin{remark}[Common-divisor invariant]
 Write $D(x,y)=\{d\in\mathbb N:d\mid x,\ d\mid y\}$.
 Whenever $x=qy+r$ with integer $q$,
 \[
@@ -174,6 +174,7 @@ d\mid y,\ d\mid r&\implies d\mid(qy+r)=x.
 \end{aligned}
 \]
 Thus the set of common divisors is preserved at every step.
+\end{remark}
 
 \begin{thm}[Correctness of the Euclidean algorithm]
 The output of the Euclidean algorithm with input $a,b\in\mathbb N$
@@ -214,7 +215,7 @@ For all $a,b\in\mathbb N$, there exist $x,y\in\mathbb Z$ such that
 \]
 \end{thm}
 
-\begin{proof}[Proof 1: Reversing the Euclidean algorithm]
+\begin{proof}[Proof 1: Back-substitution]
 Let $r_n=\gcd(a,b)$ be the last nonzero divisor returned by the
 Euclidean algorithm, with $r_{-1}=a$ and $r_0=b$.
 If $n=0$, then $r_n=b=0a+1b$.
@@ -231,7 +232,7 @@ Repeated substitution expresses $r_n$ as an integer linear
 combination of $r_{-1}=a$ and $r_0=b$.
 \end{proof}
 
-\begin{proof}[Proof 2: Least positive linear combination]
+\begin{proof}[Proof 2: Minimality]
 Let
 \[
     S=\{ax+by:x,y\in\mathbb Z\}\cap\mathbb N.
@@ -416,7 +417,7 @@ by taking absolute values, and the case $t=0$ is immediate.
 For (3), use $\min(a_i,b_i)+\max(a_i,b_i)=a_i+b_i$.
 \end{proof}
 
-\begin{cor}[GCD and coprimality of products]
+\begin{cor}[GCDs of products]
 For positive integers $a,b,c,d,b_1,\ldots,b_r$,
 \begin{enumerate}
     \item $\gcd(a,b)\gcd(c,d)\mid\gcd(ac,bd)$.
@@ -429,7 +430,10 @@ For positive integers $a,b,c,d,b_1,\ldots,b_r$,
         \iff \gcd(a,b_i)=1\quad\forall i.
     \]
     In particular, if $m_1,\ldots,m_k$ are pairwise coprime,
-    then $\gcd(m_1\cdots m_{k-1},m_k)=1$ for $k\ge2$.
+    then, for $k\ge2$,
+    \[
+        \gcd(m_1\cdots m_{k-1},m_k)=1.
+    \]
 \end{enumerate}
 \end{cor}
 \begin{proof}
@@ -1203,7 +1207,7 @@ a message without the private key should be computationally difficult.
 Encode messages as integers (for example, $A\mapsto00$, $B\mapsto01$,
 $\ldots$, $Z\mapsto25$), grouped into blocks $0\le M<n$.
 
-\paragraph{Deriving RSA (Rivest, Shamir, Adleman).}
+The RSA scheme (Rivest, Shamir, Adleman) uses modular exponentiation.
 If encryption and decryption raise a block to positive integer powers
 $e$ and $d$ modulo $n$, respectively, then
 \[
@@ -1219,6 +1223,8 @@ if and only if $\gcd(e,\varphi(n))=1$. Choose $n=pq$ for distinct
 large primes $p,q$: knowing the factors makes
 $\varphi(n)=(p-1)(q-1)$ easy to compute.
 
+\begin{eg}[RSA scheme]
+\leavevmode
 \begin{enumerate}
     \item \emph{Key generation.}
     The recipient chooses $p,q$ and a positive exponent $e$
@@ -1232,10 +1238,16 @@ $\varphi(n)=(p-1)(q-1)$ easy to compute.
     \item \emph{Decryption.}
     The recipient computes $C^d\bmod n$ to recover the block.
 \end{enumerate}
+\end{eg}
 The modulus for encryption and decryption is $n$; the modulus
 used to find $d$ is $\varphi(n)$.
 
-Indeed, $ed=1+k\varphi(n)$ for some $k\ge0$, so for
+\begin{prop}[Correctness for coprime message blocks]
+With the keys above, decryption recovers every block $0\le M<n$
+with $\gcd(M,n)=1$.
+\end{prop}
+\begin{proof}
+We have $ed=1+k\varphi(n)$ for some $k\ge0$, so for
 $\gcd(M,n)=1$,
 \[
     C^d\equiv M^{ed}
@@ -1243,16 +1255,18 @@ $\gcd(M,n)=1$,
     \equiv M\pmod n.
 \]
 Since $0\le M<n$, the least nonnegative residue is exactly $M$.
+\end{proof}
 \todo{The preceding proof assumes $\gcd(M,n)=1$.
 The RSA algorithm remains valid when $\gcd(M,n)\ne1$, without
 any modification, but the proof of correctness is different
 (using Fermat's Little Theorem and CRT modulo $p$ and $q$).}
 
-\paragraph{Efficient modular exponentiation.}
 Reduce modulo $n$ after each multiplication instead of computing
 full integer powers. Repeated squaring gives the powers with exponents
 $1,2,4,8,\ldots$; the binary expansion of the desired exponent selects
-which to multiply. For example,
+which to multiply.
+
+\begin{eg}[Repeated squaring]
 \[
 \begin{aligned}
     7^2&\equiv10\pmod{13},&
@@ -1261,15 +1275,22 @@ which to multiply. For example,
     7^{16}&\equiv3^2\equiv9\pmod{13}.
 \end{aligned}
 \]
+\end{eg}
+
 A positive exponent $e$ requires $O(\log e)$ modular multiplications
 (with $e=1$ immediate). Using least nonnegative residues keeps
 intermediate products below $n^2$.
 
-\paragraph{Why keep the prime factors secret?}
 The recipient uses $p,q$ to compute $\varphi(n)$ and hence $d$;
-an observer knows only $(n,e)$. For a product of two distinct primes,
-computing $\varphi(n)$ from $n$ is computationally equivalent to
-factoring $n$. One direction is immediate; conversely,
+an observer knows only $(n,e)$. The following proposition explains
+why knowing the factors gives the recipient an advantage.
+
+\begin{prop}[Computing the totient and factoring]
+For a product of two distinct primes, computing $\varphi(n)$ from $n$
+is computationally equivalent to factoring $n$.
+\end{prop}
+\begin{proof}
+One direction is immediate; conversely,
 \[
     \varphi(n)=pq-p-q+1=n-(p+q)+1
 \]
@@ -1278,12 +1299,18 @@ gives $p+q=n+1-\varphi(n)$ and $pq=n$. Hence the known polynomial
     (x-p)(x-q)=x^2-(n+1-\varphi(n))x+n
 \]
 has roots $p,q$, which the quadratic formula recovers.
-For example, $n=77$ and $\varphi(n)=60$ give
-$x^2-18x+77=0$, with roots $7,11$.
+\end{proof}
 
+\begin{eg}
+The values $n=77$ and $\varphi(n)=60$ give
+$x^2-18x+77=0$, with roots $7,11$.
+\end{eg}
+
+\begin{remark}
 Multiplying large primes is easy, whereas factoring the product
 of appropriately chosen large primes is believed hard on classical
 computers. This gives the recipient a computational advantage,
 but the equivalence above does not establish that every way of
 breaking RSA requires factorization. This is textbook RSA;
 it is not a secure practical encryption protocol on its own.
+\end{remark}
