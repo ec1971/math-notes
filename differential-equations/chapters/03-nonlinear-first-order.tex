@@ -326,3 +326,193 @@ Necessity follows from equality of mixed partial derivatives:
   when computing $g$, since it is absorbed into the final arbitrary
   constant. The unknown function $g(y)$ itself must not be omitted.
 \end{eg}
+
+\subsection{Solution Curves}
+
+For a first-order ODE $y'=f(t,y)$, each solution $y=y(t)$ defines
+a \emph{solution curve} (or trajectory) in the $(t,y)$-plane.
+We seek to understand the shape and limiting behaviour of these
+curves without necessarily solving the equation.
+
+\begin{thm}[Local existence and uniqueness]
+  If $f(t,y)$ and $\frac{\partial f}{\partial y}(t,y)$ are continuous
+  in a neighbourhood of $(t_0,y_0)$, the initial-value problem
+  \[
+    y'=f(t,y),\qquad y(t_0)=y_0
+  \]
+  has a unique local solution.
+\end{thm}
+
+\begin{remark}[Non-intersection]
+  Where the uniqueness hypotheses hold, distinct solution curves
+  cannot intersect. If two solutions meet at $(T,Y)$, both solve
+  the IVP with $y(T)=Y$; uniqueness forces them to coincide on
+  their common interval of definition. The initial time need not
+  be zero, and uniqueness applies backwards as well as forwards.
+  A prescribed slope at each point alone is not sufficient.
+  The theorem guarantees local, not necessarily global, existence.
+\end{remark}
+
+\begin{eg}[Qualitative analysis]
+  Consider
+  \[
+    \boxed{y'=t(1-y^2).}
+  \]
+  Although separable, this equation can be investigated directly.
+
+  \textbf{1. Constant solutions and horizontal tangents.}
+  The derivative vanishes when $t=0$ or $y=\pm1$.
+  The functions $y(t)\equiv\pm1$ are constant solutions, whereas
+  $t=0$ merely gives a horizontal tangent for every solution
+  defined there.
+
+  \textbf{2. Signs of the derivative.}
+  For $t>0$,
+  \[
+    \begin{array}{c|ccc}
+      y & y<-1 & -1<y<1 & y>1\\ \hline
+      y' & - & + & -\\
+      \text{behaviour} & \text{decreasing} & \text{increasing}
+                       & \text{decreasing}
+    \end{array}
+  \]
+  For $t<0$, the signs are reversed.
+
+  \textbf{3. Non-intersection.}
+  Both $f(t,y)=t(1-y^2)$ and
+  $\frac{\partial f}{\partial y}=-2ty$ are continuous everywhere.
+  Thus uniqueness holds and no nonconstant solution can meet
+  either constant solution at a finite time. These solutions
+  form barriers separating the three regions.
+
+  \begin{center}
+    \begin{tikzpicture}[x=1.25cm,y=1.25cm]
+      \draw[->] (-0.15,0)--(3.6,0) node[right] {$t$};
+      \draw[->] (0,-1.85)--(0,1.85) node[above] {$y$};
+      \draw[dashed] (0,1) node[left] {$1$}--(3.4,1);
+      \draw[dashed] (0,-1) node[left] {$-1$}--(3.4,-1);
+      \foreach \a in {-0.8,-0.3,0,0.5,0.8,1.5}{
+        \draw[semithick,domain=0:3.4,samples=100,smooth]
+          plot (\x,{((1+\a)-(1-\a)*exp(-\x*\x))/((1+\a)+(1-\a)*exp(-\x*\x))});
+      }
+      \draw[semithick,domain=0:0.40,samples=60,smooth]
+        plot (\x,{(-0.5-2.5*exp(-\x*\x))/(-0.5+2.5*exp(-\x*\x))});
+      \node[left] at (0,0.5) {$\frac12$};
+    \end{tikzpicture}
+
+    {\small Representative trajectories and the constant solutions
+    (dashed).}
+  \end{center}
+
+  \textbf{4. Limit of the solution.}
+  Take $y(0)=\frac12$. The preceding analysis gives
+  $\frac12\le y(t)<1$ and $y'(t)>0$ for $t>0$.
+  Boundedness on every finite time interval, together with the
+  continuation theorem for smooth ODEs, ensures existence for
+  all $t\ge0$.
+
+  Since $y$ is increasing and bounded, $L=\lim_{t\to\infty}y(t)$
+  exists, with $\frac12\le L\le1$. Suppose $L<1$. Then
+  \[
+    y'(t)=t(1-y(t)^2)\ge t(1-L^2).
+  \]
+  Integrating from $0$ to $t$,
+  \[
+    y(t)-\frac12\ge\frac{1-L^2}{2}t^2.
+  \]
+  The right-hand side diverges, contradicting boundedness. Hence
+  \[
+    \boxed{\lim_{t\to\infty}y(t)=1.}
+  \]
+
+  \textbf{5. Limit of the derivative.}
+  The preceding limit alone does not imply $y'(t)\to0$:
+  $t(1-y^2)$ has the indeterminate form $\infty\cdot0$.
+  Let $z(t)=1-y(t)>0$. Then
+  \[
+    z'=-t(1+y)z\le-\frac32tz.
+  \]
+  Dividing by $z$ and integrating,
+  \[
+    \log\frac{z(t)}{z(0)}\le-\frac34t^2,
+    \qquad 0<z(t)\le\frac12e^{-3t^2/4}.
+  \]
+  Consequently,
+  \[
+    0<y'(t)=t(1+y)z\le te^{-3t^2/4}\longrightarrow0.
+  \]
+  Thus
+  \[
+    \boxed{\lim_{t\to\infty}y'(t)=0.}
+  \]
+  The solution approaches $1$ asymptotically but never attains
+  it at a finite time.
+\end{eg}
+
+\paragraph{Comparison with the analytical solution.}
+Separating variables for $y\ne\pm1$ and using partial fractions gives
+\[
+  \frac12\log\left|\frac{1+y}{1-y}\right|
+  =\frac{t^2}{2}+C.
+\]
+Absorbing the sign into a nonzero constant $A$, we obtain
+\[
+  \boxed{y(t)=\frac{A-e^{-t^2}}{A+e^{-t^2}}.}
+\]
+For $y(0)=y_0\ne\pm1$, $A=(1+y_0)/(1-y_0)$. The constant
+solutions $y=\pm1$, excluded by division, are considered separately.
+For $y_0<-1$ the denominator vanishes at a finite positive time,
+so a maximal solution need not exist globally.
+
+For $y_0=\frac12$, we have $A=3$, and
+\[
+  y(t)=\frac{3-e^{-t^2}}{3+e^{-t^2}},
+  \qquad
+  y'(t)=\frac{12te^{-t^2}}{(3+e^{-t^2})^2}.
+\]
+The two limits above follow immediately from these expressions.
+
+\subsubsection{Slope fields and isoclines}
+
+\begin{defi}[Slope field and isocline]
+  For $y'=f(t,y)$, a slope field consists of short line segments
+  with gradient $f(t,y)$ at points $(t,y)$. Solution curves are
+  tangent to these segments.
+  An \emph{isocline} is a curve (or component of a level set)
+  on which the prescribed gradient is constant:
+  \[
+    \boxed{f(t,y)=D.}
+  \]
+\end{defi}
+
+For $y'=t(1-y^2)$, the isoclines satisfy
+$t(1-y^2)=D$, or $y^2=1-D/t$ for $t\ne0$.
+The zero-slope set consists of $t=0$ and $y=\pm1$.
+An isocline need not itself be a solution curve: it specifies
+the slope of solutions passing through it.
+
+\begin{center}
+  \begin{tikzpicture}[x=1.2cm,y=1.2cm]
+    \draw[->] (-2.8,0)--(2.9,0) node[right] {$t$};
+    \draw[->] (0,-2.05)--(0,2.05) node[above] {$y$};
+    \foreach \v in {-1,1}{
+      \draw[dashed] (-2.6,\v)--(2.6,\v);
+      \node[above left] at (0,\v) {$\v$};
+    }
+    \foreach \t in {-2.5,-2,...,2.5}{
+      \foreach \v in {-1.75,-1.5,...,1.75}{
+        \pgfmathsetmacro{\slope}{\t*(1-\v*\v)}
+        \pgfmathsetmacro{\dxseg}{0.105/sqrt(1+\slope*\slope)}
+        \pgfmathsetmacro{\dyseg}{\slope*\dxseg}
+        \draw[black!65] ({\t-\dxseg},{\v-\dyseg})--
+                        ({\t+\dxseg},{\v+\dyseg});
+      }
+    }
+  \end{tikzpicture}
+
+  {\small Slope field of $y'=t(1-y^2)$.}
+\end{center}
+
+To sketch solutions qualitatively, locate constant solutions,
+determine the signs of $f$, and mark representative isoclines
+to guide the shape of trajectories.
