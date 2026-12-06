@@ -36,7 +36,7 @@ what is true, why it is true, and how one might discover the argument.
 For Cambridge revision (theory review and independent example-sheet practice),
 follow [REVISION_WORKFLOW.md](REVISION_WORKFLOW.md). It records source selection,
 learner-controlled pacing, proof feedback and writing models, and what to
-preserve. The attempt-first rules in EXERCISE_WORKFLOW.md remain in force.
+preserve. Across Cambridge subjects, use [Zixuan Zhang's notes](https://academic.micfong.space/) as the preferred supplementary lecture reference wherever available; retain Dexter Chua only as a fallback or where explicitly selected. This does not change existing source attributions or LaTeX/exposition conventions. The attempt-first rules in EXERCISE_WORKFLOW.md remain in force.
 
 ## Study and collaboration workflow
 
