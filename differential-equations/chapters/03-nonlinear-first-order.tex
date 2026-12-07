@@ -818,10 +818,28 @@ We seek an approximation valid for small $\varepsilon$.
   in the resulting ODE, $t$ is again the independent
   variable and $\varepsilon(t)$ evolves with time.
 
-  The remainder estimate holds locally for each fixed $t$.
-  Small initial deviation does not guarantee that the
-  deviation stays small, and the linear approximation alone
-  is not a general nonlinear stability theorem.
+  \textbf{Why neglect higher-order terms?}
+  Write $a(t)=\frac{\partial f}{\partial y}(t,C)$ and denote
+  the remainder by $R(t,x)=O(x^2)$ as $x\to0$ for fixed $t$.
+  If $a(t)\ne0$, then
+  \[
+    \frac{|R(t,x)|}{|a(t)x|}=O(|x|)\longrightarrow0.
+  \]
+  Thus the error is small relative to the linear term.
+  Here $\approx$ is shorthand for the stated Taylor remainder
+  estimate, not an exact equality. If $a(t)=0$, the linear
+  approximation may lose the leading nonzero term, and
+  higher-order terms may be needed to determine stability.
+
+  \textbf{Does the approximation remain valid as time varies?}
+  We fixed an arbitrary $t$, not one particular time. The
+  expansion is available at every $t$, with coefficients
+  depending on $t$. However, a remainder estimate for each
+  fixed $t$ need not hold uniformly over an unbounded time
+  interval. Moreover, small initial deviation does not
+  guarantee that the actual deviation stays small. The
+  approximation of the rate of change and the long-time
+  behaviour of the resulting ODE are separate questions.
 
   \textbf{Example.}
   For $f(t,y)=t(1-y^2)$ and $C=1$, fix $t$ and define
@@ -844,7 +862,57 @@ We seek an approximation valid for small $\varepsilon$.
     \qquad
     \boxed{\varepsilon'\approx-2t\varepsilon.}
   \]
-  The quadratic term is neglected relative to the linear
-  term when $|\varepsilon|$ is small (both terms vanish
-  at $t=0$).
+  For $t>0$ and $\varepsilon\ne0$, the relative error from
+  neglecting the quadratic term is
+  \[
+    \frac{|t\varepsilon^2|}{|2t\varepsilon|}
+      =\frac{|\varepsilon|}{2}.
+  \]
+  Time cancels, so in this example the relative accuracy
+  of the approximation depends only on the size of the
+  perturbation, not on $t$ (both terms vanish at $t=0$).
 \end{tcolorbox}
+
+\paragraph{Solving the linearized ODE.}
+The motivation for linearization is that the perturbation
+equation is now approximately linear and can be solved by
+separation of variables. For $y'=t(1-y^2)$,
+\[
+  \frac{\partial f}{\partial y}(t,y)=-2ty.
+\]
+Let $\eta$ denote the solution of the linearized equation,
+with $\eta(0)=\varepsilon(0)=\varepsilon_0$.
+\[
+  \begin{array}{c|c|c}
+    \text{Equilibrium} & \text{Linearized ODE}
+      & \text{Linearized solution}\\ \hline
+    C=1 & \eta'=-2t\eta & \eta(t)=\varepsilon_0 e^{-t^2}\\
+    C=-1 & \eta'=2t\eta & \eta(t)=\varepsilon_0 e^{t^2}
+  \end{array}
+\]
+As $t\to\infty$, the first perturbation tends to zero,
+whereas the magnitude of the second grows without bound
+for $\varepsilon_0\ne0$. This predicts that $C=1$ is
+asymptotically stable and $C=-1$ is unstable. Growth of the
+linearized perturbation does not assert that the exact
+nonlinear solution itself grows without bound.
+
+\paragraph{Checking the prediction near $C=1$.}
+The exact equation is
+\[
+  \varepsilon'=-t\varepsilon(2+\varepsilon).
+\]
+For $|\varepsilon|<1$ and $t>0$, $\varepsilon'$ has the
+opposite sign to any nonzero $\varepsilon$. Hence the actual
+deviation shrinks and remains in this neighbourhood.
+By uniqueness a nonzero perturbation cannot cross zero;
+integrating
+\[
+  \frac{d}{dt}\log|\varepsilon|
+    =-t(2+\varepsilon)\le -t
+\]
+gives $|\varepsilon(t)|\le|\varepsilon_0|e^{-t^2/2}\to0$.
+Thus the nonlinear equation confirms the stability prediction.
+The instability of $C=-1$ was established earlier using
+the solution curves.
+
