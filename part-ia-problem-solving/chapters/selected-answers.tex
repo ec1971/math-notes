@@ -90,25 +90,25 @@ provided the improper integral converges.
 \paragraph{3. Income contribution below a threshold.}
 Define
 \[
- G(x)=\int_0^x tf(t)\,dt.
+ H(x)=\int_0^x tf(t)\,dt.
 \]
-By the preceding argument with $B=x$, $G(x)=\mu_x$ is the
+By the preceding argument with $B=x$, $H(x)=\mu_x$ is the
 contribution to the overall population mean from people with
 income less than $x$, not the mean income within that subgroup.
 In particular,
 \[
- \mu=\underbrace{G(x)}_{\text{contribution below }x}
+ \mu=\underbrace{H(x)}_{\text{contribution below }x}
      +\underbrace{\int_x^\infty tf(t)\,dt}_{\text{remaining contribution}}.
 \]
 
 Let $P$ denote the total population. The subgroup has size
-$PF(x)$ and total income $PG(x)$, since $G(x)$ is its income
-contribution divided by the entire population size $P$.
-Thus, when $F(x)>0$, the subgroup mean is
+$PF(x)$ and total income $PH(x)$. In the notation of the
+question, $G(x)$ is the subgroup mean, so for $F(x)>0$,
 \[
- \mu_{<x}=\frac{PG(x)}{PF(x)}=\frac{G(x)}{F(x)}.
+ \boxed{G(x)=\frac{PH(x)}{PF(x)}
+ =\frac{\int_0^x tf(t)\,dt}{\int_0^x f(t)\,dt}.}
 \]
-Equivalently, $G(x)=F(x)\mu_{<x}$: the contribution to the
+Equivalently, $H(x)=F(x)G(x)$: the contribution to the
 overall mean is the subgroup mean multiplied by its population
 proportion.
 
@@ -116,10 +116,72 @@ proportion.
 The desired share of total income earned by people below $x$ is
 \[
  \frac{\text{subgroup total income}}{\text{population total income}}
- =\frac{PG(x)}{P\mu}
- =\boxed{\frac{G(x)}{\mu}}.
+ =\frac{PH(x)}{P\mu}
+ =\boxed{\frac{H(x)}{\mu}}.
 \]
-There is no need to compute the subgroup mean separately.
-Multiplying $G(x)$ by $F(x)$ again would count the population
-proportion twice.
+There is no need to compute the subgroup mean separately
+to obtain the income share. Multiplying $H(x)$ by $F(x)$ again
+would count the population proportion twice.
 
+\paragraph{4. Income share as a function of population proportion.}
+Since $p=F(x)$ and $F$ is strictly increasing, $x=F^{-1}(p)$.
+Thus
+\[
+ \boxed{\theta(p)=\frac{H(F^{-1}(p))}{\mu}
+ =\frac{1}{\mu}\int_0^{F^{-1}(p)}tf(t)\,dt.}
+\]
+The endpoint values are $\theta(0)=0$ and $\theta(1)=1$,
+understood by continuous extension where necessary, since
+$H(0)=0$ and $\lim_{x\to\infty}H(x)=\mu$.
+
+For $0<p<1$ where $f(F^{-1}(p))>0$, the chain rule, FTC
+and inverse derivative formula yield
+\[
+ \begin{aligned}
+ \theta'(p)
+ &=\frac{1}{\mu}H'(F^{-1}(p))(F^{-1})'(p)\\
+ &=\frac{1}{\mu}
+ \frac{F^{-1}(p)f(F^{-1}(p))}{f(F^{-1}(p))}\\
+ &=\boxed{\frac{F^{-1}(p)}{\mu}}.
+ \end{aligned}
+\]
+Differentiating once more,
+\[
+ \boxed{\theta''(p)=\frac{1}{\mu f(F^{-1}(p))}>0.}
+\]
+The second derivative formula requires positive density at the
+corresponding quantile; strict increase of $F$ alone does not
+guarantee this at every point.
+
+\paragraph{5. Sketch and income inequality.}
+For positive density, $\theta'(p)>0$ and $\theta''(p)>0$:
+the curve increases from $(0,0)$ to $(1,1)$ and is strictly
+convex (concave upwards). Its slope is the income at the
+current threshold divided by the overall mean.
+
+\begin{center}
+\begin{tikzpicture}[scale=3]
+ \draw[->] (0,0)--(1.16,0) node[right] {$p$};
+ \draw[->] (0,0)--(0,1.15) node[above] {$\theta(p)$};
+ \draw[dashed] (0,0)--(1,1);
+ \draw[thick,domain=0:1,samples=60] plot (\x,{\x*\x});
+ \draw (1,0.02)--(1,-0.02) node[below] {$1$};
+ \draw (0.02,1)--(-0.02,1) node[left] {$1$};
+ \node[below left] at (0,0) {$0$};
+ \node[right] at (0.78,0.57) {$\theta$};
+\end{tikzpicture}
+\end{center}
+The sketch illustrates the qualitative shape, not a particular
+income distribution.
+
+By strict convexity, for $0<p<1$,
+\[
+ \begin{aligned}
+ \theta(p)
+ &=\theta((1-p)0+p1)\\
+ &<(1-p)\theta(0)+p\theta(1)\\
+ &=p.
+ \end{aligned}
+\]
+Hence the poorest $p$ proportion receives strictly less than
+$p$ of the total income. Equality holds at the endpoints.
