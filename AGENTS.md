@@ -339,6 +339,19 @@ in plain text; include short local recaps only when needed. Prefix new analysis
 labels with `ana:` to keep future combined compilation possible. Reuse chapter
 sources if a master PDF is requested later; do not add that build now.
 
+Use our own organization and indexing for course-based notes, including
+Cambridge lecture-note revisions. Do not copy the lecturer's definition,
+lemma, proposition, theorem, or example numbers into statement titles or
+labels (e.g., `Definition 1` or `Example 7` from Naylor). Use descriptive
+names and local references instead; follow the repository's own numbering
+conventions where applicable. This does not change the source numbering of
+example-sheet or exam questions when identifying those questions.
+
+Textbook-based study is the exception: when working through a textbook such
+as Zorich or Munkres, preserve the textbook's actual result numbering and
+add corresponding reference labels when available. Never invent source
+numbers. Unnumbered or supplementary results can be referred to by name.
+
 In Analysis, identify results by their Munkres theorem, lemma, or corollary
 numbers, not by the surrounding section numbers. Label a result with a known
 book number using `\munkreslabel{12.2}{ana:thm:fubini}` and refer to it with
