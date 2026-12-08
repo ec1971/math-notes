@@ -965,64 +965,138 @@ The derivatives of $f$ are evaluated at $g(r,\theta)$.
 
 \subsubsection{Implicit differentiation}
 
-\begin{thm}[Implicit differentiation]
-Let $f$ be continuously differentiable on an open neighbourhood of
-$p_0=(x_0,y_0,z_0)$, with
+An equation $f(x,y)=c$ need not give an explicit formula for $y$.
+There are two separate questions: how to differentiate a function
+$y=g(x)$ satisfying the equation, assuming it exists, and what
+conditions guarantee that such a function exists locally.
+The chain rule answers the first; the implicit function theorem
+answers the second.
+
+\paragraph{Implicit differentiation in two variables.}
+Suppose $f$ is differentiable and $y=g(x)$ is a differentiable
+function satisfying $f(x,g(x))=c$. Define the graph map
+\[
+ \gamma(x)=(x,g(x)),\qquad f\circ\gamma=c.
+\]
+Since the composition is constant, the Jacobian chain rule gives
+\[
+ \begin{aligned}
+ 0
+ &=D(f\circ\gamma)(x)=Df(\gamma(x))D\gamma(x)\\
+ &=\begin{pmatrix}
+ \frac{\partial f}{\partial x}&\frac{\partial f}{\partial y}
+ \end{pmatrix}
+ \begin{pmatrix}1\\g'(x)\end{pmatrix}\\
+ &=\frac{\partial f}{\partial x}
+ +\frac{\partial f}{\partial y}g'(x).
+ \end{aligned}
+\]
+Provided $\partial f/\partial y\ne0$, solving for $g'(x)$ gives
+\[
+ \boxed{\frac{dy}{dx}=g'(x)
+ =-\frac{\partial f/\partial x}{\partial f/\partial y}.}
+\]
+The partial derivatives of $f$ are evaluated at $(x,g(x))$.
+The chain rule computes the derivative of the implicit function;
+it does not itself establish that the function exists.
+
+\paragraph{Existence of the implicit function.}
+\begin{thm}[Implicit function theorem --- two variables]
+Suppose $f$ is continuously differentiable on an open neighbourhood
+of $p_0=(x_0,y_0)$, with
+\[
+ f(x_0,y_0)=c,\qquad
+ \frac{\partial f}{\partial y}(x_0,y_0)\ne0.
+\]
+Then there exist open intervals $U$ about $x_0$ and $V$ about $y_0$
+and a continuously differentiable function $g:U\to V$ such that
+$g(x_0)=y_0$ and, for $(x,y)\in U\times V$,
+\[
+ f(x,y)=c\quad\Longleftrightarrow\quad y=g(x).
+\]
+\end{thm}
+
+The theorem justifies the existence and local uniqueness of the
+differentiable function assumed in the preceding calculation.
+Continuity of the partial derivative allows the neighbourhood
+to be chosen so that the denominator remains nonzero.
+
+\begin{eg}[Choice of dependent variable]
+For the unit circle $f(x,y)=x^2+y^2=1$, at $(0,1)$ we have
+$\partial f/\partial y=2\ne0$. Near this point,
+$y=g(x)=\sqrt{1-x^2}$ and
+\[
+ \frac{dy}{dx}=-\frac{x}{y}.
+\]
+At $(1,0)$, however, $\partial f/\partial y=0$.
+The circle cannot locally be written as a graph of $y$ over
+an open interval around $x=1$. Instead, $\partial f/\partial x
+=2\ne0$ there, so we can solve locally for $x$ as a function of $y$.
+\end{eg}
+
+\paragraph{Extension to three variables.}
+Suppose $f(x,y,z)=c$ and $z=g(x,y)$ is a differentiable function
+satisfying this constraint. Define
+\[
+ \gamma(x,y)=(x,y,g(x,y)),\qquad f\circ\gamma=c.
+\]
+The chain rule gives
+\[
+ \begin{aligned}
+ \begin{pmatrix}0&0\end{pmatrix}
+ &=D(f\circ\gamma)=Df(\gamma)D\gamma\\
+ &=
+ \underbrace{\begin{pmatrix}
+ \frac{\partial f}{\partial x}&
+ \frac{\partial f}{\partial y}&
+ \frac{\partial f}{\partial z}
+ \end{pmatrix}}_{1\times3}
+ \underbrace{\begin{pmatrix}
+ 1&0\\
+ 0&1\\
+ \frac{\partial g}{\partial x}&\frac{\partial g}{\partial y}
+ \end{pmatrix}}_{3\times2}.
+ \end{aligned}
+\]
+The two columns yield
+\[
+ \begin{aligned}
+ 0&=\frac{\partial f}{\partial x}
+    +\frac{\partial f}{\partial z}\frac{\partial g}{\partial x},\\
+ 0&=\frac{\partial f}{\partial y}
+    +\frac{\partial f}{\partial z}\frac{\partial g}{\partial y}.
+ \end{aligned}
+\]
+Provided $\partial f/\partial z\ne0$, we obtain
+\[
+ \boxed{
+ \left(\frac{\partial z}{\partial x}\right)_y
+ =-\frac{\partial f/\partial x}{\partial f/\partial z},
+ \qquad
+ \left(\frac{\partial z}{\partial y}\right)_x
+ =-\frac{\partial f/\partial y}{\partial f/\partial z}.}
+\]
+All partial derivatives of $f$ are evaluated at $(x,y,g(x,y))$.
+
+The corresponding existence theorem applies if $f$ is $C^1$
+on an open neighbourhood of $p_0=(x_0,y_0,z_0)$ and
 \[
  f(x_0,y_0,z_0)=c,\qquad
  \frac{\partial f}{\partial z}(x_0,y_0,z_0)\ne0.
 \]
-By the implicit function theorem, there exists a unique local
-continuously differentiable function $z=g(x,y)$ satisfying
-$g(x_0,y_0)=z_0$ and $f(x,y,g(x,y))=c$.
-Its partial derivatives are
-\[
- \boxed{
- \left(\frac{\partial z}{\partial x}\right)_y=-\frac{\partial f/\partial x}{\partial f/\partial z},
- \qquad
- \left(\frac{\partial z}{\partial y}\right)_x=-\frac{\partial f/\partial y}{\partial f/\partial z}.}
-\]
-All partial derivatives of $f$ are evaluated at $(x,y,g(x,y))$;
-by continuity, $\frac{\partial f}{\partial z}$ remains nonzero in a sufficiently small
-neighbourhood of $p_0$.
-\end{thm}
-\begin{proof}
-Define the composite function
-\[
- F(x,y)=f(x,y,g(x,y)).
-\]
-Since $F(x,y)=c$ identically, $\frac{\partial F}{\partial x}=\frac{\partial F}{\partial y}=0$.
-Applying the multivariable chain rule, first holding $y$ fixed,
-\[
-\begin{aligned}
- 0=\frac{\partial F}{\partial x}
- &=\frac{\partial f}{\partial x}\frac{\partial x}{\partial x}
-   +\frac{\partial f}{\partial y}\frac{\partial y}{\partial x}
-   +\frac{\partial f}{\partial z}\frac{\partial g}{\partial x}\\
- &=\frac{\partial f}{\partial x}\cdot1+\frac{\partial f}{\partial y}\cdot0+\frac{\partial f}{\partial z}\frac{\partial g}{\partial x}\\
- &=\frac{\partial f}{\partial x}+\frac{\partial f}{\partial z}\frac{\partial g}{\partial x}.
-\end{aligned}
-\]
-Similarly, holding $x$ fixed,
-\[
-\begin{aligned}
- 0=\frac{\partial F}{\partial y}
- &=\frac{\partial f}{\partial x}\frac{\partial x}{\partial y}
-   +\frac{\partial f}{\partial y}\frac{\partial y}{\partial y}
-   +\frac{\partial f}{\partial z}\frac{\partial g}{\partial y}\\
- &=\frac{\partial f}{\partial x}\cdot0+\frac{\partial f}{\partial y}\cdot1+\frac{\partial f}{\partial z}\frac{\partial g}{\partial y}\\
- &=\frac{\partial f}{\partial y}+\frac{\partial f}{\partial z}\frac{\partial g}{\partial y}.
-\end{aligned}
-\]
-Solving these two equations gives the stated formulas.
-\end{proof}
+There are then open neighbourhoods $U$ of $(x_0,y_0)$ and
+$V$ of $z_0$ and a unique local $C^1$ function $g:U\to V$
+with $g(x_0,y_0)=z_0$, such that the level set in $U\times V$
+is exactly $z=g(x,y)$. The denominator remains nonzero
+after shrinking these neighbourhoods.
 
-\begin{remark}[Existence and differentiation]
-The implicit function theorem justifies the existence and
-differentiability of $g$; the calculation of its derivatives is
-then an application of the chain rule. The two-variable case
-$f(x,y)=c$ similarly gives $dy/dx=-(\partial f/\partial x)/(\partial f/\partial y)$ wherever the analogous
-hypotheses hold.
+\begin{remark}
+The same graph-map argument extends to systems of equations,
+with the scalar denominator replaced by an invertible Jacobian
+block. See the
+\href{https://github.com/ec1971/math-notes/blob/main/analysis/chapters/05-implicit-function-theorem.tex}{Analysis notes, The Implicit Function Theorem}
+(based on Munkres, Section 9) for the general statement and proof
+of local existence via the inverse function theorem.
 \end{remark}
 
 \subsection{Differentiation under the integral sign}
