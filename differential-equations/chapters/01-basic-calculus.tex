@@ -474,6 +474,26 @@ In particular, if $G$ is an antiderivative of $f$ on $[a,b]$, then
 \]
 \end{thm}
 
+\subsubsection{Integration techniques}
+\label{sec:de-integration-techniques}
+
+\paragraph{Standard antiderivatives.}
+On intervals where the expressions are defined,
+\[
+ \begin{aligned}
+ \int x^n\,dx&=\frac{x^{n+1}}{n+1}+C \quad(n\ne-1),\\
+ \int\frac{dx}{x}&=\ln|x|+C,\\
+ \int e^{ax}\,dx&=\frac{e^{ax}}a+C \quad(a\ne0),\\
+ \int\sin(ax)\,dx&=-\frac{\cos(ax)}a+C \quad(a\ne0),\\
+ \int\cos(ax)\,dx&=\frac{\sin(ax)}a+C \quad(a\ne0),\\
+ \int\frac{dx}{a^2+x^2}&=\frac1a\arctan(x/a)+C\quad(a>0),\\
+ \int\frac{dx}{\sqrt{a^2-x^2}}&=\arcsin(x/a)+C
+ \quad(a>0,\ |x|<a).
+ \end{aligned}
+\]
+In particular, $\int dx/(1+x^2)=\arctan x+C$.
+
+\paragraph{Substitution (reverse chain rule).}
 \begin{thm}[Integration by substitution]
 For continuous $f$ and continuously differentiable $g$, with $u=g(x)$,
 the chain rule gives
@@ -487,6 +507,33 @@ For definite integrals,
 \]
 \end{thm}
 
+Look for an inner expression together with its derivative, possibly
+up to a constant factor. For definite integrals, transform both limits
+and finish in the new variable, or substitute back before evaluating
+the original limits; do not mix the two.
+
+\begin{eg}[Scaled arctangent (adapted from Sheet 1, Q13)]
+For fixed $\alpha>0$, set $u=\lambda/\alpha$. Then
+\[
+ \int\frac{\alpha}{\alpha^2+\lambda^2}\,d\lambda
+ =\int\frac{du}{1+u^2}
+ =\arctan(\lambda/\alpha)+C.
+\]
+If this is a partial integration in $\lambda$ of a function of
+$(\lambda,\alpha)$, the constant may depend on $\alpha$.
+\end{eg}
+
+\begin{eg}[Change of limits (adapted from Sheet 1, Q9)]
+With $u=\lambda x$, $\lambda>0$,
+\[
+ \int_0^\infty xe^{-\lambda x}\,dx
+ =\frac1{\lambda^2}\int_0^\infty ue^{-u}\,du.
+\]
+For improper integrals, apply substitution first on a finite
+interval and then pass to the limit.
+\end{eg}
+
+\paragraph{Integration by parts (reverse product rule).}
 \begin{thm}[Integration by parts]
 For continuously differentiable $u,v$, rearranging the product rule
 $uv'=(uv)'-u'v$ and integrating gives
@@ -498,6 +545,68 @@ For definite integrals,
  \int_a^b uv'\,dx=[uv]_a^b-\int_a^b u'v\,dx.
 \]
 \end{thm}
+
+Choose the factor to differentiate so that the resulting integral
+is simpler. Either notation $uv'$ or $u'v$ is valid, provided the
+product rule is applied consistently. In a definite integral,
+evaluate both boundary values.
+
+\begin{eg}[Polynomial times exponential]
+For $\alpha>0$, integrate the exponential and differentiate $x$:
+\[
+ \begin{aligned}
+ \int_0^\infty xe^{-\alpha x}\,dx
+ &=\left[-\frac{x}{\alpha}e^{-\alpha x}\right]_0^\infty
+   +\frac1\alpha\int_0^\infty e^{-\alpha x}\,dx\\
+ &=\frac1{\alpha^2}.
+ \end{aligned}
+\]
+The boundary term vanishes at both endpoints.
+\end{eg}
+
+\begin{eg}[Repeated integration by parts: exponential times cosine
+(adapted from Sheet 1, Q13)]
+Let $\alpha>0$ and
+\[
+ J=\int_0^\infty e^{-\alpha x}\cos(\lambda x)\,dx,\qquad
+ K=\int_0^\infty e^{-\alpha x}\sin(\lambda x)\,dx.
+\]
+Integrate the exponential and differentiate the trigonometric factor:
+\[
+ \begin{aligned}
+ J&=\left[-\frac{e^{-\alpha x}\cos(\lambda x)}{\alpha}
+ \right]_0^\infty-\frac{\lambda}{\alpha}K
+ =\frac1\alpha-\frac{\lambda}{\alpha}K,\\
+ K&=\left[-\frac{e^{-\alpha x}\sin(\lambda x)}{\alpha}
+ \right]_0^\infty+\frac{\lambda}{\alpha}J
+ =\frac{\lambda}{\alpha}J.
+ \end{aligned}
+\]
+The original integral reappears after two applications:
+\[
+ J=\frac1\alpha-\frac{\lambda^2}{\alpha^2}J
+ \quad\Longrightarrow\quad
+ \boxed{J=\frac{\alpha}{\alpha^2+\lambda^2}.}
+\]
+Rather than continuing to integrate by parts, solve the resulting
+algebraic equation. This technique works when differentiation
+cycles through a finite family of integrands.
+\end{eg}
+
+\begin{eg}[Reduction formula]
+For $n\ge2$ let $I_n=\int_0^{\pi/2}\sin^n x\,dx$.
+Integrating $\sin x$ and differentiating $\sin^{n-1}x$,
+\[
+ \begin{aligned}
+ I_n&=[-\sin^{n-1}x\cos x]_0^{\pi/2}
+ +(n-1)\int_0^{\pi/2}\sin^{n-2}x\cos^2x\,dx\\
+ &=(n-1)(I_{n-2}-I_n).
+ \end{aligned}
+\]
+Thus $I_n=\frac{n-1}{n}I_{n-2}$, with $I_0=\pi/2$ and $I_1=1$.
+The idea is to express a more complicated integral in terms of
+simpler members of the same family (cf. Sheet 1, Q8).
+\end{eg}
 
 \subsubsection{Improper integrals}
 
