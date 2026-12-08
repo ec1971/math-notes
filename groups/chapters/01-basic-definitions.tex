@@ -1,0 +1,227 @@
+% !TeX root = ../main.tex
+
+\section{Basic Definitions and Examples}
+
+\begin{defi}[Binary operation (Definition 1)]
+A binary operation on a set $X$ is a function
+$\ast:X\times X\to X$.
+\end{defi}
+
+\begin{defi}[Group (Definition 2)]
+A set $G$ equipped with a binary operation $\ast$ is a group if
+\begin{enumerate}
+    \item $x,y\in G\implies x\ast y\in G$ (closure);
+    \item there exists $e\in G$ such that $x\ast e=x=e\ast x$
+    for every $x\in G$ (identity);
+    \item for every $x\in G$ there exists $y\in G$ such that
+    $x\ast y=e=y\ast x$ (inverse);
+    \item $x\ast(y\ast z)=(x\ast y)\ast z$ for all $x,y,z\in G$
+    (associativity).
+\end{enumerate}
+\end{defi}
+
+Closure is already implicit in the codomain of a binary operation,
+but must be checked when defining one by restricting a familiar operation.
+
+\begin{lemma}[Lemma 1: Uniqueness of identity and inverses]
+In a group, the identity is unique and every element has a unique inverse.
+\end{lemma}
+\begin{proof}
+If $e,e'$ are identities, then $e=e\ast e'=e'$.
+If $y,z$ are inverses of $x$, then
+\[
+    y=y\ast e=y\ast(x\ast z)=(y\ast x)\ast z=e\ast z=z.
+\]
+\end{proof}
+
+We denote the inverse of $x$ by $x^{-1}$; this notation refers
+to the given operation, not necessarily to numerical reciprocation.
+The proof of uniqueness of inverses also shows that any left inverse
+and right inverse of an element must agree. Uniqueness of the identity
+does not require associativity.
+
+\subsection{Establishing associativity}
+
+\begin{prop}[Transfer of associativity]
+Let $\ast$ and $\circ$ be binary operations on $X$ and $Y$,
+respectively. Suppose $f:X\to Y$ is injective and
+\[
+    f(x\ast y)=f(x)\circ f(y)\qquad(x,y\in X).
+\]
+If $\circ$ is associative, then $\ast$ is associative.
+\end{prop}
+\begin{proof}
+For $x,y,z\in X$,
+\[
+\begin{aligned}
+ f((x\ast y)\ast z)
+ &=f(x\ast y)\circ f(z)\\
+ &=(f(x)\circ f(y))\circ f(z)\\
+ &=f(x)\circ(f(y)\circ f(z))\\
+ &=f(x)\circ f(y\ast z)\\
+ &=f(x\ast(y\ast z)).
+\end{aligned}
+\]
+Injectivity of $f$ gives $(x\ast y)\ast z=x\ast(y\ast z)$.
+\end{proof}
+
+\begin{cor}[Restriction of an associative operation]
+If $X\subseteq Y$ is closed under an associative binary operation
+on $Y$, then its restriction to $X$ is associative.
+\end{cor}
+\begin{proof}
+Apply the proposition to the inclusion $f:X\to Y$, $f(x)=x$,
+which is injective and preserves the operation.
+\end{proof}
+
+Neither result requires the ambient set to be a group. Closure,
+identity and inverses must still be checked separately when verifying
+the group axioms. The restriction case and the general correspondence
+case are illustrated by Examples 7 and 9 below.
+
+\subsection{Examples of groups and non-groups}
+
+\begin{eg}[Examples 1 and 2: Additive groups]
+$(\mathbb Z,+)$, $(\mathbb Q,+)$ and $(\mathbb R,+)$ are groups.
+Each set is closed under addition, the identity is $0$, the inverse
+of $x$ is $-x$, and addition is associative.
+\end{eg}
+
+\begin{eg}[Example 3: Subtraction on the integers]
+$(\mathbb Z,-)$ is not a group. The only possible two-sided
+identity is $0$, since $x-e=x$ implies $e=0$. But $0-5=-5\ne5$;
+zero is only a right identity. Associativity also fails:
+\[
+    (5-3)-2=0,\qquad 5-(3-2)=4.
+\]
+\end{eg}
+
+\begin{eg}[Example 4: Integer multiplication]
+$(\mathbb Z,\times)$ is not a group. Although multiplication is
+closed and associative with identity $1$, only $1$ and $-1$
+have multiplicative inverses in $\mathbb Z$: if $xy=1$ with
+$x,y\in\mathbb Z$, then $|x||y|=1$, so $|x|=|y|=1$.
+\end{eg}
+
+\begin{eg}[Examples 5 and 6: Rational multiplication]
+$(\mathbb Q,\times)$ is not a group since $0$ has no inverse.
+Removing zero gives the group $(\mathbb Q\setminus\{0\},\times)$:
+the product of nonzero rationals is nonzero, the identity is $1$,
+the inverse of $x$ is $1/x$, and associativity is inherited from
+rational multiplication.
+\end{eg}
+
+\begin{eg}[Example 7: Restriction of multiplication]
+On $\{1,-1\}$, ordinary multiplication gives the table
+\[
+\begin{array}{c|rr}
+ \times & 1 & -1\\ \hline
+ 1 & 1 & -1\\
+ -1 & -1 & 1
+\end{array}
+\]
+The table establishes closure, identity $1$, and the fact that both
+elements are their own inverses. Associativity follows by restriction
+from integer multiplication, even though $(\mathbb Z,\times)$
+is not a group.
+\end{eg}
+
+\begin{eg}[Example 8: Addition modulo $3$]
+Let $a+_3 b=(a+b)\bmod 3$ on $\{0,1,2\}$. The table is
+\[
+\begin{array}{c|ccc}
+ +_3 & 0&1&2\\ \hline
+ 0&0&1&2\\
+ 1&1&2&0\\
+ 2&2&0&1
+\end{array}
+\]
+Closure and identity $0$ are immediate; the inverses of $0,1,2$
+are $0,2,1$, respectively.
+
+Unlike Example 7, modular addition is not simply a restriction
+of integer addition. To prove associativity, use the intermediate
+remainder identity from Numbers and Sets:
+\[
+    ((x\bmod n)+y)\bmod n=(x+y)\bmod n.
+\]
+Indeed, if $x=qn+r$ with $r=x\bmod n$ and $r+y=kn+s$
+with $0\le s<n$, then $x+y=(q+k)n+s$.
+Consequently,
+\[
+\begin{aligned}
+ (a+_3 b)+_3 c
+ &=((a+b)\bmod 3+c)\bmod 3\\
+ &=((a+b)+c)\bmod 3\\
+ &=(a+(b+c))\bmod 3\\
+ &=(a+(b+c)\bmod 3)\bmod 3\\
+ &=a+_3(b+_3 c).
+\end{aligned}
+\]
+The third equality uses associativity of integer addition;
+the fourth uses the remainder identity together with commutativity
+of integer addition. Integer associativity alone would not justify
+discarding the intermediate reductions. The same argument establishes
+associativity of addition modulo any $n\ge2$.
+\end{eg}
+
+\begin{eg}[Example 9: Transfer through a correspondence]
+Let $G=\{e,a,b,c\}$ with operation defined by
+\[
+\begin{array}{c|cccc}
+ \ast&e&a&b&c\\ \hline
+ e&e&a&b&c\\
+ a&a&e&c&b\\
+ b&b&c&e&a\\
+ c&c&b&a&e
+\end{array}
+\]
+Closure, identity $e$, and inverses (each element is self-inverse)
+follow by inspection. To establish associativity without checking
+all $4^3=64$ triples, identify the elements with pairs in
+$\{0,1\}^2$ by the injective map
+\[
+ f(e)=(0,0),\quad f(a)=(0,1),\quad
+ f(b)=(1,0),\quad f(c)=(1,1).
+\]
+On pairs define componentwise addition modulo $2$:
+\[
+ (x_1,x_2)\oplus(y_1,y_2)
+   =(x_1+_2 y_1,x_2+_2 y_2).
+\]
+Its table is
+\[
+\begin{array}{c|cccc}
+ \oplus&(0,0)&(0,1)&(1,0)&(1,1)\\ \hline
+ (0,0)&(0,0)&(0,1)&(1,0)&(1,1)\\
+ (0,1)&(0,1)&(0,0)&(1,1)&(1,0)\\
+ (1,0)&(1,0)&(1,1)&(0,0)&(0,1)\\
+ (1,1)&(1,1)&(1,0)&(0,1)&(0,0)
+\end{array}
+\]
+Comparing the tables gives $f(x\ast y)=f(x)\oplus f(y)$ for all
+$x,y\in G$. For instance, $f(a)\oplus f(a)=(0,0)=f(e)$ and
+$f(a)\oplus f(b)=(1,1)=f(c)$.
+
+The operation $\oplus$ is associative because, for pairs $u,v,w$,
+\[
+\begin{aligned}
+ ((u\oplus v)\oplus w)_i
+ &=(u_i+_2 v_i)+_2 w_i\\
+ &=u_i+_2(v_i+_2 w_i)\\
+ &=(u\oplus(v\oplus w))_i
+ \qquad(i=1,2).
+\end{aligned}
+\]
+By transfer of associativity, the table-defined operation is
+associative, and $G$ is a group.
+\end{eg}
+
+\begin{remark}
+Examples 7 and 9 use the same principle: an injective
+operation-preserving map into a set with an associative operation.
+In Example 7 the map is inclusion; in Example 9 we construct it
+explicitly. Surjectivity is not needed to transfer associativity.
+This anticipates isomorphisms and direct products; the four-element
+group in Example 9 is the Klein four-group.
+\end{remark}
