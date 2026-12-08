@@ -706,20 +706,54 @@ Consequently,
 \]
 \end{proof}
 
-\begin{remark}[Coordinate differentials]
-The increment formula above establishes differentiability under the
-stated continuity hypothesis and identifies the differential:
+\begin{prop}[Coordinate differentials as a dual basis]
+The dual space $(\mathbb R^n)^*$ is the vector space of all linear
+maps $\mathbb R^n\to\mathbb R$, with pointwise addition and scalar
+multiplication. The coordinate differentials $dx_i$ are the
+differentials of the coordinate projections $\pi_i(x)=x_i$.
+Since these projections are linear,
 \[
- df_p(h,k)=\frac{\partial f}{\partial x}(p)h+\frac{\partial f}{\partial y}(p)k.
+ dx_i(v)=v_i.
 \]
-The coordinate differentials are the differentials of the coordinate
-projection functions $\pi_1(x,y)=x$ and $\pi_2(x,y)=y$. These
-functions are linear, so their increments equal their differentials:
+In two variables this reads $dx(h,k)=h$, $dy(h,k)=k$.
+
+Recall that the dual basis $(e^1,\ldots,e^n)$ of a basis
+$(e_1,\ldots,e_n)$ is characterised by
+$e^i(e_j)=\delta_{ij}$, where $\delta_{ij}$ is $1$ if $i=j$
+and $0$ otherwise. For the standard basis of $\mathbb R^n$,
 \[
- dx(h,k)=h,\qquad dy(h,k)=k.
+ \boxed{dx_i(e_j)=\delta_{ij}.}
 \]
-Thus the increment formula identifies the differential as a
-linear combination of the coordinate differentials:
+Hence the coordinate differentials form its dual basis.
+In particular, every linear functional $L$ has the unique expansion
+\[
+ \boxed{L=\sum_{i=1}^n L(e_i)\,dx_i.}
+\]
+\end{prop}
+\begin{proof}
+\textbf{Linear independence and uniqueness.}
+If $\sum_i a_i\,dx_i=\sum_i b_i\,dx_i$, evaluating both sides
+on $e_j$ and using $dx_i(e_j)=\delta_{ij}$ gives $a_j=b_j$.
+Taking all $b_i=0$ proves linear independence.
+
+\noindent\textbf{Spanning.}
+For any linear functional $L$ and any $v=\sum_i v_i e_i$,
+linearity gives
+\[
+ L(v)=\sum_i v_i L(e_i)=\sum_i L(e_i)\,dx_i(v).
+\]
+Since this holds for every $v$, it establishes the claimed expansion
+as an equality of linear maps.
+\end{proof}
+
+\begin{remark}[The differential in coordinates]
+The increment formula above establishes differentiability under
+the stated continuity hypothesis and identifies the linear part:
+\[
+ df_p(h,k)=\frac{\partial f}{\partial x}(p)h+
+           \frac{\partial f}{\partial y}(p)k.
+\]
+Using the coordinate differentials, this becomes
 \[
  \boxed{
  \underbrace{df_p}_{\text{linear map}}
@@ -729,132 +763,50 @@ linear combination of the coordinate differentials:
   \underbrace{dy}_{\text{linear map}}.
  }
 \]
-The reference point $p$ is fixed: the partial derivatives evaluated
-at $p$ are real numbers, whereas $df_p,dx,dy$ are linear maps
-$\mathbb R^2\to\mathbb R$. Evaluating these maps on a displacement
-$(h,k)$ gives real numbers. The point $p$ determines which
-differential $df_p$ we are considering; $(h,k)$ is its input.
+The reference point $p$ determines which differential $df_p$
+we are considering; $(h,k)$ is its input. The formula is derived
+from the increment formula, not introduced as a definition.
 
-For example, if $f(x,y)=x^2y$ and $p=(2,3)$, then
+More generally, whenever $f$ is differentiable at $p$, the
+dual basis expansion gives
 \[
- df_p=12\,dx+4\,dy,\qquad df_p(h,k)=12h+4k.
+ df_p=\sum_{i=1}^n df_p(e_i)\,dx_i
+     =\sum_{i=1}^n\frac{\partial f}{\partial x_i}(p)\,dx_i.
 \]
-The first equality is between linear maps; the second is between
-their scalar values. The differential formula is derived from the
-increment formula, rather than introduced as a definition.
-
-More generally, for differentiable $f$ on an open subset of
-$\mathbb R^n$, the coordinate differentials are $dx_i(v)=v_i$, and
-\[
- df_p=\sum_{i=1}^n \frac{\partial f}{\partial x_i}(p)\,dx_i.
-\]
-
+The last equality follows by applying the differentiability
+formula along the direction $e_i$. Thus once the differential
+exists, linear algebra supplies the representation and calculus
+identifies the coefficients.
 \end{remark}
 
 \begin{remark}[Differential and its matrix representation]
-The differential $df_p:\mathbb R^2\to\mathbb R$ is a linear map.
-Its matrix in the standard bases is the Jacobian row matrix
-(see the subsection on the Jacobian matrix below):
-\[
- [df_p]=
- \begin{pmatrix}
- \frac{\partial f}{\partial x}(p)&
- \frac{\partial f}{\partial y}(p)
- \end{pmatrix}.
-\]
-In particular, $df_p(h,k)=[df_p]\begin{pmatrix}h\\k\end{pmatrix}$.
-The coordinate differentials have matrices
-\[
- [dx]=\begin{pmatrix}1&0\end{pmatrix},\qquad
- [dy]=\begin{pmatrix}0&1\end{pmatrix}.
-\]
-Decomposing the Jacobian row matrix gives
+Writing $[L]$ for the matrix of a linear map in the standard bases,
+we have $[dx]=(1\;\;0)$ and $[dy]=(0\;\;1)$. The Jacobian row
+matrix is therefore
 \[
  \begin{aligned}
  [df_p]
- &=\frac{\partial f}{\partial x}(p)\begin{pmatrix}1&0\end{pmatrix}
- +\frac{\partial f}{\partial y}(p)\begin{pmatrix}0&1\end{pmatrix}\\
+ &=\begin{pmatrix}
+ \frac{\partial f}{\partial x}(p)&
+ \frac{\partial f}{\partial y}(p)
+ \end{pmatrix}\\
  &=\frac{\partial f}{\partial x}(p)[dx]
- +\frac{\partial f}{\partial y}(p)[dy].
+  +\frac{\partial f}{\partial y}(p)[dy].
  \end{aligned}
 \]
-Equivalently, at the level of linear maps,
-\[
- df_p=\frac{\partial f}{\partial x}(p)\,dx+
-       \frac{\partial f}{\partial y}(p)\,dy.
-\]
-These are two representations of the same linear map.
-The partial derivatives evaluated at $p$ are its scalar
-coordinates in the basis $(dx,dy)$ of the dual space
-$(\mathbb R^2)^*$.
-\end{remark}
+The Jacobian entries are precisely the scalar coordinates of
+$df_p$ in the dual basis $(dx,dy)$.
 
-\begin{prop}[Coordinate differentials as a basis: independence and uniqueness]
-The dual space $(\mathbb R^2)^*$ is the vector space of all linear
-maps $\mathbb R^2\to\mathbb R$, with pointwise addition and scalar
-multiplication. The coordinate differentials
+For example, if $f(x,y)=x^2y$ and $p=(2,3)$, then
 \[
- dx(h,k)=h,\qquad dy(h,k)=k
+ df_p=12\,dx+4\,dy,\qquad [df_p]=\begin{pmatrix}12&4\end{pmatrix}.
 \]
-form a basis of this space, called the dual basis of the standard
-basis $e_1=(1,0),e_2=(0,1)$. In particular, if
+Evaluating on a displacement gives
 \[
- A\,dx+B\,dy=C\,dx+D\,dy,
+ df_p(h,k)=[df_p]\begin{pmatrix}h\\k\end{pmatrix}=12h+4k.
 \]
-as linear maps, then $A=C$ and $B=D$.
-\end{prop}
-\begin{proof}
-\textbf{Linear independence and uniqueness.}
-Evaluate the displayed equality on $e_1$ and $e_2$, respectively.
-Since $dx(e_1)=dy(e_2)=1$ and $dx(e_2)=dy(e_1)=0$,
-we obtain $A=C$ and $B=D$. Taking $C=D=0$ proves linear independence.
-
-\noindent\textbf{Spanning.}
-Let $L:\mathbb R^2\to\mathbb R$ be any linear map.
-Since $(h,k)=he_1+ke_2$, linearity gives
-\[
- \begin{aligned}
- L(h,k)&=hL(e_1)+kL(e_2)\\
- &=L(e_1)\,dx(h,k)+L(e_2)\,dy(h,k).
- \end{aligned}
-\]
-As this holds for every $(h,k)$,
-\[
- \boxed{L=L(e_1)\,dx+L(e_2)\,dy.}
-\]
-Thus $dx,dy$ span the dual space and form a basis.
-\end{proof}
-
-\begin{remark}[Application to the differential]
-Taking $L=df_p$ in the basis expansion gives
-\[
- df_p=df_p(e_1)\,dx+df_p(e_2)\,dy
- =\frac{\partial f}{\partial x}(p)\,dx+
-  \frac{\partial f}{\partial y}(p)\,dy.
-\]
-Once the differential exists, its form is dictated by linear algebra:
-the coordinate differentials supply the basis, and the partial
-derivatives supply the scalar coefficients (the Jacobian entries).
-Equating differential coefficients is therefore just uniqueness
-of representation in a basis.
-More generally, recall the defining property of the dual basis
-$(e^1,\ldots,e^n)$ associated with a basis $(e_1,\ldots,e_n)$:
-\[
- e^i(e_j)=\delta_{ij},\qquad
- \delta_{ij}=\begin{cases}1&i=j,\\0&i\ne j.\end{cases}
-\]
-For the standard basis of $\mathbb R^n$, the coordinate maps
-$dx_i(v)=v_i$ satisfy
-\[
- \boxed{dx_i(e_j)=\delta_{ij}.}
-\]
-Thus, by the dual basis theorem, $(dx_1,\ldots,dx_n)$ is the dual
-basis. Every linear functional $L$ has the unique expansion
-$L=\sum_{i=1}^n L(e_i)\,dx_i$; in particular,
-\[
- df_p=\sum_{i=1}^n df_p(e_i)\,dx_i
- =\sum_{i=1}^n\frac{\partial f}{\partial x_i}(p)\,dx_i.
-\]
+These distinguish the linear map, its matrix representation,
+and its scalar value on a particular input.
 \end{remark}
 
 \begin{remark}[When to expand differentials]
