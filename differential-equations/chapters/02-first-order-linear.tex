@@ -143,10 +143,10 @@ $(e^{-\lambda x}f(x))'=0$, so $e^{-\lambda x}f(x)$ is constant.
 
 \subsection{Homogeneous first-order linear ODEs}
 
-We classify differential equations by the following properties.
-
-\medskip
-\noindent\textbf{Linear.} The dependent variable and its derivatives
+\begin{defi}[Terminology for differential equations]
+\hfill
+\begin{enumerate}
+    \item \textbf{Linear.} The dependent variable and its derivatives
 appear linearly, with coefficients depending only on the independent
 variable.
 \[
@@ -154,39 +154,45 @@ variable.
  \underbrace{y'+y^2=1}_{\text{nonlinear}}.
 \]
 
-\noindent\textbf{First-order.} The highest derivative appearing in
+\item \textbf{First-order.} The highest derivative appearing in
 the equation is the first derivative.
 \[
  \underbrace{y'+y=0}_{\text{first-order}},\qquad
  \underbrace{y''+y=0}_{\text{second-order}}.
 \]
 
-\noindent\textbf{Homogeneous (linear ODEs).} The zero function is a
+\item \textbf{Homogeneous (linear ODEs).} The zero function is a
 solution; equivalently, the forcing term is zero.
 \[
  \underbrace{y'+y=0}_{\text{homogeneous}},\qquad
  \underbrace{y'+y=1}_{\text{inhomogeneous}}.
 \]
 
-\noindent\textbf{Constant coefficients.} The coefficients of the
+\item \textbf{Constant coefficients.} The coefficients of the
 dependent variable and its derivatives are constant.
 \[
  \underbrace{y'+2y=0}_{\text{constant}},\qquad
  \underbrace{y'+xy=0}_{\text{variable}}.
 \]
 
-\par\medskip
-\noindent\textbf{General solution.}
+\end{enumerate}
+\end{defi}
+
+\begin{prop}[Homogeneous equation with constant coefficients]
 The general homogeneous first-order linear ODE with constant
 coefficients is
 \[
  ay'+by=0,\qquad a\ne0.
 \]
-Equivalently, $y'=-(b/a)y$. By the eigenfunction characterization,
-the general solution is
+The general solution is
 \[
  \boxed{y(x)=Ae^{-bx/a},\qquad A\in\mathbb R.}
 \]
+\end{prop}
+\begin{proof}
+The equation is equivalent to $y'=-(b/a)y$, so the result follows
+from the eigenfunction characterization.
+\end{proof}
 
 \begin{eg}
 Solve $5y'-3y=0$ subject to $y(0)=y_0$.
@@ -212,6 +218,7 @@ solution space.
 
 \subsubsection{Discrete equations}
 
+\begin{eg}[Forward Euler approximation]
 Consider the initial value problem
 \[
  5y'-3y=0,\qquad y(0)=y_0.
@@ -219,16 +226,12 @@ Consider the initial value problem
 Instead of finding the function analytically, we construct
 approximate values one step at a time.
 
-\medskip
-\noindent\textbf{1. Discretize the domain.}
 Choose a step size $h>0$ and a grid $x_n=nh$:
 \[
  x_0=0,\quad x_1=h,\quad x_2=2h,\quad x_3=3h,\quad\ldots.
 \]
 In particular, $x_{n+1}=(n+1)h=x_n+h$.
 
-\medskip
-\noindent\textbf{2. Approximate the continuous equation.}
 For the exact solution $y$, the derivative at a fixed grid point is
 \[
  y'(x_n)=\lim_{\delta\to0^+}
@@ -253,8 +256,6 @@ the derivative by the forward difference gives an approximation:
 At this stage, all function values still belong to the exact
 solution $y$.
 
-\medskip
-\noindent\textbf{3. Construct the discrete equation.}
 Introduce a separate sequence $(y_n)$, with $y_0=y(0)$,
 by imposing the exact equation
 \[
@@ -267,8 +268,6 @@ Rearranging gives the recurrence (forward Euler method)
 The recurrence is exact by construction; the approximation is
 the relationship $y_n\approx y(x_n)$, not the recurrence itself.
 
-\medskip
-\noindent\textbf{4. Solve the recurrence.}
 Writing $q=1+3h/5$, successive substitution gives
 \[
  \begin{aligned}
@@ -288,8 +287,6 @@ At the grid point $x_n=nh$, compare the two values:
 
 \input{figures/forward-euler}
 
-\medskip
-\noindent\textbf{5. Establish convergence.}
 Fix a destination $x>0$ and divide $[0,x]$ into $n$ equal
 steps, so $h=x/n$. For each $n$, $y_n$ is the $n$th term of
 the discrete sequence constructed with this step size:
@@ -306,14 +303,15 @@ of the exponential (with $t=3x/5$),
 Thus the discrete approximation converges to the exact solution
 at the fixed destination.
 
+\end{eg}
+
 \subsubsection{Series solutions}
 
+\begin{eg}[Power series solution]
 Consider again $5y'-3y=0$. Instead of guessing a specific function
 or discretizing the equation, we seek a power series representation
 and determine its unknown coefficients from the original ODE.
 
-\medskip
-\noindent\textbf{1. Assume a power series and differentiate.}
 Suppose the solution admits a convergent power series in a
 neighbourhood of $0$:
 \[
@@ -324,8 +322,6 @@ Termwise differentiation is valid inside its radius of convergence:
  y'(x)=\sum_{n=1}^{\infty}na_nx^{n-1}.
 \]
 
-\medskip
-\noindent\textbf{2. Reindex and substitute.}
 To align the powers of $x$, set $m=n-1$, so $n=m+1$:
 \[
  \begin{aligned}
@@ -344,8 +340,6 @@ Substituting directly into the original equation gives
  \end{aligned}
 \]
 
-\medskip
-\noindent\textbf{3. Compare coefficients.}
 Power series coefficients are unique: if
 $g(x)=\sum_{n=0}^{\infty}c_nx^n$ in a neighbourhood of $0$,
 then repeated termwise differentiation gives
@@ -367,8 +361,6 @@ coefficients of a candidate solution, not approximate function
 values at grid points. The resulting series must still be
 shown to converge and satisfy the ODE.
 
-\medskip
-\noindent\textbf{4. Solve the recurrence.}
 Successive substitution gives
 \[
  \begin{aligned}
@@ -386,8 +378,6 @@ In general, by induction,
 The coefficient $a_0$ remains arbitrary; the recurrence determines
 all subsequent coefficients in terms of $a_0$.
 
-\medskip
-\noindent\textbf{5. Reconstruct the function.}
 Substituting the coefficients into the series gives
 \[
  \begin{aligned}
@@ -397,8 +387,6 @@ Substituting the coefficients into the series gives
  \end{aligned}
 \]
 
-\medskip
-\noindent\textbf{6. Verify the candidate solution.}
 The exponential series converges for every $x\in\mathbb R$,
 and differentiation gives $y'=(3/5)y$, verifying the original ODE.
 If $y(0)=y_0$, then $a_0=y_0$, so
@@ -408,10 +396,14 @@ If $y(0)=y_0$, then $a_0=y_0$, so
 By the earlier characterization of homogeneous first-order linear
 ODEs, this is the unique solution of the initial value problem.
 
+\end{eg}
+
+\begin{remark}[Discrete and series methods]
 The discrete method determines approximate function values via a
 recurrence and recovers the exact solution by taking a limit.
 The series method determines power series coefficients via a
 recurrence and recovers the function by summing the series.
+\end{remark}
 
 \subsection{Forced (inhomogeneous) ODEs}
 
@@ -449,7 +441,6 @@ Solve
  5y'-3y=10.
 \]
 
-\noindent\textbf{1. Find the complementary function.}
 Solve the corresponding homogeneous equation:
 \[
  5y_c'-3y_c=0
@@ -457,14 +448,13 @@ Solve the corresponding homogeneous equation:
  \qquad A\in\mathbb R.
 \]
 
-\noindent\textbf{2. Find a particular integral.}
 Try $y_p=C$. Substituting into the original equation,
 \[
  \underbrace{5y_p'}_{=0}-3C=10
  \quad\Longrightarrow\quad C=-\frac{10}{3}.
 \]
 
-\noindent\textbf{3. Combine the solutions.}
+Adding the complementary function gives
 \[
  \boxed{y(x)=Ae^{3x/5}-\frac{10}{3},
  \qquad A\in\mathbb R.}
@@ -477,7 +467,7 @@ To solve $L[y]=f$, we need only find one particular integral
 $y_p$ such that $L[y_p]=f$. When the forcing term $f$ is an
 eigenfunction of $L$, this can be done by rescaling $f$ itself.
 
-\begin{eg}[Motivating example]
+\begin{eg}[An exponential eigenfunction]
 Consider
 \[
  y'+2y=e^{3x},\qquad L[y]=y'+2y.
@@ -511,12 +501,13 @@ Then a particular integral of $L[y]=f$ is
 By linearity, $L[f/\lambda]=L[f]/\lambda=f$.
 \end{proof}
 
-\paragraph{Exponential forcing: practical rule.}
-For the constant-coefficient equation
+\subsubsection{Exponential forcing}
+
+Consider the constant-coefficient equation
 \[
- \alpha y'+\beta y=Be^{rx},\qquad \alpha\ne0,
+ \alpha y'+\beta y=Be^{rx},\qquad \alpha\ne0.
 \]
-write $L=\alpha D+\beta I$, where $D$ is differentiation
+Write $L=\alpha D+\beta I$, where $D$ is differentiation
 and $I$ is the identity operator. Since
 \[
  L[e^{rx}]=(\alpha r+\beta)e^{rx},
@@ -525,17 +516,73 @@ the forcing function is an eigenfunction of $L$ (for $B\ne0$).
 Its eigenvalue under $L$ is $\alpha r+\beta$, not $r$:
 $r$ is its eigenvalue under differentiation alone.
 
-Equivalently, try $y_p=Ce^{rx}$ and substitute:
-\[
- C(\alpha r+\beta)e^{rx}=Be^{rx}.
-\]
-If $\alpha r+\beta\ne0$, matching coefficients gives
+\begin{prop}[Nonresonant exponential forcing]
+If $\alpha r+\beta\ne0$, a particular integral is
 \[
  \boxed{y_p=\frac{B}{\alpha r+\beta}e^{rx}.}
 \]
 The general solution is obtained by adding $Ae^{-\beta x/\alpha}$.
+\end{prop}
+\begin{proof}
+Try $y_p=Ce^{rx}$ and substitute:
+\[
+ C(\alpha r+\beta)e^{rx}=Be^{rx}.
+\]
+Matching coefficients gives $C=B/(\alpha r+\beta)$.
+\end{proof}
 
-\paragraph{Resonant forcing (exceptional case).}
+\begin{eg}[Radioactive decay with distinct constants]
+Substance $A$ decays into $B$, which decays into $C$,
+with positive decay constants $k_a$ and $k_b$, respectively:
+\[
+ \underset{a(t)}{A}\xrightarrow{k_a a}
+ \underset{b(t)}{B}\xrightarrow{k_b b}
+ \underset{c(t)}{C}.
+\]
+Let $a(0)=a_0$ and assume $k_a\ne k_b$. The rate equations are
+\[
+ a'=-k_a a,\qquad
+ b'=\underbrace{k_a a}_{\text{gain}}-
+     \underbrace{k_b b}_{\text{loss}}.
+\]
+Solving the first equation gives $a(t)=a_0e^{-k_at}$.
+Substitution into the second yields
+\[
+ b'+k_b b=k_a a_0e^{-k_at}.
+\]
+
+Match the functional form of the forcing term:
+$b_p(t)=Ce^{-k_at}$. Substitution gives
+\[
+ (k_b-k_a)Ce^{-k_at}=k_a a_0e^{-k_at}
+ \quad\Longrightarrow\quad
+ C=\frac{k_a a_0}{k_b-k_a}.
+\]
+The complementary function satisfies
+\[
+ b_c'+k_b b_c=0
+ \quad\Longrightarrow\quad b_c(t)=De^{-k_bt}.
+\]
+
+The general solution is
+\[
+ b(t)=De^{-k_bt}+\frac{k_a a_0}{k_b-k_a}e^{-k_at}.
+\]
+If $b(0)=0$, then $D=-k_a a_0/(k_b-k_a)$, hence
+\[
+ \boxed{b(t)=\frac{k_a a_0}{k_b-k_a}
+ \left(e^{-k_at}-e^{-k_bt}\right).}
+\]
+
+If $k_a=k_b=k$, the trial function $Ce^{-kt}$ is itself
+a homogeneous solution, so $b_p'+kb_p=0$ regardless of $C$.
+For nonzero forcing a different particular integral is needed.
+We return to this case after introducing integrating factors.
+\end{eg}
+
+\subsubsection{Resonant forcing}
+\label{sec:de-resonant-forcing}
+
 If $\alpha r+\beta=0$, the forcing exponential is itself a
 homogeneous solution. Hence $L[Ce^{rx}]=0$ for every $C$,
 and the usual trial function cannot produce nonzero forcing.
@@ -555,79 +602,22 @@ Thus the limit suggests trying $y_p=xe^x$ for $y'-y=e^x$.
 Indeed, $(xe^x)'-xe^x=e^x$.
 \end{eg}
 
-\noindent\textbf{Practical rule.}
+\begin{prop}[Resonant exponential forcing]
 For the first-order equation $\alpha y'+\beta y=Be^{rx}$
-with $\alpha\ne0$ and $\alpha r+\beta=0$, multiply the
-usual trial function by $x$:
+with $\alpha\ne0$ and $\alpha r+\beta=0$, a particular integral is
+\[
+ \boxed{y_p=\frac{B}{\alpha}xe^{rx}.}
+\]
+\end{prop}
+\begin{proof}
+Multiply the usual trial function by $x$:
 \[
  y_p=Cxe^{rx},\qquad
  L[Cxe^{rx}]=C\alpha e^{rx}.
 \]
-Matching coefficients gives
-\[
- \boxed{y_p=\frac{B}{\alpha}xe^{rx}.}
-\]
+Matching coefficients gives $C=B/\alpha$.
+\end{proof}
 The integrating-factor method remains applicable.
-
-\begin{eg}[Radioactive decay]
-Substance $A$ decays into $B$, which decays into $C$,
-with positive decay constants $k_a$ and $k_b$, respectively:
-\[
- \underset{a(t)}{A}\xrightarrow{k_a a}
- \underset{b(t)}{B}\xrightarrow{k_b b}
- \underset{c(t)}{C}.
-\]
-Let $a(0)=a_0$ and assume $k_a\ne k_b$.
-
-\medskip
-\noindent\textbf{1. Formulate the equations.}
-\[
- a'=-k_a a,\qquad
- b'=\underbrace{k_a a}_{\text{gain}}-
-     \underbrace{k_b b}_{\text{loss}}.
-\]
-Solving the first equation gives $a(t)=a_0e^{-k_at}$.
-Substitution into the second yields
-\[
- b'+k_b b=k_a a_0e^{-k_at}.
-\]
-
-\medskip
-\noindent\textbf{2. Find a particular integral.}
-Match the functional form of the forcing term:
-$b_p(t)=Ce^{-k_at}$. Substitution gives
-\[
- (k_b-k_a)Ce^{-k_at}=k_a a_0e^{-k_at}
- \quad\Longrightarrow\quad
- C=\frac{k_a a_0}{k_b-k_a}.
-\]
-
-\medskip
-\noindent\textbf{3. Find the complementary function.}
-\[
- b_c'+k_b b_c=0
- \quad\Longrightarrow\quad b_c(t)=De^{-k_bt}.
-\]
-
-\medskip
-\noindent\textbf{4. Combine and impose the initial condition.}
-The general solution is
-\[
- b(t)=De^{-k_bt}+\frac{k_a a_0}{k_b-k_a}e^{-k_at}.
-\]
-If $b(0)=0$, then $D=-k_a a_0/(k_b-k_a)$, hence
-\[
- \boxed{b(t)=\frac{k_a a_0}{k_b-k_a}
- \left(e^{-k_at}-e^{-k_bt}\right).}
-\]
-
-\medskip
-\noindent\textbf{Exceptional case.}
-If $k_a=k_b=k$, the trial function $Ce^{-kt}$ is itself
-a homogeneous solution, so $b_p'+kb_p=0$ regardless of $C$.
-For nonzero forcing a different particular integral is needed.
-We return to this case after introducing integrating factors.
-\end{eg}
 
 \subsection{Non-constant coefficients}
 
@@ -645,12 +635,24 @@ Assume $p$ and $f$ are continuous on the interval.
 
 \subsubsection{Integrating factors}
 
+\begin{prop}[Integrating-factor formula]
+For continuous $p$ and $f$ on an interval, an integrating factor
+for $y'+p(x)y=f(x)$ is
+\[
+ \boxed{\mu(x)=\exp\left(\int p(x)\,dx\right).}
+\]
+The general solution is
+\[
+ \boxed{y(x)=\frac{1}{\mu(x)}
+ \left(\int\mu(x)f(x)\,dx+C\right).}
+\]
+Here the integrals denote chosen antiderivatives and $C\in\mathbb R$.
+\end{prop}
+\begin{proof}
 The term $p(x)y(x)$ prevents us from integrating the equation
 directly, since $y$ is unknown. We seek to turn the entire
 left-hand side into the derivative of a product.
 
-\medskip
-\noindent\textbf{1. Introduce a multiplier.}
 Multiply the equation by a nowhere-zero function $\mu(x)$:
 \[
  \mu y'+\mu py=\mu f.
@@ -666,8 +668,6 @@ of $y$ agree, require
 \]
 The modified equation then becomes $(\mu y)'=\mu f$.
 
-\medskip
-\noindent\textbf{2. Determine the integrating factor.}
 Seek a positive function $\mu$. Dividing by $\mu$ and using
 the chain rule,
 \[
@@ -685,14 +685,9 @@ Exponentiating,
  &=e^{C_1}\exp\left(\int p(x)\,dx\right).
  \end{aligned}
 \]
-We only need one integrating factor, so choose $C_1=0$:
-\[
- \boxed{\mu(x)=\exp\left(\int p(x)\,dx\right).}
-\]
-Indeed, $\mu>0$ and the chain rule gives $\mu'=p\mu$.
+We only need one integrating factor, so choose $C_1=0$.
+This gives the stated $\mu>0$, and the chain rule gives $\mu'=p\mu$.
 
-\medskip
-\noindent\textbf{3. Integrate and solve for $y$.}
 The original equation is now equivalent to
 \[
  (\mu y)'=\mu f.
@@ -703,52 +698,14 @@ Taking an antiderivative,
  \qquad C\in\mathbb R,
 \]
 where the integral denotes a chosen antiderivative of $\mu f$.
-Dividing by the integrating factor gives the general solution:
-\[
- \boxed{y(x)=\frac{1}{\mu(x)}
- \left(\int\mu(x)f(x)\,dx+C\right).}
-\]
-
+Dividing by $\mu$ gives the stated general solution.
 All transformations are reversible because $\mu$ is nowhere zero.
+\end{proof}
+
 The method applies to constant as well as non-constant coefficients
 and does not require guessing a particular integral.
 
-\begin{eg}[Integrating factor with a singular coefficient]
-Solve
-\[
- xy'+(1-x)y=1.
-\]
-
-\medskip
-\noindent\textbf{1. Put the equation in standard form.}
-For $x\ne0$, divide by $x$:
-\[
- y'+\left(\frac1x-1\right)y=\frac1x.
-\]
-Work on either interval $(-\infty,0)$ or $(0,\infty)$.
-
-\medskip
-\noindent\textbf{2. Find and simplify the integrating factor.}
-\[
- \begin{aligned}
- \mu(x)&=\exp\left(\int\left(\frac1x-1\right)\,dx\right)\\
- &=\exp(\ln|x|-x)=|x|e^{-x}\\
- &=\begin{cases}
- xe^{-x},&x>0,\\
- -xe^{-x},&x<0.
- \end{cases}
- \end{aligned}
-\]
-Any nonzero constant multiple of an integrating factor is also
-valid: it multiplies every term of the transformed equation
-by the same constant. On the negative interval, multiply the
-factor by $-1$. Thus on either interval we may choose
-\[
- \boxed{\mu(x)=xe^{-x}.}
-\]
-
-\begin{keyinsights}
-\textbf{Reminder: logarithmic antiderivatives.}
+\begin{remark}[Logarithmic antiderivatives]
 For differentiable $u$ with $u\ne0$,
 \[
  (\ln|u|)'=
@@ -767,10 +724,38 @@ By continuity and the intermediate value theorem, $u$ has
 constant sign on each interval on which it is nonzero;
 the integration constants may be independent on different
 such intervals.
-\end{keyinsights}
+\end{remark}
 
-\medskip
-\noindent\textbf{3. Multiply and integrate.}
+\begin{eg}[Integrating factor with a singular coefficient]
+Solve
+\[
+ xy'+(1-x)y=1.
+\]
+
+For $x\ne0$, divide by $x$:
+\[
+ y'+\left(\frac1x-1\right)y=\frac1x.
+\]
+Work on either interval $(-\infty,0)$ or $(0,\infty)$.
+The integrating factor is
+\[
+ \begin{aligned}
+ \mu(x)&=\exp\left(\int\left(\frac1x-1\right)\,dx\right)\\
+ &=\exp(\ln|x|-x)=|x|e^{-x}\\
+ &=\begin{cases}
+ xe^{-x},&x>0,\\
+ -xe^{-x},&x<0.
+ \end{cases}
+ \end{aligned}
+\]
+Any nonzero constant multiple of an integrating factor is also
+valid: it multiplies every term of the transformed equation
+by the same constant. On the negative interval, multiply the
+factor by $-1$. Thus on either interval we may choose
+\[
+ \boxed{\mu(x)=xe^{-x}.}
+\]
+Multiplying the equation by this factor and integrating gives
 \[
  \begin{aligned}
  xe^{-x}y'+(1-x)e^{-x}y&=e^{-x},\\
@@ -785,8 +770,6 @@ Therefore
 The constant $C$ may be chosen independently on the positive
 and negative intervals.
 
-\medskip
-\noindent\textbf{4. Behaviour at the origin.}
 For the solution to remain finite as $x\to0$ on either side,
 the numerator must tend to zero, so $C=1$ on that side.
 Then, by Taylor expansion or L'Hôpital's rule,
@@ -801,21 +784,15 @@ In the exceptional case $k_a=k_b=k$, this becomes
 \[
  b'+kb=ka_0e^{-kt}.
 \]
-
-\medskip
-\noindent\textbf{1. Identify the coefficients.}
+Here
 \[
  p(t)=k,\qquad f(t)=ka_0e^{-kt}.
 \]
-
-\medskip
-\noindent\textbf{2. Find the integrating factor.}
+An integrating factor is
 \[
  \mu(t)=\exp\left(\int k\,dt\right)=e^{kt}.
 \]
-
-\medskip
-\noindent\textbf{3. Apply the general solution formula.}
+The general solution formula gives
 \[
  \begin{aligned}
  b(t)&=\frac{1}{\mu(t)}
@@ -830,8 +807,6 @@ Thus the general solution is
  +\underbrace{Ce^{-kt}}_{b_c(t)}.}
 \]
 
-\medskip
-\noindent\textbf{4. Impose the initial condition.}
 Since $b(0)=0$, we have $b(0)=C=0$. Hence
 \[
  \boxed{b(t)=ka_0te^{-kt}.}
