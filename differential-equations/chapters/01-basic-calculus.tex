@@ -477,7 +477,138 @@ In particular, if $G$ is an antiderivative of $f$ on $[a,b]$, then
 \subsubsection{Integration techniques}
 \label{sec:de-integration-techniques}
 
-\paragraph{Standard antiderivatives.}
+A reference for recognizing integration patterns: choose a
+technique by the structure of the integrand, rather than memorizing
+individual worked solutions.
+
+\paragraph{1. Substitution (reverse chain rule).}
+A change of variable can absorb a composite expression or simplify
+the scale of the integrand.
+
+\noindent\textbf{Method.}
+For continuous $f$ and continuously differentiable $g$, set
+$u=g(x)$, so $du=g'(x)\,dx$:
+\[
+ \boxed{\int f(g(x))g'(x)\,dx=\int f(u)\,du.}
+\]
+For an indefinite integral, substitute back at the end; for a
+definite integral,
+\[
+ \int_a^b f(g(x))g'(x)\,dx
+ =\int_{g(a)}^{g(b)}f(u)\,du.
+\]
+
+\noindent\textbf{Applicable when:} an inner expression appears
+with its derivative (possibly up to a constant factor), or
+rescaling removes a parameter. Transform the limits or substitute
+back before evaluating; do not mix the two. For improper integrals,
+first substitute on a finite interval, then take the limit.
+
+\begin{eg}[Scaled inverse trigonometric form]
+For fixed $\alpha>0$,
+\[
+ \int\frac{\alpha}{\alpha^2+\lambda^2}\,d\lambda
+ \qquad\longrightarrow\qquad
+ u=\lambda/\alpha,\quad \int\frac{du}{1+u^2}.
+\]
+For partial integration in $\lambda$, the integration constant
+may depend on $\alpha$ (Sheet 1, Q13).
+\end{eg}
+
+\begin{eg}[Rescaling a definite integral]
+For $\lambda>0$, use $u=\lambda x$:
+\[
+ \int_0^\infty xe^{-\lambda x}\,dx
+ =\frac1{\lambda^2}\int_0^\infty ue^{-u}\,du.
+\]
+(Sheet 1, Q9.)
+\end{eg}
+
+\begin{eg}[Transfer a parameter to the upper limit]
+Use $u=xt$ for $x\ne0$:
+\[
+ x\int_0^1 e^{-x^2t^2}\,dt
+ =\int_0^x e^{-u^2}\,du.
+\]
+The identity also holds at $x=0$ (Sheet 1, Q14).
+\end{eg}
+
+\paragraph{2. Integration by parts (reverse product rule).}
+Transfer differentiation from one factor to another to obtain
+a simpler or more structured integral.
+
+\noindent\textbf{Method.}
+For continuously differentiable $u,v$, the product rule gives
+\[
+ \boxed{\int u'v\,dx=uv-\int uv'\,dx.}
+\]
+For definite integrals,
+\[
+ \int_a^b u'v\,dx=[uv]_a^b-\int_a^b uv'\,dx.
+\]
+
+\noindent\textbf{Applicable when:} one factor is easy to integrate
+and differentiation simplifies the other, or produces a useful
+relation between integrals. Evaluate both boundary values for
+definite integrals.
+
+\begin{eg}[Polynomial times exponential]
+For $\int xe^x\,dx$, choose $u'=e^x$, $v=x$.
+Differentiation lowers the polynomial degree; integration preserves
+the exponential form (Sheet 2, Q3(ii)).
+\end{eg}
+
+\paragraph{3. Cyclic integration by parts.}
+When repeated integration by parts reproduces the original
+integral, solve an algebraic equation instead of continuing
+indefinitely.
+
+\noindent\textbf{Method.} Apply integration by parts until the
+original integral reappears, then collect its terms and solve
+for it.
+
+\noindent\textbf{Applicable when:} differentiation and integration
+cycle through a finite family of functions, such as exponentials
+multiplied by sine or cosine.
+
+\begin{eg}[Exponential times cosine]
+For $\alpha>0$, let
+\[
+ J=\int_0^\infty e^{-\alpha x}\cos(\lambda x)\,dx,\qquad
+ K=\int_0^\infty e^{-\alpha x}\sin(\lambda x)\,dx.
+\]
+Integrate the exponential and differentiate the trigonometric
+factor in each integral to obtain
+\[
+ J=\frac1\alpha-\frac{\lambda}{\alpha}K,\qquad
+ K=\frac{\lambda}{\alpha}J.
+\]
+Eliminate $K$ and solve for $J$ (Sheet 1, Q13).
+\end{eg}
+
+\paragraph{4. Reduction formulae.}
+Relate a difficult member of a parametrized family of integrals
+to simpler members of that family.
+
+\noindent\textbf{Method.} Define $I_n$, apply a suitable identity
+or integration by parts to obtain a recurrence, and identify
+the base cases.
+
+\noindent\textbf{Applicable when:} the integrand contains an
+integer power or another index that can be reduced.
+
+\begin{eg}[Powers of sine]
+Let $I_n=\int_0^{\pi/2}\sin^n x\,dx$, $n\ge2$.
+Integrate $\sin x$, differentiate $\sin^{n-1}x$, and use
+$\cos^2x=1-\sin^2x$ to obtain
+\[
+ I_n=\frac{n-1}{n}I_{n-2},
+ \qquad I_0=\frac\pi2,\quad I_1=1.
+\]
+(Cf.\ Sheet 1, Q8.)
+\end{eg}
+
+\paragraph{Reference: selected standard antiderivatives.}
 For $a>0$,
 \[
  \begin{aligned}
@@ -487,123 +618,6 @@ For $a>0$,
  \end{aligned}
 \]
 In particular, $\int dx/(1+x^2)=\arctan x+C$.
-
-\paragraph{Substitution (reverse chain rule).}
-\begin{thm}[Integration by substitution]
-For continuous $f$ and continuously differentiable $g$, with $u=g(x)$,
-the chain rule gives
-\[
- \boxed{\int f(g(x))g'(x)\,dx=\int f(u)\,du,}
-\]
-where the antiderivative on the right is evaluated at $u=g(x)$.
-For definite integrals,
-\[
- \int_a^b f(g(x))g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du.
-\]
-\end{thm}
-
-Look for an inner expression together with its derivative, possibly
-up to a constant factor. For definite integrals, transform both limits
-and finish in the new variable, or substitute back before evaluating
-the original limits; do not mix the two.
-
-\begin{eg}[Scaled arctangent (adapted from Sheet 1, Q13)]
-For fixed $\alpha>0$, set $u=\lambda/\alpha$. Then
-\[
- \int\frac{\alpha}{\alpha^2+\lambda^2}\,d\lambda
- =\int\frac{du}{1+u^2}
- =\arctan(\lambda/\alpha)+C.
-\]
-If this is a partial integration in $\lambda$ of a function of
-$(\lambda,\alpha)$, the constant may depend on $\alpha$.
-\end{eg}
-
-\begin{eg}[Change of limits (adapted from Sheet 1, Q9)]
-With $u=\lambda x$, $\lambda>0$,
-\[
- \int_0^\infty xe^{-\lambda x}\,dx
- =\frac1{\lambda^2}\int_0^\infty ue^{-u}\,du.
-\]
-For improper integrals, apply substitution first on a finite
-interval and then pass to the limit.
-\end{eg}
-
-\begin{eg}[Rescaling the integration variable (adapted from Sheet 1, Q14)]
-With $u=xt$, for $x\ne0$,
-\[
- x\int_0^1 e^{-x^2t^2}\,dt=\int_0^x e^{-u^2}\,du.
-\]
-The substitution transfers the parameter from the integrand to
-the upper limit. The identity also holds at $x=0$.
-\end{eg}
-
-\paragraph{Integration by parts (reverse product rule).}
-\begin{thm}[Integration by parts]
-For continuously differentiable $u,v$, rearranging the product rule
-$uv'=(uv)'-u'v$ and integrating gives
-\[
- \boxed{\int uv'\,dx=uv-\int u'v\,dx.}
-\]
-For definite integrals,
-\[
- \int_a^b uv'\,dx=[uv]_a^b-\int_a^b u'v\,dx.
-\]
-\end{thm}
-
-Choose the factor to differentiate so that the resulting integral
-is simpler. Either notation $uv'$ or $u'v$ is valid, provided the
-product rule is applied consistently. In a definite integral,
-evaluate both boundary values.
-
-\begin{eg}[Polynomial times exponential]
-For $\int xe^x\,dx$ (Sheet 2, Q3(ii)), use integration by parts
-with $u'=e^x$ and $v=x$. Differentiate the polynomial to reduce
-its degree; integrate the exponential to preserve its form.
-\end{eg}
-
-\begin{eg}[Repeated integration by parts: exponential times cosine
-(adapted from Sheet 1, Q13)]
-Let $\alpha>0$ and
-\[
- J=\int_0^\infty e^{-\alpha x}\cos(\lambda x)\,dx,\qquad
- K=\int_0^\infty e^{-\alpha x}\sin(\lambda x)\,dx.
-\]
-Integrate the exponential and differentiate the trigonometric factor:
-\[
- \begin{aligned}
- J&=\left[-\frac{e^{-\alpha x}\cos(\lambda x)}{\alpha}
- \right]_0^\infty-\frac{\lambda}{\alpha}K
- =\frac1\alpha-\frac{\lambda}{\alpha}K,\\
- K&=\left[-\frac{e^{-\alpha x}\sin(\lambda x)}{\alpha}
- \right]_0^\infty+\frac{\lambda}{\alpha}J
- =\frac{\lambda}{\alpha}J.
- \end{aligned}
-\]
-The original integral reappears after two applications:
-\[
- J=\frac1\alpha-\frac{\lambda^2}{\alpha^2}J
- \quad\Longrightarrow\quad
- \boxed{J=\frac{\alpha}{\alpha^2+\lambda^2}.}
-\]
-Rather than continuing to integrate by parts, solve the resulting
-algebraic equation. This technique works when differentiation
-cycles through a finite family of integrands.
-\end{eg}
-
-\begin{eg}[Reduction formula]
-For $n\ge2$ let $I_n=\int_0^{\pi/2}\sin^n x\,dx$.
-Integrating $\sin x$ and differentiating $\sin^{n-1}x$,
-\[
- \begin{aligned}
- I_n&=[-\sin^{n-1}x\cos x]_0^{\pi/2}
- +(n-1)\int_0^{\pi/2}\sin^{n-2}x\cos^2x\,dx\\
- &=(n-1)(I_{n-2}-I_n).
- \end{aligned}
-\]
-Thus $I_n=\frac{n-1}{n}I_{n-2}$, with $I_0=\pi/2$ and $I_1=1$.
-The idea is to express a more complicated integral in terms of
-simpler members of the same family (cf. Sheet 1, Q8).
-\end{eg}
 
 \subsubsection{Improper integrals}
 
