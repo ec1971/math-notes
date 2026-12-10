@@ -15,6 +15,7 @@ not a record of completed study.
 - [Probability](probability/main.tex)
 - [Markov chains](markov-chains/main.tex) — Cambridge Part IB
 - [Number theory](number-theory/main.tex)
+- [Calculus](calculus/main.tex) — calculus foundations and techniques, initially following Daniel Naylor
 - [Differential equations](differential-equations/main.tex) — Cambridge Part IA
 - [Groups](groups/main.tex) — Cambridge Part IA, following Daniel Naylor
 - [Vectors and matrices](vectors-and-matrices/main.tex) — Cambridge Part IA, following Daniel Naylor
