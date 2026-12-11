@@ -395,25 +395,135 @@ curves without necessarily solving the equation.
 \begin{itemize}
   \setlength{\itemsep}{2pt}
   \setlength{\parskip}{0pt}
-  \item \textbf{Equilibria and isoclines.} Are there constant
-    solutions? Where is the slope zero or constant?
-    What happens along the coordinate axes?
-  \item \textbf{Monotonicity.} Where is $y'$ positive or negative?
+  \item \textbf{Slope field and isoclines.} What are the slopes
+    on the axes and on representative level sets?
     How does the prescribed slope vary with each coordinate?
-  \item \textbf{Uniqueness.} Can solution curves intersect?
-    Are there barriers that solutions cannot cross?
-  \item \textbf{Turning points.} What does $y''$ tell us about
-    stationary points? How many can occur, and must they occur?
-  \item \textbf{Limiting behaviour.} Do solutions exist globally?
-    Are they bounded, and do they approach a limit?
-    Can the ODE determine that limit or the limiting slope?
+  \item \textbf{Equilibria and monotonicity.} Are there constant
+    solutions? Where is $y'$ positive, negative or zero?
+    Is monotonicity strict?
+  \item \textbf{Stationary points and local shape.} What does
+    $y''$ tell us? How many turning points can occur?
+  \item \textbf{Uniqueness and crossing.} Can solutions intersect?
+    Which curves are barriers, and in which direction can
+    other reference curves be crossed?
+  \item \textbf{Global existence.} Can solutions be continued
+    indefinitely, or must they blow up at a finite endpoint?
+  \item \textbf{Limiting behaviour.} Can a derivative bound
+    establish growth or force a crossing? Are solutions
+    bounded and monotone? What are their limiting values
+    and slopes?
   \item \textbf{Symmetry.} Can conclusions in one region be
     transferred to another by transforming solutions?
-  \item \textbf{Sketch.} Combine the above information into
-    representative solution curves or a slope field.
-    Compare with an analytical solution if useful.
+  \item \textbf{Sketch.} Combine the geometric and analytic
+    information into representative solution curves.
+  \item \textbf{Analytical check (optional).} Compare with
+    an explicit solution if one is available.
 \end{itemize}
 \end{tcolorbox}
+
+\subsubsection{Slope fields and isoclines}
+
+\begin{defi}[Slope field]
+The slope field of $y'=f(t,y)$ assigns a slope to each point
+$(t,y)$ in the domain:
+\[
+  \boxed{(t,y)\longmapsto f(t,y).}
+\]
+It is visualized by short line segments with these slopes.
+\end{defi}
+
+For $y'=t(1-y^2)$, representative slopes are
+\[
+  \begin{array}{c|rrrrr}
+    (t,y) & (1,0)&(2,0)&(1,1)&(1,2)&(0,2)\\ \hline
+    f(t,y)&1&2&0&-3&0
+  \end{array}
+\]
+\begin{center}
+  \begin{tikzpicture}[x=1.2cm,y=1.2cm]
+    \draw[->] (-2.8,0)--(2.9,0) node[right] {$t$};
+    \draw[->] (0,-2.05)--(0,2.05) node[above] {$y$};
+    \foreach \v in {-1,1}{
+      \draw[dashed] (-2.6,\v)--(2.6,\v);
+      \node[above left] at (0,\v) {$\v$};
+    }
+    \foreach \t in {-2.5,-2,...,2.5}{
+      \foreach \v in {-1.75,-1.5,...,1.75}{
+        \pgfmathsetmacro{\slope}{\t*(1-\v*\v)}
+        \pgfmathsetmacro{\dxseg}{0.105/sqrt(1+\slope*\slope)}
+        \pgfmathsetmacro{\dyseg}{\slope*\dxseg}
+        \draw[black!65] ({\t-\dxseg},{\v-\dyseg})--
+                        ({\t+\dxseg},{\v+\dyseg});
+      }
+    }
+  \end{tikzpicture}
+
+  {\small Slope field of $y'=t(1-y^2)$.}
+\end{center}
+
+\begin{defi}[Isocline]
+An isocline connects points with the same prescribed slope $D$,
+i.e. it is a curve in the level set
+\[
+  \boxed{f(t,y)=D.}
+\]
+\end{defi}
+
+In our example the isoclines satisfy
+\[
+  t(1-y^2)=D
+  \quad\Longleftrightarrow\quad
+  y^2=1-\frac{D}{t}\qquad(t\ne0).
+\]
+For $D=1$, the isocline is given by $y=\pm\sqrt{1-1/t}$
+where defined.
+
+\begin{center}
+  \begin{tikzpicture}[x=1.25cm,y=1.25cm]
+    \draw[->] (-2.8,0)--(2.9,0) node[right] {$t$};
+    \draw[->] (0,-2.05)--(0,2.05) node[above] {$y$};
+    \draw[dashed,black!55] (-2.6,1)--(2.6,1);
+    \draw[dashed,black!55] (-2.6,-1)--(2.6,-1);
+    \foreach \sgn in {-1,1}{
+      \draw[thick,domain=0:0.78,samples=80,variable=\v]
+        plot ({1/(1-\v*\v)},{\sgn*\v});
+      \draw[thick,domain=1.18:1.9,samples=80,variable=\v]
+        plot ({1/(1-\v*\v)},{\sgn*\v});
+    }
+    \foreach \v in {-0.7,-0.35,0,0.35,0.7,-1.8,-1.5,1.5,1.8}{
+      \pgfmathsetmacro{\tt}{1/(1-\v*\v)}
+      \draw[black!65] ({\tt-0.10},{\v-0.10})--
+                      ({\tt+0.10},{\v+0.10});
+    }
+    \node[above right] at (1.7,0.64) {$D=1$};
+  \end{tikzpicture}
+
+  {\small The isocline $D=1$ with representative solution-slope
+  segments. The dashed lines are $y=\pm1$.}
+\end{center}
+
+\paragraph{Isoclines versus solution curves.}
+A solution curve has actual slope $y'(t)=f(t,y(t))$;
+an isocline connects points with equal prescribed slope,
+which need not equal the slope of the isocline itself.
+
+For $D=0$,
+\[
+  t(1-y^2)=0
+  \quad\Longleftrightarrow\quad
+  t=0\ \text{or}\ y=\pm1.
+\]
+The horizontal lines $y=\pm1$ are constant solutions.
+The vertical line $t=0$ is not a solution curve; it indicates
+that all solutions defined at $t=0$ have horizontal tangents there.
+
+\paragraph{Variation of prescribed slope.}
+For $f(t,y)$, evaluate the slopes on the coordinate axes and
+use $f_t$ and $f_y$ (holding the other coordinate fixed) to
+understand how the slope field changes. For example,
+$f(x,y)=x^2+y^2$ has circular isoclines of radius $\sqrt D$
+for $D>0$, and prescribed slopes increase with distance from
+the origin, not necessarily with either signed coordinate.
 
 \subsubsection{Constant solutions and monotonicity}
 
@@ -528,7 +638,7 @@ vertical order: if their order reversed, continuity would
 force an intersection. This is useful when placing several
 representative trajectories in a sketch.
 
-\paragraph{Returning to the example.}
+\paragraph{Equilibria as barriers.}
 Both $f(t,y)=t(1-y^2)$ and
 $\frac{\partial f}{\partial y}=-2ty$ are continuous everywhere.
 Suppose a solution with $y(0)=\frac12$ reaches $y=1$ at time $T$.
@@ -558,6 +668,20 @@ three regions.
     (dashed).}
   \end{center}
 
+\paragraph{Crossing reference curves.}
+To determine how a solution crosses a reference graph $y=h(t)$,
+set $w(t)=y(t)-h(t)$. At a point of intersection,
+\[
+ w'=f(t,h(t))-h'(t).
+\]
+If this is positive, the solution crosses from below to above
+as $t$ increases; if negative, the crossing is reversed.
+If zero, further analysis is needed. In particular, a zero
+isocline is not necessarily a barrier.
+For $y'=1-xy$, $h(x)=1/x$ gives $w'=1/x^2>0$
+at every intersection: crossings of the zero isocline are
+from below to above.
+
 \subsubsection{Global existence and finite-time blow-up}
 
 Local existence and uniqueness do not guarantee that a solution
@@ -576,7 +700,8 @@ and local existence at that limiting point gives an extension.
 The analogous argument applies at a finite left endpoint.
 
 Thus, for an ODE satisfying these hypotheses everywhere,
-boundedness on finite time intervals rules out finite endpoints.
+a uniform bound on the trajectory up to each putative finite
+endpoint rules out such endpoints.
 A finite maximal endpoint must involve unboundedness of the
 solution (finite-time blow-up).
 
@@ -697,7 +822,8 @@ must reach the zero isocline. Together with the stationary-point
 classification, this establishes the existence of a maximum.
 
 \paragraph{Limit of the solution.}
-  Take $y(0)=\frac12$. The preceding analysis gives
+  Return to $y'=t(1-y^2)$ with $y(0)=\frac12$.
+  The monotonicity and non-intersection arguments give
   $\frac12\le y(t)<1$ and $y'(t)>0$ for $t>0$.
   Boundedness on every finite time interval, together with the
   continuation theorem for smooth ODEs, ensures existence for
@@ -788,147 +914,8 @@ at a finite time. Introducing the deviation from equilibrium
 is a useful technique for studying the rate of convergence and
 motivates perturbation analysis.
 
-\subsubsection{Comparison with the analytical solution}
-Separating variables for $y\ne\pm1$ and using partial fractions gives
-\[
-  \frac12\log\left|\frac{1+y}{1-y}\right|
-  =\frac{t^2}{2}+C.
-\]
-Absorbing the sign into a nonzero constant $A$, we obtain
-\[
-  \boxed{y(t)=\frac{A-e^{-t^2}}{A+e^{-t^2}}.}
-\]
-For $y(0)=y_0\ne\pm1$, $A=(1+y_0)/(1-y_0)$. The constant
-solutions $y=\pm1$, excluded by division, are considered separately.
-For $y_0<-1$ the denominator vanishes at a finite positive time,
-so a maximal solution need not exist globally.
+\subsubsection{Symmetry and invariance}
 
-For $y_0=\frac12$, we have $A=3$, and
-\[
-  y(t)=\frac{3-e^{-t^2}}{3+e^{-t^2}},
-  \qquad
-  y'(t)=\frac{12te^{-t^2}}{(3+e^{-t^2})^2}.
-\]
-The two limits above follow immediately from these expressions.
-
-\subsubsection{Slope fields and isoclines}
-
-\begin{defi}[Slope field]
-The slope field of $y'=f(t,y)$ assigns a slope to each point
-$(t,y)$ in the domain:
-\[
-  \boxed{(t,y)\longmapsto f(t,y).}
-\]
-It is visualized by short line segments with these slopes.
-\end{defi}
-
-For $y'=t(1-y^2)$, representative slopes are
-\[
-  \begin{array}{c|rrrrr}
-    (t,y) & (1,0)&(2,0)&(1,1)&(1,2)&(0,2)\\ \hline
-    f(t,y)&1&2&0&-3&0
-  \end{array}
-\]
-\begin{center}
-  \begin{tikzpicture}[x=1.2cm,y=1.2cm]
-    \draw[->] (-2.8,0)--(2.9,0) node[right] {$t$};
-    \draw[->] (0,-2.05)--(0,2.05) node[above] {$y$};
-    \foreach \v in {-1,1}{
-      \draw[dashed] (-2.6,\v)--(2.6,\v);
-      \node[above left] at (0,\v) {$\v$};
-    }
-    \foreach \t in {-2.5,-2,...,2.5}{
-      \foreach \v in {-1.75,-1.5,...,1.75}{
-        \pgfmathsetmacro{\slope}{\t*(1-\v*\v)}
-        \pgfmathsetmacro{\dxseg}{0.105/sqrt(1+\slope*\slope)}
-        \pgfmathsetmacro{\dyseg}{\slope*\dxseg}
-        \draw[black!65] ({\t-\dxseg},{\v-\dyseg})--
-                        ({\t+\dxseg},{\v+\dyseg});
-      }
-    }
-  \end{tikzpicture}
-
-  {\small Slope field of $y'=t(1-y^2)$.}
-\end{center}
-
-\begin{defi}[Isocline]
-An isocline connects points with the same prescribed slope $D$,
-i.e. it is a curve in the level set
-\[
-  \boxed{f(t,y)=D.}
-\]
-\end{defi}
-
-In our example the isoclines satisfy
-\[
-  t(1-y^2)=D
-  \quad\Longleftrightarrow\quad
-  y^2=1-\frac{D}{t}\qquad(t\ne0).
-\]
-For $D=1$, the isocline is given by $y=\pm\sqrt{1-1/t}$
-where defined.
-
-\begin{center}
-  \begin{tikzpicture}[x=1.25cm,y=1.25cm]
-    \draw[->] (-2.8,0)--(2.9,0) node[right] {$t$};
-    \draw[->] (0,-2.05)--(0,2.05) node[above] {$y$};
-    \draw[dashed,black!55] (-2.6,1)--(2.6,1);
-    \draw[dashed,black!55] (-2.6,-1)--(2.6,-1);
-    \foreach \sgn in {-1,1}{
-      \draw[thick,domain=0:0.78,samples=80,variable=\v]
-        plot ({1/(1-\v*\v)},{\sgn*\v});
-      \draw[thick,domain=1.18:1.9,samples=80,variable=\v]
-        plot ({1/(1-\v*\v)},{\sgn*\v});
-    }
-    \foreach \v in {-0.7,-0.35,0,0.35,0.7,-1.8,-1.5,1.5,1.8}{
-      \pgfmathsetmacro{\tt}{1/(1-\v*\v)}
-      \draw[black!65] ({\tt-0.10},{\v-0.10})--
-                      ({\tt+0.10},{\v+0.10});
-    }
-    \node[above right] at (1.7,0.64) {$D=1$};
-  \end{tikzpicture}
-
-  {\small The isocline $D=1$ with representative solution-slope
-  segments. The dashed lines are $y=\pm1$.}
-\end{center}
-
-\paragraph{Isoclines versus solution curves.}
-A solution curve has actual slope $y'(t)=f(t,y(t))$;
-an isocline connects points with equal prescribed slope,
-which need not equal the slope of the isocline itself.
-
-For $D=0$,
-\[
-  t(1-y^2)=0
-  \quad\Longleftrightarrow\quad
-  t=0\ \text{or}\ y=\pm1.
-\]
-The horizontal lines $y=\pm1$ are constant solutions.
-The vertical line $t=0$ is not a solution curve; it indicates
-that all solutions defined at $t=0$ have horizontal tangents there.
-
-\paragraph{Variation of prescribed slope and crossing direction.}
-For $f(t,y)$, evaluate the slopes on the coordinate axes and
-use $f_t$ and $f_y$ (holding the other coordinate fixed) to
-understand how the slope field changes. For example,
-$f(x,y)=x^2+y^2$ has circular isoclines of radius $\sqrt D$
-for $D>0$, and prescribed slopes increase with distance from
-the origin, not necessarily with either signed coordinate.
-
-To determine how a solution crosses a reference graph $y=h(t)$,
-set $w(t)=y(t)-h(t)$. At a point of intersection,
-\[
- w'=f(t,h(t))-h'(t).
-\]
-If this is positive, the solution crosses from below to above
-as $t$ increases; if negative, the crossing is reversed.
-If zero, further analysis is needed. In particular, a zero
-isocline is not necessarily a barrier.
-For $y'=1-xy$, $h(x)=1/x$ gives $w'=1/x^2>0$
-at every intersection: crossings of the zero isocline are
-from below to above.
-
-\paragraph{Exploit symmetry to avoid duplicated analysis.}
 Before repeating a qualitative analysis in another region of the
 plane, check whether a transformation maps solutions of the ODE
 to solutions of the same ODE. Starting with an arbitrary solution,
@@ -966,7 +953,8 @@ each individual solution.
   plotted numerically.}
 \end{center}
 
-\paragraph{Assemble a qualitative sketch.}
+\subsubsection{Assembling qualitative sketches}
+
 Choose representative initial values in the regions distinguished
 by the slope field. Combine sign regions, crossing directions,
 stationary points, non-intersection, endpoint behaviour and
@@ -979,6 +967,31 @@ Central symmetry gives finite left endpoints with negative
 blow-up. Each trajectory therefore crosses $y=0$ exactly once
 by continuity and strict monotonicity. The trajectory through
 the origin has a horizontal tangent there.
+
+\subsubsection{Comparison with analytical solutions}
+For the running example $y'=t(1-y^2)$, separating variables
+for $y\ne\pm1$ and using partial fractions gives
+\[
+  \frac12\log\left|\frac{1+y}{1-y}\right|
+  =\frac{t^2}{2}+C.
+\]
+Absorbing the sign into a nonzero constant $A$, we obtain
+\[
+  \boxed{y(t)=\frac{A-e^{-t^2}}{A+e^{-t^2}}.}
+\]
+For $y(0)=y_0\ne\pm1$, $A=(1+y_0)/(1-y_0)$. The constant
+solutions $y=\pm1$, excluded by division, are considered separately.
+For $y_0<-1$ the denominator vanishes at a finite positive time,
+so a maximal solution need not exist globally.
+
+For $y_0=\frac12$, we have $A=3$, and
+\[
+  y(t)=\frac{3-e^{-t^2}}{3+e^{-t^2}},
+  \qquad
+  y'(t)=\frac{12te^{-t^2}}{(3+e^{-t^2})^2}.
+\]
+The limits $y(t)\to1$ and $y'(t)\to0$ as $t\to+\infty$
+follow immediately from these expressions.
 
 \subsection{Fixed points and stability}
 
