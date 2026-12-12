@@ -378,48 +378,239 @@ when computing $g$, since it is absorbed into the final arbitrary
 constant. The unknown function $g(y)$ itself must not be omitted.
 \end{eg}
 
-\subsection{Solution curves and isoclines}
-For detailed sketching techniques and problem-sheet examples, see Appendix~\ref{sec:de-qualitative-toolkit}.
+\subsection{Solution curves}
 
-For $y'=f(t,y)$, each initial condition determines a
-solution curve (trajectory), where existence and uniqueness
-hold. Even when an explicit solution is unavailable, the ODE
-specifies its slope at every point.
+For a first-order ODE $y'=f(t,y)$, each solution $y=y(t)$ defines
+a \emph{solution curve} (or trajectory) in the $(t,y)$-plane.
+We seek to understand the shape and limiting behaviour of these
+curves without necessarily solving the equation.
 
-\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
- borderline={0.35pt}{0pt}{black},sharp corners,
- left=9pt,right=9pt,top=8pt,bottom=8pt,
- before skip=10pt,after skip=12pt,breakable]
-\textbf{Lecture example: solution curves}\par\smallskip
-For $y'=t(1-y^2)$, separating for $y\ne\pm1$ gives
+\subsubsection{Constant solutions and monotonicity}
+
+\begin{eg}[Qualitative analysis]
+Consider
 \[
- \tfrac12\ln\left|\frac{1+y}{1-y}\right|
- =\tfrac12t^2+C,\qquad
- y=\frac{A-e^{-t^2}}{A+e^{-t^2}}.
+  \boxed{y'=t(1-y^2).}
 \]
-For $y(0)=y_0\ne\pm1$, $A=(1+y_0)/(1-y_0)$.
-The constant solutions are $y=\pm1$; all trajectories
-defined at $t=0$ have horizontal tangents there.
-\end{tcolorbox}
+Although separable, this equation can be investigated directly.
 
-A \emph{slope field} depicts $f(t,y)$ by short tangent
-segments. An \emph{isocline} is a curve along which
-$f(t,y)=D$, a constant. The slope field is tangent to
-solution curves. Where uniqueness holds, distinct trajectories
-cannot cross.
+\textbf{1. Constant solutions and horizontal tangents.}
+The derivative vanishes when $t=0$ or $y=\pm1$.
+The functions $y(t)\equiv\pm1$ are constant solutions, whereas
+$t=0$ merely gives a horizontal tangent for every solution
+defined there.
 
-\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
- borderline={0.35pt}{0pt}{black},sharp corners,
- left=9pt,right=9pt,top=8pt,bottom=8pt,
- before skip=10pt,after skip=12pt,breakable]
-\textbf{Lecture example: slope field and isoclines}\par\smallskip
-For $y'=t(1-y^2)$, the slope on $y=0$ is $t$.
-It vanishes on $t=0$ and $y=\pm1$. For $t>0$ the slope
-is positive if $|y|<1$, negative if $|y|>1$.
-The signs reverse for $t<0$. The isoclines satisfy
-$y^2=1-D/t$ for $t\ne0$.
+\textbf{2. Signs of the derivative.}
+For $t>0$,
+\[
+  \begin{array}{c|ccc}
+    y & y<-1 & -1<y<1 & y>1\\ \hline
+    y' & - & + & -\\
+    \text{behaviour} & \text{decreasing} & \text{increasing}
+                     & \text{decreasing}
+  \end{array}
+\]
+For $t<0$, the signs are reversed.
+
+\end{eg}
+
+\subsubsection{Existence, uniqueness and non-intersection}
+
+\noindent\textbf{Can solution curves intersect?}
+  Consider a solution starting between $y=-1$ and $y=1$.
+  Although its derivative is positive for $t>0$, can it reach
+  or cross $y=1$ at a finite time? Knowing the slope at each
+  point is not sufficient to answer this question.
+
+\begin{thm}[Local existence and uniqueness]
+Consider the scalar first-order initial-value problem
+\[
+  y'=f(t,y),\qquad y(t_0)=y_0.
+\]
+Suppose that on an open neighbourhood of $(t_0,y_0)$:
+\begin{enumerate}
+  \item $f(t,y)$ is continuous in both variables;
+  \item $\displaystyle\frac{\partial f}{\partial y}(t,y)$
+    exists and is continuous in both variables.
+\end{enumerate}
+Then there exists a unique local solution on some interval
+containing $t_0$.
+\end{thm}
+
+\paragraph{Non-intersection of solution curves.}
+If two solutions meet at $(T,Y)$, both satisfy the IVP
+$y(T)=Y$. Where the uniqueness hypotheses hold along the curves,
+they must coincide on their common interval of definition.
+The initial time need not be zero; uniqueness applies backwards
+as well as forwards.
+
+\paragraph{Returning to the example.}
+Both $f(t,y)=t(1-y^2)$ and
+$\frac{\partial f}{\partial y}=-2ty$ are continuous everywhere.
+Suppose a solution with $y(0)=\frac12$ reaches $y=1$ at time $T$.
+It then shares the initial condition $y(T)=1$ with the constant
+solution $y(t)\equiv1$. Uniqueness forces them to coincide,
+contradicting their different values at $t=0$.
+The same argument applies to $y=-1$.
+Thus the constant solutions act as barriers separating the
+three regions.
+
+  \begin{center}
+    \begin{tikzpicture}[x=1.25cm,y=1.25cm]
+      \draw[->] (-0.15,0)--(3.6,0) node[right] {$t$};
+      \draw[->] (0,-1.85)--(0,1.85) node[above] {$y$};
+      \draw[dashed] (0,1) node[left] {$1$}--(3.4,1);
+      \draw[dashed] (0,-1) node[left] {$-1$}--(3.4,-1);
+      \foreach \a in {-0.8,-0.3,0,0.5,0.8,1.5}{
+        \draw[semithick,domain=0:3.4,samples=100,smooth]
+          plot (\x,{((1+\a)-(1-\a)*exp(-\x*\x))/((1+\a)+(1-\a)*exp(-\x*\x))});
+      }
+      \draw[semithick,domain=0:0.40,samples=60,smooth]
+        plot (\x,{(-0.5-2.5*exp(-\x*\x))/(-0.5+2.5*exp(-\x*\x))});
+      \node[left] at (0,0.5) {$\frac12$};
+    \end{tikzpicture}
+
+    {\small Representative trajectories and the constant solutions
+    (dashed).}
+  \end{center}
+
+\subsubsection{Limiting behaviour}
+
+\paragraph{Limit of the solution.}
+  Take $y(0)=\frac12$. The preceding analysis gives
+  $\frac12\le y(t)<1$ and $y'(t)>0$ for $t>0$.
+  Boundedness on every finite time interval, together with the
+  continuation theorem for smooth ODEs, ensures existence for
+  all $t\ge0$.
+
+  Since $y$ is increasing and bounded, $L=\lim_{t\to\infty}y(t)$
+  exists, with $\frac12\le L\le1$. Suppose $L<1$. Then
+  \[
+    1-y(t)^2\longrightarrow 1-L^2>0,
+    \qquad y'(t)=t(1-y(t)^2)\longrightarrow+\infty.
+  \]
+  In particular, there exists $T$ such that $y'(t)>1$ for all
+  $t\ge T$. Integrating gives $y(t)\ge y(T)+(t-T)$,
+  contradicting boundedness. Hence
+  \[
+    \boxed{\lim_{t\to\infty}y(t)=1.}
+  \]
+  Intuitively, if $y$ settled below $1$, the increasing factor $t$
+  would drive continued growth; only approaching $1$ can suppress
+  this growth through the factor $1-y^2$.
+
+\paragraph{Limit of the derivative.}
+Although $y(t)\to1$, this alone does not imply $y'(t)\to0$, since
+\[
+  y'(t)=\underbrace{t}_{\to\infty}
+         \underbrace{(1-y(t)^2)}_{\to0}.
+\]
+We need to estimate the rate at which $y(t)$ approaches $1$.
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=5pt]
+  \item \textbf{Introduce the deviation from the constant solution.}
+    Let $z(t)=1-y(t)>0$. Differentiating and using the original ODE,
+    \[
+      \begin{aligned}
+        z'(t)&=-y'(t)\\
+             &=-t(1-y(t)^2)\\
+             &=-t(1+y(t))(1-y(t))\\
+             &=-t(1+y(t))z(t).
+      \end{aligned}
+    \]
+
+  \item \textbf{Obtain a differential inequality.}
+    Since $\frac12\le y(t)<1$, we have
+    $\frac32\le 1+y(t)<2$. As $t\ge0$ and $z(t)>0$,
+    \[
+      \boxed{z'(t)\le-\frac32tz(t).}
+    \]
+    This bounds the rate of decrease of the deviation.
+
+  \item \textbf{Integrate the inequality.}
+    Divide by $z(t)>0$ and integrate with respect to the
+    independent variable:
+    \[
+      \int_0^t\frac{z'(s)}{z(s)}\,ds
+      \le-\frac32\int_0^t s\,ds.
+    \]
+    By the chain rule,
+    \[
+      [\log z(s)]_0^t
+      =\log\frac{z(t)}{z(0)}
+      \le-\frac34t^2.
+    \]
+    Exponentiating and using $z(0)=1-y(0)=\frac12$,
+    \[
+      \boxed{0<z(t)\le\frac12e^{-3t^2/4}.}
+    \]
+    Thus the deviation decays at least as rapidly as this
+    exponential bound.
+
+  \item \textbf{Bound the original derivative.}
+    Returning to the ODE and using $1+y(t)<2$,
+    \[
+      \begin{aligned}
+        0\le y'(t)&=t(1+y(t))z(t)\\
+                  &\le 2tz(t)\\
+                  &\le te^{-3t^2/4}.
+      \end{aligned}
+    \]
+    Since exponential decay dominates polynomial growth,
+    $te^{-3t^2/4}\to0$. By the squeeze theorem,
+    \[
+      \boxed{\lim_{t\to\infty}y'(t)=0.}
+    \]
+\end{enumerate}
+
+The solution approaches $1$ asymptotically but never attains it
+at a finite time. Introducing the deviation from equilibrium
+is a useful technique for studying the rate of convergence and
+motivates perturbation analysis.
+
+\subsubsection{Comparison with the analytical solution}
+Separating variables for $y\ne\pm1$ and using partial fractions gives
+\[
+  \frac12\log\left|\frac{1+y}{1-y}\right|
+  =\frac{t^2}{2}+C.
+\]
+Absorbing the sign into a nonzero constant $A$, we obtain
+\[
+  \boxed{y(t)=\frac{A-e^{-t^2}}{A+e^{-t^2}}.}
+\]
+For $y(0)=y_0\ne\pm1$, $A=(1+y_0)/(1-y_0)$. The constant
+solutions $y=\pm1$, excluded by division, are considered separately.
+For $y_0<-1$ the denominator vanishes at a finite positive time,
+so a maximal solution need not exist globally.
+
+For $y_0=\frac12$, we have $A=3$, and
+\[
+  y(t)=\frac{3-e^{-t^2}}{3+e^{-t^2}},
+  \qquad
+  y'(t)=\frac{12te^{-t^2}}{(3+e^{-t^2})^2}.
+\]
+The two limits above follow immediately from these expressions.
+
+\subsubsection{Slope fields and isoclines}
+
+\begin{defi}[Slope field]
+The slope field of $y'=f(t,y)$ assigns a slope to each point
+$(t,y)$ in the domain:
+\[
+  \boxed{(t,y)\longmapsto f(t,y).}
+\]
+It is visualized by short line segments with these slopes.
+\end{defi}
+
+For $y'=t(1-y^2)$, representative slopes are
+\[
+  \begin{array}{c|rrrrr}
+    (t,y) & (1,0)&(2,0)&(1,1)&(1,2)&(0,2)\\ \hline
+    f(t,y)&1&2&0&-3&0
+  \end{array}
+\]
 \begin{center}
-\begin{tikzpicture}[x=1.2cm,y=1.2cm]
+  \begin{tikzpicture}[x=1.2cm,y=1.2cm]
     \draw[->] (-2.8,0)--(2.9,0) node[right] {$t$};
     \draw[->] (0,-2.05)--(0,2.05) node[above] {$y$};
     \foreach \v in {-1,1}{
@@ -436,9 +627,29 @@ $y^2=1-D/t$ for $t\ne0$.
       }
     }
   \end{tikzpicture}
+
+  {\small Slope field of $y'=t(1-y^2)$.}
 \end{center}
+
+\begin{defi}[Isocline]
+An isocline connects points with the same prescribed slope $D$,
+i.e. it is a curve in the level set
+\[
+  \boxed{f(t,y)=D.}
+\]
+\end{defi}
+
+In our example the isoclines satisfy
+\[
+  t(1-y^2)=D
+  \quad\Longleftrightarrow\quad
+  y^2=1-\frac{D}{t}\qquad(t\ne0).
+\]
+For $D=1$, the isocline is given by $y=\pm\sqrt{1-1/t}$
+where defined.
+
 \begin{center}
-\begin{tikzpicture}[x=1.25cm,y=1.25cm]
+  \begin{tikzpicture}[x=1.25cm,y=1.25cm]
     \draw[->] (-2.8,0)--(2.9,0) node[right] {$t$};
     \draw[->] (0,-2.05)--(0,2.05) node[above] {$y$};
     \draw[dashed,black!55] (-2.6,1)--(2.6,1);
@@ -456,8 +667,25 @@ $y^2=1-D/t$ for $t\ne0$.
     }
     \node[above right] at (1.7,0.64) {$D=1$};
   \end{tikzpicture}
+
+  {\small The isocline $D=1$ with representative solution-slope
+  segments. The dashed lines are $y=\pm1$.}
 \end{center}
-\end{tcolorbox}
+
+\paragraph{Isoclines versus solution curves.}
+A solution curve has actual slope $y'(t)=f(t,y(t))$;
+an isocline connects points with equal prescribed slope,
+which need not equal the slope of the isocline itself.
+
+For $D=0$,
+\[
+  t(1-y^2)=0
+  \quad\Longleftrightarrow\quad
+  t=0\ \text{or}\ y=\pm1.
+\]
+The horizontal lines $y=\pm1$ are constant solutions.
+The vertical line $t=0$ is not a solution curve; it indicates
+that all solutions defined at $t=0$ have horizontal tangents there.
 
 \subsection{Fixed points and stability}
 
