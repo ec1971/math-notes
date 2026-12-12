@@ -1,70 +1,386 @@
 % !TeX root = ../main.tex
 \section{Nonlinear First-Order Differential Equations}
 
-The general form considered here is
-$Q(x,y)y'+P(x,y)=0$. We study two analytically solvable
-classes, followed by graphical methods.
-The lecture sequence follows Naylor, Topic III, and
-Zixuan Zhang, \emph{IA Differential Equations}, Sections 5.1--5.4.
-Supplementary problem-solving techniques are collected in
-Appendix~\ref{sec:de-qualitative-toolkit}.
+For a first-order linear equation
+\[
+  a(x)y'+b(x)y=c(x),
+\]
+linearity allows us to combine a complementary function with a
+particular integral, while integrating factors provide a systematic
+solution method. We now relax linearity in the dependent variable,
+but restrict attention to equations of the form
+\[
+  \boxed{Q(x,y)y'+P(x,y)=0.}
+\]
+Thus the equation is affine in the derivative $y'$, although
+its coefficients may depend nonlinearly on $y$. Wherever $Q\ne0$,
+it can be written in normal form
+\[
+  y'=-\frac{P(x,y)}{Q(x,y)}=f(x,y).
+\]
+
+\begin{eg}[Scope of the equations]
+Compare
+\[
+  \begin{array}{ll}
+    y'+xy=1 & \text{linear},\\
+    y'+y^2=x & \text{nonlinear in }y,\\
+    yy'+x=0 & \text{coefficient of }y'\text{ depends on }y,\\
+    (1+y^2)y'+\sin y=x & \text{nonlinear in }y,\\
+    (y')^2+y=x & \text{nonlinear in }y',\\
+    y''+y^2=0 & \text{second-order}.
+  \end{array}
+\]
+The middle three examples belong to our chosen class. For instance,
+\[
+  (1+y^2)y'+\sin y=x
+  \quad\Longrightarrow\quad
+  Q=1+y^2,\qquad P=\sin y-x.
+\]
+The equation involving $(y')^2$ lies outside this form as written,
+although it may admit a local reduction to separate branches.
+\end{eg}
+
+Without linearity, superposition generally fails, and there is no
+analogous universal integrating-factor formula giving explicit
+solutions. We therefore pursue two complementary approaches:
+\begin{itemize}
+  \item \textbf{Analytical methods:} exploit special structures, such as
+    separability and exactness, to reduce an equation to integration.
+  \item \textbf{Qualitative methods:} use solution curves, equilibrium
+    points and stability to study behaviour without necessarily solving
+    the equation explicitly.
+\end{itemize}
+We begin with separation of variables.
 
 \subsection{Separable equations}
-A first-order equation is separable if it can be written
-$q(y)\,dy=p(x)\,dx$. Integrating gives
-\[
- \int q(y)\,dy=\int p(x)\,dx+C.
-\]
-Equivalently, if $F'=q$ and $G'=p$, then $F(y)=G(x)+C$,
-by the chain rule.
 
-\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
- borderline={0.35pt}{0pt}{black},sharp corners,
- left=9pt,right=9pt,top=8pt,bottom=8pt,
- before skip=10pt,after skip=12pt,breakable]
-\textbf{Lecture example: separation}\par\smallskip
-For $(x^2y-3y)y'-2xy^2=4x$, separate:
+\begin{defi}[Separable equation]
+A first-order ODE is separable if it can be written in the form
 \[
- \frac{y}{2+y^2}\,dy=\frac{2x}{x^2-3}\,dx.
+  \boxed{q(y)\frac{dy}{dx}=p(x).}
 \]
-Hence $\tfrac12\ln(2+y^2)=\ln|x^2-3|+C$,
-giving $\sqrt{2+y^2}=A|x^2-3|$ on a regular interval.
+Equivalently, in normal form, look for $y'=p(x)g(y)$,
+and separate by taking $q(y)=1/g(y)$ wherever $g(y)\ne0$.
+Check any solutions excluded by division separately.
+\end{defi}
 
+\begin{keyinsights}
+\textbf{What separation actually means.}
+It is not enough to collect all $y$ and $y'$ terms on one
+side and all $x$ terms on the other. The $y$-dependent factor
+must multiply $dy/dx$ so that the left-hand side is a
+derivative by the reverse chain rule:
+\[
+ q(y)y'=\frac{d}{dx}F(y(x)),\qquad F'=q.
+\]
+For example, $y'=1/(e^y-x)$ (Sheet 2, Q5(iii)) can be
+rearranged to $e^y-1/y'=x$, but this is not separated:
+the derivative occurs reciprocally rather than as a factor
+multiplying a function of $y$.
+\end{keyinsights}
+
+\begin{prop}[Implicit solution of a separable equation]
+Let $F'=q$ and $G'=p$. A differentiable function $y=y(x)$ on an
+interval solves $q(y)y'=p(x)$ if and only if
+\[
+  F(y(x))=G(x)+C
+\]
+for some constant $C$.
+\end{prop}
+\begin{proof}
+Let $y=y(x)$ be a solution on an interval. By the chain rule,
+\[
+  \frac{d}{dx}F(y(x))
+  = q(y(x))y'(x)=p(x)=G'(x).
+\]
+Hence $\frac{d}{dx}[F(y(x))-G(x)]=0$, so
+\[
+  \boxed{F(y(x))=G(x)+C.}
+\]
+Conversely, differentiating this relation recovers the separated equation.
+\end{proof}
+
+\paragraph{Recovering solutions excluded by division.}
+For $y'=p(x)g(y)$, dividing by $g(y)$ excludes points where
+$g(y)=0$. For every root $c$ of $g$, check the constant solution
+$y\equiv c$ in the original equation. Where uniqueness holds,
+any solution attaining $c$ must coincide with this constant
+solution on its common interval: two solutions of the same
+initial-value problem cannot differ. Thus a nonconstant
+solution cannot meet the equilibrium, and division is valid
+along such a solution. Without uniqueness, constant solutions
+alone need not account for all excluded possibilities.
+
+\begin{eg}[Recovering an excluded solution (Sheet 2, Q5(ii))]
+For $\tan x\,y'+y=1$, work on an interval where $\sin x$
+and $\cos x$ are nonzero. Then $y'=\cot x(1-y)$.
+Division by $1-y$ excludes $y=1$. Separation gives
+\[
+ -\ln|1-y|=\ln|\sin x|+C
+ \quad\Longrightarrow\quad (1-y)\sin x=A,\quad A\ne0,
+\]
+where the sign is absorbed into the arbitrary constant.
+The excluded solution $y\equiv1$ satisfies the original
+equation and is recovered by allowing $A=0$:
+\[
+ \boxed{y=1-\frac{A}{\sin x},\qquad A\in\mathbb R.}
+\]
+Since $f(x,y)=\cot x(1-y)$ and
+$\partial f/\partial y=-\cot x$ are continuous on the
+regular interval, uniqueness ensures that no nonconstant
+solution can attain $y=1$ there.
+\end{eg}
+
+
+\begin{tcolorbox}[
+  enhanced, frame hidden, interior hidden,
+  borderline={0.35pt}{0pt}{black},
+  sharp corners, left=9pt, right=9pt, top=8pt, bottom=8pt,
+  before skip=12pt, after skip=12pt, breakable
+]
+  \setlength{\parindent}{0pt}
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+  \textbf{Computational procedure}\par\smallskip
+  Given an initial condition $y(x_0)=y_0$, we can compute the
+  solution directly in the independent variable:
+
+  \begin{enumerate}[label=\arabic*.,leftmargin=*,labelsep=0.6em,itemsep=5pt,topsep=5pt,parsep=0pt]
+    \item \textbf{Separate the dependence on $x$ and $y$.}
+      Rearrange the equation into $q(y)y'=p(x)$, checking separately
+      any solutions that may be excluded by division.
+
+    \item \textbf{Integrate with respect to the independent variable.}
+      Use a dummy variable $t$ and the same limits on both sides:
+      \[
+        \int_{x_0}^{x}q(y(t))y'(t)\,dt
+        =\int_{x_0}^{x}p(t)\,dt.
+      \]
+
+    \item \textbf{Evaluate the integrals.}
+      Recognize the left integrand by the chain rule:
+      \[
+        [F(y(t))]_{x_0}^{x}=[G(t)]_{x_0}^{x}.
+      \]
+      Evaluate at the endpoints, using the initial condition:
+      \[
+        \boxed{F(y(x))-F(y_0)=G(x)-G(x_0).}
+      \]
+      If an endpoint is improper, evaluate the integral by the
+      corresponding limit, provided it exists.
+
+    \item \textbf{Recover the solution.}
+      Solve for $y(x)$ where possible, selecting the branch that
+      satisfies the initial condition. Otherwise retain the implicit
+      relation. Check the interval on which the original equation holds.
+  \end{enumerate}
 \end{tcolorbox}
+
+\begin{eg}[Separable initial-value problem]
+Solve $y'=x/y$, with $y(0)=2$.
+
+\noindent Rearrange to $y(x)y'(x)=x$ and integrate:
+\[
+  \int_0^x y(t)y'(t)\,dt=\int_0^x t\,dt.
+\]
+Recognizing the derivative of $y(t)^2/2$, we obtain
+\[
+  \left[\frac{y(t)^2}{2}\right]_0^x
+  =\left[\frac{t^2}{2}\right]_0^x.
+\]
+Evaluating the endpoints gives
+\[
+  \frac{y(x)^2-4}{2}=\frac{x^2}{2}.
+\]
+The initial condition selects the positive branch:
+\[
+  \boxed{y(x)=\sqrt{x^2+4}.}
+\]
+This solution is valid for all real $x$.
+\end{eg}
+
+\paragraph{Alternative method: differential notation.}
+The conventional shorthand $q(y)\,dy=p(x)\,dx$ anticipates
+the substitution $u=y(t)$, $du=y'(t)\,dt$. Unlike the direct
+method, it changes both the integration variable and its limits:
+\[
+  \boxed{\int_{x_0}^{x}q(y(t))y'(t)\,dt
+  =\int_{y_0}^{y(x)}q(u)\,du.}
+\]
+Thus one may write directly
+\[
+  \int_{y_0}^{y(x)}q(u)\,du=\int_{x_0}^{x}p(t)\,dt.
+\]
+The initial condition enters when setting the limits rather
+than when evaluating the antiderivative.
+
+\noindent For the preceding example, $y\,dy=x\,dx$ gives
+\[
+  \int_2^{y(x)}u\,du=\int_0^x t\,dt
+  \quad\Longrightarrow\quad
+  \left[\frac{u^2}{2}\right]_2^{y(x)}
+  =\left[\frac{t^2}{2}\right]_0^x,
+\]
+recovering the same equation for $y(x)$.
 
 \subsection{Exact equations}
-The equation $P+Qy'=0$ is exact if there is a single-valued
-potential $F(x,y)$ with $dF=P\,dx+Q\,dy$,
-or equivalently $F_x=P$, $F_y=Q$. The solution is $F(x,y)=C$.
-Equality of mixed partial derivatives gives the necessary
-condition $P_y=Q_x$.
+
+Rather than separating the variables, we seek to recognize the entire
+left-hand side of the ODE as a total derivative.
+
+\begin{defi}[Exact equation]
+A first-order ODE
+\[
+  P(x,y)+Q(x,y)y'=0
+\]
+is exact if there exists a function $f(x,y)$ such that
+\[
+  \boxed{\frac{\partial f}{\partial x}=P,\qquad \frac{\partial f}{\partial y}=Q.}
+\]
+Equivalently, using the total differential
+$df=\frac{\partial f}{\partial x}\,dx+\frac{\partial f}{\partial y}\,dy$ derived in
+the Calculus notes, Partial Differentiation
+(continuous partial derivatives and increments),
+\[
+  df=P\,dx+Q\,dy.
+\]
+\end{defi}
+
+\begin{prop}[Implicit solution of an exact equation]
+If the equation is exact, its general implicit solution is
+\[
+  \boxed{f(x,y(x))=C.}
+\]
+\end{prop}
+\begin{proof}
+Let $y=y(x)$ be a solution and define $h(x)=f(x,y(x))$.
+By the multivariate chain rule,
+\[
+  \begin{aligned}
+    h'(x)
+    &=\frac{\partial f}{\partial x}(x,y(x))+\frac{\partial f}{\partial y}(x,y(x))y'(x)\\
+    &=P(x,y(x))+Q(x,y(x))y'(x)
+      &&\text{(exactness)}\\
+    &=0 &&\text{(original ODE).}
+  \end{aligned}
+\]
+Thus $h$ is constant on the solution interval.
+Conversely, differentiating $f(x,y(x))=C$ recovers the original ODE.
+\end{proof}
+
+\paragraph{Initial-value problem.}
+For $y(x_0)=y_0$, we have $C=f(x_0,y_0)$, so
+\[
+  \boxed{f(x,y(x))=f(x_0,y_0).}
+\]
+Recover the appropriate branch of $y(x)$ where possible.
+The remaining task is to determine whether a potential $f$ exists
+and how to construct it from $P$ and $Q$.
 
 \begin{thm}[Criterion for exactness]
-For continuously differentiable $P,Q$ on an open simply
-connected domain, $P_y=Q_x$ implies exactness.
-\end{thm}
-A domain is simply connected if it is path connected and
-every closed curve can be continuously contracted to a point
-within the domain. To determine $F$, integrate $P$ with
-respect to $x$, adding an unknown function of $y$;
-then impose $F_y=Q$.
-\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
- borderline={0.35pt}{0pt}{black},sharp corners,
- left=9pt,right=9pt,top=8pt,bottom=8pt,
- before skip=10pt,after skip=12pt,breakable]
-\textbf{Example: exact equation}\par\smallskip
-For $6y(y-x)y'+2x-3y^2=0$, we have
-$P=2x-3y^2$, $Q=6y^2-6xy$ and $P_y=Q_x=-6y$.
-Thus
+Let $P,Q$ have continuous first partial derivatives on an open,
+simply connected domain $R$. Then
 \[
- F=x^2-3xy^2+h(y),\qquad
- F_y=-6xy+h'(y)=6y^2-6xy.
+  \boxed{\text{Exactness}\iff
+    \frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}.}
 \]
-Hence $h'(y)=6y^2$ and $x^2-3xy^2+2y^3=C$.
-The scalar integration constant is absorbed into $C$.
+\end{thm}
+Necessity follows from equality of mixed partial derivatives:
+\[
+  \frac{\partial P}{\partial y}
+  =\frac{\partial^2 f}{\partial y\partial x}
+  =\frac{\partial^2 f}{\partial x\partial y}
+  =\frac{\partial Q}{\partial x}.
+\]
+
+\begin{remark}[Domain condition]
+  A domain is simply connected if it is path connected and every
+  closed curve in it can be continuously contracted to a point within
+  the domain. Intuitively, it has no holes. The test applies directly
+  on $\mathbb R^2$, disks and rectangles when the regularity
+  assumptions hold. On a domain with holes, equality of mixed partials
+  remains necessary but need not be sufficient for a global potential.
+\end{remark}
+
+\begin{tcolorbox}[
+  enhanced, frame hidden, interior hidden,
+  borderline={0.35pt}{0pt}{black},
+  sharp corners, left=9pt, right=9pt, top=8pt, bottom=8pt,
+  before skip=12pt, after skip=12pt, breakable
+]
+  \setlength{\parindent}{0pt}
+  \textbf{Computational procedure}\par\smallskip
+  Given $P(x,y)+Q(x,y)y'=0$:
+  \begin{enumerate}[label=\arabic*.,leftmargin=*,labelsep=0.6em,itemsep=5pt,topsep=5pt,parsep=0pt]
+    \item \textbf{Test exactness.} Compare
+      $\partial P/\partial y$ and $\partial Q/\partial x$,
+      taking the domain into account.
+    \item \textbf{Integrate $P$ with respect to $x$.}
+      Choose an antiderivative $A(x,y)$ of $P$ in $x$ and write
+      \[
+        f(x,y)=A(x,y)+g(y),\qquad
+        A(x,y)=\int P(x,y)\,dx.
+      \]
+      The integration term is a function of $y$ rather than a scalar.
+    \item \textbf{Determine $g$.} Impose
+      $\partial f/\partial y=Q$:
+      \[
+        g'(y)=Q(x,y)-\frac{\partial A}{\partial y}.
+      \]
+      The exactness criterion makes the $x$-derivative of the
+      right-hand side zero. In the usual rectangular-domain
+      calculation it therefore depends only on $y$. Integrate
+      in $y$ to recover $g$.
+    \item \textbf{Recover the solution.} Set $f(x,y)=C$;
+      for an initial condition $y(x_0)=y_0$, set
+      $C=f(x_0,y_0)$. Solve for the appropriate branch where possible.
+  \end{enumerate}
+  One may equally start by integrating $Q$ with respect to $y$,
+  then determine the remaining function of $x$.
 \end{tcolorbox}
 
+\begin{eg}[Exact equation]
+Solve
+\[
+  6y(y-x)y'+2x-3y^2=0.
+\]
+Here $P=2x-3y^2$ and $Q=6y^2-6xy$. Since
+\[
+  \frac{\partial P}{\partial y}
+  =-6y=\frac{\partial Q}{\partial x},
+\]
+the equation is exact on $\mathbb R^2$.
+
+Integrating $P$ with respect to $x$ gives
+\[
+  f(x,y)=x^2-3xy^2+g(y).
+\]
+Imposing the second condition,
+\[
+  \frac{\partial f}{\partial y}
+  =-6xy+g'(y)=6y^2-6xy,
+\]
+yields $g'(y)=6y^2$, hence
+\[
+  g(y)=2y^3+c.
+\]
+Setting $f(x,y)=C$, we obtain
+\[
+  x^2-3xy^2+2y^3+c=C.
+\]
+Since $C-c$ is itself an arbitrary constant, rename it $K$:
+\[
+  \boxed{x^2-3xy^2+2y^3=K.}
+\]
+In practice, the scalar integration constant $c$ may be omitted
+when computing $g$, since it is absorbed into the final arbitrary
+constant. The unknown function $g(y)$ itself must not be omitted.
+\end{eg}
+
 \subsection{Solution curves and isoclines}
+For detailed sketching techniques and problem-sheet examples, see Appendix~\ref{sec:de-qualitative-toolkit}.
+
 For $y'=f(t,y)$, each initial condition determines a
 solution curve (trajectory), where existence and uniqueness
 hold. Even when an explicit solution is unavailable, the ODE
@@ -144,93 +460,451 @@ $y^2=1-D/t$ for $t\ne0$.
 \end{tcolorbox}
 
 \subsection{Fixed points and stability}
-A fixed (equilibrium) point is a constant solution $y=C$,
-so $f(t,C)=0$ for all $t$. The lecture terminology calls
-an equilibrium stable if nearby trajectories converge to it
-as $t\to\infty$, and unstable if they move away.
-For $y'=t(1-y^2)$ the equilibria are $y=\pm1$.
 
-\subsubsection{Perturbation analysis}
-Let $y=C+\varepsilon(t)$ and expand in the second variable:
+\begin{defi}[Fixed point]
+A fixed point (equilibrium point) of $y'=f(t,y)$ is a
+constant solution $y(t)\equiv C$. Equivalently,
 \[
- \varepsilon'=f(t,C+\varepsilon)
- =f_y(t,C)\varepsilon+O(\varepsilon^2).
+  \boxed{f(t,C)=0\quad\text{for all }t.}
 \]
-For small $\varepsilon$, the linearized equation is
-$\eta'=f_y(t,C)\eta$. If the first-order coefficient
-vanishes, higher-order terms may be needed.
-\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
- borderline={0.35pt}{0pt}{black},sharp corners,
- left=9pt,right=9pt,top=8pt,bottom=8pt,
- before skip=10pt,after skip=12pt,breakable]
-\textbf{Lecture example: stability by perturbation}\par\smallskip
-For $y'=t(1-y^2)$, $f_y(t,C)=-2tC$, so
+\end{defi}
+The restriction of $f$ to the horizontal line $y=C$ is
+identically zero: every point on the line has prescribed slope zero.
+A zero slope at an isolated time is not sufficient for equilibrium.
+
+\begin{defi}[Stability of an equilibrium]
+Let $y=C$ be an equilibrium.
+\begin{itemize}
+  \item \textbf{Asymptotically stable:} solutions starting
+    sufficiently close to $C$ remain close and converge to $C$:
+    \[
+      \lim_{t\to\infty}y(t)=C.
+    \]
+  \item \textbf{Unstable:} arbitrarily small initial deviations
+    can cause solutions to leave a fixed neighbourhood of $C$.
+\end{itemize}
+\end{defi}
+
+\begin{eg}
+For $y'=t(1-y^2)$, the fixed points are $y=\pm1$.
+For forward time $t>0$, the signs of $y'$ give
 \[
- \begin{array}{c|c|c}
- C&\eta'&\eta(t)\\ \hline
- 1&-2t\eta&\eta_0 e^{-t^2}\\
- -1&2t\eta&\eta_0 e^{t^2}
- \end{array}
+  \begin{array}{c|ccccc}
+  y & (-\infty,-1)&-1&(-1,1)&1&(1,\infty)\\ \hline
+  y'&-&0&+&0&-\\
+  \text{direction}&\leftarrow&&\rightarrow&&\leftarrow
+  \end{array}
 \]
-Thus the perturbation analysis predicts stability at $1$
-and instability at $-1$. The approximation describes
-behaviour close to the equilibrium.
+By uniqueness, trajectories cannot cross the equilibria.
+Solutions initially near $1$ approach it from both sides
+(by the bounded monotone limit argument of the preceding
+subsection), whereas solutions initially near $-1$ move away
+from it. In particular, those starting just above $-1$ converge
+to $1$, so arbitrarily small deviations can leave a neighbourhood
+of $-1$. Hence $1$ is asymptotically stable and $-1$ is unstable
+for forward time.
+\end{eg}
+
+\subsubsection{Perturbation analysis and stability}
+
+To study stability without solving the nonlinear ODE, introduce
+the deviation from equilibrium:
+\[
+  y(t)=C+\varepsilon(t).
+\]
+Since $C$ is constant, $y'=\varepsilon'$, and the exact
+perturbation equation is
+\[
+  \varepsilon'=f(t,C+\varepsilon).
+\]
+We seek an approximation valid for small $\varepsilon$.
+
+\begin{tcolorbox}[
+  enhanced, frame hidden, interior hidden,
+  borderline={0.35pt}{0pt}{black},
+  sharp corners, left=9pt, right=9pt, top=8pt, bottom=8pt,
+  before skip=12pt, after skip=12pt, breakable
+]
+  \setlength{\parindent}{0pt}
+  \textbf{Derivation: Taylor expansion in the perturbation}
+  \par\smallskip
+
+  \textbf{1. Why hold $t$ fixed?}
+  At any given time $t$, we want to compare the prescribed
+  rates of change at equilibrium and at a nearby state:
+  \[
+    \underbrace{f(t,C)}_{\text{equilibrium}}
+    \qquad\text{and}\qquad
+    \underbrace{f(t,C+\varepsilon)}_{\text{perturbed state}}.
+  \]
+  The comparison is made at the same time; only the second
+  input changes. Thus we expand in the deviation from $C$,
+  not in time.
+
+  \textbf{2. Define a single-variable function.}
+  Fix an arbitrary $t$ and define
+  \[
+    \boxed{g_t(x):=f(t,C+x).}
+  \]
+  Here $x$ is a freely varying scalar representing a possible
+  deviation. In the ordinary Taylor formula about $x_0=0$,
+  the increment $h=x-x_0$ is precisely $x$. The actual
+  deviation $\varepsilon(t)$ is one particular value we can
+  substitute for $x$ at each time. In particular,
+  \[
+    \varepsilon'(t)=g_t(\varepsilon(t)).
+  \]
+  We can approximate the function $g_t$ without knowing
+  the solution $\varepsilon(t)$.
+
+  \begin{center}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{ll}
+      \textbf{Component} & \textbf{Role}\\ \hline
+      $g_t$ & Function being expanded\\
+      $x$ & Independent variable (possible deviation)\\
+      $t$ & Fixed time parameter\\
+      $C$ & Constant equilibrium\\
+      $x=0$ & Expansion point (equivalently, $y=C$)
+    \end{tabular}
+  \end{center}
+  The subscript $t$ identifies a member of the family of
+  single-variable functions. During differentiation in $x$,
+  both $t$ and $C$ are constants.
+
+  \textbf{3. Apply ordinary single-variable Taylor's theorem.}
+  Assuming $f(t,\cdot)$ is twice continuously differentiable near
+  $C$, the second-order Maclaurin expansion is
+  \[
+    g_t(x)=g_t(0)+g_t'(0)x
+      +\frac12g_t''(0)x^2+o(x^2).
+  \]
+  \textbf{Translating the derivatives.}
+  The variable $y$ is the second input of the original
+  function $f(t,y)$; it is not a new independent variable of
+  $g_t$. In the composition $g_t(x)=f(t,C+x)$, this input
+  takes the value $y=C+x$. Holding $t$ fixed, the chain rule gives
+  \[
+    \begin{aligned}
+      g_t'(x)
+      &=\frac{\partial f}{\partial y}(t,C+x)
+        \underbrace{\frac{d}{dx}(C+x)}_{=1}\\
+      &=\frac{\partial f}{\partial y}(t,C+x).
+    \end{aligned}
+  \]
+  Differentiating again in the same way,
+  \[
+    g_t''(x)=\frac{\partial^2 f}{\partial y^2}(t,C+x).
+  \]
+
+  \textbf{Evaluate at the expansion point.}
+  The Taylor coefficients use derivatives at $x_0=0$, not
+  at a general $x$. Thus
+  \[
+    \begin{aligned}
+      g_t(0)&=f(t,C)=0,\\
+      g_t'(0)&=\frac{\partial f}{\partial y}(t,C),\\
+      g_t''(0)&=\frac{\partial^2 f}{\partial y^2}(t,C).
+    \end{aligned}
+  \]
+  The evaluation point changes from $(t,C+x)$ to $(t,C)$
+  because $x=0$. The variable of partial differentiation
+  remains $y$, the second input of $f$.
+  Substituting these coefficients into the Taylor formula gives
+  \[
+    \begin{aligned}
+      f(t,C+x)
+      ={}&\frac{\partial f}{\partial y}(t,C)x\\
+      &+\frac12\frac{\partial^2 f}{\partial y^2}(t,C)x^2
+       +o(x^2).
+    \end{aligned}
+  \]
+  Since $t$ was arbitrary, this is a family of single-variable
+  expansions, one for each time $t$. The coefficients can
+  depend on $t$; there is no assumption that $t$ is small.
+
+  \textbf{4. Return to the perturbation ODE.}
+  Evaluate the expansion at $x=\varepsilon(t)$
+  and substitute into the exact perturbation equation. This gives
+  \[
+    \varepsilon'(t)
+    =\frac{\partial f}{\partial y}(t,C)\varepsilon(t)
+       +O(\varepsilon(t)^2).
+  \]
+  Retaining only the first-order term, we approximate the
+  rate of change of the deviation by
+  \[
+    \boxed{\varepsilon'(t)\approx
+      \frac{\partial f}{\partial y}(t,C)\varepsilon(t).}
+  \]
+  During the Taylor expansion, $t$ is a fixed parameter;
+  in the resulting ODE, $t$ is again the independent
+  variable and $\varepsilon(t)$ evolves with time.
+
+  \textbf{Why neglect higher-order terms?}
+  Write $a(t)=\frac{\partial f}{\partial y}(t,C)$ and denote
+  the remainder by $R(t,x)=O(x^2)$ as $x\to0$ for fixed $t$.
+  If $a(t)\ne0$, then
+  \[
+    \frac{|R(t,x)|}{|a(t)x|}=O(|x|)\longrightarrow0.
+  \]
+  Thus the error is small relative to the linear term.
+  Here $\approx$ is shorthand for the stated Taylor remainder
+  estimate, not an exact equality. If $a(t)=0$, the linear
+  approximation may lose the leading nonzero term, and
+  higher-order terms may be needed to determine stability.
+
+  \textbf{Does the approximation remain valid as time varies?}
+  We fixed an arbitrary $t$, not one particular time. The
+  expansion is available at every $t$, with coefficients
+  depending on $t$. However, a remainder estimate for each
+  fixed $t$ need not hold uniformly over an unbounded time
+  interval. Moreover, small initial deviation does not
+  guarantee that the actual deviation stays small. The
+  approximation of the rate of change and the long-time
+  behaviour of the resulting ODE are separate questions.
+
+  \textbf{Example.}
+  For $f(t,y)=t(1-y^2)$ and $C=1$, fix $t$ and define
+  \[
+    g_t(x)=t[1-(1+x)^2].
+  \]
+  Differentiating only in $x$,
+  \[
+    g_t'(x)=-2t(1+x),\qquad g_t''(x)=-2t.
+  \]
+  Thus $g_t(0)=0$, $g_t'(0)=-2t$, and $g_t''(0)=-2t$.
+  Taylor's formula gives
+  \[
+    g_t(x)=-2tx-tx^2.
+  \]
+  This expansion is exact because $g_t$ is quadratic.
+  Substituting $x=\varepsilon(t)$, we obtain
+  \[
+    \varepsilon'=-2t\varepsilon-t\varepsilon^2,
+    \qquad
+    \boxed{\varepsilon'\approx-2t\varepsilon.}
+  \]
+  For $t>0$ and $\varepsilon\ne0$, the error relative to
+  the retained linear term is
+  \[
+    \frac{|t\varepsilon^2|}{|2t\varepsilon|}
+      =\frac{|\varepsilon|}{2}.
+  \]
+  Time cancels, so in this example the relative accuracy
+  of the approximation depends only on the size of the
+  perturbation, not on $t$ (both terms vanish at $t=0$).
 \end{tcolorbox}
 
-\subsubsection{Autonomous equations and phase portraits}
-An autonomous ODE has no explicit time dependence:
-$y'=f(y)$. At $f(C)=0$, linearization gives
-$\eta'=f'(C)\eta$, hence $\eta=\eta_0 e^{f'(C)t}$.
-For continuously differentiable $f$,
+\paragraph{Solving the linearized ODE.}
+The motivation for linearization is that the perturbation
+equation is now approximately linear and can be solved by
+separation of variables. For $y'=t(1-y^2)$,
 \[
- f'(C)<0\Rightarrow\text{stable},\qquad
- f'(C)>0\Rightarrow\text{unstable}.
+  \frac{\partial f}{\partial y}(t,y)=-2ty.
 \]
-A scalar phase portrait marks the equilibria and the
-direction of motion on the state axis.
-Autonomous equations are invariant under time translation:
-if $y(t)$ solves the equation, so does $y(t-t_0)$.
+Let $\eta$ denote the solution of the linearized equation,
+with $\eta(0)=\varepsilon(0)=\varepsilon_0$.
+\[
+  \begin{array}{c|c|c}
+    \text{Equilibrium} & \text{Linearized ODE}
+      & \text{Linearized solution}\\ \hline
+    C=1 & \eta'=-2t\eta & \eta(t)=\varepsilon_0 e^{-t^2}\\
+    C=-1 & \eta'=2t\eta & \eta(t)=\varepsilon_0 e^{t^2}
+  \end{array}
+\]
+As $t\to\infty$, the first perturbation tends to zero,
+whereas the magnitude of the second grows without bound
+for $\varepsilon_0\ne0$. This predicts that $C=1$ is
+asymptotically stable and $C=-1$ is unstable. Growth of the
+linearized perturbation does not assert that the exact
+nonlinear solution itself grows without bound.
 
-\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
- borderline={0.35pt}{0pt}{black},sharp corners,
- left=9pt,right=9pt,top=8pt,bottom=8pt,
- before skip=10pt,after skip=12pt,breakable]
-\textbf{Lecture example: chemical kinetics}\par\smallskip
-For $A+B\to C+D$, let $c$ be product amount, initially zero.
-With initial reactants $a_0<b_0$, a rate proportional to their
-amounts gives $c'=\lambda(a_0-c)(b_0-c)$, $\lambda>0$.
-Equilibria are $a_0,b_0$, and $f'(c)=\lambda(2c-a_0-b_0)$.
-Thus $a_0$ is stable and $b_0$ unstable.
-Only $0\le c\le a_0$ is physically admissible.
+\paragraph{Checking the prediction near $C=1$.}
+The exact equation is
 \[
- \begin{tikzpicture}[baseline=(current bounding box.center)]
- \draw (-3,0)--(3,0) node[right] {$c$};
- \draw[->,thick] (-2.6,0)--(-1.3,0);
- \draw[->,thick] (.6,0)--(-.6,0);
- \draw[->,thick] (1.3,0)--(2.6,0);
- \fill (-1,0) circle (2pt) node[above=4pt] {$a_0$};
- \draw[fill=white] (1,0) circle (2pt) node[above=4pt] {$b_0$};
- \node[below=5pt] at (-1,0) {stable};
- \node[below=5pt] at (1,0) {unstable};
- \end{tikzpicture}
+  \varepsilon'=-t\varepsilon(2+\varepsilon).
 \]
-\end{tcolorbox}
+For $|\varepsilon|<1$ and $t>0$, $\varepsilon'$ has the
+opposite sign to any nonzero $\varepsilon$. Hence the actual
+deviation shrinks and remains in this neighbourhood.
+By uniqueness a nonzero perturbation cannot cross zero;
+integrating
+\[
+  \frac{d}{dt}\log|\varepsilon|
+    =-t(2+\varepsilon)\le -t
+\]
+gives $|\varepsilon(t)|\le|\varepsilon_0|e^{-t^2/2}\to0$.
+Thus the nonlinear equation confirms the stability prediction.
+The instability of $C=-1$ was established earlier using
+the solution curves.
 
-\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
- borderline={0.35pt}{0pt}{black},sharp corners,
- left=9pt,right=9pt,top=8pt,bottom=8pt,
- before skip=10pt,after skip=12pt,breakable]
-\textbf{Lecture example: logistic population growth}\par\smallskip
-Birth rate $\alpha y$ and death rate $\beta y+\gamma y^2$
-give
+\subsubsection{Autonomous ODEs}
+
+\begin{defi}[Autonomous ODE]
+A first-order ODE is autonomous if it has the form
 \[
- y'=(\alpha-\beta)y-\gamma y^2=\lambda y(1-y/K),
- \qquad \lambda=\alpha-\beta>0,\quad K=\lambda/\gamma,
+  y'=f(y),
 \]
-where $\gamma>0$. The equilibria are $0,K$; $f'(0)=\lambda$
-and $f'(K)=-\lambda$. Thus $0$ is unstable and $K$ stable.
-Positive populations increase below $K$ and decrease above it;
-uniqueness and bounded monotone convergence give $y\to K$.
+with no explicit dependence on time, although $f(y(t))$
+may vary implicitly with time through $y(t)$.
+\end{defi}
+
+At an equilibrium $C$, $f(C)=0$. The perturbation analysis above simplifies to
+\[
+  \varepsilon'=f(C+\varepsilon)
+     =f'(C)\varepsilon+O(\varepsilon^2)
+\]
+if $f$ is twice continuously differentiable near $C$.
+For the linear stability criterion below, differentiability
+already gives the first-order remainder $o(\varepsilon)$.
+Writing $k=f'(C)$, the linearized equation and its solution are
+\[
+  \eta'=k\eta,\qquad
+  \eta(t)=\varepsilon_0 e^{kt}.
+\]
+\begin{prop}[Stability criterion for scalar autonomous ODEs]
+Let $f$ be continuously differentiable near an equilibrium $C$.
+\[
+  \boxed{
+  \begin{aligned}
+    f'(C)<0 &\implies C\text{ is asymptotically stable},\\
+    f'(C)>0 &\implies C\text{ is unstable}.
+  \end{aligned}}
+\]
+If $f'(C)=0$, the linearized criterion is inconclusive.
+\end{prop}
+
+\paragraph{Practical significance.}
+We need not solve either the original nonlinear ODE or the
+linearized ODE to classify a nondegenerate equilibrium:
+find $C$ from $f(C)=0$, calculate $k=f'(C)$, and inspect its sign.
+
+\begin{eg}[Chemical kinetics]
+Consider the reaction $A+B\to C+D$, with initial reactant
+amounts $a_0<b_0$ and initially no product $C$. Stoichiometry gives
+$a(t)=a_0-c(t)$ and $b(t)=b_0-c(t)$. Assuming the reaction
+rate is proportional to the product of the reactant amounts,
+\[
+  c'=\underbrace{\lambda(a_0-c)(b_0-c)}_{f(c)},
+  \qquad \lambda>0.
+\]
+The equilibria are $c=a_0$ and $c=b_0$. The latter is unphysical
+because $c$ cannot exceed the initial amount $a_0$ of the
+limiting reactant.
+Since
+\[
+  f'(c)=\lambda(2c-a_0-b_0),
+\]
+we obtain
+\[
+  \begin{array}{c|c|l}
+    \text{Equilibrium}&k=f'(c)&\text{Classification}\\ \hline
+    a_0&\lambda(a_0-b_0)<0&\text{Asymptotically stable}\\
+    b_0&\lambda(b_0-a_0)>0&\text{Unstable (unphysical)}
+  \end{array}
+\]
+No explicit solution of the reaction equation is needed.
+\end{eg}
+
+\subsubsection{Phase portraits}
+
+\begin{defi}[Phase line]
+For a scalar autonomous ODE $y'=f(y)$, a phase portrait
+(or phase line) represents the direction of evolution on
+the state axis, without a time axis. Mark the equilibria
+$f(y)=0$ and draw arrows to the right where $f(y)>0$
+(increasing $y$), and to the left where $f(y)<0$
+(decreasing $y$).
+\end{defi}
+
+For the chemical kinetics equation
+$c'=\lambda(a_0-c)(b_0-c)$ with $a_0<b_0$, the sign
+of $f(c)$ is positive, negative, and positive on the
+three successive intervals. Thus the mathematical phase line is
+\[
+  \begin{tikzpicture}[baseline=(current bounding box.center)]
+    \draw[thin] (-3,0)--(3,0) node[right] {$c$};
+    \draw[->,thick] (-2.6,0)--(-1.3,0);
+    \draw[->,thick] (0.6,0)--(-0.6,0);
+    \draw[->,thick] (1.3,0)--(2.6,0);
+    \fill (-1,0) circle (2pt) node[above=4pt] {$a_0$};
+    \draw[fill=white] (1,0) circle (2pt) node[above=4pt] {$b_0$};
+    \node[below=5pt] at (-1,0) {stable};
+    \node[below=5pt] at (1,0) {unstable};
+  \end{tikzpicture}
+\]
+Arrows point towards $a_0$ and away from $b_0$.
+Only $0\le c\le a_0$ is physically admissible; the
+classification at $b_0$ concerns the mathematical extension
+of the ODE, not the chemical model.
+
+\paragraph{Practical significance.}
+The sign of $f$ on either side of an isolated equilibrium
+determines its local behaviour without solving the ODE.
+This is also useful when $f'(C)=0$ and the linearized
+criterion is inconclusive.
+
+\subsubsection{Time-translation invariance}
+
+An autonomous ODE has no explicit time dependence (although
+$f(y(t))$ may vary with time through $y(t)$).
+
+\begin{prop}[Time-translation invariance]
+If $y(t)$ solves $y'=f(y)$ on an interval $I$, then
+$z(t)=y(t-t_0)$ also solves it on $I+t_0$, for any constant $t_0$.
+\end{prop}
+
+\begin{proof}
+Set $z(t)=y(t-t_0)$. Then
+\[
+  z'(t)=y'(t-t_0)=f(y(t-t_0))=f(z(t)).
+\]
+Thus $z$ solves the same autonomous ODE on $I+t_0$.
+\end{proof}
+
+For a non-autonomous equation $y'=f(t,y)$, however,
+\[
+  z'(t)=f(t-t_0,z(t)),
+\]
+which need not equal $f(t,z(t))$.
+
+The underlying reason is that the rate of change is determined
+by the current state alone, regardless of when that state is
+reached.
+
+\subsubsection{Population dynamics: the logistic equation}
+
+\begin{eg}[Population dynamics]
+Let $y(t)$ denote the population size. Assume a birth rate
+$\alpha y$ and a death rate $\beta y+\gamma y^2$, where
+the quadratic term models competition for limited resources.
+Then
+\[
+  y'=(\alpha-\beta)y-\gamma y^2
+     =\lambda y\left(1-\frac{y}{K}\right)=f(y),
+\]
+where $\lambda=\alpha-\beta>0$, $\gamma>0$, and
+$K=\lambda/\gamma$ is the carrying capacity.
+We use $K$ to distinguish the carrying capacity from the
+quadratic mortality coefficient $\gamma$ in the source.
+
+The equilibria are $0$ and $K$. Since
+\[
+  f'(y)=\lambda\left(1-\frac{2y}{K}\right),
+  \qquad f'(0)=\lambda,\qquad f'(K)=-\lambda,
+\]
+$0$ is unstable and $K$ is asymptotically stable.
+
+The sign of $f$ gives the phase line on the physical domain
+$y\ge0$:
+\[
+  \begin{array}{c|ccccc}
+    y&0&(0,K)&K&(K,\infty)\\ \hline
+    f(y)&0&+&0&-\\
+    \text{direction}&&\rightarrow&&\leftarrow
+  \end{array}
+\]
 \begin{center}
 \begin{tikzpicture}[x=2.6cm,y=3cm]
   \draw[->] (0,0)--(1.45,0) node[right] {$y$};
@@ -247,7 +921,112 @@ uniqueness and bounded monotone convergence give $y\to K$.
   \node[below=4pt] at (0,-.65) {unstable};
   \node[below=4pt] at (1,-.65) {stable};
 \end{tikzpicture}
-\end{center}
-\end{tcolorbox}
 
-% The discrete-equation material is not yet part of this revision.
+{\small Schematic graph of $f(y)$ and the corresponding phase line.}
+\end{center}
+
+By uniqueness, a solution cannot cross either equilibrium.
+If $0<y(0)<K$, the solution increases and is bounded above
+by $K$; if $y(0)>K$, it decreases and is bounded below by $K$.
+Thus positive initial populations move towards the carrying
+capacity $K$, while $y(0)=0$ remains zero.
+\end{eg}
+
+The derivative criterion establishes local stability; the
+phase line also reveals the global qualitative behaviour
+on the admissible domain, without an explicit solution.
+
+
+\subsection{First-order DE techniques}
+\label{sec:de-first-order-techniques}
+
+A growing reference for choosing a solution method.
+
+\paragraph{First-order linear equations.}
+Write the equation in standard form $y'+p(x)y=f(x)$.
+\begin{itemize}
+ \item \textbf{General method: integrating factor.}
+ Works whenever $p$ and $f$ are continuous on the interval
+ under consideration, regardless of whether the coefficients
+ are constant or the forcing is an eigenfunction.
+ \[
+  \mu=e^{\int p(x)\,dx},\qquad
+  (\mu y)'=\mu f.
+ \]
+ \item \textbf{Shortcut: complementary function and particular integral.}
+ For constant coefficients, $L=\alpha D+\beta I$ ($\alpha\ne0$),
+ with constant or eigenfunction forcing, try
+ \[
+  y=y_c+y_p,\qquad y_c=Ae^{-\beta x/\alpha}.
+ \]
+ Choose $y_p$ to match the forcing: a constant for constant
+ forcing, or a constant multiple of the forcing eigenfunction.
+ If the corresponding eigenvalue of $L$ is zero, use the
+ integrating-factor method instead.
+\end{itemize}
+
+\paragraph{Resonant forcing.}
+For a first-order constant-coefficient equation, if the nonzero
+forcing exponential is itself a homogeneous solution, the usual
+trial function fails. Either multiply the trial function by $x$
+and determine its coefficient by substitution, or use an
+integrating factor as usual.
+For example, $y'-y=e^x$: try $y_p=Bxe^x$, or use $\mu=e^{-x}$.
+
+\paragraph{Observe before choosing a method.}
+Check whether the coefficients already reveal a familiar
+derivative pattern. In particular, if $b(x)=a'(x)$, then
+\[
+ a(x)y'+b(x)y=f(x)
+ \quad\Longrightarrow\quad (a(x)y)'=f(x).
+\]
+Integrate directly rather than computing an integrating factor.
+For example, in Sheet 2, Q5(i), recognize
+\[
+ x\sin x\,y'+(\sin x+x\cos x)y=(x\sin x\,y)'.
+\]
+
+\medskip
+\noindent\textbf{Swap dependent and independent variables.}
+Observe whether treating $x$ as a function of $y$ reveals a
+simpler equation, particularly a linear one. Where $y'\ne0$,
+the inverse function theorem justifies the local transformation
+$dx/dy=1/(dy/dx)$.
+
+For example (Sheet 2, Q5(iii)),
+\[
+ \frac{dy}{dx}=\frac{1}{e^y-x}
+ \quad\Longrightarrow\quad
+ \boxed{\frac{dx}{dy}+x=e^y.}
+\]
+The transformed equation is linear with constant coefficients
+and exponential forcing. Retain the implicit solution if
+inverting explicitly is inconvenient; restrict to branches
+where the original equation is defined.
+
+\medskip
+\noindent\textbf{Substitute to reveal separability.}
+If an equation is not directly separable, look for a combination
+of $x$ and $y$ whose derivative closes in the new variable.
+In particular, for $y'=F(ax+by)$ with constants $a,b$ and $b\ne0$,
+set $u=ax+by$. Then
+\[
+ u'=a+by'=a+bF(u),
+\]
+which is autonomous and separable.
+
+For example (Sheet 2, Q6(iii)),
+\[
+ y'=(x-y)^2,\qquad u=x-y
+ \quad\Longrightarrow\quad
+ \boxed{u'=1-u^2.}
+\]
+Check solutions excluded by division in the transformed equation
+and recover $y$ after solving for $u$.
+
+\paragraph{Recovering explicit solutions from implicit relations.}
+See the Calculus notes, \emph{Analyzing implicit relations and function branches},
+for the general procedure. In an ODE, the sought solution must be
+differentiable, hence continuous. After selecting the admissible
+branches, check the original equation, especially at singular points
+and points excluded by earlier algebraic operations.
