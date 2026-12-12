@@ -841,3 +841,78 @@ We omit $1$-cycles, since they fix their entries.
 Disjointness is sufficient but not necessary for commutativity:
 a cycle and its inverse commute, for example.
 \end{eg}
+
+\subsection{Disjoint cycle decomposition}
+
+\begin{thm}[Disjoint cycle decomposition]
+Every permutation in $S_n$ can be expressed as a product of
+disjoint cycles. The decomposition is unique up to the ordering
+of the cycles, cyclic shifts within each cycle, and the inclusion
+or omission of $1$-cycles.
+\end{thm}
+\begin{proof}
+\textbf{Existence.}
+Starting from any element $a_1$, repeatedly apply $\sigma$.
+Since the underlying set is finite, a repetition must occur.
+Write $a_1,\ldots,a_k$ for the distinct elements before the first
+repetition, so $\sigma(a_i)=a_{i+1}$ for $i<k$ and
+$\sigma(a_k)=a_j$ for some $1\le j\le k$.
+
+If $j>1$, then
+\[
+    \sigma(a_{j-1})=a_j=\sigma(a_k),
+\]
+contradicting injectivity, since $a_{j-1}\ne a_k$.
+Hence $j=1$, giving the cycle $(a_1,\ldots,a_k)$.
+
+Let $A$ be the set of entries of this cycle. If an element
+$b_1$ lies outside $A$, repeat the construction from $b_1$.
+The new sequence cannot enter $A$: if $b_i=a_j$ is its first
+entry into $A$, then
+\[
+    \sigma(b_{i-1})=a_j=\sigma(a_{j-1}),
+\]
+where the subscripts of the $a$'s are cyclic. Injectivity
+would imply $b_{i-1}=a_{j-1}\in A$, a contradiction.
+
+Repeat from an element outside all previously constructed
+cycles. By the same argument the cycles are disjoint, and
+finiteness ensures that the process terminates. Write the
+resulting cycles as $\sigma_1,\ldots,\sigma_m$.
+
+Each element belongs to exactly one cycle, which agrees with
+$\sigma$ on that element, while all other cycles fix it. Thus
+\[
+    \sigma=\sigma_1\cdots\sigma_m.
+\]
+
+\textbf{Uniqueness.}
+Suppose
+\[
+    \sigma=\sigma_1\cdots\sigma_r=\tau_1\cdots\tau_s
+\]
+are two disjoint cycle decompositions, including fixed points
+as $1$-cycles. Choose any element $x$, belonging to $\sigma_j$
+and $\tau_k$ respectively. By disjointness, the remaining
+cycles fix all successive images of $x$ under these cycles.
+Hence for every $q\ge0$,
+\[
+    \sigma_j^q(x)=\sigma^q(x)=\tau_k^q(x).
+\]
+The successive images determine the entries of both cycles,
+starting at $x$, including the first return to $x$. Thus the
+two cycles agree up to cyclic shifts. Since $x$ was arbitrary,
+the decompositions agree up to the stated ambiguities.
+\end{proof}
+
+\begin{remark}[Functional graph interpretation]
+Represent a permutation by a directed edge $x\to\sigma(x)$
+for each element $x$. Every vertex has in-degree and out-degree
+one, so the graph consists of disjoint directed cycles.
+Injectivity prevents a path from entering a cycle from outside.
+
+The constructive proof gives a linear-time algorithm: follow
+successive images from an unvisited element, mark the resulting
+cycle as visited, and repeat. This takes $O(n)$ time with
+constant-time permutation and visited-array access.
+\end{remark}
