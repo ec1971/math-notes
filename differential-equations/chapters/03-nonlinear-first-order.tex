@@ -1,450 +1,113 @@
 % !TeX root = ../main.tex
 \section{Nonlinear First-Order Differential Equations}
 
-For a first-order linear equation
-\[
-  a(x)y'+b(x)y=c(x),
-\]
-linearity allows us to combine a complementary function with a
-particular integral, while integrating factors provide a systematic
-solution method. We now relax linearity in the dependent variable,
-but restrict attention to equations of the form
-\[
-  \boxed{Q(x,y)y'+P(x,y)=0.}
-\]
-Thus the equation is affine in the derivative $y'$, although
-its coefficients may depend nonlinearly on $y$. Wherever $Q\ne0$,
-it can be written in normal form
-\[
-  y'=-\frac{P(x,y)}{Q(x,y)}=f(x,y).
-\]
-
-\begin{eg}[Scope of the equations]
-Compare
-\[
-  \begin{array}{ll}
-    y'+xy=1 & \text{linear},\\
-    y'+y^2=x & \text{nonlinear in }y,\\
-    yy'+x=0 & \text{coefficient of }y'\text{ depends on }y,\\
-    (1+y^2)y'+\sin y=x & \text{nonlinear in }y,\\
-    (y')^2+y=x & \text{nonlinear in }y',\\
-    y''+y^2=0 & \text{second-order}.
-  \end{array}
-\]
-The middle three examples belong to our chosen class. For instance,
-\[
-  (1+y^2)y'+\sin y=x
-  \quad\Longrightarrow\quad
-  Q=1+y^2,\qquad P=\sin y-x.
-\]
-The equation involving $(y')^2$ lies outside this form as written,
-although it may admit a local reduction to separate branches.
-\end{eg}
-
-Without linearity, superposition generally fails, and there is no
-analogous universal integrating-factor formula giving explicit
-solutions. We therefore pursue two complementary approaches:
-\begin{itemize}
-  \item \textbf{Analytical methods:} exploit special structures, such as
-    separability and exactness, to reduce an equation to integration.
-  \item \textbf{Qualitative methods:} use solution curves, equilibrium
-    points and stability to study behaviour without necessarily solving
-    the equation explicitly.
-\end{itemize}
-We begin with separation of variables.
+Consider $P(x,y)+Q(x,y)y'=0$, or $y'=f(x,y)$ wherever
+$Q\ne0$. Superposition generally fails. We seek special
+structures allowing integration, or qualitative information
+about solution curves.
 
 \subsection{Separable equations}
-
-\begin{defi}[Separable equation]
-A first-order ODE is separable if it can be written in the form
+For $y'=p(x)g(y)$, divide by $g(y)\ne0$ to obtain
+$q(y)y'=p(x)$, where $q=1/g$. If $F'=q$ and $G'=p$,
+the reverse chain rule gives
 \[
-  \boxed{q(y)\frac{dy}{dx}=p(x).}
+ \frac{d}{dx}F(y(x))=p(x),\qquad F(y(x))=G(x)+C.
 \]
-Equivalently, in normal form, look for $y'=p(x)g(y)$,
-and separate by taking $q(y)=1/g(y)$ wherever $g(y)\ne0$.
-Check any solutions excluded by division separately.
-\end{defi}
-
-\begin{keyinsights}
-\textbf{What separation actually means.}
-It is not enough to collect all $y$ and $y'$ terms on one
-side and all $x$ terms on the other. The $y$-dependent factor
-must multiply $dy/dx$ so that the left-hand side is a
-derivative by the reverse chain rule:
+Differentiation verifies the converse. For $y(x_0)=y_0$,
 \[
- q(y)y'=\frac{d}{dx}F(y(x)),\qquad F'=q.
+ F(y(x))-F(y_0)=\int_{x_0}^x p(t)\,dt
+ =\int_{y_0}^{y(x)}q(u)\,du.
 \]
-For example, $y'=1/(e^y-x)$ (Sheet 2, Q5(iii)) can be
-rearranged to $e^y-1/y'=x$, but this is not separated:
-the derivative occurs reciprocally rather than as a factor
-multiplying a function of $y$.
-\end{keyinsights}
+The differential notation $q(y)\,dy=p(x)\,dx$ is shorthand
+for this substitution. Check roots of $g$ as constant solutions
+before dividing. Where uniqueness holds, nonconstant solutions
+cannot attain these roots. Select a differentiable branch
+satisfying the original equation and initial data.
 
-\begin{prop}[Implicit solution of a separable equation]
-Let $F'=q$ and $G'=p$. A differentiable function $y=y(x)$ on an
-interval solves $q(y)y'=p(x)$ if and only if
-\[
-  F(y(x))=G(x)+C
-\]
-for some constant $C$.
-\end{prop}
-\begin{proof}
-Let $y=y(x)$ be a solution on an interval. By the chain rule,
-\[
-  \frac{d}{dx}F(y(x))
-  = q(y(x))y'(x)=p(x)=G'(x).
-\]
-Hence $\frac{d}{dx}[F(y(x))-G(x)]=0$, so
-\[
-  \boxed{F(y(x))=G(x)+C.}
-\]
-Conversely, differentiating this relation recovers the separated equation.
-\end{proof}
-
-\paragraph{Recovering solutions excluded by division.}
-For $y'=p(x)g(y)$, dividing by $g(y)$ excludes points where
-$g(y)=0$. For every root $c$ of $g$, check the constant solution
-$y\equiv c$ in the original equation. Where uniqueness holds,
-any solution attaining $c$ must coincide with this constant
-solution on its common interval: two solutions of the same
-initial-value problem cannot differ. Thus a nonconstant
-solution cannot meet the equilibrium, and division is valid
-along such a solution. Without uniqueness, constant solutions
-alone need not account for all excluded possibilities.
-
-\begin{eg}[Recovering an excluded solution (Sheet 2, Q5(ii))]
-For $\tan x\,y'+y=1$, work on an interval where $\sin x$
-and $\cos x$ are nonzero. Then $y'=\cot x(1-y)$.
-Division by $1-y$ excludes $y=1$. Separation gives
-\[
- -\ln|1-y|=\ln|\sin x|+C
- \quad\Longrightarrow\quad (1-y)\sin x=A,\quad A\ne0,
-\]
-where the sign is absorbed into the arbitrary constant.
-The excluded solution $y\equiv1$ satisfies the original
-equation and is recovered by allowing $A=0$:
-\[
- \boxed{y=1-\frac{A}{\sin x},\qquad A\in\mathbb R.}
-\]
-Since $f(x,y)=\cot x(1-y)$ and
-$\partial f/\partial y=-\cot x$ are continuous on the
-regular interval, uniqueness ensures that no nonconstant
-solution can attain $y=1$ there.
-\end{eg}
-
-
-\begin{tcolorbox}[
-  enhanced, frame hidden, interior hidden,
-  borderline={0.35pt}{0pt}{black},
-  sharp corners, left=9pt, right=9pt, top=8pt, bottom=8pt,
-  before skip=12pt, after skip=12pt, breakable
-]
-  \setlength{\parindent}{0pt}
-  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
-  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
-  \textbf{Computational procedure}\par\smallskip
-  Given an initial condition $y(x_0)=y_0$, we can compute the
-  solution directly in the independent variable:
-
-  \begin{enumerate}[label=\arabic*.,leftmargin=*,labelsep=0.6em,itemsep=5pt,topsep=5pt,parsep=0pt]
-    \item \textbf{Separate the dependence on $x$ and $y$.}
-      Rearrange the equation into $q(y)y'=p(x)$, checking separately
-      any solutions that may be excluded by division.
-
-    \item \textbf{Integrate with respect to the independent variable.}
-      Use a dummy variable $t$ and the same limits on both sides:
-      \[
-        \int_{x_0}^{x}q(y(t))y'(t)\,dt
-        =\int_{x_0}^{x}p(t)\,dt.
-      \]
-
-    \item \textbf{Evaluate the integrals.}
-      Recognize the left integrand by the chain rule:
-      \[
-        [F(y(t))]_{x_0}^{x}=[G(t)]_{x_0}^{x}.
-      \]
-      Evaluate at the endpoints, using the initial condition:
-      \[
-        \boxed{F(y(x))-F(y_0)=G(x)-G(x_0).}
-      \]
-      If an endpoint is improper, evaluate the integral by the
-      corresponding limit, provided it exists.
-
-    \item \textbf{Recover the solution.}
-      Solve for $y(x)$ where possible, selecting the branch that
-      satisfies the initial condition. Otherwise retain the implicit
-      relation. Check the interval on which the original equation holds.
-  \end{enumerate}
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Example: separation and branch selection}\par\smallskip
+For $y'=x/y$, $y(0)=2$, integrate $yy'=x$ to get
+$y^2-4=x^2$. The initial condition and continuity select
+$y=\sqrt{x^2+4}$, valid on $\mathbb R$.
 \end{tcolorbox}
 
-\begin{eg}[Separable initial-value problem]
-Solve $y'=x/y$, with $y(0)=2$.
-
-\noindent Rearrange to $y(x)y'(x)=x$ and integrate:
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Example: recover an excluded solution}\par\smallskip
+For $\tan x\,y'+y=1$, on a regular interval,
+$y'=\cot x(1-y)$. The constant $y=1$ is a solution.
+For $y\ne1$,
 \[
-  \int_0^x y(t)y'(t)\,dt=\int_0^x t\,dt.
+ -\ln|1-y|=\ln|\sin x|+C,\qquad y=1-\frac A{\sin x}.
 \]
-Recognizing the derivative of $y(t)^2/2$, we obtain
-\[
-  \left[\frac{y(t)^2}{2}\right]_0^x
-  =\left[\frac{t^2}{2}\right]_0^x.
-\]
-Evaluating the endpoints gives
-\[
-  \frac{y(x)^2-4}{2}=\frac{x^2}{2}.
-\]
-The initial condition selects the positive branch:
-\[
-  \boxed{y(x)=\sqrt{x^2+4}.}
-\]
-This solution is valid for all real $x$.
-\end{eg}
-
-\paragraph{Alternative method: differential notation.}
-The conventional shorthand $q(y)\,dy=p(x)\,dx$ anticipates
-the substitution $u=y(t)$, $du=y'(t)\,dt$. Unlike the direct
-method, it changes both the integration variable and its limits:
-\[
-  \boxed{\int_{x_0}^{x}q(y(t))y'(t)\,dt
-  =\int_{y_0}^{y(x)}q(u)\,du.}
-\]
-Thus one may write directly
-\[
-  \int_{y_0}^{y(x)}q(u)\,du=\int_{x_0}^{x}p(t)\,dt.
-\]
-The initial condition enters when setting the limits rather
-than when evaluating the antiderivative.
-
-\noindent For the preceding example, $y\,dy=x\,dx$ gives
-\[
-  \int_2^{y(x)}u\,du=\int_0^x t\,dt
-  \quad\Longrightarrow\quad
-  \left[\frac{u^2}{2}\right]_2^{y(x)}
-  =\left[\frac{t^2}{2}\right]_0^x,
-\]
-recovering the same equation for $y(x)$.
+Allowing $A=0$ recovers the constant solution.
+Work where $\sin x$ and $\cos x$ are nonzero.
+\end{tcolorbox}
 
 \subsection{Exact equations}
+The equation $P+Qy'=0$ is exact if a potential $F$ exists
+with $F_x=P$, $F_y=Q$. Then $dF=P\,dx+Q\,dy$ and
+the chain rule gives $dF(x,y(x))/dx=0$. The implicit
+solution is $F(x,y)=C$, with $C=F(x_0,y_0)$ for an IVP.
 
-Rather than separating the variables, we seek to recognize the entire
-left-hand side of the ODE as a total derivative.
+If $P,Q$ have continuous first partial derivatives on an
+open simply connected domain, exactness is equivalent to
+$P_y=Q_x$. Necessity follows from equality of mixed partials.
+On a domain with holes the condition need not be sufficient.
+Construct $F=\int P\,dx+h(y)$, then impose $F_y=Q$ to
+determine $h$. The integration term is a function of the
+other variable. Alternatively integrate $Q$ first.
 
-\begin{defi}[Exact equation]
-A first-order ODE
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Example: exact equation}\par\smallskip
+For $6y(y-x)y'+2x-3y^2=0$, we have
+$P=2x-3y^2$, $Q=6y^2-6xy$ and $P_y=Q_x=-6y$.
+Thus
 \[
-  P(x,y)+Q(x,y)y'=0
+ F=x^2-3xy^2+h(y),\qquad
+ F_y=-6xy+h'(y)=6y^2-6xy.
 \]
-is exact if there exists a function $f(x,y)$ such that
-\[
-  \boxed{\frac{\partial f}{\partial x}=P,\qquad \frac{\partial f}{\partial y}=Q.}
-\]
-Equivalently, using the total differential
-$df=\frac{\partial f}{\partial x}\,dx+\frac{\partial f}{\partial y}\,dy$ derived in
-the Calculus notes, Partial Differentiation
-(continuous partial derivatives and increments),
-\[
-  df=P\,dx+Q\,dy.
-\]
-\end{defi}
-
-\begin{prop}[Implicit solution of an exact equation]
-If the equation is exact, its general implicit solution is
-\[
-  \boxed{f(x,y(x))=C.}
-\]
-\end{prop}
-\begin{proof}
-Let $y=y(x)$ be a solution and define $h(x)=f(x,y(x))$.
-By the multivariate chain rule,
-\[
-  \begin{aligned}
-    h'(x)
-    &=\frac{\partial f}{\partial x}(x,y(x))+\frac{\partial f}{\partial y}(x,y(x))y'(x)\\
-    &=P(x,y(x))+Q(x,y(x))y'(x)
-      &&\text{(exactness)}\\
-    &=0 &&\text{(original ODE).}
-  \end{aligned}
-\]
-Thus $h$ is constant on the solution interval.
-Conversely, differentiating $f(x,y(x))=C$ recovers the original ODE.
-\end{proof}
-
-\paragraph{Initial-value problem.}
-For $y(x_0)=y_0$, we have $C=f(x_0,y_0)$, so
-\[
-  \boxed{f(x,y(x))=f(x_0,y_0).}
-\]
-Recover the appropriate branch of $y(x)$ where possible.
-The remaining task is to determine whether a potential $f$ exists
-and how to construct it from $P$ and $Q$.
-
-\begin{thm}[Criterion for exactness]
-Let $P,Q$ have continuous first partial derivatives on an open,
-simply connected domain $R$. Then
-\[
-  \boxed{\text{Exactness}\iff
-    \frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}.}
-\]
-\end{thm}
-Necessity follows from equality of mixed partial derivatives:
-\[
-  \frac{\partial P}{\partial y}
-  =\frac{\partial^2 f}{\partial y\partial x}
-  =\frac{\partial^2 f}{\partial x\partial y}
-  =\frac{\partial Q}{\partial x}.
-\]
-
-\begin{remark}[Domain condition]
-  A domain is simply connected if it is path connected and every
-  closed curve in it can be continuously contracted to a point within
-  the domain. Intuitively, it has no holes. The test applies directly
-  on $\mathbb R^2$, disks and rectangles when the regularity
-  assumptions hold. On a domain with holes, equality of mixed partials
-  remains necessary but need not be sufficient for a global potential.
-\end{remark}
-
-\begin{tcolorbox}[
-  enhanced, frame hidden, interior hidden,
-  borderline={0.35pt}{0pt}{black},
-  sharp corners, left=9pt, right=9pt, top=8pt, bottom=8pt,
-  before skip=12pt, after skip=12pt, breakable
-]
-  \setlength{\parindent}{0pt}
-  \textbf{Computational procedure}\par\smallskip
-  Given $P(x,y)+Q(x,y)y'=0$:
-  \begin{enumerate}[label=\arabic*.,leftmargin=*,labelsep=0.6em,itemsep=5pt,topsep=5pt,parsep=0pt]
-    \item \textbf{Test exactness.} Compare
-      $\partial P/\partial y$ and $\partial Q/\partial x$,
-      taking the domain into account.
-    \item \textbf{Integrate $P$ with respect to $x$.}
-      Choose an antiderivative $A(x,y)$ of $P$ in $x$ and write
-      \[
-        f(x,y)=A(x,y)+g(y),\qquad
-        A(x,y)=\int P(x,y)\,dx.
-      \]
-      The integration term is a function of $y$ rather than a scalar.
-    \item \textbf{Determine $g$.} Impose
-      $\partial f/\partial y=Q$:
-      \[
-        g'(y)=Q(x,y)-\frac{\partial A}{\partial y}.
-      \]
-      The exactness criterion makes the $x$-derivative of the
-      right-hand side zero. In the usual rectangular-domain
-      calculation it therefore depends only on $y$. Integrate
-      in $y$ to recover $g$.
-    \item \textbf{Recover the solution.} Set $f(x,y)=C$;
-      for an initial condition $y(x_0)=y_0$, set
-      $C=f(x_0,y_0)$. Solve for the appropriate branch where possible.
-  \end{enumerate}
-  One may equally start by integrating $Q$ with respect to $y$,
-  then determine the remaining function of $x$.
+Hence $h'(y)=6y^2$ and $x^2-3xy^2+2y^3=C$.
+The scalar integration constant is absorbed into $C$.
 \end{tcolorbox}
-
-\begin{eg}[Exact equation]
-Solve
-\[
-  6y(y-x)y'+2x-3y^2=0.
-\]
-Here $P=2x-3y^2$ and $Q=6y^2-6xy$. Since
-\[
-  \frac{\partial P}{\partial y}
-  =-6y=\frac{\partial Q}{\partial x},
-\]
-the equation is exact on $\mathbb R^2$.
-
-Integrating $P$ with respect to $x$ gives
-\[
-  f(x,y)=x^2-3xy^2+g(y).
-\]
-Imposing the second condition,
-\[
-  \frac{\partial f}{\partial y}
-  =-6xy+g'(y)=6y^2-6xy,
-\]
-yields $g'(y)=6y^2$, hence
-\[
-  g(y)=2y^3+c.
-\]
-Setting $f(x,y)=C$, we obtain
-\[
-  x^2-3xy^2+2y^3+c=C.
-\]
-Since $C-c$ is itself an arbitrary constant, rename it $K$:
-\[
-  \boxed{x^2-3xy^2+2y^3=K.}
-\]
-In practice, the scalar integration constant $c$ may be omitted
-when computing $g$, since it is absorbed into the final arbitrary
-constant. The unknown function $g(y)$ itself must not be omitted.
-\end{eg}
 
 \subsection{Solution curves}
+A solution curve is the graph of a solution of $y'=f(t,y)$.
+Choose representative initial points wherever local existence
+holds. The aim is to sketch trajectories without solving the ODE.
 
-For a first-order ODE $y'=f(t,y)$, each solution $y=y(t)$ defines
-a \emph{solution curve} (or trajectory) in the $(t,y)$-plane.
-We seek to understand the shape and limiting behaviour of these
-curves without necessarily solving the equation.
-General principles are followed by worked examples and boxed
-exam-style arguments. The boxed examples are independent extracts,
-not a single model solution or a compulsory sequence of steps.
-
-\begin{tcolorbox}[
-  enhanced, frame hidden, interior hidden,
-  borderline={0.35pt}{0pt}{black},
-  sharp corners, left=9pt, right=9pt, top=8pt, bottom=8pt,
-  before skip=12pt, after skip=12pt
-]
-\textbf{Qualitative analysis: questions to explore}
-\begin{itemize}
-  \setlength{\itemsep}{2pt}
-  \setlength{\parskip}{0pt}
-  \item \textbf{Slope field and isoclines.} What are the slopes
-    on the axes and on representative level sets?
-    How does the prescribed slope vary with each coordinate?
-  \item \textbf{Equilibria and monotonicity.} Are there constant
-    solutions? Where is $y'$ positive, negative or zero?
-    Is monotonicity strict?
-  \item \textbf{Stationary points and local shape.} What does
-    $y''$ tell us? How many turning points can occur?
-  \item \textbf{Uniqueness and crossing.} Can solutions intersect?
-    Which curves are barriers, and in which direction can
-    other reference curves be crossed?
-  \item \textbf{Global existence.} Can solutions be continued
-    indefinitely, or must they blow up at a finite endpoint?
-  \item \textbf{Limiting behaviour.} Can a derivative bound
-    establish growth or force a crossing? Are solutions
-    bounded and monotone? What are their limiting values
-    and slopes?
-  \item \textbf{Symmetry.} Can conclusions in one region be
-    transferred to another by transforming solutions?
-  \item \textbf{Sketch.} Combine the geometric and analytic
-    information into representative solution curves.
-  \item \textbf{Analytical check (optional).} Compare with
-    an explicit solution if one is available.
-\end{itemize}
-\end{tcolorbox}
+\paragraph{Talking points.}
+Slopes and isoclines; equilibria and signs; local shape;
+uniqueness and crossing; existence and limits; symmetry;
+representative sketch. Not every problem needs every step.
 
 \subsubsection{Slope fields and isoclines}
+The slope field assigns slope $f(t,y)$ to each point.
+An isocline is a level set $f(t,y)=D$ of constant prescribed
+slope; it need not be a solution. Inspect the axes, zero
+isoclines and sign regions. The partial derivatives $f_t,f_y$
+describe variation of slope with the other coordinate fixed.
 
-\begin{defi}[Slope field]
-The slope field of $y'=f(t,y)$ assigns a slope to each point
-$(t,y)$ in the domain:
-\[
-  \boxed{(t,y)\longmapsto f(t,y).}
-\]
-It is visualized by short line segments with these slopes.
-\end{defi}
-
-\begin{eg}[Slope field of $y'=t(1-y^2)$]
-Representative slopes are
-\[
-  \begin{array}{c|rrrrr}
-    (t,y) & (1,0)&(2,0)&(1,1)&(1,2)&(0,2)\\ \hline
-    f(t,y)&1&2&0&-3&0
-  \end{array}
-\]
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Lecture example: slope field and isoclines}\par\smallskip
+For $y'=t(1-y^2)$, the slope on $y=0$ is $t$.
+It vanishes on $t=0$ and $y=\pm1$. For $t>0$ the slope
+is positive if $|y|<1$, negative if $|y|>1$.
+The signs reverse for $t<0$. The isoclines satisfy
+$y^2=1-D/t$ for $t\ne0$.
 \begin{center}
-  \begin{tikzpicture}[x=1.2cm,y=1.2cm]
+\begin{tikzpicture}[x=1.2cm,y=1.2cm]
     \draw[->] (-2.8,0)--(2.9,0) node[right] {$t$};
     \draw[->] (0,-2.05)--(0,2.05) node[above] {$y$};
     \foreach \v in {-1,1}{
@@ -461,32 +124,9 @@ Representative slopes are
       }
     }
   \end{tikzpicture}
-
-  {\small Slope field of $y'=t(1-y^2)$.}
 \end{center}
-
-\end{eg}
-
-\begin{defi}[Isocline]
-An isocline connects points with the same prescribed slope $D$,
-i.e. it is a curve in the level set
-\[
-  \boxed{f(t,y)=D.}
-\]
-\end{defi}
-
-\begin{eg}[Isoclines of $y'=t(1-y^2)$]
-The isoclines satisfy
-\[
-  t(1-y^2)=D
-  \quad\Longleftrightarrow\quad
-  y^2=1-\frac{D}{t}\qquad(t\ne0).
-\]
-For $D=1$, the isocline is given by $y=\pm\sqrt{1-1/t}$
-where defined.
-
 \begin{center}
-  \begin{tikzpicture}[x=1.25cm,y=1.25cm]
+\begin{tikzpicture}[x=1.25cm,y=1.25cm]
     \draw[->] (-2.8,0)--(2.9,0) node[right] {$t$};
     \draw[->] (0,-2.05)--(0,2.05) node[above] {$y$};
     \draw[dashed,black!55] (-2.6,1)--(2.6,1);
@@ -504,334 +144,149 @@ where defined.
     }
     \node[above right] at (1.7,0.64) {$D=1$};
   \end{tikzpicture}
-
-  {\small The isocline $D=1$ with representative solution-slope
-  segments. The dashed lines are $y=\pm1$.}
 \end{center}
-
-\end{eg}
-
-\begin{remark}[Isoclines and solution curves]
-A solution curve has actual slope $y'(t)=f(t,y(t))$;
-an isocline connects points with equal prescribed slope,
-which need not equal the slope of the isocline itself.
-
-For $D=0$,
-\[
-  t(1-y^2)=0
-  \quad\Longleftrightarrow\quad
-  t=0\ \text{or}\ y=\pm1.
-\]
-The horizontal lines $y=\pm1$ are constant solutions.
-The vertical line $t=0$ is not a solution curve; it indicates
-that all solutions defined at $t=0$ have horizontal tangents there.
-
-\end{remark}
-
-\begin{remark}[Variation of prescribed slope]
-For $f(t,y)$, evaluate the slopes on the coordinate axes and
-use $f_t$ and $f_y$ (holding the other coordinate fixed) to
-understand how the slope field changes. For example,
-$f(x,y)=x^2+y^2$ has circular isoclines of radius $\sqrt D$
-for $D>0$, and prescribed slopes increase with distance from
-the origin, not necessarily with either signed coordinate.
-
-\end{remark}
-
-\begin{tcolorbox}[
-  enhanced, frame hidden, interior hidden,
-  borderline={0.35pt}{0pt}{black},
-  sharp corners, left=9pt, right=9pt, top=8pt, bottom=8pt,
-  before skip=10pt, after skip=12pt, breakable
-]
-\textbf{Exam-style answer: slopes and isoclines.}\par\smallskip
-For $y'=1-xy$, the slope on either coordinate axis is $1$.
-The isocline of slope $D$ is $xy=1-D$; in particular, the
-zero isocline is $y=1/x$ for $x\ne0$.
-Since $f_x=-y$ and $f_y=-x$, the prescribed slope decreases
-as $x$ increases for fixed $y>0$, and as $y$ increases for
-fixed $x>0$; the corresponding inequalities reverse for
-negative fixed coordinates.
 \end{tcolorbox}
 
-\subsubsection{Constant solutions and monotonicity}
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Exam-style wording: circular isoclines}\par\smallskip
+For $y'=x^2+y^2$, the isoclines $x^2+y^2=D$ are
+concentric circles of radius $\sqrt D$ for $D>0$.
+For $D=0$ there is only the origin; for $D<0$ the set
+is empty. The prescribed slope increases with distance
+from the origin.
+\end{tcolorbox}
 
-\begin{eg}[Constant solutions and monotonicity for $y'=t(1-y^2)$]
-Consider
-\[
-  \boxed{y'=t(1-y^2).}
-\]
-Although separable, this equation can be investigated directly.
+\subsubsection{Equilibria and monotonicity}
+An equilibrium is a constant solution $y\equiv C$, requiring
+$f(t,C)=0$ for every $t$. For autonomous equations $y'=f(y)$,
+this reduces to $f(C)=0$.
+The sign of $y'$ determines monotonicity. If $y'\ge0$,
+the solution is non-decreasing. If the continuous derivative
+is positive somewhere on every nontrivial interval, then
+$\int_a^b y'(t)\,dt>0$ for $a<b$, giving strict increase.
+An isolated horizontal tangent does not prevent strict increase.
 
-\textbf{Constant solutions and horizontal tangents.}
-The derivative vanishes when $t=0$ or $y=\pm1$.
-The functions $y(t)\equiv\pm1$ are constant solutions, whereas
-$t=0$ merely gives a horizontal tangent for every solution
-defined there.
-
-\textbf{Signs of the derivative.}
-For $t>0$,
-\[
-  \begin{array}{c|ccc}
-    y & y<-1 & -1<y<1 & y>1\\ \hline
-    y' & - & + & -\\
-    \text{behaviour} & \text{decreasing} & \text{increasing}
-                     & \text{decreasing}
-  \end{array}
-\]
-For $t<0$, the signs are reversed.
-
-\end{eg}
-
-\begin{remark}[Strict monotonicity]
-The condition $y'\ge0$ gives non-decreasing solutions.
-Strict increase follows if $y'$ is continuous and nonnegative
-but not identically zero on any nontrivial subinterval:
-for $a<b$, the fundamental theorem of calculus gives
-$y(b)-y(a)=\int_a^b y'(t)\,dt>0$.
-For example, for $y'=t^2+y^2$, the derivative can vanish
-only at the origin, so every solution is strictly increasing.
-A stationary point need not be a turning point.
-
-\end{remark}
-
-\begin{tcolorbox}[
-  enhanced, frame hidden, interior hidden,
-  borderline={0.35pt}{0pt}{black},
-  sharp corners, left=9pt, right=9pt, top=8pt, bottom=8pt,
-  before skip=10pt, after skip=12pt, breakable
-]
-\textbf{Exam-style answer: equilibria and monotonicity.}\par\smallskip
-For the autonomous equation $y'=(1-y)(2-y)$, the equilibria
-are $y\equiv1$ and $y\equiv2$. The sign of the derivative is
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Exam-style wording: equilibria and signs}\par\smallskip
+For $y'=(1-y)(2-y)$, the equilibria are $1,2$.
 \[
  \begin{array}{c|ccc}
  y&y<1&1<y<2&y>2\\ \hline
  y'&+&-&+
  \end{array}
 \]
-Thus nonconstant solutions increase below $1$ and above $2$,
-and decrease between $1$ and $2$. The phase line indicates
-motion towards $1$ and away from $2$ in forward time.
+Solutions increase in the outer regions and decrease between
+the equilibria. Nearby solutions move towards $1$ and away
+from $2$ in forward time.
 \end{tcolorbox}
 
-\subsubsection{Stationary points and local shape}
-
-Variation of the prescribed slope in the plane must be distinguished
-from variation along a solution.
-
-\begin{prop}[Second derivative along a solution]
-If $y'=f(t,y)$ and $f$ is continuously differentiable, the chain rule gives
+\subsubsection{Stationary points and concavity}
+Differentiate along a solution:
 \[
- \boxed{y''=f_t(t,y)+f_y(t,y)y'.}
+ y''=f_t+f_y y'.
 \]
-At a stationary point, $y'=0$, so $y''=f_t(t,y)$.
-The sign of $y''$ classifies a nondegenerate stationary point
-as a strict local minimum ($y''>0$) or maximum ($y''<0$).
-If $y''=0$, the test is inconclusive; examine the sign of $y'$
-on either side or use higher derivatives.
-\end{prop}
+At $y'=0$, the sign of $y''=f_t$ classifies a nondegenerate
+stationary point. If $y''=0$, inspect nearby signs or higher
+derivatives. For autonomous equations $y''=f'(y)f(y)$.
+The sign of $y''$ determines concavity.
 
-\begin{eg}[Classifying and counting stationary points]
-For $y'=1-xy$, stationary points lie on $y=1/x$, and
-\[
- y''=-y-xy'=-1/x\quad\text{when }y'=0.
-\]
-Every stationary point on $x>0$ is a strict maximum; every
-stationary point on $x<0$ is a strict minimum.
-There can be at most one on each half-line: two strict maxima
-would force an interior minimum between them, by minimizing
-on the closed interval between the maxima. The analogous
-argument applies to two minima.
-This proves an upper bound on the number of stationary points,
-not their existence.
-\end{eg}
-
-\begin{eg}[Local Taylor expansion at a degenerate stationary point]
-For $y'=x^2+y^2$ with $y(0)=0$,
-\[
- y'(0)=0,\qquad y''(0)=0,\qquad y'''(0)=2,
-\]
-since $y''=2x+2yy'$ and $y'''=2+2(y')^2+2yy''$.
-Hence $y(x)=x^3/3+o(x^3)$ near zero.
-The sign of $y''$ near zero follows from
-$y''(x)=2x+o(x)$, giving a stationary inflection point.
-\end{eg}
-
-\begin{tcolorbox}[
-  enhanced, frame hidden, interior hidden,
-  borderline={0.35pt}{0pt}{black},
-  sharp corners, left=9pt, right=9pt, top=8pt, bottom=8pt,
-  before skip=10pt, after skip=12pt, breakable
-]
-\textbf{Exam-style answer: counting stationary points.}\par\smallskip
-For $y'=1-xy$, any stationary point satisfies $y=1/x$.
-Differentiating gives $y''=-y-xy'$, hence $y''=-1/x$ at
-such a point. All stationary points on $x>0$ are strict
-maxima, and all on $x<0$ are strict minima. Two strict
-maxima would force an interior minimum between them,
-a contradiction; similarly for minima. Thus there is at
-most one stationary point on each half-line.
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Exam-style wording: classify and count stationary points}\par\smallskip
+For $y'=1-xy$, stationary points satisfy $y=1/x$.
+Since $y''=-y-xy'$, at such points $y''=-1/x$.
+All stationary points on $x>0$ are strict maxima and all
+on $x<0$ strict minima. Two strict maxima would force
+an interior minimum between them, a contradiction;
+similarly for minima. Thus there is at most one stationary
+point on each half-line. Existence requires a separate argument.
 \end{tcolorbox}
 
-\subsubsection{Existence, uniqueness and non-intersection}
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Examples: concavity and stationary inflection}\par\smallskip
+For $y'=(1-y)(2-y)$, $y''=(2y-3)(y-2)(y-1)$.
+Curves are convex for $1<y<3/2$ or $y>2$, concave for
+$y<1$ or $3/2<y<2$. A crossing of $y=3/2$ is an inflection.
 
-Consider a solution starting between $y=-1$ and $y=1$.
-  Although its derivative is positive for $t>0$, can it reach
-  or cross $y=1$ at a finite time? Knowing the slope at each
-  point is not sufficient to answer this question.
+For $y'=x^2+y^2$, the solution through the origin has
+$y'(0)=y''(0)=0$, $y'''(0)=2$. Hence $y=x^3/3+o(x^3)$
+and $y''=2x+o(x)$: a stationary inflection, not a turn.
+\end{tcolorbox}
 
-\begin{thm}[Local existence and uniqueness]
-Consider the scalar first-order initial-value problem
+\subsubsection{Uniqueness and crossing}
+If $f,f_y$ are continuous near $(t_0,y_0)$, the IVP has
+a unique local solution. Where uniqueness holds, distinct
+maximal solution curves cannot intersect and preserve their
+vertical ordering. Equilibria are barriers in both directions.
+
+For a reference graph $y=h(t)$, at an intersection,
 \[
-  y'=f(t,y),\qquad y(t_0)=y_0.
+ (y-h)'=f(t,h(t))-h'(t).
 \]
-Suppose that on an open neighbourhood of $(t_0,y_0)$:
-\begin{enumerate}
-  \item $f(t,y)$ is continuous in both variables;
-  \item $\displaystyle\frac{\partial f}{\partial y}(t,y)$
-    exists and is continuous in both variables.
-\end{enumerate}
-Then there exists a unique local solution on some interval
-containing $t_0$.
-\end{thm}
+Positive means crossing from below to above, negative the
+reverse; zero is inconclusive. A zero isocline need not
+be a barrier.
 
-\begin{cor}[Non-intersection and preservation of order]
-Where the local uniqueness hypotheses hold, two solutions that meet
-coincide on their common interval of definition. Distinct solutions
-on a common interval preserve their vertical order.
-\end{cor}
-\begin{proof}
-If two solutions meet at $(T,Y)$, both satisfy the IVP
-$y(T)=Y$. Local uniqueness, continued along their common interval,
-forces them to coincide. If the vertical order of two distinct
-solutions reversed, continuity would force an intersection.
-\end{proof}
-\begin{remark}
-The initial time need not be zero; uniqueness applies backwards
-as well as forwards. Preservation of order is useful when placing
-several representative trajectories in a sketch.
-\end{remark}
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Exam-style wording: equilibrium barriers}\par\smallskip
+For $y'=(1-y)(2-y)$, both $f$ and $f_y=2y-3$ are
+continuous everywhere. By uniqueness, nonconstant solutions
+cannot intersect $y=1$ or $y=2$. Thus $y<1$, $1<y<2$,
+$y>2$ are invariant throughout the interval of existence.
+\end{tcolorbox}
 
-\begin{eg}[Equilibria as barriers for $y'=t(1-y^2)$]
-Both $f(t,y)=t(1-y^2)$ and
-$\frac{\partial f}{\partial y}=-2ty$ are continuous everywhere.
-Suppose a solution with $y(0)=\frac12$ reaches $y=1$ at time $T$.
-It then shares the initial condition $y(T)=1$ with the constant
-solution $y(t)\equiv1$. Uniqueness forces them to coincide,
-contradicting their different values at $t=0$.
-The same argument applies to $y=-1$.
-Thus the constant solutions act as barriers separating the
-three regions.
-
-  \begin{center}
-    \begin{tikzpicture}[x=1.25cm,y=1.25cm]
-      \draw[->] (-0.15,0)--(3.6,0) node[right] {$t$};
-      \draw[->] (0,-1.85)--(0,1.85) node[above] {$y$};
-      \draw[dashed] (0,1) node[left] {$1$}--(3.4,1);
-      \draw[dashed] (0,-1) node[left] {$-1$}--(3.4,-1);
-      \foreach \a in {-0.8,-0.3,0,0.5,0.8,1.5}{
-        \draw[semithick,domain=0:3.4,samples=100,smooth]
-          plot (\x,{((1+\a)-(1-\a)*exp(-\x*\x))/((1+\a)+(1-\a)*exp(-\x*\x))});
-      }
-      \draw[semithick,domain=0:0.40,samples=60,smooth]
-        plot (\x,{(-0.5-2.5*exp(-\x*\x))/(-0.5+2.5*exp(-\x*\x))});
-      \node[left] at (0,0.5) {$\frac12$};
-    \end{tikzpicture}
-
-    {\small Representative trajectories and the constant solutions
-    (dashed).}
-  \end{center}
-
-\end{eg}
-
-\begin{remark}[Crossing reference curves]
-To determine how a solution crosses a reference graph $y=h(t)$,
-set $w(t)=y(t)-h(t)$. At a point of intersection,
-\[
- w'=f(t,h(t))-h'(t).
-\]
-If this is positive, the solution crosses from below to above
-as $t$ increases; if negative, the crossing is reversed.
-If zero, further analysis is needed. In particular, a zero
-isocline is not necessarily a barrier.
-For $y'=1-xy$, $h(x)=1/x$ gives $w'=1/x^2>0$
-at every intersection: crossings of the zero isocline are
-from below to above.
-
-\end{remark}
-
-\begin{tcolorbox}[
-  enhanced, frame hidden, interior hidden,
-  borderline={0.35pt}{0pt}{black},
-  sharp corners, left=9pt, right=9pt, top=8pt, bottom=8pt,
-  before skip=10pt, after skip=12pt, breakable
-]
-\textbf{Exam-style answer: uniqueness and crossing.}\par\smallskip
-For $y'=(1-y)(2-y)$, both $f=(1-y)(2-y)$ and $f_y=2y-3$
-are continuous everywhere. By local uniqueness, distinct
-maximal solution curves cannot intersect. In particular,
-the equilibrium lines $y=1$ and $y=2$ cannot be crossed
-by a nonconstant solution, so the three regions $y<1$,
-$1<y<2$ and $y>2$ are invariant throughout the interval of
-existence.
-
-For a reference curve that is not a solution, a separate
-crossing argument is needed. For $y'=1-xy$, at an intersection
-with $h(x)=1/x$,
-\[
- (y-h)'=0+1/x^2>0.
-\]
-Every crossing is therefore from below to above.
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Example: crossing a reference curve}\par\smallskip
+For $y'=1-xy$, take $h(x)=1/x$. At an intersection,
+$(y-h)'=0+1/x^2>0$, so crossings are always from below
+to above as $x$ increases.
 \end{tcolorbox}
 
 \subsubsection{Global existence and finite-time blow-up}
+Local existence does not imply global existence.
+Linear first-order equations with continuous coefficients
+have solutions throughout the coefficient interval.
 
-For sketching solution curves, distinguish a curve that extends
-indefinitely in the horizontal direction from one that becomes
-unbounded at a finite value of the independent variable.
-The latter behaviour is called \emph{finite-time blow-up}.
-Local existence does not by itself guarantee global existence.
+\emph{Supplementary fact:} if $f,f_y$ are continuous throughout
+$\mathbb R^2$, a solution bounded up to a finite endpoint can
+be continued past it. In particular, bounded maximal solutions
+are global. Otherwise a curve may become unbounded at a finite
+endpoint (finite-time blow-up).
 
-\paragraph{Useful fact (supplementary).}
-For $y'=f(t,y)$, suppose $f$ and $f_y$ are continuous
-throughout $\mathbb R^2$. A solution can be continued past
-any finite time up to which it remains bounded.
-In particular, a solution confined between two constant
-solution curves exists for all $t\in\mathbb R$.
-A solution that cannot be continued past a finite endpoint
-must become unbounded near that endpoint.
+If $y'\ge g(y)>0$, the reverse chain rule gives
+\[
+ x-a\le\int_{y(a)}^{y(x)}\frac{du}{g(u)}.
+\]
+A finite integral up to infinity bounds the remaining interval,
+provided the inequality continues to hold.
 
-This is the continuation criterion, stated here without proof
-as a useful justification for qualitative sketches; the
-formal theory is beyond the treatment in Naylor's
-\emph{Solution Curves and Isoclines} (pp.~37--41) and
-Zixuan Zhang's notes (\S5.3--5.4).
-The interval over which a solution can be extended no further
-is called its maximal interval of existence.
-
-\begin{eg}[Bounded trajectories between equilibria]
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Examples: global existence and blow-up}\par\smallskip
 For $y'=(1-y)(2-y)$, a solution starting in $1<y<2$
-cannot cross either equilibrium line by uniqueness.
-It remains bounded in both directions, so it exists
-for all $x\in\mathbb R$.
-\end{eg}
+remains bounded by uniqueness, hence exists for all $x$.
 
-\begin{eg}[Finite-time blow-up despite smooth coefficients]
-Consider
-\[
- y'=y^2,\qquad y(0)=1.
-\]
-Separation of variables gives
-\[
- -\frac1y=t-1,\qquad y(t)=\frac1{1-t}.
-\]
-The maximal interval containing the initial time is
-$(-\infty,1)$. As $t\to1^-$, $y(t)\to+\infty$, so the
-solution cannot be extended through $t=1$, even though
-$f(t,y)=y^2$ and $\partial f/\partial y=2y$ are smooth
-everywhere.
-
+For $y'=y^2$, $y(0)=1$, separation gives $y=1/(1-x)$
+on $(-\infty,1)$, with $y\to+\infty$ as $x\to1^-$.
 \begin{center}
 \begin{tikzpicture}[x=1.3cm,y=0.8cm]
  \draw[->] (-3,0)--(2,0) node[right] {$t$};
@@ -843,260 +298,91 @@ everywhere.
  \node[right] at (1,4.5) {\small vertical asymptote};
 \end{tikzpicture}
 \end{center}
-\end{eg}
+\end{tcolorbox}
 
-\begin{eg}[Proving finite-time blow-up without solving the ODE]
-Consider $y'=x^2+y^2$ (Sheet 2, Q8(ii)). Suppose that a solution
-exists for all sufficiently large $x$. We have
-\[
- y'\ge x^2>1\qquad(x>1).
-\]
-For any $X>1$ in the interval of existence, integration gives
-$y(x)\ge y(X)+(x-X)$. Thus there is some $a$ with $y(a)>0$.
-Since $y'\ge0$, the solution remains positive for $x\ge a$.
-
-Now use the other lower bound $y'\ge y^2$. Dividing by $y^2$
-and applying the reverse chain rule gives
-\[
- \frac{d}{dx}\left(-\frac1y\right)
- =\frac{y'}{y^2}\ge1.
-\]
-Integrating from $a$ to $x$ and rearranging,
-\[
- \boxed{0<\frac1{y(x)}
- \le\frac1{y(a)}-(x-a).}
-\]
-The right-hand side reaches zero at $x=a+1/y(a)$, contradicting
-positivity of the left-hand side. Hence the assumed existence
-for arbitrarily large $x$ is impossible.
-
-The maximal right endpoint $\beta$ is therefore finite.
-The continuation criterion rules out boundedness near $\beta$;
-since $y$ is increasing, we obtain
-\[
- \lim_{x\to\beta^-}y(x)=+\infty.
-\]
-More generally, whenever $y(a)>0$ in this example, the same
-reciprocal estimate gives $\beta\le a+1/y(a)$.
-\end{eg}
-
-\begin{remark}[Transforming a differential inequality]
-If $y'\ge g(y)>0$ on a positive-growth region, introduce a
-primitive $F$ with $F'=1/g$. The reverse chain rule yields
-\[
- \frac{d}{dx}F(y(x))=\frac{y'}{g(y)}\ge1.
-\]
-If $\int_{y(a)}^\infty ds/g(s)<\infty$, integration bounds
-the remaining interval of existence by this finite integral,
-provided the solution stays in the region where the inequality
-holds. In particular, a superlinear lower bound such as
-$g(y)=y^2$ for $y>0$ can force finite-time blow-up.
-Use the continuation criterion to identify what happens at
-the finite endpoint.
-\end{remark}
-
-\begin{remark}[Global existence for linear equations]
-For a first-order linear equation $y'+p(t)y=q(t)$, continuous
-coefficients on an interval guarantee existence throughout that
-interval by the integrating-factor formula. Thus $y'=1-xy$,
-for example, has global solutions on $\mathbb R$.
-
-When investigating limiting behaviour, first establish whether
-the relevant endpoint of the maximal interval is finite or
-infinite. Do not assume global existence from smoothness alone.
-\end{remark}
-
-\begin{tcolorbox}[
-  enhanced, frame hidden, interior hidden,
-  borderline={0.35pt}{0pt}{black},
-  sharp corners, left=9pt, right=9pt, top=8pt, bottom=8pt,
-  before skip=10pt, after skip=12pt, breakable
-]
-\textbf{Exam-style answer: finite-time blow-up.}\par\smallskip
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Exam-style wording: prove finite-time blow-up}\par\smallskip
 For $y'=x^2+y^2$, suppose the solution exists for all
 sufficiently large $x$. Since $y'\ge x^2>1$ for $x>1$,
-integration implies $y(a)>0$ at some $a$. As $y'\ge0$,
-$y$ remains positive thereafter. Also $y'\ge y^2$, so
+integration gives $y(a)>0$ for some $a$; monotonicity
+keeps $y$ positive thereafter. Also $y'\ge y^2$, so
 \[
- \left(-\frac1y\right)'\ge1
- \quad\Longrightarrow\quad
+ \left(-\frac1y\right)'\ge1,\qquad
  0<\frac1{y(x)}\le\frac1{y(a)}-(x-a).
 \]
-This is impossible at $x=a+1/y(a)$. Thus the maximal
-right endpoint $\beta$ is finite; the continuation
-criterion and monotonicity imply $y(x)\to+\infty$ as
-$x\to\beta^-$.
+This is impossible at $x=a+1/y(a)$. The right endpoint
+is finite; boundedness would allow continuation, so
+monotonicity gives $y\to+\infty$ there.
 \end{tcolorbox}
 
 \subsubsection{Limiting behaviour}
+Establish the interval of existence first. Bounded monotone
+solutions have finite limits. A derivative bound $y'\ge c>0$
+implies $y(x)\ge y(a)+c(x-a)$; similarly for $y'\le-c$.
+Use these bounds to contradict an assumed finite limit or
+force a crossing. Monotonicity alone does not imply unboundedness.
 
-\begin{remark}[Derivative bounds]
-Monotonicity alone does not imply that a solution crosses a
-given level or becomes unbounded. A uniform lower bound
-$y'\ge c>0$ on $[a,\infty)$ gives
-$y(t)\ge y(a)+c(t-a)$, and a uniform upper bound
-$y'\le-c$ gives the reverse type of estimate.
-Use these bounds to rule out a proposed bounded trajectory
-or finite limit. First justify that the solution exists on
-the interval being considered.
-For example, if $y'=1-xy$, $x>0$ and $y\le0$, then $y'\ge1$;
-a globally defined solution cannot stay nonpositive forever.
+For a continuous autonomous $f$, a finite limit $L$ at
+infinite time satisfies $f(L)=0$: otherwise $y'\to f(L)\ne0$,
+contradicting convergence by integration. For non-autonomous
+equations inspect $f(t,y)$ directly. A finite limit of $y$
+alone does not imply $y'\to0$.
 
-\end{remark}
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Exam-style wording: crossing and convergence}\par\smallskip
+For $y'=1-xy$, global existence follows from linearity.
+A solution staying below $1/x$ for all large positive $x$
+is increasing. Once positive it cannot stay below $1/x\to0$;
+if it stays nonpositive, $y'\ge1$ gives a contradiction.
+It must reach the isocline and cross upwards.
 
-\begin{eg}[Forcing a crossing by comparison]
-Compare the solution with a moving reference curve, such as a
-zero isocline. If a solution remains below a decreasing
-reference curve while increasing, their limiting behaviour
-may contradict the assumed ordering.
-For example, a solution of $y'=1-xy$ that stays below $1/x$
-for $x\ge a>0$ is increasing. If $y(a)>0$, then
-\[
- 0<y(a)\le y(x)<1/x,
-\]
-which is impossible as $x\to\infty$.
-If it stays nonpositive instead, the preceding derivative bound
-gives a contradiction. Thus, assuming global existence, it
-must reach the zero isocline. Together with the stationary-point
-classification, this establishes the existence of a maximum.
-
-\end{eg}
-
-\begin{eg}[Approach to equilibrium]
-Return to $y'=t(1-y^2)$ with $y(0)=\frac12$.
-
-\textbf{Limit of the solution.}
-The monotonicity and non-intersection arguments give
-$\frac12\le y(t)<1$ and $y'(t)>0$ for $t>0$.
-Boundedness on every finite time interval, together with the
-continuation theorem for smooth ODEs, ensures existence for
-all $t\ge0$.
-
-Since $y$ is increasing and bounded, $L=\lim_{t\to\infty}y(t)$
-exists, with $\frac12\le L\le1$. Suppose $L<1$. Then
-\[
-  1-y(t)^2\longrightarrow 1-L^2>0,
-  \qquad y'(t)=t(1-y(t)^2)\longrightarrow+\infty.
-\]
-In particular, there exists $T$ such that $y'(t)>1$ for all
-$t\ge T$. Integrating gives $y(t)\ge y(T)+(t-T)$,
-contradicting boundedness. Hence
-\[
-  \boxed{\lim_{t\to\infty}y(t)=1.}
-\]
-Intuitively, if $y$ settled below $1$, the increasing factor $t$
-would drive continued growth; only approaching $1$ can suppress
-this growth through the factor $1-y^2$.
-
-\textbf{Limit of the derivative.}
-Although $y(t)\to1$, this alone does not imply $y'(t)\to0$, since
-\[
-y'(t)=\underbrace{t}_{\to\infty}
-       \underbrace{(1-y(t)^2)}_{\to0}.
-\]
-We need to estimate the rate at which $y(t)$ approaches $1$.
-
-Let $z(t)=1-y(t)>0$. Differentiating and using the original ODE,
-\[
-  \begin{aligned}
-    z'(t)&=-y'(t)\\
-         &=-t(1-y(t)^2)\\
-         &=-t(1+y(t))(1-y(t))\\
-         &=-t(1+y(t))z(t).
-  \end{aligned}
-\]
-
-Since $\frac12\le y(t)<1$, we have
-$\frac32\le 1+y(t)<2$. As $t\ge0$ and $z(t)>0$,
-\[
-  \boxed{z'(t)\le-\frac32tz(t).}
-\]
-This bounds the rate of decrease of the deviation.
-
-Divide by $z(t)>0$ and integrate with respect to the
-independent variable:
-\[
-  \int_0^t\frac{z'(s)}{z(s)}\,ds
-  \le-\frac32\int_0^t s\,ds.
-\]
-By the chain rule,
-\[
-  [\log z(s)]_0^t
-  =\log\frac{z(t)}{z(0)}
-  \le-\frac34t^2.
-\]
-Exponentiating and using $z(0)=1-y(0)=\frac12$,
-\[
-  \boxed{0<z(t)\le\frac12e^{-3t^2/4}.}
-\]
-Thus the deviation decays at least as rapidly as this
-exponential bound.
-
-Returning to the ODE and using $1+y(t)<2$,
-\[
-  \begin{aligned}
-    0\le y'(t)&=t(1+y(t))z(t)\\
-              &\le 2tz(t)\\
-              &\le te^{-3t^2/4}.
-  \end{aligned}
-\]
-Since exponential decay dominates polynomial growth,
-$te^{-3t^2/4}\to0$. By the squeeze theorem,
-\[
-  \boxed{\lim_{t\to\infty}y'(t)=0.}
-\]
-
-The solution approaches $1$ asymptotically but never attains it
-at a finite time. Introducing the deviation from equilibrium
-is a useful technique for studying the rate of convergence and
-motivates perturbation analysis.
-\end{eg}
-
-\begin{tcolorbox}[
-  enhanced, frame hidden, interior hidden,
-  borderline={0.35pt}{0pt}{black},
-  sharp corners, left=9pt, right=9pt, top=8pt, bottom=8pt,
-  before skip=10pt, after skip=12pt, breakable
-]
-\textbf{Exam-style answer: limiting behaviour.}\par\smallskip
-For $y'=1-xy$, consider a solution that is decreasing
-above $1/x$ for all sufficiently large positive $x$.
-It is bounded below by zero, so $y(x)\to L\ge0$.
-If $L>0$, then eventually $y>L/2$ and
-\[
- y'=1-xy<1-xL/2\le-1.
-\]
-Integrating contradicts boundedness below. Hence $L=0$.
-This proves the limit, not the stronger claim $y\sim1/x$.
-
-If the existence of a crossing is not yet known, establish
-it separately: a positive increasing solution cannot remain
-below $1/x\to0$, and a nonpositive solution cannot remain
-nonpositive indefinitely since then $y'\ge1$.
+Thereafter it decreases above $1/x$, so $y\to L\ge0$.
+If $L>0$, eventually $y>L/2$ and $y'\le1-xL/2\le-1$,
+contradicting boundedness below. Hence $L=0$.
+This does not establish $y\sim1/x$.
 \end{tcolorbox}
 
-\subsubsection{Symmetry and invariance}
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Lecture example: limit and limiting slope}\par\smallskip
+For $y'=t(1-y^2)$, $y(0)=1/2$, the solution increases
+and stays in $[1/2,1)$ for $t\ge0$. It exists globally
+forward and converges to $L\le1$. If $L<1$, then
+$y'=t(1-y^2)\to+\infty$, contradicting boundedness.
+Hence $L=1$.
 
-Before repeating a qualitative analysis in another region of the
-plane, check whether a transformation maps solutions of the ODE
-to solutions of the same ODE. Starting with an arbitrary solution,
-define the transformed function and verify the equation by the
-chain rule.
+To bound the slope, set $z=1-y>0$. Then
+$z'=-t(1+y)z\le-3tz/2$, giving
+$z\le\tfrac12 e^{-3t^2/4}$. Thus
+$0\le y'=t(1+y)z\le te^{-3t^2/4}\to0$.
+\end{tcolorbox}
 
-\begin{eg}[Central symmetry (Sheet 2, Q8(i))]
-For $y'=1-xy$, set
-$z(x)=-y(-x)$. Then
-\[
- z'(x)=y'(-x)=1+xy(-x)=1-xz(x).
-\]
-Thus rotation through $180^\circ$ about the origin maps solution
-curves to solution curves. It suffices to analyze the family
-for $x>0$ and transfer the conclusions to $x<0$ by symmetry.
-This is a symmetry of the solution family, not necessarily of
-each individual solution.
+\subsubsection{Symmetry and sketching}
+Verify a proposed symmetry by transforming a solution and
+using the chain rule. This may transfer conclusions between
+regions. Combine signs, curvature, barriers, limits and
+intervals of existence into a sketch. Mark equilibria and
+vertical asymptotes; do not extend curves past their endpoints.
 
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Exam-style wording: central symmetry}\par\smallskip
+For $y'=1-xy$, put $z(x)=-y(-x)$. Then
+$z'(x)=y'(-x)=1+xy(-x)=1-xz(x)$.
+Thus rotation by $180^\circ$ preserves the solution family,
+not necessarily each individual solution.
 \begin{center}
-  \begin{tikzpicture}[x=1.35cm,y=1.35cm]
+\begin{tikzpicture}[x=1.35cm,y=1.35cm]
     \draw[->] (-3.45,0) -- (3.45,0) node[right] {$x$};
     \draw[->] (0,-1.85) -- (0,1.85) node[above] {$y$};
     \node[below right] at (0,0) {$O$};
@@ -1108,560 +394,129 @@ each individual solution.
     \node[above] at (1.95,0.77338) {$y(x)$};
     \node[below] at (-1.95,-0.77338) {$z(x)=-y(-x)$};
   \end{tikzpicture}
-
-  {\small A solution with $y(0)=0.8$ (solid) and its rotated
-  image with $z(0)=-0.8$ (dashed). The points $P$ and $-P$
-  are exchanged by rotation about the origin. Curves are
-  plotted numerically.}
 \end{center}
-
-\end{eg}
-
-\begin{tcolorbox}[
-  enhanced, frame hidden, interior hidden,
-  borderline={0.35pt}{0pt}{black},
-  sharp corners, left=9pt, right=9pt, top=8pt, bottom=8pt,
-  before skip=10pt, after skip=12pt, breakable
-]
-\textbf{Exam-style answer: symmetry of the solution family.}\par\smallskip
-For $y'=1-xy$, define $z(x)=-y(-x)$. Then
-\[
- z'(x)=y'(-x)=1+xy(-x)=1-xz(x).
-\]
-Thus rotation by $180^\circ$ about the origin preserves
-the solution family, and conclusions on the positive
-half-line transfer to the negative half-line. Individual
-solutions need not themselves possess this symmetry.
 \end{tcolorbox}
 
-\subsubsection{Assembling qualitative sketches}
-
-Choose representative initial values in the regions distinguished
-by the slope field. Combine sign regions, crossing directions,
-stationary points, non-intersection, endpoint behaviour and
-symmetry. Include any finite vertical asymptotes as well as
-limits at infinity; do not extend a curve beyond its maximal
-interval. Distinguish the reference curves from actual solutions.
-\begin{eg}[Qualitative sketch for $y'=x^2+y^2$]
-The equation has strictly increasing trajectories
-with finite right endpoints and positive blow-up, as shown above.
-Central symmetry gives finite left endpoints with negative
-blow-up. Each trajectory therefore crosses $y=0$ exactly once
-by continuity and strict monotonicity. The trajectory through
-the origin has a horizontal tangent there.
-\end{eg}
-
-\begin{tcolorbox}[
-  enhanced, frame hidden, interior hidden,
-  borderline={0.35pt}{0pt}{black},
-  sharp corners, left=9pt, right=9pt, top=8pt, bottom=8pt,
-  before skip=10pt, after skip=12pt, breakable
-]
-\textbf{Exam-style answer: qualitative sketch.}\par\smallskip
-For $y'=x^2+y^2$, every maximal solution is strictly
-increasing, with finite endpoints $\alpha,\beta$ and
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Lecture example: analytical check}\par\smallskip
+For $y'=t(1-y^2)$, separation for $y\ne\pm1$ gives
 \[
- y(x)\to-\infty\ (x\to\alpha^+),\qquad
- y(x)\to+\infty\ (x\to\beta^-).
+ \tfrac12\ln\left|\frac{1+y}{1-y}\right|
+ =\tfrac12t^2+C,\qquad
+ y=\frac{A-e^{-t^2}}{A+e^{-t^2}}.
 \]
-By continuity and strict monotonicity each crosses $y=0$
-exactly once. Draw several non-intersecting increasing
-curves between their respective vertical asymptotes,
-including the unique curve through the origin, which
-has a horizontal tangent there.
-\end{tcolorbox}
-
-\subsubsection{Comparison with analytical solutions}
-
-\begin{eg}[Explicit solution of the running example]
-For the running example $y'=t(1-y^2)$, separating variables
-for $y\ne\pm1$ and using partial fractions gives
-\[
-  \frac12\log\left|\frac{1+y}{1-y}\right|
-  =\frac{t^2}{2}+C.
-\]
-Absorbing the sign into a nonzero constant $A$, we obtain
-\[
-  \boxed{y(t)=\frac{A-e^{-t^2}}{A+e^{-t^2}}.}
-\]
-For $y(0)=y_0\ne\pm1$, $A=(1+y_0)/(1-y_0)$. The constant
-solutions $y=\pm1$, excluded by division, are considered separately.
-For $y_0<-1$ the denominator vanishes at a finite positive time,
-so a maximal solution need not exist globally.
-
-For $y_0=\frac12$, we have $A=3$, and
-\[
-  y(t)=\frac{3-e^{-t^2}}{3+e^{-t^2}},
-  \qquad
-  y'(t)=\frac{12te^{-t^2}}{(3+e^{-t^2})^2}.
-\]
-The limits $y(t)\to1$ and $y'(t)\to0$ as $t\to+\infty$
-follow immediately from these expressions.
-
-\end{eg}
-
-\begin{tcolorbox}[
-  enhanced, frame hidden, interior hidden,
-  borderline={0.35pt}{0pt}{black},
-  sharp corners, left=9pt, right=9pt, top=8pt, bottom=8pt,
-  before skip=10pt, after skip=12pt, breakable
-]
-\textbf{Exam-style answer: analytical check.}\par\smallskip
-For $y'=t(1-y^2)$ with $y(0)=1/2$, separation gives
-\[
- y(t)=\frac{3-e^{-t^2}}{3+e^{-t^2}},\qquad
- y'(t)=\frac{12te^{-t^2}}{(3+e^{-t^2})^2}.
-\]
-Hence $y(t)\to1$ and $y'(t)\to0$ as $t\to+\infty$,
-confirming the qualitative conclusions.
+Here $A=(1+y_0)/(1-y_0)$ for $y(0)=y_0\ne\pm1$.
+Include $y=\pm1$ separately and exclude zeros of the
+denominator. For $y_0=1/2$, $A=3$, confirming
+$y\to1$ and $y'=12te^{-t^2}/(3+e^{-t^2})^2\to0$.
 \end{tcolorbox}
 
 \subsection{Fixed points and stability}
+An equilibrium is asymptotically stable if solutions starting
+sufficiently close stay close and converge to it as $t\to\infty$.
+It is unstable if arbitrarily small initial deviations can
+leave a fixed neighbourhood.
 
-\begin{defi}[Fixed point]
-A fixed point (equilibrium point) of $y'=f(t,y)$ is a
-constant solution $y(t)\equiv C$. Equivalently,
+\subsubsection{Perturbation analysis}
+Write $y=C+\varepsilon(t)$ with $f(t,C)=0$.
+Taylor-expand in $y$ about $C$, holding $t$ fixed:
 \[
-  \boxed{f(t,C)=0\quad\text{for all }t.}
+ \varepsilon'=f(t,C+\varepsilon)
+ =f_y(t,C)\varepsilon+O(\varepsilon^2).
 \]
-\end{defi}
-The restriction of $f$ to the horizontal line $y=C$ is
-identically zero: every point on the line has prescribed slope zero.
-A zero slope at an isolated time is not sufficient for equilibrium.
+The linearized equation $\eta'=f_y(t,C)\eta$ predicts
+growth or decay near equilibrium. The approximation is local
+in the deviation, not necessarily uniform in time. Growth of
+the linearized perturbation is not a claim of unbounded growth
+of the exact solution. If the linear coefficient vanishes,
+higher-order terms may be needed.
 
-\begin{defi}[Stability of an equilibrium]
-Let $y=C$ be an equilibrium.
-\begin{itemize}
-  \item \textbf{Asymptotically stable:} solutions starting
-    sufficiently close to $C$ remain close and converge to $C$:
-    \[
-      \lim_{t\to\infty}y(t)=C.
-    \]
-  \item \textbf{Unstable:} arbitrarily small initial deviations
-    can cause solutions to leave a fixed neighbourhood of $C$.
-\end{itemize}
-\end{defi}
-
-\begin{eg}
-For $y'=t(1-y^2)$, the fixed points are $y=\pm1$.
-For forward time $t>0$, the signs of $y'$ give
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Exam-style wording: perturbation analysis}\par\smallskip
+For $y'=t(1-y^2)$, $C=\pm1$ and $f_y(t,C)=-2tC$.
+The exact perturbation equation is
+$\varepsilon'=-2tC\varepsilon-t\varepsilon^2$.
 \[
-  \begin{array}{c|ccccc}
-  y & (-\infty,-1)&-1&(-1,1)&1&(1,\infty)\\ \hline
-  y'&-&0&+&0&-\\
-  \text{direction}&\leftarrow&&\rightarrow&&\leftarrow
-  \end{array}
+ \begin{array}{c|c|c}
+ C&\eta'&\eta(t)\\ \hline
+ 1&-2t\eta&\varepsilon_0e^{-t^2}\\
+ -1&2t\eta&\varepsilon_0e^{t^2}
+ \end{array}
 \]
-By uniqueness, trajectories cannot cross the equilibria.
-Solutions initially near $1$ approach it from both sides
-(by the bounded monotone limit argument of the preceding
-subsection), whereas solutions initially near $-1$ move away
-from it. In particular, those starting just above $-1$ converge
-to $1$, so arbitrarily small deviations can leave a neighbourhood
-of $-1$. Hence $1$ is asymptotically stable and $-1$ is unstable
-for forward time.
-\end{eg}
-
-\subsubsection{Perturbation analysis and stability}
-
-To study stability without solving the nonlinear ODE, introduce
-the deviation from equilibrium:
-\[
-  y(t)=C+\varepsilon(t).
-\]
-Since $C$ is constant, $y'=\varepsilon'$, and the exact
-perturbation equation is
-\[
-  \varepsilon'=f(t,C+\varepsilon).
-\]
-We seek an approximation valid for small $\varepsilon$.
-
-\begin{tcolorbox}[
-  enhanced, frame hidden, interior hidden,
-  borderline={0.35pt}{0pt}{black},
-  sharp corners, left=9pt, right=9pt, top=8pt, bottom=8pt,
-  before skip=12pt, after skip=12pt, breakable
-]
-  \setlength{\parindent}{0pt}
-  \textbf{Derivation: Taylor expansion in the perturbation}
-  \par\smallskip
-
-  \textbf{1. Why hold $t$ fixed?}
-  At any given time $t$, we want to compare the prescribed
-  rates of change at equilibrium and at a nearby state:
-  \[
-    \underbrace{f(t,C)}_{\text{equilibrium}}
-    \qquad\text{and}\qquad
-    \underbrace{f(t,C+\varepsilon)}_{\text{perturbed state}}.
-  \]
-  The comparison is made at the same time; only the second
-  input changes. Thus we expand in the deviation from $C$,
-  not in time.
-
-  \textbf{2. Define a single-variable function.}
-  Fix an arbitrary $t$ and define
-  \[
-    \boxed{g_t(x):=f(t,C+x).}
-  \]
-  Here $x$ is a freely varying scalar representing a possible
-  deviation. In the ordinary Taylor formula about $x_0=0$,
-  the increment $h=x-x_0$ is precisely $x$. The actual
-  deviation $\varepsilon(t)$ is one particular value we can
-  substitute for $x$ at each time. In particular,
-  \[
-    \varepsilon'(t)=g_t(\varepsilon(t)).
-  \]
-  We can approximate the function $g_t$ without knowing
-  the solution $\varepsilon(t)$.
-
-  \begin{center}
-    \renewcommand{\arraystretch}{1.25}
-    \begin{tabular}{ll}
-      \textbf{Component} & \textbf{Role}\\ \hline
-      $g_t$ & Function being expanded\\
-      $x$ & Independent variable (possible deviation)\\
-      $t$ & Fixed time parameter\\
-      $C$ & Constant equilibrium\\
-      $x=0$ & Expansion point (equivalently, $y=C$)
-    \end{tabular}
-  \end{center}
-  The subscript $t$ identifies a member of the family of
-  single-variable functions. During differentiation in $x$,
-  both $t$ and $C$ are constants.
-
-  \textbf{3. Apply ordinary single-variable Taylor's theorem.}
-  Assuming $f(t,\cdot)$ is twice continuously differentiable near
-  $C$, the second-order Maclaurin expansion is
-  \[
-    g_t(x)=g_t(0)+g_t'(0)x
-      +\frac12g_t''(0)x^2+o(x^2).
-  \]
-  \textbf{Translating the derivatives.}
-  The variable $y$ is the second input of the original
-  function $f(t,y)$; it is not a new independent variable of
-  $g_t$. In the composition $g_t(x)=f(t,C+x)$, this input
-  takes the value $y=C+x$. Holding $t$ fixed, the chain rule gives
-  \[
-    \begin{aligned}
-      g_t'(x)
-      &=\frac{\partial f}{\partial y}(t,C+x)
-        \underbrace{\frac{d}{dx}(C+x)}_{=1}\\
-      &=\frac{\partial f}{\partial y}(t,C+x).
-    \end{aligned}
-  \]
-  Differentiating again in the same way,
-  \[
-    g_t''(x)=\frac{\partial^2 f}{\partial y^2}(t,C+x).
-  \]
-
-  \textbf{Evaluate at the expansion point.}
-  The Taylor coefficients use derivatives at $x_0=0$, not
-  at a general $x$. Thus
-  \[
-    \begin{aligned}
-      g_t(0)&=f(t,C)=0,\\
-      g_t'(0)&=\frac{\partial f}{\partial y}(t,C),\\
-      g_t''(0)&=\frac{\partial^2 f}{\partial y^2}(t,C).
-    \end{aligned}
-  \]
-  The evaluation point changes from $(t,C+x)$ to $(t,C)$
-  because $x=0$. The variable of partial differentiation
-  remains $y$, the second input of $f$.
-  Substituting these coefficients into the Taylor formula gives
-  \[
-    \begin{aligned}
-      f(t,C+x)
-      ={}&\frac{\partial f}{\partial y}(t,C)x\\
-      &+\frac12\frac{\partial^2 f}{\partial y^2}(t,C)x^2
-       +o(x^2).
-    \end{aligned}
-  \]
-  Since $t$ was arbitrary, this is a family of single-variable
-  expansions, one for each time $t$. The coefficients can
-  depend on $t$; there is no assumption that $t$ is small.
-
-  \textbf{4. Return to the perturbation ODE.}
-  Evaluate the expansion at $x=\varepsilon(t)$
-  and substitute into the exact perturbation equation. This gives
-  \[
-    \varepsilon'(t)
-    =\frac{\partial f}{\partial y}(t,C)\varepsilon(t)
-       +O(\varepsilon(t)^2).
-  \]
-  Retaining only the first-order term, we approximate the
-  rate of change of the deviation by
-  \[
-    \boxed{\varepsilon'(t)\approx
-      \frac{\partial f}{\partial y}(t,C)\varepsilon(t).}
-  \]
-  During the Taylor expansion, $t$ is a fixed parameter;
-  in the resulting ODE, $t$ is again the independent
-  variable and $\varepsilon(t)$ evolves with time.
-
-  \textbf{Why neglect higher-order terms?}
-  Write $a(t)=\frac{\partial f}{\partial y}(t,C)$ and denote
-  the remainder by $R(t,x)=O(x^2)$ as $x\to0$ for fixed $t$.
-  If $a(t)\ne0$, then
-  \[
-    \frac{|R(t,x)|}{|a(t)x|}=O(|x|)\longrightarrow0.
-  \]
-  Thus the error is small relative to the linear term.
-  Here $\approx$ is shorthand for the stated Taylor remainder
-  estimate, not an exact equality. If $a(t)=0$, the linear
-  approximation may lose the leading nonzero term, and
-  higher-order terms may be needed to determine stability.
-
-  \textbf{Does the approximation remain valid as time varies?}
-  We fixed an arbitrary $t$, not one particular time. The
-  expansion is available at every $t$, with coefficients
-  depending on $t$. However, a remainder estimate for each
-  fixed $t$ need not hold uniformly over an unbounded time
-  interval. Moreover, small initial deviation does not
-  guarantee that the actual deviation stays small. The
-  approximation of the rate of change and the long-time
-  behaviour of the resulting ODE are separate questions.
-
-  \textbf{Example.}
-  For $f(t,y)=t(1-y^2)$ and $C=1$, fix $t$ and define
-  \[
-    g_t(x)=t[1-(1+x)^2].
-  \]
-  Differentiating only in $x$,
-  \[
-    g_t'(x)=-2t(1+x),\qquad g_t''(x)=-2t.
-  \]
-  Thus $g_t(0)=0$, $g_t'(0)=-2t$, and $g_t''(0)=-2t$.
-  Taylor's formula gives
-  \[
-    g_t(x)=-2tx-tx^2.
-  \]
-  This expansion is exact because $g_t$ is quadratic.
-  Substituting $x=\varepsilon(t)$, we obtain
-  \[
-    \varepsilon'=-2t\varepsilon-t\varepsilon^2,
-    \qquad
-    \boxed{\varepsilon'\approx-2t\varepsilon.}
-  \]
-  For $t>0$ and $\varepsilon\ne0$, the error relative to
-  the retained linear term is
-  \[
-    \frac{|t\varepsilon^2|}{|2t\varepsilon|}
-      =\frac{|\varepsilon|}{2}.
-  \]
-  Time cancels, so in this example the relative accuracy
-  of the approximation depends only on the size of the
-  perturbation, not on $t$ (both terms vanish at $t=0$).
+The linearized perturbation decays near $1$ and grows near
+$-1$, predicting stability and instability respectively.
+The sign regions and barriers confirm this classification.
+Near $1$, $(\log|\varepsilon|)'=-t(2+\varepsilon)\le-t$
+for $|\varepsilon|<1$, confirming decay.
 \end{tcolorbox}
 
-\paragraph{Solving the linearized ODE.}
-The motivation for linearization is that the perturbation
-equation is now approximately linear and can be solved by
-separation of variables. For $y'=t(1-y^2)$,
+\subsubsection{Autonomous equations and phase portraits}
+For $y'=f(y)$, at $f(C)=0$ the linearized equation is
+$\eta'=k\eta$, $k=f'(C)$, giving $\eta=\eta_0e^{kt}$.
+For continuously differentiable $f$, the criterion is
 \[
-  \frac{\partial f}{\partial y}(t,y)=-2ty.
+ f'(C)<0:\ \text{asymptotically stable},\qquad
+ f'(C)>0:\ \text{unstable}.
 \]
-Let $\eta$ denote the solution of the linearized equation,
-with $\eta(0)=\varepsilon(0)=\varepsilon_0$.
+If $f'(C)=0$, examine signs or higher-order terms.
+
+A scalar phase portrait (phase line) marks equilibria on the
+state axis, with arrows towards increasing $y$ where $f>0$
+and decreasing $y$ where $f<0$. Use bounded monotone limits
+to justify convergence when necessary.
+
+\paragraph{Time-translation invariance.}
+If $y(t)$ solves an autonomous equation on $I$, then
+$z(t)=y(t-c)$ solves it on $I+c$, since $z'=f(z)$.
+Thus horizontal placement of representative curves is arbitrary.
+This need not hold for non-autonomous equations.
+
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Lecture example: chemical kinetics}\par\smallskip
+For $A+B\to C+D$, let $c$ be product amount, initially zero.
+With initial reactants $a_0<b_0$, a rate proportional to their
+amounts gives $c'=\lambda(a_0-c)(b_0-c)$, $\lambda>0$.
+Equilibria are $a_0,b_0$, and $f'(c)=\lambda(2c-a_0-b_0)$.
+Thus $a_0$ is stable and $b_0$ unstable.
+Only $0\le c\le a_0$ is physically admissible.
 \[
-  \begin{array}{c|c|c}
-    \text{Equilibrium} & \text{Linearized ODE}
-      & \text{Linearized solution}\\ \hline
-    C=1 & \eta'=-2t\eta & \eta(t)=\varepsilon_0 e^{-t^2}\\
-    C=-1 & \eta'=2t\eta & \eta(t)=\varepsilon_0 e^{t^2}
-  \end{array}
+ \begin{tikzpicture}[baseline=(current bounding box.center)]
+ \draw (-3,0)--(3,0) node[right] {$c$};
+ \draw[->,thick] (-2.6,0)--(-1.3,0);
+ \draw[->,thick] (.6,0)--(-.6,0);
+ \draw[->,thick] (1.3,0)--(2.6,0);
+ \fill (-1,0) circle (2pt) node[above=4pt] {$a_0$};
+ \draw[fill=white] (1,0) circle (2pt) node[above=4pt] {$b_0$};
+ \node[below=5pt] at (-1,0) {stable};
+ \node[below=5pt] at (1,0) {unstable};
+ \end{tikzpicture}
 \]
-As $t\to\infty$, the first perturbation tends to zero,
-whereas the magnitude of the second grows without bound
-for $\varepsilon_0\ne0$. This predicts that $C=1$ is
-asymptotically stable and $C=-1$ is unstable. Growth of the
-linearized perturbation does not assert that the exact
-nonlinear solution itself grows without bound.
+\end{tcolorbox}
 
-\paragraph{Checking the prediction near $C=1$.}
-The exact equation is
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Lecture example: logistic population growth}\par\smallskip
+Birth rate $\alpha y$ and death rate $\beta y+\gamma y^2$
+give
 \[
-  \varepsilon'=-t\varepsilon(2+\varepsilon).
+ y'=(\alpha-\beta)y-\gamma y^2=\lambda y(1-y/K),
+ \qquad \lambda=\alpha-\beta>0,\quad K=\lambda/\gamma,
 \]
-For $|\varepsilon|<1$ and $t>0$, $\varepsilon'$ has the
-opposite sign to any nonzero $\varepsilon$. Hence the actual
-deviation shrinks and remains in this neighbourhood.
-By uniqueness a nonzero perturbation cannot cross zero;
-integrating
-\[
-  \frac{d}{dt}\log|\varepsilon|
-    =-t(2+\varepsilon)\le -t
-\]
-gives $|\varepsilon(t)|\le|\varepsilon_0|e^{-t^2/2}\to0$.
-Thus the nonlinear equation confirms the stability prediction.
-The instability of $C=-1$ was established earlier using
-the solution curves.
-
-\subsubsection{Autonomous ODEs}
-
-\begin{defi}[Autonomous ODE]
-A first-order ODE is autonomous if it has the form
-\[
-  y'=f(y),
-\]
-with no explicit dependence on time, although $f(y(t))$
-may vary implicitly with time through $y(t)$.
-\end{defi}
-
-At an equilibrium $C$, $f(C)=0$. The perturbation analysis above simplifies to
-\[
-  \varepsilon'=f(C+\varepsilon)
-     =f'(C)\varepsilon+O(\varepsilon^2)
-\]
-if $f$ is twice continuously differentiable near $C$.
-For the linear stability criterion below, differentiability
-already gives the first-order remainder $o(\varepsilon)$.
-Writing $k=f'(C)$, the linearized equation and its solution are
-\[
-  \eta'=k\eta,\qquad
-  \eta(t)=\varepsilon_0 e^{kt}.
-\]
-\begin{prop}[Stability criterion for scalar autonomous ODEs]
-Let $f$ be continuously differentiable near an equilibrium $C$.
-\[
-  \boxed{
-  \begin{aligned}
-    f'(C)<0 &\implies C\text{ is asymptotically stable},\\
-    f'(C)>0 &\implies C\text{ is unstable}.
-  \end{aligned}}
-\]
-If $f'(C)=0$, the linearized criterion is inconclusive.
-\end{prop}
-
-\paragraph{Practical significance.}
-We need not solve either the original nonlinear ODE or the
-linearized ODE to classify a nondegenerate equilibrium:
-find $C$ from $f(C)=0$, calculate $k=f'(C)$, and inspect its sign.
-
-\begin{eg}[Chemical kinetics]
-Consider the reaction $A+B\to C+D$, with initial reactant
-amounts $a_0<b_0$ and initially no product $C$. Stoichiometry gives
-$a(t)=a_0-c(t)$ and $b(t)=b_0-c(t)$. Assuming the reaction
-rate is proportional to the product of the reactant amounts,
-\[
-  c'=\underbrace{\lambda(a_0-c)(b_0-c)}_{f(c)},
-  \qquad \lambda>0.
-\]
-The equilibria are $c=a_0$ and $c=b_0$. The latter is unphysical
-because $c$ cannot exceed the initial amount $a_0$ of the
-limiting reactant.
-Since
-\[
-  f'(c)=\lambda(2c-a_0-b_0),
-\]
-we obtain
-\[
-  \begin{array}{c|c|l}
-    \text{Equilibrium}&k=f'(c)&\text{Classification}\\ \hline
-    a_0&\lambda(a_0-b_0)<0&\text{Asymptotically stable}\\
-    b_0&\lambda(b_0-a_0)>0&\text{Unstable (unphysical)}
-  \end{array}
-\]
-No explicit solution of the reaction equation is needed.
-\end{eg}
-
-\subsubsection{Phase portraits}
-
-\begin{defi}[Phase line]
-For a scalar autonomous ODE $y'=f(y)$, a phase portrait
-(or phase line) represents the direction of evolution on
-the state axis, without a time axis. Mark the equilibria
-$f(y)=0$ and draw arrows to the right where $f(y)>0$
-(increasing $y$), and to the left where $f(y)<0$
-(decreasing $y$).
-\end{defi}
-
-For the chemical kinetics equation
-$c'=\lambda(a_0-c)(b_0-c)$ with $a_0<b_0$, the sign
-of $f(c)$ is positive, negative, and positive on the
-three successive intervals. Thus the mathematical phase line is
-\[
-  \begin{tikzpicture}[baseline=(current bounding box.center)]
-    \draw[thin] (-3,0)--(3,0) node[right] {$c$};
-    \draw[->,thick] (-2.6,0)--(-1.3,0);
-    \draw[->,thick] (0.6,0)--(-0.6,0);
-    \draw[->,thick] (1.3,0)--(2.6,0);
-    \fill (-1,0) circle (2pt) node[above=4pt] {$a_0$};
-    \draw[fill=white] (1,0) circle (2pt) node[above=4pt] {$b_0$};
-    \node[below=5pt] at (-1,0) {stable};
-    \node[below=5pt] at (1,0) {unstable};
-  \end{tikzpicture}
-\]
-Arrows point towards $a_0$ and away from $b_0$.
-Only $0\le c\le a_0$ is physically admissible; the
-classification at $b_0$ concerns the mathematical extension
-of the ODE, not the chemical model.
-
-\paragraph{Practical significance.}
-The sign of $f$ on either side of an isolated equilibrium
-determines its local behaviour without solving the ODE.
-This is also useful when $f'(C)=0$ and the linearized
-criterion is inconclusive.
-
-\subsubsection{Time-translation invariance}
-
-An autonomous ODE has no explicit time dependence (although
-$f(y(t))$ may vary with time through $y(t)$).
-
-\begin{prop}[Time-translation invariance]
-If $y(t)$ solves $y'=f(y)$ on an interval $I$, then
-$z(t)=y(t-t_0)$ also solves it on $I+t_0$, for any constant $t_0$.
-\end{prop}
-
-\begin{proof}
-Set $z(t)=y(t-t_0)$. Then
-\[
-  z'(t)=y'(t-t_0)=f(y(t-t_0))=f(z(t)).
-\]
-Thus $z$ solves the same autonomous ODE on $I+t_0$.
-\end{proof}
-
-For a non-autonomous equation $y'=f(t,y)$, however,
-\[
-  z'(t)=f(t-t_0,z(t)),
-\]
-which need not equal $f(t,z(t))$.
-
-The underlying reason is that the rate of change is determined
-by the current state alone, regardless of when that state is
-reached.
-
-\subsubsection{Population dynamics: the logistic equation}
-
-\begin{eg}[Population dynamics]
-Let $y(t)$ denote the population size. Assume a birth rate
-$\alpha y$ and a death rate $\beta y+\gamma y^2$, where
-the quadratic term models competition for limited resources.
-Then
-\[
-  y'=(\alpha-\beta)y-\gamma y^2
-     =\lambda y\left(1-\frac{y}{K}\right)=f(y),
-\]
-where $\lambda=\alpha-\beta>0$, $\gamma>0$, and
-$K=\lambda/\gamma$ is the carrying capacity.
-We use $K$ to distinguish the carrying capacity from the
-quadratic mortality coefficient $\gamma$ in the source.
-
-The equilibria are $0$ and $K$. Since
-\[
-  f'(y)=\lambda\left(1-\frac{2y}{K}\right),
-  \qquad f'(0)=\lambda,\qquad f'(K)=-\lambda,
-\]
-$0$ is unstable and $K$ is asymptotically stable.
-
-The sign of $f$ gives the phase line on the physical domain
-$y\ge0$:
-\[
-  \begin{array}{c|ccccc}
-    y&0&(0,K)&K&(K,\infty)\\ \hline
-    f(y)&0&+&0&-\\
-    \text{direction}&&\rightarrow&&\leftarrow
-  \end{array}
-\]
+where $\gamma>0$. The equilibria are $0,K$; $f'(0)=\lambda$
+and $f'(K)=-\lambda$. Thus $0$ is unstable and $K$ stable.
+Positive populations increase below $K$ and decrease above it;
+uniqueness and bounded monotone convergence give $y\to K$.
 \begin{center}
 \begin{tikzpicture}[x=2.6cm,y=3cm]
   \draw[->] (0,0)--(1.45,0) node[right] {$y$};
@@ -1678,112 +533,35 @@ $y\ge0$:
   \node[below=4pt] at (0,-.65) {unstable};
   \node[below=4pt] at (1,-.65) {stable};
 \end{tikzpicture}
-
-{\small Schematic graph of $f(y)$ and the corresponding phase line.}
 \end{center}
+\end{tcolorbox}
 
-By uniqueness, a solution cannot cross either equilibrium.
-If $0<y(0)<K$, the solution increases and is bounded above
-by $K$; if $y(0)>K$, it decreases and is bounded below by $K$.
-Thus positive initial populations move towards the carrying
-capacity $K$, while $y(0)=0$ remains zero.
-\end{eg}
+\subsection{First-order DE techniques}\label{sec:de-first-order-techniques}
+Recognize structure before calculating. For $y'+p(x)y=f(x)$,
+use $\mu=e^{\int p(x)\,dx}$ and $(\mu y)'=\mu f$.
+With constant coefficients, complementary function and
+particular integral may be quicker; if exponential forcing
+is a homogeneous solution, multiply the trial by $x$.
+If $b=a'$, recognize $ay'+by=(ay)'$.
+Swap variables using $dx/dy=1/y'$ where $y'\ne0$ if useful.
+For $y'=F(ax+by)$, $b\ne0$, put $u=ax+by$ to obtain
+$u'=a+bF(u)$, autonomous and separable.
+Check excluded solutions and branches (see Calculus notes
+on implicit relations).
 
-The derivative criterion establishes local stability; the
-phase line also reveals the global qualitative behaviour
-on the admissible domain, without an explicit solution.
-
-
-\subsection{First-order DE techniques}
-\label{sec:de-first-order-techniques}
-
-A growing reference for choosing a solution method.
-
-\paragraph{First-order linear equations.}
-Write the equation in standard form $y'+p(x)y=f(x)$.
-\begin{itemize}
- \item \textbf{General method: integrating factor.}
- Works whenever $p$ and $f$ are continuous on the interval
- under consideration, regardless of whether the coefficients
- are constant or the forcing is an eigenfunction.
- \[
-  \mu=e^{\int p(x)\,dx},\qquad
-  (\mu y)'=\mu f.
- \]
- \item \textbf{Shortcut: complementary function and particular integral.}
- For constant coefficients, $L=\alpha D+\beta I$ ($\alpha\ne0$),
- with constant or eigenfunction forcing, try
- \[
-  y=y_c+y_p,\qquad y_c=Ae^{-\beta x/\alpha}.
- \]
- Choose $y_p$ to match the forcing: a constant for constant
- forcing, or a constant multiple of the forcing eigenfunction.
- If the corresponding eigenvalue of $L$ is zero, use the
- integrating-factor method instead.
-\end{itemize}
-
-\paragraph{Resonant forcing.}
-For a first-order constant-coefficient equation, if the nonzero
-forcing exponential is itself a homogeneous solution, the usual
-trial function fails. Either multiply the trial function by $x$
-and determine its coefficient by substitution, or use an
-integrating factor as usual.
-For example, $y'-y=e^x$: try $y_p=Bxe^x$, or use $\mu=e^{-x}$.
-
-\paragraph{Observe before choosing a method.}
-Check whether the coefficients already reveal a familiar
-derivative pattern. In particular, if $b(x)=a'(x)$, then
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Examples: recognize structure}\par\smallskip
 \[
- a(x)y'+b(x)y=f(x)
- \quad\Longrightarrow\quad (a(x)y)'=f(x).
+ \begin{aligned}
+ y'-y=e^x&:\quad y_p=Bxe^x,\\
+ x\sin x\,y'+(\sin x+x\cos x)y&=(x\sin x\,y)',\\
+ y'=1/(e^y-x)&\ \Rightarrow\ dx/dy+x=e^y,\\
+ y'=(x-y)^2,\quad u=x-y&\ \Rightarrow\ u'=1-u^2.
+ \end{aligned}
 \]
-Integrate directly rather than computing an integrating factor.
-For example, in Sheet 2, Q5(i), recognize
-\[
- x\sin x\,y'+(\sin x+x\cos x)y=(x\sin x\,y)'.
-\]
+Verify the original equation, especially at excluded points.
+\end{tcolorbox}
 
-\medskip
-\noindent\textbf{Swap dependent and independent variables.}
-Observe whether treating $x$ as a function of $y$ reveals a
-simpler equation, particularly a linear one. Where $y'\ne0$,
-the inverse function theorem justifies the local transformation
-$dx/dy=1/(dy/dx)$.
-
-For example (Sheet 2, Q5(iii)),
-\[
- \frac{dy}{dx}=\frac{1}{e^y-x}
- \quad\Longrightarrow\quad
- \boxed{\frac{dx}{dy}+x=e^y.}
-\]
-The transformed equation is linear with constant coefficients
-and exponential forcing. Retain the implicit solution if
-inverting explicitly is inconvenient; restrict to branches
-where the original equation is defined.
-
-\medskip
-\noindent\textbf{Substitute to reveal separability.}
-If an equation is not directly separable, look for a combination
-of $x$ and $y$ whose derivative closes in the new variable.
-In particular, for $y'=F(ax+by)$ with constants $a,b$ and $b\ne0$,
-set $u=ax+by$. Then
-\[
- u'=a+by'=a+bF(u),
-\]
-which is autonomous and separable.
-
-For example (Sheet 2, Q6(iii)),
-\[
- y'=(x-y)^2,\qquad u=x-y
- \quad\Longrightarrow\quad
- \boxed{u'=1-u^2.}
-\]
-Check solutions excluded by division in the transformed equation
-and recover $y$ after solving for $u$.
-
-\paragraph{Recovering explicit solutions from implicit relations.}
-See the Calculus notes, \emph{Analyzing implicit relations and function branches},
-for the general procedure. In an ODE, the sought solution must be
-differentiable, hence continuous. After selecting the admissible
-branches, check the original equation, especially at singular points
-and points excluded by earlier algebraic operations.
