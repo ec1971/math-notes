@@ -1,0 +1,598 @@
+% !TeX root = ../main.tex
+\section{Qualitative analysis toolkit and supplementary examples}
+\label{sec:de-qualitative-toolkit}
+This appendix collects our extended problem-solving discussion,
+rather than additional required lecture material.
+Use the main chapter for lecture revision and this appendix
+when constructing or justifying a sketch.
+
+\subsection{Detailed qualitative analysis}
+A solution curve is the graph of a solution of $y'=f(t,y)$.
+Choose representative initial points wherever local existence
+holds. The aim is to sketch trajectories without solving the ODE.
+
+\paragraph{Talking points.}
+Slopes and isoclines; equilibria and signs; local shape;
+uniqueness and crossing; existence and limits; symmetry;
+representative sketch. Not every problem needs every step.
+
+\subsubsection{Slope fields and isoclines}
+The slope field assigns slope $f(t,y)$ to each point.
+An isocline is a level set $f(t,y)=D$ of constant prescribed
+slope; it need not be a solution. Inspect the axes, zero
+isoclines and sign regions. The partial derivatives $f_t,f_y$
+describe variation of slope with the other coordinate fixed.
+
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Lecture example: slope field and isoclines}\par\smallskip
+For $y'=t(1-y^2)$, the slope on $y=0$ is $t$.
+It vanishes on $t=0$ and $y=\pm1$. For $t>0$ the slope
+is positive if $|y|<1$, negative if $|y|>1$.
+The signs reverse for $t<0$. The isoclines satisfy
+$y^2=1-D/t$ for $t\ne0$.
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=1.2cm]
+    \draw[->] (-2.8,0)--(2.9,0) node[right] {$t$};
+    \draw[->] (0,-2.05)--(0,2.05) node[above] {$y$};
+    \foreach \v in {-1,1}{
+      \draw[dashed] (-2.6,\v)--(2.6,\v);
+      \node[above left] at (0,\v) {$\v$};
+    }
+    \foreach \t in {-2.5,-2,...,2.5}{
+      \foreach \v in {-1.75,-1.5,...,1.75}{
+        \pgfmathsetmacro{\slope}{\t*(1-\v*\v)}
+        \pgfmathsetmacro{\dxseg}{0.105/sqrt(1+\slope*\slope)}
+        \pgfmathsetmacro{\dyseg}{\slope*\dxseg}
+        \draw[black!65] ({\t-\dxseg},{\v-\dyseg})--
+                        ({\t+\dxseg},{\v+\dyseg});
+      }
+    }
+  \end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=1.25cm]
+    \draw[->] (-2.8,0)--(2.9,0) node[right] {$t$};
+    \draw[->] (0,-2.05)--(0,2.05) node[above] {$y$};
+    \draw[dashed,black!55] (-2.6,1)--(2.6,1);
+    \draw[dashed,black!55] (-2.6,-1)--(2.6,-1);
+    \foreach \sgn in {-1,1}{
+      \draw[thick,domain=0:0.78,samples=80,variable=\v]
+        plot ({1/(1-\v*\v)},{\sgn*\v});
+      \draw[thick,domain=1.18:1.9,samples=80,variable=\v]
+        plot ({1/(1-\v*\v)},{\sgn*\v});
+    }
+    \foreach \v in {-0.7,-0.35,0,0.35,0.7,-1.8,-1.5,1.5,1.8}{
+      \pgfmathsetmacro{\tt}{1/(1-\v*\v)}
+      \draw[black!65] ({\tt-0.10},{\v-0.10})--
+                      ({\tt+0.10},{\v+0.10});
+    }
+    \node[above right] at (1.7,0.64) {$D=1$};
+  \end{tikzpicture}
+\end{center}
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Exam-style wording: circular isoclines}\par\smallskip
+For $y'=x^2+y^2$, the isoclines $x^2+y^2=D$ are
+concentric circles of radius $\sqrt D$ for $D>0$.
+For $D=0$ there is only the origin; for $D<0$ the set
+is empty. The prescribed slope increases with distance
+from the origin.
+\end{tcolorbox}
+
+\subsubsection{Equilibria and monotonicity}
+An equilibrium is a constant solution $y\equiv C$, requiring
+$f(t,C)=0$ for every $t$. For autonomous equations $y'=f(y)$,
+this reduces to $f(C)=0$.
+The sign of $y'$ determines monotonicity. If $y'\ge0$,
+the solution is non-decreasing. If the continuous derivative
+is positive somewhere on every nontrivial interval, then
+$\int_a^b y'(t)\,dt>0$ for $a<b$, giving strict increase.
+An isolated horizontal tangent does not prevent strict increase.
+
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Exam-style wording: equilibria and signs}\par\smallskip
+For $y'=(1-y)(2-y)$, the equilibria are $1,2$.
+\[
+ \begin{array}{c|ccc}
+ y&y<1&1<y<2&y>2\\ \hline
+ y'&+&-&+
+ \end{array}
+\]
+Solutions increase in the outer regions and decrease between
+the equilibria. Nearby solutions move towards $1$ and away
+from $2$ in forward time.
+\end{tcolorbox}
+
+\subsubsection{Stationary points and concavity}
+Differentiate along a solution:
+\[
+ y''=f_t+f_y y'.
+\]
+At $y'=0$, the sign of $y''=f_t$ classifies a nondegenerate
+stationary point. If $y''=0$, inspect nearby signs or higher
+derivatives. For autonomous equations $y''=f'(y)f(y)$.
+The sign of $y''$ determines concavity.
+
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Exam-style wording: classify and count stationary points}\par\smallskip
+For $y'=1-xy$, stationary points satisfy $y=1/x$.
+Since $y''=-y-xy'$, at such points $y''=-1/x$.
+All stationary points on $x>0$ are strict maxima and all
+on $x<0$ strict minima. Two strict maxima would force
+an interior minimum between them, a contradiction;
+similarly for minima. Thus there is at most one stationary
+point on each half-line. Existence requires a separate argument.
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Examples: concavity and stationary inflection}\par\smallskip
+For $y'=(1-y)(2-y)$, $y''=(2y-3)(y-2)(y-1)$.
+Curves are convex for $1<y<3/2$ or $y>2$, concave for
+$y<1$ or $3/2<y<2$. A crossing of $y=3/2$ is an inflection.
+
+For $y'=x^2+y^2$, the solution through the origin has
+$y'(0)=y''(0)=0$, $y'''(0)=2$. Hence $y=x^3/3+o(x^3)$
+and $y''=2x+o(x)$: a stationary inflection, not a turn.
+\end{tcolorbox}
+
+\subsubsection{Uniqueness and crossing}
+If $f,f_y$ are continuous near $(t_0,y_0)$, the IVP has
+a unique local solution. Where uniqueness holds, distinct
+maximal solution curves cannot intersect and preserve their
+vertical ordering. Equilibria are barriers in both directions.
+
+For a reference graph $y=h(t)$, at an intersection,
+\[
+ (y-h)'=f(t,h(t))-h'(t).
+\]
+Positive means crossing from below to above, negative the
+reverse; zero is inconclusive. A zero isocline need not
+be a barrier.
+
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Exam-style wording: equilibrium barriers}\par\smallskip
+For $y'=(1-y)(2-y)$, both $f$ and $f_y=2y-3$ are
+continuous everywhere. By uniqueness, nonconstant solutions
+cannot intersect $y=1$ or $y=2$. Thus $y<1$, $1<y<2$,
+$y>2$ are invariant throughout the interval of existence.
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Example: crossing a reference curve}\par\smallskip
+For $y'=1-xy$, take $h(x)=1/x$. At an intersection,
+$(y-h)'=0+1/x^2>0$, so crossings are always from below
+to above as $x$ increases.
+\end{tcolorbox}
+
+\subsubsection{Global existence and finite-time blow-up}
+When sketching a monotone solution, ask what happens as we
+follow the curve to the right. There are three possibilities
+(assuming $f,f_y$ are continuous throughout $\mathbb R^2$):
+\begin{enumerate}
+ \item \textbf{Bounded solution:} the curve extends to
+ $x\to+\infty$ and approaches a finite limit.
+ \item \textbf{Unbounded growth at infinity:} the curve extends
+ to $x\to+\infty$, but $|y|\to\infty$.
+ \item \textbf{Finite-time blow-up:} $|y|\to\infty$ as $x$
+ approaches a finite value. Draw a vertical asymptote.
+\end{enumerate}
+Apply the same classification separately to the left.
+For nonmonotone solutions, a limit need not exist.
+
+\emph{Useful fact (supplementary).}
+Under the regularity assumptions above, a solution that stays
+bounded cannot stop at a finite value of $x$. In particular,
+a solution trapped between two equilibrium lines exists for
+all $x$. Linear first-order equations also have solutions
+throughout any interval on which their coefficients are continuous.
+
+\paragraph{How to prove finite-time blow-up.}
+Unbounded growth alone does not establish a vertical asymptote.
+To distinguish cases 2 and 3, look for a differential inequality.
+If $y'\ge g(y)>0$ for $x\ge a$ along the solution, then
+\[
+ x-a\le\int_{y(a)}^{y(x)}\frac{du}{g(u)}.
+\]
+If the integral up to infinity is finite, it bounds the
+remaining interval of existence. In particular, for $y>0$,
+$y'\ge y^2$ gives $(1/y)'\le-1$, so the solution cannot
+remain finite for arbitrarily large $x$.
+
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Examples: the three possible behaviours}\par\smallskip
+\textbf{1. Bounded.} For $y'=(1-y)(2-y)$, a solution
+starting in $1<y<2$ remains bounded by uniqueness,
+hence exists for all $x$.
+
+\textbf{2. Unbounded at infinity.} For $y'=y$, $y(0)=1$,
+we have $y=e^x$. The solution grows without bound but
+exists for every real $x$; there is no vertical asymptote.
+
+\textbf{3. Finite-time blow-up.} For $y'=y^2$, $y(0)=1$,
+separation gives $y=1/(1-x)$
+on $(-\infty,1)$, with $y\to+\infty$ as $x\to1^-$.
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=0.8cm]
+ \draw[->] (-3,0)--(2,0) node[right] {$t$};
+ \draw[->] (0,-0.2)--(0,5.5) node[above] {$y$};
+ \draw[dashed] (1,0) node[below] {$1$}--(1,5.3);
+ \draw[thick,domain=-2.8:0.8,samples=100,smooth]
+   plot (\x,{1/(1-\x)});
+ \fill (0,1) circle (1.5pt) node[left] {$1$};
+ \node[right] at (1,4.5) {\small vertical asymptote};
+\end{tikzpicture}
+\end{center}
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Exam-style wording: prove finite-time blow-up}\par\smallskip
+For $y'=x^2+y^2$, suppose the solution exists for all
+sufficiently large $x$. Since $y'\ge x^2>1$ for $x>1$,
+integration gives $y(a)>0$ for some $a$; monotonicity
+keeps $y$ positive thereafter. Also $y'\ge y^2$, so
+\[
+ \left(-\frac1y\right)'\ge1,\qquad
+ 0<\frac1{y(x)}\le\frac1{y(a)}-(x-a).
+\]
+This is impossible at $x=a+1/y(a)$. The right endpoint
+is finite; boundedness would allow continuation, so
+monotonicity gives $y\to+\infty$ there.
+\end{tcolorbox}
+
+\subsubsection{Limiting behaviour}
+Establish the interval of existence first. Bounded monotone
+solutions have finite limits. A derivative bound $y'\ge c>0$
+implies $y(x)\ge y(a)+c(x-a)$; similarly for $y'\le-c$.
+Use these bounds to contradict an assumed finite limit or
+force a crossing. Monotonicity alone does not imply unboundedness.
+
+For a continuous autonomous $f$, a finite limit $L$ at
+infinite time satisfies $f(L)=0$: otherwise $y'\to f(L)\ne0$,
+contradicting convergence by integration. For non-autonomous
+equations inspect $f(t,y)$ directly. A finite limit of $y$
+alone does not imply $y'\to0$.
+
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Exam-style wording: crossing and convergence}\par\smallskip
+For $y'=1-xy$, global existence follows from linearity.
+A solution staying below $1/x$ for all large positive $x$
+is increasing. Once positive it cannot stay below $1/x\to0$;
+if it stays nonpositive, $y'\ge1$ gives a contradiction.
+It must reach the isocline and cross upwards.
+
+Thereafter it decreases above $1/x$, so $y\to L\ge0$.
+If $L>0$, eventually $y>L/2$ and $y'\le1-xL/2\le-1$,
+contradicting boundedness below. Hence $L=0$.
+This does not establish $y\sim1/x$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Lecture example: limit and limiting slope}\par\smallskip
+For $y'=t(1-y^2)$, $y(0)=1/2$, the solution increases
+and stays in $[1/2,1)$ for $t\ge0$. It exists globally
+forward and converges to $L\le1$. If $L<1$, then
+$y'=t(1-y^2)\to+\infty$, contradicting boundedness.
+Hence $L=1$.
+
+To bound the slope, set $z=1-y>0$. Then
+$z'=-t(1+y)z\le-3tz/2$, giving
+$z\le\tfrac12 e^{-3t^2/4}$. Thus
+$0\le y'=t(1+y)z\le te^{-3t^2/4}\to0$.
+\end{tcolorbox}
+
+\subsubsection{Symmetry and sketching}
+Verify a proposed symmetry by transforming a solution and
+using the chain rule. This may transfer conclusions between
+regions. Combine signs, curvature, barriers, limits and
+intervals of existence into a sketch. Mark equilibria and
+vertical asymptotes; do not extend curves past their endpoints.
+
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Exam-style wording: central symmetry}\par\smallskip
+For $y'=1-xy$, put $z(x)=-y(-x)$. Then
+$z'(x)=y'(-x)=1+xy(-x)=1-xz(x)$.
+Thus rotation by $180^\circ$ preserves the solution family,
+not necessarily each individual solution.
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=1.35cm]
+    \draw[->] (-3.45,0) -- (3.45,0) node[right] {$x$};
+    \draw[->] (0,-1.85) -- (0,1.85) node[above] {$y$};
+    \node[below right] at (0,0) {$O$};
+    \draw[thick] plot[smooth] coordinates {(-3.20,-0.35528) (-3.10,-0.36938) (-3.00,-0.38428) (-2.90,-0.39992) (-2.80,-0.41619) (-2.70,-0.43292) (-2.60,-0.44987) (-2.50,-0.46673) (-2.40,-0.48308) (-2.30,-0.49842) (-2.20,-0.51213) (-2.10,-0.52350) (-2.00,-0.53172) (-1.90,-0.53588) (-1.80,-0.53503) (-1.70,-0.52815) (-1.60,-0.51427) (-1.50,-0.49241) (-1.40,-0.46173) (-1.30,-0.42149) (-1.20,-0.37118) (-1.10,-0.31053) (-1.00,-0.23955) (-0.90,-0.15861) (-0.80,-0.06840) (-0.70,0.03004) (-0.60,0.13529) (-0.50,0.24565) (-0.40,0.35916) (-0.30,0.47364) (-0.20,0.58680) (-0.10,0.69634) (0.00,0.80000) (0.10,0.89568) (0.20,0.98151) (0.30,1.05596) (0.40,1.11783) (0.50,1.16634) (0.60,1.20114) (0.70,1.22229) (0.80,1.23023) (0.90,1.22577) (1.00,1.21000) (1.10,1.18425) (1.20,1.14998) (1.30,1.10878) (1.40,1.06222) (1.50,1.01186) (1.60,0.95913) (1.70,0.90535) (1.80,0.85166) (1.90,0.79904) (2.00,0.74826) (2.10,0.69991) (2.20,0.65441) (2.30,0.61203) (2.40,0.57290) (2.50,0.53703) (2.60,0.50435) (2.70,0.47471) (2.80,0.44793) (2.90,0.42379) (3.00,0.40205) (3.10,0.38248) (3.20,0.36484)};
+    \draw[thick,dashed] plot[smooth] coordinates {(-3.20,-0.36484) (-3.10,-0.38248) (-3.00,-0.40205) (-2.90,-0.42379) (-2.80,-0.44793) (-2.70,-0.47471) (-2.60,-0.50435) (-2.50,-0.53703) (-2.40,-0.57290) (-2.30,-0.61203) (-2.20,-0.65441) (-2.10,-0.69991) (-2.00,-0.74826) (-1.90,-0.79904) (-1.80,-0.85166) (-1.70,-0.90535) (-1.60,-0.95913) (-1.50,-1.01186) (-1.40,-1.06222) (-1.30,-1.10878) (-1.20,-1.14998) (-1.10,-1.18425) (-1.00,-1.21000) (-0.90,-1.22577) (-0.80,-1.23023) (-0.70,-1.22229) (-0.60,-1.20114) (-0.50,-1.16634) (-0.40,-1.11783) (-0.30,-1.05596) (-0.20,-0.98151) (-0.10,-0.89568) (0.00,-0.80000) (0.10,-0.69634) (0.20,-0.58680) (0.30,-0.47364) (0.40,-0.35916) (0.50,-0.24565) (0.60,-0.13529) (0.70,-0.03004) (0.80,0.06840) (0.90,0.15861) (1.00,0.23955) (1.10,0.31053) (1.20,0.37118) (1.30,0.42149) (1.40,0.46173) (1.50,0.49241) (1.60,0.51427) (1.70,0.52815) (1.80,0.53503) (1.90,0.53588) (2.00,0.53172) (2.10,0.52350) (2.20,0.51213) (2.30,0.49842) (2.40,0.48308) (2.50,0.46673) (2.60,0.44987) (2.70,0.43292) (2.80,0.41619) (2.90,0.39992) (3.00,0.38428) (3.10,0.36938) (3.20,0.35528)};
+    \draw[thin,densely dotted] (-1,-1.21000) -- (1,1.21000);
+    \fill (1,1.21000) circle (1.5pt) node[above right] {$P$};
+    \fill (-1,-1.21000) circle (1.5pt) node[below left] {$-P$};
+    \node[above] at (1.95,0.77338) {$y(x)$};
+    \node[below] at (-1.95,-0.77338) {$z(x)=-y(-x)$};
+  \end{tikzpicture}
+\end{center}
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Lecture example: analytical check}\par\smallskip
+For $y'=t(1-y^2)$, separation for $y\ne\pm1$ gives
+\[
+ \tfrac12\ln\left|\frac{1+y}{1-y}\right|
+ =\tfrac12t^2+C,\qquad
+ y=\frac{A-e^{-t^2}}{A+e^{-t^2}}.
+\]
+Here $A=(1+y_0)/(1-y_0)$ for $y(0)=y_0\ne\pm1$.
+Include $y=\pm1$ separately and exclude zeros of the
+denominator. For $y_0=1/2$, $A=3$, confirming
+$y\to1$ and $y'=12te^{-t^2}/(3+e^{-t^2})^2\to0$.
+\end{tcolorbox}
+
+\subsection{Supplementary stability analysis}
+An equilibrium is asymptotically stable if solutions starting
+sufficiently close stay close and converge to it as $t\to\infty$.
+It is unstable if arbitrarily small initial deviations can
+leave a fixed neighbourhood.
+
+\subsubsection{Perturbation analysis}
+Write $y=C+\varepsilon(t)$ with $f(t,C)=0$.
+Taylor-expand in $y$ about $C$, holding $t$ fixed:
+\[
+ \varepsilon'=f(t,C+\varepsilon)
+ =f_y(t,C)\varepsilon+O(\varepsilon^2).
+\]
+The linearized equation $\eta'=f_y(t,C)\eta$ predicts
+growth or decay near equilibrium. The approximation is local
+in the deviation, not necessarily uniform in time. Growth of
+the linearized perturbation is not a claim of unbounded growth
+of the exact solution. If the linear coefficient vanishes,
+higher-order terms may be needed.
+
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Exam-style wording: perturbation analysis}\par\smallskip
+For $y'=t(1-y^2)$, $C=\pm1$ and $f_y(t,C)=-2tC$.
+The exact perturbation equation is
+$\varepsilon'=-2tC\varepsilon-t\varepsilon^2$.
+\[
+ \begin{array}{c|c|c}
+ C&\eta'&\eta(t)\\ \hline
+ 1&-2t\eta&\varepsilon_0e^{-t^2}\\
+ -1&2t\eta&\varepsilon_0e^{t^2}
+ \end{array}
+\]
+The linearized perturbation decays near $1$ and grows near
+$-1$, predicting stability and instability respectively.
+The sign regions and barriers confirm this classification.
+Near $1$, $(\log|\varepsilon|)'=-t(2+\varepsilon)\le-t$
+for $|\varepsilon|<1$, confirming decay.
+\end{tcolorbox}
+
+\subsubsection{Autonomous equations and phase portraits}
+For $y'=f(y)$, at $f(C)=0$ the linearized equation is
+$\eta'=k\eta$, $k=f'(C)$, giving $\eta=\eta_0e^{kt}$.
+For continuously differentiable $f$, the criterion is
+\[
+ f'(C)<0:\ \text{asymptotically stable},\qquad
+ f'(C)>0:\ \text{unstable}.
+\]
+If $f'(C)=0$, examine signs or higher-order terms.
+
+A scalar phase portrait (phase line) marks equilibria on the
+state axis, with arrows towards increasing $y$ where $f>0$
+and decreasing $y$ where $f<0$. Use bounded monotone limits
+to justify convergence when necessary.
+
+\paragraph{Time-translation invariance.}
+If $y(t)$ solves an autonomous equation on $I$, then
+$z(t)=y(t-c)$ solves it on $I+c$, since $z'=f(z)$.
+Thus horizontal placement of representative curves is arbitrary.
+This need not hold for non-autonomous equations.
+
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Lecture example: chemical kinetics}\par\smallskip
+For $A+B\to C+D$, let $c$ be product amount, initially zero.
+With initial reactants $a_0<b_0$, a rate proportional to their
+amounts gives $c'=\lambda(a_0-c)(b_0-c)$, $\lambda>0$.
+Equilibria are $a_0,b_0$, and $f'(c)=\lambda(2c-a_0-b_0)$.
+Thus $a_0$ is stable and $b_0$ unstable.
+Only $0\le c\le a_0$ is physically admissible.
+\[
+ \begin{tikzpicture}[baseline=(current bounding box.center)]
+ \draw (-3,0)--(3,0) node[right] {$c$};
+ \draw[->,thick] (-2.6,0)--(-1.3,0);
+ \draw[->,thick] (.6,0)--(-.6,0);
+ \draw[->,thick] (1.3,0)--(2.6,0);
+ \fill (-1,0) circle (2pt) node[above=4pt] {$a_0$};
+ \draw[fill=white] (1,0) circle (2pt) node[above=4pt] {$b_0$};
+ \node[below=5pt] at (-1,0) {stable};
+ \node[below=5pt] at (1,0) {unstable};
+ \end{tikzpicture}
+\]
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Lecture example: logistic population growth}\par\smallskip
+Birth rate $\alpha y$ and death rate $\beta y+\gamma y^2$
+give
+\[
+ y'=(\alpha-\beta)y-\gamma y^2=\lambda y(1-y/K),
+ \qquad \lambda=\alpha-\beta>0,\quad K=\lambda/\gamma,
+\]
+where $\gamma>0$. The equilibria are $0,K$; $f'(0)=\lambda$
+and $f'(K)=-\lambda$. Thus $0$ is unstable and $K$ stable.
+Positive populations increase below $K$ and decrease above it;
+uniqueness and bounded monotone convergence give $y\to K$.
+\begin{center}
+\begin{tikzpicture}[x=2.6cm,y=3cm]
+  \draw[->] (0,0)--(1.45,0) node[right] {$y$};
+  \draw[->] (0,-.42)--(0,.38) node[above] {$f(y)$};
+  \draw[thick,domain=0:1.3,samples=80] plot (\x,{\x*(1-\x)});
+  \node[below left] at (0,0) {$0$};
+  \node[below left] at (1,0) {$K$};
+  \draw[dashed,black!45] (1,0)--(1,-.65);
+  \draw[thin] (0,-.65)--(1.45,-.65) node[right] {$y$};
+  \draw[->,thick] (.15,-.65)--(.85,-.65);
+  \draw[->,thick] (1.38,-.65)--(1.12,-.65);
+  \draw[fill=white] (0,-.65) circle (1.8pt);
+  \fill (1,-.65) circle (1.8pt);
+  \node[below=4pt] at (0,-.65) {unstable};
+  \node[below=4pt] at (1,-.65) {stable};
+\end{tikzpicture}
+\end{center}
+\end{tcolorbox}
+
+\subsection{Choosing a qualitative method}
+For a scalar autonomous equation, the sign of $f$ on each
+side of an equilibrium is often sufficient to classify its
+stability. Perturbation analysis provides the approximate
+rate of convergence or departure, and generalizes to coupled
+systems via the Jacobian matrix. Neither local method by itself
+determines finite-time blow-up far from equilibrium.
+
+\subsection{Supplementary separation and exactness examples}
+\subsubsection{Separable equations}
+For $y'=p(x)g(y)$, divide by $g(y)\ne0$ to obtain
+$q(y)y'=p(x)$, where $q=1/g$. If $F'=q$ and $G'=p$,
+the reverse chain rule gives
+\[
+ \frac{d}{dx}F(y(x))=p(x),\qquad F(y(x))=G(x)+C.
+\]
+Differentiation verifies the converse. For $y(x_0)=y_0$,
+\[
+ F(y(x))-F(y_0)=\int_{x_0}^x p(t)\,dt
+ =\int_{y_0}^{y(x)}q(u)\,du.
+\]
+The differential notation $q(y)\,dy=p(x)\,dx$ is shorthand
+for this substitution. Check roots of $g$ as constant solutions
+before dividing. Where uniqueness holds, nonconstant solutions
+cannot attain these roots. Select a differentiable branch
+satisfying the original equation and initial data.
+
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Example: separation and branch selection}\par\smallskip
+For $y'=x/y$, $y(0)=2$, integrate $yy'=x$ to get
+$y^2-4=x^2$. The initial condition and continuity select
+$y=\sqrt{x^2+4}$, valid on $\mathbb R$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Example: recover an excluded solution}\par\smallskip
+For $\tan x\,y'+y=1$, on a regular interval,
+$y'=\cot x(1-y)$. The constant $y=1$ is a solution.
+For $y\ne1$,
+\[
+ -\ln|1-y|=\ln|\sin x|+C,\qquad y=1-\frac A{\sin x}.
+\]
+Allowing $A=0$ recovers the constant solution.
+Work where $\sin x$ and $\cos x$ are nonzero.
+\end{tcolorbox}
+
+\subsubsection{Exact equations}
+The equation $P+Qy'=0$ is exact if a potential $F$ exists
+with $F_x=P$, $F_y=Q$. Then $dF=P\,dx+Q\,dy$ and
+the chain rule gives $dF(x,y(x))/dx=0$. The implicit
+solution is $F(x,y)=C$, with $C=F(x_0,y_0)$ for an IVP.
+
+If $P,Q$ have continuous first partial derivatives on an
+open simply connected domain, exactness is equivalent to
+$P_y=Q_x$. Necessity follows from equality of mixed partials.
+On a domain with holes the condition need not be sufficient.
+Construct $F=\int P\,dx+h(y)$, then impose $F_y=Q$ to
+determine $h$. The integration term is a function of the
+other variable. Alternatively integrate $Q$ first.
+
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Example: exact equation}\par\smallskip
+For $6y(y-x)y'+2x-3y^2=0$, we have
+$P=2x-3y^2$, $Q=6y^2-6xy$ and $P_y=Q_x=-6y$.
+Thus
+\[
+ F=x^2-3xy^2+h(y),\qquad
+ F_y=-6xy+h'(y)=6y^2-6xy.
+\]
+Hence $h'(y)=6y^2$ and $x^2-3xy^2+2y^3=C$.
+The scalar integration constant is absorbed into $C$.
+\end{tcolorbox}
+
+\subsection{First-order DE techniques}\label{sec:de-first-order-techniques}
+Recognize structure before calculating. For $y'+p(x)y=f(x)$,
+use $\mu=e^{\int p(x)\,dx}$ and $(\mu y)'=\mu f$.
+With constant coefficients, complementary function and
+particular integral may be quicker; if exponential forcing
+is a homogeneous solution, multiply the trial by $x$.
+If $b=a'$, recognize $ay'+by=(ay)'$.
+Swap variables using $dx/dy=1/y'$ where $y'\ne0$ if useful.
+For $y'=F(ax+by)$, $b\ne0$, put $u=ax+by$ to obtain
+$u'=a+bF(u)$, autonomous and separable.
+Check excluded solutions and branches (see Calculus notes
+on implicit relations).
+
+\begin{tcolorbox}[enhanced,frame hidden,interior hidden,
+ borderline={0.35pt}{0pt}{black},sharp corners,
+ left=9pt,right=9pt,top=8pt,bottom=8pt,
+ before skip=10pt,after skip=12pt,breakable]
+\textbf{Examples: recognize structure}\par\smallskip
+\[
+ \begin{aligned}
+ y'-y=e^x&:\quad y_p=Bxe^x,\\
+ x\sin x\,y'+(\sin x+x\cos x)y&=(x\sin x\,y)',\\
+ y'=1/(e^y-x)&\ \Rightarrow\ dx/dy+x=e^y,\\
+ y'=(x-y)^2,\quad u=x-y&\ \Rightarrow\ u'=1-u^2.
+ \end{aligned}
+\]
+Verify the original equation, especially at excluded points.
+\end{tcolorbox}
+
