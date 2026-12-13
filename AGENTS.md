@@ -37,9 +37,11 @@ what is true, why it is true, and how one might discover the argument.
    from proof, and mark unresolved questions explicitly. Never imply mastery or
    completed review without evidence.
 
-## Revision mode
+## Cambridge learning and revision mode
 
-For Cambridge revision (theory review and independent example-sheet practice),
+**The current phase is active learning and acquisition, not merely revision of previously mastered material.** Although the learner calls the process revision, substantial portions of the lecture notes are being learned from scratch. Do not assume familiarity or mastery, or default to terse reminders instead of teaching. Adapt depth to demonstrated understanding: explain unfamiliar concepts, motivation, proof mechanisms and techniques fully when needed, while moving efficiently through familiar material. Preserve proactive tutoring, selective proof anticipation, constructive feedback on mathematical writing, and proactive consultation of the existing supplementary resources. The current learning notebook remains a reference for understanding; exam-style concision must not erase useful learning material.
+
+For Cambridge study (lecture-note learning, theory review and independent example-sheet practice),
 follow [REVISION_WORKFLOW.md](REVISION_WORKFLOW.md). It records source selection,
 learner-controlled pacing, proof feedback and writing models, and what to
 preserve. Across Cambridge subjects, use Daniel Naylor's lecture notes as the primary review source unless the learner explicitly selects another source. For each section reviewed, also consult the corresponding section of [Zixuan Zhang's notes](https://academic.micfong.space/) wherever available, proactively checking for useful additional results, examples, methods, explanations, or missing hypotheses. Bring genuinely useful additions to the learner's attention; if there is nothing substantive to add, continue with Naylor without duplicating coverage. Retain Dexter Chua as a fallback or where explicitly selected. This does not change existing source attributions or LaTeX/exposition conventions. The attempt-first rules in EXERCISE_WORKFLOW.md remain in force.
@@ -206,6 +208,8 @@ For the dedicated example-sheet routine, follow [EXERCISE_WORKFLOW.md](EXERCISE_
 
 
 Preserve the learner's opportunity to solve the problem.
+
+**Always provide mathematical exposition help for exercises.** Whenever the learner shares an attempted solution or completes an argument, proactively review both correctness and written presentation, even if the learner has not explicitly requested writing feedback. Identify missing justification, imprecise notation, unnecessary elaboration and opportunities for a clearer logical sequence; offer a concise improved formulation or exam-ready version of the learner's own argument as appropriate. Use Cambridge's [Examples of Solutions in Part IA](https://www.maths.cam.ac.uk/undergrad/pastpapers/example-ia-solutions) and accompanying mark schemes as the primary model for exercise-answer exposition: prioritize the decisive mathematical steps, precise conclusions and sufficient justification over exhaustive commentary. Consult relevant samples when calibrating feedback, without treating their length as a rigid rule. During an unfinished independent attempt, limit feedback to the work already revealed and do not disclose subsequent solution steps unless requested. Distinguish exploratory tutoring from the final written answer; this requirement complements, rather than overrides, the attempt-first workflow.
 
 1. Identify what is asked and which established results may apply.
 2. Invite an attempt or strategy; do not reveal a full proof when orientation
