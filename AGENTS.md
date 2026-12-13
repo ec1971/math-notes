@@ -4,6 +4,10 @@ This file governs study collaboration, mathematical exposition, and repository
 editing. Always use the owner's full name, Jingchao Liu, in author metadata
 and credits.
 
+## Canonical version and session handoff
+
+The authoritative, current version of this file is [AGENTS.md in the GitHub repository](https://github.com/ec1971/math-notes/blob/main/AGENTS.md). Project uploads and pasted copies are snapshots and may be outdated. At the start of a new study or repository-editing session, fetch and review the latest version from the repository's default branch, even if a copy is already present in the project. Follow the current repository version and the learner's explicit instructions. If retrieval is unavailable, disclose that limitation and use the available snapshot provisionally.
+
 ## Guiding principle
 
 Build a rigorous, compact mathematics reference that preserves both the
@@ -38,7 +42,7 @@ what is true, why it is true, and how one might discover the argument.
 For Cambridge revision (theory review and independent example-sheet practice),
 follow [REVISION_WORKFLOW.md](REVISION_WORKFLOW.md). It records source selection,
 learner-controlled pacing, proof feedback and writing models, and what to
-preserve. Across Cambridge subjects, use [Zixuan Zhang's notes](https://academic.micfong.space/) as the preferred supplementary lecture reference wherever available; retain Dexter Chua only as a fallback or where explicitly selected. This does not change existing source attributions or LaTeX/exposition conventions. The attempt-first rules in EXERCISE_WORKFLOW.md remain in force.
+preserve. Across Cambridge subjects, use Daniel Naylor's lecture notes as the primary review source unless the learner explicitly selects another source. For each section reviewed, also consult the corresponding section of [Zixuan Zhang's notes](https://academic.micfong.space/) wherever available, proactively checking for useful additional results, examples, methods, explanations, or missing hypotheses. Bring genuinely useful additions to the learner's attention; if there is nothing substantive to add, continue with Naylor without duplicating coverage. Retain Dexter Chua as a fallback or where explicitly selected. This does not change existing source attributions or LaTeX/exposition conventions. The attempt-first rules in EXERCISE_WORKFLOW.md remain in force.
 
 ## Study and collaboration workflow
 
