@@ -1392,6 +1392,18 @@ In contrast, a fixed point of the autonomous ODE $y'=f(y)$
 satisfies $f(C)=0$.
 \end{defi}
 
+\begin{remark}[Connection with forward Euler]
+In the earlier Euler approximation, $x_n=nh$ denoted the grid
+point and $y_n$ the approximate state at that point. Here $x_n$
+denotes the state itself, playing the role of the earlier $y_n$.
+For fixed $h$, the earlier recurrence
+$y_{n+1}=(1+3h/5)y_n$ is an autonomous discrete equation with
+$f(u)=(1+3h/5)u$. Previously the recurrence was a tool for
+approximating a continuous ODE; here the discrete sequence
+itself is the object of study. No grid in the state space
+is required.
+\end{remark}
+
 \subsubsection{Perturbation analysis}
 
 To investigate stability, choose an initial state $x_0$ close to
@@ -1434,3 +1446,54 @@ The two columns describe the same trajectory. The perturbation
 is not imposed anew at each step; it is the displacement
 $\varepsilon_n=x_n-2$ determined by the recurrence.
 \end{eg}
+
+\paragraph{Exact perturbation equation.}
+Substituting $x_n=x_f+\varepsilon_n$ and
+$x_{n+1}=x_f+\varepsilon_{n+1}$ into the original recurrence,
+\[
+  x_f+\varepsilon_{n+1}=f(x_f+\varepsilon_n)
+  \quad\Longrightarrow\quad
+  \boxed{\varepsilon_{n+1}=f(x_f+\varepsilon_n)-x_f.}
+\]
+This is an exact recurrence for the displacement, with no
+approximation so far.
+
+\paragraph{Linearization.}
+Assume $f$ is three times continuously differentiable near $x_f$.
+Taylor expand about $x_f$, treating $\varepsilon_n$ as the increment:
+\[
+  f(x_f+\varepsilon_n)
+  =\underbrace{f(x_f)}_{=x_f}
+   +f'(x_f)\varepsilon_n
+   +\frac{f''(x_f)}{2!}\varepsilon_n^2
+   +O(\varepsilon_n^3).
+\]
+The constant terms cancel in the exact perturbation equation:
+\[
+  \boxed{\varepsilon_{n+1}
+     =f'(x_f)\varepsilon_n+O(\varepsilon_n^2).}
+\]
+Neglecting the higher-order terms, define a new sequence by
+\[
+  \boxed{\tilde{\varepsilon}_{n+1}
+    =k\tilde{\varepsilon}_n,\qquad
+    k=f'(x_f),\qquad
+    \tilde{\varepsilon}_0=\varepsilon_0.}
+\]
+The coefficient $k$ is constant because $x_f$ is fixed.
+
+\begin{center}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{c|l}
+    \textbf{Sequence} & \textbf{Meaning}\\ \hline
+    $x_n$ & Original state\\
+    $\varepsilon_n$ & Exact displacement $x_n-x_f$\\
+    $\tilde{\varepsilon}_n$ & Linearized displacement
+  \end{tabular}
+\end{center}
+The first two describe the same trajectory in different
+coordinates; the third is a new sequence governed by a
+linear recurrence, with matching initial data.
+The Taylor approximation is local in the displacement;
+it does not by itself guarantee that the exact and linearized
+sequences remain close for arbitrarily large $n$.
