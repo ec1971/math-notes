@@ -133,49 +133,22 @@ solution can attain $y=1$ there.
 \end{eg}
 
 
-\begin{tcolorbox}[
-  enhanced, frame hidden, interior hidden,
-  borderline={0.35pt}{0pt}{black},
-  sharp corners, left=9pt, right=9pt, top=8pt, bottom=8pt,
-  before skip=12pt, after skip=12pt, breakable
-]
-  \setlength{\parindent}{0pt}
-  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
-  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
-  \textbf{Computational procedure}\par\smallskip
-  Given an initial condition $y(x_0)=y_0$, we can compute the
-  solution directly in the independent variable:
-
-  \begin{enumerate}[label=\arabic*.,leftmargin=*,labelsep=0.6em,itemsep=5pt,topsep=5pt,parsep=0pt]
-    \item \textbf{Separate the dependence on $x$ and $y$.}
-      Rearrange the equation into $q(y)y'=p(x)$, checking separately
-      any solutions that may be excluded by division.
-
-    \item \textbf{Integrate with respect to the independent variable.}
-      Use a dummy variable $t$ and the same limits on both sides:
-      \[
-        \int_{x_0}^{x}q(y(t))y'(t)\,dt
-        =\int_{x_0}^{x}p(t)\,dt.
-      \]
-
-    \item \textbf{Evaluate the integrals.}
-      Recognize the left integrand by the chain rule:
-      \[
-        [F(y(t))]_{x_0}^{x}=[G(t)]_{x_0}^{x}.
-      \]
-      Evaluate at the endpoints, using the initial condition:
-      \[
-        \boxed{F(y(x))-F(y_0)=G(x)-G(x_0).}
-      \]
-      If an endpoint is improper, evaluate the integral by the
-      corresponding limit, provided it exists.
-
-    \item \textbf{Recover the solution.}
-      Solve for $y(x)$ where possible, selecting the branch that
-      satisfies the initial condition. Otherwise retain the implicit
-      relation. Check the interval on which the original equation holds.
-  \end{enumerate}
-\end{tcolorbox}
+\begin{remark}[Initial-value problems]
+For $y(x_0)=y_0$, integrate the separated equation
+$q(y)y'=p(x)$ with respect to the independent variable:
+\[
+  \int_{x_0}^{x}q(y(t))y'(t)\,dt
+  =\int_{x_0}^{x}p(t)\,dt.
+\]
+By the chain rule, if $F'=q$ and $G'=p$, this gives
+\[
+  F(y(x))-F(y_0)=G(x)-G(x_0).
+\]
+Check solutions excluded by division, choose the branch satisfying
+the initial condition, and restrict to an interval on which the
+original equation holds. If an integral is improper, its
+corresponding limit must exist.
+\end{remark}
 
 \begin{eg}[Separable initial-value problem]
 Solve $y'=x/y$, with $y(0)=2$.
@@ -303,42 +276,21 @@ Necessity follows from equality of mixed partial derivatives:
   remains necessary but need not be sufficient for a global potential.
 \end{remark}
 
-\begin{tcolorbox}[
-  enhanced, frame hidden, interior hidden,
-  borderline={0.35pt}{0pt}{black},
-  sharp corners, left=9pt, right=9pt, top=8pt, bottom=8pt,
-  before skip=12pt, after skip=12pt, breakable
-]
-  \setlength{\parindent}{0pt}
-  \textbf{Computational procedure}\par\smallskip
-  Given $P(x,y)+Q(x,y)y'=0$:
-  \begin{enumerate}[label=\arabic*.,leftmargin=*,labelsep=0.6em,itemsep=5pt,topsep=5pt,parsep=0pt]
-    \item \textbf{Test exactness.} Compare
-      $\partial P/\partial y$ and $\partial Q/\partial x$,
-      taking the domain into account.
-    \item \textbf{Integrate $P$ with respect to $x$.}
-      Choose an antiderivative $A(x,y)$ of $P$ in $x$ and write
-      \[
-        f(x,y)=A(x,y)+g(y),\qquad
-        A(x,y)=\int P(x,y)\,dx.
-      \]
-      The integration term is a function of $y$ rather than a scalar.
-    \item \textbf{Determine $g$.} Impose
-      $\partial f/\partial y=Q$:
-      \[
-        g'(y)=Q(x,y)-\frac{\partial A}{\partial y}.
-      \]
-      The exactness criterion makes the $x$-derivative of the
-      right-hand side zero. In the usual rectangular-domain
-      calculation it therefore depends only on $y$. Integrate
-      in $y$ to recover $g$.
-    \item \textbf{Recover the solution.} Set $f(x,y)=C$;
-      for an initial condition $y(x_0)=y_0$, set
-      $C=f(x_0,y_0)$. Solve for the appropriate branch where possible.
-  \end{enumerate}
-  One may equally start by integrating $Q$ with respect to $y$,
-  then determine the remaining function of $x$.
-\end{tcolorbox}
+To construct the potential, first check the exactness criterion
+and integrate $P$ with respect to $x$:
+\[
+  f(x,y)=A(x,y)+g(y),\qquad A_x=P.
+\]
+Imposing $f_y=Q$ gives
+\[
+  g'(y)=Q(x,y)-A_y(x,y).
+\]
+By the exactness criterion, the right-hand side has zero
+$x$-derivative; on a rectangular domain it therefore depends
+only on $y$. Integrating recovers $g$, and the solution is
+$f(x,y)=C$, where $C=f(x_0,y_0)$ for a prescribed initial
+condition. One may equally begin by integrating $Q$ in $y$.
+Select the appropriate branch where possible.
 
 \begin{eg}[Exact equation]
 Solve
@@ -841,7 +793,6 @@ perturbation equation is
 \]
 We seek an approximation valid for small $\varepsilon$.
 
-\paragraph{Linearize about the equilibrium.}
 Taylor-expand $f(t,y)$ in its second variable about $y=C$,
 holding $t$ fixed. For small $\varepsilon$, assuming sufficient
 smoothness in $y$,
@@ -864,10 +815,8 @@ instability. If the linear term vanishes, higher-order terms
 may be needed; the approximation alone need not establish
 long-time behaviour of the nonlinear solution.
 
-\paragraph{Solving the linearized ODE.}
-The motivation for linearization is that the perturbation
-equation is now approximately linear and can be solved by
-separation of variables. For $y'=t(1-y^2)$,
+\begin{eg}[Linearization at two equilibria]
+For $y'=t(1-y^2)$,
 \[
   \frac{\partial f}{\partial y}(t,y)=-2ty.
 \]
@@ -887,183 +836,60 @@ for $\varepsilon_0\ne0$. This predicts that $C=1$ is
 asymptotically stable and $C=-1$ is unstable. Growth of the
 linearized perturbation does not assert that the exact
 nonlinear solution itself grows without bound.
+\end{eg}
 
-\begin{tcolorbox}[
-  enhanced, frame hidden, interior hidden,
-  borderline={0.35pt}{0pt}{black},
-  sharp corners, left=9pt, right=9pt, top=8pt, bottom=8pt,
-  before skip=12pt, after skip=12pt, breakable
-]
-  \setlength{\parindent}{0pt}
-  \textbf{Supplementary details: Taylor expansion in the perturbation}
-  \par\smallskip
+\begin{remark}[Taylor expansion with time held fixed]
+At each time $t$, compare the rates $f(t,C)$ and
+$f(t,C+\varepsilon)$ at the same time, varying only the state.
+Define the one-variable function
+\[
+  g_t(x)=f(t,C+x).
+\]
+Here $x$ is an arbitrary displacement, not the unknown
+$\varepsilon(t)$. By the chain rule, with $t$ and $C$ fixed,
+\[
+  g_t'(x)=f_y(t,C+x),\qquad
+  g_t''(x)=f_{yy}(t,C+x).
+\]
+If $f(t,\cdot)$ is $C^2$ near $C$, Taylor's theorem at $x=0$
+and $f(t,C)=0$ give
+\[
+  g_t(x)=f_y(t,C)x+\frac12f_{yy}(t,C)x^2+o(x^2).
+\]
+Evaluating at $x=\varepsilon(t)$ recovers the expansion of
+$\varepsilon'(t)$. Thus the Taylor coefficients may depend on
+$t$; it is the displacement, not time, that must be small.
 
-  \textbf{1. Why hold $t$ fixed?}
-  At any given time $t$, we want to compare the prescribed
-  rates of change at equilibrium and at a nearby state:
-  \[
-    \underbrace{f(t,C)}_{\text{equilibrium}}
-    \qquad\text{and}\qquad
-    \underbrace{f(t,C+\varepsilon)}_{\text{perturbed state}}.
-  \]
-  The comparison is made at the same time; only the second
-  input changes. Thus we expand in the deviation from $C$,
-  not in time.
+Writing $a(t)=f_y(t,C)$ and $R(t,x)=O(x^2)$ for fixed $t$,
+the relative error when $a(t)\ne0$ satisfies
+\[
+  \frac{|R(t,x)|}{|a(t)x|}=O(|x|)\to0.
+\]
+If $a(t)=0$, the neglected terms may instead govern the
+behaviour. The remainder estimate for each fixed $t$ need
+not be uniform on an unbounded time interval, nor does a
+small initial displacement guarantee that the displacement
+remains small.
+\end{remark}
 
-  \textbf{2. Define a single-variable function.}
-  Fix an arbitrary $t$ and define
-  \[
-    \boxed{g_t(x):=f(t,C+x).}
-  \]
-  Here $x$ is a freely varying scalar representing a possible
-  deviation. In the ordinary Taylor formula about $x_0=0$,
-  the increment $h=x-x_0$ is precisely $x$. The actual
-  deviation $\varepsilon(t)$ is one particular value we can
-  substitute for $x$ at each time. In particular,
-  \[
-    \varepsilon'(t)=g_t(\varepsilon(t)).
-  \]
-  We can approximate the function $g_t$ without knowing
-  the solution $\varepsilon(t)$.
-
-  \begin{center}
-    \renewcommand{\arraystretch}{1.25}
-    \begin{tabular}{ll}
-      \textbf{Component} & \textbf{Role}\\ \hline
-      $g_t$ & Function being expanded\\
-      $x$ & Independent variable (possible deviation)\\
-      $t$ & Fixed time parameter\\
-      $C$ & Constant equilibrium\\
-      $x=0$ & Expansion point (equivalently, $y=C$)
-    \end{tabular}
-  \end{center}
-  The subscript $t$ identifies a member of the family of
-  single-variable functions. During differentiation in $x$,
-  both $t$ and $C$ are constants.
-
-  \textbf{3. Apply ordinary single-variable Taylor's theorem.}
-  Assuming $f(t,\cdot)$ is twice continuously differentiable near
-  $C$, the second-order Maclaurin expansion is
-  \[
-    g_t(x)=g_t(0)+g_t'(0)x
-      +\frac12g_t''(0)x^2+o(x^2).
-  \]
-  \textbf{Translating the derivatives.}
-  The variable $y$ is the second input of the original
-  function $f(t,y)$; it is not a new independent variable of
-  $g_t$. In the composition $g_t(x)=f(t,C+x)$, this input
-  takes the value $y=C+x$. Holding $t$ fixed, the chain rule gives
-  \[
-    \begin{aligned}
-      g_t'(x)
-      &=\frac{\partial f}{\partial y}(t,C+x)
-        \underbrace{\frac{d}{dx}(C+x)}_{=1}\\
-      &=\frac{\partial f}{\partial y}(t,C+x).
-    \end{aligned}
-  \]
-  Differentiating again in the same way,
-  \[
-    g_t''(x)=\frac{\partial^2 f}{\partial y^2}(t,C+x).
-  \]
-
-  \textbf{Evaluate at the expansion point.}
-  The Taylor coefficients use derivatives at $x_0=0$, not
-  at a general $x$. Thus
-  \[
-    \begin{aligned}
-      g_t(0)&=f(t,C)=0,\\
-      g_t'(0)&=\frac{\partial f}{\partial y}(t,C),\\
-      g_t''(0)&=\frac{\partial^2 f}{\partial y^2}(t,C).
-    \end{aligned}
-  \]
-  The evaluation point changes from $(t,C+x)$ to $(t,C)$
-  because $x=0$. The variable of partial differentiation
-  remains $y$, the second input of $f$.
-  Substituting these coefficients into the Taylor formula gives
-  \[
-    \begin{aligned}
-      f(t,C+x)
-      ={}&\frac{\partial f}{\partial y}(t,C)x\\
-      &+\frac12\frac{\partial^2 f}{\partial y^2}(t,C)x^2
-       +o(x^2).
-    \end{aligned}
-  \]
-  Since $t$ was arbitrary, this is a family of single-variable
-  expansions, one for each time $t$. The coefficients can
-  depend on $t$; there is no assumption that $t$ is small.
-
-  \textbf{4. Return to the perturbation ODE.}
-  Evaluate the expansion at $x=\varepsilon(t)$
-  and substitute into the exact perturbation equation. This gives
-  \[
-    \varepsilon'(t)
-    =\frac{\partial f}{\partial y}(t,C)\varepsilon(t)
-       +O(\varepsilon(t)^2).
-  \]
-  Retaining only the first-order term, we approximate the
-  rate of change of the deviation by
-  \[
-    \boxed{\varepsilon'(t)\approx
-      \frac{\partial f}{\partial y}(t,C)\varepsilon(t).}
-  \]
-  During the Taylor expansion, $t$ is a fixed parameter;
-  in the resulting ODE, $t$ is again the independent
-  variable and $\varepsilon(t)$ evolves with time.
-
-  \textbf{Why neglect higher-order terms?}
-  Write $a(t)=\frac{\partial f}{\partial y}(t,C)$ and denote
-  the remainder by $R(t,x)=O(x^2)$ as $x\to0$ for fixed $t$.
-  If $a(t)\ne0$, then
-  \[
-    \frac{|R(t,x)|}{|a(t)x|}=O(|x|)\longrightarrow0.
-  \]
-  Thus the error is small relative to the linear term.
-  Here $\approx$ is shorthand for the stated Taylor remainder
-  estimate, not an exact equality. If $a(t)=0$, the linear
-  approximation may lose the leading nonzero term, and
-  higher-order terms may be needed to determine stability.
-
-  \textbf{Does the approximation remain valid as time varies?}
-  We fixed an arbitrary $t$, not one particular time. The
-  expansion is available at every $t$, with coefficients
-  depending on $t$. However, a remainder estimate for each
-  fixed $t$ need not hold uniformly over an unbounded time
-  interval. Moreover, small initial deviation does not
-  guarantee that the actual deviation stays small. The
-  approximation of the rate of change and the long-time
-  behaviour of the resulting ODE are separate questions.
-
-  \textbf{Example.}
-  For $f(t,y)=t(1-y^2)$ and $C=1$, fix $t$ and define
-  \[
-    g_t(x)=t[1-(1+x)^2].
-  \]
-  Differentiating only in $x$,
-  \[
-    g_t'(x)=-2t(1+x),\qquad g_t''(x)=-2t.
-  \]
-  Thus $g_t(0)=0$, $g_t'(0)=-2t$, and $g_t''(0)=-2t$.
-  Taylor's formula gives
-  \[
-    g_t(x)=-2tx-tx^2.
-  \]
-  This expansion is exact because $g_t$ is quadratic.
-  Substituting $x=\varepsilon(t)$, we obtain
-  \[
-    \varepsilon'=-2t\varepsilon-t\varepsilon^2,
-    \qquad
-    \boxed{\varepsilon'\approx-2t\varepsilon.}
-  \]
-  For $t>0$ and $\varepsilon\ne0$, the error relative to
-  the retained linear term is
-  \[
-    \frac{|t\varepsilon^2|}{|2t\varepsilon|}
-      =\frac{|\varepsilon|}{2}.
-  \]
-  Time cancels, so in this example the relative accuracy
-  of the approximation depends only on the size of the
-  perturbation, not on $t$ (both terms vanish at $t=0$).
-\end{tcolorbox}
+\begin{eg}[Exact expansion of the perturbation]
+For $f(t,y)=t(1-y^2)$ at $C=1$,
+\[
+  g_t(x)=t[1-(1+x)^2]=-2tx-tx^2.
+\]
+Hence the exact perturbation equation is
+$\varepsilon'=-2t\varepsilon-t\varepsilon^2$, and the
+linearized equation is
+$\tilde{\varepsilon}'=-2t\tilde{\varepsilon}$.
+For $t>0$ and $\varepsilon\ne0$, the error relative to the
+linear term is
+\[
+  \frac{|t\varepsilon^2|}{|2t\varepsilon|}
+  =\frac{|\varepsilon|}{2}.
+\]
+In this example the relative accuracy depends only on
+the displacement, not on time (both terms vanish at $t=0$).
+\end{eg}
 
 
 \subsubsection{Autonomous ODEs}
@@ -1447,40 +1273,33 @@ is not imposed anew at each step; it is the displacement
 $\varepsilon_n=x_n-2$ determined by the recurrence.
 \end{eg}
 
-\paragraph{Exact perturbation equation.}
-Substituting $x_n=x_f+\varepsilon_n$ and
-$x_{n+1}=x_f+\varepsilon_{n+1}$ into the original recurrence,
+Substituting $x_n=x_f+\varepsilon_n$ into the recurrence
+gives the exact perturbation equation
 \[
   x_f+\varepsilon_{n+1}=f(x_f+\varepsilon_n)
   \quad\Longrightarrow\quad
   \boxed{\varepsilon_{n+1}=f(x_f+\varepsilon_n)-x_f.}
 \]
-This is an exact recurrence for the displacement, with no
-approximation so far.
-
-\paragraph{Linearization.}
-Assume $f$ is three times continuously differentiable near $x_f$.
-Taylor expand about $x_f$, treating $\varepsilon_n$ as the increment:
+To study small displacements, suppose $f$ is $C^3$ near $x_f$.
+Taylor's theorem and $f(x_f)=x_f$ give
 \[
-  f(x_f+\varepsilon_n)
-  =\underbrace{f(x_f)}_{=x_f}
-   +f'(x_f)\varepsilon_n
-   +\frac{f''(x_f)}{2!}\varepsilon_n^2
-   +O(\varepsilon_n^3).
+  \begin{aligned}
+    \varepsilon_{n+1}
+      &=f(x_f+\varepsilon_n)-x_f\\
+      &=f'(x_f)\varepsilon_n
+        +\frac12f''(x_f)\varepsilon_n^2
+        +O(\varepsilon_n^3)\\
+      &=f'(x_f)\varepsilon_n+O(\varepsilon_n^2).
+  \end{aligned}
 \]
-The constant terms cancel in the exact perturbation equation:
-\[
-  \boxed{\varepsilon_{n+1}
-     =f'(x_f)\varepsilon_n+O(\varepsilon_n^2).}
-\]
-Neglecting the higher-order terms, define a new sequence by
+We therefore study the simpler linearized recurrence
 \[
   \boxed{\tilde{\varepsilon}_{n+1}
     =k\tilde{\varepsilon}_n,\qquad
     k=f'(x_f),\qquad
     \tilde{\varepsilon}_0=\varepsilon_0.}
 \]
-The coefficient $k$ is constant because $x_f$ is fixed.
+Here $k$ is constant.
 
 \begin{center}
   \renewcommand{\arraystretch}{1.2}
