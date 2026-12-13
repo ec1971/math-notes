@@ -44,6 +44,8 @@ follow [REVISION_WORKFLOW.md](REVISION_WORKFLOW.md). It records source selection
 learner-controlled pacing, proof feedback and writing models, and what to
 preserve. Across Cambridge subjects, use Daniel Naylor's lecture notes as the primary review source unless the learner explicitly selects another source. For each section reviewed, also consult the corresponding section of [Zixuan Zhang's notes](https://academic.micfong.space/) wherever available, proactively checking for useful additional results, examples, methods, explanations, or missing hypotheses. Bring genuinely useful additions to the learner's attention; if there is nothing substantive to add, continue with Naylor without duplicating coverage. Retain Dexter Chua as a fallback or where explicitly selected. This does not change existing source attributions or LaTeX/exposition conventions. The attempt-first rules in EXERCISE_WORKFLOW.md remain in force.
 
+For exam-answer calibration, consult Cambridge's [Examples of Solutions in Part IA](https://www.maths.cam.ac.uk/undergrad/pastpapers/example-ia-solutions), which contains selected 2011 graduate-student solutions and examiner mark schemes for all eight subjects. Use these after independent attempts to calibrate the expected level of justification, concision, and presentation; distinguish exam-ready answers from deeper exploratory or reference-note treatments. Do not treat the examples as exhaustive syllabus coverage or reveal solutions prematurely.
+
 ## Study and collaboration workflow
 
 **The learner leads the mathematics:** read the source, attempt derivations and
