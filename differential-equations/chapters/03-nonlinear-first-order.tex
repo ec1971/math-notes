@@ -1497,3 +1497,94 @@ linear recurrence, with matching initial data.
 The Taylor approximation is local in the displacement;
 it does not by itself guarantee that the exact and linearized
 sequences remain close for arbitrarily large $n$.
+
+\paragraph{Solving the linearized recurrence.}
+Since $\tilde{\varepsilon}_{n+1}=k\tilde{\varepsilon}_n$,
+the perturbation forms a geometric sequence:
+\[
+  \boxed{\tilde{\varepsilon}_n=k^n\varepsilon_0.}
+\]
+For $\varepsilon_0\ne0$, its magnitude tends to zero if
+$|k|<1$ and grows without bound if $|k|>1$.
+The sign of $k$ determines whether successive perturbations
+remain on the same side of the fixed point or alternate.
+
+\begin{center}
+\begin{tikzpicture}[x=.43cm,y=.47cm]
+  \foreach \k/\px/\py/\scale/\lo/\hi/\captiontext in {
+    0.65/0/0/1/-1.3/1.5/{Monotonic convergence},
+    -0.65/10/0/1/-1.3/1.5/{Oscillatory convergence},
+    1.25/0/-5/0.27/-1.3/1.8/{Monotonic divergence},
+    -1.25/10/-5/0.27/-1.8/1.8/{Oscillatory divergence}}{
+    \begin{scope}[shift={(\px,\py)}]
+      \draw[->,thin] (-.35,0)--(8.65,0) node[right] {$n$};
+      \draw[->,thin] (0,\lo)--(0,\hi)
+        node[above] {$\tilde{\varepsilon}_n$};
+      \node[below left] at (0,0) {\scriptsize $0$};
+      \foreach \i in {0,...,7}{
+        \pgfmathsetmacro{\v}{\scale*(\k)^(\i)}
+        \pgfmathsetmacro{\w}{\scale*(\k)^(\i+1)}
+        \draw[dashed,black!60] (\i,\v)--({\i+1},\w);
+      }
+      \foreach \i in {0,...,8}{
+        \pgfmathsetmacro{\v}{\scale*(\k)^(\i)}
+        \fill (\i,\v) circle[radius=1.35pt];
+      }
+      \node[font=\small] at (4,-2.1) {\captiontext};
+      \node[font=\small] at (4,-2.8) {$k=\k$};
+    \end{scope}
+  }
+\end{tikzpicture}
+
+{\small Four regimes of the linearized perturbation
+(schematic; vertical scales differ between rows).
+The dashed segments only guide the eye.}
+\end{center}
+
+\begin{prop}[Stability criterion for a discrete fixed point]
+Let $f$ be continuously differentiable near a fixed point $x_f$
+of $x_{n+1}=f(x_n)$. Then
+\[
+  \boxed{
+  \begin{aligned}
+    |f'(x_f)|<1 &\implies x_f\text{ is asymptotically stable},\\
+    |f'(x_f)|>1 &\implies x_f\text{ is unstable}.
+  \end{aligned}}
+\]
+\end{prop}
+\begin{proof}
+By differentiability and $f(x_f)=x_f$, the exact displacement
+satisfies $\varepsilon_{n+1}=k\varepsilon_n+o(\varepsilon_n)$
+as $\varepsilon_n\to0$. If $|k|<1$, choose $q$ with
+$|k|<q<1$. For sufficiently small $|\varepsilon_n|$,
+\[
+  |\varepsilon_{n+1}|\le q|\varepsilon_n|.
+\]
+A sufficiently small initial displacement therefore remains
+in this neighbourhood and tends to zero by geometric decay.
+If $|k|>1$, choose $1<q<|k|$. For sufficiently small nonzero
+$|\varepsilon_n|$, the reverse triangle inequality gives
+$|\varepsilon_{n+1}|\ge q|\varepsilon_n|$. Thus any nonzero
+initial displacement in this neighbourhood must eventually
+leave it, proving instability.
+\end{proof}
+
+\begin{remark}[The boundary case $|k|=1$]
+For $k=1$, the linearized perturbation is constant; for $k=-1$,
+it alternates between $\varepsilon_0$ and $-\varepsilon_0$.
+Neither contracts nor expands in magnitude. The linear criterion
+is inconclusive, and higher-order terms must be considered
+when present. For instance, both
+\[
+  \varepsilon_{n+1}=\varepsilon_n-\varepsilon_n^3,
+  \qquad
+  \varepsilon_{n+1}=\varepsilon_n+\varepsilon_n^3
+\]
+have $k=1$, but for small nonzero $\varepsilon_n$ the first
+contracts its magnitude by a factor $1-\varepsilon_n^2$
+and the second expands it by $1+\varepsilon_n^2$.
+The first converges to zero (the limit of the decreasing
+magnitudes must satisfy $L=L-L^3$); the second is unstable.
+The higher-order terms, though small relative to the linear
+term, determine the change in magnitude in these examples.
+\end{remark}
