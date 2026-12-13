@@ -829,37 +829,24 @@ for forward time.
 
 \subsubsection{Perturbation analysis and stability}
 
-To study stability without solving the nonlinear ODE, introduce
-the deviation from equilibrium:
+Let $C$ be an equilibrium of $y'=f(t,y)$, so $f(t,C)=0$.
+Writing $y(t)=C+\varepsilon(t)$ gives the exact perturbation equation
 \[
-  y(t)=C+\varepsilon(t).
+  \boxed{\varepsilon'=f(t,C+\varepsilon).}
 \]
-Since $C$ is constant, $y'=\varepsilon'$, and the exact
-perturbation equation is
-\[
-  \varepsilon'=f(t,C+\varepsilon).
-\]
-Our goal is to determine whether a small initial deviation stays
-small, tends to zero, or moves away from equilibrium. The quantity
-to analyse is the rate of change $f(t,C+\varepsilon)$, not the
-solution $\varepsilon(t)$ itself. For $\varepsilon\ne0$,
+Stability concerns the evolution of $|\varepsilon(t)|$. For
+$\varepsilon\ne0$,
 \[
   \frac{d}{dt}|\varepsilon|
     =\operatorname{sgn}(\varepsilon)f(t,C+\varepsilon).
 \]
-A negative sign indicates motion towards equilibrium; a positive
-sign indicates motion away. In a non-autonomous equation the
-accumulated effect over time also matters.
+Thus we seek to determine the direction and cumulative effect
+of the rate of change near equilibrium. We can approximate this
+rate by Taylor expansion, or, for autonomous equations, inspect
+its sign directly (see Phase portraits below).
 
-There are two approaches: approximate the rate of change by its
-leading Taylor term, or analyse its sign directly when the exact
-expression permits it. For scalar autonomous equations, the
-direct approach is represented by the phase line below.
-
-\paragraph{Method 1: linearize about the equilibrium.}
-Taylor-expand $f(t,y)$ in its second variable about $y=C$,
-holding $t$ fixed. For small $\varepsilon$, assuming sufficient
-smoothness in $y$,
+\paragraph{Taylor approximation: linearization.}
+Holding $t$ fixed and assuming sufficient smoothness in $y$,
 \[
   \begin{aligned}
     \varepsilon'
@@ -868,41 +855,33 @@ smoothness in $y$,
         +f_y(t,C)\varepsilon+O(\varepsilon^2).
   \end{aligned}
 \]
-Neglecting the higher-order terms gives the linear approximation
+Retaining the linear term gives
 \[
-  \boxed{\varepsilon'\approx f_y(t,C)\varepsilon.}
+  \boxed{\varepsilon'\approx k(t)\varepsilon,\qquad
+         k(t)=f_y(t,C).}
 \]
-We therefore solve the linearized equation
-$\tilde{\varepsilon}'=f_y(t,C)\tilde{\varepsilon}$, with the same initial deviation.
-Decay of $\tilde{\varepsilon}$ to zero predicts asymptotic
-stability, while unbounded growth predicts instability.
-The approximation alone need not establish long-time behaviour
-of the nonlinear solution.
-
-\paragraph{Higher-order Taylor approximation.}
-If the linear term vanishes, retain the first nonzero higher-order
-term instead. At a fixed $t$, if the first nonzero derivative
-in $y$ at $C$ has order $m$, Taylor's theorem gives
+The linearized equation is separable:
 \[
-  \varepsilon'
-  =\frac{1}{m!}\frac{\partial^m f}{\partial y^m}(t,C)
-    \varepsilon^m+o(|\varepsilon|^m).
+  \boxed{\tilde{\varepsilon}'=k(t)\tilde{\varepsilon},
+  \qquad
+  \tilde{\varepsilon}(t)=
+  \varepsilon_0\exp\left(\int_{t_0}^{t}k(s)\,ds\right),}
 \]
-This is the same approximation of the rate of change, carried
-to higher order. The coefficients may be obtained by combining
-known Taylor series of the factors rather than repeatedly
-differentiating the entire function. In the non-autonomous case,
-the leading order and the remainder estimates may depend on $t$.
+where $\tilde{\varepsilon}(t_0)=\varepsilon(t_0)=\varepsilon_0$.
+For the linearized equation, stability at fixed $t_0$ is
+equivalent to the integral being bounded above; asymptotic
+stability holds if it tends to $-\infty$. An unbounded
+above integral gives instability. The sign of $k(t)$ alone
+determines the instantaneous direction of change, not necessarily
+the long-time behaviour. Transferring the linearized conclusions
+to the nonlinear equation requires control of the remainder.
 
-\paragraph{Solving the linearized ODE.}
-The motivation for linearization is that the perturbation
-equation is now approximately linear and can be solved by
-separation of variables. For $y'=t(1-y^2)$,
+\begin{eg}[Linearization]
+For $y'=t(1-y^2)$, the equilibria are $C=\pm1$ and
 \[
   \frac{\partial f}{\partial y}(t,y)=-2ty.
 \]
-Let $\tilde{\varepsilon}$ denote the solution of the linearized equation,
-with $\tilde{\varepsilon}(0)=\varepsilon(0)=\varepsilon_0$.
+Taking $\tilde{\varepsilon}(0)=\varepsilon(0)=\varepsilon_0$ gives
 \[
   \begin{array}{c|c|c}
     \text{Equilibrium} & \text{Linearized ODE}
@@ -911,12 +890,52 @@ with $\tilde{\varepsilon}(0)=\varepsilon(0)=\varepsilon_0$.
     C=-1 & \tilde{\varepsilon}'=2t\tilde{\varepsilon} & \tilde{\varepsilon}(t)=\varepsilon_0 e^{t^2}
   \end{array}
 \]
-As $t\to\infty$, the first perturbation tends to zero,
-whereas the magnitude of the second grows without bound
-for $\varepsilon_0\ne0$. This predicts that $C=1$ is
-asymptotically stable and $C=-1$ is unstable. Growth of the
-linearized perturbation does not assert that the exact
-nonlinear solution itself grows without bound.
+The first perturbation decays to zero; the second grows without
+bound for $\varepsilon_0\ne0$. This predicts asymptotic stability
+at $C=1$ and instability at $C=-1$. Unbounded growth of the
+linearized perturbation does not imply unbounded growth of
+the exact nonlinear solution.
+\end{eg}
+
+\paragraph{Taylor approximation: higher-order terms.}
+If the linear term vanishes, retain the first nonzero Taylor term.
+At fixed $t$, if the first nonzero derivative in $y$ at $C$
+has order $m$, then, under sufficient smoothness,
+\[
+  \varepsilon'
+  =\frac{1}{m!}\frac{\partial^m f}{\partial y^m}(t,C)
+    \varepsilon^m+o(|\varepsilon|^m).
+\]
+In practice, combining known Taylor expansions is often simpler
+than repeatedly differentiating $f$. For non-autonomous equations,
+the leading order and remainder estimates may depend on $t$.
+
+\begin{eg}[Higher-order perturbation (Sheet 2, Q12(iii))]
+Consider
+\[
+  y'=y^3(e^y-1)^2.
+\]
+The only equilibrium is $C=0$. Writing $y=\varepsilon$ gives
+the exact perturbation equation
+\[
+  \varepsilon'=\varepsilon^3(e^\varepsilon-1)^2.
+\]
+Rather than differentiating repeatedly, use the known Taylor
+expansion of the exponential:
+\[
+  \begin{aligned}
+    e^\varepsilon-1&=\varepsilon+\tfrac12\varepsilon^2
+      +O(\varepsilon^3),\\
+    (e^\varepsilon-1)^2&=\varepsilon^2+O(\varepsilon^3),\\
+    \varepsilon'&=\boxed{\varepsilon^5+O(\varepsilon^6)}.
+  \end{aligned}
+\]
+The linear term vanishes, so linearization is inconclusive.
+The leading fifth-order term has the same sign as
+$\varepsilon$ for sufficiently small nonzero $\varepsilon$.
+Thus perturbations move away from zero on both sides,
+and the equilibrium is unstable.
+\end{eg}
 
 \begin{tcolorbox}[
   enhanced, frame hidden, interior hidden,
@@ -1095,39 +1114,6 @@ nonlinear solution itself grows without bound.
   perturbation, not on $t$ (both terms vanish at $t=0$).
 \end{tcolorbox}
 
-
-\begin{eg}[Higher-order perturbation (Sheet 2, Q12(iii))]
-Consider
-\[
-  y'=y^3(e^y-1)^2.
-\]
-The only equilibrium is $C=0$. Writing $y=\varepsilon$ gives
-the exact perturbation equation
-\[
-  \varepsilon'=\varepsilon^3(e^\varepsilon-1)^2.
-\]
-Rather than differentiating repeatedly, use the known Taylor
-expansion of the exponential:
-\[
-  \begin{aligned}
-    e^\varepsilon-1&=\varepsilon+\tfrac12\varepsilon^2
-      +O(\varepsilon^3),\\
-    (e^\varepsilon-1)^2&=\varepsilon^2+O(\varepsilon^3),\\
-    \varepsilon'&=\boxed{\varepsilon^5+O(\varepsilon^6)}.
-  \end{aligned}
-\]
-The linear term vanishes, so linearization is inconclusive.
-The leading fifth-order term has the same sign as
-$\varepsilon$ for sufficiently small nonzero $\varepsilon$.
-Thus perturbations move away from zero on both sides,
-and the equilibrium is unstable.
-
-Alternatively, the exact expression has the sign of
-$\varepsilon^3$, since $(e^\varepsilon-1)^2>0$ for
-$\varepsilon\ne0$. The same conclusion follows directly,
-without Taylor expansion.
-\end{eg}
-
 \subsubsection{Autonomous ODEs}
 
 \begin{defi}[Autonomous ODE]
@@ -1207,37 +1193,14 @@ $f(y)=0$ and draw arrows to the right where $f(y)>0$
 (decreasing $y$).
 \end{defi}
 
-For the chemical kinetics equation
-$c'=\lambda(a_0-c)(b_0-c)$ with $a_0<b_0$, the sign
-of $f(c)$ is positive, negative, and positive on the
-three successive intervals. Thus the mathematical phase line is
-\[
-  \begin{tikzpicture}[baseline=(current bounding box.center)]
-    \draw[thin] (-3,0)--(3,0) node[right] {$c$};
-    \draw[->,thick] (-2.6,0)--(-1.3,0);
-    \draw[->,thick] (0.6,0)--(-0.6,0);
-    \draw[->,thick] (1.3,0)--(2.6,0);
-    \fill (-1,0) circle (2pt) node[above=4pt] {$a_0$};
-    \draw[fill=white] (1,0) circle (2pt) node[above=4pt] {$b_0$};
-    \node[below=5pt] at (-1,0) {stable};
-    \node[below=5pt] at (1,0) {unstable};
-  \end{tikzpicture}
-\]
-Arrows point towards $a_0$ and away from $b_0$.
-Only $0\le c\le a_0$ is physically admissible; the
-classification at $b_0$ concerns the mathematical extension
-of the ODE, not the chemical model.
-
-\paragraph{Practical significance.}
-\textbf{Method 2: direct sign analysis.}
-The phase line is an alternative to Taylor approximation.
+\paragraph{Direct sign analysis.}
 Suppose $f$ is continuously differentiable near an isolated
 equilibrium $C$. Inspect the sign of the exact rate of change
 $f(C+\varepsilon)$ for sufficiently small nonzero $\varepsilon$:
 \[
   \begin{array}{c|c|l}
-    \varepsilon<0:\ f(C+\varepsilon)&
-    \varepsilon>0:\ f(C+\varepsilon)&\text{Classification}\\ \hline
+    f(C+\varepsilon),\ \varepsilon<0&
+    f(C+\varepsilon),\ \varepsilon>0&\text{Classification}\\ \hline
     +&-&\text{Asymptotically stable}\\
     -&+&\text{Unstable}\\
     +&+&\text{Attracting from below only}\\
@@ -1259,6 +1222,27 @@ $b\ne0$, the leading term determines the signs locally.
 For odd $m$, $b<0$ gives asymptotic stability and $b>0$ gives
 instability; for even $m$, the equilibrium attracts from one
 side and repels from the other.
+
+For the chemical kinetics equation
+$c'=\lambda(a_0-c)(b_0-c)$ with $a_0<b_0$, the sign
+of $f(c)$ is positive, negative, and positive on the
+three successive intervals. Thus the mathematical phase line is
+\[
+  \begin{tikzpicture}[baseline=(current bounding box.center)]
+    \draw[thin] (-3,0)--(3,0) node[right] {$c$};
+    \draw[->,thick] (-2.6,0)--(-1.3,0);
+    \draw[->,thick] (0.6,0)--(-0.6,0);
+    \draw[->,thick] (1.3,0)--(2.6,0);
+    \fill (-1,0) circle (2pt) node[above=4pt] {$a_0$};
+    \draw[fill=white] (1,0) circle (2pt) node[above=4pt] {$b_0$};
+    \node[below=5pt] at (-1,0) {stable};
+    \node[below=5pt] at (1,0) {unstable};
+  \end{tikzpicture}
+\]
+Arrows point towards $a_0$ and away from $b_0$.
+Only $0\le c\le a_0$ is physically admissible; the
+classification at $b_0$ concerns the mathematical extension
+of the ODE, not the chemical model.
 
 \subsubsection{Time-translation invariance}
 
