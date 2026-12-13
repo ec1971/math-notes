@@ -310,6 +310,8 @@ about detail take precedence over any sample.
 
 ## Applying the workflow by subject
 
+- **Differential Equations:** denote the exact perturbation by $\varepsilon$ and the solution of its linearized equation by $\tilde{\varepsilon}$ (including vector-valued and discrete perturbations where appropriate). Use this convention consistently in subsequent chapters, with matching initial data; distinguish the exact equation from the linearized approximation.
+
 - **Topology and Analysis on Manifolds:** build foundations incrementally,
   following the text closely. Preserve exact statements, theorem dependencies,
   proofs, and reasoning exposed by exercises. Use the Analysis numbering and
