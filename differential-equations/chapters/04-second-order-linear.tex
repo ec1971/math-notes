@@ -244,10 +244,100 @@ where $p,q$ are continuous on an interval $J$.
 \subsubsection{Reduction of order}
 
 Given a nonzero solution $y_1$, seek a second linearly independent
-solution. On an interval where $y_1(x)\ne0$, write
+solution. By the dimension theorem such a solution exists.
+On an interval where $y_1(x)\ne0$, every solution $y_2$ can be
+written as
 \[
-  \boxed{y_2(x)=v(x)y_1(x).}
+  \boxed{y_2(x)=v(x)y_1(x),\qquad v=y_2/y_1.}
 \]
-The aim is to determine $v$ such that $y_2$ satisfies the original
-equation. Since $y_2/y_1=v$, the two solutions are linearly
-independent if and only if $v$ is nonconstant.
+This substitution imposes no restriction on $y_2$.
+The two solutions are linearly independent if and only if $v$
+is nonconstant.
+
+\begin{prop}[Reduction of order]
+Let $y_1$ be a real solution of $y''+py'+qy=0$ that is
+nowhere zero on an interval $I\subseteq J$, and fix $x_0\in I$.
+A second linearly independent solution on $I$ is
+\[
+  \boxed{
+  y_2(x)=y_1(x)\int_{x_0}^x
+    \frac{\exp\left(-\int_{x_0}^t p(s)\,ds\right)}
+         {y_1(t)^2}\,dt.}
+\]
+The general solution on $I$ is $y=C y_1+D y_2$,
+where $C,D\in\mathbb R$.
+\end{prop}
+\begin{proof}
+Set $y_2=vy_1$. By the product rule,
+\[
+  y_2'=v'y_1+vy_1',\qquad
+  y_2''=v''y_1+2v'y_1'+vy_1''.
+\]
+Substitution into the original equation gives
+\[
+  \begin{aligned}
+    0&=y_2''+py_2'+qy_2\\
+     &=v''y_1+v'(2y_1'+py_1)
+       +v\underbrace{(y_1''+py_1'+qy_1)}_{=0}.
+  \end{aligned}
+\]
+The term involving $v$ vanishes because $y_1$ is a solution.
+Since only $v'$ and $v''$ remain, set $u=v'$ to obtain
+\[
+  \boxed{u'+\left(2\frac{y_1'}{y_1}+p\right)u=0.}
+\]
+For $u\ne0$, separation of variables gives
+\[
+  \frac{u'}{u}=-2\frac{y_1'}{y_1}-p(x).
+\]
+Integrating,
+\[
+  \ln|u(x)|=-2\ln|y_1(x)|-\int_{x_0}^x p(s)\,ds+K.
+\]
+Exponentiating and absorbing the constant and sign,
+\[
+  u(x)=\frac{A}{y_1(x)^2}
+          \exp\left(-\int_{x_0}^x p(s)\,ds\right).
+\]
+The zero solution is included by taking $A=0$.
+Since $v'=u$, a further integration gives
+\[
+  v(x)=A\int_{x_0}^x
+    \frac{\exp\left(-\int_{x_0}^t p(s)\,ds\right)}
+         {y_1(t)^2}\,dt+B.
+\]
+Writing
+\[
+  g(x)=y_1(x)\int_{x_0}^x
+    \frac{\exp\left(-\int_{x_0}^t p(s)\,ds\right)}
+         {y_1(t)^2}\,dt,
+\]
+we have $y_2=Ag+By_1$. For $A\ne0$,
+\[
+  \operatorname{span}\{y_1,Ag+By_1\}
+    =\operatorname{span}\{y_1,g\}.
+\]
+Thus $A$ rescales the new component and $B$ adds a multiple
+of the known solution. Choose $A=1$, $B=0$ to obtain the
+stated second solution; the arbitrary coefficients are restored
+in the general linear combination.
+
+Finally, by the fundamental theorem of calculus,
+\[
+  v'(x)=\frac{\exp\left(-\int_{x_0}^x p(s)\,ds\right)}
+             {y_1(x)^2}>0.
+\]
+Hence $v$ is strictly increasing, so $y_2/y_1=v$ is nonconstant.
+The two solutions are linearly independent and therefore form
+a basis of the two-dimensional solution space.
+\end{proof}
+
+\begin{remark}
+The definite integrals specify particular antiderivatives:
+for continuous $f$, every antiderivative has the form
+$\int_{x_0}^x f(t)\,dt+K$. A change in the constant of the
+inner antiderivative is absorbed into $A$; a change in the
+outer antiderivative is absorbed into $B$. The base point
+$x_0$ is arbitrary within the interval where $y_1$ is nonvanishing.
+\end{remark}
+
