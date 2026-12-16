@@ -869,11 +869,10 @@ Once a particular integral $y_p$ is known, the general solution
 is $y=y_c+y_p$. For suitable forcing terms, a particular integral
 can be obtained by the \emph{method of undetermined coefficients}.
 
-Choose a trial function whose derivatives have the same
-functional forms as the forcing. Substitution then determines
-the unknown coefficients.
-
-The standard nonresonant trial forms are
+Choose a trial space closed under differentiation and containing
+the forcing. Substitution reduces the equation to a system for
+the trial coefficients. In the nonresonant cases the standard
+choices are
 \[
 \begin{array}{l|l}
   f(x)&\text{Trial particular integral}\\ \hline
@@ -888,7 +887,7 @@ interchanges sine and cosine. For a sum of forcing terms,
 linearity allows us to add the corresponding particular
 integrals.
 
-\begin{eg}
+\begin{eg}[Polynomial and exponential forcing]
 Solve $y''-5y'+6y=2x+e^{4x}$.
 
 The characteristic roots are $2,3$, giving
@@ -911,10 +910,30 @@ Thus the general solution is
 \]
 \end{eg}
 
-\paragraph{Resonance.}
-If the forcing is a complementary function, the usual trial
-form is itself a homogeneous solution and gives zero upon
-substitution. Detuning motivates a suitable modification.
+If the forcing is a homogeneous solution, rescaling it still
+gives zero under $L$. Multiplying the trial by a power of $x$
+provides the missing particular integral.
+
+\begin{prop}[Resonant exponential forcing]
+Let $P(z)=az^2+bz+c$ be the characteristic polynomial of $L$.
+If $m$ is a root of multiplicity $s\in\{1,2\}$, a particular
+integral for $L[y]=e^{mx}$ is
+\[
+  \boxed{y_p=\frac{x^s e^{mx}}{P^{(s)}(m)}.}
+\]
+For real coefficients, taking real or imaginary parts gives the
+corresponding trigonometric particular integrals.
+\end{prop}
+\begin{proof}
+The product rule gives $D[e^{mx}v]=e^{mx}(D+m)v$, so
+\[
+  L[e^{mx}v]=e^{mx}\bigl(P(m)v+P'(m)v'+av''\bigr).
+\]
+For a simple root, $v=x$ leaves the term $P'(m)e^{mx}$.
+For a double root, $P(m)=P'(m)=0$ and $v=x^2$ leaves
+$2ae^{mx}=P''(m)e^{mx}$. Dividing by the surviving coefficient
+gives the formula.
+\end{proof}
 
 \begin{eg}[Resonance and detuning]
 Consider an undamped oscillator driven at its natural
@@ -960,21 +979,19 @@ Hence
 The oscillation has a linearly growing envelope.
 \end{eg}
 
-For a simple characteristic root, the general rule is to
-multiply the usual trial form by $t$ (or $x$). For a repeated
-root, multiply by $t^2$ (or $x^2$).
-
-\paragraph{Resonance in equidimensional equations.}
-Suppose the complementary function is
+\begin{eg}[Equidimensional resonance]
+Suppose an equidimensional equation on $x>0$ has complementary function
 \[
   y_c=Ax^{k_1}+Bx^{k_2},\qquad k_1\ne k_2.
 \]
-If $f(x)\propto x^{k_1}$, the substitution $z=\ln x$
-gives resonant exponential forcing proportional to $e^{k_1z}$.
-The particular integral is therefore proportional to
+For forcing proportional to $x^{k_1}$ in equidimensional form,
+$z=\ln x$ turns the forcing into a multiple of $e^{k_1z}$.
+Since $k_1$ is a simple characteristic root of the transformed
+equation, the particular integral is proportional to
 \[
   ze^{k_1z}=x^{k_1}\ln x.
 \]
+\end{eg}
 
 \subsubsection{Variation of parameters}
 
@@ -1049,12 +1066,14 @@ Conversely, these choices satisfy the consistency condition
 and the inhomogeneous equation.
 \end{proof}
 
-Changing the lower limits adds only a linear combination of
-$y_1,y_2$; such constants are absorbed into the complementary
-function. For a non-normalized equation, divide by the
-coefficient of $y''$ before applying the formula.
+\begin{remark}
+Changing the lower limits adds a linear combination of $y_1,y_2$,
+which is absorbed into the complementary function. For an equation
+with nonunit leading coefficient, first divide by that coefficient
+on an interval where it is nonzero.
+\end{remark}
 
-\begin{eg}
+\begin{eg}[A resonant oscillator by variation of parameters]
 Find a particular integral of $y''+4y=\sin2x$.
 Take $y_1=\sin2x$, $y_2=\cos2x$, so $W=-2$. Then
 \[
@@ -1143,45 +1162,45 @@ parameter $\kappa$.
 
 \subsubsection{Free (unforced or natural) response}
 
-With $f=0$, the characteristic equation and roots are
+\begin{prop}[Free response in the three damping regimes]
+For $\kappa>0$, every solution of $y''+2\kappa y'+y=0$ tends to
+zero as $\tau\to\infty$. The complementary function takes the forms
+below, with $A,B\in\mathbb R$.
+\begin{enumerate}
+  \item \textbf{Underdamping} ($0<\kappa<1$). Writing
+    $\nu=\sqrt{1-\kappa^2}$, we have
+    \[
+      y(\tau)=e^{-\kappa\tau}(A\sin\nu\tau+B\cos\nu\tau).
+    \]
+    The amplitude decays exponentially and the physical angular
+    frequency is $\omega_0\nu$.
+  \item \textbf{Critical damping} ($\kappa=1$).
+    \[
+      y(\tau)=e^{-\tau}(A+B\tau).
+    \]
+    The response returns to equilibrium without oscillating.
+  \item \textbf{Overdamping} ($\kappa>1$). For
+    $\lambda_{1,2}=-\kappa\pm\sqrt{\kappa^2-1}$,
+    \[
+      y(\tau)=Ae^{-|\lambda_1|\tau}+Be^{-|\lambda_2|\tau}.
+    \]
+    If $A\ne0$, the slower exponential dominates at large $\tau$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+The characteristic equation and roots are
 \[
   \lambda^2+2\kappa\lambda+1=0,\qquad
   \lambda_{1,2}=-\kappa\pm\sqrt{\kappa^2-1}.
 \]
-The three root cases correspond to different damping regimes.
-
-\paragraph{Underdamping ($0<\kappa<1$).}
-The roots are $-\kappa\pm i\sqrt{1-\kappa^2}$, giving
-\[
-  \boxed{y(\tau)=e^{-\kappa\tau}
-    \bigl(A\sin(\sqrt{1-\kappa^2}\,\tau)
-          +B\cos(\sqrt{1-\kappa^2}\,\tau)\bigr).}
-\]
-The oscillation frequency in physical time is
-$\omega_0\sqrt{1-\kappa^2}$, and the amplitude decays
-exponentially.
-
-\paragraph{Critical damping ($\kappa=1$).}
-The repeated root is $\lambda=-1$, giving
-\[
-  \boxed{y(\tau)=e^{-\tau}(A+B\tau).}
-\]
-The response returns to equilibrium without sustained
-oscillations.
-
-\paragraph{Overdamping ($\kappa>1$).}
-The roots
-\[
-  \lambda_1=-\kappa+\sqrt{\kappa^2-1},\qquad
-  \lambda_2=-\kappa-\sqrt{\kappa^2-1}
-\]
-are both negative, with $|\lambda_1|<|\lambda_2|$. Hence
-\[
-  \boxed{y(\tau)=Ae^{-|\lambda_1|\tau}
-                    +Be^{-|\lambda_2|\tau}.}
-\]
-If $A\ne0$, the slower exponential dominates the
-long-time response.
+For $0<\kappa<1$ the roots are $-\kappa\pm i\nu$, and for
+$\kappa=1$ the repeated root is $-1$. If $\kappa>1$,
+$\sqrt{\kappa^2-1}<\kappa$, so both roots are negative and
+$|\lambda_1|<|\lambda_2|$. The complementary-function formulas
+for the three root cases give the stated solutions. The
+exponential factors force decay in all three cases, including
+$\tau e^{-\tau}\to0$ at critical damping.
+\end{proof}
 
 \begin{center}
 \begin{tikzpicture}[x=.72cm,y=1.65cm,font=\footnotesize]
@@ -1208,9 +1227,10 @@ $y(0)=1$, $y'(0)=0$ and $\kappa=1/4,1,2$.
 \end{minipage}
 \end{center}
 
-For every $\kappa>0$, the free response tends to zero.
-The limiting undamped case $\kappa=0$ has sustained
-oscillations.
+\begin{remark}
+The limiting undamped case $\kappa=0$ has sustained oscillations
+for every nonzero free response.
+\end{remark}
 
 \subsubsection{Forced response}
 
@@ -1259,8 +1279,8 @@ Its amplitude, for $F_0>0$, is
   \boxed{\text{Amplitude}=
     \frac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+(\mu\omega)^2}}.}
 \]
-The response oscillates at the driving frequency, not
-at the natural frequency of the transient.
+The steady state oscillates at the driving frequency $\omega$.
+The transient oscillates at $\omega_{\mathrm{free}}$ and decays.
 \end{eg}
 
 \begin{center}
@@ -1290,20 +1310,25 @@ $(T-\epsilon,T+\epsilon)$, with impulse
 As the duration tends to zero with $I$ fixed, it is natural
 to idealize the force as an instantaneous impulse.
 
-For the damped oscillator $m\ddot y+b\dot y+ky=F(t)$,
-integrating across the interval gives
+\begin{prop}[Impulse and momentum]
+For $m\ddot y+b\dot y+ky=F(t)$, suppose the displacement stays
+bounded and continuous in the impulsive limit at $T$.
+An impulse $I$ changes the velocity by
+\[
+  \boxed{m(\dot y(T^+)-\dot y(T^-))=I.}
+\]
+\end{prop}
+\begin{proof}
+Integrating the equation across the pulse gives
 \[
   m[\dot y]_{T-\epsilon}^{T+\epsilon}
    +b[y]_{T-\epsilon}^{T+\epsilon}
    +k\int_{T-\epsilon}^{T+\epsilon}y(t)\,dt=I.
 \]
-If $y$ remains bounded and continuous in the impulsive
-limit, the last two terms tend to zero. Thus the displacement
-is continuous while the velocity has the jump
-\[
-  \boxed{m(\dot y(T^+)-\dot y(T^-))=I.}
-\]
-This is the impulse--momentum relation.
+Boundedness makes the integral of $y$ tend to zero, and continuity
+makes the displacement jump vanish. The remaining term is the
+change in momentum.
+\end{proof}
 
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=.8cm,font=\footnotesize]
@@ -1353,25 +1378,18 @@ Its area becomes concentrated in any fixed neighborhood of zero.
 \end{center}
 
 \begin{defi}[Dirac delta function]
-The Dirac delta function is the limiting impulse
-\[
-  \delta(t)=\lim_{\epsilon\to0}D(t;\epsilon),
-\]
-where the limit is understood inside integrals, not as an
-ordinary function. Its key properties are
-\[
-  \delta(x)=0\quad(x\ne0),\qquad
-  \int_{-\infty}^{\infty}\delta(x)\,dx=1,
-\]
-and, for a continuous test function $g$,
+The Dirac delta $\delta$ is the unit impulse at zero, defined by
+its action on a continuous test function $g$ of compact support:
 \[
   \boxed{\int_{-\infty}^{\infty}g(x)\delta(x)\,dx=g(0).}
 \]
+Thus $\delta$ is supported at zero and has total mass $1$.
 \end{defi}
-The last property follows because the unit area of
-$D(x;\epsilon)$ becomes concentrated near zero, where
-$g(x)$ is approximately $g(0)$. The force of impulse $I$
-at time $T$ is thus $F(t)=I\delta(t-T)$.
+
+The pulses $D(x;\epsilon)$ tend to $\delta$ in this integral
+sense. Their unit area concentrates where $g(x)$ is close to
+$g(0)$, while the contribution away from zero tends to zero.
+The force of impulse $I$ at $T$ is therefore $F(t)=I\delta(t-T)$.
 
 More generally, for $x_0$ not an endpoint of $[a,b]$,
 \[
@@ -1384,30 +1402,37 @@ More generally, for $x_0$ not an endpoint of $[a,b]$,
 
 \subsubsection{Delta-function forcing}
 
-Consider
-\[
-  y''+p(x)y'+q(x)y=\delta(x),
-\]
-where $p,q$ are continuous near zero. For $x<0$ or $x>0$,
-the equation is homogeneous. Integrating across zero gives
-\[
-  \lim_{\epsilon\to0}
-  \left([y']_{-\epsilon}^{\epsilon}
-    +\int_{-\epsilon}^{\epsilon}(p(x)y'+q(x)y)\,dx\right)=1.
-\]
-The displacement $y$ must be continuous: otherwise $y'$
-would contain a delta function and $y''$ a derivative of
-a delta function, which is not present in the forcing.
-For finite one-sided derivatives, the integral tends to
-zero. Thus the jump conditions are
-\[
-  \boxed{\lim_{\epsilon\to0}[y]_{-\epsilon}^{\epsilon}=0,
-  \qquad
-  \lim_{\epsilon\to0}[y']_{-\epsilon}^{\epsilon}=1.}
-\]
-The highest-order derivative accounts for the delta forcing.
+Write $[u]_0=u(0^+)-u(0^-)$ for the jump of a piecewise
+smooth function with finite one-sided limits.
 
-\begin{eg}
+\begin{prop}[Jump conditions for a unit impulse]
+Let $p,q$ be continuous near zero. A piecewise $C^2$ solution of
+\[
+  y''+p(x)y'+q(x)y=\delta(x)
+\]
+satisfies the homogeneous equation on either side of zero and
+has jumps
+\[
+  \boxed{[y]_0=0,\qquad [y']_0=1.}
+\]
+Here $y$ and $y'$ are assumed to have finite one-sided limits.
+\end{prop}
+\begin{proof}
+A jump in $y$ contributes $[y]_0\delta$ to its derivative
+and $[y]_0\delta'$ to its second derivative. The forcing has
+no $\delta'$ term, so $[y]_0=0$. With $y$ continuous,
+integration across zero gives
+\[
+  \lim_{\epsilon\to0}\left(
+    [y']_{-\epsilon}^{\epsilon}
+      +\int_{-\epsilon}^{\epsilon}(p(x)y'+q(x)y)\,dx
+  \right)=1.
+\]
+The integral vanishes because $y$ and $y'$ are bounded near
+zero. Thus the jump of $y'$ accounts for the impulse.
+\end{proof}
+
+\begin{eg}[A point force with fixed endpoints]
 Solve the boundary value problem
 \[
   y''-y=3\delta(x-\pi/2),\qquad y(0)=y(\pi)=0.
@@ -1423,7 +1448,7 @@ Using the endpoint conditions, write
 \]
 Continuity at $x=\pi/2$ gives $A=C$. The derivative jump is
 \[
-  \lim_{\epsilon\to0}[y']_{\pi/2-\epsilon}^{\pi/2+\epsilon}=-C\cosh(\pi/2)-A\cosh(\pi/2)=3.
+  [y']_{\pi/2}=-C\cosh(\pi/2)-A\cosh(\pi/2)=3.
 \]
 Therefore $A=C=-3/(2\cosh(\pi/2))$ and
 \[
@@ -1478,28 +1503,27 @@ In the sense of the delta function,
 \end{tikzpicture}
 \end{center}
 
-\paragraph{Forcing with $H(x)$.}
-Consider
+\begin{prop}[Jump conditions for step forcing]
+Let $p,q$ be continuous near zero. For a piecewise $C^2$ solution
+of $y''+p(x)y'+q(x)y=H(x)$ with finite one-sided limits of
+$y$ and $y'$, the jumps satisfy
 \[
-  y''+p(x)y'+q(x)y=H(x),
+  \boxed{[y]_0=0,\qquad [y']_0=0,\qquad [y'']_0=1.}
 \]
-with $p,q$ continuous near zero. On either side of zero,
+\end{prop}
+\begin{proof}
+A jump in $y$ would introduce a $\delta'$ term. Once $y$ is
+continuous, a jump in $y'$ would introduce a $\delta$ term.
+The step forcing contains neither, so $y$ and $y'$ are continuous.
+On the two sides of zero the equation is
 \[
   y''+py'+qy=
     \begin{cases}0,&x<0,\\1,&x>0.\end{cases}
 \]
-Subtracting the one-sided limits gives
+The equation gives finite one-sided limits of $y''$. Subtracting
+these equations at the one-sided limits yields
 \[
-  \lim_{\epsilon\to0}
-  \left([y'']_{-\epsilon}^{\epsilon}
-  +p(0)[y']_{-\epsilon}^{\epsilon}
-  +q(0)[y]_{-\epsilon}^{\epsilon}\right)=1.
+  [y'']_0+p(0)[y']_0+q(0)[y]_0=1.
 \]
-Since the forcing contains no impulse, $y$ and $y'$ must
-be continuous. Hence the jump conditions are
-\[
-  \boxed{\lim_{\epsilon\to0}[y]_{-\epsilon}^{\epsilon}=0,
-  \qquad
-  \lim_{\epsilon\to0}[y']_{-\epsilon}^{\epsilon}=0,}
-\]
-and $\lim_{\epsilon\to0}[y'']_{-\epsilon}^{\epsilon}=1$.
+The last two terms vanish, leaving $[y'']_0=1$.
+\end{proof}
