@@ -333,3 +333,186 @@ shear with parameter $-\lambda$ reverses the original shear:
 \]
 In particular, $\ker T=\{\mathbf 0\}$ and
 $\operatorname{Im}T=\mathbb R^n$.
+
+\subsection{Matrix representation of linear maps}
+
+Let $T:\mathbb R^n\to\mathbb R^m$ be linear, with standard
+bases $\{\mathbf e_i\}_{i=1}^n$ and $\{\mathbf f_a\}_{a=1}^m$.
+Write
+\[
+    \mathbf x=x_i\mathbf e_i,\qquad
+    \mathbf x'=T(\mathbf x)=x'_a\mathbf f_a.
+\]
+Since $T$ is determined by its action on the basis, collect
+the vectors $\mathbf C_i=T(\mathbf e_i)$ as the columns of
+an $m\times n$ matrix $M$:
+\[
+    M=(\mathbf C_1\ \cdots\ \mathbf C_n)
+      =\begin{pmatrix}
+          M_{11}&\cdots&M_{1n}\\
+          \vdots&&\vdots\\
+          M_{m1}&\cdots&M_{mn}
+        \end{pmatrix}.
+\]
+Writing $\mathbf R_a$ for the $a$th row, we have
+\[
+    (\mathbf C_i)_a=M_{ai}=(\mathbf R_a)_i.
+\]
+By linearity,
+\[
+    \mathbf x'=T(x_i\mathbf e_i)=x_i\mathbf C_i,
+\]
+and hence
+\[
+    x'_a=x_i(\mathbf C_i)_a=M_{ai}x_i
+        =\mathbf R_a\cdot\mathbf x.
+\]
+This defines matrix-vector multiplication:
+\[
+    \boxed{\mathbf x'=M\mathbf x,\qquad x'_a=M_{ai}x_i.}
+\]
+Conversely, every real $m\times n$ matrix defines a linear map
+$\mathbb R^n\to\mathbb R^m$ by this formula.
+
+\subsubsection{Image and kernel}
+
+\begin{prop}
+For a matrix $M$ representing $T:\mathbb R^n\to\mathbb R^m$,
+\[
+    \boxed{\operatorname{Im}M
+       =\operatorname{span}\{\mathbf C_1,\ldots,\mathbf C_n\},}
+\]
+\[
+    \boxed{\ker M
+       =\{\mathbf x\in\mathbb R^n:
+          \mathbf R_a\cdot\mathbf x=0\text{ for all }a\}.}
+\]
+\end{prop}
+\begin{proof}
+The image of $T$ is spanned by the images of the basis vectors,
+which are precisely the columns of $M$. Moreover,
+$M\mathbf x=\mathbf 0$ if and only if every component
+$\mathbf R_a\cdot\mathbf x$ vanishes. Thus the kernel is the
+orthogonal complement of the span of the rows.
+\end{proof}
+
+\begin{eg}
+Reconsider the earlier linear map $\mathbb R^3\to\mathbb R^3$,
+now represented by
+\[
+    M=\begin{pmatrix}
+        3&1&5\\
+        -1&0&-2\\
+        2&1&3
+      \end{pmatrix}.
+\]
+Since $\mathbf C_3=2\mathbf C_1-\mathbf C_2$,
+\[
+    \operatorname{Im}M
+       =\operatorname{span}\{\mathbf C_1,\mathbf C_2\}.
+\]
+To find the kernel, take the cross product of two independent rows:
+\[
+    \mathbf u=\mathbf R_2\times\mathbf R_3
+       =\begin{pmatrix}2\\-1\\-1\end{pmatrix}.
+\]
+Every vector perpendicular to both rows is a multiple of
+$\mathbf u$. Since $\mathbf R_1\cdot\mathbf u=0$ as well,
+\[
+    \ker M=\{\lambda\mathbf u:\lambda\in\mathbb R\}.
+\]
+\end{eg}
+
+\subsubsection{Matrices of familiar linear maps}
+
+The zero map $\mathbb R^n\to\mathbb R^m$ corresponds to the
+zero matrix $M=0$, with $M_{ai}=0$. The identity map
+$\mathbb R^n\to\mathbb R^n$ corresponds to
+\[
+    I=\begin{pmatrix}
+       1& &0\\
+        &\ddots&\\
+       0&&1
+      \end{pmatrix},
+    \qquad I_{ij}=\delta_{ij}.
+\]
+
+\paragraph{Planar rotation.}
+The columns are the images of the standard basis vectors:
+\[
+    \mathbf C_1=\begin{pmatrix}\cos\theta\\\sin\theta\end{pmatrix},
+    \qquad
+    \mathbf C_2=\begin{pmatrix}-\sin\theta\\\cos\theta\end{pmatrix}.
+\]
+Thus rotation through $\theta$ about the origin in $\mathbb R^2$
+has matrix
+\[
+    R=\begin{pmatrix}
+       \cos\theta&-\sin\theta\\
+       \sin\theta&\cos\theta
+      \end{pmatrix}.
+\]
+
+\paragraph{Dilation.}
+For scale factors $\alpha,\beta,\gamma>0$ along the coordinate
+axes in $\mathbb R^3$,
+\[
+    M=\begin{pmatrix}
+        \alpha&0&0\\
+        0&\beta&0\\
+        0&0&\gamma
+      \end{pmatrix}.
+\]
+
+\paragraph{Reflection.}
+Reflection in the plane normal to the unit vector $\mathbf n$
+is given by $\mathbf x'=H\mathbf x=\mathbf x-2(\mathbf x\cdot\mathbf n)\mathbf n$.
+In components,
+\[
+    x'_i=x_i-2x_jn_jn_i
+        =(\delta_{ij}-2n_in_j)x_j.
+\]
+Comparing with $x'_i=H_{ij}x_j$ gives
+\[
+    \boxed{H_{ij}=\delta_{ij}-2n_in_j.}
+\]
+For example, if $\mathbf n=\frac1{\sqrt3}(1,1,1)^T$,
+then $n_in_j=\frac13$ for all $i,j$, so
+\[
+    H=\frac13\begin{pmatrix}
+        1&-2&-2\\
+        -2&1&-2\\
+        -2&-2&1
+      \end{pmatrix}.
+\]
+
+\paragraph{Shear.}
+For orthogonal unit vectors $\mathbf a,\mathbf b$,
+the shear $\mathbf x'=S\mathbf x=\mathbf x+\lambda(\mathbf b\cdot\mathbf x)\mathbf a$
+has components
+\[
+    x'_i=(\delta_{ij}+\lambda a_ib_j)x_j,
+    \qquad
+    \boxed{S_{ij}=\delta_{ij}+\lambda a_ib_j.}
+\]
+In $\mathbb R^2$, taking $\mathbf a=\mathbf e_1$ and
+$\mathbf b=\mathbf e_2$ gives
+\[
+    S=\begin{pmatrix}1&\lambda\\0&1\end{pmatrix}.
+\]
+
+\paragraph{Rotation about an arbitrary axis.}
+For rotation through $\theta$ about a unit vector $\mathbf n$
+in $\mathbb R^3$, Rodrigues' formula gives
+\[
+    x'_i=\cos\theta\,x_i+(1-\cos\theta)n_in_jx_j
+           +\sin\theta\,\varepsilon_{ijk}n_jx_k.
+\]
+Interchanging the dummy indices $j,k$ in the last term and
+using $\varepsilon_{ikj}=-\varepsilon_{ijk}$, we obtain
+$x'_i=R_{ij}x_j$, where
+\[
+    \boxed{R_{ij}=\delta_{ij}\cos\theta
+       +(1-\cos\theta)n_in_j
+       -\sin\theta\,\varepsilon_{ijk}n_k.}
+\]
