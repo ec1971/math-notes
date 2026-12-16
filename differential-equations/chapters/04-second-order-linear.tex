@@ -1249,30 +1249,103 @@ exponential factors force decay in all three cases, including
 $\tau e^{-\tau}\to0$ at critical damping.
 \end{proof}
 
+\paragraph{Underdamping ($0<\kappa<1$).}
+Writing the solution as $R e^{-\kappa\tau}\cos(\nu\tau-\phi)$,
+its amplitude is $R e^{-\kappa\tau}$ and its dimensionless period is
+$2\pi/\nu$, where $\nu=\sqrt{1-\kappa^2}$. As $\kappa$ increases
+towards $1$, the amplitude decays faster and the period increases.
+For a nonzero solution the amplitude never vanishes at finite time,
+and the displacement crosses equilibrium infinitely often.
+
 \begin{center}
-\begin{tikzpicture}[x=.72cm,y=1.65cm,font=\footnotesize]
+\begin{tikzpicture}[x=.72cm,y=1.5cm,font=\footnotesize]
   \draw[-{Stealth}] (0,0)--(10.5,0) node[right] {$\tau$};
-  \draw[-{Stealth}] (0,-.55)--(0,1.2) node[above] {$y$};
-  \draw[black,thick,domain=0:10,samples=130]
+  \draw[-{Stealth}] (0,-1.15)--(0,1.35) node[above] {$y$};
+  \draw[dashed,domain=0:10,samples=100] plot (\x,{exp(-.25*\x)/sqrt(.9375)});
+  \draw[dashed,domain=0:10,samples=100] plot (\x,{-exp(-.25*\x)/sqrt(.9375)});
+  \draw[thick,domain=0:10,samples=150]
     plot (\x,{exp(-.25*\x)*(cos(deg(sqrt(.9375)*\x))
            +.25/sqrt(.9375)*sin(deg(sqrt(.9375)*\x)))});
-  \draw[black,dashed,thick,domain=0:10,samples=100]
-    plot (\x,{(1+\x)*exp(-\x)});
-  \draw[black,dotted,very thick,domain=0:10,samples=100]
-    plot (\x,{(2+sqrt(3))/(2*sqrt(3))*exp((-2+sqrt(3))*\x)
-      -(2-sqrt(3))/(2*sqrt(3))*exp((-2-sqrt(3))*\x)});
-  \draw[thick] (5.9,1.12)--(6.6,1.12) node[right] {underdamped};
-  \draw[thick,dashed] (5.9,.91)--(6.6,.91) node[right] {critical};
-  \draw[very thick,dotted] (5.9,.70)--(6.6,.70)
-    node[right] {overdamped};
 \end{tikzpicture}
 
-\smallskip
-\begin{minipage}{.96\linewidth}\small
-Representative free responses with the same initial data
-$y(0)=1$, $y'(0)=0$ and $\kappa=1/4,1,2$.
-\end{minipage}
+\small Underdamping: $\kappa=1/4$, $y(0)=1$, $y'(0)=0$;
+dashed curves are the amplitude envelopes.
 \end{center}
+
+\paragraph{Critical damping ($\kappa=1$).}
+For initial data $y(0)=a>0$, $y'(0)=v$, the solution is
+\[
+  y(\tau)=[a+(a+v)\tau]e^{-\tau}.
+\]
+Since the exponential is positive, $y(\tau)>0$ for every
+$\tau\geq0$ if and only if $a+v\geq0$. Thus there is no
+overshoot precisely when $v\geq-a$. If $v<-a$, the mass
+crosses equilibrium exactly once, at $\tau=-a/(a+v)$.
+Critical damping rules out oscillation, not a single overshoot.
+
+In particular, for release from rest ($v=0$),
+\[
+  y=a(1+\tau)e^{-\tau},\qquad y'=-a\tau e^{-\tau},
+\]
+so the return is monotonic. If instead $y(0)=0$ and $y'(0)=1$,
+then $y=\tau e^{-\tau}$: the mass initially moves away from
+equilibrium, reaches its maximum at $\tau=1$, and returns.
+
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=2cm,font=\footnotesize]
+  \draw[-{Stealth}] (0,0)--(7.5,0) node[right] {$\tau$};
+  \draw[-{Stealth}] (0,-.65)--(0,1.25) node[above] {$y$};
+  \draw[thick,domain=0:7,samples=100] plot (\x,{(1+\x)*exp(-\x)});
+  \draw[dashed,thick,domain=0:7,samples=100] plot (\x,{\x*exp(-\x)});
+  \draw[dotted,very thick,domain=0:7,samples=100] plot (\x,{(1-2*\x)*exp(-\x)});
+  \draw[thick] (3.6,1.12)--(4.2,1.12) node[right] {$(1,0)$};
+  \draw[dashed,thick] (3.6,.91)--(4.2,.91) node[right] {$(0,1)$};
+  \draw[dotted,very thick] (3.6,.70)--(4.2,.70) node[right] {$(1,-3)$};
+\end{tikzpicture}
+
+\small Critical damping: legend gives $(y(0),y'(0))$.
+\end{center}
+
+\paragraph{Overdamping ($\kappa>1$).}
+Both characteristic roots are negative and distinct. A nonzero
+solution has at most one zero, since division by one exponential
+reduces the zero condition to a constant plus a strictly monotone
+exponential (unless its coefficient vanishes).
+The slower root satisfies
+\[
+  \lambda_1=-\kappa+\sqrt{\kappa^2-1}
+    =-\frac{1}{\kappa+\sqrt{\kappa^2-1}}
+    \longrightarrow 0^- \quad(\kappa\to\infty).
+\]
+Thus excessive damping slows the eventual decay when the slower
+mode is present. Damping opposes motion even towards equilibrium.
+For release from rest with $y(0)=a>0$, the solution is
+\[
+  y=a\frac{-\lambda_2 e^{\lambda_1\tau}
+                 +\lambda_1 e^{\lambda_2\tau}}{\lambda_1-\lambda_2},
+\]
+and its derivative is negative for $\tau>0$, since
+$\lambda_1\lambda_2=1$ and $e^{\lambda_2\tau}<e^{\lambda_1\tau}$.
+
+\begin{center}
+\begin{tikzpicture}[x=.72cm,y=2cm,font=\footnotesize]
+  \draw[-{Stealth}] (0,0)--(10.5,0) node[right] {$\tau$};
+  \draw[-{Stealth}] (0,0)--(0,1.25) node[above] {$y$};
+  \draw[thick,domain=0:10,samples=120]
+    plot (\x,{(2+sqrt(3))/(2*sqrt(3))*exp((-2+sqrt(3))*\x)
+      -(2-sqrt(3))/(2*sqrt(3))*exp((-2-sqrt(3))*\x)});
+  \draw[dashed,domain=0:10,samples=100] plot (\x,{(1+\x)*exp(-\x)});
+  \draw[thick] (5.5,1.12)--(6.2,1.12) node[right] {$\kappa=2$};
+  \draw[dashed] (5.5,.91)--(6.2,.91) node[right] {$\kappa=1$};
+\end{tikzpicture}
+
+\small Overdamping compared with critical damping for
+$y(0)=1$, $y'(0)=0$.
+\end{center}
+
+For all three regimes, release from rest at $y(0)=a>0$ gives
+$y''(0)=-a$: the initial acceleration is independent of damping
+because the damping force vanishes at zero velocity.
 
 \begin{remark}
 The limiting undamped case $\kappa=0$ has sustained oscillations
