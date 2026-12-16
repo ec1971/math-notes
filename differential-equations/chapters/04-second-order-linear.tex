@@ -860,7 +860,7 @@ The invertibility of $z=\ln x$ preserves linear independence,
 so the transformed basis functions require no separate
 independence proof.
 
-\subsection{Inhomogeneous second-order equations}
+\subsection{Inhomogeneous (forced) second-order equations}
 
 \subsubsection{Particular integrals with constant coefficients}
 
@@ -869,13 +869,9 @@ Once a particular integral $y_p$ is known, the general solution
 is $y=y_c+y_p$. For suitable forcing terms, a particular integral
 can be obtained by the \emph{method of undetermined coefficients}.
 
-The idea is to seek $y_p$ in a finite-dimensional function
-space preserved by differentiation, and hence by $L$. For
-example, polynomials of degree at most $n$ form such a space,
-as does $\operatorname{span}\{\cos kx,\sin kx\}$.
-If the restriction of $L$ to the chosen space is invertible,
-the coefficients of $y_p$ are determined by matching $L[y_p]$
-to $f$.
+Choose a trial function whose derivatives have the same
+functional forms as the forcing. Substitution then determines
+the unknown coefficients.
 
 The standard nonresonant trial forms are
 \[
@@ -884,7 +880,7 @@ The standard nonresonant trial forms are
   e^{mx}&Ae^{mx}\\
   \sin kx\text{ or }\cos kx&A\sin kx+B\cos kx\\
   p_n(x)\text{ (degree }n\text{)}&
-     A_nx^n+\cdots+A_1x+A_0
+     a_nx^n+\cdots+a_1x+a_0
 \end{array}
 \]
 Both trigonometric functions are needed because differentiation
@@ -916,41 +912,9 @@ Thus the general solution is
 \end{eg}
 
 \paragraph{Resonance.}
-The usual trial form fails when the forcing itself lies in
-the kernel of $L$. For instance, if $P(m)=0$, then
-$L[Ae^{mx}]=AP(m)e^{mx}=0$ for every $A$, and no
-choice of $A$ produces the required nonzero forcing.
-
-\begin{prop}[Resonant exponential forcing]
-Let $P(\lambda)=a\lambda^2+b\lambda+c$. For
-$P(D)y=Fe^{mx}$ with $F$ constant, a particular integral
-is
-\[
-  y_p=
-  \begin{cases}
-    \dfrac{F}{P(m)}e^{mx},&P(m)\ne0,\\[6pt]
-    \dfrac{F}{P'(m)}xe^{mx},&m\text{ a simple root of }P,\\[6pt]
-    \dfrac{F}{2a}x^2e^{mx},&m\text{ a double root of }P.
-  \end{cases}
-\]
-\end{prop}
-\begin{proof}
-The identity
-\[
-  P(D)[e^{mx}v]
-  =e^{mx}\bigl(av''+P'(m)v'+P(m)v\bigr)
-\]
-follows by the product rule. In the three cases take,
-respectively, $v=F/P(m)$, $v=Fx/P'(m)$ and
-$v=Fx^2/(2a)$.
-\end{proof}
-For real equations and trigonometric forcing, apply the
-exponential result with a complex exponent and take real
-or imaginary parts. More generally, the trial function
-for a polynomial times an exponential is multiplied by
-$x^s$ when the exponent is a characteristic root of
-multiplicity $s$; this includes polynomial forcing
-with exponent zero.
+If the forcing is a complementary function, the usual trial
+form is itself a homogeneous solution and gives zero upon
+substitution. Detuning motivates a suitable modification.
 
 \begin{eg}[Resonance and detuning]
 Consider an undamped oscillator driven at its natural
@@ -996,19 +960,21 @@ Hence
 The oscillation has a linearly growing envelope.
 \end{eg}
 
+For a simple characteristic root, the general rule is to
+multiply the usual trial form by $t$ (or $x$). For a repeated
+root, multiply by $t^2$ (or $x^2$).
+
 \paragraph{Resonance in equidimensional equations.}
-Under $z=\ln x$, the equation
-$ax^2y''+bxy'+cy=f(x)$ becomes
-$au''+(b-a)u'+cu=f(e^z)$. If $k_1$ is a simple
-characteristic root and $f(x)=Fx^{k_1}$, then the
-transformed forcing $Fe^{k_1z}$ is resonant. Writing
-$P(k)=ak^2+(b-a)k+c$, we obtain
+Suppose the complementary function is
 \[
-  u_p=\frac{F}{P'(k_1)}ze^{k_1z},
-  \qquad
-  \boxed{y_p=\frac{F}{P'(k_1)}x^{k_1}\ln x.}
+  y_c=Ax^{k_1}+Bx^{k_2},\qquad k_1\ne k_2.
 \]
-A repeated root instead requires $(\ln x)^2x^k$.
+If $f(x)\propto x^{k_1}$, the substitution $z=\ln x$
+gives resonant exponential forcing proportional to $e^{k_1z}$.
+The particular integral is therefore proportional to
+\[
+  ze^{k_1z}=x^{k_1}\ln x.
+\]
 
 \subsubsection{Variation of parameters}
 
@@ -1023,15 +989,12 @@ Consider
 \]
 on an interval $I$ where $p,q,f$ are continuous. Let $y_1,y_2$
 be independent solutions of the corresponding homogeneous
-equation and let $W=y_1y_2'-y_1'y_2$. For $x_0\in I$,
+equation and let $W=y_1y_2'-y_1'y_2$. Then
 a particular integral is
 \[
-  \boxed{
-  \begin{aligned}
-    y_p(x)={}&-y_1(x)\int_{x_0}^x
-                    \frac{y_2(t)f(t)}{W(t)}\,dt\\
-             &+y_2(x)\int_{x_0}^x
-                    \frac{y_1(t)f(t)}{W(t)}\,dt.
+  \boxed{\begin{aligned}
+  y_p(x)={}&y_2(x)\int^x\frac{y_1(t)f(t)}{W(t)}\,dt\\
+           &-y_1(x)\int^x\frac{y_2(t)f(t)}{W(t)}\,dt.
   \end{aligned}}
 \]
 \end{prop}
@@ -1080,7 +1043,7 @@ Inverting,
   \qquad
   \boxed{u'=-\frac{y_2f}{W},\quad v'=\frac{y_1f}{W}.}
 \]
-Integrating with $u(x_0)=v(x_0)=0$ and substituting into
+Integrating and substituting into
 $y_p=uy_1+vy_2$ gives the stated formula.
 Conversely, these choices satisfy the consistency condition
 and the inhomogeneous equation.
@@ -1120,7 +1083,7 @@ absorbed into $y_c$. Thus one may take
 in agreement with the detuning calculation.
 \end{eg}
 
-\subsection{Forced oscillating systems}
+\subsection{Forced oscillating systems: transients and damping}
 
 Consider a mass $m$ attached to a spring of stiffness $k$,
 subject to a damping force proportional to its velocity and
@@ -1178,7 +1141,7 @@ $\tau$, division by $k$ yields
 The unforced dimensionless system depends on the single
 parameter $\kappa$.
 
-\subsubsection{Free response}
+\subsubsection{Free (unforced or natural) response}
 
 With $f=0$, the characteristic equation and roots are
 \[
@@ -1191,8 +1154,8 @@ The three root cases correspond to different damping regimes.
 The roots are $-\kappa\pm i\sqrt{1-\kappa^2}$, giving
 \[
   \boxed{y(\tau)=e^{-\kappa\tau}
-    \bigl(A\cos(\sqrt{1-\kappa^2}\,\tau)
-          +B\sin(\sqrt{1-\kappa^2}\,\tau)\bigr).}
+    \bigl(A\sin(\sqrt{1-\kappa^2}\,\tau)
+          +B\cos(\sqrt{1-\kappa^2}\,\tau)\bigr).}
 \]
 The oscillation frequency in physical time is
 $\omega_0\sqrt{1-\kappa^2}$, and the amplitude decays
@@ -1284,13 +1247,7 @@ Substituting and equating coefficients gives
   \mu\omega C+(\omega_0^2-\omega^2)D&=0.
   \end{aligned}
 \]
-Thus, writing $\Delta=\omega_0^2-\omega^2$,
-\[
-  C=\frac{\Delta}{\Delta^2+(\mu\omega)^2},
-  \qquad
-  D=-\frac{\mu\omega}{\Delta^2+(\mu\omega)^2}.
-\]
-The steady-state solution is therefore
+Solving these simultaneous equations gives
 \[
   \boxed{
   y_p(t)=\frac{F_0/m}{(\omega_0^2-\omega^2)^2+(\mu\omega)^2}
@@ -1299,7 +1256,7 @@ The steady-state solution is therefore
 \]
 Its amplitude, for $F_0>0$, is
 \[
-  \boxed{R(\omega)=
+  \boxed{\text{Amplitude}=
     \frac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+(\mu\omega)^2}}.}
 \]
 The response oscillates at the driving frequency, not
@@ -1323,44 +1280,12 @@ at the natural frequency of the transient.
 \small Schematic: decay of the transient leaves the periodic steady state.
 \end{center}
 
-The amplitude is small at high frequency. For weak damping,
-the denominator is small near $\omega=\omega_0$,
-producing a resonance peak. More precisely, differentiating
-the squared denominator shows that a positive-frequency
-maximum occurs at
-\[
-  \omega_{\mathrm{peak}}
-   =\sqrt{\omega_0^2-\mu^2/2}
-   \qquad(0<\mu<\sqrt2\,\omega_0).
-\]
-The peak is shifted below $\omega_0$; for stronger damping
-there is no positive-frequency amplitude maximum.
-
-\begin{center}
-\begin{tikzpicture}[x=2.55cm,y=.68cm,font=\footnotesize]
-  \draw[-{Stealth}] (0,0)--(3.05,0) node[right] {$\omega/\omega_0$};
-  \draw[-{Stealth}] (0,0)--(0,4.55)
-    node[above] {$kR/F_0$};
-  \draw[black!55,densely dashed] (1,0)--(1,4.25);
-  \node[below] at (1,0) {$1$};
-  \draw[thick,domain=0:2.9,samples=160]
-    plot (\x,{1/sqrt((1-\x*\x)^2+(.25*\x)^2)});
-  \draw[thick,dashed,domain=0:2.9,samples=100]
-    plot (\x,{1/sqrt((1-\x*\x)^2+(.65*\x)^2)});
-  \node[right] at (1.19,3.55) {$\mu/\omega_0=0.25$};
-  \node[right] at (1.33,1.55) {$0.65$};
-\end{tikzpicture}
-
-\smallskip
-\small Steady-state amplitude for two damping strengths.
-\end{center}
-
 \subsection{Impulses and point forces}
 
 Consider a force concentrated in a short interval
-$(T-\varepsilon,T+\varepsilon)$, with impulse
+$(T-\epsilon,T+\epsilon)$, with impulse
 \[
-  I=\int_{T-\varepsilon}^{T+\varepsilon}F(t)\,dt.
+  I=\int_{T-\epsilon}^{T+\epsilon}F(t)\,dt.
 \]
 As the duration tends to zero with $I$ fixed, it is natural
 to idealize the force as an instantaneous impulse.
@@ -1368,9 +1293,9 @@ to idealize the force as an instantaneous impulse.
 For the damped oscillator $m\ddot y+b\dot y+ky=F(t)$,
 integrating across the interval gives
 \[
-  m[\dot y]_{T-\varepsilon}^{T+\varepsilon}
-   +b[y]_{T-\varepsilon}^{T+\varepsilon}
-   +k\int_{T-\varepsilon}^{T+\varepsilon}y(t)\,dt=I.
+  m[\dot y]_{T-\epsilon}^{T+\epsilon}
+   +b[y]_{T-\epsilon}^{T+\epsilon}
+   +k\int_{T-\epsilon}^{T+\epsilon}y(t)\,dt=I.
 \]
 If $y$ remains bounded and continuous in the impulsive
 limit, the last two terms tend to zero. Thus the displacement
@@ -1388,7 +1313,7 @@ This is the impulse--momentum relation.
     .. controls (2.2,0) and (2.25,1.7) .. (3,1.7)
     .. controls (3.75,1.7) and (3.8,0) .. (4.25,0)--cycle;
   \node at (3,.6) {$I$};
-  \foreach \x/\lab in {1.75/{T-\varepsilon},3/{T},4.25/{T+\varepsilon}}
+  \foreach \x/\lab in {1.75/{T-\epsilon},3/{T},4.25/{T+\epsilon}}
     {\draw (\x,.07)--(\x,-.07); \node[below] at (\x,-.08) {$\lab$};}
 \end{tikzpicture}
 
@@ -1400,17 +1325,16 @@ This is the impulse--momentum relation.
 
 The idealized impulse is represented by the Dirac delta.
 To motivate it, consider a family of nonnegative functions
-$D(t;\varepsilon)$ of unit integral, whose mass becomes
-concentrated near zero as $\varepsilon\to0$. For example,
+$D(t;\epsilon)$ of unit integral, whose mass becomes
+concentrated near zero as $\epsilon\to0$. For example,
 \[
-  D(t;\varepsilon)=\frac{1}{\varepsilon\sqrt{\pi}}
-                   e^{-t^2/\varepsilon^2},
-  \qquad \varepsilon>0.
+  D(t;\epsilon)=\frac{1}{\epsilon\sqrt{\pi}}
+                   e^{-t^2/\epsilon^2},
+  \qquad \epsilon>0.
 \]
-For each $t\ne0$, $D(t;\varepsilon)\to0$, whereas
-$\int_{\mathbb R}D(t;\varepsilon)\,dt=1$.
-For any fixed $\eta>0$ the integral outside
-$(-\eta,\eta)$ tends to zero.
+For each $t\ne0$, $D(t;\epsilon)\to0$, whereas
+$\int_{\mathbb R}D(t;\epsilon)\,dt=1$.
+Its area becomes concentrated in any fixed neighborhood of zero.
 
 \begin{center}
 \begin{tikzpicture}[x=1.55cm,y=.95cm,font=\footnotesize]
@@ -1420,41 +1344,36 @@ $(-\eta,\eta)$ tends to zero.
     plot (\x,{exp(-\x*\x)/sqrt(pi)});
   \draw[thick,domain=-2.5:2.5,samples=150]
     plot (\x,{exp(-(\x/.33)^2)/(.33*sqrt(pi))});
-  \node[right] at (.42,1.45) {$\varepsilon=0.33$};
-  \node[right] at (1,.53) {$\varepsilon=1$};
+  \node[right] at (.42,1.45) {$\epsilon=0.33$};
+  \node[right] at (1,.53) {$\epsilon=1$};
 \end{tikzpicture}
 
 \smallskip
 \small Unit-area Gaussian pulses become narrower and taller.
 \end{center}
 
-\begin{defi}[Dirac delta]
-The Dirac delta $\delta$ is the unit point mass at zero.
-It is characterized by the \emph{sifting property}
+\begin{defi}[Dirac delta function]
+The Dirac delta function is the limiting impulse
 \[
-  \boxed{\int_{\mathbb R}g(t)\delta(t)\,dt=g(0)}
+  \delta(t)=\lim_{\epsilon\to0}D(t;\epsilon),
 \]
-for continuous test functions $g$ (for example, continuous
-functions of compact support). In particular,
-$\int_{\mathbb R}\delta(t)\,dt=1$.
+where the limit is understood inside integrals, not as an
+ordinary function. Its key properties are
+\[
+  \delta(x)=0\quad(x\ne0),\qquad
+  \int_{-\infty}^{\infty}\delta(x)\,dx=1,
+\]
+and, for a continuous test function $g$,
+\[
+  \boxed{\int_{-\infty}^{\infty}g(x)\delta(x)\,dx=g(0).}
+\]
 \end{defi}
+The last property follows because the unit area of
+$D(x;\epsilon)$ becomes concentrated near zero, where
+$g(x)$ is approximately $g(0)$. The force of impulse $I$
+at time $T$ is thus $F(t)=I\delta(t-T)$.
 
-The delta is not an ordinary function: formally it vanishes
-away from zero, but its unit integral is understood in the
-sense of a distribution or measure. For the Gaussian family,
-the defining property follows by substituting
-$t=\varepsilon s$:
-\[
-  \int_{\mathbb R}g(t)D(t;\varepsilon)\,dt
-   =\frac1{\sqrt\pi}\int_{\mathbb R}
-                 g(\varepsilon s)e^{-s^2}\,ds
-   \longrightarrow g(0).
-\]
-For bounded continuous $g$, the limit is justified by
-dominated convergence. Thus the idealized force of impulse
-$I$ at $T$ is $F(t)=I\delta(t-T)$.
-
-By translation, if $x_0$ is not an endpoint of $[a,b]$,
+More generally, for $x_0$ not an endpoint of $[a,b]$,
 \[
   \boxed{\int_a^b g(x)\delta(x-x_0)\,dx=
     \begin{cases}
@@ -1462,58 +1381,49 @@ By translation, if $x_0$ is not an endpoint of $[a,b]$,
        0,&x_0\notin[a,b].
     \end{cases}}
 \]
-Endpoint conventions are avoided here.
 
 \subsubsection{Delta-function forcing}
 
-Write $[h]_s=h(s^+)-h(s^-)$ for the jump at $s$.
-
-\begin{prop}[Jump conditions for delta forcing]
-Suppose $p,q$ are continuous near $s$ and $y$ is a
-piecewise smooth solution of
+Consider
 \[
-  y''+p(x)y'+q(x)y=J\delta(x-s).
+  y''+p(x)y'+q(x)y=\delta(x),
 \]
-Away from $s$, $y$ solves the homogeneous equation.
-At $s$ the matching conditions are
+where $p,q$ are continuous near zero. For $x<0$ or $x>0$,
+the equation is homogeneous. Integrating across zero gives
 \[
-  \boxed{[y]_s=0,\qquad [y']_s=J.}
+  \lim_{\epsilon\to0}
+  \left([y']_{-\epsilon}^{\epsilon}
+    +\int_{-\epsilon}^{\epsilon}(p(x)y'+q(x)y)\,dx\right)=1.
 \]
-\end{prop}
-\begin{proof}
-A jump in $y$ would produce a delta term in $y'$ and
-a derivative of a delta in $y''$, which is absent from
-the forcing. Hence $y$ must be continuous.
-Integrating across $(s-\varepsilon,s+\varepsilon)$,
+The displacement $y$ must be continuous: otherwise $y'$
+would contain a delta function and $y''$ a derivative of
+a delta function, which is not present in the forcing.
+For finite one-sided derivatives, the integral tends to
+zero. Thus the jump conditions are
 \[
-  [y']_{s-\varepsilon}^{s+\varepsilon}
-  +\int_{s-\varepsilon}^{s+\varepsilon}
-     (py'+qy)\,dx=J.
+  \boxed{\lim_{\epsilon\to0}[y]_{-\epsilon}^{\epsilon}=0,
+  \qquad
+  \lim_{\epsilon\to0}[y']_{-\epsilon}^{\epsilon}=1.}
 \]
-For a continuous, piecewise smooth $y$ with finite one-sided
-derivatives, the integral tends to zero, giving $[y']_s=J$.
-\end{proof}
-Here the highest derivative supplies the impulse; if the
-coefficient of $y''$ is a continuous nonzero function
-$a(x)$, the jump is $J/a(s)$.
+The highest-order derivative accounts for the delta forcing.
 
 \begin{eg}
 Solve the boundary value problem
 \[
   y''-y=3\delta(x-\pi/2),\qquad y(0)=y(\pi)=0.
 \]
-Away from $s=\pi/2$, the homogeneous equation is $y''-y=0$.
+Away from $x=\pi/2$, the homogeneous equation is $y''-y=0$.
 Using the endpoint conditions, write
 \[
   y(x)=
   \begin{cases}
-    A\sinh x,&0\le x<s,\\
-    C\sinh(\pi-x),&s<x\le\pi.
+    A\sinh x,&0\le x<\pi/2,\\
+    C\sinh(\pi-x),&\pi/2<x\le\pi.
   \end{cases}
 \]
-Continuity at $s$ gives $A=C$. The derivative jump is
+Continuity at $x=\pi/2$ gives $A=C$. The derivative jump is
 \[
-  [y']_s=-C\cosh(\pi/2)-A\cosh(\pi/2)=3.
+  \lim_{\epsilon\to0}[y']_{\pi/2-\epsilon}^{\pi/2+\epsilon}=-C\cosh(\pi/2)-A\cosh(\pi/2)=3.
 \]
 Therefore $A=C=-3/(2\cosh(\pi/2))$ and
 \[
@@ -1550,7 +1460,7 @@ The Heaviside step function is
   =\begin{cases}0,&x<0,\\1,&x>0.\end{cases}
 \]
 Its value at zero may be left unspecified.
-In the distributional sense,
+In the sense of the delta function,
 \[
   \boxed{H'=\delta.}
 \]
@@ -1568,34 +1478,28 @@ In the distributional sense,
 \end{tikzpicture}
 \end{center}
 
-\begin{prop}[Jump conditions for step forcing]
-Let $p,q$ be continuous near zero. A piecewise smooth
-solution of
+\paragraph{Forcing with $H(x)$.}
+Consider
 \[
-  y''+p(x)y'+q(x)y=H(x)
+  y''+p(x)y'+q(x)y=H(x),
 \]
-satisfies
-\[
-  \boxed{[y]_0=[y']_0=0,\qquad [y'']_0=1.}
-\]
-\end{prop}
-\begin{proof}
-On either side of zero the forcing is constant:
+with $p,q$ continuous near zero. On either side of zero,
 \[
   y''+py'+qy=
     \begin{cases}0,&x<0,\\1,&x>0.\end{cases}
 \]
-A jump in $y$ or $y'$ would introduce a derivative of
-a delta or a delta in the differential equation. Neither
-is present, so $y,y'$ are continuous. Subtracting the
-one-sided limits of the equation gives
+Subtracting the one-sided limits gives
 \[
-  [y'']_0+p(0)[y']_0+q(0)[y]_0=1.
+  \lim_{\epsilon\to0}
+  \left([y'']_{-\epsilon}^{\epsilon}
+  +p(0)[y']_{-\epsilon}^{\epsilon}
+  +q(0)[y]_{-\epsilon}^{\epsilon}\right)=1.
 \]
-Hence $[y'']_0=1$.
-\end{proof}
-
-Thus a step force changes the acceleration discontinuously,
-whereas an impulse changes the velocity discontinuously.
-The same matching conditions apply at any switching time
-after translating the independent variable.
+Since the forcing contains no impulse, $y$ and $y'$ must
+be continuous. Hence the jump conditions are
+\[
+  \boxed{\lim_{\epsilon\to0}[y]_{-\epsilon}^{\epsilon}=0,
+  \qquad
+  \lim_{\epsilon\to0}[y']_{-\epsilon}^{\epsilon}=0,}
+\]
+and $\lim_{\epsilon\to0}[y'']_{-\epsilon}^{\epsilon}=1$.
