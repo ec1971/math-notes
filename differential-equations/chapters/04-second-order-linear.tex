@@ -1542,48 +1542,66 @@ from $0$ to $I/m$.
 
 \subsubsection{Dirac delta function}
 
-The idealized impulse is represented by the Dirac delta.
-To motivate it, consider a family of nonnegative functions
-$D(t;\epsilon)$ of unit integral, whose mass becomes
-concentrated near zero as $\epsilon\to0$. For example,
+A short force pulse can keep a fixed impulse as its duration shrinks.
+Start with a rectangular pulse of unit area centered at zero. Its
+width is $2\epsilon$, so its height is $1/(2\epsilon)$:
 \[
-  D(t;\epsilon)=\frac{1}{\epsilon\sqrt{\pi}}
-                   e^{-t^2/\epsilon^2},
+  D(t;\epsilon)=
+  \begin{cases}
+    1/(2\epsilon),& |t|<\epsilon,\\
+    0,& |t|\ge\epsilon,
+  \end{cases}
   \qquad \epsilon>0.
 \]
-For each $t\ne0$, $D(t;\epsilon)\to0$, whereas
-$\int_{\mathbb R}D(t;\epsilon)\,dt=1$.
-Its area becomes concentrated in any fixed neighborhood of zero.
+For each fixed $t\ne0$, the pulse eventually vanishes at $t$,
+while its area remains $1$ for every $\epsilon$.
 
 \begin{center}
-\begin{tikzpicture}[x=1.55cm,y=.95cm,font=\footnotesize]
-  \draw[-{Stealth}] (-2.6,0)--(2.75,0) node[right] {$t$};
-  \draw[-{Stealth}] (0,0)--(0,2.2) node[above] {$D$};
-  \draw[thick,dashed,domain=-2.5:2.5,samples=120]
-    plot (\x,{exp(-\x*\x)/sqrt(pi)});
-  \draw[thick,domain=-2.5:2.5,samples=150]
-    plot (\x,{exp(-(\x/.33)^2)/(.33*sqrt(pi))});
-  \node[right] at (.42,1.45) {$\epsilon=0.33$};
-  \node[right] at (1,.53) {$\epsilon=1$};
+\begin{tikzpicture}[x=1.55cm,y=1.15cm,font=\footnotesize]
+  \fill[black!10] (-1.2,0) rectangle (1.2,1.25);
+  \draw[-{Stealth}] (-2.35,0)--(2.55,0) node[right] {$t$};
+  \draw[-{Stealth}] (0,0)--(0,1.85) node[above] {$D(t;\epsilon)$};
+  \draw[thick] (-2.2,0)--(-1.2,0)--(-1.2,1.25)
+    --(1.2,1.25)--(1.2,0)--(2.2,0);
+  \node[above right] at (0,1.25) {$1/(2\epsilon)$};
+  \node[below] at (-1.2,0) {$-\epsilon$};
+  \node[below] at (0,0) {$0$};
+  \node[below] at (1.2,0) {$\epsilon$};
 \end{tikzpicture}
-
-\smallskip
-\small Unit-area Gaussian pulses become narrower and taller.
 \end{center}
 
-\begin{defi}[Dirac delta function]
-The Dirac delta $\delta$ is the unit impulse at zero, defined by
-its action on a continuous test function $g$ of compact support:
+To see what survives as $\epsilon\to0$, multiply the pulse by
+a continuous function $g$ and integrate. The pulse vanishes
+outside $(-\epsilon,\epsilon)$ and has constant height inside, so
 \[
-  \boxed{\int_{-\infty}^{\infty}g(x)\delta(x)\,dx=g(0).}
+  \int_{\mathbb R}g(t)D(t;\epsilon)\,dt
+  =\frac{1}{2\epsilon}\int_{-\epsilon}^{\epsilon}g(t)\,dt.
 \]
-Thus $\delta$ is supported at zero and has total mass $1$.
+The right-hand side is the average of $g$ over the pulse interval.
+For any $\eta>0$, continuity at zero gives $|g(t)-g(0)|<\eta$
+throughout this interval once $\epsilon$ is sufficiently small.
+Averaging the resulting bounds $g(0)-\eta\le g(t)\le g(0)+\eta$
+gives
+\[
+  \left|\frac{1}{2\epsilon}\int_{-\epsilon}^{\epsilon}g(t)\,dt
+        -g(0)\right|\le\eta.
+\]
+Hence the weighted integral tends to $g(0)$.
+
+\begin{defi}[Dirac delta function]
+The Dirac delta $\delta$ is the unit impulse at zero. We write
+$\delta(t)=\lim_{\epsilon\to0}D(t;\epsilon)$ in the sense of
+integrals against continuous test functions $g$ of compact support:
+\[
+  \boxed{\int_{\mathbb R}g(t)\delta(t)\,dt
+    =\lim_{\epsilon\to0}\int_{\mathbb R}g(t)D(t;\epsilon)\,dt
+    =g(0).}
+\]
 \end{defi}
 
-The pulses $D(x;\epsilon)$ tend to $\delta$ in this integral
-sense. Their unit area concentrates where $g(x)$ is close to
-$g(0)$, while the contribution away from zero tends to zero.
-The force of impulse $I$ at $T$ is therefore $F(t)=I\delta(t-T)$.
+The same integral limit holds for Naylor's unit-area Gaussian pulses.
+Shifting the unit impulse from zero to $T$ and scaling it by $I$
+gives the force $F(t)=I\delta(t-T)$.
 
 More generally, for $x_0$ not an endpoint of $[a,b]$,
 \[
