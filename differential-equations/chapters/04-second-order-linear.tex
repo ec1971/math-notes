@@ -1542,20 +1542,36 @@ from $0$ to $I/m$.
 
 \subsubsection{Dirac delta function}
 
-A short force pulse can keep a fixed impulse as its duration shrinks.
-Start with a rectangular pulse of unit area centered at zero. Its
-width is $2\epsilon$, so its height is $1/(2\epsilon)$:
+To model an instantaneous force with impulse $I$ at time $T$,
+consider $F(t)=ID(t-T;\epsilon)$, where $\epsilon>0$ and
+$D(t;\epsilon)$ is a nonnegative family of unit-area pulses
+concentrating at zero as $\epsilon\to0^+$:
+\[
+  \int_{-\infty}^{\infty}D(t;\epsilon)\,dt=1,\qquad
+  \lim_{\epsilon\to0^+}\int_{|t|\ge r}D(t;\epsilon)\,dt=0
+  \quad(r>0).
+\]
+Typical pulses also satisfy $D(t;\epsilon)\to0$ for each $t\ne0$.
+It is the concentration of area, rather than pointwise convergence
+alone, that makes the limiting force a unit impulse.
+
+\begin{eg}[Approximating a unit impulse]
+A rectangular pulse of width $2\epsilon$ is given by
 \[
   D(t;\epsilon)=
   \begin{cases}
     1/(2\epsilon),& |t|<\epsilon,\\
-    0,& |t|\ge\epsilon,
+    0,& |t|\ge\epsilon.
   \end{cases}
-  \qquad \epsilon>0.
 \]
-For each fixed $t\ne0$, the pulse eventually vanishes at $t$,
-while its area remains $1$ for every $\epsilon$.
-
+Its area is $1$, and for $\epsilon<r$ its entire area lies
+in $(-r,r)$. In particular,
+\[
+  \int_{-\infty}^{\infty}g(t)D(t;\epsilon)\,dt
+  =\frac{1}{2\epsilon}\int_{-\epsilon}^{\epsilon}g(t)\,dt.
+\]
+This is the average of $g$ over a shrinking interval about
+zero, and tends to $g(0)$ by continuity.
 \begin{center}
 \begin{tikzpicture}[x=1.55cm,y=1.15cm,font=\footnotesize]
   \fill[black!10] (-1.2,0) rectangle (1.2,1.25);
@@ -1570,58 +1586,86 @@ while its area remains $1$ for every $\epsilon$.
 \end{tikzpicture}
 \end{center}
 
-To see what survives as $\epsilon\to0$, multiply the pulse by
-a continuous function $g$ and integrate. The pulse vanishes
-outside $(-\epsilon,\epsilon)$ and has constant height inside, so
+A smooth approximation is the Gaussian family
 \[
-  \int_{\mathbb R}g(t)D(t;\epsilon)\,dt
-  =\frac{1}{2\epsilon}\int_{-\epsilon}^{\epsilon}g(t)\,dt.
+  D(t;\epsilon)=\frac{e^{-t^2/\epsilon^2}}{\epsilon\sqrt{\pi}}.
 \]
-The right-hand side is the average of $g$ over the pulse interval.
-For any $\eta>0$, continuity at zero gives $|g(t)-g(0)|<\eta$
-throughout this interval once $\epsilon$ is sufficiently small.
-Averaging the resulting bounds $g(0)-\eta\le g(t)\le g(0)+\eta$
-gives
+The substitution $u=t/\epsilon$ gives
 \[
-  \left|\frac{1}{2\epsilon}\int_{-\epsilon}^{\epsilon}g(t)\,dt
-        -g(0)\right|\le\eta.
+  \int_{-\infty}^{\infty} D(t;\epsilon)\,dt
+  =\frac{1}{\sqrt{\pi}}\int_{-\infty}^{\infty}e^{-u^2}\,du=1
 \]
-Hence the weighted integral tends to $g(0)$.
+by the Gaussian integral. The same substitution gives, for $r>0$,
+\[
+  \int_{|t|\ge r}D(t;\epsilon)\,dt
+  =\frac{2}{\sqrt{\pi}}\int_{r/\epsilon}^{\infty}e^{-u^2}\,du
+  \longrightarrow 0.
+\]
+Thus both families concentrate unit area at zero.
+\end{eg}
+
+For a fixed $t\ne0$, both approximations tend to zero, while
+their integral remains $1$. The limit cannot be an ordinary
+integrable function: changing the value of a function at a
+single point cannot give it a nonzero integral. Instead, we
+characterize the limit by its action inside integrals.
+
+\begin{prop}[Limit of a concentrated unit-area pulse]
+Let $D(t;\epsilon)$ satisfy the concentration and normalization
+conditions above. If $g$ is bounded, locally integrable and
+continuous at zero, then
+\[
+  \lim_{\epsilon\to0^+}
+    \int_{-\infty}^{\infty}g(t)D(t;\epsilon)\,dt=g(0).
+\]
+\end{prop}
+\begin{proof}
+By normalization,
+\[
+  \int_{-\infty}^{\infty}g(t)D(t;\epsilon)\,dt-g(0)
+  =\int_{-\infty}^{\infty}(g(t)-g(0))D(t;\epsilon)\,dt.
+\]
+Given $\eta>0$, choose $r>0$ by continuity so that
+$|g(t)-g(0)|<\eta/2$ for $|t|<r$. Since $g$ is bounded,
+let $M$ bound $|g(t)-g(0)|$ on $\mathbb R$. By nonnegativity
+and normalization,
+\[
+  \left|\int_{-\infty}^{\infty}g(t)D(t;\epsilon)\,dt-g(0)\right|
+  \le \frac{\eta}{2}
+      +M\int_{|t|\ge r}D(t;\epsilon)\,dt.
+\]
+The second term tends to zero by concentration, so the bound
+is less than $\eta$ for sufficiently small $\epsilon$.
+\end{proof}
 
 \begin{defi}[Dirac delta function]
-The Dirac delta $\delta$ is the unit impulse at zero. We write
-$\delta(t)=\lim_{\epsilon\to0}D(t;\epsilon)$ in the sense of
-integrals against continuous test functions $g$ of compact support:
+The \emph{Dirac delta function} $\delta$ is defined by
 \[
-  \boxed{\int_{\mathbb R}g(t)\delta(t)\,dt
-    =\lim_{\epsilon\to0}\int_{\mathbb R}g(t)D(t;\epsilon)\,dt
-    =g(0).}
+  \delta(t)\equiv\lim_{\epsilon\to0^+}D(t;\epsilon),
 \]
+where the limit is understood through integration, not
+pointwise convergence. Its defining (sifting) property is
+\[
+  \boxed{\int_{-\infty}^{\infty}g(x)\delta(x)\,dx=g(0).}
+\]
+The integral against $\delta$ is defined whenever $g$ is
+continuous at zero; to interpret it as a limit of the above
+pulse integrals, one may take $g$ bounded or cut it off away
+from zero.
 \end{defi}
 
-Another approximation is the unit-area Gaussian family
+In particular, taking $g=1$ gives unit mass, and taking $g$
+supported away from zero gives zero. In Naylor's notation,
 \[
-  D(t;\epsilon)=\frac{1}{\epsilon\sqrt{\pi}}e^{-t^2/\epsilon^2}.
+  \delta(x)=0\quad(x\ne0),\qquad
+  \int_{-\infty}^{\infty}\delta(x)\,dx=1.
 \]
-Its area outside any fixed neighborhood of zero tends to zero,
-so its weighted integrals have the same limit.
+These are statements about integration against $\delta$;
+no ordinary value of $\delta(0)$ is assigned.
 
-\paragraph{Key properties.}
-\begin{enumerate}
-  \item \emph{Support at zero.} The notation $\delta(x)=0$ for $x\ne0$
-    means that $\delta$ gives zero against any test function supported
-    away from zero.
-  \item \emph{Unit mass.} Taking $g=1$ near zero gives
-    $\displaystyle\int_{-\infty}^{\infty}\delta(x)\,dx=1$.
-  \item \emph{Sifting property.} For $g$ continuous at zero,
-    $\displaystyle\int_{-\infty}^{\infty}g(x)\delta(x)\,dx=g(0)$.
-    Only the behavior near zero is needed, since one may cut off $g$
-    away from zero without changing the integral.
-\end{enumerate}
-
-\paragraph{Shifted impulse.}
-Replacing $\delta(x)$ by $\delta(x-x_0)$ moves its support to $x_0$.
-For $a<b$ and $x_0$ away from the endpoints,
+\begin{prop}[Shifted delta function]
+For $a<b$, $x_0\notin\{a,b\}$, and $g$ continuous at $x_0$
+when $a<x_0<b$,
 \[
   \boxed{\int_a^b g(x)\delta(x-x_0)\,dx=
     \begin{cases}
@@ -1629,48 +1673,106 @@ For $a<b$ and $x_0$ away from the endpoints,
        0,&x_0\notin[a,b].
     \end{cases}}
 \]
-In the first case, $g$ is continuous at $x_0$ and the substitution
-$u=x-x_0$ reduces the integral to sifting at zero. In the second
-case, the interval misses the support. For an impulse of strength
-$I$ at time $T$, the resulting force is $F(t)=I\delta(t-T)$.
+\end{prop}
+\begin{proof}
+Substitute $u=x-x_0$:
+\[
+  \int_a^b g(x)\delta(x-x_0)\,dx
+  =\int_{a-x_0}^{b-x_0}g(u+x_0)\delta(u)\,du.
+\]
+If $a<x_0<b$, the interval contains zero and the sifting
+property gives $g(x_0)$. Otherwise the interval misses the
+support of $\delta$ and the integral is zero.
+\end{proof}
+
+Hence a force of impulse $I$ applied instantaneously at time $T$
+is represented by $F(t)=I\delta(t-T)$.
 
 \subsubsection{Delta-function forcing}
+
+Consider
+\[
+  y''+p(x)y'+q(x)y=\delta(x).
+\]
+For $x<0$ and $x>0$ the right-hand side vanishes, so one
+solves the homogeneous equation separately on the two intervals.
+The remaining question is how to join the solutions at zero.
 
 Write $[u]_0=u(0^+)-u(0^-)$ for the jump of a piecewise
 smooth function with finite one-sided limits.
 
-\begin{prop}[Jump conditions for a unit impulse]
-Let $p,q$ be continuous near zero. A piecewise $C^2$ solution of
+\begin{remark}[Differentiating across a jump]
+Suppose $u$ is piecewise smooth, with integrable ordinary
+derivative near zero and finite one-sided limits. A jump in $u$
+contributes $[u]_0\delta(x)$ to its
+generalized derivative, in addition to the ordinary derivative
+on either side of zero. To see this, let $g$ be a smooth
+function of compact support in a neighborhood of zero.
+The generalized derivative is defined through integration
+by parts:
 \[
-  y''+p(x)y'+q(x)y=\delta(x)
+  \begin{aligned}
+    -\int u(x)g'(x)\,dx
+      &=\int_{x<0}u'(x)g(x)\,dx
+        +\int_{x>0}u'(x)g(x)\,dx\\
+      &\qquad+[u]_0g(0).
+  \end{aligned}
 \]
-satisfies the homogeneous equation on either side of zero and
-has jumps
+The last term is precisely the action of $[u]_0\delta$
+by the sifting property. In particular, if $y$ jumps, $y'$
+contains a delta term and $y''$ contains its derivative
+$\delta'$ as well, where
+\[
+  \int_{-\infty}^{\infty}g(x)\delta'(x)\,dx
+  =-\int_{-\infty}^{\infty}g'(x)\delta(x)\,dx=-g'(0).
+\]
+If $y$ is continuous but $y'$ jumps, only $y''$ contains an
+impulse.
+\end{remark}
+
+\begin{prop}[Jump conditions for a unit impulse]
+Suppose $p,q$ are continuous near zero and $y$ is piecewise
+$C^2$ with finite one-sided limits of $y,y'$. Then
+$y''+p(x)y'+q(x)y=\delta(x)$ holds in the generalized sense
+if and only if $y$ solves the homogeneous equation away
+from zero and
 \[
   \boxed{[y]_0=0,\qquad [y']_0=1.}
 \]
-Here $y$ and $y'$ are assumed to have finite one-sided limits.
 \end{prop}
 \begin{proof}
-Away from zero, the delta vanishes, so we solve the homogeneous
-equation on each side. To match the two solutions, observe that
-a jump in $y$ is a step of height $[y]_0$. Its first derivative
-contributes an impulse $[y]_0\delta$, and differentiating again
-contributes $[y]_0\delta'$. The right-hand side is a single
-impulse, and the lower-order terms contribute no $\delta'$,
-so $[y]_0=0$. With $y$ continuous, integration across zero gives
+Away from zero the equation is homogeneous. If $[y]_0\ne0$,
+the highest derivative $y''$ contains $[y]_0\delta'$.
+Neither the lower-order terms nor the forcing contains
+a derivative of a delta function. Since the actions $g(0)$
+and $-g'(0)$ are independent, we must have $[y]_0=0$.
+
+With $y$ continuous, integrate the equation over
+$(-\epsilon,\epsilon)$ to get
 \[
-  \lim_{\epsilon\to0}\left(
-    [y']_{-\epsilon}^{\epsilon}
-      +\int_{-\epsilon}^{\epsilon}(p(x)y'+q(x)y)\,dx
-  \right)=1.
+  [y']_{-\epsilon}^{\epsilon}
+  +\int_{-\epsilon}^{\epsilon}p(x)y'(x)\,dx
+  +\int_{-\epsilon}^{\epsilon}q(x)y(x)\,dx=1.
 \]
-Since $p,q,y,y'$ are bounded near zero, we can choose $M$ with
-$|p(x)y'(x)+q(x)y(x)|\le M$ on both sides of zero. The integral
-is then at most $2\epsilon M$ in absolute value, which tends to
-zero. The endpoint difference tends to $y'(0^+)-y'(0^-)$,
-so the slope jumps by $1$.
+The last two integrals tend to zero: $p,q,y,y'$ are bounded
+near zero, so the absolute value of each integral is bounded
+by a constant times $2\epsilon$. Taking
+$\epsilon\to0^+$ gives
+\[
+  [y']_0=y'(0^+)-y'(0^-)=1.
+\]
+Conversely, if $y$ is continuous and $[y']_0=1$, its
+second generalized derivative contributes exactly $\delta(x)$,
+while all ordinary terms cancel by the homogeneous equation
+away from zero.
 \end{proof}
+
+More generally, for $I\delta(x-x_0)$ on the right-hand side,
+the same argument gives $[y]_{x_0}=0$ and $[y']_{x_0}=I$,
+provided the leading coefficient is $1$. Thus it is the
+highest derivative that accounts for the impulse.
+For $m\ddot y+b\dot y+ky=I\delta(t-T)$ this recovers the
+earlier momentum jump $m[\dot y]_T=I$.
 
 \begin{eg}[A point force with fixed endpoints]
 Solve the boundary value problem
@@ -1686,11 +1788,15 @@ Using the endpoint conditions, write
     C\sinh(\pi-x),&\pi/2<x\le\pi.
   \end{cases}
 \]
-Continuity at $x=\pi/2$ gives $A=C$. The derivative jump is
+Continuity at $x=\pi/2$ gives
+\[
+  A\sinh(\pi/2)=C\sinh(\pi/2),\qquad A=C.
+\]
+By the jump condition,
 \[
   [y']_{\pi/2}=-C\cosh(\pi/2)-A\cosh(\pi/2)=3.
 \]
-Therefore $A=C=-3/(2\cosh(\pi/2))$ and
+Hence $-2A\cosh(\pi/2)=3$, so $A=C=-3/(2\cosh(\pi/2))$ and
 \[
   \boxed{
   y(x)=-\frac{3}{2\cosh(\pi/2)}
@@ -1718,25 +1824,32 @@ The solution is continuous, with a corner at the point force.
 
 \subsubsection{Heaviside step function}
 
-\begin{defi}[Heaviside function]
-The Heaviside step function is
+Whereas $\delta$ represents a force concentrated at a point,
+its integral represents a force switched on at that point.
+
+\begin{defi}[Heaviside step function]
+The \emph{Heaviside step function} is
 \[
   H(x)=\int_{-\infty}^{x}\delta(t)\,dt
-  =\begin{cases}0,&x<0,\\1,&x>0.\end{cases}
+  =\begin{cases}
+    0,&x<0,\\
+    1,&x>0.
+  \end{cases}
 \]
-For $x<0$, the integration interval misses the impulse. For
-$x>0$, it includes the whole unit impulse. Its value at zero may
-be left unspecified. Thus $H(x-x_0)$ models a unit force switched
-on at $x_0$.
-
-The derivative of $H$ vanishes on either side of zero. Across zero,
-the integral of its generalized derivative equals the change in
-$H$, which is $1$. This is a unit impulse at zero:
-
-\[
-  \boxed{H'=\delta.}
-\]
+Its value at zero may be left unspecified.
 \end{defi}
+
+The integration interval misses the impulse for $x<0$ and
+contains the whole impulse for $x>0$. Consequently
+$H(x-x_0)$ models a unit force switched on at $x_0$.
+
+By differentiation in the generalized sense,
+\[
+  \boxed{\frac{dH}{dx}=\delta(x).}
+\]
+Indeed, the ordinary derivative of $H$ is zero away from
+zero and $[H]_0=1$, so the entire derivative consists of
+the unit impulse, by the jump-derivative formula.
 
 \begin{center}
 \begin{tikzpicture}[x=1.2cm,y=1.15cm,font=\footnotesize]
@@ -1751,26 +1864,37 @@ $H$, which is $1$. This is a unit impulse at zero:
 \end{center}
 
 \begin{prop}[Jump conditions for step forcing]
-Let $p,q$ be continuous near zero. For a piecewise $C^2$ solution
-of $y''+p(x)y'+q(x)y=H(x)$ with finite one-sided limits of
-$y$ and $y'$, the jumps satisfy
+Let $p,q$ be continuous near zero. A piecewise $C^2$ solution
+of $y''+p(x)y'+q(x)y=H(x)$ with finite one-sided limits
+of $y,y'$ satisfies
 \[
   \boxed{[y]_0=0,\qquad [y']_0=0,\qquad [y'']_0=1.}
 \]
 \end{prop}
 \begin{proof}
-A jump in $y$ would introduce a $\delta'$ term. Once $y$ is
-continuous, a jump in $y'$ would introduce a $\delta$ term.
-The step forcing contains neither, so $y$ and $y'$ are continuous.
-On the two sides of zero the equation is
+As in delta-function forcing, a jump in $y$ introduces a
+$\delta'$ term in $y''$. With $y$ continuous, a jump in
+$y'$ introduces a $\delta$ term in $y''$. The step
+forcing contains neither, so $[y]_0=[y']_0=0$.
+
+Away from zero the equation is
 \[
-  y''+py'+qy=
-    \begin{cases}0,&x<0,\\1,&x>0.\end{cases}
+  y''+p(x)y'+q(x)y=
+    \begin{cases}
+      0,&x<0,\\
+      1,&x>0.
+    \end{cases}
 \]
-The equation gives finite one-sided limits of $y''$. Subtracting
-these equations at the one-sided limits yields
+The equation and the hypotheses imply that $y''$ has
+finite one-sided limits. Subtracting the left-hand limit
+of the equation from the right-hand limit gives
 \[
   [y'']_0+p(0)[y']_0+q(0)[y]_0=1.
 \]
-The last two terms vanish, leaving $[y'']_0=1$.
+The last two terms vanish by continuity of $y,y'$, leaving
+$[y'']_0=1$.
 \end{proof}
+
+For a step force the highest derivative changes by a finite
+jump, rather than containing an impulse; the lower derivatives
+remain continuous.
