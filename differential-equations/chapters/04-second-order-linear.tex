@@ -1922,54 +1922,25 @@ This means that away from \(x=0\), \(H'=0\), while the jump of
 pointwise derivative at \(x=0\), so no value of \(H(0)\) is needed.
 \end{remark}
 
-\subsubsection{Forcing with the Heaviside function}
+\subsubsection{Forcing with \(H(x)\)}
 
 Consider
 \[
   \boxed{y''+p(x)y'+q(x)y=H(x),}
 \]
-where $p,q$ are continuous at zero. For a piecewise $C^2$ solution
-with finite one-sided limits of $y$ and $y'$, the equations away
-from zero are
+where \(p,q\) are continuous at \(x=0\). Away from \(x=0\),
 \[
   y''+p(x)y'+q(x)y=
   \begin{cases}
-    0,&x<0,\\
-    1,&x>0.
+    0, & x<0,\\
+    1, & x>0.
   \end{cases}
 \]
 
-First, $y$ must be continuous across zero. A jump in $y$ would
-produce a delta in $y'$ and a derivative of a delta in $y''$.
-The lower-order terms and the step forcing supply no derivative
-of a delta to balance it.
-
-Integrate across $[-\epsilon,\epsilon]$. The right-hand side is
-\[
-  \int_{-\epsilon}^{\epsilon}H(x)\,dx
-  =\int_0^\epsilon 1\,dx=\epsilon\longrightarrow0.
-\]
-On the left, split $p(x)=p(0)+(p(x)-p(0))$ to obtain
-\[
-  [y']_{-\epsilon}^{\epsilon}
-  +p(0)[y]_{-\epsilon}^{\epsilon}
-  +\int_{-\epsilon}^{\epsilon}(p(x)-p(0))y'(x)\,dx
-  +\int_{-\epsilon}^{\epsilon}q(x)y(x)\,dx
-  =\epsilon.
-\]
-The second term tends to zero by continuity of $y$. The last
-two integrands are bounded near zero, so their integrals tend to
-zero as the interval shrinks. Hence $y'(0^+)=y'(0^-)$.
-
-Now take the one-sided limits of the ODE itself. These give
-finite one-sided limits of $y''$, and subtracting the left
-equation from the right gives
-\[
-  [y'']_0+p(0)[y']_0+q(0)[y]_0
-  =H(0^+)-H(0^-)=1,
-  \qquad [u]_0:=u(0^+)-u(0^-).
-\]
-Since the jumps in $y$ and $y'$ vanish, the matching conditions are
+\begin{prop}[Jump conditions for Heaviside forcing]
+Let \(p,q\) be continuous at \(x=0\), and suppose \(y\) solves
+\(y''+p(x)y'+q(x)y=H(x)\) with \(y\) bounded near \(0\).
+Then
 \[
   \boxed{
   y(0^+)=y(0^-),\qquad
@@ -1977,19 +1948,103 @@ Since the jumps in $y$ and $y'$ vanish, the matching conditions are
   y''(0^+)-y''(0^-)=1.
   }
 \]
+\end{prop}
+\begin{proof}
+Write
+\[
+  [f]_{-\varepsilon}^{\varepsilon}
+  =f(\varepsilon)-f(-\varepsilon).
+\]
 
-\begin{remark}[Delta and step forcing]
-With delta forcing, $y$ is continuous and $y'$ jumps by $1$.
-With step forcing, both $y$ and $y'$ are continuous and $y''$
-jumps by $1$. In both cases the jump conditions specify how to
-join the solutions across zero.
+\noindent\textbf{Step 1: \(y\) and \(y'\) are continuous at \(0\).}
+Integrating over \([-\varepsilon,\varepsilon]\),
+\[
+  [y']_{-\varepsilon}^{\varepsilon}
+  +\int_{-\varepsilon}^{\varepsilon}p(x)y'\,dx
+  +\int_{-\varepsilon}^{\varepsilon}q(x)y\,dx
+  =
+  \int_{-\varepsilon}^{\varepsilon}H(x)\,dx.
+\]
+Since \(H\) is bounded and the interval shrinks to \(0\),
+\[
+  \int_{-\varepsilon}^{\varepsilon}H(x)\,dx\to0.
+\]
+If \(y\) remains finite, then
+\[
+  \left|\int_{-\varepsilon}^{\varepsilon}q(x)y\,dx\right|
+  \le 2\varepsilon\sup|qy|\to0.
+\]
+For the \(p\)-term, split \(p(x)=p(0)+(p(x)-p(0))\):
+\[
+  \begin{aligned}
+  \int_{-\varepsilon}^{\varepsilon}p(x)y'\,dx
+  &=
+  p(0)\int_{-\varepsilon}^{\varepsilon}y'\,dx
+  +\int_{-\varepsilon}^{\varepsilon}\bigl(p(x)-p(0)\bigr)y'\,dx\\
+  &=
+  p(0)[y]_{-\varepsilon}^{\varepsilon}
+  +\int_{-\varepsilon}^{\varepsilon}\bigl(p(x)-p(0)\bigr)y'\,dx.
+  \end{aligned}
+\]
+Since \(p(x)-p(0)\to0\) and \(y'\) is bounded near \(0\),
+\[
+  \int_{-\varepsilon}^{\varepsilon}
+  \bigl(p(x)-p(0)\bigr)y'\,dx\to0.
+\]
+Thus
+\[
+  \lim_{\varepsilon\to0^+}
+  \int_{-\varepsilon}^{\varepsilon}p(x)y'\,dx
+  =
+  p(0)\lim_{\varepsilon\to0^+}[y]_{-\varepsilon}^{\varepsilon}.
+\]
+Since \(y\) is continuous at \(0\),
+\[
+  \lim_{\varepsilon\to0^+}[y]_{-\varepsilon}^{\varepsilon}=0,
+\]
+so the \(p\)-term also vanishes. Hence
+\[
+  \boxed{\lim_{\varepsilon\to0^+}[y']_{-\varepsilon}^{\varepsilon}=0,}
+\]
+i.e. \(y'\) is continuous at \(0\).
+
+\smallskip
+\noindent\textbf{Step 2: \(y''\) jumps by \(1\).}
+Evaluate the ODE itself across \(x=0\):
+\[
+  \lim_{\varepsilon\to0^+}
+  \bigl(
+    [y'']_{-\varepsilon}^{\varepsilon}
+    +p(0)[y']_{-\varepsilon}^{\varepsilon}
+    +q(0)[y]_{-\varepsilon}^{\varepsilon}
+  \bigr)
+  =
+  \lim_{\varepsilon\to0^+}[H]_{-\varepsilon}^{\varepsilon}.
+\]
+Since \(y\) and \(y'\) are continuous, the \(p\)- and \(q\)-terms
+vanish, while
+\[
+  \lim_{\varepsilon\to0^+}[H]_{-\varepsilon}^{\varepsilon}
+  =H(0^+)-H(0^-)=1.
+\]
+Therefore
+\[
+  \boxed{y''(0^+)-y''(0^-)=1.}
+\]
+\end{proof}
+
+\begin{remark}[Contrast with delta forcing]
+For \(y''+py'+qy=\delta(x)\), \(y\) is continuous but \(y'\)
+jumps by \(1\). For \(H(x)\), \(y\) and \(y'\) are continuous
+while \(y''\) jumps by \(1\). The smoother the forcing, the
+higher the derivative that carries the jump.
 \end{remark}
 
 \begin{remark}[Typical initial-value problem]
-If $y=0$ for $x<0$, the matching conditions give
+If \(y=0\) for \(x<0\), then the matching conditions give
 \[
   y(0^+)=0,\qquad y'(0^+)=0.
 \]
-These are the initial data for the equation with right-hand side
-$1$ on $x>0$.
+Solving the ODE for \(x>0\) with these two initial conditions
+determines the two arbitrary constants.
 \end{remark}
