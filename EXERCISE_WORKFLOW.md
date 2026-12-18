@@ -24,15 +24,15 @@ concise exposition, see [REVISION_WORKFLOW.md](REVISION_WORKFLOW.md).
 ## After an exercise or sheet
 
 - At a natural stopping point, briefly identify any **reusable mathematical insight**: a useful lemma, a technique, a counterexample, an easily missed hypothesis, or a connection to existing notes.
-- Preserve only exercises worth revisiting or containing transferable insights in the shared Part IA `part-ia-problem-solving/` TeX document, organized by subject and example sheet. Use compact entries and mark **Revisit** where useful. Skip routine exercises entirely; no mandatory attempt logs or full solutions. Keep only the problem statement and a brief reason to revisit, without answers, worked solutions or revealing hints. Reconstruct the solution independently when revisiting.
+- Track revisit decisions in the shared Part IA `part-ia-problem-solving/` TeX document at **example-sheet level only**. Use the overall impression of a sheet to decide whether to redo it, redo it only if time permits, or not redo it. Do not mark individual problems or maintain per-question revisit reasons or attempt logs. Reconstruct solutions independently from the original sheet. The current course-wide defaults are to redo all Differential Equations and Numbers and Sets sheets, and redo Vectors and Matrices and Groups sheets only if time permits. Record sheet-specific exceptions only when the learner agrees to change the plan.
 - Keep selected quick-reference formulas and identities in a compact Formula sheet chapter of the same Part IA Problem Solving Notes, rather than a separate document.
-- Collect transferable problem-solving techniques in a single final chapter, *General problem solving techniques*, shared across subjects. Keep subject chapters before this chapter, and link each technique to the corresponding question entry (including subject and sheet number). Add a brief remark and reference in the theory notes only when it contributes a reusable insight there.
+- Collect transferable problem-solving techniques in a single final chapter, *General problem solving techniques*, shared across subjects. Keep subject chapters before this chapter, and identify the source question by subject, sheet and question number when known, without creating an individual revisit entry. Add a brief remark and reference in the theory notes only when it contributes a reusable insight there.
 - Keep the theory notes self-contained; avoid commentary on the source unless specifically requested.
 - Selection remains deliberate: solving a question does not automatically authorize an edit.
 - Once a note change is agreed, follow AGENTS.md repository procedures: inspect the latest files, make the smallest coherent edit, verify/compile when possible, and commit/push the requested change. Explain what was actually updated.
 
 ## Short operating rule
 
-**Learner attempts → learner requests a hint/check if needed → assistant responds narrowly → learner continues → select exercises to preserve → compact shared problem-solving note entry and linked theory remark when useful.**
+**Learner attempts → learner requests a hint/check if needed → assistant responds narrowly → learner continues → assess the sheet as a whole → update its revisit decision if needed; preserve transferable insights separately when useful.**
 
 Independence and mathematical accuracy take precedence over speed or finishing every question.

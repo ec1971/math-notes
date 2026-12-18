@@ -153,13 +153,14 @@ instruction to omit nontrivial reasoning.
 ## 5. What to preserve after practice
 
 Do not create a complete solution archive or mandatory exercise log.
-Routine successful exercises may remain in chat. For problems worth
-revisiting, use the shared Part IA Problem Solving Notes
-(`part-ia-problem-solving/`): subject and sheet, problem statement,
-**Revisit**, and a brief non-revealing reason. Do not include solutions
-or revealing hints in subject chapters. Put transferable techniques in the
-final general techniques chapter with links to relevant exercises. Add a
-theory remark only if it contributes something reusable.
+Routine exercises may remain in chat. In the shared Part IA Problem Solving
+Notes (`part-ia-problem-solving/`), record only whole-sheet revisit priorities:
+redo, redo if time permits, or do not redo. Use course-wide defaults where
+appropriate; do not record individual question flags or revisit reasons.
+Use the original sheet for independent reattempts. Preserve selected answers
+separately when requested. Put transferable techniques in the general
+techniques chapter with source question references, and add a theory remark
+only if it contributes something reusable.
 
 Record actual progress, not projected completion. Follow repository
 verification, commit and push procedures in AGENTS.md for requested edits.

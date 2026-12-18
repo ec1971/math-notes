@@ -23,7 +23,7 @@ Exam-level exposition is a **style of writing**, not necessarily a stage of lear
 | Py notebook | Live learning and exploration | Scratch work, questions, experiments, visualizations, tentative arguments, and incremental walkthroughs. |
 | Learning edition (current TeX/PDF subject notebook) | A personal reference book for recovering understanding | Definitions, results, proofs, conceptual development, selected examples, explanations of actual difficulties, and distinctive insights. Compact by default, expanded when needed. |
 | Exam edition (proposed; also called the problem-solving reference) | A practical reference for using and communicating mathematics | Precise results and conditions, standard methods, representative model arguments, problem types, exceptions and common pitfalls. Written at exam level of exposition. |
-| Part IA Problem Solving Notes (existing) | Independent practice and revisiting | Selected exercise statements and non-revealing revisit reasons, formula sheet and transferable techniques. Keep its attempt-first and no-spoiler conventions. It is not yet the proposed exam edition. |
+| Part IA Problem Solving Notes (existing) | Independent practice and revisiting | Whole-sheet revisit priorities, formula sheet and transferable techniques. Keep its attempt-first and no-spoiler conventions. It is not yet the proposed exam edition. |
 
 The learning edition teaches and preserves the mathematics. The exam edition operationalizes it. Consult the latter when the issue is how to apply a method; consult the former when the issue is why it works or when deeper understanding needs to be recovered.
 
