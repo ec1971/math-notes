@@ -16,7 +16,7 @@ not a record of completed study.
 - [Markov chains](markov-chains/main.tex) — Cambridge Part IB
 - [Number theory](number-theory/main.tex)
 - [Calculus](calculus/main.tex) — calculus foundations and techniques, initially following Daniel Naylor
-- [Differential equations](differential-equations/main.tex) — Cambridge Part IA
+- [Differential equations](differential-equations/main.tex) — Cambridge Part IA; [at-a-glance reference](differential-equations/references/at-a-glance.tex)
 - [Groups](groups/main.tex) — Cambridge Part IA, following Daniel Naylor
 - [Vectors and matrices](vectors-and-matrices/main.tex) — Cambridge Part IA, following Daniel Naylor
 - [Part IA Problem Solving Notes](part-ia-problem-solving/main.tex) — example-sheet revisit plan, formula sheet, and general techniques
@@ -40,6 +40,13 @@ make clean                  # remove auxiliary files; preserve PDFs
 
 Built PDFs are available in `pdfs/` and in each subject's `build/main.pdf`.
 PDFs and build files are generated locally and are not committed.
+
+The at-a-glance course references are standalone sources, separate from the
+learning notebooks. For example, from the repository root:
+
+```sh
+latexmk -pdf -outdir=differential-equations/build differential-equations/references/at-a-glance.tex
+```
 
 In VS Code, use **LaTeX Workshop** to build and preview a subject's `main.tex`.
 
