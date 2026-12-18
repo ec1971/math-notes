@@ -42,23 +42,19 @@ Install a TeX distribution with `pdflatex` and `latexmk`, such as
 make analysis                # build one subject; use any subject directory name
 make measure-theory          # build the measure theory notebook
 make deep-learning-toronto   # build the Toronto course notes
-make                        # build all subjects
-make pdfs                   # collect links to existing PDFs without rebuilding
-make clean                  # remove auxiliary files; preserve PDFs
+make outlines                # build all course outlines and link their PDFs
+make                         # build all subjects and course outlines
+make pdfs                    # collect links to existing PDFs without rebuilding
+make clean                   # remove auxiliary files; preserve PDFs
 ```
 
-Built PDFs are available in `pdfs/` and in each subject's `build/main.pdf`.
+Open the `pdfs/` folder to find both types of document. For example,
+`pdfs/differential-equations.pdf` is the learning notebook and
+`pdfs/differential-equations-outline.pdf` is the course outline.
+Subject PDFs are built in `<subject>/build/main.pdf`; outlines are built in
+`outlines/build/<name>.pdf` and linked as `pdfs/<name>-outline.pdf`.
+Run `make outlines` to create the outline PDFs after cloning or pulling.
 PDFs and build files are generated locally and are not committed.
-
-To compile a standalone outline, run from the repository root:
-
-```sh
-latexmk -pdf -outdir=outlines/build outlines/differential-equations-at-a-glance.tex
-latexmk -pdf -outdir=outlines/build outlines/differential-equations.tex
-latexmk -pdf -outdir=outlines/build outlines/groups.tex
-latexmk -pdf -outdir=outlines/build outlines/numbers-and-sets.tex
-latexmk -pdf -outdir=outlines/build outlines/vectors-and-matrices.tex
-```
 
 In VS Code, use **LaTeX Workshop** to build and preview a subject's `main.tex`.
 
