@@ -4,7 +4,7 @@
 \documentclass[10pt,a4paper]{article}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage[a4paper,left=16mm,right=16mm,top=15mm,bottom=15mm,includeheadfoot,headheight=13.6pt,headsep=7pt,footskip=21pt]{geometry}
-\usepackage{booktabs,tabularx,microtype,enumitem,fancyhdr,xcolor}
+\usepackage{booktabs,tabularx,microtype,enumitem,fancyhdr,xcolor,needspace}
 \usepackage[hidelinks,bookmarksnumbered=false,pdftitle={Vectors and Matrices: Course Outline},pdfauthor={Jingchao Liu},pdfsubject={Cambridge Part IA Mathematics}]{hyperref}
 \definecolor{MapGreen}{HTML}{155942}
 \definecolor{MapBlue}{HTML}{16477A}
@@ -32,14 +32,19 @@
 \fancyhead[R]{\small Part IA}
 \fancyfoot[L]{\small\hyperlink{contents}{Contents}}
 \fancyfoot[C]{\small\thepage}
-\newcommand{\PartBookmark}[2]{\pdfbookmark[0]{#2}{chapter:#1}}
+\newcommand{\PendingPartBookmark}{}
+\newcommand{\PartBookmark}[2]{\gdef\PendingPartBookmark{\pdfbookmark[0]{#2}{chapter:#1}\global\let\PendingPartBookmark\empty}}
 
 \newcommand{\Unit}[3]{%
-  \par\addvspace{7pt}%
-  \pdfbookmark[1]{#2}{bookmark:#1}%
-  \section*{\hypertarget{unit:#1}{#2}}%
-  \label{unit-page:#1}%
-  {\small\itshape Naylor pp.~#3\par}%
+  \par\Needspace{9\baselineskip}\addvspace{14pt}%
+  \noindent\begin{minipage}[t]{\linewidth}
+    \PendingPartBookmark
+    \pdfbookmark[1]{#2}{bookmark:#1}%
+    {\Large\bfseries\hypertarget{unit:#1}{#2}\par}%
+    \label{unit-page:#1}%
+    \vspace{.5ex}%
+    {\small\itshape Naylor pp.~#3\par}%
+  \end{minipage}\par\nobreak
 }
 \newcommand{\TOCGroup}[1]{\multicolumn{3}{@{}l}{\textbf{#1}}\\[.4ex]}
 \newcommand{\TOCEntry}[3]{\hspace{1em}\hyperlink{unit:#1}{#2}&
@@ -69,7 +74,7 @@
 \pdfbookmark[0]{Contents}{outline-contents}
 \section*{\hypertarget{contents}{Contents}}
 The PDF column gives the page in this outline. Topic titles and page
-numbers are clickable; Naylor ranges are printed pages in the primary notes.
+numbers are clickable. Naylor ranges give the printed pages of the primary notes; adjacent ranges can overlap when two topics start on the same page.
 
 \medskip
 \noindent
@@ -92,30 +97,32 @@ numbers are clickable; Naylor ranges are printed pages in the primary notes.
 \TOCEntry{complex-spaces}{Complex vector spaces and the Hermitian product}{39--41}
 \addlinespace[.65ex]
 \TOCGroup{Matrices and linear maps}
-\TOCEntry{rank-nullity}{Linear maps: kernel, image and rank}{42--44}
-\TOCEntry{geometric-maps}{Rotation, reflection, dilation and shear}{44--51}
-\TOCEntry{matrix-representation}{Coordinate matrices, composition and inversion}{51--55}
-\TOCEntry{transpose-trace}{Transpose, adjoint, trace and isometries}{55--59}
+\TOCEntry{rank-nullity}{Linear maps, image, kernel, rank and nullity}{42--44}
+\TOCEntry{geometric-maps}{Geometrical transformations in vector form}{44--46}
+\TOCEntry{standard-matrices}{Standard-coordinate matrices: columns and rows}{47--49}
+\TOCEntry{plane-isometries}{Planar isometries and signed area}{50--51}
+\TOCEntry{matrix-representation}{Matrices in arbitrary bases and matrix algebra}{51--55}
+\TOCEntry{transpose-trace}{Transpose, Hermitian conjugate, trace and isometries}{55--59}
 \addlinespace[.65ex]
 \TOCGroup{Determinants and inverses}
-\TOCEntry{alternating-form}{From area to the alternating form}{60--65}
-\TOCEntry{determinants}{Determinants: cofactor expansion and row operations}{65--69}
-\TOCEntry{adjugate}{Multiplicativity, cofactors and inverses}{69--73}
-\TOCEntry{linear-systems}{Linear systems: consistency, freedom and geometry}{74--78}
+\TOCEntry{alternating-form}{Determinants in two and three dimensions; alternating forms}{60--65}
+\TOCEntry{determinants}{Determinants, expansion and elementary operations}{65--69}
+\TOCEntry{adjugate}{Multiplicativity, cofactors and the inverse}{70--74}
+\TOCEntry{linear-systems}{Linear systems: existence, kernel and affine geometry}{74--78}
 \TOCEntry{elimination}{Gaussian elimination and echelon form}{78--79}
 \addlinespace[.65ex]
 \TOCGroup{Eigenvalues and eigenvectors}
 \TOCEntry{eigenspaces}{Eigenvalues and eigenspaces}{80--84}
 \TOCEntry{diagonalisation}{Diagonalisation and similarity}{84--87}
 \TOCEntry{hermitian}{Hermitian and real symmetric matrices}{88--90}
-\TOCEntry{quadratic-forms}{Quadratic forms and principal axes}{91--94}
+\TOCEntry{quadratic-forms}{Quadratic forms and principal axes}{91--95}
 \TOCEntry{cayley-hamilton}{Functions of matrices and Cayley--Hamilton}{95--97}
 \addlinespace[.65ex]
 \TOCGroup{Changing bases, canonical forms and symmetries}
-\TOCEntry{coordinate-changes}{Changing bases}{98--102}
-\TOCEntry{jordan-form}{Jordan form}{102--106}
+\TOCEntry{coordinate-changes}{Changing bases in general}{98--102}
+\TOCEntry{jordan-form}{Jordan canonical form}{102--106}
 \TOCEntry{quadrics-conics}{Quadrics and conics}{106--108}
-\TOCEntry{symmetry-groups}{Orthogonal and Lorentz transformations}{108--112}
+\TOCEntry{symmetry-groups}{Symmetries and transformation groups}{108--112}
 \addlinespace[.65ex]
 \bottomrule
 \end{tabularx}
@@ -135,6 +142,12 @@ a real denominator $|z|^2$. These operations make $\mathbb C$ a field; a polynom
 
 For $z\ne0$, write $z=r(\cos\theta+i\sin\theta)$, with $r=|z|>0$ and $\theta=\arg z$ modulo $2\pi$. The origin has no argument. The real and imaginary parts are $(z+\bar z)/2$ and $(z-\bar z)/(2i)$ respectively. To recover $\theta$ from $x,y$, use both signs: $\tan\theta$ alone cannot identify a quadrant, and may be undefined.
 
+For $z=x+iy$ and $w=u+iv$,
+\[
+\Action{z\pm w=(x\pm u)+i(y\pm v),\quad zw=(xu-yv)+i(xv+yu).}
+\]
+Also $|\bar z|=|z|$, $|zw|=|z||w|$, and $|1/z|=1/|z|$ for $z\ne0$; the product identity follows by multiplying by the conjugate. For $z\ne0$, $\cos\theta=x/|z|$ and $\sin\theta=y/|z|$; common ranges are $[0,2\pi)$ or $(-\pi,\pi]$.
+
 \subsection*{Cartesian sums and polar products}
 Multiplying $z_1$ and $z_2$ multiplies their moduli and adds their arguments modulo $2\pi$. Thus for integer $n$ (negative $n$ requires a nonzero base), de Moivre gives
 
@@ -152,10 +165,9 @@ The triangle and reverse triangle inequalities are
 
 For the first, expand the square and bound $\operatorname{Re}(z_1\bar z_2)$ by $|z_1||z_2|$. The second follows by applying the first to $z_1=(z_1-z_2)+z_2$ and interchanging indices. In the first inequality, equality for two nonzero terms requires the same direction.
 
-\clearpage
 \Unit{complex-functions}{Exponentials, geometry and complex powers}{9--12}
 
-Set $e^{x+iy}=e^x(\cos y+i\sin y)$. The exponential addition law follows from the polar multiplication rule. It never vanishes and repeats when the exponent changes by $2\pi i$. \Action{Use exponentials to reduce trigonometric expressions to algebra:}
+Set $e^{x+iy}=e^x(\cos y+i\sin y)$. The exponential addition law follows from the polar multiplication rule. It never vanishes and repeats when the exponent changes by $2\pi i$: $e^z=1$ iff $z=2\pi ik$, $k\in\mathbb Z$, and $e^z=e^w$ iff $z-w\in2\pi i\mathbb Z$. \Action{Use exponentials to reduce trigonometric expressions to algebra:}
 
 \[
 \Action{\cos z=\tfrac12(e^{iz}+e^{-iz}),\qquad
@@ -175,7 +187,7 @@ For $w=1$ these are the powers of $\omega=e^{2\pi i/n}$, equally spaced around t
 Interpret the operations before calculating: $z+a$ translates, $\lambda z$ scales for real $\lambda$ (negative $\lambda$ also reverses direction), $e^{i\alpha}z$ rotates, $\bar z$ reflects across the real axis, and $1/z$ sends $re^{i\theta}$ to $r^{-1}e^{-i\theta}$. Translation, nonzero scaling, rotation and reciprocal generate M\"obius maps, acting on the extended plane $\mathbb C\cup\{\infty\}$.
 
 \begin{itemize}
-\item \textbf{Line:} $z=z_0+tw$, $t\in\mathbb R$, $w\ne0$. The quotient $(z-z_0)/w$ is real; equating it with its conjugate eliminates $t$.
+\item \textbf{Line:} $z=z_0+tw$, $t\in\mathbb R$, $w\ne0$. The quotient $(z-z_0)/w$ is real; equating it with its conjugate gives $\bar w(z-z_0)=w(\bar z-\bar z_0)$.
 \item \textbf{Circle:} $z=c+\rho e^{it}$, equivalently $|z-c|=\rho$. Squaring gives $|z|^2-\bar c z-c\bar z=\rho^2-|c|^2$.
 \end{itemize}
 
@@ -188,14 +200,17 @@ Invert the exponential with the angle ambiguity intact:
 
 This is for $z\ne0$. To choose one value, specify an argument range (e.g. $-\pi<\theta\le\pi$ for the principal value). Integer powers are independent of the logarithm choice; general powers need not be. Do not move logarithms through products as if the real identity held for principal values without qualification.
 
-\clearpage
+If $\alpha=p/q$ in lowest terms with $q>0$, the $q$ distinct values of $z^\alpha$ are obtained for $k=0,\ldots,q-1$; advancing $k$ multiplies a value by $e^{2\pi ip/q}$. If $\alpha\notin\mathbb Q$, all values are distinct.
+
 \PartBookmark{vector-geometry}{Vectors in three dimensions}
 \Unit{euclidean-dot}{Euclidean vectors, dot products and coordinates}{13--18}
 
 Distinguish a position vector from a displacement: if points $A,B$ have position vectors $\mathbf a,\mathbf b$, then $\overrightarrow{AB}=\mathbf b-\mathbf a$. Addition and real scalar multiplication produce linear combinations; the span consists of all such combinations. For example, two nonparallel nonzero directions span a plane through the origin, not an arbitrary translated plane.
 
-The dot product combines lengths with angle. It is symmetric and bilinear; $\mathbf a\cdot\mathbf a=|\mathbf a|^2$, and $\mathbf a\cdot\mathbf b=0$ characterizes orthogonality for nonzero vectors. For $\mathbf b\ne0$,
+Multiplication by $\lambda$ scales length by $|\lambda|$, reverses direction for $\lambda<0$ and gives $\mathbf0$ for $\lambda=0$. Vectors are parallel if either is a scalar multiple of the other, including the zero vector. Three noncoplanar vectors span $\mathbb R^3$.
 
+The dot product combines lengths with angle. It is symmetric and bilinear; $\mathbf a\cdot\mathbf a=|\mathbf a|^2$, and $\mathbf a\cdot\mathbf b=0$ characterizes orthogonality, with $\mathbf0$ orthogonal to every vector. For nonzero $\mathbf a,\mathbf b$, $\theta$ denotes the angle between them.
+The projection formula needs only $\mathbf b\ne0$:
 \[
 \Action{\mathbf a\cdot\mathbf b=|\mathbf a||\mathbf b|\cos\theta,\qquad
 \operatorname{proj}_{\mathbf b}\mathbf a
@@ -214,10 +229,20 @@ An orthonormal basis has $\mathbf e_i\cdot\mathbf e_j=\delta_{ij}$. Hence
 
 The coordinate rule comes from dotting the expansion with $\mathbf e_i$, which kills all other terms. \Action{Extract coordinates by dotting only in an orthonormal basis.} In particular, do not use $a_i=\mathbf e_i\cdot\mathbf a$ for an arbitrary basis. For the plane, the scalar cross product $[\mathbf a,\mathbf b]=a_1b_2-a_2b_1$ is the signed parallelogram area; swapping arguments negates it.
 
-\clearpage
+With $\mathbf a_\parallel=\operatorname{proj}_{\mathbf b}\mathbf a$ and $\mathbf a_\perp=\mathbf a-\mathbf a_\parallel$, one has $\mathbf a_\perp\cdot\mathbf b=0$ and $\mathbf a\cdot\mathbf b=\mathbf a_\parallel\cdot\mathbf b$.
+
 \Unit{cross-geometry}{Cross products and vector geometry}{18--24}
 
 The cross product $\mathbf a\times\mathbf b$ is perpendicular to both inputs with magnitude $|\mathbf a||\mathbf b|\sin\theta$ and right-hand-rule orientation. It is bilinear and antisymmetric, and zero exactly when the directions are dependent. Its familiar coordinate expression assumes a right-handed orthonormal basis.
+
+A right-handed orthonormal basis has $\mathbf e_1\times\mathbf e_2=\mathbf e_3$ and the cyclic variants. Thus
+\[
+\Action{\mathbf a\times\mathbf b
+=(a_2b_3-a_3b_2)\mathbf e_1
++(a_3b_1-a_1b_3)\mathbf e_2
++(a_1b_2-a_2b_1)\mathbf e_3.}
+\]
+Its magnitude is the parallelogram area. On $\mathbf a^\perp$ for fixed $\mathbf a\ne\mathbf0$, $\mathbf x\mapsto\mathbf a\times\mathbf x$ is a right-handed quarter-turn about $\mathbf a$ followed by scaling by $|\mathbf a|$.
 
 \[
 \Action{[\mathbf a,\mathbf b,\mathbf c]=\mathbf a\cdot(\mathbf b\times\mathbf c),\qquad
@@ -227,13 +252,20 @@ The cross product $\mathbf a\times\mathbf b$ is perpendicular to both inputs wit
 
 The scalar triple product is signed volume, unchanged by cyclic permutation and negated by a transposition; it vanishes exactly for coplanar vectors (the span has dimension at most two). The vector triple product lies in the span of the two inner factors. Cross products are not associative: keep the parentheses.
 
+A positive scalar triple product gives a right-handed triple. The other bracketing is
+\[
+\Action{(\mathbf a\times\mathbf b)\times\mathbf c
+=\mathbf b(\mathbf a\cdot\mathbf c)-\mathbf a(\mathbf b\cdot\mathbf c).}
+\]
+
 \subsection*{Lines}
-Use $\mathbf r=\mathbf a+t\mathbf u$ with $\mathbf u\ne0$, or $\mathbf u\times(\mathbf r-\mathbf a)=\mathbf0$. The distance from point $\mathbf p$ to the line is $|\mathbf u\times(\mathbf p-\mathbf a)|/|\mathbf u|$: cross-product magnitude supplies base times height. If the equation is
-$\mathbf u\times\mathbf r=\mathbf c$, first require $\mathbf u\cdot\mathbf c=0$.
-Cross again with $\mathbf u$ to obtain
-$\mathbf u\times\mathbf c=\mathbf u(\mathbf u\cdot\mathbf r)-|\mathbf u|^2\mathbf r$.
-Set the parallel component to zero for the particular solution
-$-\mathbf u\times\mathbf c/|\mathbf u|^2$, then add every multiple of $\mathbf u$.
+Use $\mathbf r=\mathbf a+t\mathbf u$ with $\mathbf u\ne0$, or $\mathbf u\times(\mathbf r-\mathbf a)=\mathbf0$. The distance from point $\mathbf p$ to the line is $|\mathbf u\times(\mathbf p-\mathbf a)|/|\mathbf u|$: cross-product magnitude supplies base times height.
+
+For $\mathbf u\times\mathbf r=\mathbf c$ with $\mathbf u\ne\mathbf0$, dotting with $\mathbf u$ gives $\mathbf u\cdot\mathbf c=0$ as a necessary condition. If it fails there are no solutions. Otherwise $\mathbf u\times(\mathbf u\times\mathbf c)=-|\mathbf u|^2\mathbf c$, so
+\[
+\Action{\mathbf r=-\frac{\mathbf u\times\mathbf c}{|\mathbf u|^2}+\lambda\mathbf u,\qquad\lambda\in\mathbb R.}
+\]
+Differences of solutions are parallel to $\mathbf u$.
 
 \subsection*{Planes and perpendicular distance}
 Use $\mathbf r=\mathbf a+s\mathbf u+t\mathbf v$ with independent $\mathbf u,\mathbf v$. Taking $\mathbf n=\mathbf u\times\mathbf v\ne0$ eliminates the parameters:
@@ -245,7 +277,6 @@ d(\mathbf p,\text{plane})=\frac{|\mathbf n\cdot\mathbf p-k|}{|\mathbf n|}.}
 
 \Action{Parameter form supplies points; normal form tests membership and distances.} For other vector equations, dot to isolate components and cross to remove parallel terms. For a quadratic equation such as $|\mathbf r|^2+\mathbf r\cdot\mathbf a=k$, complete the square: the centre is $-\mathbf a/2$ and radius squared is $k+|\mathbf a|^2/4$, with a point at zero and no real points if negative.
 
-\clearpage
 \Unit{suffix-notation}{Suffix notation: a toolkit for vector identities}{25--30}
 
 Indices track components; repeated indices in a term are summed. A \emph{free} index labels the component of the entire equation, so it must agree in every term. A \emph{dummy} index can be renamed to any unused letter, but do so before multiplying expressions so an index does not occur three times in a term.
@@ -272,7 +303,6 @@ If the summed slots are in different positions, rearrange indices first and keep
 \qquad \epsilon_{ijk}\epsilon_{ijk}=6.}
 \]
 
-\clearpage
 \PartBookmark{general-vectors}{Vectors in real and complex n-space}
 \Unit{real-vector-spaces}{From coordinates to abstract vector spaces}{31--35}
 
@@ -293,7 +323,10 @@ A vector space has addition and scalar multiplication over a fixed field: additi
 \subsection*{Dependence is a statement about a relation}
 The family $(\mathbf v_i)$ is independent precisely when $\sum_i\lambda_i\mathbf v_i=\mathbf0$ forces every coefficient to vanish. A nontrivial relation expresses at least one vector in the span of the rest. In a real inner-product space, nonzero mutually orthogonal vectors are independent: take the inner product with each vector to isolate its coefficient.
 
-\clearpage
+A family containing $\mathbf0$ is dependent; only a vector with nonzero coefficient in a given relation can necessarily be solved for using that relation. For three vectors in $\mathbb R^3$, independence is equivalent to a nonzero scalar triple product.
+
+A real inner product is symmetric, bilinear and positive definite. It defines $|\mathbf v|=\sqrt{(\mathbf v,\mathbf v)}$ and orthogonality by $(\mathbf v,\mathbf w)=0$.
+
 \Unit{bases-dimension}{Bases, dimension and basis arguments}{36--39}
 
 A basis is both spanning and independent. Spanning gives existence of coordinates; subtract two expansions and apply independence for uniqueness:
@@ -336,375 +369,629 @@ For $z=a_1+ia_2$ and $w=b_1+ib_2$, the single-coordinate Hermitian product gives
 Its real part is the dot product and its imaginary part the signed planar cross product. Conjugating the opposite argument would reverse the latter sign.
 
 
-\clearpage
 \PartBookmark{matrices}{Matrices and linear maps}
-\Unit{rank-nullity}{Linear maps: kernel, image and rank}{42--44}
-\subsection*{Separate directions that vanish from outputs that are reached}
-For vector spaces $V,W$ over the same field, $T:V\to W$ is linear if
-$\Action{T(\alpha x+\beta y)=\alpha T(x)+\beta T(y)}$. In particular $T(0)=0$;
-a nonzero translation is affine, not linear. Values on a basis determine the
-whole map by applying this identity to the coordinate expansion.
+\Unit{rank-nullity}{Linear maps, image, kernel, rank and nullity}{42--44}
+\subsection*{A basis determines a linear transformation}
+Let $V,W$ have dimensions $n,m$ over the same field $\mathbb R$ or $\mathbb C$.
+A map $T:V\to W$ is linear if, for all $x,y\in V$ and scalars $\lambda,\mu$,
 \[
-  \Action{\ker T=\{x\in V:T(x)=0\},\qquad
-  \operatorname{im}T=\{T(x):x\in V\}\subseteq W.}
+ \Action{T(\lambda x+\mu y)=\lambda T(x)+\mu T(y).}
 \]
-These are subspaces: a linear combination of kernel vectors maps to zero;
-a linear combination of image vectors is the image of the same combination
-of their preimages. The zero map has the whole domain as kernel and image
-$\{0\}$; the identity has the opposite extremes.
-
-\subsection*{Use differences to check injectivity; use a span to check surjectivity}
-$T(x)=T(y)$ if and only if $x-y\in\ker T$. Hence injectivity means
-$\ker T=\{0\}$, whereas surjectivity means $\operatorname{im}T=W$.
-For a basis $(e_i)$ of $V$, $\operatorname{im}T=\operatorname{span}\{T(e_i)\}$.
-If one $x_p$ maps to $w$, all preimages are $x_p+\ker T$; if none does,
-there is no solution. The output set depends on the actual codomain, not
-just on the formula for $T$.
-
-\subsection*{Count the new directions after extending a kernel basis}
-For finite-dimensional $V$,
+Thus $T(0)=0$. If $(e_i)$ is a basis of $V$, $x=\sum_i x_i e_i$ implies
+$T(x)=\sum_i x_i T(e_i)$, so the images of the basis vectors determine $T$.
+The image of $x$ is $x'=T(x)\in W$; the image and kernel of the map are
 \[
- \Action{\operatorname{null}T+\operatorname{rank}T
-    =\dim\ker T+\dim\operatorname{im}T=\dim V.}
+ \Action{\operatorname{Im}T=\{T(x):x\in V\}\subseteq W,\qquad
+         \ker T=\{x\in V:T(x)=0\}\subseteq V.}
 \]
-If $(e_1,\ldots,e_k)$ is a basis of $\ker T$, extend it to $(e_1,\ldots,e_n)$.
-Only $T(e_{k+1}),\ldots,T(e_n)$ remain in the image of a coordinate expansion.
-If a combination of these images vanishes, the original combination of
-$e_{k+1},\ldots,e_n$ would be in the kernel; uniqueness of coordinates then
-forces its coefficients to vanish. The new images thus form an image basis.
-\Caution{The dimension on the right is the domain's.} Injectivity,
-surjectivity and invertibility are equivalent when the domain and codomain
-have the same finite dimension, not for an arbitrary rectangular map.
+Both contain zero and are closed under linear combinations, by linearity.
+For the zero map $\operatorname{Im}T=\{0\}$ and $\ker T=V$. For the identity
+on $V$, $\operatorname{Im}T=V$ and $\ker T=\{0\}$. In Naylor's $\mathbb R^3$ example the last column is twice
+the first minus the second, so the image has dimension $2$; a kernel
+direction is $(2,-1,-1)^\top$. The coordinate calculation appears below.
 
-\clearpage
-\Unit{geometric-maps}{Rotation, reflection, dilation and shear}{44--51}
-\subsection*{Split the vector into the parts affected by the map}
-For a unit normal $n$, put $x_\parallel=(n\cdot x)n$ and
-$x_\perp=x-x_\parallel$. Reflection in $n^\perp$ fixes $x_\perp$ and
-reverses $x_\parallel$. A right-handed rotation through $\theta$ about $n$
-in $\mathbb R^3$ keeps $x_\parallel$ and rotates $x_\perp$ towards $n\times x$:
+\subsection*{Rank--nullity counts directions in the domain}
+$\operatorname{rank}T=\dim\operatorname{Im}T\le m$ and
+$\operatorname{null}T=\dim\ker T\le n$. For a linear map with finite-dimensional
+domain,
 \[
- \Action{
- Hx=x-2(n\cdot x)n,\qquad
- Rx=(\cos\theta)x+(1-\cos\theta)(n\cdot x)n+\sin\theta(n\times x).}
+ \Action{\operatorname{rank}T+\operatorname{null}T=\dim V.}
 \]
-The last formula follows by combining $x_\parallel+\cos\theta\,x_\perp+
-\sin\theta(n\times x_\perp)$. With output index first,
-$R_{ij}=\cos\theta\,\delta_{ij}+(1-\cos\theta)n_i n_j-\sin\theta\,\epsilon_{ijk}n_k$.
-A coordinate dilation has diagonal entries equal to the individual scale
-factors; a zero factor kills its axis. In the plane, a shear changes
-$(x_1,x_2)$ to $(x_1+\lambda x_2,x_2)$: it fixes the first axis but moves
-the second basis vector to $(\lambda,1)$.
+Extend a kernel basis $e_1,\ldots,e_k$ to a basis $e_1,\ldots,e_n$ of $V$.
+The image is spanned by $T(e_{k+1}),\ldots,T(e_n)$, since the first $k$
+terms of $T(\sum_i x_i e_i)$ vanish. A linear dependence among the last
+$n-k$ images would put the corresponding combination of
+$e_{k+1},\ldots,e_n$ in the span of $e_1,\ldots,e_k$, contrary to independence
+of the whole basis. Thus the image has dimension $n-k$.
+\Caution{The sum counts the dimension of the domain, not necessarily that of
+the codomain.}
 
-\subsection*{Give the matrix its columns, not its rows}
-In standard coordinates the $i$th column of $M$ is $T(e_i)$:
-$x'_a=M_{ai}x_i$; for instance, reflection has $H_{ij}=\delta_{ij}-2n_i n_j$.
-For a linear map over $\mathbb R$, length and dot-product preservation are
-equivalent by
-$2u\cdot v=|u+v|^2-|u|^2-|v|^2$. Applied to the basis, preservation
-means orthonormal columns; conversely orthonormal columns give $M^\top M=I$.
-
-\subsection*{Distinguish planar isometries by orientation}
-If the first unit column is $(\cos\theta,\sin\theta)^\top$, the second must
-be one of the two perpendicular unit columns. The positive choice gives
-rotation through $\theta$; the negative choice gives reflection:
+\Unit{geometric-maps}{Geometrical transformations in vector form}{44--46}
+\subsection*{Rotations}
+The rotation through $\theta$ about the origin in $\mathbb R^2$ is specified by
 \[
- \Action{
- R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\
-                     \sin\theta&\cos\theta\end{pmatrix},
+ \Action{e_1\mapsto (\cos\theta)e_1+(\sin\theta)e_2,\qquad
+         e_2\mapsto-(\sin\theta)e_1+(\cos\theta)e_2.}
+\]
+In $\mathbb R^3$ rotation about $e_3$ uses the same two images and fixes
+$e_3$. For a unit axis $n$, decompose $x=x_\parallel+x_\perp$ with
+$x_\parallel=(x\cdot n)n$. The vector $n\times x=n\times x_\perp$ lies in
+$n^\perp$, is perpendicular to $x_\perp$, and has length $|x_\perp|$.
+Rotate in that plane while leaving $x_\parallel$ fixed:
+\[
+\Action{\begin{aligned}
+ x'_\parallel&=x_\parallel,&
+ x'_\perp&=\cos\theta\,x_\perp+\sin\theta\,(n\times x),\\
+ x'&=(\cos\theta)x+(1-\cos\theta)(n\cdot x)n+\sin\theta\,(n\times x).
+ \end{aligned}}
+\]
+
+\subsection*{Reflection, dilation and directional shear}
+Reflection in the plane in $\mathbb R^3$, or line in $\mathbb R^2$, through
+the origin with unit normal $n$ changes $x_\parallel$ to $-x_\parallel$
+and leaves $x_\perp$ fixed. Thus
+\[
+ \Action{Hx=x-2(x\cdot n)n.}
+\]
+Dilation along three coordinate axes has positive scale factors
+$\alpha,\beta,\gamma$ and sends $(x_1,x_2,x_3)$ to
+$(\alpha x_1,\beta x_2,\gamma x_3)$. The unit cube becomes a cuboid;
+if one separately allows a zero scale, its coordinate direction is lost.
+For orthogonal unit vectors $a,b$ and real $\lambda$, the shear in
+$\mathbb R^n$ is
+\[
+ \Action{Sx=x+\lambda(x\cdot b)a.}
+\]
+It fixes every vector perpendicular to $b$, including $a$.
+It changes the $a$ component by a multiple of the $b$ component.
+
+\Unit{standard-matrices}{Standard-coordinate matrices: columns and rows}{47--49}
+\subsection*{Columns are images; rows are equations}
+For $T:\mathbb R^n\to\mathbb R^m$ in the standard bases, put
+$C_i=T(e_i)$ in column $i$ and write $R_a$ for row $a$. The matrix is
+$m\times n$ and $(C_i)_a=M_{ai}=(R_a)_i$. From linearity,
+\[
+ \Action{x'=T(x)=\sum_i x_i C_i=Mx,\qquad
+         x'_a=\sum_i M_{ai}x_i=R_a\cdot x.}
+\]
+Consequently,
+\[
+ \Action{\operatorname{Im}M=\operatorname{span}\{C_1,\ldots,C_n\},\qquad
+         \ker M=\{x:R_a\cdot x=0\text{ for every }a\}.}
+\]
+The kernel is the orthogonal complement of the row span. For Naylor's
+three-dimensional map, $C_1=(3,-1,2)^\top$, $C_2=(1,0,1)^\top$ and
+$C_3=(5,-2,3)^\top=2C_1-C_2$, so $C_1,C_2$ span the image. The last two
+rows are independent and $R_2\times R_3=(2,-1,-1)^\top$ is perpendicular
+to all three: this gives the one-dimensional kernel and
+$2+1=3$ in rank--nullity.
+
+\subsection*{Read the geometric maps in standard coordinates}
+The zero and identity maps give $M_{ai}=0$ and $I_{ij}=\delta_{ij}$,
+respectively. The planar rotation has columns $(\cos\theta,\sin\theta)^\top$
+and $(-\sin\theta,\cos\theta)^\top$. A coordinate dilation has diagonal
+entries $\alpha,\beta,\gamma$. For reflection and shear, the coefficient
+of $x_j$ in the $i$th output gives
+\[
+ \Action{H_{ij}=\delta_{ij}-2n_i n_j,\qquad
+ S_{ij}=\delta_{ij}+\lambda a_i b_j,\qquad
+ S\big|_{a=e_1,\ b=e_2\text{ in }\mathbb R^2}=
+ \begin{pmatrix}1&\lambda\\0&1\end{pmatrix}.}
+\]
+For $n=(1,1,1)^\top/\sqrt3$, all $n_i n_j=1/3$, so the reflection
+matrix has diagonal $1/3$ and off-diagonal entries $-2/3$.
+The three-dimensional rotation about unit $n$ is
+\[
+ \Action{R_{ij}=\delta_{ij}\cos\theta+(1-\cos\theta)n_i n_j
+                 -(\sin\theta)\epsilon_{ijk}n_k.}
+\]
+The minus sign uses $(n\times x)_i=\epsilon_{ikj}n_kx_j$ with output index
+first.
+
+\Unit{plane-isometries}{Planar isometries and signed area}{50--51}
+\subsection*{Length preservation is equivalent to dot-product preservation}
+For the linear map $x\mapsto Mx$ on $\mathbb R^2$, an \textbf{isometry}
+satisfies $|Mx|=|x|$ for every $x\in\mathbb R^2$. It preserves dot products
+when $(Mx)\cdot(My)=x\cdot y$ for every pair $x,y\in\mathbb R^2$.
+Taking $y=x$ gives length preservation. Conversely, use linearity and
+polarization:
+\[
+\Action{\begin{aligned}
+ (Mx)\cdot(My)
+ &=\tfrac12\bigl(|Mx+My|^2-|Mx|^2-|My|^2\bigr)\\
+ &=\tfrac12\bigl(|M(x+y)|^2-|Mx|^2-|My|^2\bigr)
+  =\tfrac12\bigl(|x+y|^2-|x|^2-|y|^2\bigr)=x\cdot y.
+ \end{aligned}}
+\]
+The condition forces $(Me_i)\cdot(Me_j)=\delta_{ij}$. Conversely, if the
+columns are orthonormal, expanding $x$ and $y$ in the standard basis gives
+$(Mx)\cdot(My)=\sum_{i,j}x_i y_j\delta_{ij}=x\cdot y$.
+Thus these conditions are equivalent to orthonormal columns, or $M^\top M=I$.
+
+\subsection*{The two choices of the second column give all cases}
+The first column is a unit vector
+$Me_1=(\cos\theta,\sin\theta)^\top$. Therefore the second column is
+$Me_2=\pm(-\sin\theta,\cos\theta)^\top$, and either choice suffices.
+The plus choice gives a rotation through $\theta$; the minus choice
+gives a reflection:
+\[
+ \Action{R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\
+                                \sin\theta&\cos\theta\end{pmatrix},
  \qquad
- H_\theta=\begin{pmatrix}\cos\theta&\sin\theta\\
-                     \sin\theta&-\cos\theta\end{pmatrix}.}
+ H(\theta)=\begin{pmatrix}\cos\theta&\sin\theta\\
+                          \sin\theta&-\cos\theta\end{pmatrix}.}
 \]
-The reflecting line bisects the directions of $e_1$ and its image, with
-normal $(-\sin(\theta/2),\cos(\theta/2))^\top$; the formula also handles the
-opposite-direction case. The oriented area of the transformed unit square
-is $[Me_1,Me_2]=M_{11}M_{22}-M_{12}M_{21}$. Reflection negates it, rotation
-preserves it, and a shear preserves it without preserving lengths.
+Taking $n=(-\sin(\theta/2),\cos(\theta/2))^\top$ in $H=I-2nn^\top$
+gives diagonal entries $1-2\sin^2(\theta/2)$ and $1-2\cos^2(\theta/2)$
+and off-diagonal entries $2\sin(\theta/2)\cos(\theta/2)$. The double-angle
+formulas recover $H(\theta)$, so its fixed line is $n^\perp$, making angle
+$\theta/2$ with $e_1$ modulo $\pi$. Here $\theta$ is the direction of
+$He_1$, not the angle of the reflecting line.
 
-\clearpage
-\Unit{matrix-representation}{Coordinate matrices, composition and inversion}{51--55}
-\subsection*{Change the basis data without changing the map}
-Let $(e_i)_{i=1}^n$ be an ordered basis of $V$ and $(f_a)_{a=1}^m$ one of
-$W$. Read each matrix column by expanding $T(e_i)$ in the second basis:
+\subsection*{Signed area is a weaker invariant than length}
+The image of the unit square is the parallelogram on $Me_1,Me_2$.
+Its scalar cross product is the signed area:
+\[
+ \Action{[Me_1,Me_2]=M_{11}M_{22}-M_{12}M_{21}=\det M.}
+\]
+For general $u,v$ in the plane, bilinearity and antisymmetry give
+$[Mu,Mv]=[u,v][Me_1,Me_2]$. Thus $\det M$ is the signed area factor
+and $|\det M|$ the unsigned one. $\det R=1$ and $\det H=-1$, so both
+preserve unsigned area but only $R$ preserves orientation.
+The shear $S=\left(\begin{smallmatrix}1&\lambda\\0&1\end{smallmatrix}\right)$
+also has $\det S=1$, but $|Se_2|^2=1+\lambda^2$, so it is not an
+isometry when $\lambda\ne0$.
+
+\Unit{matrix-representation}{Matrices in arbitrary bases and matrix algebra}{51--55}
+\subsection*{One column per input basis vector}
+For $T:V\to W$ over $\mathbb R$ or $\mathbb C$, choose bases
+$(e_i)_{i=1}^n$ and $(f_a)_{a=1}^m$ for input and output respectively.
+Define the $m\times n$ array $M$ by
 \[
  \Action{T(e_i)=\sum_a f_aM_{ai},\qquad
- T\Bigl(\sum_i e_ix_i\Bigr)=\sum_a f_a x'_a,\qquad
+ T\Bigl(\sum_i e_ix_i\Bigr)=\sum_a f_ax'_a,\qquad
  x'_a=\sum_i M_{ai}x_i.}
 \]
-Thus $M$ is $m\times n$. For fixed bases, this assigns one matrix to each
-linear map and vice versa. For maps with the same domain, codomain and
-chosen bases, $\alpha M+\beta N$ represents the pointwise linear combination.
+The last identity follows by expanding each $T(e_i)$ and collecting the
+coefficient of $f_a$. The bases identify $V,W$ with their numerical
+coordinate spaces and then $T$ with $M$; the map does not itself change
+when coordinates are changed. The pointwise combination of
+$T,S:V\to W$ is represented, in the same bases, by
+$(\alpha M+\beta N)_{ai}=\alpha M_{ai}+\beta N_{ai}$.
 
-\subsection*{Contract the index of the intermediate space}
-If $B$ maps from input to intermediate coordinates and $A$ from those
-coordinates to output, substitution gives
+\subsection*{The contracted index belongs to the intermediate space}
+For compatible maps $U\overset{B}{\longrightarrow}V
+\overset{A}{\longrightarrow}W$, use the same basis of $V$ for both
+coordinate arrays. Then
 \[
- \Action{(AB)_{ar}=\sum_i A_{ai}B_{ir},\qquad
-   (m\times n)(n\times p)\ \longrightarrow\ m\times p.}
+ \Action{(AB)_{ar}=\sum_{i=1}^nA_{ai}B_{ir},\qquad
+ (m\times n)(n\times p)\longrightarrow m\times p.}
 \]
-The $r$th column is $A$ applied to the $r$th column of $B$. Composition
-explains associativity, and entrywise linearity gives distributivity.
-\Caution{The rightmost matrix acts first.} The reverse order may give an
-unequal matrix or not be defined. Matching intermediate dimensions does
-not suffice if the two bases there differ: convert coordinates first.
+Indeed $[A(Bx)]_a=\sum_{i,r}A_{ai}B_{ir}x_r=[(AB)x]_a$. Treat an input
+coordinate column as an $n\times1$ array; the usual matrix-vector
+formula results. Equivalently $C_r(AB)=AC_r(B)$ and, over $\mathbb R$,
+$(AB)_{ar}=R_a(A)\cdot C_r(B)$. The two distributive laws and
+associativity express the corresponding laws for linear combinations
+and composition. \Caution{The rightmost map acts first; $BA$ may not be
+defined, or may have a different size or value.}
 
-\subsection*{Reverse the composition to undo a map}
-For a square matrix $M$, the inverse satisfies $MM^{-1}=M^{-1}M=I$ and is
-unique. A left inverse forces injectivity; a right inverse forces
-surjectivity. In equal finite dimensions either property gives both,
-so a one-sided inverse is two-sided. If both factors are invertible,
-$(AB)^{-1}=B^{-1}A^{-1}$: this reverses the order of the actions.
-For column coordinates $x$ and $y=Mx$, recover the input as $x=M^{-1}y$;
-existence depends on the actual space, not on one particular successful
-solution.
-
-\clearpage
-\Unit{transpose-trace}{Transpose, adjoint, trace and isometries}{55--59}
-\subsection*{Transpose interchanges roles; the adjoint also conjugates}
-For $M$ of size $m\times n$, $(M^\top)_{ia}=M_{ai}$ and
-$(M^\dagger)_{ia}=\overline{M_{ai}}$. Both reverse the order of products:
+\subsection*{Left and right inverses}
+If $A$ is $m\times n$, a left inverse $B$ satisfies $BA=I_n$ and a right
+inverse $C$ satisfies $AC=I_m$. A left inverse implies injectivity,
+and a right inverse implies surjectivity. When $m=n$, either one gives
+both and $B=C=A^{-1}$; if both exist, $B=B(AC)=(BA)C=C$. For a
+nonsingular square matrix, $y=Mx$ is equivalent to $x=M^{-1}y$, and
+$(AB)^{-1}=B^{-1}A^{-1}$ for square invertible factors.
+For a $2\times2$ array, eliminating one unknown at a time yields
 \[
- \Action{(AB)^\top=B^\top A^\top,\qquad
- (AB)^\dagger=B^\dagger A^\dagger,\qquad
- \langle Mx,y\rangle=\langle x,M^\dagger y\rangle.}
+\Action{\begin{aligned}
+ M_{22}x'_1-M_{12}x'_2&=(\det M)x_1,&
+ -M_{21}x'_1+M_{11}x'_2&=(\det M)x_2,\\[-2pt]
+ M^{-1}&=\frac{1}{\det M}
+   \begin{pmatrix}M_{22}&-M_{12}\\-M_{21}&M_{11}\end{pmatrix}
+ &&(\det M\ne0).
+ \end{aligned}}
 \]
-The last identity uses $\langle x,y\rangle=x^\dagger y$.
-For real square matrices, $(M+M^\top)/2$ and $(M-M^\top)/2$ are symmetric
-and antisymmetric. In $\mathbb R^3$, write an antisymmetric matrix as
-$A_{ij}=\epsilon_{ijk}a_k$ with $a_k=\frac12\epsilon_{kij}A_{ij}$:
-then $Ax=x\times a$, not $a\times x$. Replace transpose by adjoint to
-split a complex square matrix into Hermitian and anti-Hermitian parts;
-the former has real diagonal and the latter purely imaginary diagonal.
+The examples give $R(\theta)^{-1}=R(-\theta)$, $H(\theta)^{-1}=H(\theta)$
+and $S(\lambda)^{-1}=S(-\lambda)$.
 
-\subsection*{Remove the scalar trace from the symmetric part}
-$\operatorname{tr}M=\sum_i M_{ii}$ is linear and unchanged by
-transposition; conjugate transpose conjugates it. When both products are
-square, $\operatorname{tr}(AB)=\sum_{i,j}A_{ij}B_{ji}=\operatorname{tr}(BA)$.
-The real three-way split is
+\Unit{transpose-trace}{Transpose, Hermitian conjugate, trace and isometries}{55--59}
+\subsection*{Transpose exchanges rows and columns}
+For $M$ of size $m\times n$, $(M^\top)_{ia}=M_{ai}$.
+Transpose is linear and reverses product order:
+$(\alpha A+\beta B)^\top=\alpha A^\top+\beta B^\top$,
+$(AB)^\top=B^\top A^\top$. A coordinate column $x$ gives a row $x^\top$;
+$x^\top y=x\cdot y$ is a scalar for real $x,y$, whereas
+$(yx^\top)_{ij}=y_i x_j$ is an $n\times n$ outer product.
+A real square matrix is symmetric if $M^\top=M$ and antisymmetric if
+$M^\top=-M$. Its decomposition is
 \[
- \Action{M=
- \underbrace{\frac{M+M^\top}{2}-\frac{\operatorname{tr}M}{n}I}_{\text{symmetric, traceless}}
-   +\underbrace{\frac{M-M^\top}{2}}_{\text{antisymmetric}}
-   +\underbrace{\frac{\operatorname{tr}M}{n}I}_{\text{scalar identity}}.}
+ \Action{M=S+A,\qquad S=\tfrac12(M+M^\top),\quad A=\tfrac12(M-M^\top).}
+\]
+In $\mathbb R^3$, any antisymmetric $A$ has
+$A_{ij}=\epsilon_{ijk}a_k$ with $a_k=\tfrac12\epsilon_{kij}A_{ij}$;
+the contraction gives $Ax=x\times a$, not $a\times x$.
+
+\subsection*{The Hermitian conjugate also conjugates entries}
+$(M^\dagger)_{ia}=\overline{M_{ai}}$, so the Hermitian conjugate is
+conjugate-linear and reverses product order:
+\[
+ \Action{(\alpha A+\beta B)^\dagger
+   =\bar\alpha A^\dagger+\bar\beta B^\dagger,\qquad
+          (AB)^\dagger=B^\dagger A^\dagger.}
+\]
+In $\mathbb C^n$, $z^\dagger$ is the row of conjugate entries and
+$(z,w)=z^\dagger w$ is a scalar. A square matrix is Hermitian if
+$M^\dagger=M$ and anti-Hermitian if $M^\dagger=-M$, so their diagonal
+entries are real or purely imaginary, respectively. The corresponding
+parts of $M$ are $(M+M^\dagger)/2$ and $(M-M^\dagger)/2$.
+
+\subsection*{Trace and the three-way decomposition}
+$\operatorname{tr}M=M_{ii}=\sum_i M_{ii}$ is linear,
+$\operatorname{tr}I=n$, $\operatorname{tr}(M^\top)=\operatorname{tr}M$,
+and $\operatorname{tr}(MN)=\operatorname{tr}(NM)$ when both products
+are square. The latter follows by interchanging the two summed indices.
+For real matrices $\operatorname{tr}A=0$ for the antisymmetric part;
+subtract the trace part from $S$ to obtain $T$ symmetric and traceless:
+\[
+ \Action{M=T+A+\frac{\operatorname{tr}M}{n}I,\qquad
+ T=S-\frac{\operatorname{tr}M}{n}I.}
 \]
 
-\subsection*{Check length-preserving coordinate matrices by their columns}
-A real square $U$ is orthogonal when $U^\top U=I$; a complex square $U$ is
-unitary when $U^\dagger U=I$. These equations assert orthonormal columns.
-Equivalently, the corresponding inner product is preserved, since
-$\langle Ux,Uy\rangle=x^\dagger U^\dagger Uy$. Thus $U^{-1}=U^\top$ or
-$U^\dagger$, respectively, and for square $U$ its rows are orthonormal too.
-\Caution{Use conjugation for complex coordinates; $U^\top U=I$ is a different condition.}
+\subsection*{Orthogonal and unitary matrices preserve the corresponding product}
+A real square $U$ is orthogonal if and only if
+$U^\top U=UU^\top=I$, equivalently $U^{-1}=U^\top$. The two products
+respectively state that the columns and the rows are orthonormal:
+$\sum_k U_{ki}U_{kj}=\sum_k U_{ik}U_{jk}=\delta_{ij}$.
+This is equivalent to $(Ux)\cdot(Uy)=x\cdot y$ for all real $x,y$:
+the left-hand side is $x^\top U^\top Uy$, and taking standard basis pairs
+recovers $U^\top U=I$. The planar rotations and reflections are all
+orthogonal cases in two dimensions. In both two and three dimensions,
+$R(\theta)^\top=R(-\theta)=R(\theta)^{-1}$, while
+$H(\theta)^\top=H(\theta)=H(\theta)^{-1}$ in the plane.
 
-\clearpage
+A complex square $U$ is unitary if and only if
+$U^\dagger U=UU^\dagger=I$, equivalently $U^{-1}=U^\dagger$.
+This is equivalent to $(Uz,Uw)=(z,w)$ for all $z,w\in\mathbb C^n$,
+since $(Uz,Uw)=z^\dagger U^\dagger Uw$. The column condition is now
+$\sum_k\overline{U_{ki}}U_{kj}=\delta_{ij}$.
+\Caution{The conjugate transpose is essential over $\mathbb C$.}
+
+
 \PartBookmark{det-inv}{Determinants and inverses}
-\Unit{alternating-form}{From area to the alternating form}{60--65}
-\subsection*{Use signed area and volume as invertibility tests}
-For the columns $C_i=Me_i$, the signed scaling factors in dimensions
-two and three are $[C_1,C_2]$ and $C_1\cdot(C_2\times C_3)$. A zero value
-means the columns do not span. In $\mathbb R^3$, stacking the transposes
-of $C_2\times C_3$, $C_3\times C_1$ and $C_1\times C_2$ as rows gives
-$\widetilde M M=(\det M)I$: an off-diagonal dot product repeats a column,
-and a diagonal one is the same cyclic triple product. This is the
-three-dimensional preview of the adjugate.
-
-\subsection*{Attach the sign to the permutation}
-A permutation $\sigma\in S_n$ of the indices has sign $\epsilon(\sigma)=(-1)^k$
-for a decomposition into $k$ transpositions. Only the parity matters;
-sign is multiplicative. $\epsilon_{i_1\ldots i_n}$ is the sign of the ordered
-index tuple when it is a permutation of $1,\ldots,n$, and zero for a repeated
-index. Relabelling all indices by $\sigma$ multiplies the symbol by
-$\epsilon(\sigma)$.
+\Unit{alternating-form}{Determinants in two and three dimensions; alternating forms}{60--65}
+\subsection*{Invertibility and signed area or volume}
+For $T:\mathbb R^n\to\mathbb R^n$, rank--nullity makes $\ker T=\{0\}$
+equivalent to $\operatorname{im}T=\mathbb R^n$. In either case $T(e_1),\ldots,T(e_n)$
+are a basis, and the inverse is the linear map that sends $T(e_i)$ back to $e_i$.
+For $Mx=T(x)$ write $C_i=Me_i$. The scalar determinant gives the test in coordinates:
 \[
- \Action{[v_1,\ldots,v_n]
-   =\sum_{\sigma\in S_n}\epsilon(\sigma)
-     (v_1)_{\sigma(1)}\cdots(v_n)_{\sigma(n)}.}
+\Action{\det M
+ =\begin{cases}
+ [C_1,C_2]=M_{11}M_{22}-M_{12}M_{21}
+          =\epsilon_{ij}M_{i1}M_{j2},& n=2,\\
+ [C_1,C_2,C_3]=C_1\cdot(C_2\times C_3)
+          =\epsilon_{ijk}M_{i1}M_{j2}M_{k3},& n=3.
+ \end{cases}}
+\]
+These are the signed area and volume factors, respectively. In each case
+$\det M\ne0$ iff the columns are independent, equivalently iff the image is all of
+$\mathbb R^n$. To anticipate the inverse, seek $\widetilde M M=(\det M)I$.
+In two dimensions take
+$\widetilde M=\begin{psmallmatrix}M_{22}&-M_{12}\\-M_{21}&M_{11}\end{psmallmatrix}$.
+In three dimensions take the row vectors of $\widetilde M$ to be
+$(C_2\times C_3)^\top$, $(C_3\times C_1)^\top$ and $(C_1\times C_2)^\top$.
+Each row paired with its own column gives the cyclic triple product; every
+other pairing repeats a vector and vanishes. If $\det M\ne0$, divide $\widetilde M$
+by $\det M$ to get $M^{-1}$. In the source's three-dimensional calculation,
+\[
+\Action{M=\begin{pmatrix}1&3&0\\0&-1&2\\4&1&-1\end{pmatrix},\qquad
+ \widetilde M=\begin{pmatrix}-1&3&6\\8&-1&-2\\4&11&-1\end{pmatrix},
+ \qquad \det M=23.}
 \]
 
-\subsection*{Recognize the three properties that determine the form}
-The bracket is linear in each slot, changes by $\epsilon(\sigma)$ when the
-slots are permuted, and is $1$ on the ordered standard basis. Expand each
-slot in that basis: repeated indices vanish and an ordered basis term
-contributes just its sign. This shows why those properties determine it.
-\Action{Adding a multiple of one slot to another leaves the bracket unchanged.}
-If the vectors are dependent, express one using the others, so every term
-has a repetition. If they are independent there are $n$ vectors in
-$\mathbb F^n$, so they form a basis; expanding the ordered standard basis
-in them cannot give $1$ if their bracket vanishes. Over $\mathbb C$ this is
-ordinary multilinearity, not conjugate linearity.
-
-\clearpage
-\Unit{determinants}{Determinants: cofactor expansion and row operations}{65--69}
-\subsection*{Choose rows or columns, whichever exposes the zeros}
-For $n$ by $n$ matrices over $\mathbb R$ or $\mathbb C$,
+\subsection*{Permutation signs and the alternating symbol}
+The permutations of $\{1,\ldots,n\}$ are bijections forming $S_n$, of order $n!$.
+If $\sigma$ is a product of $k$ transpositions, its sign $\epsilon(\sigma)=(-1)^k$
+is independent of the decomposition, and
+$\epsilon(\sigma\rho)=\epsilon(\sigma)\epsilon(\rho)$. Define
+$\epsilon_{i_1\ldots i_n}=\epsilon(\rho)$ for $(i_1,\ldots,i_n)=(\rho(1),\ldots,\rho(n))$
+and $0$ if an index repeats. Thus
 \[
- \Action{\det M=[C_1,\ldots,C_n]
-    =\sum_{\sigma\in S_n}\epsilon(\sigma)\prod_{j=1}^{n}M_{\sigma(j),j},
-    \qquad \det M^\top=\det M.}
+ \Action{\epsilon_{\sigma(1)\ldots\sigma(n)}=\epsilon(\sigma),\qquad
+ \epsilon_{\sigma(i_1)\ldots\sigma(i_n)}
+      =\epsilon(\sigma)\epsilon_{i_1\ldots i_n}.}
 \]
-The transpose rule follows by replacing $\sigma$ by $\sigma^{-1}$, whose
-sign is unchanged. The same form therefore applies to the rows.
-Since the column set spans precisely when it is independent,
-$\det M\ne0$ iff $\operatorname{rank}M=n$ iff $M$ is invertible.
-Naylor's notation $|M|$ is the determinant, not an absolute value.
+In the second identity a repeated index makes both sides zero; otherwise
+the tuple on the left is the permutation $\sigma\rho$.
 
-\subsection*{Fix one row or column before expanding}
-Delete row $i$ and column $j$ and take the determinant of the remaining
-matrix to obtain $M^{ij}$. The cofactor is $\Delta_{ij}=(-1)^{i+j}M^{ij}$.
-The sign moves the deleted row and column to first position, for a
-total of $(i-1)+(j-1)$ exchanges:
+\subsection*{The alternating form detects linear independence}
+For $\mathbb F=\mathbb R$ or $\mathbb C$, define
 \[
- \Action{\det M=\sum_j M_{ij}\Delta_{ij}\quad(i\text{ fixed}),\qquad
-         \det M=\sum_i M_{ij}\Delta_{ij}\quad(j\text{ fixed}).}
+ \Action{[v_1,\ldots,v_n]=
+  \epsilon_{i_1\ldots i_n}(v_1)_{i_1}\cdots(v_n)_{i_n}
+  =\sum_{\sigma\in S_n}\epsilon(\sigma)\prod_{a=1}^n(v_a)_{\sigma(a)}.}
 \]
-In the permutation expansion, group summands by the chosen entry of that
-row or column. For a triangular matrix only the diagonal-product term can
-survive. For $\operatorname{diag}(A,I)$, expanding out the identity block
-leaves $\det A$.
-
-\subsection*{Track what each elementary operation does}
-Adding a multiple of another row or column leaves the determinant unchanged;
-swapping two negates it; scaling one by $\lambda$ multiplies it by $\lambda$,
-so $\det(\lambda M)=\lambda^n\det M$. To compute, make zeros with additions
-and then expand, or triangularize and multiply the pivots with the recorded
-swap and scale corrections. \Caution{A parameter-dependent pivot can vanish.
-Swap to a valid pivot or split the parameter cases before dividing.}
-
-\clearpage
-\Unit{adjugate}{Multiplicativity, cofactors and inverses}{69--73}
-\subsection*{Apply the same map to every slot}
-The form $[Mv_1,\ldots,Mv_n]$ is multilinear and alternating. Its value on
-the ordered standard basis is $\det M$, fixing its normalization even if
-this is zero. Hence
+Here each repeated component index is summed. The form is linear in each slot
+(no complex conjugation), obeys
+$[v_{\sigma(1)},\ldots,v_{\sigma(n)}]=\epsilon(\sigma)[v_1,\ldots,v_n]$,
+and satisfies $[e_1,\ldots,e_n]=1$. These three properties determine it:
+expand in the standard basis and each term is zero or the sign of a
+permutation. In particular, two equal slots give zero; likewise a slot
+which is a linear combination of the others. Adding a multiple of another
+slot preserves the value. In the source's $\mathbb C^4$ example the columns
+of $M$ below give
 \[
- \Action{[Mv_1,\ldots,Mv_n]=(\det M)[v_1,\ldots,v_n],\qquad
-       \det(MN)=\det M\,\det N.}
+\Action{M=\begin{pmatrix}i&0&3&0\\0&0&2i&0\\0&5i&0&-i\\2&0&0&1\end{pmatrix},
+ \qquad
+ [C_1,C_2,C_3,C_4]=(i)(5i)(2i)[e_1,e_3,e_2,e_4]=10i;}
 \]
-The second formula uses $v_i=Ne_i$. In particular
-$\det M^{-1}=1/\det M$ for invertible $M$. Over $\mathbb R$ the absolute value
-is the volume factor and the sign is the orientation. Orthogonal matrices
-have determinant $\pm1$; unitary matrices have determinant of modulus $1$.
-Indeed, $\det(U^\dagger U)=\overline{\det U}\det U$ in the complex case.
-
-\subsection*{Transpose the array of cofactors to obtain the adjugate}
-Expand the determinant with column $a$ replaced by column $b$:
-it is $\sum_i M_{ib}\Delta_{ia}$ and vanishes for $b\ne a$ because a column
-is repeated. When $a=b$ it is $\det M$. The analogous row calculation gives
-the identity on the other side:
+only that choice of basis vectors avoids a repetition. In general,
 \[
- \Action{\widetilde M=\operatorname{adj}M=(\Delta_{ji})_{ij},\qquad
-    M\widetilde M=\widetilde M M=(\det M)I.}
+ \Action{[v_1,\ldots,v_n]\ne0
+          \quad\Longleftrightarrow\quad v_1,\ldots,v_n
+          \ \text{are linearly independent}.}
 \]
-This still holds when $\det M=0$. For $\det M\ne0$ it determines the inverse,
-$M^{-1}=\widetilde M/\det M$. In a $2\times2$ array this exchanges the diagonal
-entries and negates the off-diagonal entries before dividing by $ad-bc$.
-\Caution{A matrix of cofactors is not the adjugate until transposed.}
-For a large numerical system elimination is ordinarily shorter than forming
-all cofactors; the adjugate gives the symbolic dependence on entries.
+A dependence lets one replace a slot by a linear combination of the others.
+Conversely, $n$ independent vectors form a basis, so a zero bracket for them
+would force the bracket of the standard basis to vanish upon expanding it
+in that basis.
 
-\clearpage
-\Unit{linear-systems}{Linear systems: consistency, freedom and geometry}{74--78}
-\subsection*{Solve one equation for a point and one for the directions}
-Let $A:\mathbb F^n\to\mathbb F^m$ and consider $Ax=b$. The homogeneous
-equation $Ax=0$ always has the zero solution and dimension $n-r$ where
-$r=\operatorname{rank}A$. If a particular solution $x_0$ exists, subtract its
-equation from that of any other solution:
+\Unit{determinants}{Determinants, expansion and elementary operations}{65--69}
+\subsection*{Columns and rows give the same determinant}
+For a square matrix over $\mathbb F$, define $\det M$ (also $|M|$) by
 \[
- \Action{A(x-x_0)=0,\qquad
- x=x_0+\sum_{j=1}^{n-r}t_j u_j
- \quad\bigl((u_j)\text{ a basis of }\ker A\bigr).}
+ \Action{\begin{aligned}
+ \det M&=[C_1,\ldots,C_n]
+ =\sum_{\sigma\in S_n}\epsilon(\sigma)M_{\sigma(1),1}\cdots M_{\sigma(n),n}\\
+ &=\det M^\top=[R_1,\ldots,R_n]
+ =\sum_{\sigma\in S_n}\epsilon(\sigma)M_{1,\sigma(1)}\cdots M_{n,\sigma(n)}.
+ \end{aligned}}
 \]
-If $b\notin\operatorname{im}A$ there are no solutions; otherwise the
-solution is unique iff $r=n$. If $A$ is square and $\det A\ne0$, every
-$b$ has the unique solution $A^{-1}b$. If $\det A=0$, test consistency
-before giving a family; the determinant alone distinguishes neither outcome.
-
-\subsection*{Use Cramer's rule only when the square matrix is invertible}
-Let $A_i$ replace column $i$ of $A$ by $b$. Substitute
-$b=\sum_j x_jC_j$ into that slot. For $j\ne i$ one of the other columns is
-repeated, leaving only $x_i\det A$:
+Take $\rho=\sigma^{-1}$ and reorder scalar factors to get the row
+expression, using $\epsilon(\rho)=\epsilon(\sigma)$. The determinant
+is separately multilinear and alternating in its columns, or in its rows,
+and $\det I=1$. Together with the alternating-form test and rank--nullity:
 \[
-  \Action{x_i=\frac{\det A_i}{\det A}\quad(\det A\ne0).}
+ \Action{\begin{aligned}
+ \det M\ne0&\iff\text{columns of \(M\) independent}
+            \iff\text{rows of \(M\) independent}\\
+           &\iff\operatorname{rank}M=n
+            \iff\ker M=\{0\}\iff M^{-1}\text{ exists}.
+ \end{aligned}}
 \]
-This is useful if just one coordinate of a small symbolic system is
-needed. \Caution{Do not use the determinant ratio at a singular value.}
-Check the original augmented system there.
 
-\subsection*{Interpret the equations as intersections of affine planes}
-In $\mathbb R^3$, each nonzero row is the normal to its constraint plane.
-For a consistent system, ranks $3,2,1$ give a point, line, plane,
-respectively. Rank zero gives all of $\mathbb R^3$ if consistent. Homogeneous
-planes share the origin; inhomogeneous planes need not meet.
-\Action{Rank fixes dimensions only after compatibility with the right-hand side
-has been checked.}
+\subsection*{Fix the row or column with the most useful zeros}
+The minor $M^{ia}$ is the determinant after deleting row $i$ and column $a$.
+Expansion about column $a$ or about row $i$, respectively, is
+\[
+ \Action{\det M=\sum_i(-1)^{i+a}M_{ia}M^{ia}\quad(a\text{ fixed}),\qquad
+ \det M=\sum_a(-1)^{i+a}M_{ia}M^{ia}\quad(i\text{ fixed}).}
+\]
+The $3\times3$ first-column expansion therefore has signs $+,-,+$ on its
+$2\times2$ minors. In the $\mathbb C^4$ matrix above, column $2$ has one
+nonzero entry, $M_{32}=5i$, and the corresponding minor is $M^{32}=-2$.
+This gives $(-1)^5(5i)(-2)=10i$ without expanding the other terms.
+For $M=\operatorname{diag}(A,I_{n-r})$ with $A$ of order $r$, expanding
+out the identity block leaves $\det M=\det A$. For a triangular matrix
+the only possibly nonzero permutation term is the diagonal product.
 
-\clearpage
+\subsection*{Track the determinant change with each row or column operation}
+Scaling a single row or column by $\lambda$ scales $\det M$ by $\lambda$;
+scaling every row gives $\det(\lambda M)=\lambda^n\det M$.
+Swapping two rows or columns negates the determinant. Adding a multiple
+of a different row or column leaves it unchanged. These rules also
+explain why triangularisation gives the product of pivots after
+correcting for swaps and any scalings. Do not divide by a
+parameter-dependent pivot before checking whether it vanishes.
+
+\Unit{adjugate}{Multiplicativity, cofactors and the inverse}{70--74}
+\subsection*{Factor parameter-dependent determinants before dividing}
+The source's running matrix is
+$A=\begin{psmallmatrix}1&1&a\\a&1&1\\1&a&1\end{psmallmatrix}$, $a\in\mathbb C$.
+Subtract column $3$ from each of columns $1$ and $2$, revealing
+a factor $1-a$ in each. Then add rows $2$ and $3$ to row $1$:
+\[
+\Action{\det A=(1-a)^2
+    \det\begin{pmatrix}0&0&a+2\\-1&0&1\\0&-1&1\end{pmatrix}
+    =(1-a)^2(a+2).}
+\]
+Extracting factors in this determinant calculation does not assume $a\ne1$.
+
+\subsection*{The alternating symbol under a common matrix}
+For any $n\times n$ matrix $M$,
+\[
+ \Action{\epsilon_{i_1\ldots i_n}
+   M_{i_1a_1}\cdots M_{i_na_n}
+   =(\det M)\epsilon_{a_1\ldots a_n}.}
+\]
+The left is $[Me_{a_1},\ldots,Me_{a_n}]$; for distinct indices it is the
+ordered determinant times the permutation sign, and it vanishes for a
+repetition. Equivalently,
+$[Mv_1,\ldots,Mv_n]=(\det M)[v_1,\ldots,v_n]$. Applied to $v_a=Ne_a$,
+\[
+ \Action{\det(MN)=\det M\,\det N.}
+\]
+For a real matrix this gives the signed factor on volume. In particular,
+\begin{itemize}
+ \item $\det\operatorname{diag}(A,B)=\det A\,\det B$: factor the block
+       diagonal matrix as $\operatorname{diag}(A,I)\operatorname{diag}(I,B)$
+       and expand out the identity blocks.
+ \item For invertible $M$, $\det(M^{-1})=(\det M)^{-1}$.
+ \item For real orthogonal $R$, $R^\top R=I$ gives $(\det R)^2=1$, so
+       $\det R=\pm1$.
+ \item For complex unitary $U$, $U^\dagger U=I$ gives $|\det U|^2=1$ since
+       $\det(U^\dagger)=\overline{\det U}$.
+\end{itemize}
+
+\subsection*{Cofactors must be transposed to form the adjugate}
+The cofactor is $\Delta_{ia}=(-1)^{i+a}M^{ia}$. In the defining column
+bracket, expand $C_a=\sum_i M_{ia}e_i$. Inserting $e_i$ in slot $a$
+gives the cofactor: moving row $i$ and column $a$ into first position
+takes $(i-1)+(a-1)$ swaps, after which the remaining determinant is $M^{ia}$.
+Thus expansion in that slot is $\det M=\sum_i M_{ia}\Delta_{ia}$.
+Replace $C_a$ by $C_b$ instead: the same sum gives $\det M$ when $a=b$,
+zero otherwise because the replacement repeats a column. The row
+argument is parallel:
+\[
+\Action{\sum_i M_{ib}\Delta_{ia}=(\det M)\delta_{ab},\qquad
+ \sum_a M_{ja}\Delta_{ia}=(\det M)\delta_{ij}.}
+\]
+With $\Delta=(\Delta_{ia})$, this is
+\[
+ \Action{\widetilde M=\operatorname{adj}M=\Delta^\top,\qquad
+ \widetilde M M=M\widetilde M=(\det M)I,\qquad
+ M^{-1}=\frac{\widetilde M}{\det M}\quad(\det M\ne0).}
+\]
+The product identity also holds for singular $M$.
+For the running $A$, e.g.\ $A^{12}=a-1$ and $\Delta_{12}=1-a$. After taking
+the cofactor transpose and cancelling the common factor, its inverse is
+\[
+\Action{A^{-1}=\frac{1}{(1-a)(a+2)}
+ \begin{pmatrix}
+ 1&-(1+a)&1\\
+ 1&1&-(1+a)\\
+ -(1+a)&1&1
+ \end{pmatrix}\qquad(a\ne1,-2).}
+\]
+
+\Unit{linear-systems}{Linear systems: existence, kernel and affine geometry}{74--78}
+\subsection*{The three cases for a square system}
+For $Ax=b$ with $A$ of size $n\times n$, $\det A\ne0$ gives the unique
+solution $A^{-1}b$ for every $b$. If $\det A=0$, then $\operatorname{rank}A<n$
+and $\operatorname{null}A>0$. There is no solution if
+$b\notin\operatorname{im}A$ and infinitely many if $b\in\operatorname{im}A$.
+Indeed for any one solution $x_0$,
+\[
+ \Action{Ax=b\iff A(x-x_0)=0
+       \iff x=x_0+\sum_{j=1}^k t_j u_j,}
+ \qquad
+ (u_1,\ldots,u_k)\text{ a basis of }\ker A,\quad k=n-\operatorname{rank}A.
+\]
+
+\subsection*{For a singular parameter value, test the image before solving}
+For the running $A$ with $a\in\mathbb R$ and $b=(1,c,1)^\top$,
+\begin{itemize}
+ \item If $a\ne1,-2$, use $A^{-1}b$, giving
+       $(2-c-ca,c-a,c-a)^\top/((1-a)(a+2))$.
+ \item If $a=1$, all entries are $1$. The image is $\operatorname{span}\{(1,1,1)^\top\}$
+       and the kernel is the plane $x_1+x_2+x_3=0$, with basis
+       $(-1,1,0)^\top,(-1,0,1)^\top$. Thus $c=1$ is necessary and sufficient,
+       and the solutions are $(1-s-t,s,t)^\top$.
+ \item If $a=-2$, the columns sum to zero; the first two are independent.
+       The image is the plane $y_1+y_2+y_3=0$ and the kernel is
+       $\operatorname{span}\{(1,1,1)^\top\}$. Thus $c=-2$ is necessary and
+       sufficient, and the solutions are $(1+t,t,t)^\top$.
+\end{itemize}
+In either compatible singular case $x_0=e_1$ is a particular solution.
+
+\subsection*{Three planes: rank controls the dimension, not compatibility}
+In $\mathbb R^3$ the equations are $R_i\cdot x=b_i$, with $R_i$
+normal to its plane when $R_i\ne0$. For $b=0$ and rank $3$ the
+intersection is the origin; for rank $2$ it is a line through the origin
+(the normals span a plane); for rank $1$ the nontrivial planes coincide.
+For arbitrary $b$, rank $3$ still gives one point. At rank $2$, the
+planes either share one line or have no common point: the third plane
+can miss the intersection line of the first two, or two distinct parallel
+planes may already be incompatible. At rank $1$ all nontrivial planes
+are parallel and they must coincide for consistency.
+A zero row gives no constraint if its right-hand side is zero and is
+inconsistent otherwise.
+
 \Unit{elimination}{Gaussian elimination and echelon form}{78--79}
-\subsection*{Operate on the augmented array, not just on the coefficients}
-Row swaps, nonzero row scalings, and adding a multiple of one row to
-another are reversible transformations of the equations. Apply every
-operation to $(A\mid b)$. Find a nonzero pivot, swap if needed, clear entries
-below it, and continue on the smaller subarray; if a column has no
-remaining pivot, leave it free and advance to the next column.
-\Caution{A column exchange is not a row operation.} It renames variables
-and must be tracked separately.
-
-\subsection*{Read the conditions on the right before back substitution}
-With $r$ pivots, group the pivot unknowns as $x_P$ and free unknowns as $x_F$.
-Again keeping variables in their recorded order, the echelon equations are
+\subsection*{Eliminate using the equations on both sides}
+For the source system
 \[
- \Action{\begin{pmatrix}\widehat M&N\\0&0\end{pmatrix}
-      \begin{pmatrix}x_P\\ x_F\end{pmatrix}
-    =\begin{pmatrix}d_{\mathrm{top}}\\d_{\mathrm{bottom}}\end{pmatrix},
-   \qquad \widehat M\text{ triangular with nonzero diagonal}.}
+\Action{\begin{pmatrix}3&2&1\\6&3&3\\6&2&4\end{pmatrix}x
+ =\begin{pmatrix}b_1\\b_2\\b_3\end{pmatrix},}
 \]
-If $d_{\mathrm{bottom}}\ne0$ there is no solution, equivalently
-$\operatorname{rank}(A\mid b)>\operatorname{rank}A$. Otherwise choose $x_F$
-freely and back-substitute in
-$\widehat Mx_P=d_{\mathrm{top}}-Nx_F$. The pivot count $r$ is the rank;
-there are $n-r$ free directions. Set all free coordinates to zero to get a
-particular solution, then solve the homogeneous reduced system once per
-standard free-direction vector for a kernel basis. Take these as directions
-in the original variable order.
+subtract twice equation $1$ from equations $2$ and $3$. This gives
+$-x_2+x_3=b_2-2b_1$ and $-2x_2+2x_3=b_3-2b_1$.
+Eliminating $x_2$ leaves the compatibility condition
+$\Action{b_3-2b_2+2b_1=0}$. If it holds, choose $x_3$ freely, then recover
+$x_2$ and $x_1$ in that order. Otherwise there is no solution.
 
-\subsection*{When the task is to describe the image instead}
-The original columns at the pivot indices form an image basis: row
-operations preserve relations among columns, not the actual output vectors.
-\Action{Use the pivot indices from the reduced array, and read the columns
-from the original matrix.} This is different from the kernel calculation,
-which uses the reduced coefficients directly.
+\subsection*{Read the general echelon system}
+For an $m\times n$ coefficient matrix, row operations preserve the
+system when performed on $(A\mid b)$; if columns are exchanged, record
+the corresponding relabelling of variables. Repeat the pivot step
+until the equivalent system is $Mx=d$ with
+\[
+ \Action{M=\begin{pmatrix}\widehat M&N\\0&0\end{pmatrix},
+ \quad\widehat M\text{ of size }r\times r
+       \text{ upper triangular with all }M_{jj}\ne0,\quad
+ r=\operatorname{rank}M=\operatorname{rank}A.}
+\]
+Consistency requires $d_{r+1}=\cdots=d_m=0$ after elimination.
+Then $x_{r+1},\ldots,x_n$ are free and $x_r,\ldots,x_1$ are determined
+successively by back substitution. For a square system, using row
+additions and row/column exchanges only gives $\det A=\pm\det M$:
+each exchange negates the determinant. If $r=n=m$ then
+$\det M=M_{11}\cdots M_{rr}\ne0$, so both matrices are invertible;
+if $r<n=m$ the zero row makes them singular. If one also scales rows,
+the determinant calculation must account for those factors.
 
 
-\clearpage
 \PartBookmark{eigen}{Eigenvalues and eigenvectors}
 \Unit{eigenspaces}{Eigenvalues and eigenspaces}{80--84}
 \subsection*{Find the invariant lines}
 An eigenvector is a nonzero vector \(\mathbf v\) with \(A\mathbf v=\lambda\mathbf v\). Its line is invariant under \(A\); \(\lambda=0\) is allowed. The field matters: a real matrix can have eigenvectors over \(\mathbb C\) but none over \(\mathbb R\).
 \Action{Find the roots of \(\chi_A(t)=\det(A-tI)\), then row-reduce \(A-\lambda I\) for each root to find \(E_\lambda=\ker(A-\lambda I)\).}
-Naylor's convention has leading coefficient \((-1)^n\) and constant term \(\det A\). Over \(\mathbb C\), the roots counted with multiplicity sum to \(\operatorname{tr}A\) and multiply to \(\det A\). A real matrix has conjugate pairs of nonreal roots. For a triangular matrix the roots are its diagonal entries, including repetitions.
+For the three opening cases, the defining equation gives:
+\[
+\Action{\begin{array}{c|c|c}
+ A&\chi_A(t)&\text{eigenvector directions}\\ \hline
+ \bigl(\begin{smallmatrix}2&i\\-i&2\end{smallmatrix}\bigr)&(2-t)^2-1&
+ (1,i)^{\mathsf T}\ (1),\ (1,-i)^{\mathsf T}\ (3)\\
+ \bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)&(1-t)^2&
+ (1,0)^{\mathsf T}\ (1)\\
+ U=\bigl(\begin{smallmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{smallmatrix}\bigr)
+ &t^2-2t\cos\theta+1&(1,\mp i)^{\mathsf T}\ (e^{\pm i\theta})
+\end{array}}
+\]
+Every nonzero scalar multiple is also an eigenvector. For the second case, \((A-I)\mathbf v=0\) forces \(v_2=0\). For the rotation, \(\sin\theta=0\) gives \(U=\pm I\), so the common eigenspace is the whole space.
+
+Naylor's convention has leading coefficient \((-1)^n\) and \(t^{n-1}\) coefficient \((-1)^{n-1}\operatorname{tr}A\), from the product of the diagonal terms; its constant term is \(\det A\). By the fundamental theorem of algebra, \(\chi_A(t)=(-1)^n\prod_{j=1}^n(t-\lambda_j)\) over \(\mathbb C\). Over \(\mathbb C\), the roots counted with multiplicity sum to \(\operatorname{tr}A\) and multiply to \(\det A\). A real matrix has conjugate pairs of nonreal roots. For a triangular matrix the roots are its diagonal entries, including repetitions.
 
 \subsection*{Distinguish the two multiplicities}
-The algebraic multiplicity \(M_\lambda\) counts factors of \(t-\lambda\); the geometric multiplicity \(m_\lambda\) is the dimension of the kernel. Extend a basis of \(E_\lambda\) to a basis of the whole space. The corresponding matrix has a block \(\lambda I_{m_\lambda}\) with a zero block immediately below it, giving at least \(m_\lambda\) factors in the determinant.
+The algebraic multiplicity \(M_\lambda\) counts factors of \(t-\lambda\); the geometric multiplicity \(m_\lambda\) is the nullity of \(A-\lambda I\). In particular, \(\chi_A(t)=(t-\lambda)^{M_\lambda}g(t)\) with \(g(\lambda)\ne0\). Extend a basis of \(E_\lambda\) to a basis of the whole space. The corresponding matrix has a block \(\lambda I_{m_\lambda}\) with a zero block immediately below it, giving at least \(m_\lambda\) factors in the determinant.
 \[
 \Action{1\le m_\lambda\le M_\lambda.}
 \]
-A union of bases from distinct eigenspaces is independent. Group a proposed dependence by eigenspace. Applying \(A-\lambda I\) kills one group and rescales the others by nonzero scalars, so induction leaves no nontrivial relation. Independence within one eigenspace alone is a separate check.
+The notes' two \(3\times3\) cases distinguish equality from strict inequality:
+\[
+\Action{A_1=\begin{pmatrix}-2&2&-3\\2&1&-6\\-1&-2&0\end{pmatrix},\qquad
+ A_2=\begin{pmatrix}-3&-1&1\\-1&-3&1\\-2&-2&0\end{pmatrix}.}
+\]
+For \(A_1\), \(\chi_{A_1}(t)=(5-t)(t+3)^2\). The kernel at \(5\) is spanned by \((1,2,-1)^{\mathsf T}\). At \(-3\) the equation reduces to \(x_1=-2x_2+3x_3\), giving basis \((-2,1,0)^{\mathsf T},(3,0,1)^{\mathsf T}\). Thus \(m_5=M_5=1\) and \(m_{-3}=M_{-3}=2\). For \(A_2\), \(\chi_{A_2}(t)=-(t+2)^3\). The kernel at \(-2\) has \(x_1=-x_2+x_3\), with basis \((-1,1,0)^{\mathsf T},(1,0,1)^{\mathsf T}\), so \(m_{-2}=2<3=M_{-2}\).
+
+\subsection*{Independence across distinct eigenspaces}
+
+A union of bases from distinct eigenspaces is independent. Group a proposed dependence by eigenspace. Applying \(A-\lambda I\) kills one group and rescales the others by nonzero scalars, contradicting minimality of the number of nonzero groups. Alternatively apply \(\prod_{j\ne k}(A-\lambda_j I)\) to isolate \(\bigl(\prod_{j\ne k}(\lambda_k-\lambda_j)\bigr)\mathbf w_k\), where \(\mathbf w_k\) is the group in \(E_{\lambda_k}\). Independence within one eigenspace alone is a separate check.
 
 \Unit{diagonalisation}{Diagonalisation and similarity}{84--87}
 \subsection*{Build the change of basis out of eigenvectors}
 Given \(n\) independent eigenvectors, put them in the columns of \(P=(\mathbf v_1\ \cdots\ \mathbf v_n)\) and let \(D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\) in the same order. Comparing columns makes the identity \(AP=PD\) immediate; invertibility of \(P\) then gives \(P^{-1}AP=D\). Conversely, every such diagonalisation gives an eigenbasis by reading off the columns of \(P\).
+For the plane rotation, \(P=\bigl(\begin{smallmatrix}1&1\\-i&i\end{smallmatrix}\bigr)\) has inverse \(\tfrac12\bigl(\begin{smallmatrix}1&i\\1&-i\end{smallmatrix}\bigr)\). The diagonal entries of \(P^{-1}UP\) are \(e^{i\theta},e^{-i\theta}\). When \(\sin\theta\ne0\), there is no real eigenbasis.
+
 \Action{Diagonalisation over the chosen field requires \(\sum_\lambda\dim E_\lambda=n\). Equivalently, \(\chi_A\) must split in that field and \(m_\lambda=M_\lambda\) for every root.}
 Having \(n\) distinct eigenvalues suffices. When a root repeats, count the free variables of \(A-\lambda I\) rather than using its multiplicity as a proxy.
 
+For \(A_1\) above, use columns \((1,2,-1)^{\mathsf T},(-2,1,0)^{\mathsf T},(3,0,1)^{\mathsf T}\), giving
+\[
+\Action{P=\begin{pmatrix}1&-2&3\\2&1&0\\-1&0&1\end{pmatrix},
+ \qquad P^{-1}=\tfrac18\begin{pmatrix}1&2&-3\\-2&4&6\\1&2&5\end{pmatrix},
+ \qquad P^{-1}A_1P=\operatorname{diag}(5,-3,-3).}
+\]
+For \(A_2\) an eigenbasis is impossible: the only candidate diagonal matrix is \(-2I\), which would imply \(A_2=P(-2I)P^{-1}=-2I\).
+
 \subsection*{Recognise what similarity preserves}
-For \(B=P^{-1}AP\), \(P\) carries \(B\)-eigenvectors to \(A\)-eigenvectors without changing their eigenvalue. Cancellation gives \(B^r=P^{-1}A^rP\), and when the inverse exists \(B^{-1}=P^{-1}A^{-1}P\). Taking the determinant of \(P^{-1}(A-tI)P\) gives \(\chi_B(t)=\chi_A(t)\). In particular trace, determinant and the two multiplicities are preserved.
+Similarity means \(B=P^{-1}AP\) for some invertible \(P\); it is an equivalence relation. With this convention, \(P\) carries \(B\)-eigenvectors to \(A\)-eigenvectors without changing their eigenvalue. Cancellation gives \(B^r=P^{-1}A^rP\), and when the inverse exists \(B^{-1}=P^{-1}A^{-1}P\). Taking the determinant of \(P^{-1}(A-tI)P\) gives \(\chi_B(t)=\chi_A(t)\). Trace is preserved by cyclicity, \(\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(APP^{-1})\); determinant is preserved by multiplicativity. The characteristic polynomial and the transported eigenspaces preserve both multiplicities.
 \Caution{Matching characteristic polynomials do not imply similarity: the identity and a nontrivial Jordan block of eigenvalue \(1\) have different eigenspace dimensions.}
 
-\clearpage
 \Unit{hermitian}{Hermitian and real symmetric matrices}{88--90}
 \subsection*{Reality comes from the adjoint}
-A complex matrix is Hermitian when \(A^\dagger=A\), where \(A^\dagger=\overline A^{\,\mathsf T}\). On real matrices the condition is \(A^\mathsf T=A\). If \(A\mathbf v=\lambda\mathbf v\), then \(\mathbf v^\dagger A\mathbf v=\lambda\|\mathbf v\|^2\) is real because the adjoint conjugates this scalar and leaves it unchanged. Hence \(\lambda\) is real.
+A complex matrix is Hermitian when \(A^\dagger=A\), where \(A^\dagger=\overline A^{\,\mathsf T}\). Equivalently \(A_{ij}=\overline{A_{ji}}\), so the diagonal entries are real. The inner product is \(\mathbf v^\dagger\mathbf w=\sum_i\overline{v_i}w_i\), reducing to the real dot product. The key identity is \((A\mathbf v)^\dagger\mathbf w=\mathbf v^\dagger A\mathbf w\). On real matrices the condition is \(A^\mathsf T=A\). If \(A\mathbf v=\lambda\mathbf v\), then \(\mathbf v^\dagger A\mathbf v=\lambda\|\mathbf v\|^2\) is real because the adjoint conjugates this scalar and leaves it unchanged. Hence \(\lambda\) is real.
 \[
 \Action{\mu\,\mathbf v^\dagger\mathbf w
  =\mathbf v^\dagger A\mathbf w
@@ -725,9 +1012,19 @@ The subtraction stays inside the eigenspace and $\mathbf w_j\ne0$ when the
 starting vectors are independent.
 \Action{With orthonormal eigenvectors as columns of \(P\), write \(P^\dagger AP=D\), \(P^\dagger=P^{-1}\), with \(D\) real diagonal. In the real symmetric case, \(P\) is real orthogonal and \(P^\mathsf T=P^{-1}\).}
 
-\Unit{quadratic-forms}{Quadratic forms and principal axes}{91--94}
+For the opening Hermitian example, take \(P=2^{-1/2}\bigl(\begin{smallmatrix}1&1\\ i&-i\end{smallmatrix}\bigr)\); checking the conjugated cross term gives zero, and \(P^\dagger AP=\operatorname{diag}(1,3)\). The real symmetric matrix \(S\) with zero diagonal and all off-diagonal entries \(1\) acts as \(-I\) on the plane \(x_1+x_2+x_3=0\) and as \(2I\) along \((1,1,1)^{\mathsf T}\). An orthonormal eigenbasis is
+\[
+\Action{\frac{(1,-1,0)^{\mathsf T}}{\sqrt2},\qquad
+ \frac{(1,1,-2)^{\mathsf T}}{\sqrt6},\qquad
+ \frac{(1,1,1)^{\mathsf T}}{\sqrt3}.}
+\]
+The associated orthogonal diagonalisation has diagonal \((-1,-1,2)\). Naylor does not require the proof of Hermitian diagonalisability for examination.
+
+\Unit{quadratic-forms}{Quadratic forms and principal axes}{91--95}
 \subsection*{Read the symmetric matrix off the coefficients}
-Write a real quadratic form as \(F(\mathbf x)=\mathbf x^\mathsf T A\mathbf x\) with \(A\) real symmetric. A coefficient of \(x_ix_j\) for \(i\ne j\) is shared between \(A_{ij}\) and \(A_{ji}\), so each entry is half that coefficient. A coefficient of \(x_i^2\) is just \(A_{ii}\).
+For \(F=2x_1^2-4x_1x_2+5x_2^2\), the symmetric matrix has diagonal \(2,5\) and off-diagonal \(-2\). Its eigenvalues \(1,6\) correspond to the normalised directions \((2,1)^{\mathsf T}/\sqrt5,(-1,2)^{\mathsf T}/\sqrt5\). Therefore \(x'_1=(2x_1+x_2)/\sqrt5,\ x'_2=(-x_1+2x_2)/\sqrt5\) give \(F=(x'_1)^2+6(x'_2)^2\).
+
+A real quadratic form \(F:\mathbb R^n\to\mathbb R\) has the form \(F(\mathbf x)=\mathbf x^\mathsf T A\mathbf x\) with \(A\) real symmetric. A coefficient of \(x_ix_j\) for \(i\ne j\) is shared between \(A_{ij}\) and \(A_{ji}\), so each entry is half that coefficient. A coefficient of \(x_i^2\) is just \(A_{ii}\).
 \Action{Take \(P\) orthogonal with eigenvectors as columns and write \(\mathbf x=P\mathbf x'\). Evaluate \(F\) in the new coordinates using \(P^\mathsf T AP=D\).}
 \[
 \Action{F(\mathbf x)=\mathbf x'^{\mathsf T} D\mathbf x'
@@ -739,26 +1036,38 @@ coordinates; \(x'_i=\mathbf v_i\cdot\mathbf x\) for its unit eigenvectors.
 can lose lengths and angles.} If \(\lambda_i>0\), the corresponding axis meets \(F=1\) at distance \(1/\sqrt{\lambda_i}\) in each direction. A zero eigenvalue removes that coordinate from the equation entirely.
 
 \subsection*{Recognise a level set by its signs}
-For \(F=1\), two positive signs give an ellipse; opposite signs give a hyperbola. In three dimensions, three positive signs give an ellipsoid. With two positives and one negative, slicing at fixed negative-axis coordinate gives ellipses of nonzero size for every slice (one sheet). With one positive and two negatives, slicing at fixed positive-axis coordinate gives no slice near zero (two sheets). This classification uses the specified level \(1\); changing the right-hand side can change the geometry.
+In two dimensions \(A=\bigl(\begin{smallmatrix}\alpha&\beta\\\beta&\alpha\end{smallmatrix}\bigr)\) has normalised eigenvectors \((1,1)^{\mathsf T}/\sqrt2,(-1,1)^{\mathsf T}/\sqrt2\) and eigenvalues \(\alpha+\beta,\alpha-\beta\). Thus
+\[
+\Action{\alpha x_1^2+2\beta x_1x_2+\alpha x_2^2
+ =(\alpha+\beta)(x'_1)^2+(\alpha-\beta)(x'_2)^2.}
+\]
+At level \(1\), \((\alpha,\beta)=(3/2,-1/2)\) yields \((x'_1)^2+2(x'_2)^2=1\), an ellipse; \((-1/2,3/2)\) yields \((x'_1)^2-2(x'_2)^2=1\), a hyperbola.
 
-\clearpage
+In three dimensions, three positive eigenvalues give an ellipsoid at level \(1\). Reuse \(S\): its form \(2(x_1x_2+x_2x_3+x_3x_1)\) is \(-(x'_1)^2-(x'_2)^2+2(x'_3)^2\). Consequently
+\[
+\Action{\begin{array}{ll}
+ F=1: & 2(x'_3)^2=1+(x'_1)^2+(x'_2)^2
+          \quad\text{(two sheets)},\\
+ F=-1:& (x'_1)^2+(x'_2)^2=1+2(x'_3)^2
+          \quad\text{(one sheet)} .
+\end{array}}
+\]
+\Caution{The two-sheet label on p.~95 does not agree with its displayed equation: the first surface has no points for \(\lvert x'_3\rvert<1/\sqrt2\), whereas the second has a nonempty circular slice at every height.}
+
 \Unit{cayley-hamilton}{Functions of matrices and Cayley--Hamilton}{95--97}
 \subsection*{Evaluate powers in a basis adapted to the matrix}
 For a polynomial \(f(t)=c_0+c_1t+\cdots+c_kt^k\), define \(f(A)=c_0I+c_1A+\cdots+c_kA^k\). Similarity commutes with polynomial evaluation because adjacent change-of-basis factors cancel in every power.
 \[
 \Action{f(P^{-1}AP)=P^{-1}f(A)P,\qquad
-  f(D)=\operatorname{diag}\bigl(f(\lambda_1),\ldots,f(\lambda_n)\bigr).}
+  D^r=\operatorname{diag}(\lambda_1^r,\ldots,\lambda_n^r),\qquad f(D)=\operatorname{diag}\bigl(f(\lambda_1),\ldots,f(\lambda_n)\bigr).}
 \]
-The rules extend to convergent power series, including \(e^A=\sum_{r\ge0}A^r/r!\). For a diagonal matrix one evaluates on its diagonal entries; this is not entrywise application to a general matrix.
+The rules extend to convergent power series; \(e^A=\sum_{r\ge0}A^r/r!\) converges for every square matrix. For a diagonal matrix one evaluates on its diagonal entries; this is not entrywise application to a general matrix.
 
 \subsection*{Use the characteristic identity to reduce powers}
-Cayley--Hamilton gives \(\chi_A(A)=c_0I+c_1A+\cdots+c_nA^n=0\), where \(c_0=\det A\) and \(c_n=(-1)^n\). If \(A\) is diagonalisable, transfer the identity to \(D\), where every diagonal entry is a root of \(\chi_A\). The identity also holds without an eigenbasis; Naylor does not give the general proof here.
+Cayley--Hamilton gives \(\chi_A(A)=c_0I+c_1A+\cdots+c_nA^n=0\), where \(c_0=\det A\) and \(c_n=(-1)^n\). If \(A\) is diagonalisable, transfer the identity to \(D\), where every diagonal entry is a root of \(\chi_A\). For \(2\times2\) matrices the direct substitution case is \(A^2-(\operatorname{tr}A)A+(\det A)I=0\), from \(\chi_A(t)=t^2-(a+d)t+ad-bc\) for entries \(a,b,c,d\). The identity also holds without an eigenbasis; Naylor does not give the general proof here.
 \Action{For powers, solve the identity for \(A^n\) and reduce recursively.}
 Equivalently, polynomial division \(f=q\chi_A+r\) leaves \(f(A)=r(A)\) with
-\(\deg r<n\). For \(n=2\) this begins with
-\[
-\Action{A^2=(\operatorname{tr}A)A-(\det A)I.}
-\]
+\(\deg r<n\).
 For an invertible matrix, pull out one factor of \(A\) from every term
 except \(c_0 I\).
 \[
@@ -767,69 +1076,110 @@ except \(c_0 I\).
 \]
 
 
-\clearpage
 \PartBookmark{changing-bases}{Changing bases, canonical forms and symmetries}
-\Unit{coordinate-changes}{Changing bases}{98--102}
-\subsection*{Write the new basis vectors in old coordinates}
-For \(T:V\to W\), the \(i\)-th column of \(A\) is the coordinate column of \(T(\mathbf e_i)\) in the output basis \((\mathbf f_a)\). Let \(P\) and \(Q\) consist of the new input and output basis columns, respectively, expressed in the old bases. They are square and invertible of orders \(\dim V\) and \(\dim W\).
+\Unit{coordinate-changes}{Changing bases in general}{98--102}
+\subsection*{Matrices of a fixed linear map}
+For real or complex \(V,W\) of dimensions \(n,m\), fix ordered bases \((\mathbf e_i)\), \((\mathbf f_a)\). For \(T:V\to W\), define \(A\in \mathbb F^{m\times n}\) by \(T(\mathbf e_i)=\sum_a\mathbf f_a A_{ai}\). Linearity gives \(T(\sum_i x_i\mathbf e_i)=\sum_a(\sum_i A_{ai}x_i)\mathbf f_a\), hence \(Y=AX\). Use the same definition for \(A'\) in new bases \((\mathbf e'_i),(\mathbf f'_a)\).
 \[
-\Action{X=PX',\qquad Y=QY',\qquad A'=Q^{-1}AP.}
+\Action{\mathbf e'_i=\sum_j\mathbf e_jP_{ji},\qquad
+\mathbf f'_a=\sum_b\mathbf f_bQ_{ba},\qquad A'=Q^{-1}AP.}
 \]
-Follow a new input column through the operations from right to left: convert it to old coordinates, apply \(A\), then convert the result to new coordinates. Equivalently, \(AP=QA'\) because both have the same column for \(T(\mathbf e_i')\) in the old output basis. A coordinate column depends on the chosen basis even when the vector lies in \(\mathbb R^n\).
+The change matrices \(P\) (\(n\times n\)), \(Q\) (\(m\times m\)) are invertible; exchanging old and new bases replaces them by their inverses.
 
-\subsection*{One space, one change: similarity}
-For an endomorphism with the same basis on input and output, \(Q=P\). The trace, determinant and characteristic polynomial of \(P^{-1}AP\) equal those of \(A\); they are properties of the map. Diagonalising means finding an invertible \(P\) with \(AP=PD\), which column by column says \(A\mathbf v_i=\lambda_i\mathbf v_i\). Independence matters: a spanning collection of eigenvectors is needed. For Hermitian \(A\) choose an orthonormal eigenbasis, so \(P^{-1}=P^\dagger\).
-
-\Unit{jordan-form}{Jordan form}{102--106}
-\subsection*{Two dimensions: when a second eigenvector is missing}
-Over \(\mathbb C\), distinct eigenvalues give a diagonal form. For a repeated eigenvalue \(\lambda\), a two-dimensional eigenspace gives \(A=\lambda I\). Otherwise \(N=A-\lambda I\ne0\) and \(N^2=0\) by Cayley--Hamilton. Choose \(\mathbf w\) with \(N\mathbf w\ne0\) and set \(\mathbf u=N\mathbf w\).
+\subsection*{Rectangular change and coefficient check}
+Naylor's two input columns are \((1,2,-1)^{\mathsf T}\) and \((-1,2,1)^{\mathsf T}\). Take \(\mathbf e'_1=\mathbf e_1-\mathbf e_2,\ \mathbf e'_2=\mathbf e_1+\mathbf e_2\), and \(\mathbf f'_1=\mathbf f_1-\mathbf f_3,\ \mathbf f'_2=\mathbf f_2,\ \mathbf f'_3=\mathbf f_1+\mathbf f_3\).
 \[
-\Action{N\mathbf u=0,\quad N\mathbf w=\mathbf u,\qquad
- [A]_{(\mathbf u,\mathbf w)}=
- \begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}.}
+\Action{P=\begin{pmatrix}1&1\\-1&1\end{pmatrix},\quad
+Q=\begin{pmatrix}1&0&1\\0&1&0\\-1&0&1\end{pmatrix},\quad
+A'=\begin{pmatrix}2&0\\0&4\\0&0\end{pmatrix}.}
 \]
-Applying \(N\) to a linear combination of \(\mathbf u,\mathbf w\) that vanishes first forces the coefficient of \(\mathbf w\) to be zero. The order of this basis puts the \(1\) above the diagonal.
+Indeed \(T(\mathbf e'_1)=2\mathbf f'_1,\ T(\mathbf e'_2)=4\mathbf f'_2\).
+In general, expand \(T(\mathbf e'_i)\) either by applying \(T\) to \(\sum_j\mathbf e_jP_{ji}\) or by substituting the old-basis expansion of each \(\mathbf f'_b\). Uniqueness of the \(\mathbf f_a\)-coefficients gives \(\sum_j A_{aj}P_{ji}=\sum_b Q_{ab}A'_{bi}\), i.e. \(AP=QA'\).
 
-\subsection*{Chains and blocks in higher dimensions}
-Every complex square matrix is similar to a block diagonal matrix with blocks \(J_p(\lambda)=\lambda I+N_p\), where \(N_p\) has \(1\)s directly above the diagonal and zeros elsewhere. On each block the shifted map follows the chain \(\mathbf e_p\mapsto\mathbf e_{p-1}\mapsto\cdots\mapsto\mathbf e_1\mapsto0\). Checking a proposed change of basis uses \(AP=PJ\): each chain column
-maps to \(\lambda\) times itself plus its predecessor, where present.
-Each block of size \(p\) contributes \(p\) to the algebraic multiplicity of its eigenvalue but only one to the geometric multiplicity. Several blocks may have the same eigenvalue. Diagonalisation is the special case in which all blocks have size one. The general existence proof is deferred to Part IB.
+\subsection*{The component route and similarity}
+Expanding the same input and output vectors in both bases gives \(X=PX'\), \(Y=QY'\). Thus \(Y'=Q^{-1}AX=(Q^{-1}AP)X'\), yielding the same formula for every \(X'\).
+\Caution{A geometric vector and its current coordinate column are not interchangeable: \((5,1)^{\mathsf T}\) has coordinates \((3,2)^{\mathsf T}\) in \(((1,1)^{\mathsf T},(1,-1)^{\mathsf T})\).}
+For an endomorphism using the same basis on each side, \(A'=P^{-1}AP\). Conversely similar matrices are representations of the same map in bases related by \(P\). Trace, determinant and characteristic polynomial are similarity invariants. In standard coordinates, diagonalisation requires a basis of eigenvectors \(\mathbf v_i\) satisfying \(A\mathbf v_i=\lambda_i\mathbf v_i\) (no sum); put these vectors in the columns of \(P\) to obtain \(P^{-1}AP=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\). If \(A^\dagger=A\), take orthonormal eigenvectors, giving \(P^{-1}=P^\dagger\).
 
-\clearpage
+\Unit{jordan-form}{Jordan canonical form}{102--106}
+\subsection*{The three possibilities over \(\mathbb C\) in dimension two}
+\[
+\Action{\operatorname{diag}(\lambda_1,\lambda_2)\ (\lambda_1\ne\lambda_2),\qquad
+\lambda I,\qquad J_2(\lambda)=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}.}
+\]
+Distinct roots of \(\chi_A\) supply two independent eigenvectors. A double root \(\lambda\) gives \(\lambda I\) if its eigenspace has dimension two. Otherwise pick an eigenvector \(\mathbf v\) and an independent \(\mathbf w\). Write \(A\mathbf w=\alpha\mathbf v+\beta\mathbf w\): triangularity and the double root give \(\beta=\lambda\); \(\alpha\ne0\), or \(\mathbf w\) would also be an eigenvector. Replace \(\mathbf v\) by \(\mathbf u=\alpha\mathbf v\), to obtain \(A\mathbf u=\lambda\mathbf u\), \(A\mathbf w=\mathbf u+\lambda\mathbf w\).
+
+\subsection*{Find a chain directly from \(A-\lambda I\)}
+For a double root with a one-dimensional eigenspace, \(N=A-\lambda I\) has \(N^2=0\) by Cayley--Hamilton. Choose \(\mathbf w\) with \(N\mathbf w\ne0\) and put \(\mathbf u=N\mathbf w\). Then \(N\mathbf u=0\); applying \(N\) shows \(\mathbf u,\mathbf w\) are independent.
+For Naylor's \(A=\left(\begin{smallmatrix}1&4\\-1&5\end{smallmatrix}\right)\), \(\chi_A(t)=(t-3)^2\), and \(\mathbf w=(1,0)^{\mathsf T}\) gives \(\mathbf u=(-2,-1)^{\mathsf T}\). Thus
+\[
+\Action{P=\begin{pmatrix}-2&1\\-1&0\end{pmatrix},\quad
+P^{-1}=\begin{pmatrix}0&-1\\1&-2\end{pmatrix},\quad
+P^{-1}AP=J_2(3).}
+\]
+
+\subsection*{Higher dimensions: blocks and multiplicities}
+\(J_p(\lambda)=\lambda I+N_p\), where \(N_p\) has \(1\)s just above the diagonal and no other nonzero entries. Its chain is \(\mathbf e_p\mapsto\mathbf e_{p-1}\mapsto\cdots\mapsto\mathbf e_1\mapsto0\) under \(N_p\). Hence \(\ker (J_p(\lambda)-\lambda I)=\operatorname{span}\{\mathbf e_1\}\), whereas the characteristic polynomial is \((\lambda-t)^p\) in Naylor's convention \(\det(A-tI)\). Every complex square matrix is similar to a block diagonal matrix of these blocks; block sizes sum to \(n\). The same eigenvalue may label several blocks. Its geometric multiplicity counts those blocks; its algebraic multiplicity sums their sizes. All blocks have size one exactly when \(A\) is diagonalisable. The general existence proof belongs to Part IB.
+
 \Unit{quadrics-conics}{Quadrics and conics}{106--108}
-\subsection*{Translate to the centre when possible}
-Take \(Q(\mathbf x)=\mathbf x^{\mathsf T}A\mathbf x+\mathbf b^{\mathsf T}\mathbf x+c\), with real symmetric \(A\ne0\). Classify the zero set up to translations and orthogonal changes of axes. For invertible \(A\), complete the square:
+\subsection*{Quadrics up to Euclidean isometries}
+A quadric is the zero set of \(Q(\mathbf x)=\mathbf x^{\mathsf T}A\mathbf x+\mathbf b^{\mathsf T}\mathbf x+c\) with \(A\ne0\) real symmetric. Translate the origin and rotate or reflect axes. When \(A\) is invertible, set \(\mathbf y=\mathbf x+\tfrac12 A^{-1}\mathbf b\). Since \(A^{-1}\) is symmetric, expanding gives
 \[
-\Action{\mathbf y=\mathbf x+\tfrac12A^{-1}\mathbf b,\qquad
- Q(\mathbf x)=0\iff\mathbf y^{\mathsf T}A\mathbf y
- =\tfrac14\mathbf b^{\mathsf T}A^{-1}\mathbf b-c=:k.}
+\Action{\mathbf y^{\mathsf T}A\mathbf y
+=\mathbf x^{\mathsf T}A\mathbf x+\mathbf b^{\mathsf T}\mathbf x
+ +\tfrac14\mathbf b^{\mathsf T}A^{-1}\mathbf b,\qquad
+ k=\tfrac14\mathbf b^{\mathsf T}A^{-1}\mathbf b-c.}
 \]
-Cross-terms disappear in principal axes. In the plane, after possibly negating the equation, two positive eigenvalues yield an ellipse for \(k>0\), a point for \(k=0\), and no real points for \(k<0\). Opposite signs give a hyperbola for \(k\ne0\) and two intersecting lines for \(k=0\). In three dimensions, the number of squared terms with each sign controls the number of sheets at a nonzero level.
+Thus \(Q=0\) becomes \(\sum_i\lambda_i z_i^2=k\) in orthonormal principal axes. With positive eigenvalues and \(k>0\) this is an ellipsoid. In three dimensions, mixed nonzero signs and \(k\ne0\) give a hyperboloid: after dividing by \(k\), two positive terms give one sheet and one positive term gives two sheets.
 
-\subsection*{A linear term along a null direction changes the type}
-For rank one in the plane, use principal axes and arrange \(\lambda>0\). Completing the square in the non-null direction gives
+\subsection*{Nonsingular conics}
+If the two eigenvalues have the same sign, negate the equation if necessary to make both positive: \(k>0\) gives an ellipse, \(k=0\) a point, \(k<0\) the empty set. With opposite signs, \(k\ne0\) gives a hyperbola; \(k=0\) gives two intersecting lines by factoring a difference of squares after rescaling.
+
+\subsection*{Singular conics: separate the null direction}
+For rank one, take \(\lambda_1>0,\lambda_2=0\) after a possible overall sign change. Diagonalise first, then set
 \[
-\Action{\lambda z_1^2+b'_1 z_1+b'_2z_2+c
- =\lambda\bigl(z_1+b'_1/(2\lambda)\bigr)^2+b'_2z_2+c',
- \qquad c'=c-\frac{(b'_1)^2}{4\lambda}.}
+\Action{w_1=z_1+\frac{b'_1}{2\lambda_1},\qquad
+c'=c-\frac{(b'_1)^2}{4\lambda_1},\qquad
+\lambda_1w_1^2+b'_2z_2+c'=0.}
 \]
-A nonzero \(b'_2\) gives a parabola, since translating \(z_2\) removes \(c'\). If \(b'_2=0\), the equation instead gives two parallel lines, one line, or no points according as \(c'<0\), \(c'=0\), or \(c'>0\).
+If \(b'_2=0\), the signs \(c'<0,=0,>0\) give two parallel lines, one line, or no points, respectively. If \(b'_2\ne0\), set \(w_2=z_2+c'/b'_2\) to obtain the parabola \(\lambda_1w_1^2+b'_2w_2=0\). A translation need not remove the linear terms when \(A\) is singular.
 
-\Unit{symmetry-groups}{Orthogonal and Lorentz transformations}{108--112}
-\subsection*{Preserve dot products, volume and orientation}
-\(R\in O(n)\) exactly when \(R^{\mathsf T}R=I\), equivalent to orthonormal columns or Euclidean dot-product preservation. Taking determinants gives \(\det R=\pm1\). All of \(O(n)\) preserves lengths and unsigned volume; the subgroup \(SO(n)\) consists of orientation-preserving rotations. With a fixed reflection \(H\), every orientation-reversing matrix has the form \(RH\) with \(R\in SO(n)\).
-In the active reading of \(\mathbf x'=R\mathbf x\), the vector moves in fixed axes. In the passive reading, it stays fixed and \(\mathbf x'\) is its column in new axes with basis matrix \(P=R^{-1}\).
-
-\subsection*{An indefinite form leads to boosts}
-On \(\mathbb R^2\), \(J=\operatorname{diag}(1,-1)\) gives
-\(\langle\mathbf x,\mathbf y\rangle_J=x_0y_0-x_1y_1\). This is symmetric but not positive definite. Metric preservation means \(M^{\mathsf T}JM=J\), again implying \(\det M=\pm1\). In the subgroup with \(\det M=1\) and \(M_{00}\ge1\), the first column obeys \(M_{00}^2-M_{10}^2=1\). Write it as \((\cosh\theta,\sinh\theta)^{\mathsf T}\); the second column is determined by \(J\)-orthogonality, \(J\)-square \(-1\), and the determinant sign.
+\Unit{symmetry-groups}{Symmetries and transformation groups}{108--112}
+\subsection*{Orthogonal transformations and rotations}
 \[
-\Action{M(\theta)=
- \begin{pmatrix}\cosh\theta&\sinh\theta\\\sinh\theta&\cosh\theta\end{pmatrix},
- \qquad M(\theta_1)M(\theta_2)=M(\theta_1+\theta_2).}
+\Action{R^{\mathsf T}R=RR^{\mathsf T}=I
+ \iff (R\mathbf x)\cdot(R\mathbf y)=\mathbf x\cdot\mathbf y\ \forall\mathbf x,\mathbf y
+ \iff \text{columns (equivalently rows) are orthonormal}.}
 \]
-The invariant is \(x_0^2-x_1^2\), not \(x_0^2+x_1^2\). Thus a boost
-stays on a hyperbola of constant nonzero value or on one of the null lines
-\(x_0=\pm x_1\); the indefinite form is not a Euclidean norm. With \(c=1\), put \(v=\tanh\theta\) and \(\gamma=(1-v^2)^{-1/2}\); Naylor's boost convention is \(t'=\gamma(t+vx)\), \(x'=\gamma(x+vt)\). It is the rapidity \(\theta\), not \(v\), that adds under composition.
+These matrices form \(O(n)\). The determinant equation is \((\det R)^2=1\); \(O(n)\) preserves length and unsigned volume. The subgroup \(SO(n)=\{R\in O(n):\det R=1\}\) consists of rotations, preserving orientation. For a fixed \(H\in O(n)\) with determinant \(-1\), every element has form \(R\) or \(RH\) with \(R\in SO(n)\); in odd dimension one may choose \(H=-I\).
+
+\subsection*{Active and passive rotation}
+In \(x'_i=\sum_jR_{ij}x_j\), the active reading rotates the vector while keeping the basis fixed. The passive reading leaves the vector fixed and uses new basis vectors
+\[
+\Action{\mathbf u_i=\sum_j R_{ij}\mathbf e_j=\sum_j\mathbf e_j(R^{-1})_{ji},\qquad P=R^{-1}.}
+\]
+In both readings the Euclidean norm of the coordinate column is unchanged.
+
+\subsection*{Minkowski form and metric-preserving matrices}
+\(J=\operatorname{diag}(1,-1)\) defines the real symmetric bilinear form
+\(\langle\mathbf x,\mathbf y\rangle_J=\mathbf x^{\mathsf T}J\mathbf y=x_0y_0-x_1y_1\);
+it is not positive definite. In the standard basis the two squares are \(+1,-1\), and the mixed product is zero. Preservation for all pairs gives
+\[
+\Action{M^{\mathsf T}JM=J,\qquad (\det M)^2=1,\qquad M_{00}^2-M_{10}^2=1.}
+\]
+The first equality defines a group, and the last gives \(M_{00}\ge1\) or \(M_{00}\le-1\). For the Lorentz subgroup in Naylor's convention require \(\det M=1,\ M_{00}\ge1\). The first column is \((\cosh\theta,\sinh\theta)^{\mathsf T}\); the second must be \(J\)-orthogonal to it, have \(J\)-square \(-1\), and give positive determinant.
+\[
+\Action{M(\theta)=\begin{pmatrix}\cosh\theta&\sinh\theta\\\sinh\theta&\cosh\theta\end{pmatrix},\qquad
+ M(\theta_1)M(\theta_2)=M(\theta_1+\theta_2).}
+\]
+The level \(x_0^2-x_1^2=k\) is invariant: \(k>0\) gives hyperbola branches along the \(x_0\)-axis, \(k<0\) along the \(x_1\)-axis, and \(k=0\) gives the two null lines.
+
+The same boost has a velocity parametrisation.
+In units \(c=1\), put \(x_0=t,\ x_1=x,\ v=\tanh\theta\), and \(\gamma(v)=(1-v^2)^{-1/2}\), with \(|v|<1\). Then
+\[
+\Action{M(\theta)=\gamma(v)\begin{pmatrix}1&v\\v&1\end{pmatrix},\qquad
+t'=\gamma(t+vx),\quad x'=\gamma(x+vt).}
+\]
+This boost relates inertial observers and its \(\gamma\) factor gives time dilation and length contraction.
 
 \end{document}
