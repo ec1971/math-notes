@@ -1,0 +1,337 @@
+% !TeX root = ../main.tex
+\section{Higher-Order Discrete Equations}
+
+We have encountered discrete equations in two settings. First,
+discretizing an ODE by forward Euler produced a linear recurrence
+$y_{n+1}=ky_n$ whose solution $y_n=k^ny_0$ approximated the
+continuous solution. Second, for an autonomous map $x_{n+1}=f(x_n)$,
+linearization about a fixed point $x_f$ gave
+\[
+  \tilde\varepsilon_{n+1}=f'(x_f)\tilde\varepsilon_n.
+\]
+The same geometric progression then determined local stability.
+
+The distinction is in purpose: discretization concerns approximation
+as the step size tends to zero at a fixed elapsed time, whereas
+stability concerns the long-time behaviour of a fixed evolution rule.
+We now develop the analogue of the theory of higher-order linear
+ODEs for discrete equations. The recurrence may arise by discretization
+or may itself define the model, as in the Fibonacci sequence.
+Its characteristic roots determine both the general solution and
+the growth or decay of its homogeneous modes.
+
+\subsection{Second-order linear difference equations}
+
+Consider the recurrence
+\[
+  \boxed{ay_{n+2}+by_{n+1}+cy_n=f_n,\qquad a\ne0,}
+  \qquad n=0,1,2,\ldots,
+\]
+where $a,b,c$ are real constants and $f_n$ is a prescribed forcing
+sequence. Given $y_0,y_1$, all subsequent values are determined by
+\[
+  y_{n+2}=\frac{f_n-by_{n+1}-cy_n}{a}.
+\]
+Thus two initial values determine a unique solution.
+
+\paragraph{Motivation: discretization.}
+For a function $y\in C^4$, with $x_n=nh$ and $y_n=y(x_n)$,
+Taylor expansion gives
+\[
+  y(x_n\pm h)=y(x_n)\pm hy'(x_n)+\frac{h^2}{2}y''(x_n)
+           \pm\frac{h^3}{6}y'''(x_n)+O(h^4).
+\]
+Adding the two expansions cancels the odd powers of $h$, giving
+\[
+  \boxed{y''(x_n)=\frac{y_{n+1}-2y_n+y_{n-1}}{h^2}+O(h^2).}
+\]
+Replacing the derivative by the centered second difference
+in a second-order ODE can therefore produce a second-order recurrence.
+For example, discretizing $y''+\omega^2y=0$ and shifting the index gives
+\[
+  y_{n+2}+(h^2\omega^2-2)y_{n+1}+y_n=0.
+\]
+
+\subsubsection{Linear difference operators}
+
+Define the \emph{shift operator} by $(Sy)_n=y_{n+1}$ and let
+$I$ denote the identity. Both are linear, and
+\[
+  L=aS^2+bS+cI,\qquad (Ly)_n=ay_{n+2}+by_{n+1}+cy_n.
+\]
+The recurrence is $Ly=f$. As for linear differential operators,
+if $Ly^{(p)}=f$, then $Ly=f$ if and only if $L(y-y^{(p)})=0$.
+Hence the general solution is
+\[
+  \boxed{y_n=y_n^{(c)}+y_n^{(p)},\qquad y^{(c)}\in\ker L.}
+\]
+Here $y^{(c)}$ is the complementary function and $y^{(p)}$ a
+particular integral.
+
+For the homogeneous equation, the map
+\[
+  \ker L\longrightarrow\mathbb R^2,\qquad
+  y\longmapsto (y_0,y_1)
+\]
+is a linear bijection, since each pair of initial values determines
+a unique sequence. Thus $\dim\ker L=2$, and two linearly independent homogeneous
+solutions form a basis.
+
+\subsection{Complementary functions}
+
+The geometric sequence $u_n=k^n$ ($k\ne0$) satisfies
+\[
+  (Su)_n=k^{n+1}=ku_n,\qquad (S^2u)_n=k^2u_n.
+\]
+It is an eigenvector of the shift operator, just as $e^{\lambda x}$
+is an eigenfunction of differentiation. Hence
+\[
+  (Lu)_n=\underbrace{(ak^2+bk+c)}_{P(k)}k^n.
+\]
+The sequence belongs to $\ker L$ if and only if
+\[
+  \boxed{P(k)=ak^2+bk+c=0}
+\]
+(the \emph{characteristic equation}).
+
+\begin{prop}[Complementary function for distinct roots]
+Suppose $P$ has distinct nonzero roots $k_1,k_2$. The general
+complementary function is
+\[
+  \boxed{y_n^{(c)}=Ak_1^n+Bk_2^n.}
+\]
+For real roots, $A,B\in\mathbb R$; for complex roots, the formula
+is understood over $\mathbb C$.
+\end{prop}
+\begin{proof}
+Both geometric sequences solve the homogeneous equation.
+Suppose $Ak_1^n+Bk_2^n=0$ for all $n$. Setting $n=0,1$ gives
+\[
+  A+B=0,\qquad Ak_1+Bk_2=0.
+\]
+Since $k_1\ne k_2$, we have $A=B=0$. Hence they form a basis
+of the two-dimensional kernel (over $\mathbb C$ when needed).
+\end{proof}
+
+For non-real conjugate roots $k_{1,2}=\rho e^{\pm i\theta}$,
+where $\rho>0$ and $0<\theta<\pi$, Euler's formula gives the
+equivalent real form
+\[
+  \boxed{y_n^{(c)}=\rho^n(A\cos n\theta+B\sin n\theta),
+         \qquad A,B\in\mathbb R.}
+\]
+The modulus $\rho$ controls the amplitude and $\theta$ the
+phase increment per step.
+
+\begin{prop}[Complementary function for a repeated root]
+Suppose $P$ has a repeated nonzero root $k$. Then
+\[
+  \boxed{y_n^{(c)}=(A+Bn)k^n,\qquad A,B\in\mathbb R.}
+\]
+\end{prop}
+\begin{proof}
+The geometric sequence $k^n$ belongs to $\ker L$.
+For $v_n=nk^n$,
+\[
+  \begin{aligned}
+    (Lv)_n
+      &=a(n+2)k^{n+2}+b(n+1)k^{n+1}+cnk^n\\
+      &=k^n\bigl[n(ak^2+bk+c)+2ak^2+bk\bigr]\\
+      &=k^n[nP(k)+kP'(k)]=0,
+  \end{aligned}
+\]
+since $P(k)=P'(k)=0$. The ratio $v_n/k^n=n$ is nonconstant.
+Thus $k^n,nk^n$ are linearly independent and form a basis.
+\end{proof}
+
+\begin{remark}[Coalescing roots]
+The factor $n$ has the same origin as the factor $x$ for repeated
+roots of a linear ODE:
+\[
+  \lim_{\eta\to0}\frac{(k+\eta)^n-k^n}{\eta}=nk^{n-1}.
+\]
+Multiplication by $k\ne0$ gives the second solution $nk^n$.
+\end{remark}
+
+\begin{remark}[Zero roots]
+If one root is zero, its geometric mode is the sequence
+$(1,0,0,\ldots)$, interpreting $0^0=1$ for this purpose.
+The distinct-root formula then still applies. If both roots are
+zero, the homogeneous equation reduces to $y_{n+2}=0$, so
+$y_0,y_1$ are arbitrary and $y_n=0$ for $n\ge2$.
+The repeated-root formula above does not apply in this case.
+\end{remark}
+
+\subsection{Particular integrals}
+
+The method of undetermined coefficients carries over from
+constant-coefficient ODEs.
+
+\subsubsection{Geometric forcing}
+
+Consider $f_n=q^n$, where $q\ne0$. If $P(q)\ne0$, the trial
+$y_n^{(p)}=Cq^n$ gives $Ly^{(p)}=CP(q)q^n$, so
+\[
+  \boxed{y_n^{(p)}=\frac{q^n}{P(q)}.}
+\]
+If $q$ is a simple characteristic root, this trial is homogeneous.
+Using the calculation for a repeated root instead, we have
+\[
+  L[nq^n]=q^n[nP(q)+qP'(q)]=qP'(q)q^n.
+\]
+Since $qP'(q)\ne0$, a particular integral is
+\[
+  \boxed{y_n^{(p)}=\frac{nq^n}{qP'(q)}.}
+\]
+
+If $q$ is a double root, $L=a(S-qI)^2$. For any sequence $w$, write $\Delta w_n=w_{n+1}-w_n$ and
+set $u_n=q^nw_n$. Then
+\[
+  ((S-qI)u)_n=q^{n+1}\Delta w_n.
+\]
+Applying this twice with $w_n=n^2$ and using $\Delta^2n^2=2$ gives
+\[
+  L[n^2q^n]=2aq^{n+2},\qquad
+  \boxed{y_n^{(p)}=\frac{n^2q^n}{2aq^2}.}
+\]
+Thus the trial is multiplied by $n^s$ when the forcing
+multiplier is a characteristic root of multiplicity $s$.
+
+\subsubsection{Polynomial forcing}
+
+For a forcing polynomial $f_n$ of degree $p\ge0$, normally try
+a polynomial
+\[
+  y_n^{(p)}=A_p n^p+A_{p-1}n^{p-1}+\cdots+A_0.
+\]
+Indeed, shifting preserves polynomials of degree at most $p$,
+and $L$ multiplies their leading coefficient by $P(1)=a+b+c$.
+If $P(1)\ne0$, the restriction of $L$ to this polynomial
+space is injective, hence bijective by finite dimensionality.
+
+If $1$ is a characteristic root of multiplicity $s$,
+the trial must instead be multiplied by $n^s$. To see why,
+write $P(t)=(t-1)^sR(t)$ with $R(1)\ne0$. Then
+$L=R(S)\Delta^s$. On a polynomial of degree $d\ge s$,
+$\Delta^s$ lowers the degree by $s$ and $R(S)$ preserves
+the resulting degree. Thus $L$ maps the space
+$n^s\mathbb R_p[n]$ injectively onto $\mathbb R_p[n]$,
+where $\mathbb R_p[n]$ denotes the polynomials of degree at most $p$.
+
+The usual trials for the second-order recurrence are therefore
+\[
+  \begin{array}{c|c}
+    f_n & y_n^{(p)}\text{ (trial)}\\ \hline
+    q^n,\ P(q)\ne0 & Cq^n\\
+    q^n,\ q\text{ a simple root} & Cnq^n\\
+    q^n,\ q\text{ a double root} & Cn^2q^n\\
+    \text{polynomial of degree }p & n^s(A_p n^p+\cdots+A_0)
+  \end{array}
+\]
+where $q\ne0$ and $s$ in the last row is the multiplicity of $1$
+as a characteristic root (zero if $P(1)\ne0$).
+
+\begin{eg}[Resonant constant forcing]
+For $y_{n+2}-3y_{n+1}+2y_n=1$, the characteristic roots are
+$1,2$. Since $1^n=1$ is homogeneous, try $y_n^{(p)}=Cn$.
+Substitution gives
+\[
+  C(n+2)-3C(n+1)+2Cn=-C=1.
+\]
+Therefore
+\[
+  \boxed{y_n=A+B2^n-n.}
+\]
+\end{eg}
+
+\begin{eg}[Fibonacci sequence]
+Consider
+\[
+  y_{n+2}=y_{n+1}+y_n,\qquad y_0=y_1=1.
+\]
+The characteristic equation $k^2-k-1=0$ has roots
+\[
+  \phi_1=\frac{1+\sqrt5}{2},\qquad
+  \phi_2=\frac{1-\sqrt5}{2}=-\frac{1}{\phi_1}.
+\]
+Thus $y_n=A\phi_1^n+B\phi_2^n$. The initial conditions give
+\[
+  A+B=1,\qquad A\phi_1+B\phi_2=1.
+\]
+Since $\phi_1+\phi_2=1$ and $\phi_1-\phi_2=\sqrt5$,
+\[
+  A=\frac{\phi_1}{\sqrt5},\qquad B=-\frac{\phi_2}{\sqrt5}.
+\]
+Hence
+\[
+  \boxed{y_n=\frac{\phi_1^{n+1}-\phi_2^{n+1}}{\sqrt5}.}
+\]
+Although the formula involves irrational numbers, the recurrence
+and initial values ensure every term is an integer.
+Since $|\phi_2|<1<\phi_1$,
+\[
+  y_n\sim\frac{\phi_1^{n+1}}{\sqrt5},\qquad
+  \boxed{\lim_{n\to\infty}\frac{y_{n+1}}{y_n}=\phi_1.}
+\]
+The growing characteristic mode dominates the decaying one.
+\end{eg}
+
+\subsection{State space and stability}
+
+A second-order scalar recurrence is equivalent to a first-order
+system in two dimensions. Set
+\[
+  \mathbf Y_n=\begin{pmatrix}y_n\\y_{n+1}\end{pmatrix}.
+\]
+Then
+\[
+  \boxed{
+    \mathbf Y_{n+1}=
+    \underbrace{\begin{pmatrix}0&1\\-c/a&-b/a\end{pmatrix}}_{M}
+    \mathbf Y_n+\begin{pmatrix}0\\f_n/a\end{pmatrix}.}
+\]
+This parallels the state vector $(y,y')^{\mathsf T}$ for a
+second-order ODE. For the homogeneous equation,
+$\mathbf Y_n=M^n\mathbf Y_0$ and
+\[
+  \det(kI-M)=k^2+\frac ba k+\frac ca=\frac{P(k)}a.
+\]
+Thus the characteristic roots are precisely the eigenvalues of
+the state-update matrix. Each geometric mode evolves by multiplication
+by its eigenvalue.
+
+\begin{prop}
+The zero state of the homogeneous recurrence is asymptotically
+stable if and only if both characteristic roots satisfy
+\[
+  \boxed{|k_1|<1,\qquad |k_2|<1.}
+\]
+\end{prop}
+\begin{proof}
+By the complementary-function formulas, every solution tends
+to zero if both roots lie strictly within the unit circle:
+$k^n\to0$ and $nk^n\to0$ for $|k|<1$.
+The corresponding linear state updates are bounded and tend to
+zero, so sufficiently small initial states remain small.
+Conversely, a root with $|k|\ge1$ supplies a non-decaying mode
+(and for non-real roots at least one of its real and imaginary
+parts fails to decay). Hence the zero state is not attracting.
+\end{proof}
+
+A root with modulus greater than one produces a growing mode.
+At the boundary, distinct roots of modulus at most one produce
+bounded modes, whereas a repeated root on the unit circle
+produces $nk^n$ and hence instability. This extends the first-order
+criterion $|f'(x_f)|<1$ to two linear modes.
+
+\begin{remark}[Continuous and discrete modes]
+For the exact samples of $e^{\lambda x}$ at $x_n=nh$,
+\[
+  e^{\lambda x_n}=(e^{h\lambda})^n,
+  \qquad k=e^{h\lambda},\qquad |k|=e^{h\operatorname{Re}\lambda}.
+\]
+Thus $\operatorname{Re}\lambda<0$ corresponds to $|k|<1$.
+In a numerical discretization the multiplier need not be the
+exact $e^{h\lambda}$: forward Euler for $y'=\lambda y$ gives
+$k=1+h\lambda$ instead.
+\end{remark}
