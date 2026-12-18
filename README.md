@@ -29,6 +29,7 @@ not a record of completed study.
 All standalone course outlines live in [`outlines/`](outlines/), separate from the learning notebooks.
 
 - Differential Equations: [course outline](outlines/differential-equations.tex) · [at a glance](outlines/differential-equations-at-a-glance.tex)
+- Numbers and Sets: [course outline](outlines/numbers-and-sets.tex)
 - Vectors and Matrices: [course outline](outlines/vectors-and-matrices.tex)
 
 ## Build and read
@@ -53,6 +54,7 @@ To compile a standalone outline, run from the repository root:
 ```sh
 latexmk -pdf -outdir=outlines/build outlines/differential-equations-at-a-glance.tex
 latexmk -pdf -outdir=outlines/build outlines/differential-equations.tex
+latexmk -pdf -outdir=outlines/build outlines/numbers-and-sets.tex
 latexmk -pdf -outdir=outlines/build outlines/vectors-and-matrices.tex
 ```
 
