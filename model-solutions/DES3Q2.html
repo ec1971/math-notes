@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DE Sheet 3 Q2 — Wronskian, Abel, singular point, series</title>
+
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['\\(', '\\)']],
+      displayMath: [['\\[', '\\]']],
+      tags: 'none'
+    },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style>
+  @page { size: A4; margin: 17mm 15mm; }
+
+  html { background: #fff; }
+  body {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 11pt;
+    line-height: 1.45;
+    color: #111;
+    max-width: 185mm;
+    margin: 0 auto;
+    padding: 14mm 8mm 20mm;
+    background: #fff;
+  }
+
+  h1 { font-size: 18pt; margin: 0 0 2pt; line-height: 1.2; }
+  .subtitle { font-size: 11.5pt; color: #333; margin: 0 0 4pt; }
+  .meta { font-size: 9.5pt; color: #555; margin-bottom: 14pt; }
+
+  h2 {
+    font-size: 13.5pt;
+    margin: 20pt 0 6pt;
+    padding-bottom: 2pt;
+    border-bottom: 1.2px solid #333;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 12pt;
+    margin: 14pt 0 4pt;
+    page-break-after: avoid;
+  }
+  h4 {
+    font-size: 11pt;
+    margin: 10pt 0 3pt;
+    page-break-after: avoid;
+  }
+
+  p { margin: 5pt 0; }
+  ul, ol { margin: 5pt 0 5pt 18pt; padding: 0; }
+  li { margin: 2pt 0; }
+
+  .box {
+    border: 1.2px solid #222;
+    padding: 8pt 10pt;
+    margin: 10pt 0;
+    background: #fafafa;
+    page-break-inside: avoid;
+  }
+  .key {
+    border-left: 4px solid #222;
+    padding: 6pt 10pt;
+    margin: 9pt 0;
+    background: #f3f3f3;
+    page-break-inside: avoid;
+  }
+  .warn {
+    border-left: 4px solid #8a1c1c;
+    padding: 6pt 10pt;
+    margin: 9pt 0;
+    background: #fbf2f2;
+    page-break-inside: avoid;
+  }
+  .summary {
+    border: 1.5px solid #111;
+    padding: 9pt 12pt;
+    margin: 12pt 0;
+    background: #f7f7f7;
+    page-break-inside: avoid;
+  }
+  .summary h4 { margin-top: 0; }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 8pt 0;
+    font-size: 10.2pt;
+  }
+  th, td {
+    border: 1px solid #888;
+    padding: 4pt 6pt;
+    vertical-align: top;
+  }
+  th { background: #e9e9e9; text-align: left; }
+
+  .small { font-size: 9.8pt; color: #333; }
+  .center { text-align: center; }
+  .checkbox { font-family: monospace; }
+
+  code { font-family: Consolas, Menlo, monospace; font-size: 9.5pt; }
+
+  a { color: #111; text-decoration: underline; }
+
+  @media print {
+    body { max-width: none; padding: 0; }
+    .no-print { display: none; }
+    a { text-decoration: none; color: #000; }
+    h2, h3, h4 { break-after: avoid; }
+    .box, .key, .warn, .summary, table { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Differential Equations — Example Sheet 3, Question 2</h1>
+<p class="subtitle">Wronskian, Abel’s identity, a singular initial point, and the power-series construction of a second solution</p>
+<p class="meta">Study notes and model solution · print-friendly version · formulas need an internet connection when printing</p>
+
+<div class="summary">
+<h4>One-page summary of the method and the key subtlety</h4>
+<ul>
+  <li><strong>General reduction formula.</strong> If \(y_1\) solves \(y''+p(x)y'+q(x)y=0\) and \(y_1\neq0\), then a second solution may be taken as
+  \[
+    y_2(x)=y_1(x)\int_{x_0}^{x}\frac{W(t)}{y_1(t)^2}\,dt,
+  \]
+  where \(W=y_1y_2'-y_1'y_2\) and the additive multiple of \(y_1\) has been discarded.</li>
+
+  <li><strong>Abel.</strong> \(W'+p(x)W=0\), so on an interval where \(p\) is continuous,
+  \[
+    W(x)=C\exp\!\left(-\int p(x)\,dx\right).
+  \]
+  The constant is arbitrary and only scales the new solution.</li>
+
+  <li><strong>For the given equation</strong> \(xy''-(1-x^2)y'-(1+x)y=0\), with \(y_1=1-x\), the standard form away from \(0\) has
+  \[
+    p(x)=x-\frac1x,
+    \qquad
+    W(x)=Ax e^{-x^2/2}.
+  \]
+  Here \(x=0\) is a <em>singular point</em> of the standard form, so Abel is applied only on \(x>0\) or \(x<0\).</li>
+
+  <li><strong>Why the integral may still start at \(0\).</strong> The reduction integrand
+  \[
+    \frac{W(t)}{y_1(t)^2}
+    =\frac{Ate^{-t^2/2}}{(1-t)^2}
+  \]
+  is smooth at \(t=0\). So \(x_0=0\) is legitimate in the reduction integral, even though \(x_0=0\) is <em>not</em> legitimate in the Abel integral.</li>
+
+  <li><strong>Why no free \(y'(0)\).</strong> Evaluating the original ODE at \(x=0\) gives
+  \[
+    -y'(0)-y(0)=0
+    \quad\Longrightarrow\quad
+    y'(0)=-y(0).
+  \]
+  Thus if \(y_2(0)=0\), then automatically \(y_2'(0)=0\); the first free parameter appears at order \(x^2\).</li>
+
+  <li><strong>Final result.</strong>
+  \[
+    \boxed{\,y_2(x)=\frac{x^2}{2}+\frac{x^3}{6}-\frac{x^4}{24}+O(x^5)\,}
+  \]
+  with \(y_2''(0)=1\).</li>
+</ul>
+</div>
+
+<h2>1. The question in outline</h2>
+
+<p>The question has two parts.</p>
+
+<h3>Part (a): general construction of a second solution</h3>
+<p>Given a nonzero solution \(y_1\) of
+\[
+  y''+p(x)y'+q(x)y=0,
+\]
+derive the representation
+\[
+  y_2(x)=y_1(x)\int_{x_0}^{x}\frac{W(t)}{y_1(t)^2}\,dt,
+\]
+where \(W=y_1y_2'-y_1'y_2\), and explain the role of the integration constant.</p>
+
+<h3>Part (b): apply to a specific equation with a singular point</h3>
+<p>For
+\[
+  xy''-(1-x^2)y'-(1+x)y=0,
+  \tag{1}
+\]
+you are given the solution
+\[
+  y_1(x)=1-x.
+\]
+Construct a second, linearly independent solution \(y_2\) satisfying
+\[
+  y_2''(0)=1,
+\]
+and give its expansion up to and including the \(x^4\) term:
+\[
+  y_2(x)=c_2x^2+c_3x^3+c_4x^4+O(x^5).
+\]
+The point \(x=0\) is singular in the standard form, so the usual initial-value theorem and Abel’s identity need care.</p>
+
+<h2>2. Part (a): from the Wronskian to the integral formula</h2>
+
+<h3>2.1 Definition and the first-order equation</h3>
+<p>Let
+\[
+  W(x)=y_1(x)y_2'(x)-y_1'(x)y_2(x).
+\]
+On any interval where \(y_1\neq0\), rearrange:
+\[
+  y_1y_2'-y_1'y_2=W
+  \quad\Longrightarrow\quad
+  y_2'-\frac{y_1'}{y_1}y_2=\frac{W}{y_1}.
+  \tag{2}
+\]
+This is a first-order inhomogeneous linear equation for \(y_2\).</p>
+
+<h3>2.2 Recognising the quotient rule</h3>
+<p>Rather than computing an integrating factor mechanically, divide by \(y_1\):
+\[
+  \frac{y_1y_2'-y_1'y_2}{y_1^2}=\frac{W}{y_1^2}.
+\]
+The left-hand side is exactly
+\[
+  \frac{d}{dx}\left(\frac{y_2}{y_1}\right).
+\]
+Hence
+\[
+  \frac{d}{dx}\left(\frac{y_2}{y_1}\right)=\frac{W(x)}{y_1(x)^2}.
+  \tag{3}
+\]
+Integrating from a reference point \(x_0\) in the interval,
+\[
+  \frac{y_2(x)}{y_1(x)}-\frac{y_2(x_0)}{y_1(x_0)}
+  =\int_{x_0}^{x}\frac{W(t)}{y_1(t)^2}\,dt.
+  \tag{4}
+\]
+Thus
+\[
+  y_2(x)
+  =y_1(x)\int_{x_0}^{x}\frac{W(t)}{y_1(t)^2}\,dt
+  +\frac{y_2(x_0)}{y_1(x_0)}y_1(x).
+  \tag{5}
+\]
+
+<h3>2.3 Why the constant may be discarded</h3>
+<p>The second term in (5) is a constant multiple of the known solution \(y_1\). Adding a multiple of \(y_1\) to \(y_2\):</p>
+<ul>
+  <li>does not change whether \(y_2\) solves the homogeneous equation, because the equation is linear and \(y_1\) already solves it;</li>
+  <li>does not change the span \(\operatorname{span}\{y_1,y_2\}\);</li>
+  <li>does not change linear independence, because
+  \[
+    W(y_1,y_2+Cy_1)=W(y_1,y_2).
+  \]
+  </li>
+</ul>
+<p>Therefore we may choose \(y_2(x_0)=0\) and take
+\[
+  \boxed{\;
+  y_2(x)=y_1(x)\int_{x_0}^{x}\frac{W(t)}{y_1(t)^2}\,dt.
+  \;}
+  \tag{6}
+\]
+This is the requested formula.</p>
+
+<div class="key">
+<strong>Important logical point.</strong> Formula (6) is a <em>construction</em>, not an implicit equation for an unknown \(y_2\). The Wronskian \(W\) is not obtained from the unknown \(y_2\); it is obtained from Abel’s identity using the known coefficient \(p(x)\), up to an arbitrary nonzero multiplicative constant. That constant simply rescales the new solution and does not affect independence.
+</div>
+
+<h3>2.4 Equivalence with reduction of order</h3>
+<p>If instead we set \(y_2=v(x)y_1(x)\), then
+\[
+  W=y_1(v'y_1+vy_1')-y_1'(vy_1)=v'y_1^2.
+\]
+Hence
+\[
+  v'=\frac{W}{y_1^2},
+\]
+which is exactly (3). Integrating gives \(v=\int W/y_1^2+C\), and
+\[
+  y_2=y_1\int\frac{W}{y_1^2}\,dt+Cy_1.
+\]
+So the Wronskian route and reduction of order are the same calculation; the Wronskian route reaches the key equation more directly.</p>
+
+<h2>3. Part (b): applying Abel’s identity away from \(0\)</h2>
+
+<h3>3.1 Checking \(y_1=1-x\)</h3>
+<p>For \(y_1=1-x\),
+\[
+  y_1'=-1,\qquad y_1''=0.
+\]
+Substitute into (1):
+\[
+  x\cdot0-(1-x^2)(-1)-(1+x)(1-x)
+  =(1-x^2)-(1-x^2)=0.
+\]
+So \(y_1=1-x\) is indeed a solution.</p>
+
+<h3>3.2 Standard form and \(p,q\)</h3>
+<p>For \(x\neq0\), divide (1) by \(x\):
+\[
+  y''-\frac{1-x^2}{x}y'-\frac{1+x}{x}y=0.
+\]
+Since
+\[
+  -\frac{1-x^2}{x}=x-\frac1x,
+\]
+the standard form is
+\[
+  y''+\left(x-\frac1x\right)y'-\frac{1+x}{x}y=0.
+\]
+Thus
+\[
+  p(x)=x-\frac1x,
+  \qquad
+  q(x)=-\frac{1+x}{x}.
+\]
+Both are continuous on \((0,\infty)\) and on \((-\infty,0)\), but both are singular at \(x=0\).</p>
+
+<h3>3.3 Solving Abel’s equation for \(W\)</h3>
+<p>For two solutions of the homogeneous equation, differentiate
+\[
+  W=y_1y_2'-y_1'y_2.
+\]
+Then
+\[
+\begin{aligned}
+  W'
+  &=y_1'y_2'+y_1y_2''-y_1''y_2-y_1'y_2'\\
+  &=y_1y_2''-y_1''y_2.
+\end{aligned}
+\]
+Using the ODE in the form \(y''=-py'-qy\) for both \(y_1\) and \(y_2\),
+\[
+\begin{aligned}
+  W'
+  &=y_1(-py_2'-qy_2)-y_2(-py_1'-qy_1)\\
+  &=-p(y_1y_2'-y_1'y_2)\\
+  &=-pW.
+\end{aligned}
+\]
+Hence
+\[
+  W'+pW=0.
+\]
+For our \(p(x)=x-\frac1x\),
+\[
+  W'+\left(x-\frac1x\right)W=0
+  \quad\Longrightarrow\quad
+  \frac{W'}{W}=\frac1x-x.
+\]
+Integrating on an interval not containing \(0\),
+\[
+  \ln|W|=\ln|x|-\frac{x^2}{2}+c.
+\]
+Exponentiating and absorbing the sign into the arbitrary nonzero constant \(A\),
+\[
+  \boxed{\;W(x)=Ax e^{-x^2/2}.\;}
+  \tag{7}
+\]
+This is the Wronskian of any independent pair of solutions, up to the nonzero constant \(A\).</p>
+
+<h2>4. The subtlety at \(x=0\)</h2>
+
+<h3>4.1 Two different integrals</h3>
+<p>It is important to distinguish the integral used to solve Abel’s equation from the integral used in the reduction formula.</p>
+
+<table>
+<tr>
+  <th>Integral</th>
+  <th>Can the lower limit be \(0\)?</th>
+  <th>Reason</th>
+</tr>
+<tr>
+  <td>Abel integral:
+    \[
+      \exp\!\left(-\int_{x_0}^{x}p(t)\,dt\right)
+    \]
+  </td>
+  <td><strong>No</strong></td>
+  <td>\(p(t)=t-1/t\) has a \(1/t\) singularity at \(0\); the integral diverges logarithmically.</td>
+</tr>
+<tr>
+  <td>Reduction integral:
+    \[
+      \int_{x_0}^{x}\frac{W(t)}{y_1(t)^2}\,dt
+    \]
+  </td>
+  <td><strong>Yes, in this example</strong></td>
+  <td>The integrand is
+    \[
+      \frac{Ate^{-t^2/2}}{(1-t)^2},
+    \]
+    which is smooth at \(t=0\): numerator vanishes, denominator equals \(1\).
+  </td>
+</tr>
+</table>
+
+<h3>4.2 Why Abel cannot use \(x_0=0\)</h3>
+<p>Abel’s formula in the form
+\[
+  W(x)=W(x_0)\exp\!\left(-\int_{x_0}^{x}p(t)\,dt\right)
+\]
+requires \(p\) continuous on an interval containing \(x_0\) and \(x\). Since \(p\) has a \(1/t\) singularity at \(0\), it cannot be applied with \(x_0=0\). Instead, work on \(x>0\) with \(x_0>0\), or on \(x<0\) with \(x_0<0\).</p>
+
+<p>Notice that the general solution
+\[
+  W(x)=Ax e^{-x^2/2}
+\]
+nevertheless extends smoothly to \(x=0\), with
+\[
+  W(0)=0.
+\]
+The constant \(A\) is not \(W(0)/(0\cdot e^0)\) (that would be \(0/0\)); it is fixed by the normalization of \(y_2\), not by a value of \(W\) at \(0\).</p>
+
+<h3>4.3 Why the reduction integral may use \(x_0=0\)</h3>
+<p>Substitute \(y_1(t)=1-t\) and \(W(t)=Ate^{-t^2/2}\) into the reduction integrand:
+\[
+  \frac{W(t)}{y_1(t)^2}
+  =\frac{Ate^{-t^2/2}}{(1-t)^2}.
+\]
+At \(t=0\) this equals \(0/1=0\), and the function is smooth in a neighbourhood of \(0\). Therefore
+\[
+  \boxed{\;
+  y_2(x)=A(1-x)\int_0^x\frac{te^{-t^2/2}}{(1-t)^2}\,dt
+  \;}
+  \tag{8}
+\]
+is legitimate near \(0\). The lower limit \(0\) enforces \(y_2(0)=0\), because the integral vanishes at \(x=0\).</p>
+
+<div class="warn">
+<strong>Do not confuse the two lower limits.</strong> Using \(x_0=0\) in the Abel integral is invalid because \(p\) is singular. Using \(x_0=0\) in the reduction integral is valid here because the combined integrand \(W/y_1^2\) is smooth. This is exactly why one must check the integrand rather than the coefficient \(p\) alone.
+</div>
+
+<h3>4.4 What the original ODE forces at \(x=0\)</h3>
+<p>Put \(x=0\) directly into (1):
+\[
+  0\cdot y''(0)-(1-0)y'(0)-(1+0)y(0)=0,
+\]
+so
+\[
+  \boxed{\;y'(0)=-y(0).\;}
+\]
+Therefore every sufficiently smooth solution satisfies this relation at \(0\). In particular, if
+\[
+  y_2(0)=0,
+\]
+then necessarily
+\[
+  y_2'(0)=0.
+\]
+So \(y_2'(0)\) is not a free parameter. The first free parameter for a solution vanishing at \(0\) appears at order \(x^2\), as the series will show.</p>
+
+<p>For \(y_1=1-x\),
+\[
+  y_1(0)=1,\qquad y_1'(0)=-1,
+\]
+which is consistent with \(y'(0)=-y(0)\).</p>
+
+<h3>4.5 Why uniqueness fails at \(0\)</h3>
+<p>The zero function \(y\equiv0\) and the solution \(y_2\) constructed above both satisfy
+\[
+  y(0)=0,\qquad y'(0)=0.
+\]
+But they are not the same function, since \(y_2''(0)=1\). Thus the initial-value problem at \(0\) does not have a unique solution. This does not contradict the standard existence-and-uniqueness theorem, because in standard form
+\[
+  y''+\left(x-\frac1x\right)y'-\frac{1+x}{x}y=0
+\]
+the coefficients are not continuous at \(x=0\).</p>
+
+<h3>4.6 \(W(0)=0\) does not imply linear dependence</h3>
+<p>For \(y_1=1-x\) and a solution \(y_2\) with \(y_2(0)=y_2'(0)=0\),
+\[
+  W(0)=
+  \begin{vmatrix}
+    1 & 0\\
+    -1 & 0
+  \end{vmatrix}
+  =0.
+\]
+Yet for \(x\neq0\),
+\[
+  W(x)=Ax e^{-x^2/2}\neq0
+\]
+provided \(A\neq0\). Hence \(y_1\) and \(y_2\) are linearly independent on any interval not containing \(0\). This is another illustration of why Abel’s theorem requires continuous coefficients on the interval: the theorem does not apply across the singular point.</p>
+
+<h2>5. Power-series expansion and normalization</h2>
+
+<h3>5.1 Expand the integrand</h3>
+<p>We need \(y_2\) through \(x^4\), so the integrand in (8) is needed through \(t^3\). Since there is an explicit factor \(t\),</p>
+<ul>
+  <li>we need \(e^{-t^2/2}\) through \(t^2\), and \(O(t^4)\) is more than enough;</li>
+  <li>we need \((1-t)^{-2}\) through \(t^2\).</li>
+</ul>
+
+<p>The standard expansions are
+\[
+  e^{-t^2/2}=1-\frac{t^2}{2}+O(t^4),
+\]
+and
+\[
+  (1-t)^{-2}=\sum_{n=0}^{\infty}(n+1)t^n
+  =1+2t+3t^2+O(t^3).
+\]
+Multiplying,
+\[
+\begin{aligned}
+  \frac{te^{-t^2/2}}{(1-t)^2}
+  &=t\left(1-\frac{t^2}{2}+O(t^4)\right)
+    \left(1+2t+3t^2+O(t^3)\right)\\
+  &=t\left(1+2t+\left(3-\frac12\right)t^2+O(t^3)\right)\\
+  &=t+2t^2+\frac52t^3+O(t^4).
+\end{aligned}
+\]
+</p>
+
+<h3>5.2 Integrate term by term</h3>
+<p>\[
+  \int_0^x\frac{te^{-t^2/2}}{(1-t)^2}\,dt
+  =\frac{x^2}{2}+\frac{2x^3}{3}+\frac{5x^4}{8}+O(x^5).
+\]</p>
+
+<h3>5.3 Multiply by \(1-x\)</h3>
+<p>\[
+\begin{aligned}
+  y_2(x)
+  &=A(1-x)\left(
+    \frac{x^2}{2}+\frac{2x^3}{3}+\frac{5x^4}{8}+O(x^5)
+    \right)\\
+  &=A\left[
+    \frac{x^2}{2}+\frac{2x^3}{3}+\frac{5x^4}{8}
+    -\frac{x^3}{2}-\frac{2x^4}{3}+O(x^5)
+    \right]\\
+  &=A\left[
+    \frac{x^2}{2}
+    +\left(\frac23-\frac12\right)x^3
+    +\left(\frac58-\frac23\right)x^4
+    +O(x^5)
+    \right]\\
+  &=A\left(
+    \frac{x^2}{2}+\frac{x^3}{6}-\frac{x^4}{24}+O(x^5)
+    \right).
+\end{aligned}
+\]
+</p>
+
+<h3>5.4 Apply \(y_2''(0)=1\)</h3>
+<p>From the series,
+\[
+  y_2(x)=A\frac{x^2}{2}+A\frac{x^3}{6}-A\frac{x^4}{24}+O(x^5),
+\]
+so
+\[
+  y_2''(0)=A.
+\]
+Therefore \(A=1\), and
+\[
+  \boxed{\;
+  y_2(x)=\frac{x^2}{2}+\frac{x^3}{6}-\frac{x^4}{24}+O(x^5).
+  \;}
+\]
+</p>
+
+<h2>6. Independence and final answer</h2>
+
+<p>For the normalized solution,</p>
+\[
+  y_2(0)=0,\qquad y_2'(0)=0,\qquad y_2''(0)=1.
+\]
+The known solution satisfies
+\[
+  y_1(0)=1,\qquad y_1'(0)=-1.
+\]
+Since \(y_1(0)\neq0\) and \(y_2\not\equiv0\), no nontrivial linear combination \(c_1y_1+c_2y_2\) can vanish identically. More directly, evaluating at \(0\) gives \(c_1=0\), and then \(c_2y_2\equiv0\) forces \(c_2=0\). Hence \(y_1\) and \(y_2\) are linearly independent on any interval containing \(0\) on which both are defined.</p>
+
+<p>Equivalently, for \(x\neq0\),
+\[
+  W(y_1,y_2)=xe^{-x^2/2}\neq0.
+\]
+The apparent failure at \(x=0\) is solely due to the singularity of the standard-form coefficients there.</p>
+
+<div class="box">
+<strong>Final boxed answer.</strong>
+\[
+  \boxed{\;
+  y_2(x)=\frac{x^2}{2}+\frac{x^3}{6}-\frac{x^4}{24}+O(x^5).
+  \;}
+\]
+It satisfies \(y_2''(0)=1\) and is linearly independent of \(y_1=1-x\).
+</div>
+
+<h2>7. Optional consistency check</h2>
+<p>Differentiate the series:
+\[
+  y_2'(x)=x+\frac{x^2}{2}-\frac{x^3}{6}+O(x^4).
+\]
+Then
+\[
+\begin{aligned}
+  W(y_1,y_2)
+  &=(1-x)\left(x+\frac{x^2}{2}-\frac{x^3}{6}+O(x^4)\right)
+    -(-1)\left(\frac{x^2}{2}+\frac{x^3}{6}-\frac{x^4}{24}+O(x^5)\right)\\
+  &=x-\frac{x^2}{2}-\frac{2x^3}{3}
+    +\frac{x^2}{2}+\frac{x^3}{6}+O(x^4)\\
+  &=x-\frac{x^2}{2}x+O(x^3)? 
+\end{aligned}
+\]
+Carefully:
+\[
+  (1-x)\left(x+\frac{x^2}{2}-\frac{x^3}{6}\right)
+  =x+\frac{x^2}{2}-\frac{x^3}{6}
+   -x^2-\frac{x^3}{2}
+  =x-\frac{x^2}{2}-\frac{2x^3}{3}.
+\]
+Adding
+\[
+  \frac{x^2}{2}+\frac{x^3}{6}
+\]
+gives
+\[
+  W=x+\left(-\frac12+\frac12\right)x^2
+    +\left(-\frac23+\frac16\right)x^3
+  =x-\frac12x^3+O(x^4)
+  =xe^{-x^2/2}+O(x^4),
+\]
+which matches \(W=xe^{-x^2/2}\) for \(A=1\). Good.</p>
+
+<h2>8. Common pitfalls and exam tips</h2>
+
+<ul>
+  <li><strong>Do not use \(x_0=0\) in Abel’s integral.</strong> The coefficient \(p(x)=x-1/x\) is singular there. State explicitly that you work on \(x>0\) or \(x<0\).</li>
+
+  <li><strong>Do use \(x_0=0\) in the reduction integral only after checking the integrand.</strong> Here \(W(t)/y_1(t)^2=Ate^{-t^2/2}/(1-t)^2\) is smooth at \(0\).</li>
+
+  <li><strong>Do not claim \(W(0)=0\) implies dependence.</strong> For solutions of a regular ODE on an interval, Abel’s theorem says \(W\) is either identically zero or nowhere zero. But here \(0\) is a singular point, so the theorem does not apply across it. Independence is decided on intervals not containing \(0\).</li>
+
+  <li><strong>Do not treat \(y'(0)\) as free.</strong> The ODE itself gives \(y'(0)=-y(0)\). Thus a solution with \(y(0)=0\) automatically has \(y'(0)=0\).</li>
+
+  <li><strong>Track the order of the expansion.</strong> To get \(y_2\) through \(x^4\), the integrand needs only through \(t^3\), because of the explicit factor \(t\) and the integration.</li>
+
+  <li><strong>Remember the discarded constant.</strong> The additive constant in the reduction formula gives a multiple of \(y_1\); dropping it is legitimate because it does not change the span or the Wronskian.</li>
+
+  <li><strong>Normalization fixes the multiplicative constant.</strong> The constant \(A\) in \(W=Axe^{-x^2/2}\) is the same constant that appears in front of the reduction integral; \(y_2''(0)=A\), so \(A=1\).</li>
+</ul>
+
+<h2>9. Checklist for writing the solution</h2>
+
+<ul>
+  <li class="checkbox">☐ Define \(W=y_1y_2'-y_1'y_2\) and derive
+    \(y_2'-(y_1'/y_1)y_2=W/y_1\).</li>
+  <li class="checkbox">☐ Divide by \(y_1\) and recognise
+    \(\frac{d}{dx}(y_2/y_1)=W/y_1^2\).</li>
+  <li class="checkbox">☐ Integrate from \(x_0\) and explain why the constant multiple of \(y_1\) may be discarded.</li>
+  <li class="checkbox">☐ Write the ODE in standard form for \(x\neq0\) and identify \(p(x)=x-1/x\).</li>
+  <li class="checkbox">☐ Solve \(W'+pW=0\) to get \(W=Ax e^{-x^2/2}\).</li>
+  <li class="checkbox">☐ State that \(0\) is a singular point and that Abel is applied away from \(0\).</li>
+  <li class="checkbox">☐ Justify the lower limit \(0\) in the reduction integral by checking the integrand is smooth at \(0\).</li>
+  <li class="checkbox">☐ Note that the ODE at \(0\) forces \(y'(0)=-y(0)\).</li>
+  <li class="checkbox">☐ Expand \(te^{-t^2/2}(1-t)^{-2}\) through \(t^3\).</li>
+  <li class="checkbox">☐ Integrate and multiply by \(1-x\).</li>
+  <li class="checkbox">☐ Impose \(y_2''(0)=1\) to get \(A=1\).</li>
+  <li class="checkbox">☐ Box the final series and state independence.</li>
+</ul>
+
+<hr>
+
+<p class="small">
+<strong>Printing note.</strong> If the formulas appear as raw TeX, connect to the internet and reload the page, then print again. For a PDF, use the browser’s print dialog and choose “Save as PDF”.
+</p>
+
+</body>
+</html>
