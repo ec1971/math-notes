@@ -35,6 +35,42 @@ both existence and value of the resulting limit.
 (See Example Sheet 1, Q4(ii).)
 
 \section{Differentiation}
+\subsection{Derivatives and their rules}
+
+The derivative at \(x\) is the limit
+\[
+ f'(x)=\frac{df}{dx}(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h
+\]
+when it exists. In particular, \(f(x)=|x|\) is not differentiable at
+zero: its difference quotient is \(-1\) from the left and \(1\) from
+the right. Repeated differentiation defines \(f^{(n)}=d^nf/dx^n\).
+
+For differentiable functions the sum and product rules follow by
+splitting increments. In particular
+\[
+ \frac{u(x+h)v(x+h)-u(x)v(x)}h
+ =u(x+h)\frac{v(x+h)-v(x)}h
+ +v(x)\frac{u(x+h)-u(x)}h.
+\]
+Continuity of \(u\) gives \((uv)'=u'v+uv'\) on taking the limit.
+Where \(v(x)\ne0\), continuity keeps \(v(x+h)\ne0\) for small \(h\).
+The difference quotient of \(1/v\) is the negative of the
+difference quotient of \(v\) divided by \(v(x+h)v(x)\), so
+\((1/v)'=-v'/v^2\). Combining this with the product rule yields
+\((u/v)'=(u'v-uv')/v^2\).
+
+For \(F\circ g\), write \(\Delta g=g(x+h)-g(x)=g'(x)h+o(h)\).
+The increment of \(F\) is
+\[
+ F(g(x+h))-F(g(x))
+   =F'(g(x))\Delta g+\epsilon(\Delta g)\Delta g,\qquad
+ \epsilon(\Delta g)\longrightarrow 0 .
+\]
+At \(\Delta g=0\) the remainder is zero. Dividing by \(h\) thus
+gives \((F\circ g)'=F'(g)g'\) without dividing by \(\Delta g\),
+which need not be nonzero. For example,
+\((\sin(x^2+x-2))'=(2x+1)\cos(x^2+x-2)\).
+
 \subsection{Asymptotic notation}
 
 \begin{defi}[Big $O$ and little $o$]
@@ -64,7 +100,10 @@ of functions, rather than equality with a particular function.
 
 \begin{eg}
 As $x\to0$, $x^2=o(x)$, whereas $2x=O(x)$ but $2x\ne o(x)$.
-As $x\to+\infty$, $x^2+x=O(x^2)$.
+Also $\sin(2x)=O(x)$ but not $o(x)$ at zero, since
+$\sin(2x)/x\to2$. As $x\to+\infty$, $x^2+x=O(x^2)$.
+Multiplication of $f$ or $g$ by a fixed nonzero scalar does not
+change membership in the corresponding order class.
 \end{eg}
 
 \begin{eg}[Linear approximation and the remainder]
@@ -173,6 +212,15 @@ For $n=0$, the rule gives $(uv)^{(0)}=uv$; for $n=1$, it
 reduces to the ordinary product rule $(uv)'=u'v+uv'$.
 \end{thm}
 
+\begin{proof}[Proof of Leibniz's rule]
+The case \(n=0\) is immediate. Differentiate the sum for \(n\)
+term by term. To obtain the term \(u^{(n+1-r)}v^{(r)}\), the new
+derivative can land on \(u\) in the old term indexed by \(r\) or on
+\(v\) in the term indexed by \(r-1\). The coefficient becomes
+\(\binom nr+\binom n{r-1}=\binom{n+1}r\), using zero outside the
+range. This gives the step to \(n+1\).
+\end{proof}
+
 \subsection{Taylor's theorem}
 
 \begin{defi}[Taylor polynomial and remainder]
@@ -240,6 +288,29 @@ $R_n(h)=O(h^{n+1})$ as $h\to0$.
 A known bound $M$ gives a quantitative error estimate at the chosen
 displacement. Continuity of $f^{(n+1)}$ at $x_0$ ensures local
 boundedness; existence alone does not.
+
+For \(f\in C^{n+1}\) there is also the integral remainder
+\[
+ R_n(h)=\frac1{n!}\int_0^h(h-t)^n f^{(n+1)}(x_0+t)\,dt .
+\]
+The FTC gives the formula for \(n=0\). For successive orders,
+integrate the remainder of order \(n-1\) by parts, using the
+primitive \(-(h-t)^n/n!\) of \((h-t)^{n-1}/(n-1)!\).
+The endpoint \(t=h\) contributes zero; the endpoint \(t=0\)
+produces \(h^n f^{(n)}(x_0)/n!\), leaving the displayed integral.
+Taking absolute values gives the \(O(|h|^{n+1})\) bound when the
+next derivative is bounded. That bound is stronger than \(o(h^n)\):
+\(|h|^{n+1/2}\) satisfies the latter but not the former.
+
+\begin{eg}[Relative error when expanding the exponential]
+For \(f(x)=e^x\) expanded at zero and \(h>0\), the Lagrange formula
+gives \(R_n(h)=h^{n+1}e^\xi/(n+1)!\) with \(0<\xi<h\). Thus
+\[
+ 0<\frac{R_n(h)}{e^h}\le\frac{h^{n+1}}{(n+1)!}.
+\]
+For a specified \(h\), one can select \(n\) by comparing this last
+quantity with the desired relative tolerance.
+\end{eg}
 
 \begin{defi}[Taylor series]
 If $f$ has derivatives of every order at $x_0$, its Taylor series is
@@ -360,6 +431,17 @@ and $g^{(n)}(x_0)\ne0$, the order-$n$ Taylor expansions give
  =\lim_{x\to x_0}\frac{f^{(n)}(x)}{g^{(n)}(x)}.
 \]
 
+\begin{eg}[First nonzero terms in a trigonometric quotient]
+As \(x\to0\), \(2x-\sin 2x=\tfrac86x^3+o(x^3)\).
+Zhang's numerator \(3\sin x-\sin 3x\) is
+\(\tfrac{24}{6}x^3+o(x^3)\), so its ratio tends to \(3\).
+Naylor's printed numerator \(2\sin x-\sin 3x\) is instead
+\(-x+\tfrac{25}{6}x^3+o(x^3)\). Its linear term does not cancel:
+its ratio tends to \(-\infty\) on both sides, behaving as
+\(-3/(4x^2)\). Checking all lower derivatives before using the
+order-three rule distinguishes the two versions.
+\end{eg}
+
 \subsection{Convexity and concavity}
 \label{sec:calc-convexity}
 
@@ -461,6 +543,30 @@ Example Sheet 1, Q9.
 
 \section{Integration}
 
+\subsection{Riemann sums and average value}
+
+Partition \([a,b]\) into intervals
+\([x_{j-1},x_j]\) and pick tags \(\xi_j\) in them. A bounded function
+is Riemann integrable if the sums
+\(\sum_jf(\xi_j)(x_j-x_{j-1})\) tend to the same limit as the
+maximum interval width tends to zero, independently of the tags.
+The limit is \(\int_a^b f(x)\,dx\); continuous functions on
+\([a,b]\) are integrable. Negative contributions count with a
+negative sign; reversing the endpoints reverses the sign.
+
+For continuous \(f\) and \(a<b\), integration of the bounds
+\(\min f\le f\le\max f\) shows that its average lies between
+its minimum and maximum. By the intermediate value theorem,
+\[
+ \int_a^b f(x)\,dx=(b-a)f(\xi)
+   \quad\text{for some }\xi\in[a,b].
+\]
+If \(f'\) is bounded and the intervals have common width
+\(\Delta x\), this gives the strip estimate
+\(\int_{x_{j-1}}^{x_j}f(x)\,dx
+ =\Delta x f(x_{j-1})+O(\Delta x^2)\), uniformly in \(j\).
+Summing over \(N\) strips gives an error \(O(N\Delta x^2)=O(N^{-1})\).
+
 \begin{thm}[Fundamental theorem of calculus]
 Let $f:[a,b]\to\mathbb R$ be continuous and define
 \[
@@ -472,6 +578,16 @@ In particular, if $G$ is an antiderivative of $f$ on $[a,b]$, then
  \boxed{\int_a^b f(x)\,dx=G(b)-G(a).}
 \]
 \end{thm}
+
+\begin{proof}[Proof of the fundamental theorem]
+For small nonzero \(h\), \((F(x+h)-F(x))/h\) is the average
+of \(f\) between \(x\) and \(x+h\), regardless of the sign of \(h\).
+It equals \(f(\xi_h)\) for a point between those endpoints, so
+it tends to \(f(x)\) by continuity. If \(G'=f\), then \(G-F\)
+has zero derivative and hence is constant. Evaluation at \(a,b\)
+now gives the formula. A specified lower endpoint fixes the
+constant; an indefinite integral retains it.
+\end{proof}
 
 \subsection{Integration techniques}
 \label{sec:calc-integration-techniques}
@@ -515,6 +631,34 @@ Transfers the parameter to the upper limit; identity also holds at $x=0$.
 \newline{\footnotesize Sheet 1, Q14} \\ \hline
 \end{tabular}}
 
+\begin{eg}[Substituting the inner expression]
+For \(0<x<1\), put \(u=x-x^2\). Since \(du=(1-2x)\,dx\),
+\[
+ \int\frac{1-2x}{\sqrt{x-x^2}}\,dx
+   =2\sqrt{x-x^2}+C .
+\]
+No inversion of \(u(x)\) is necessary here: the derivative of the
+proposed primitive gives the formula throughout \((0,1)\).
+\end{eg}
+
+\begin{eg}[Trigonometric and hyperbolic substitutions]
+The identities \(\sin^2\theta+\cos^2\theta=1\),
+\(1+\tan^2\theta=\sec^2\theta\),
+\(\cosh^2u-\sinh^2u=1\), and \(1-\tanh^2u=\operatorname{sech}^2u\)
+suggest respectively sine or hyperbolic tangent for \(1-x^2\),
+tangent or hyperbolic sine for \(1+x^2\), and secant or hyperbolic
+cosine for \(x^2-1\). Choose a branch and retain the correct sign
+when taking square roots.
+
+For \(\int\sqrt{2x-x^2}\,dx\), set
+\(x-1=\sin\theta\), \(-\pi/2<\theta<\pi/2\).
+Then \(\sqrt{2x-x^2}=\cos\theta\) and \(dx=\cos\theta\,d\theta\).
+Integrate \(\cos^2\theta=(1+\cos2\theta)/2\) and substitute back:
+\[
+ \tfrac12\bigl[\arcsin(x-1)+(x-1)\sqrt{1-(x-1)^2}\bigr]+C .
+\]
+\end{eg}
+
 \paragraph{2. Integration by parts (reverse product rule).}
 Transfer differentiation to a factor that becomes simpler.
 \[
@@ -539,6 +683,19 @@ $u'=e^x$, $v=x$. Differentiation lowers the polynomial
 degree; integration preserves the exponential form.
 \newline{\footnotesize Sheet 2, Q3(ii)} \\ \hline
 \end{tabular}}
+
+\begin{eg}[Boundary term and an implicit unit factor]
+Integrating first on \([0,R]\),
+\[
+ \int_0^R xe^{-x}\,dx=[-xe^{-x}]_0^R+\int_0^R e^{-x}\,dx
+    =1-(R+1)e^{-R}.
+\]
+Taking \(R\to\infty\) gives \(\int_0^\infty xe^{-x}\,dx=1\).
+For \(x>0\), write \(\ln x=1\cdot\ln x\) and integrate the
+unit factor to obtain \(\int\ln x\,dx=x\ln x-x+C\).
+The same idea applies when a derivative of an inverse trigonometric
+or hyperbolic function makes the remaining integral simpler.
+\end{eg}
 
 \paragraph{3. Cyclic integration by parts.}
 If the original integral reappears, solve for it algebraically.
@@ -664,6 +821,20 @@ $y'=-e^{-x^2}$ and $y''=2xe^{-x^2}$.
 
 \section{Partial Differentiation}
 
+\subsection{Functions of several variables}
+
+For \(f(x,y)\), a partial derivative differentiates one coordinate
+slice while holding the other coordinate fixed:
+\[
+ f_x(x,y)=\lim_{h\to0}\frac{f(x+h,y)-f(x,y)}h,\qquad
+ f_y(x,y)=\lim_{h\to0}\frac{f(x,y+h)-f(x,y)}h .
+\]
+Examples include terrain height \(h(x,y)\), air density
+\(\rho(x,y,z,t)\), room temperature \(T(x,y,z,t)\), and gas pressure
+\(p(V,T)\). A contour plot of a two-variable field marks its level
+sets; the slope through a point depends on the chosen direction,
+and coordinate slices give the two partial slopes.
+
 \subsection{Higher-order partial derivatives}
 
 \begin{defi}[Higher-order partial derivatives]
@@ -720,6 +891,22 @@ Under these regularity assumptions, the order does not affect the
 result. Existence of both mixed partial derivatives alone does not
 guarantee equality.
 \end{remark}
+
+\begin{eg}[Repeated partial differentiation]
+The two source variants \(f(x,y)=x^2+y^p+e^{xy^2}\), \(p=2\) in
+Naylor and \(p=3\) in Zhang, can be treated together:
+\[
+ \begin{aligned}
+ f_x&=2x+y^2 e^{xy^2},&
+ f_y&=py^{p-1}+2xy e^{xy^2},\\
+ f_{xx}&=2+y^4 e^{xy^2},&
+ f_{xy}=f_{yx}&=(2y+2xy^3)e^{xy^2}.
+ \end{aligned}
+\]
+In each mixed derivative the polynomial terms contribute zero,
+and the exponential contributes both the derivative of its
+prefactor and the derivative of its exponent.
+\end{eg}
 
 \subsection{Differentiability and the differential}
 \label{sec:calc-differential}
@@ -1038,6 +1225,10 @@ By the chain rule and the fundamental theorem of calculus,
 \end{aligned}
 \]
 \end{proof}
+
+In particular, for this exact differential the path integral depends
+only on the endpoints, even when a different parametrised path is
+used.
 
 \subsection{The Jacobian matrix}
 
@@ -1366,6 +1557,36 @@ The two columns yield
 \]
 Solving these equations for the partial derivatives of $g$ gives
 the two formulas.
+\end{proof}
+
+\begin{eg}[A level surface without an explicit formula]
+On \(xy+y^2z+z^5=1\), hold \(y\) fixed and differentiate with
+respect to \(x\). Thus
+\(y+(y^2+5z^4)(\partial z/\partial x)_y=0\), giving
+\[
+ \left(\frac{\partial z}{\partial x}\right)_y
+   =-\frac{y}{y^2+5z^4}
+\]
+where the denominator is nonzero and \(z\) is locally a
+function of \(x,y\).
+\end{eg}
+
+\begin{prop}[Cyclic rule on a level surface]
+Suppose \(F\) is \(C^1\) and \(F_x,F_y,F_z\) are all nonzero at a
+point of \(F(x,y,z)=c\), so that each of the three dependent-coordinate
+descriptions is locally available. Then
+\[
+ \left(\frac{\partial x}{\partial y}\right)_z
+ \left(\frac{\partial y}{\partial z}\right)_x
+ \left(\frac{\partial z}{\partial x}\right)_y=-1.
+\]
+\end{prop}
+\begin{proof}
+On the surface, \(F_x\,dx+F_y\,dy+F_z\,dz=0\).
+Holding respectively \(z,x,y\) fixed gives the three ratios
+\(-F_y/F_x\), \(-F_z/F_y\), and \(-F_x/F_z\).
+Their product is \(-1\). The fixed coordinate changes between
+factors, so this is not a product of ordinary reciprocal derivatives.
 \end{proof}
 
 \begin{thm}[Implicit function theorem --- scalar-valued case]
@@ -1754,6 +1975,20 @@ if $a,b$ are constant, both endpoint derivatives vanish:
 The substantive analytical step is the interchange of the limit
 and integral, justified above by uniform convergence.
 \end{cor}
+
+\begin{eg}[A moving endpoint and a varying integrand]
+Let \(I(\lambda)=\int_0^\lambda e^{-\lambda x^2}\,dx\).
+Differentiate the integrand at fixed \(x\), and evaluate the
+undifferentiated integrand at the moving upper endpoint:
+\[
+ I'(\lambda)
+  =-\int_0^\lambda x^2e^{-\lambda x^2}\,dx
+    +e^{-\lambda(\lambda)^2}
+  =-\int_0^\lambda x^2e^{-\lambda x^2}\,dx+e^{-\lambda^3}.
+\]
+The lower endpoint contributes zero. The endpoint term is not the
+partial derivative of the integrand at \(x=\lambda\).
+\end{eg}
 
 \begin{eg}[Evaluating an integral by introducing a parameter]
 Evaluate
