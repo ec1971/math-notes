@@ -1,0 +1,360 @@
+% !TeX root = ../main.tex
+% Primary: Daniel Naylor, Analysis I, printed pp. 21--34.
+% Secondary check: Zixuan Zhang, Analysis I, differentiation.
+\section{Differentiability}
+\label{ana:ia-differentiability}
+
+\subsection{The derivative as a linear approximation}
+
+\begin{defi}
+Let \(f:E\to\mathbb C\), where \(E\subseteq\mathbb C\), and let
+\(a\in E\) be a limit point of \(E\). The function is differentiable
+at \(a\) if the limit
+\[
+  f'(a)=\lim_{\substack{x\to a\\ x\in E,\ x\ne a}}
+             \frac{f(x)-f(a)}{x-a}
+\]
+exists. The variable \(x\) approaches through \(E\); for a real
+interval this gives the usual two-sided derivative at interior points.
+\end{defi}
+
+Writing \(x=a+h\), differentiability is equivalent to an expansion
+\[
+   f(a+h)=f(a)+hA+h\varepsilon_f(h),\qquad
+   \varepsilon_f(h)\longrightarrow 0.
+\]
+Indeed, if the derivative exists, take \(A=f'(a)\) and let
+\(\varepsilon_f(h)\) be the difference quotient minus \(A\).
+Conversely division by \(h\ne0\) recovers \(A\) as the limit, so
+the coefficient is unique. The expansion also gives continuity at
+\(a\), since both \(hA\) and \(h\varepsilon_f(h)\) tend to zero.
+The total remainder \(h\varepsilon_f(h)\) is small relative to \(h\),
+not merely small by itself.
+
+\begin{eg}
+For \(f(x)=|x|\) on \(\mathbb R\), the derivative is \(1\) for
+\(x>0\) and \(-1\) for \(x<0\). At zero the difference quotient is
+\(|h|/h\), with unequal limits \(1\) and \(-1\) along positive and
+negative sequences. Thus continuity at zero does not imply
+differentiability there.
+\end{eg}
+
+\subsection{Differentiation rules}
+
+\begin{prop}[Sums, products and reciprocals]
+A constant function has derivative zero. If \(f,g\) are
+differentiable at \(a\) on the same domain, then
+\[
+ (f+g)'(a)=f'(a)+g'(a),\qquad
+ (fg)'(a)=f'(a)g(a)+f(a)g'(a).
+\]
+If \(g(a)\ne0\), the reciprocal and quotient are defined near
+\(a\) within the domain, and
+\[
+ (1/g)'(a)=-\frac{g'(a)}{g(a)^2},\qquad
+ (f/g)'(a)=\frac{f'(a)g(a)-f(a)g'(a)}{g(a)^2}.
+\]
+\end{prop}
+\begin{proof}
+The difference quotient of a constant is zero; that of a sum
+is the sum of the two quotients. For the product, insert and
+subtract \(f(a+h)g(a)\):
+\[
+ \frac{(fg)(a+h)-(fg)(a)}h
+   = f(a+h)\frac{g(a+h)-g(a)}h
+     +g(a)\frac{f(a+h)-f(a)}h .
+\]
+Differentiability of \(f\) gives \(f(a+h)\to f(a)\).
+If \(g(a)\ne0\), continuity keeps \(g(a+h)\ne0\) for small \(h\).
+The reciprocal quotient is
+\[
+  \frac{1/g(a+h)-1/g(a)}h
+   =-\frac{g(a+h)-g(a)}{h\,g(a+h)g(a)}.
+\]
+Taking its limit gives the reciprocal rule; applying the product
+rule to \(f(1/g)\) gives the quotient rule.
+\end{proof}
+
+\begin{eg}
+For positive integer \(n\), \((x^n)'=nx^{n-1}\) by induction
+starting with \(x\) and applying the product rule to \(x\cdot x^n\).
+The power \(x^0\) is constant. For \(m>0\), the reciprocal rule
+gives \((x^{-m})'=-mx^{m-1}/x^{2m}=-mx^{-m-1}\) for \(x\ne0\),
+so the same power rule holds for negative integer exponents.
+\end{eg}
+
+\begin{thm}[Chain rule]
+If \(f:U\to V\) is differentiable at \(a\) and \(g:V\to\mathbb C\)
+is differentiable at \(b=f(a)\), then
+\[
+   (g\circ f)'(a)=g'(b)f'(a).
+\]
+\end{thm}
+\begin{proof}
+Write \(k=f(a+h)-b=h(f'(a)+\varepsilon_f(h))\). Then \(k\to0\).
+The expansion \(g(b+k)-g(b)=k(g'(b)+\varepsilon_g(k))\)
+holds also at \(k=0\) if we set \(\varepsilon_g(0)=0\).
+Substitution gives
+\[
+ g(f(a+h))-g(f(a))
+ =h\bigl(f'(a)+\varepsilon_f(h)\bigr)
+       \bigl(g'(b)+\varepsilon_g(k)\bigr).
+\]
+The product in parentheses tends to \(f'(a)g'(b)\).
+Using the expansion avoids division by \(k\), which can be zero
+even when \(h\ne0\).
+\end{proof}
+
+\begin{eg}
+The chain rule gives \((\sin(x^2))'=2x\cos(x^2)\).
+The function \(f(x)=x\sin(1/x)\) for \(x\ne0\), with \(f(0)=0\),
+is continuous at zero since \(|f(x)|\le |x|\), and differentiable
+away from zero by the rules above. At zero its difference quotient
+is \(\sin(1/h)\), which has no limit: take \(h\) to be the reciprocals
+of \(\frac{\pi}{2}+2n\pi\) and \(\frac{3\pi}{2}+2n\pi\), respectively.
+\end{eg}
+
+\subsection{Mean value theorems}
+
+\begin{thm}[Rolle's theorem]
+Let \(a<b\) and let \(f:[a,b]\to\mathbb R\) be continuous on
+\([a,b]\) and differentiable on \((a,b)\).
+If \(f(a)=f(b)\), then \(f'(c)=0\) for some \(c\in(a,b)\).
+\end{thm}
+\begin{proof}
+A constant function is immediate. Otherwise, since both endpoints
+have the same value, an attained maximum or minimum lies strictly
+above or below that common value; the extreme value theorem
+therefore supplies an interior extremum \(c\). At a local maximum,
+the difference quotients have opposite weak signs on the two
+sides, so their common limit must be zero. At a local minimum the
+signs reverse.
+\end{proof}
+
+\begin{thm}[Mean value theorem]
+With the same continuity and differentiability hypotheses, there is
+\(c\in(a,b)\) such that \(f(b)-f(a)=f'(c)(b-a)\).
+\end{thm}
+\begin{proof}
+Let \(k=(f(b)-f(a))/(b-a)\). Subtract the line of slope \(k\):
+\(x\mapsto f(x)-kx\) has equal endpoint values. Rolle's theorem
+makes its derivative \(f'(c)-k\) zero at some interior point.
+\end{proof}
+
+For either sign of \(h\ne0\), if the hypotheses hold on the
+segment joining \(a\) and \(a+h\), one can write
+\(f(a+h)=f(a)+hf'(a+\theta h)\) with \(0<\theta<1\).
+The value of \(\theta\) can depend on \(h\).
+
+\begin{cor}
+If \(f'\) is positive on \((a,b)\), \(f\) is strictly increasing;
+if \(f'\ge0\), it is nondecreasing; if \(f'=0\), it is constant.
+In each case keep the continuity and differentiability hypotheses
+of the mean value theorem.
+\end{cor}
+\begin{proof}
+For \(a\le x<y\le b\), apply the theorem on \([x,y]\).
+The difference \(f(y)-f(x)=f'(c)(y-x)\) has the sign of \(f'(c)\).
+\end{proof}
+
+\subsection{The inverse rule}
+
+\begin{thm}
+Suppose \(f:[a,b]\to\mathbb R\) is continuous, differentiable
+on \((a,b)\), and \(f'(x)>0\) there. It is a bijection
+onto \([f(a),f(b)]\), and its inverse \(g\) is differentiable
+on \((f(a),f(b))\), with
+\[
+   g'(y)=\frac{1}{f'(g(y))}.
+\]
+\end{thm}
+\begin{proof}
+By the mean value theorem \(f\) is strictly increasing,
+and by continuity it takes every intermediate value. Its
+inverse is continuous by the monotone inverse theorem.
+Fix \(y=f(x)\) in the interior of the image. For nonzero small
+\(k\), write \(x+h=g(y+k)\). Then \(h\ne0\), \(h\to0\) as
+\(k\to0\), and
+\[
+ \frac{g(y+k)-g(y)}k=\frac{h}{f(x+h)-f(x)}
+     \longrightarrow \frac1{f'(x)}.
+\]
+The reciprocal limit is valid because \(f'(x)>0\).
+\end{proof}
+
+\begin{eg}
+On positive inputs \(x\mapsto x^q\), for positive integer \(q\),
+has positive derivative. Applying the inverse rule on a compact
+interval about the desired point gives
+\((x^{1/q})'=1/[q(x^{1/q})^{q-1}]=q^{-1}x^{1/q-1}\).
+Composing with an integer power yields
+\((x^r)'=rx^{r-1}\) for rational \(r\) and \(x>0\).
+\end{eg}
+
+\subsection{Cauchy's mean value theorem}
+
+\begin{thm}[Cauchy's mean value theorem]
+If \(f,g:[a,b]\to\mathbb R\) are continuous on \([a,b]\)
+and differentiable on \((a,b)\), there is \(t\in(a,b)\) with
+\[
+  (f(b)-f(a))g'(t)=(g(b)-g(a))f'(t).
+\]
+\end{thm}
+\begin{proof}
+Set
+\[
+  \phi(x)=\begin{vmatrix}
+             1&1&1\\f(a)&f(x)&f(b)\\g(a)&g(x)&g(b)
+          \end{vmatrix}.
+\]
+At either endpoint two columns agree, so Rolle's theorem gives
+\(\phi'(t)=0\). Only the middle column depends on \(x\).
+Expanding its derivative gives
+\[
+ \phi'(t)=f'(t)(g(b)-g(a))-g'(t)(f(b)-f(a)).
+\]
+\end{proof}
+
+Taking \(g(x)=x\) recovers the ordinary mean value theorem.
+The cross-multiplied version needs no nonvanishing hypotheses;
+to write a ratio, the respective denominators must be nonzero.
+
+\begin{eg}[A limit by Cauchy's theorem]
+On the segment joining \(0\) and \(x\ne0\), apply the theorem
+to \(e^t\) and \(\sin t\). For small \(x\) both \(\sin x\)
+and \(\cos t\) are nonzero, and an intermediate point \(t\)
+gives
+\[
+ \frac{e^x-1}{\sin x}=\frac{e^t}{\cos t}.
+\]
+Since \(t\to0\) as \(x\to0\), the right-hand side tends to \(1\).
+This uses the mean value argument directly, rather than assuming
+a rule about interchanging a limit and differentiation.
+\end{eg}
+
+\subsection{Taylor's theorem}
+
+\begin{thm}[Lagrange remainder]
+Let \(n\ge1\), \(h\ne0\), and suppose the real function \(f\)
+and its derivatives through order \(n-1\) are continuous on the
+closed segment joining \(a\) to \(a+h\), with \(f^{(n)}\)
+existing in its interior. Then
+\[
+ f(a+h)=\sum_{j=0}^{n-1}\frac{h^j}{j!}f^{(j)}(a)
+            +\frac{h^n}{n!}f^{(n)}(a+\theta h)
+\]
+for some \(0<\theta<1\).
+\end{thm}
+\begin{proof}
+For \(t\) between \(0\) and \(h\), put
+\[
+ \phi(t)=f(a+t)-\sum_{j=0}^{n-1}
+          \frac{t^j}{j!}f^{(j)}(a)-B\frac{t^n}{n!},
+\]
+with \(B\) chosen so that \(\phi(h)=0\). The polynomial matches
+all derivatives through order \(n-1\) at \(0\), so
+\(\phi^{(j)}(0)=0\) for \(0\le j<n\). Starting with the roots
+\(0,h\) of \(\phi\), repeated applications of Rolle's theorem
+give a root of \(\phi^{(j)}\) strictly between \(0\) and the
+preceding root, for \(1\le j\le n\). Hence
+\(\phi^{(n)}(\theta h)=0\) for some \(0<\theta<1\).
+Since \(\phi^{(n)}(t)=f^{(n)}(a+t)-B\), the equation
+\(\phi(h)=0\) now gives the formula.
+\end{proof}
+
+At \(n=1\) this reduces to the mean value theorem. For later use,
+a different auxiliary function gives a remainder that keeps the
+distance from the intermediate point to the far endpoint.
+
+\begin{thm}[Cauchy remainder]
+With the same hypotheses as above, one can instead write
+\[
+ f(a+h)-\sum_{j=0}^{n-1}\frac{h^j}{j!}f^{(j)}(a)
+   =\frac{h^n(1-\theta)^{n-1}}{(n-1)!}f^{(n)}(a+\theta h)
+\]
+for some \(0<\theta<1\).
+\end{thm}
+\begin{proof}
+Let
+\[
+ F(t)=f(a+h)-\sum_{j=0}^{n-1}
+                 \frac{(h-t)^j}{j!}f^{(j)}(a+t).
+\]
+Here \(F(0)\) is the remainder to be estimated, and \(F(h)=0\).
+In differentiating, the derivative of \((h-t)^j/j!\) cancels
+the term produced by differentiating \(f^{(j-1)}\) in the
+preceding summand. The only uncancelled term is
+\[
+ F'(t)=-\frac{(h-t)^{n-1}}{(n-1)!}f^{(n)}(a+t).
+\]
+For an integer \(1\le p\le n\), set
+\(\phi(t)=F(t)-[(h-t)/h]^p F(0)\), which vanishes at both
+endpoints. At a Rolle point \(t=\theta h\),
+\[
+ 0=F'(\theta h)+\frac{p}{h}(1-\theta)^{p-1} F(0),
+ \qquad
+ F(0)=\frac{h^n(1-\theta)^{n-p}}{p(n-1)!}f^{(n)}(a+\theta h).
+\]
+The cases \(p=1,n\) give Cauchy's and Lagrange's forms,
+respectively. Both proofs work for \(h<0\) by using the segment
+with its endpoints in increasing order.
+\end{proof}
+
+\subsubsection{The binomial series}
+
+Turning a Taylor formula into an infinite series requires the
+remainders to tend to zero; convergence of the formal series
+alone does not show that it represents the function.
+
+\begin{prop}[Binomial series for rational exponent]
+For \(r\in\mathbb Q\) and \(|x|<1\),
+\[
+ \begin{gathered}
+  (1+x)^r=\sum_{j=0}^\infty\binom rj x^j,\\
+  \binom r0=1,\qquad
+  \binom rj=\frac{r(r-1)\cdots(r-j+1)}{j!}\quad(j\ge1).
+ \end{gathered}
+\]
+\end{prop}
+\begin{proof}
+Repeated use of the rational power rule gives
+\(f^{(n)}(t)=n!\binom rn(1+t)^{r-n}\) for \(f(t)=(1+t)^r\).
+If \(r\) is a nonnegative integer, the derivatives eventually
+vanish and the Taylor formula is finite. Otherwise the ratio
+of successive absolute terms tends to \(|x|\), since the ratio
+is \(|x|\,|r-n|/(n+1)\) for \(x\ne0\). Thus the series converges
+absolutely and its terms tend to zero.
+
+For \(0<x<1\) and \(n>r\), Lagrange's remainder is bounded by
+\(\bigl|\binom rn x^n\bigr|\), because its extra factor
+\((1+\theta x)^{r-n}\) is at most \(1\).
+For \(-1<x<0\) that estimate need not hold. Cauchy's remainder
+instead gives
+\[
+ R_n=r\binom{r-1}{n-1} x^n(1+\theta x)^{r-1}
+            \left(\frac{1-\theta}{1+\theta x}\right)^{n-1}.
+\]
+Here \(0<(1-\theta)/(1+\theta x)<1\), since \(x>-1\).
+Also \((1+\theta x)^{r-1}\le\max\{1,(1+x)^{r-1}\}\),
+independently of \(n\) and its Rolle point.
+Hence \(|R_n|\) is at most a constant times
+\(\bigl|\binom{r-1}{n-1}x^{n-1}\bigr|\), which tends to zero
+by the same ratio test (or termination). The case \(x=0\)
+is immediate, so the sum equals \(f(x)\) throughout the
+stated interval.
+\end{proof}
+
+\subsection{Complex differentiation}
+
+The sum, product, reciprocal and chain rules above use
+complex limits just as well as real ones. But the complex
+difference quotient has to approach one limit along all
+directions in the plane.
+
+\begin{eg}
+For \(f(z)=\overline z\), the difference quotient at any \(z\) is
+\(\overline h/h\) for \(h\ne0\). Along \(h=1/n\) the quotient
+is \(1\), while along \(h=i/n\) it is \(-1\). Thus conjugation
+is nowhere complex-differentiable, even though in real
+coordinates \((x,y)\mapsto(x,-y)\) is a linear map.
+\end{eg}

@@ -8,6 +8,7 @@ not a record of completed study.
 
 - [Topology](topology/main.tex)
 - [Analysis](analysis/main.tex)
+- [Analysis I](analysis-ia/main.tex) — Cambridge Part IA, following Daniel Naylor
 - [Fourier series](fourier-analysis/main.tex) — following Georgi P. Tolstov
 - [Linear algebra](linear-algebra/main.tex) — following Dexter Chua’s chapter structure; current study focuses on endomorphisms
 - [Measure theory](measure-theory/main.tex) — following Terence Tao

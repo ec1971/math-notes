@@ -1,0 +1,196 @@
+% !TeX root = ../main.tex
+% Primary reference: Daniel Naylor, Analysis I, printed pp. 14--20.
+\section{Continuity}
+
+\subsection{Continuity at a point}
+
+Let $f:E\to\mathbb C$ with $E\subseteq\mathbb C$ and $a\in E$.
+The real case is included by taking $E\subseteq\mathbb R$ and real
+values. In each definition, points approaching $a$ are taken in $E$.
+
+\begin{defi}
+The function $f$ is \emph{continuous at $a$} if for every sequence
+$z_n\in E$ with $z_n\to a$ one has $f(z_n)\to f(a)$. Equivalently,
+for every $\varepsilon>0$ there is $\delta>0$ such that
+\[
+  z\in E,\quad |z-a|<\delta
+    \quad\Longrightarrow\quad |f(z)-f(a)|<\varepsilon.
+\]
+It is continuous on $E$ if it is continuous at every point of $E$.
+\end{defi}
+\begin{proof}[Equivalence of the definitions]
+Given the $\varepsilon$--$\delta$ condition, choose $\delta$ for
+a prescribed tolerance $\varepsilon$. A sequence converging to $a$
+eventually lies within $\delta$, so its images eventually lie
+within $\varepsilon$ of $f(a)$.
+
+Conversely, failure of the $\varepsilon$--$\delta$ condition
+means that some $\varepsilon_0>0$ defeats every $\delta>0$.
+For $\delta=1/n$ choose $z_n\in E$ with $|z_n-a|<1/n$ and
+$|f(z_n)-f(a)|\ge\varepsilon_0$. Then $z_n\to a$ but
+$f(z_n)\not\to f(a)$, contradicting sequential continuity.
+\end{proof}
+
+\begin{prop}[Arithmetic and composition]
+If $f,g:E\to\mathbb C$ are continuous at $a$, so are $f+g$,
+$fg$ and $\lambda f$ for every constant $\lambda$. If $f(a)\ne0$,
+then $1/f$ is continuous at $a$ on its domain; in particular it is
+defined on all of $E$ if $f$ has no zero there. If
+$f:A\to\mathbb C$ and $g:B\to\mathbb C$ with $f(A)\subseteq B$,
+and $f$ is continuous at $a$ and $g$ at $f(a)$, then $g\circ f$ is
+continuous at $a$.
+\end{prop}
+\begin{proof}
+For $z_n\to a$, apply the corresponding sequence limit laws to
+$f(z_n)\to f(a)$ and $g(z_n)\to g(a)$. For composition, set
+$w_n=f(z_n)\in B$. Since $w_n\to f(a)$, continuity of $g$
+gives $g(w_n)\to g(f(a))$.
+\end{proof}
+The identity function and constants are continuous, so repeated
+use of the arithmetic laws proves that every polynomial is continuous.
+
+\begin{eg}
+Define $f(x)=\sin(1/x)$ for $x\ne0$ and $f(0)=0$. It is continuous
+away from zero by composition, using continuity of sine. At zero,
+$x_n=(2\pi n+\pi/2)^{-1}\to0$ but $f(x_n)=1$, disproving continuity.
+In contrast, the function $g(x)=x\sin(1/x)$ for $x\ne0$, $g(0)=0$,
+is continuous even at zero because $|g(x)|\le|x|$.
+
+The indicator of $\mathbb Q$ on $\mathbb R$ is discontinuous
+everywhere. At a rational point approach along irrationals, and
+at an irrational point approach along rationals; both sets are dense,
+and in each case the constant sequence of function values disagrees
+with the value at the point.
+\end{eg}
+
+\subsection{Limits of functions}
+
+A point $a\in\mathbb C$ is a \emph{limit point} of $E$ if every
+$\delta>0$ admits $z\in E$ with $0<|z-a|<\delta$. This is equivalent
+to the existence of a sequence in $E\setminus\{a\}$ tending to $a$:
+take $\delta=1/n$ in one direction and take a sufficiently late
+term in the other. The point $a$ need not itself belong to $E$.
+
+\begin{defi}
+If $a$ is a limit point of $E$, then $\lim_{z\to a}f(z)=L$
+means that for every $\varepsilon>0$ some $\delta>0$ satisfies
+\[
+  z\in E,\quad 0<|z-a|<\delta
+    \quad\Longrightarrow\quad |f(z)-L|<\varepsilon.
+\]
+Equivalently, $f(z_n)\to L$ for every sequence
+$z_n\in E\setminus\{a\}$ tending to $a$.
+\end{defi}
+
+The equivalence follows by the same $\delta=1/n$ argument as for
+continuity, now with $z_n\ne a$. For example, it makes sense to
+ask for $\lim_{z\to0}\sin z/z$ on $\mathbb C\setminus\{0\}$, with
+no value at zero required. If $E=\{0\}\cup[1,2]$, however,
+$0$ is isolated in $E$ and this definition of a punctured limit
+does not apply there. Every function on $E$ is continuous at
+an isolated point: choose $\delta$ so that the only domain point
+within it is $a$ itself. At a limit point in $E$ continuity is
+equivalent to $\lim_{z\to a}f(z)=f(a)$.
+
+The limit is unique, either by applying sequence uniqueness to
+one sequence approaching the limit point or by bounding
+$|L_1-L_2|\le|L_1-f(z)|+|f(z)-L_2|$ at one sufficiently close
+punctured point. The sum and product limits follow from their
+sequence analogues, as does the quotient law when the limit of the
+denominator is nonzero. In the quotient case the denominator is
+then nonzero throughout a sufficiently small punctured neighbourhood.
+
+\subsection{Intermediate values and extrema}
+
+\begin{thm}[Intermediate value theorem]
+If $f:[a,b]\to\mathbb R$ is continuous, every value between
+$f(a)$ and $f(b)$ is attained.
+\end{thm}
+\begin{proof}
+Assume $f(a)<\eta<f(b)$, reversing signs if necessary. Put
+$S=\{x\in[a,b]:f(x)<\eta\}$ and $c=\sup S$. The set is nonempty
+since $a\in S$, and bounded above by $b$. Choose $x_n\in S$
+with $c-1/n<x_n\le c$. Then $x_n\to c$ and
+$f(c)=\lim f(x_n)\le\eta$. In particular $c\ne b$. For large
+$n$, $c+1/n\in[a,b]$ lies above $\sup S$, so
+$f(c+1/n)\ge\eta$. Continuity now gives $f(c)\ge\eta$.
+The endpoint values are attained at the endpoints.
+\end{proof}
+
+Applying the theorem to $f$ gives a zero when endpoint signs
+differ, and applying it to $f(x)-x$ can give a fixed point.
+For a positive real $y$ and integer $n\ge1$, the polynomial $x^n$
+on $[0,1+y]$ takes the endpoint values $0<y<(1+y)^n$. Thus
+there is a positive $n$th root of $y$. It is unique because
+for $0\le u<v$,
+$v^n-u^n=(v-u)(v^{n-1}+v^{n-2}u+\cdots+u^{n-1})>0$.
+
+\begin{thm}[Boundedness]
+A continuous real function on a closed bounded interval is bounded.
+\end{thm}
+\begin{proof}
+If $f$ on $[a,b]$ were unbounded, choose $x_n\in[a,b]$ with
+$|f(x_n)|>n$. Bolzano--Weierstrass gives a subsequence
+$x_{n_j}\to x\in[a,b]$; the inequalities $a\le x_{n_j}\le b$
+pass to the limit. Then $f(x_{n_j})\to f(x)$ by continuity,
+contradicting $|f(x_{n_j})|>n_j$.
+\end{proof}
+
+\begin{thm}[Extreme value theorem]
+A continuous real function on a closed bounded interval attains
+its maximum and minimum.
+\end{thm}
+\begin{proof}
+By boundedness $M=\sup f([a,b])$ is finite. For every $n$
+choose $x_n$ with $M-1/n<f(x_n)\le M$. Pass to a subsequence
+$x_{n_j}\to x\in[a,b]$. The squeeze bounds give $f(x_{n_j})\to M$,
+while continuity gives $f(x_{n_j})\to f(x)$. Hence $f(x)=M$.
+Apply the same result to $-f$ for the minimum.
+\end{proof}
+\begin{proof}[Alternative proof of attainment]
+If $M$ were not attained, the function $g(x)=1/(M-f(x))$
+would be continuous on $[a,b]$. Boundedness would give $g(x)\le K$
+for some $K>0$, hence $f(x)\le M-1/K$ for every $x$, contradicting
+the definition of $M$. Again use $-f$ for the minimum.
+\end{proof}
+
+The interval hypotheses matter: $f(x)=1/x$ on $(0,1]$ is
+continuous but unbounded. Even a bounded continuous function can
+fail to attain a bound on a nonclosed interval, as $f(x)=x$ on
+$(0,1)$ shows.
+
+\subsection{Inverse functions}
+
+A real function is increasing if $x_1<x_2$ implies
+$f(x_1)\le f(x_2)$, and strictly increasing if the conclusion is
+strict; reverse the inequalities for the decreasing versions.
+
+\begin{thm}[Continuity of the monotone inverse]
+Let $f:[a,b]\to\mathbb R$ be continuous and strictly increasing.
+With $c=f(a)$ and $d=f(b)$, its inverse
+$g=f^{-1}:[c,d]\to[a,b]$ exists and is continuous and strictly
+increasing.
+\end{thm}
+\begin{proof}
+Strict increase gives injectivity, and the intermediate value
+theorem gives surjectivity onto $[c,d]$. If $y_1<y_2$ and
+$x_i=g(y_i)$, then $x_2\le x_1$ would give $y_2\le y_1$,
+so $g$ is strictly increasing.
+
+For $k\in(c,d)$ put $h=g(k)$. Given $\varepsilon>0$, choose
+$0<\eta<\varepsilon$ also small enough that $h\pm\eta\in[a,b]$.
+Then $f(h-\eta)<k<f(h+\eta)$. For
+\[
+  \delta=\min\{k-f(h-\eta),\,f(h+\eta)-k\}>0,
+\]
+$|y-k|<\delta$ forces $h-\eta<g(y)<h+\eta$ by monotonicity.
+At $k=c$ take only the upper comparison $f(a+\eta)>c$,
+since $g(y)\ge a$ throughout the domain; at $k=d$ take only
+the lower comparison. If $a=b$, both the map and inverse have
+singleton domains and continuity is immediate.
+\end{proof}
+
+For a continuous strictly decreasing $f$, the image is
+$[f(b),f(a)]$, and the inverse is continuous and strictly decreasing.
+Apply the increasing case to $-f$ and compose its inverse with
+$y\mapsto-y$.

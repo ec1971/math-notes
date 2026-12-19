@@ -1,0 +1,273 @@
+% !TeX root = ../main.tex
+% Primary: Daniel Naylor, Analysis I, printed pp. 35--47.
+\section{Power Series}
+\label{ana:ia-power-series}
+
+A complex power series has the form $\sum_{n\ge0}a_n z^n$ with
+$a_n,z\in\mathbb C$. A series centred at $z_0$ reduces to this
+form by replacing $z$ by $z-z_0$.
+
+\subsection{Radius of convergence}
+
+\begin{lemma}
+If $\sum_{n\ge0}a_n z_1^n$ converges at $z_1$, then
+$\sum_{n\ge0}a_n z^n$ converges absolutely whenever $|z|<|z_1|$.
+\end{lemma}
+\begin{proof}
+The terms $a_n z_1^n$ tend to zero, so their magnitudes are bounded
+by some $K$. For $|z|<|z_1|$,
+\[
+ |a_n z^n|\le K|z/z_1|^n,
+\]
+and the geometric majorant is summable.
+\end{proof}
+
+\begin{thm}[Radius of convergence]
+There is $R\in[0,\infty]$ such that a power series converges
+absolutely for $|z|<R$ and diverges for $|z|>R$. When $R=0$ it
+converges only at $0$; when $R=\infty$ it converges everywhere.
+For $0<R<\infty$, the circle $|z|=R$ is the \emph{circle of
+convergence}.
+\end{thm}
+\begin{proof}
+Let $S=\{r\ge0:\sum_n a_n r^n\text{ converges}\}$ and $R=\sup S$,
+allowing $R=\infty$. Since $0\in S$, the set is nonempty. If
+$|z|<R$, there is $r\in S$ with $|z|<r$, so the lemma applies.
+If $|z|>R$ and the series converged at $z$, then for any real
+$r$ with $R<r<|z|$ it would converge at $r$ by the lemma,
+contradicting the definition of $R$.
+\end{proof}
+
+If $a_n\ne0$ eventually and $|a_{n+1}/a_n|\to L$, then $R=1/L$,
+where $1/0=\infty$ and $1/\infty=0$. Indeed, for $z\ne0$ the
+ratio of successive term magnitudes tends to $L|z|$, and the
+ratio test decides convergence or divergence off the boundary.
+Likewise the root test gives $R=1/L$ when $|a_n|^{1/n}\to L$.
+
+\begin{eg}[Boundary behaviour]
+The series $\sum z^n/n!$ has $R=\infty$ and $\sum n!z^n$ has
+$R=0$, since the coefficient ratios are $1/(n+1)$ and $n+1$,
+respectively. The geometric series $\sum z^n$ has $R=1$ and
+diverges everywhere on the boundary since its terms do not
+tend to zero.
+
+For $\sum_{n\ge1}z^n/n$ the radius is again $1$. At $z=1$ it
+diverges. For $|z|=1$ and $z\ne1$ use the finite identity
+\[
+ (1-z)\sum_{n=1}^N\frac{z^n}{n}
+  = z-\frac{z^{N+1}}{N}
+        -\sum_{n=2}^N\frac{z^n}{n(n-1)}.
+\]
+The middle term tends to zero; the last sum converges absolutely
+by comparison with the telescoping series
+$\sum_{n\ge2}1/[n(n-1)]$. Dividing by $1-z$ gives convergence.
+Finally $\sum_{n\ge1}z^n/n^2$ has $R=1$ and converges absolutely
+at every boundary point. Thus the radius alone does not decide
+boundary convergence.
+\end{eg}
+
+\subsection{Differentiation inside the circle}
+
+\begin{lemma}
+The formally differentiated series
+$\sum_{n\ge1}na_n z^{n-1}$ and
+$\sum_{n\ge2}n(n-1)a_n z^{n-2}$ have the same radius as
+$\sum_{n\ge0}a_n z^n$.
+\end{lemma}
+\begin{proof}
+For $0<|z|<r<R$, the numbers $|a_n|r^n$ have a common bound $K$.
+Thus the magnitudes of the differentiated terms are bounded by
+$K n |z|^{-1}(|z|/r)^n$ and
+$K n(n-1)|z|^{-2}(|z|/r)^n$, respectively; both majorants
+converge by the ratio test. The point $z=0$ causes no difficulty.
+Conversely, if either differentiated series converged at some
+$|z|>R$, its terms would tend to zero. Multiplying by $z/n$,
+or $z^2/[n(n-1)]$, would imply that $|a_n z^n|$ is bounded.
+Geometric comparison at any $R<s<|z|$ would make the original
+series converge at $s$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Binomial remainder]
+For $n\ge2$ and $z,h\in\mathbb C$,
+\[
+ |(z+h)^n-z^n-nhz^{n-1}|
+    \le n(n-1)(|z|+|h|)^{n-2}|h|^2.
+\]
+\end{lemma}
+\begin{proof}
+The binomial expansion starts at $h^2$ after subtracting the
+constant and linear terms. For $2\le j\le n$,
+\[
+ \binom nj=\frac{n(n-1)}{j(j-1)}\binom{n-2}{j-2}
+          \le n(n-1)\binom{n-2}{j-2}.
+\]
+Take absolute values, factor out $|h|^2$, and apply the binomial
+theorem to the remaining sum.
+\end{proof}
+
+\begin{thm}[Termwise differentiation]
+If $f(z)=\sum_{n\ge0}a_n z^n$ has radius $R$, then for $|z|<R$,
+\[
+              f'(z)=\sum_{n\ge1}na_n z^{n-1}.
+\]
+\end{thm}
+\begin{proof}
+This proof is non-examinable in the source. Let $g(z)$ be the
+series on the right, which converges by the radius lemma. Fix
+$|z|<R$ and choose $r>0$ with $|z|+r<R$. For $0<|h|<r$ all
+series in the difference quotient converge absolutely, and the
+binomial remainder gives
+\[
+ \left|\frac{f(z+h)-f(z)}h-g(z)\right|
+   \le |h|\sum_{n\ge2}n(n-1)|a_n|(|z|+r)^{n-2}.
+\]
+The sum is finite by the radius lemma for the second differentiated
+series and independent of $h$. Thus the difference tends to zero.
+\end{proof}
+
+\subsection{Exponential, logarithm and real powers}
+
+Define $\exp z=\sum_{n\ge0}z^n/n!$. Its radius is infinite, so
+termwise differentiation gives $(\exp z)'=\exp z$, with $\exp0=1$.
+
+\begin{lemma}
+If $F:\mathbb C\to\mathbb C$ is differentiable with $F'\equiv0$,
+then $F$ is constant.
+\end{lemma}
+\begin{proof}
+For fixed $z$, the function $g(t)=F(tz)$ on $[0,1]$ satisfies
+$g'(t)=F'(tz)z=0$. The real and imaginary parts have zero
+derivative and are constant by the mean value theorem. Hence
+$F(z)=F(0)$.
+\end{proof}
+
+For $a,b\in\mathbb C$, the derivative of
+$F(z)=\exp(a+b-z)\exp z$ is zero by the product and chain rules.
+At $z=b$ and $z=0$ its values therefore give
+\[
+                  \exp(a+b)=\exp a\,\exp b.
+\]
+For real $x\ge0$ the defining series is positive, and
+$\exp(-x)\exp x=1$ shows positivity for negative $x$ as well.
+Since its derivative is positive, $\exp$ is strictly increasing
+on $\mathbb R$. For $x>0$, $\exp x>1+x$, so $\exp x\to\infty$
+as $x\to\infty$; by the reciprocal identity $\exp x\to0$ as
+$x\to-\infty$. The intermediate value theorem now gives a
+bijection $\exp:\mathbb R\to(0,\infty)$, and the addition law
+makes it an isomorphism from addition to multiplication.
+
+Define $\log:(0,\infty)\to\mathbb R$ as its inverse. The inverse
+differentiation rule and the addition law give
+\[
+  (\log x)'=\frac{1}{\exp(\log x)}=\frac1x,\qquad
+  \log(xy)=\log x+\log y\quad(x,y>0).
+\]
+For real $\alpha$ and $x>0$, define $r_\alpha(x)=\exp(\alpha\log x)$.
+Using the two function laws and $\log\exp=\mathrm{id}$ gives
+\[
+ \begin{gathered}
+ r_\alpha(xy)=r_\alpha(x)r_\alpha(y),\qquad
+ r_{\alpha+\beta}(x)=r_\alpha(x)r_\beta(x),\\
+ r_\alpha(r_\beta(x))=r_{\alpha\beta}(x),\qquad
+ r_1(x)=x,\qquad r_0(x)=1 .
+ \end{gathered}
+\]
+In particular repeated multiplication gives $r_n(x)=x^n$ for
+positive integers $n$; the reciprocal law gives negative integer
+powers. For $q\ge1$, $(r_{1/q}(x))^q=x$ and $r_{1/q}(x)>0$,
+so this is the positive $q$th root. Applying $r_p$ shows
+agreement with rational powers. Hence we write $r_\alpha(x)=x^\alpha$.
+For $e=\exp1=\sum_{n\ge0}1/n!$ we have $\log e=1$, so
+$e^x=\exp x$. The chain rule gives
+\[
+       (x^\alpha)'=\alpha x^{\alpha-1},
+       \qquad (a^x)'=a^x\log a\quad(a>0).
+\]
+Finally, for $k>0$ pick an integer $n>k$. For $x>0$ the exponential
+series gives $e^x/x^k\ge x^{n-k}/n!\to\infty$.
+
+\subsection{Trigonometric and hyperbolic functions}
+
+Define
+\[
+ \cos z=\sum_{k\ge0}\frac{(-1)^kz^{2k}}{(2k)!},\qquad
+ \sin z=\sum_{k\ge0}\frac{(-1)^kz^{2k+1}}{(2k+1)!}.
+\]
+Both have infinite radius by comparison with the exponential series.
+Termwise differentiation gives $(\sin z)'=\cos z$ and
+$(\cos z)'=-\sin z$. Separating even and odd terms in $\exp(iz)$
+gives
+\[
+ e^{iz}=\cos z+i\sin z,\qquad
+ \cos z=\frac{e^{iz}+e^{-iz}}2,\qquad
+ \sin z=\frac{e^{iz}-e^{-iz}}{2i}.
+\]
+Thus cosine is even, sine odd, and $\cos0=1$, $\sin0=0$.
+The exponential addition law, applied to the expressions at
+$z+w$ and $-(z+w)$, gives the complex addition formulas
+\[
+ \begin{aligned}
+ \sin(z+w)&=\sin z\cos w+\cos z\sin w,\\
+ \cos(z+w)&=\cos z\cos w-\sin z\sin w .
+ \end{aligned}
+\]
+Also $(\cos z+i\sin z)(\cos z-i\sin z)=1$, so
+$\cos^2z+\sin^2z=1$. For real $x$ the series are real, hence
+$|\cos x|,|\sin x|\le1$. This is not a complex bound:
+$\cos(iy)=(e^y+e^{-y})/2\to\infty$ as $y\to\infty$.
+
+\begin{prop}[Analytic definition of $\pi$]
+There is a smallest positive zero $a$ of cosine, and
+$\sqrt2<a<\sqrt3$. Moreover $\sin a=1$.
+\end{prop}
+\begin{proof}
+For $0<x<2$, the absolute terms in the sine series strictly
+decrease: the ratio of successive magnitudes is
+$x^2/[(2k+2)(2k+3)]<1$. Grouping in successive pairs starting
+with $x-x^3/3!$ shows $\sin x>0$. Thus cosine is strictly
+decreasing on $(0,2)$.
+
+At $x=\sqrt2$ the first two cosine terms cancel, and the
+remaining alternating terms start with $x^4/4!$; paired
+successive terms have positive sums. Thus $\cos\sqrt2>0$.
+At $x=\sqrt3$ the sum through $x^4/4!$ is
+$1-\frac32+\frac38=-\frac18$, and the remaining alternating
+tail is negative by the same pairing. Thus $\cos\sqrt3<0$.
+The intermediate value theorem and strict decrease give the
+first positive zero $a$ in $(\sqrt2,\sqrt3)$. Since $\sin a>0$
+and $\cos^2a+\sin^2a=1$, we have $\sin a=1$.
+\end{proof}
+
+Define $\pi=2a$. Substituting $\cos(\pi/2)=0$ and
+$\sin(\pi/2)=1$ in the addition formulas gives
+\[
+ \begin{array}{ll}
+ \sin(z+\pi/2)=\cos z, & \cos(z+\pi/2)=-\sin z,\\
+ \sin(z+\pi)=-\sin z,  & \cos(z+\pi)=-\cos z,\\
+ \sin(z+2\pi)=\sin z,  & \cos(z+2\pi)=\cos z .
+ \end{array}
+\]
+In particular $e^{z+2\pi i}=e^z$ by $e^{2\pi i}=1$.
+
+For nonzero real vectors $\mathbf x,\mathbf y$ in the plane,
+Cauchy--Schwarz places their normalised dot product in $[-1,1]$.
+Cosine is a bijection from $[0,\pi]$ to $[-1,1]$: it decreases
+on $(0,\pi/2)$ as above, and the addition laws give
+$\sin(\pi-t)=\sin t>0$ for $0<t<\pi/2$. Thus the angle is the
+unique $\theta\in[0,\pi]$ with
+$\cos\theta=\mathbf x\cdot\mathbf y/(\|\mathbf x\|\|\mathbf y\|)$,
+where $\mathbf x\cdot\mathbf y=x_1y_1+x_2y_2$.
+For $\mathbf x=(h,v)$ of unit length and $\mathbf y=(1,0)$,
+this cosine is $h$.
+
+Finally define
+\[
+  \cosh z=\frac{e^z+e^{-z}}2=\cos(iz),\qquad
+  \sinh z=\frac{e^z-e^{-z}}2=-i\sin(iz).
+\]
+Differentiating the exponential expressions gives
+$(\cosh z)'=\sinh z$ and $(\sinh z)'=\cosh z$, and subtracting
+their squares gives $\cosh^2z-\sinh^2z=1$. The usual
+trigonometric quotients and reciprocals are
+$\tan=\sin/\cos$, $\cot=\cos/\sin$, $\sec=1/\cos$ and
+$\csc=1/\sin$, defined wherever their denominators are nonzero.
