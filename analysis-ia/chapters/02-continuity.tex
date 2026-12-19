@@ -49,6 +49,19 @@ gives $g(w_n)\to g(f(a))$.
 The identity function and constants are continuous, so repeated
 use of the arithmetic laws proves that every polynomial is continuous.
 
+For an \(\varepsilon\)--\(\delta\) proof of the product rule,
+first use continuity to bound \(|g(z)|\le |g(a)|+1\) near \(a\).
+Then
+\[
+ |f(z)g(z)-f(a)g(a)|
+ \le (|g(a)|+1)|f(z)-f(a)|+|f(a)|\,|g(z)-g(a)|.
+\]
+Choose the first difference smaller than
+\(\varepsilon/[2(|g(a)|+1)]\) and the second smaller than
+\(\varepsilon/[2(|f(a)|+1)]\), taking the minimum of the
+three radii. The local bound is what lets the two errors be
+controlled independently.
+
 \begin{eg}
 Define $f(x)=\sin(1/x)$ for $x\ne0$ and $f(0)=0$. It is continuous
 away from zero by composition, using continuity of sine. At zero,
@@ -70,6 +83,11 @@ $\delta>0$ admits $z\in E$ with $0<|z-a|<\delta$. This is equivalent
 to the existence of a sequence in $E\setminus\{a\}$ tending to $a$:
 take $\delta=1/n$ in one direction and take a sufficiently late
 term in the other. The point $a$ need not itself belong to $E$.
+
+For example, points on the unit circle are limits of points
+of the open unit disc, by approaching radially from within.
+Every point of the open or closed unit disc is a limit point
+of the corresponding disc.
 
 \begin{defi}
 If $a$ is a limit point of $E$, then $\lim_{z\to a}f(z)=L$
@@ -99,6 +117,46 @@ punctured point. The sum and product limits follow from their
 sequence analogues, as does the quotient law when the limit of the
 denominator is nonzero. In the quotient case the denominator is
 then nonzero throughout a sufficiently small punctured neighbourhood.
+
+To disprove a function limit it suffices to give two approaching
+sequences with different limiting function values. It is not
+necessary that the values diverge along every approaching sequence.
+For instance, \(\sin(1/x)\) takes constant values \(1\) on the
+sequence above and \(-1\) on the reciprocals of \(2\pi n+3\pi/2\).
+
+\begin{eg}[The real sine quotient]
+For \(0<t<\pi/2\), compare the inscribed triangle, the unit
+circle sector, and the triangle formed using the tangent at
+\((1,0)\). Their areas are \(\sin t/2,t/2,\tan t/2\),
+respectively, giving \(\sin t<t<\tan t\). Thus
+\(\cos t<\sin t/t<1\). The quotient is even, so the squeeze
+argument proves \(\lim_{t\to0}\sin t/t=1\).
+
+% Real sine squeeze: Zhang's area comparison, drawn with three boundaries.
+\begin{center}
+\begin{tikzpicture}[scale=1.21]
+  \def\aa{43}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (1.6,0);
+  \coordinate (B) at (\aa:1.6);
+  \coordinate (T) at (1.6,{1.6*tan(\aa)});
+  \fill[black!9] (O)--(A)--(T)--cycle;
+  \fill[black!17] (O)--(A) arc[start angle=0,end angle=\aa,radius=1.6]--cycle;
+  \fill[white] (O)--(A)--(B)--cycle;
+  \draw (O)--(A)--(T)--cycle;
+  \draw (A) arc[start angle=0,end angle=\aa,radius=1.6];
+  \draw (A)--(B);
+  \draw (0.41,0) arc[start angle=0,end angle=\aa,radius=.41];
+  \node at (22:.55) {$t$};
+  \node[below left] at (O) {$O$};
+  \node[below right] at (A) {$A$};
+  \node[above left=-1pt] at (B) {$B$};
+  \node[above right] at (T) {$T$};
+\end{tikzpicture}
+\par\smallskip{\small The inscribed triangle \(OAB\) lies in the
+sector \(OAB\), which lies in the tangent triangle \(OAT\).}
+\end{center}
+\end{eg}
 
 \subsection{Intermediate values and extrema}
 
@@ -158,6 +216,29 @@ The interval hypotheses matter: $f(x)=1/x$ on $(0,1]$ is
 continuous but unbounded. Even a bounded continuous function can
 fail to attain a bound on a nonclosed interval, as $f(x)=x$ on
 $(0,1)$ shows.
+
+A subset \(E\) of \(\mathbb C\) is \emph{closed} if it contains
+the limit of every convergent sequence of its points, and
+\emph{bounded} if \(|z|\le M\) for all \(z\in E\) for some \(M\).
+For example, \([0,1]\) is both, \((0,1]\) is bounded but not
+closed, and \([0,\infty)\) is closed but not bounded.
+
+\begin{prop}[Continuous images of closed bounded sets]
+If \(E\subseteq\mathbb C\) is closed and bounded and
+\(f:E\to\mathbb C\) is continuous, then \(f(E)\) is closed
+and bounded. If \(E\ne\varnothing\) and \(f\) is real-valued,
+it attains its maximum and minimum.
+\end{prop}
+\begin{proof}
+Every sequence in \(E\) has a convergent subsequence with
+limit in \(E\), by complex Bolzano--Weierstrass and closedness. If \(f(E)\) were unbounded, choose \(z_n\)
+with \(|f(z_n)|>n\); a convergent subsequence of \(z_n\)
+contradicts this inequality by continuity. If \(f(z_n)\to w\),
+a convergent subsequence of \(z_n\) with limit \(z\in E\)
+gives \(f(z)=w\), proving closedness of the image. For a
+nonempty bounded real image, its finite supremum and infimum
+belong to the image by taking sequences approaching those bounds.
+\end{proof}
 
 \subsection{Inverse functions}
 

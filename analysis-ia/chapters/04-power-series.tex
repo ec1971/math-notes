@@ -1,11 +1,31 @@
 % !TeX root = ../main.tex
 % Primary: Daniel Naylor, Analysis I, printed pp. 35--47.
+% Supplementary results: Zixuan Zhang, Analysis I, printed pp. 63--77.
 \section{Power Series}
 \label{ana:ia-power-series}
 
 A complex power series has the form $\sum_{n\ge0}a_n z^n$ with
 $a_n,z\in\mathbb C$. A series centred at $z_0$ reduces to this
-form by replacing $z$ by $z-z_0$.
+form by replacing $z$ by $z-z_0$; it always converges at its
+centre. One example is the Taylor series of a smooth real
+function $f$ at $a$, with coefficients $f^{(n)}(a)/n!$. Its
+definition alone does not say where it converges or whether the
+sum equals $f$.
+
+In general a sequence of functions $f_n$ has a pointwise limit
+where each numerical sequence $f_n(x)$ converges; for a series
+of functions this applies to its partial sums. Even for
+continuous $f_n$, continuity of the limit would require an
+interchange of limits. Such interchanges are not automatic:
+for $s_{n,m}=m/(m+n)$,
+\[
+ \lim_{n\to\infty}\lim_{m\to\infty}s_{n,m}=1,\qquad
+ \lim_{m\to\infty}\lim_{n\to\infty}s_{n,m}=0.
+\]
+For power series a tail bound independent of the point on
+each smaller disc will justify the relevant interchanges.
+\source{Zhang, pp.~63--64, for the function-series perspective
+and the two-limit example.}
 
 \subsection{Radius of convergence}
 
@@ -45,11 +65,11 @@ ratio test decides convergence or divergence off the boundary.
 Likewise the root test gives $R=1/L$ when $|a_n|^{1/n}\to L$.
 
 \begin{eg}[Boundary behaviour]
-The series $\sum z^n/n!$ has $R=\infty$ and $\sum n!z^n$ has
-$R=0$, since the coefficient ratios are $1/(n+1)$ and $n+1$,
-respectively. The geometric series $\sum z^n$ has $R=1$ and
-diverges everywhere on the boundary since its terms do not
-tend to zero.
+The series $\sum z^n/n!$ has $R=\infty$, since its coefficient
+ratio is $1/(n+1)$. The geometric series $\sum z^n$ has $R=1$
+and diverges everywhere on the boundary since its terms do not
+tend to zero. The series $\sum n!z^n$ has $R=0$, since its
+coefficient ratio is $n+1$.
 
 For $\sum_{n\ge1}z^n/n$ the radius is again $1$. At $z=1$ it
 diverges. For $|z|=1$ and $z\ne1$ use the finite identity
@@ -60,13 +80,58 @@ diverges. For $|z|=1$ and $z\ne1$ use the finite identity
 \]
 The middle term tends to zero; the last sum converges absolutely
 by comparison with the telescoping series
-$\sum_{n\ge2}1/[n(n-1)]$. Dividing by $1-z$ gives convergence.
+$\sum_{n\ge2}1/[n(n-1)]$. Dividing by $1-z$ gives convergence,
+which is conditional because the absolute values form the
+harmonic series.
 Finally $\sum_{n\ge1}z^n/n^2$ has $R=1$ and converges absolutely
 at every boundary point. Thus the radius alone does not decide
 boundary convergence.
 \end{eg}
 
-\subsection{Differentiation inside the circle}
+\subsection{Termwise operations inside the circle}
+
+\begin{prop}[Continuity and a uniform tail bound]
+Let $f(z)=\sum_{n\ge0}a_nz^n$ have radius $R>0$, and put
+$S_N(z)=\sum_{n=0}^Na_nz^n$. For $0<r<R$,
+\[
+ |f(z)-S_N(z)|\le \sum_{n>N}|a_n|r^n
+ \qquad (|z|\le r).
+\]
+The right side tends to zero independently of $z$.
+In particular $f$ is continuous for $|z|<R$.
+\end{prop}
+\begin{proof}
+This continuity proof is non-examinable in Zhang. The bound
+follows by absolute convergence at radius $r$. For fixed
+$z_0$ inside that smaller disc, choose $N$ so that each of the
+tails at $z$ and $z_0$ is less than $\varepsilon/3$. Then choose
+$z$ close enough to $z_0$ that
+$|S_N(z)-S_N(z_0)|<\varepsilon/3$, using continuity of the
+finite polynomial. Thus $|f(z)-f(z_0)|<\varepsilon$; any point
+inside the circle lies inside some such smaller disc.
+\end{proof}
+
+\begin{prop}[Integration of a real power series]
+If $a_n$ are real and $f(x)=\sum_{n\ge0}a_nx^n$ has radius
+$R>0$, then $f$ is integrable on $[-r,r]$ for every $r<R$, and
+\[
+ \int_0^x f(t)\,dt=\sum_{n\ge0}\frac{a_n}{n+1}x^{n+1}
+ \qquad (|x|<R).
+\]
+For a series centred at $a$, the lower limit is $a$ and the
+powers on the right are $(x-a)^{n+1}$.
+\end{prop}
+\begin{proof}
+This proof is non-examinable in Zhang and uses integration
+from Section~\ref{ana:ia-integration}. Continuity gives integrability.
+Fix $|x|\le r<R$. The error after integrating the finite
+polynomial $S_N$ is bounded by
+\[
+ \left|\int_0^x(f(t)-S_N(t))\,dt\right|
+ \le |x|\sup_{|t|\le r}|f(t)-S_N(t)|,
+\]
+which tends to zero by the tail bound.
+\end{proof}
 
 \begin{lemma}
 The formally differentiated series
@@ -125,10 +190,38 @@ The sum is finite by the radius lemma for the second differentiated
 series and independent of $h$. Thus the difference tends to zero.
 \end{proof}
 
-\subsection{Exponential, logarithm and real powers}
+On the real axis there is a shorter, non-examinable proof
+using the fundamental theorem of calculus
+(Section~\ref{ana:ia-ftc}). Let $g(x)=\sum_{n\ge1}na_nx^{n-1}$.
+It is continuous on every smaller interval by the radius
+lemma and the tail bound. Termwise integration gives
+\[
+ \int_0^xg(t)\,dt
+   =\sum_{n\ge1}a_nx^n=f(x)-a_0 ,
+\]
+so $f'=g$ there.
+
+\begin{eg}[The boundary is not covered]
+The series $\sum_{n\ge1}x^n/n^2$ converges absolutely on
+$[-1,1]$, but its differentiated series
+$\sum_{n\ge1}x^{n-1}/n$ diverges at $x=1$. Both series
+have the same radius $1$. Inside the interval the integral is
+$\sum_{n\ge1}x^{n+1}/[(n+1)n^2]$.
+\end{eg}
+\source{Zhang, pp.~67--70, for the tail/continuity and
+integration results, real-axis FTC proof and boundary example.}
+
+\subsection{Exponential, logarithm and real powers}\label{ana:ia-exponential}
 
 Define $\exp z=\sum_{n\ge0}z^n/n!$. Its radius is infinite, so
 termwise differentiation gives $(\exp z)'=\exp z$, with $\exp0=1$.
+Termwise integration, for real $x$, correspondingly gives
+$\int_0^x\exp t\,dt=\exp x-1$. The analytic definition also
+agrees with the usual real exponential: if $E$ denotes the
+usual real function with $E'=E$ and $E(0)=1$, Taylor's theorem
+gives a remainder $E(\xi)x^N/N!$ after degree $N-1$, with
+$\xi$ between $0$ and $x$. For fixed $x$, $E$ is bounded on
+that segment and the factorial forces the remainder to zero.
 
 \begin{lemma}
 If $F:\mathbb C\to\mathbb C$ is differentiable with $F'\equiv0$,
@@ -162,6 +255,20 @@ differentiation rule and the addition law give
   (\log x)'=\frac{1}{\exp(\log x)}=\frac1x,\qquad
   \log(xy)=\log x+\log y\quad(x,y>0).
 \]
+It is strictly increasing and smooth on $(0,\infty)$, with
+$\log x\to-\infty$ as $x\to0^+$ and $\log x\to\infty$ as
+$x\to\infty$, by the corresponding limits for its inverse.
+Since $\log 1=0$, the fundamental theorem also gives
+$\log x=\int_1^x dt/t$. Thus for real $|u|<1$, integrating
+the geometric series on the segment from $0$ to $u$ yields
+\[
+ \log(1+u)=\int_0^u\frac{dt}{1+t}
+          =\sum_{n\ge1}\frac{(-1)^{n-1}u^n}{n}.
+\]
+The endpoint $u=1$ is not covered by the termwise-integration
+theorem as stated. The alternating harmonic series does sum
+to $\log 2$; Zhang defers this endpoint identification.
+
 For real $\alpha$ and $x>0$, define $r_\alpha(x)=\exp(\alpha\log x)$.
 Using the two function laws and $\log\exp=\mathrm{id}$ gives
 \[
@@ -184,7 +291,18 @@ $e^x=\exp x$. The chain rule gives
        \qquad (a^x)'=a^x\log a\quad(a>0).
 \]
 Finally, for $k>0$ pick an integer $n>k$. For $x>0$ the exponential
-series gives $e^x/x^k\ge x^{n-k}/n!\to\infty$.
+series gives $e^x/x^k\ge x^{n-k}/n!\to\infty$. Conversely,
+logarithms grow slower than any positive power: for $0<\epsilon<k$
+and $x\ge1$, integrating $t^{-1}\le t^{\epsilon-1}$ gives
+\[
+ 0\le x^{-k}\log x\le \frac{x^{\epsilon-k}}{\epsilon}\longrightarrow0.
+\]
+As $x\to0^+$, write $x=e^{-t}$; then
+$x^k\log x=-te^{-kt}\to0$ from below by the exponential
+estimate. These comparisons require $k>0$ for the two
+logarithmic limits.
+\source{Zhang, pp.~71--74, for Taylor compatibility,
+the integral and series of the logarithm, and the growth comparisons.}
 
 \subsection{Trigonometric and hyperbolic functions}
 
@@ -194,7 +312,11 @@ Define
  \sin z=\sum_{k\ge0}\frac{(-1)^kz^{2k+1}}{(2k+1)!}.
 \]
 Both have infinite radius by comparison with the exponential series.
-Termwise differentiation gives $(\sin z)'=\cos z$ and
+As with the exponential, the series agree with the familiar
+real trigonometric functions by Taylor's theorem: their
+derivative cycles give the displayed coefficients, and each
+real Taylor remainder is bounded by $|x|^N/N!$ after degree
+$N-1$. Termwise differentiation gives $(\sin z)'=\cos z$ and
 $(\cos z)'=-\sin z$. Separating even and odd terms in $\exp(iz)$
 gives
 \[
@@ -247,7 +369,8 @@ $\sin(\pi/2)=1$ in the addition formulas gives
  \sin(z+2\pi)=\sin z,  & \cos(z+2\pi)=\cos z .
  \end{array}
 \]
-In particular $e^{z+2\pi i}=e^z$ by $e^{2\pi i}=1$.
+In particular $e^{i\pi/2}=i$, $e^{i\pi}=-1$, and
+$e^{z+2\pi i}=e^z$ by $e^{2\pi i}=1$.
 
 For nonzero real vectors $\mathbf x,\mathbf y$ in the plane,
 Cauchy--Schwarz places their normalised dot product in $[-1,1]$.
@@ -259,6 +382,29 @@ $\cos\theta=\mathbf x\cdot\mathbf y/(\|\mathbf x\|\|\mathbf y\|)$,
 where $\mathbf x\cdot\mathbf y=x_1y_1+x_2y_2$.
 For $\mathbf x=(h,v)$ of unit length and $\mathbf y=(1,0)$,
 this cosine is $h$.
+
+\begin{prop}[Relation with the unit circle]
+The map $t\mapsto e^{it}$ parametrises the unit circle bijectively
+on $[0,2\pi)$, counterclockwise from $1$ and with unit speed.
+Consequently $2\pi$ is its perimeter and is the least positive
+period of $t\mapsto e^{it}$.
+\end{prop}
+\begin{proof}
+For a unit point $h+iv$ with $v\ge0$, choose the unique
+$t\in[0,\pi]$ with $\cos t=h$. Sine is positive in $(0,\pi)$
+and zero at its endpoints, so $\sin t=\sqrt{1-h^2}=v$.
+When $v<0$, use the reflected parameter $2\pi-t$ for the
+corresponding point $h-iv$ on the upper semicircle. The strict
+monotonicity of cosine on $[0,\pi]$ and the opposite signs of
+sine on the two open semicircles give injectivity as well
+as surjectivity; the endpoints $1$ and $-1$ occur just once on
+$[0,2\pi)$. This rules out any smaller positive period.
+The derivative is $ie^{it}$ with modulus $1$ and at $t=0$
+points upwards. By the arc-length formula on $[0,2\pi]$ the
+length of one turn is $\int_0^{2\pi}1\,dt=2\pi$.
+\end{proof}
+\source{Zhang, pp.~76--77, for the circle parametrisation
+and perimeter.}
 
 Finally define
 \[

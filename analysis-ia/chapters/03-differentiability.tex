@@ -83,6 +83,10 @@ gives \((x^{-m})'=-mx^{m-1}/x^{2m}=-mx^{-m-1}\) for \(x\ne0\),
 so the same power rule holds for negative integer exponents.
 \end{eg}
 
+Thus complex polynomials are differentiable throughout
+\(\mathbb C\), and rational functions are differentiable wherever
+their denominator is nonzero.
+
 \begin{thm}[Chain rule]
 If \(f:U\to V\) is differentiable at \(a\) and \(g:V\to\mathbb C\)
 is differentiable at \(b=f(a)\), then
@@ -109,7 +113,8 @@ even when \(h\ne0\).
 The chain rule gives \((\sin(x^2))'=2x\cos(x^2)\).
 The function \(f(x)=x\sin(1/x)\) for \(x\ne0\), with \(f(0)=0\),
 is continuous at zero since \(|f(x)|\le |x|\), and differentiable
-away from zero by the rules above. At zero its difference quotient
+away from zero, where its derivative is
+\(\sin(1/x)-x^{-1}\cos(1/x)\). At zero its difference quotient
 is \(\sin(1/h)\), which has no limit: take \(h\) to be the reciprocals
 of \(\frac{\pi}{2}+2n\pi\) and \(\frac{3\pi}{2}+2n\pi\), respectively.
 \end{eg}
@@ -157,6 +162,18 @@ For \(a\le x<y\le b\), apply the theorem on \([x,y]\).
 The difference \(f(y)-f(x)=f'(c)(y-x)\) has the sign of \(f'(c)\).
 \end{proof}
 
+A nonpositive derivative gives a nonincreasing function,
+and a strictly negative derivative gives a strictly decreasing
+one, by applying the corollary to \(-f\).
+
+\begin{eg}[Why the interval matters]
+On \(\mathbb Q\) define \(f(x)=1\) if \(x^2<2\), and \(f(x)=0\)
+if \(x^2>2\). The sign of \(x^2-2\) is locally constant near
+each rational, so the derivative relative to \(\mathbb Q\) is
+zero everywhere, yet \(f(0)\ne f(2)\). The mean value theorem
+uses the entire interval between the endpoints.
+\end{eg}
+
 \subsection{The inverse rule}
 
 \begin{thm}
@@ -191,6 +208,18 @@ Composing with an integer power yields
 \((x^r)'=rx^{r-1}\) for rational \(r\) and \(x>0\).
 \end{eg}
 
+Applying the inverse rule to the exponential on a closed
+interval about \(\log y\) gives
+\((\log y)'=1/e^{\log y}=1/y\) for \(y>0\). For a decreasing
+function with \(f'<0\), apply the rule to \(-f\); the same
+formula \(g'(y)=1/f'(g(y))\) results.
+
+If \(f'\) is continuous near an interior point \(a\) and
+\(f'(a)\ne0\), the derivative has a fixed nonzero sign on a
+small interval about \(a\), so one of these inverse rules
+applies locally. The condition \(f'(a)\ne0\) alone does not
+guarantee a monotone neighbourhood.
+
 \subsection{Cauchy's mean value theorem}
 
 \begin{thm}[Cauchy's mean value theorem]
@@ -219,6 +248,29 @@ Taking \(g(x)=x\) recovers the ordinary mean value theorem.
 The cross-multiplied version needs no nonvanishing hypotheses;
 to write a ratio, the respective denominators must be nonzero.
 
+Applying the ordinary mean value theorem separately to \(f\)
+and \(g\) need not give the same intermediate point. Cauchy's
+theorem supplies the same point, which gives the following rule.
+
+\begin{prop}[L'Hôpital's rule in the \(0/0\) case]
+Suppose \(f,g\) are continuous on \([a,b]\), differentiable
+on \((a,b)\), \(f(a)=g(a)=0\), and \(g'\ne0\) on \((a,b)\).
+If \(f'(x)/g'(x)\to L\) as \(x\downarrow a\), then
+\(f(x)/g(x)\to L\) there.
+\end{prop}
+\begin{proof}
+For \(x>a\), \(g(x)\ne0\): otherwise Rolle's theorem gives
+an interior zero of \(g'\) between \(a\) and \(x\). Cauchy's
+theorem on \([a,x]\) now gives \(f(x)/g(x)=f'(t)/g'(t)\)
+for \(a<t<x\), so \(t\to a\).
+\end{proof}
+The left-hand version follows by reversing the interval; if
+the two derivative-ratio limits agree, the result is two-sided.
+For example \(\sin x/x\to1\) also follows from
+\(\cos x\to1\). This is an alternative to the geometric argument,
+not a derivation to use if the sine derivative still depends
+on that very limit.
+
 \begin{eg}[A limit by Cauchy's theorem]
 On the segment joining \(0\) and \(x\ne0\), apply the theorem
 to \(e^t\) and \(\sin t\). For small \(x\) both \(\sin x\)
@@ -233,6 +285,22 @@ a rule about interchanging a limit and differentiation.
 \end{eg}
 
 \subsection{Taylor's theorem}
+
+Set \(f^{(0)}=f\) and define higher derivatives recursively
+by \(f^{(k+1)}=(f^{(k)})'\) where they exist.
+Write \(f\in C^k\) if it has \(k\) derivatives and the \(k\)th
+is continuous; the lower ones are already continuous by
+differentiability. A smooth, or \(C^\infty\), function has
+derivatives of every order.
+
+The Taylor polynomial through order \(k\) about \(a\) is
+\[
+ T_{k,f,a}(h)=\sum_{j=0}^k\frac{f^{(j)}(a)}{j!}h^j.
+\]
+Extending the expression formally to all \(j\) gives the
+Taylor series when all derivatives exist. Below \(R_n\)
+denotes \(f(a+h)-T_{n-1,f,a}(h)\); \(n\) is the first omitted
+order.
 
 \begin{thm}[Lagrange remainder]
 Let \(n\ge1\), \(h\ne0\), and suppose the real function \(f\)
@@ -300,6 +368,15 @@ respectively. Both proofs work for \(h<0\) by using the segment
 with its endpoints in increasing order.
 \end{proof}
 
+If \(|f^{(n)}|\le M_n\) on a fixed neighbourhood of \(a\),
+Lagrange's formula gives \(|R_n|\le M_n|h|^n/n!\). Estimating
+the Cauchy factor \((1-\theta)^{n-1}\) by \(1\) gives the
+weaker bound \(M_n|h|^n/(n-1)!\); retaining the factor may
+give a stronger estimate when combined with \(f^{(n)}(a+\theta h)\).
+These are fixed-order estimates: \(R_n=O(|h|^n)\) as \(h\to0\)
+does not prove convergence as \(n\to\infty\) for fixed \(h\),
+since the bounds \(M_n\) may grow.
+
 \subsubsection{The binomial series}
 
 Turning a Taylor formula into an infinite series requires the
@@ -344,6 +421,14 @@ is immediate, so the sum equals \(f(x)\) throughout the
 stated interval.
 \end{proof}
 
+A smooth real function is \emph{analytic} at \(a\) if its
+Taylor series represents it throughout some neighbourhood of
+\(a\), equivalently if \(R_n\to0\) there. Analyticity at every
+point of an interval is denoted \(C^\omega\). For example
+\(t\mapsto t^r\), \(r\in\mathbb Q\), is analytic at each \(a>0\):
+write \((a+h)^r=a^r(1+h/a)^r\) and apply the binomial series
+when \(|h|<a\).
+
 \subsection{Complex differentiation}
 
 The sum, product, reciprocal and chain rules above use
@@ -358,3 +443,10 @@ is \(1\), while along \(h=i/n\) it is \(-1\). Thus conjugation
 is nowhere complex-differentiable, even though in real
 coordinates \((x,y)\mapsto(x,-y)\) is a linear map.
 \end{eg}
+
+Zhang also treats the consequence that a complex-differentiable
+function on all of \(\mathbb C\) with derivative zero is constant.
+We use the proof in Section~\ref{ana:ia-exponential}: apply the
+real mean value theorem to the two components on a line segment,
+rather than assume a complex mean value theorem. Complex
+differentiation is studied further in Part IB Complex Analysis.

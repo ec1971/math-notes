@@ -44,6 +44,47 @@ has integral \(I\), choose \(D_1,D_2\) with
 Their union improves both bounds and has gap less than \(\varepsilon\).
 \end{proof}
 
+Equivalently, it suffices to find dissections \(D_n\) with
+\(S(f,D_n)-s(f,D_n)\to0\). Given the criterion, take the gap less
+than \(1/n\); conversely, a sequence tending to zero supplies a
+partition for each prescribed tolerance. For integrable \(f\),
+both sums along any such sequence converge to the integral because
+they enclose it.
+
+\begin{eg}[Two upper--lower approximations]
+Take \(D_n=\{j/n:0\le j\le n\}\) on \([0,1]\). For \(f(x)=x\),
+the right and left endpoints give respectively
+\[
+ S(f,D_n)=\frac1{n^2}\sum_{j=1}^n j=\frac12+\frac1{2n},
+ \qquad
+ s(f,D_n)=\frac1{n^2}\sum_{j=1}^n(j-1)=\frac12-\frac1{2n}.
+\]
+Thus \(f\) is integrable and the integral is \(1/2\).
+For \(f=\mathbf1_{[0,1/2]}\), only one closed subinterval has
+oscillation \(1\): the one crossing \(1/2\) if \(n\) is odd, or
+the one starting at \(1/2\) if \(n\) is even. The gap is again
+\(1/n\). In the figure for \(n=4\), the exceptional rectangle
+comes from the value at the endpoint itself.
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.92cm]
+  \fill[black!12] (2,0) rectangle (3,1);
+  \draw[densely dashed] (2,0) rectangle (3,1) node[above right] {\small exceptional cell};
+  \draw[arrows={-stealth}] (0,0)--(4.35,0) node[right] {$x$};
+  \draw[arrows={-stealth}] (0,0)--(0,1.48);
+  \draw[thick] (0,1)--(2,1) (2,0)--(4,0);
+  \fill (2,1) circle[radius=1.3pt];
+  \draw[fill=white] (2,0) circle[radius=1.3pt];
+  \node[left] at (0,1) {$1$};
+  \node[below left] at (0,0) {$0$};
+  \node[below] at (1,0) {$\tfrac14$};
+  \node[below] at (2,0) {$\tfrac12$};
+  \node[below] at (3,0) {$\tfrac34$};
+  \node[below] at (4,0) {$1$};
+\end{tikzpicture}
+\end{center}
+\end{eg}
+% Zhang pp.44--45: the even mesh case has 1/2 as a partition point,
+% not in the interior of a cell; its assigned function value decides which cell.
 \subsection{Monotone and continuous functions}
 
 \begin{prop}
@@ -121,6 +162,20 @@ that \(f^2\) is integrable. Apply the same result to \(|f|\) for
 arbitrary \(f\), then use \(4fg=(f+g)^2-(f-g)^2\).
 \end{proof}
 
+Zhang also gives a direct oscillation argument for absolute
+values and squares. If \(|f|\le K\) and \(x,y\) lie in one
+subinterval, then
+\[
+ \begin{aligned}
+ \bigl||f(x)|-|f(y)|\bigr| &\le |f(x)-f(y)|,\\
+ |f(x)^2-f(y)^2| &\le2K|f(x)-f(y)|.
+ \end{aligned}
+\]
+Taking suprema over pairs and weighting by the lengths gives
+the required Darboux gap estimates without passing through
+\(f_+\). The product identity proves integrability, not
+multiplicativity of the integral: for \(f=g=x\) on \([0,1]\),
+\(\int fg=1/3\ne1/4=(\int f)(\int g)\).
 \begin{prop}[Additivity over intervals]
 For \(a<c<b\), a bounded \(f\) is integrable on \([a,b]\) if and
 only if it is integrable on \([a,c]\) and \([c,b]\), in which case
@@ -173,6 +228,27 @@ up to an additive constant. In particular
 \(y(x)=y_0+\int_a^x f(t)\,dt\) is the unique solution to
 \(y'=f,\ y(a)=y_0\).
 
+\begin{thm}[Fundamental theorem for an integrable derivative]
+If \(G\) is continuous on \([a,b]\), differentiable on \((a,b)\),
+and its derivative \(f=G'\) extends to an integrable function on
+\([a,b]\), then
+\[
+ \int_a^b f=G(b)-G(a).
+\]
+Continuity of \(f\) is not required.
+\end{thm}
+\begin{proof}
+On each subinterval of a dissection the mean value theorem gives
+\(G(x_j)-G(x_{j-1})=f(\xi_j)(x_j-x_{j-1})\) for some interior
+\(\xi_j\). Adding telescopes, so the endpoint difference lies
+between every lower and upper sum. Their common limit in the
+integrability criterion proves the result.
+\end{proof}
+The same product-rule proof of integration by parts now works
+if the functions are continuous on \([a,b]\), differentiable
+on \((a,b)\), and their derivatives are Riemann integrable:
+the derivative of their product is then integrable by the
+elementary properties above.
 \begin{prop}[Integration by parts and substitution]
 If \(f,g\) have continuous derivatives on \([a,b]\), then
 \[
@@ -214,6 +290,17 @@ Substitute \(u=th\). For \(n\ge2\) integration by parts then gives
 Repeat until the final integral is \(\int_0^h f'=f(h)-f(0)\).
 This also handles \(n=1\) directly.
 \end{proof}
+Replace \(f(u)\) by \(f(a+u)\) to centre the formula at \(a\).
+If \(|f^{(n)}|\le M_n\) on this segment, the integral expression gives
+\[
+ |R_n|\le \frac{M_n h^n}{(n-1)!}\int_0^1(1-t)^{n-1}\,dt
+        = \frac{M_n h^n}{n!}.
+\]
+For fixed \(n\) the remainder tends to zero as \(h\to0\), with
+\(M_n\) bounded locally by continuity. For fixed \(h\), convergence
+as \(n\to\infty\) needs control uniform in \(n\); for example,
+if \(\sup_n M_n<\infty\) on a fixed interval then the remainder
+tends to zero there by the factorial bound.
 \begin{prop}[Weighted mean value theorem for integrals]
 If \(f,g\) are continuous on \([a,b]\) and \(g(c)\ne0\) for all
 \(c\in(a,b)\), then for some \(c\in(a,b)\)
@@ -299,7 +386,63 @@ on any compact interval. The total area is
 \end{eg}
 % Naylor p.65: the antiderivative of exp(-x/2) is -2 exp(-x/2).
 
-\subsection{The integral test}
+The comparison principle also proves divergence when a
+nonnegative lower bound has divergent integral. Under the same
+local integrability assumptions, if \(g>0\) eventually and
+\(\lim_{x\to\infty}f(x)/g(x)=L\in(0,\infty)\), the two integrals
+converge or diverge together: beyond some point
+\((L/2)g\le f\le 2Lg\). If the ratio tends to zero, convergence
+of \(g\) implies convergence of \(f\); if it tends to \(+\infty\),
+divergence of \(g\) implies divergence of \(f\).
+For example,
+\[
+ \frac{x/(x^4+1)}{x^{-3}}=\frac{x^4}{x^4+1}\longrightarrow1;
+ \qquad
+ \int_1^\infty \frac{x}{x^4+1}\,dx<\infty .
+\]
+Also \(e^{-x^2}/e^{-x}\to0\); comparison on the positive tail
+and evenness prove convergence of \(\int_{-\infty}^{\infty}e^{-x^2}\,dx\).
+
+Near zero, \(\int_0^1 x^{-p}\,dx\) converges exactly for \(p<1\),
+when its value is \(1/(1-p)\): use
+\((1-\delta^{1-p})/(1-p)\) for \(p\ne1\) and
+\(-\log\delta\) for \(p=1\). Near an interior singularity,
+a symmetric cancellation does not establish convergence:
+\(\int_{-1}^{-\delta}dx/x+\int_\delta^1dx/x=0\), but
+each one-sided improper integral diverges.
+
+An isolated endpoint can be moved to infinity. Let
+\(\varphi:[c,\infty)\to(a,b]\) be a strictly decreasing \(C^1\)
+bijection with \(\varphi(c)=b\) and \(\varphi(t)\to a\).
+Then on finite truncations substitution gives
+\[
+ \int_{\varphi(R)}^b f(x)\,dx
+ =\int_c^R f(\varphi(t))(-\varphi'(t))\,dt .
+\]
+For continuous \(f\) on the truncated interval this is the
+substitution formula above. The same equality holds for
+Riemann integrable \(f\) there: pull back a partition of the
+\(x\)-interval and bound \(f\circ\varphi\) between its cell infimum
+and supremum, weighting by \(-\varphi'\ge0\).
+Each weight integral equals the length of the corresponding
+\(x\)-cell. To see integrability of the product, refine on
+the \(t\)-side to make the continuous weight's oscillation small;
+on a cell of length \(\Delta t\), the product oscillation times
+\(\Delta t\) is bounded by the oscillation of \(f\circ\varphi\)
+times the weight integral, plus \(2\sup|f|\,\Delta t\) times
+the weight oscillation. Both Darboux errors can thus be made
+arbitrarily small. Passing to \(R\to\infty\) proves equivalence of
+the two improper integrals and equality when they converge.
+
+For example \(u=\log(1/x)\) gives
+\[
+ \int_0^{1/2}\frac{dx}{x|\log x|^p}
+   =\int_{\log 2}^\infty\frac{du}{u^p},
+\]
+so the threshold is \(p>1\). The absolute value makes the original
+expression real for arbitrary real exponents.
+
+\subsection{The integral test}\label{ana:ia-integral-test}
 
 \begin{thm}[Integral test]
 Let \(f:[1,\infty)\to\mathbb R\) be positive and decreasing.
@@ -316,6 +459,26 @@ Monotonicity ensures integrability on compact intervals. On
 \[
  \sum_{r=2}^n f(r)\le\int_1^n f(x)\,dx\le\sum_{r=1}^{n-1}f(r).
 \]
+
+% Original adaptation of the rectangle comparison in Zhang, p. 14.
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.73cm]
+  \foreach \k in {1,2,3,4} {
+    \pgfmathtruncatemacro{\j}{\k+1}
+    \fill[black!16] (\k,0) rectangle (\j,{2.8/\j});
+    \draw[densely dashed] (\k,0) rectangle (\j,{2.8/\k});
+  }
+  \draw[thick,domain=1:5.35,samples=50] plot (\x,{2.8/\x})
+      node[right] {$f$};
+  \draw[arrows={-stealth}] (.72,0)--(5.65,0) node[right] {$t$};
+  \draw[arrows={-stealth}] (1,0)--(1,3.04);
+  \foreach \k in {1,2,3,4,5}
+      \node[below] at (\k,0) {$\k$};
+\end{tikzpicture}
+\par\smallskip{\small Shading uses right endpoints; dashed outlines
+use left endpoints.}
+\end{center}
+
 This gives the first claim by boundedness of the increasing
 truncations. For the second, call the difference \(\phi(n)\).
 The same bounds give \(0\le\phi(n)\le f(1)\), and
@@ -335,6 +498,16 @@ For \(f(x)=1/x\), the second conclusion gives Euler's constant
  \qquad 0\le\gamma\le1.
 \]
 It is approximately \(0.577\); whether it is irrational is unknown.
+
+For the companion logarithmic example,
+\[
+ \int_2^\infty\frac{dx}{x(\log x)^2}=\frac1{\log 2},
+ \qquad \sum_{n\ge2}\frac1{n(\log n)^2}<\infty .
+\]
+More generally substitute \(u=\log x\) in
+\(\int_2^\infty dx/[x(\log x)^p]\); convergence requires \(p>1\).
+The series has the same threshold by the integral test since the
+integrand is eventually decreasing for every fixed \(p\).
 
 \subsection{Piecewise continuity}
 A function on \([a,b]\) is piecewise continuous if some dissection
@@ -408,3 +581,18 @@ member, and the others to \(U\). The former contribute at most
 less than \(\eta\) and contribute at most \(2M\eta\).
 Letting \(\eta\downarrow0\) proves integrability.
 \end{proof}
+
+
+\begin{cor}
+A bounded function with at most countably many discontinuities
+is Riemann integrable. In particular, finitely many
+discontinuities are allowed even when one-sided limits do not exist:
+for example set \(f(x)=\sin(1/x)\) for \(x>0\), \(f(0)=0\), on
+\([0,1]\).
+\end{cor}
+This follows because countable sets have measure zero.
+The boundedness assumption is essential. Conversely, a
+Riemann-integrable function need not have only countably many
+discontinuities: the indicator of the usual Cantor set has its
+discontinuities exactly on that closed set of empty interior,
+which is uncountable but has measure zero.
