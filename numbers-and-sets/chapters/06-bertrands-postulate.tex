@@ -1,0 +1,109 @@
+% !TeX root = ../main.tex
+% Primary: Naylor, Numbers and Sets, More about primes, printed pp. 63--66.
+\section{Bertrand's Postulate (Non-examinable)}
+\label{sec:ns-bertrand}
+
+Bertrand proposed in 1845 that there is a prime between $n$ and $2n$
+for each integer $n\ge2$, and checked millions of cases. Chebyshev
+gave the first proof. Naylor presents Erd{\accent125 o}s's elementary argument:
+obtain a lower bound on $B_n=\binom{2n}{n}$ from the binomial theorem,
+and an incompatible upper bound if there is no prime in the required
+interval.
+
+\subsection{Four estimates}
+
+\begin{lemma}[The central binomial coefficient]
+For $n\ge1$, $B_n\ge4^n/(2n+1)$.
+\end{lemma}
+\begin{proof}
+The ratio $\binom{2n}{j+1}/\binom{2n}{j}=(2n-j)/(j+1)$
+is greater than one before the middle and less than one afterwards.
+Thus $B_n$ is the largest of the $2n+1$ coefficients, whose sum is $4^n$.
+\end{proof}
+
+\begin{lemma}[Primes just below $n$]
+For $n\ge4$, if $p$ is prime and $2n/3<p\le n$, then $p\nmid B_n$.
+\end{lemma}
+\begin{proof}
+Since $p\le n<2p\le2n<3p$, the numerator of
+\[
+ B_n=\frac{(n+1)(n+2)\cdots (2n)}{1\cdot 2\cdots n}
+\]
+has exactly one multiple of $p$, namely $2p$, and the denominator
+has exactly one, namely $p$. Here $p\ge3$, so
+$2n<3p\le p^2$ and neither product contains a multiple of $p^2$.
+The two contributions cancel. The size qualification matters:
+$p=2$ divides $B_2=6$.
+\end{proof}
+
+\begin{lemma}[Prime-power contributions]
+For each prime divisor $p$ of $B_n$, its entire contribution
+$p^{v_p(B_n)}$ is at most $2n$. For $p>\sqrt{2n}$ its exponent
+is at most one.
+\end{lemma}
+\begin{proof}
+Each multiple of $p^j$ contributes one copy of $p$ at the $j$-th
+counting step, so
+\[
+ v_p(n!)=\sum_{j\ge1}\left\lfloor\frac{n}{p^j}\right\rfloor,\qquad
+ v_p(B_n)=\sum_{j\ge1}\left(\left\lfloor\frac{2n}{p^j}\right\rfloor
+                        -2\left\lfloor\frac n{p^j}\right\rfloor\right).
+\]
+Writing $x=\lfloor x\rfloor+\{x\}$ shows
+$\lfloor2x\rfloor-2\lfloor x\rfloor=\lfloor2\{x\}\rfloor\in\{0,1\}$.
+Only the first $L$ terms can contribute, where $L$ is the largest
+integer with $p^L\le2n$. Hence $p^{v_p(B_n)}\le p^L\le2n$;
+if $p>\sqrt{2n}$ then $L=1$.
+\end{proof}
+
+\begin{lemma}[Product of small primes]
+For $m\ge1$, $\prod_{p\le m,\ p\text{ prime}}p\le4^m$.
+\end{lemma}
+\begin{proof}
+Induct on $m$, starting with $m=1,2$. An even $m>2$ adds no
+new prime. If $m=2k+1$, every prime from $k+2$ through $2k+1$
+divides $\binom{2k+1}{k}$, since it occurs in its numerator
+$(k+2)\cdots(2k+1)$ and not in $k!$. Their product therefore
+divides the coefficient. The two equal middle coefficients
+sum to at most $2^{2k+1}$, so $\binom{2k+1}{k}\le4^k$.
+Multiplying with the induction bound $4^{k+1}$ for the product
+up to $k+1$ gives $4^{2k+1}$ as required.
+\end{proof}
+
+\subsection{Combining the estimates}
+
+\begin{thm}[Bertrand's postulate]
+For every integer $n\ge2$, there is a prime $p$ with $n\le p<2n$.
+\end{thm}
+\begin{proof}
+First take $n\ge2^{11}$ and suppose no prime lies in $[n,2n)$.
+Every prime divisor of $B_n$ is at most $2n$ since $B_n$ divides
+$(2n)!$; since $2n$ is composite, the assumption forces $p<n$.
+The second lemma then gives $p\le2n/3$ for every prime divisor.
+
+At most $\sqrt{2n}$ primes are at most $\sqrt{2n}$, each
+contributing at most $2n$. The larger prime divisors occur only
+to the first power, and their product is bounded by the product
+of primes up to $\lfloor2n/3\rfloor$. Consequently
+\[
+ \frac{4^n}{2n+1}\le B_n\le(2n)^{\sqrt{2n}}4^{2n/3}.
+\]
+For $n\ge18$, $2n+1\le(2n)^2\le(2n)^{\sqrt{2n}/3}$.
+It follows that $4^{n/3}\le(2n)^{4\sqrt{2n}/3}$.
+Setting $r=\sqrt{2n}$ gives $4^r\le r^{16}$. At $r=64$,
+however, $4^{64}=2^{128}>2^{96}=64^{16}$, and the logarithmic
+difference $r\log4-16\log r$ increases for $r\ge64$.
+This contradicts our assumption.
+
+For $2\le n<2^{11}$ use the prime list
+\[
+ 2,\ 5,\ 11,\ 23,\ 47,\ 89,\ 179,\ 359,\ 719,\ 1439,\ 2879.
+\]
+Primality can be checked by trial division up to the respective
+square roots. A listed prime $p$ covers integers
+$\lfloor p/2\rfloor+1\le n\le p$. The first covers $n=2$.
+Each successive pair $p,q$ satisfies $q\le2p+1$, so the next
+interval starts by $p+1$. The intervals cover through $2879$,
+including all remaining cases.
+\end{proof}
+% Naylor pp.64--66: n starts at 2; the valuation estimate needs only p^L<=2n.

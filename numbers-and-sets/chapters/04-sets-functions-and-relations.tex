@@ -74,6 +74,11 @@ $A\cap B=\{x\in A:x\in B\}$.
 \end{tikzpicture}
 \end{center}
 
+Union and intersection are commutative and associative: membership
+in either grouping of a triple union means that at least one set
+contains the element, and membership in either grouping of a triple
+intersection means that all three do.
+
 \begin{prop}[Distributive laws]
 For any sets $A,B,C$,
 \[
@@ -104,6 +109,22 @@ into propositional logic: intersection corresponds to $\land$,
 and union to $\lor$. A chain of equivalences establishes both
 inclusions simultaneously.
 \end{remark}
+
+\begin{prop}[De Morgan laws for set difference]
+For any sets \(A,B,C\),
+\[
+ A\setminus(B\cap C)=(A\setminus B)\cup(A\setminus C),
+ \qquad
+ A\setminus(B\cup C)=(A\setminus B)\cap(A\setminus C).
+\]
+\end{prop}
+\begin{proof}
+Membership on the left of the first equality means \(x\in A\)
+and not both \(x\in B\) and \(x\in C\). By the logical De Morgan
+law this means \(x\in A\) and at least one of the two memberships
+fails, which is exactly membership on the right. The second uses
+the analogous negation of a disjunction.
+\end{proof}
 
 \begin{defi}[Countable unions and intersections]
 Given a sequence of sets $A_1,A_2,A_3,\ldots$, define
@@ -177,6 +198,13 @@ For example, $(1,2)=\{\{1\},\{1,2\}\}$ and
 $(2,1)=\{\{2\},\{1,2\}\}$ are distinct, even though
 $\{1,2\}=\{2,1\}$.
 \end{remark}
+
+One can realize the ordered pair as \(\{\{a\},\{a,b\}\}\), as
+in Zhang. The intersection of its members is \(\{a\}\), recovering
+the first coordinate; the union is \(\{a,b\}\), which recovers
+\(b\) as the other element, or as \(a\) if the union is a singleton.
+This verifies the componentwise equality criterion. Ordered
+triples and higher Cartesian powers are then defined in the same spirit.
 
 \begin{defi}[Power set]
 The power set of $X$ is $\mathcal P(X)=\{Y:Y\subseteq X\}$.
@@ -446,6 +474,23 @@ injection, at least one for a surjection, and exactly one for
 a bijection. A \emph{permutation} of $A$ is a bijection $A\to A$.
 \end{defi}
 
+\begin{eg}[Finite maps: all four possibilities]
+In each row, use the displayed image list in order for domain
+\(1,\ldots,m\), and codomain \(\{1,\ldots,n\}\). The four
+lists are the arrow diagrams in Naylor:
+\[
+ \begin{array}{cc|c|cc}
+ m&n&(f(1),\ldots,f(m))&\text{injective}&\text{surjective}\\\hline
+ 5&4&(1,3,1,3,4)&\text{no}&\text{no}\\
+ 3&3&(1,3,2)&\text{yes}&\text{yes}\\
+ 3&4&(1,4,2)&\text{yes}&\text{no}\\
+ 4&3&(3,3,2,1)&\text{no}&\text{yes}
+ \end{array}
+\]
+Distinct entries give injectivity, and every codomain value appearing
+gives surjectivity. The second map is a permutation.
+\end{eg}
+
 \begin{defi}[Image]
 The image of $f:A\to B$ is
 \[
@@ -453,6 +498,12 @@ The image of $f:A\to B$ is
 \]
 Thus $f$ is surjective if and only if $f(A)=B$.
 \end{defi}
+
+For \(U\subseteq A\), more generally
+\(f(U)=\{f(u):u\in U\}=\{b\in B:\exists u\in U,\ f(u)=b\}\).
+If \(f(a)=b\), then \(b\) is the image of \(a\), and \(a\)
+is a preimage of \(b\); different inputs may be preimages of
+the same point.
 
 \begin{eg}[Dependence on domain and codomain]
 The domain and codomain are part of the specification of a
@@ -511,6 +562,25 @@ $\mathbb N\to\mathbb N\setminus\{1\}$.
     bijection $\{1,\ldots,n\}\to X$.
 \end{enumerate}
 \end{eg}
+
+\begin{prop}[Algebra of indicators]
+For \(A,B\subseteq X\), the following are equalities of functions on
+\(X\):
+\[
+ \begin{aligned}
+ \mathbf1_A=\mathbf1_B&\iff A=B,&
+ \mathbf1_{A\cap B}&=\mathbf1_A\mathbf1_B,\\
+ \mathbf1_{X\setminus A}&=1-\mathbf1_A,&
+ \mathbf1_{A\cup B}&=\mathbf1_A+\mathbf1_B-\mathbf1_{A\cap B}.
+ \end{aligned}
+\]
+\end{prop}
+\begin{proof}
+An indicator determines its set by its value-one inputs; the product
+is one exactly when both factors are one. Complementation swaps zero
+and one. Then the last equality follows from De Morgan's law:
+\(\mathbf1_{A\cup B}=1-(1-\mathbf1_A)(1-\mathbf1_B)\).
+\end{proof}
 
 \begin{defi}[Composition]
 For $f:A\to B$ and $g:B\to C$, their composition is
@@ -604,6 +674,15 @@ $U$ is
 \]
 This notation does not require an inverse function.
 \end{defi}
+
+\begin{eg}[Images and preimages under squaring]
+Take \(f:\mathbb R\to\mathbb R\), \(f(x)=x^2\). The image of \(6\)
+is \(36\), but \(f^{-1}(\{36\})=\{-6,6\}\). The interval
+\([-1,4)\) maps onto \([0,16)\): the nonnegative inputs alone
+cover that interval, and the negative inputs add nothing to it.
+In the reverse direction \(f^{-1}([-1,4))=(-2,2)\), since the
+lower bound on \(x^2\) is automatic and the upper bound is strict.
+\end{eg}
 
 \subsection{Relations and equivalence classes}
 
@@ -721,3 +800,28 @@ $(\mathbb Z\times\mathbb N)/R$ is a copy of $\mathbb Q$.
 The projection itself sends $(a,b)$ to its class; it sends
 $(a,b)$ to $a/b$ only after this identification.
 \end{eg}
+
+
+\subsection{Binary operations}
+
+\begin{defi}
+A binary operation on \(A\) is a function \(*:A\times A\to A\).
+It is commutative if \(x*y=y*x\) for all \(x,y\), and associative
+if \(x*(y*z)=(x*y)*z\) for all \(x,y,z\).
+For another binary operation \(\odot\) on \(A\), the operation
+\(*\) distributes over \(\odot\) when the two identities
+\[
+ x*(y\odot z)=(x*y)\odot(x*z),\qquad
+ (y\odot z)*x=(y*x)\odot(z*x)
+\]
+hold for all \(x,y,z\in A\).
+\end{defi}
+
+Addition and multiplication are binary operations on both
+\(\mathbb N\) and \(\mathbb Z\), whereas subtraction is a binary
+operation on \(\mathbb Z\) but not on \(\mathbb N\). Division is
+a binary operation on \(\mathbb Q\setminus\{0\}\) and
+\(\mathbb R\setminus\{0\}\); including zero in the domain would make
+some pairs undefined. Intersection is commutative on
+\(\mathcal P(X)\), and multiplication distributes over addition on
+\(\mathbb R\).

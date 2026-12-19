@@ -2,6 +2,61 @@
 
 \section{Elementary Number Theory}
 
+\subsection{Natural numbers, integers and rationals}
+
+The Peano axioms take $1\in\mathbb N$ and a successor map
+$S:\mathbb N\to\mathbb N$ as primitive. No successor is $1$,
+$S$ is injective, and any subset containing $1$ and closed under
+$S$ is all of $\mathbb N$. The last axiom is weak induction;
+its equivalence with strong induction and well-ordering was
+proved in the preceding chapter.
+
+With $n+1=S(n)$, define addition, multiplication and positive
+powers recursively:
+\[
+\begin{aligned}
+ n+S(m)&=S(n+m), & n\cdot1&=n, &
+ n\cdot S(m)&=nm+n,\\
+ n^1&=n, & n^{S(m)}&=n^m n.
+\end{aligned}
+\]
+For example, $1+2=S(1+1)=S(2)=2+1$. For commutativity of
+addition, prove $1+n=n+1$ and $S(m)+n=S(m+n)$ separately by
+induction on $n$. These give the base and the step of induction
+on $m$: if $n+m=m+n$, then $n+S(m)=S(m+n)=S(m)+n$.
+Addition and multiplication are associative and commutative,
+and multiplication distributes over addition.
+
+Define $a<b$ by $b=a+c$ for some $c\in\mathbb N$. This is a
+strict total order: in particular, it is transitive and $a<a$
+never holds. For example, having both $1<2$ and $2<1$ would give
+$1=2+k=1+\ell+k=S(\ell+k)$ for natural numbers $k,\ell$,
+contradicting the successor axiom. Adding the same natural
+number or multiplying by the same natural number preserves
+strict inequalities.
+
+Adjoining $0$ and the negatives gives
+$\mathbb Z=\mathbb N\cup\{0\}\cup\{-n:n\in\mathbb N\}$.
+Here $0$ is the additive identity and $-a$ is the additive
+inverse of $a$. The same definition of $<$ applies. Addition
+preserves order; multiplication preserves it when the common
+factor is positive.
+
+In $\mathbb Q$, represent a number by $a/b$ with $a,b\in\mathbb Z$
+and $b\ne0$, identifying $a/b=c/d$ when $ad=bc$. Then
+\[
+ \frac ab+\frac cd=\frac{ad+bc}{bd},\qquad
+ \frac ab\frac cd=\frac{ac}{bd}.
+\]
+For example, if $ab'=a'b$, then $(ad+bc)b'd=(a'd+b'c)bd$,
+so replacing $a/b$ by $a'/b'$ leaves the sum unchanged.
+The same cross-multiplication check works for the other
+summand and for products. For positive denominators,
+$a/b<c/d$ if and only if $ad<bc$. The integer order rules persist,
+and each nonzero $a/b$ has multiplicative inverse $b/a$.
+Thus $\mathbb N\subseteq\mathbb Z\subseteq\mathbb Q$ under
+the usual identifications.
+
 \subsection{Divisibility and primes}
 
 \begin{defi}[Divisibility]
@@ -121,6 +176,12 @@ is also obtained directly from prime factorization in part (1)
 of the later corollary on properties of GCD and LCM.
 \end{remark}
 
+\begin{eg}
+The common positive divisors of $12$ and $18$ are $1,2,3,6$.
+These are exactly the positive divisors of $6$, which illustrates
+both defining conditions for $\gcd(12,18)=6$.
+\end{eg}
+
 \begin{prop}[Division algorithm]
 For $n,k\in\mathbb N$, there exist $q,r\in\mathbb Z$ such that
 \[
@@ -209,6 +270,23 @@ backward propagation of divisibility through the algorithm.
 Two natural numbers $a,b$ are coprime if $\gcd(a,b)=1$.
 \end{defi}
 
+\begin{eg}
+The Euclidean divisions for $87$ and $52$ have remainders
+$35,17,1,0$:
+\[
+ 87=52+35,\quad 52=35+17,\quad
+ 35=2\cdot17+1,\quad 17=17\cdot1+0.
+\]
+Hence the numbers are coprime. Reversing the first three
+divisions gives
+\[
+ 1=35-2\cdot17=3\cdot35-2\cdot52=3\cdot87-5\cdot52.
+\]
+Multiplying by $33$ gives $(x,y)=(99,-165)$ for the example
+$87x+52y=33$. By contrast, $320x+72y=33$ is impossible over
+the integers: the left side is even and the right side is odd.
+\end{eg}
+
 \subsection{B\'ezout's identity and theorem}
 
 \begin{thm}[B\'ezout's identity]
@@ -219,8 +297,8 @@ For all $a,b\in\mathbb N$, there exist $x,y\in\mathbb Z$ such that
 \end{thm}
 
 \begin{proof}[Proof 1: Reversing the Euclidean algorithm]
-Let $r_n=\gcd(a,b)$ be the last nonzero divisor returned by the
-Euclidean algorithm, with $r_{-1}=a$ and $r_0=b$.
+Write $r_n=\gcd(a,b)$ for the last nonzero term of the Euclidean
+algorithm, starting at $r_{-1}=a$ and $r_0=b$.
 If $n=0$, then $r_n=b=0a+1b$.
 Otherwise,
 \[
@@ -356,6 +434,24 @@ hypothesis, the remaining factorizations agree up to reordering.
 Restoring the common factor $p_1$ proves uniqueness for $n$.
 \end{proof}
 
+\begin{eg}[Failure of unique factorization in another ring]
+In $\mathbb Z[\sqrt{-3}]=\{a+b\sqrt{-3}:a,b\in\mathbb Z\}$,
+\[
+    4=2\cdot2=(1+\sqrt{-3})(1-\sqrt{-3}).
+\]
+The multiplicative norm $N(a+b\sqrt{-3})=a^2+3b^2$ is the
+product of an element with its conjugate. The units are $\pm1$:
+a unit must have norm $1$, and only $\pm1$ have norm $1$.
+There is no element of norm $2$. Each displayed factor has
+norm $4$ and cannot be a product of nonunits, since both would
+then have norm $2$. Thus all three factors are irreducible.
+Neither $1+\sqrt{-3}$ nor $1-\sqrt{-3}$ is a unit multiple
+of $2$, so the factorizations do not agree up to units and
+reordering. The factors are called \emph{irreducible}, not
+necessarily prime in the sense of Euclid's lemma: $2$ divides
+the displayed product of conjugates but divides neither factor.
+\end{eg}
+
 \begin{eg}[Applications of FTA]
 By FTA, for distinct primes $p_i$ and nonnegative integer exponents,
 \begin{enumerate}
@@ -421,7 +517,7 @@ For (3), use $\min(a_i,b_i)+\max(a_i,b_i)=a_i+b_i$.
 \end{proof}
 
 \begin{cor}[GCD and coprimality of products]
-For positive integers $a,b,c,d,b_1,\ldots,b_r$,
+All integers below are positive.
 \begin{enumerate}
     \item $\gcd(a,b)\gcd(c,d)\mid\gcd(ac,bd)$.
     Equality need not hold: $(a,b,c,d)=(10,4,3,15)$ gives
@@ -432,8 +528,8 @@ For positive integers $a,b,c,d,b_1,\ldots,b_r$,
         \gcd\left(a,\prod_{i=1}^r b_i\right)=1
         \iff \gcd(a,b_i)=1\quad\forall i.
     \]
-    In particular, if $m_1,\ldots,m_k$ are pairwise coprime,
-    then $\gcd(m_1\cdots m_{k-1},m_k)=1$ for $k\ge2$.
+    In particular, if $m_1,\ldots,m_k$ are pairwise coprime and $k\ge2$,
+    then $m_k$ is coprime to $m_1\cdots m_{k-1}$.
 \end{enumerate}
 \end{cor}
 \begin{proof}
@@ -810,6 +906,14 @@ not cancellation modulo the original modulus.
 \end{enumerate}
 \end{eg}
 
+\begin{eg}[A calendar with no leap days]
+Assume every year has $365$ days and every week has $7$ days.
+If New Year's Day is weekday $0$ in year $0$, then in year $y$
+its weekday is $365y\equiv y\pmod7$. A prescribed weekday
+$k$ is attained in exactly one residue class of years,
+$y\equiv k\pmod7$.
+\end{eg}
+
 \subsection{Solving simultaneous congruences}
 
 So far we have solved individual congruences. To solve simultaneous
@@ -1010,6 +1114,7 @@ if and only if it is coprime to $m$.
 \begin{eg}[Computing the totient]
 Let $p,q$ be distinct primes.
 \begin{enumerate}
+    \item $\varphi(9)=6$, counting $1,2,4,5,7,8$.
     \item $\varphi(p)=p-1$, since every integer from $1$ to $p-1$
     is coprime to $p$.
     \item $\varphi(p^2)=p^2-p$, since the only integers not coprime
@@ -1021,6 +1126,14 @@ Let $p,q$ be distinct primes.
     since $\operatorname{lcm}(p,q)=pq$. Inclusion--exclusion gives
     $p+q-1$ non-coprime integers.
 \end{enumerate}
+\end{eg}
+
+\begin{eg}[Powers modulo two small primes]
+Successive positive powers of $2$ have residues $2,4,1$
+modulo $7$ and $2,4,8,5,10,9,7,3,6,1$ modulo $11$.
+The next multiplication by $2$ begins the list again.
+Since the lists contain no earlier $1$, the periods are
+$3$ and $10$, respectively.
 \end{eg}
 
 \begin{thm}[Fermat's Little Theorem]
@@ -1137,6 +1250,9 @@ of degree $k$ over $\mathbb Z_p$ has at most $k$ roots, since
 $\mathbb Z_p$ is a field.
 \end{remark}
 
+For instance, $4!=24\equiv-1\pmod5$ and
+$6!=720\equiv-1\pmod7$.
+
 \begin{thm}[Wilson's Theorem]
 Let $p$ be prime. Then
 \[
@@ -1225,7 +1341,7 @@ $p\equiv1\pmod4$, it provides an explicit solution
     x=\left(\frac{p-1}{2}\right)!
 \]
 to $x^2\equiv-1\pmod p$. For example, when $p=29$, we may
-take $x=14!$.
+take $x=14!\equiv12\pmod{29}$, and $12^2=144\equiv-1\pmod{29}$.
 \end{remark}
 
 \subsection{Public key cryptography}
