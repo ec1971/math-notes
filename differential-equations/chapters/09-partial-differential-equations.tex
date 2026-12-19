@@ -1,0 +1,151 @@
+% !TeX root = ../main.tex
+% Primary: Daniel Naylor, Differential Equations (printed pp. 102--106).
+% Secondary check: Zixuan Zhang, Differential Equations, wave equations.
+\section{Partial Differential Equations}
+\label{sec:de-wave-equations}
+
+A partial differential equation has several independent variables.
+Here $\psi(x,t)$ depends on position $x$ and time $t$. The method of
+characteristics reduces a first-order equation for $\psi$ to an ordinary
+differential equation along suitable paths in the $(x,t)$ plane.
+
+\subsection{The first-order wave equation}
+
+\begin{prop}[Unforced transport]
+Take $c>0$. A classical solution of
+\[
+  \psi_t-c\psi_x=0
+\]
+on the whole spatial line is of the form
+\[
+  \boxed{\psi(x,t)=f(x+ct)}
+\]
+for a differentiable function $f$. If $\psi(x,0)=f_0(x)$ is prescribed,
+then $f=f_0$.
+\end{prop}
+\begin{proof}
+Along a differentiable path $x=x(t)$ the chain rule gives
+\[
+ \frac{d}{dt}\psi(x(t),t)
+   =\psi_t+x'(t)\psi_x=(c+x'(t))\psi_x.
+\]
+Choose $x'(t)=-c$, so $x(t)=x_0-ct$ and
+$d\psi(x(t),t)/dt=0$. These straight lines are the
+\emph{characteristics}; $x_0$ labels the line and is its position at
+$t=0$. The characteristic through $(x,t)$ has $x_0=x+ct$, so its
+constant value is $f(x_0)$. Conversely, the chain rule shows that
+every $\psi(x,t)=f(x+ct)$ solves the PDE.
+\end{proof}
+
+The argument $x+ct$ corresponds to motion to the left: a feature
+with label $x_0$ is at $x=x_0-ct$, not $x=x_0+ct$.
+\begin{center}
+\begin{tikzpicture}[scale=.78,>=stealth]
+  \draw[->] (-1.7,0) -- (3.95,0) node[right] {$x$};
+  \draw[->] (0,-.1) -- (0,2.8) node[above] {$t$};
+  \draw[gray] (1,0) -- (-.65,2.2);
+  \draw[thick,->] (2.3,0) -- (.65,2.2);
+  \draw[gray] (3.6,0) -- (1.95,2.2);
+  \fill (2.3,0) circle (1.5pt) node[below] {$x_0$};
+  \node[anchor=west] at (2.32,1.45) {$x=x_0-ct$};
+\end{tikzpicture}
+\end{center}
+
+\begin{eg}[An initial profile transported to the left]
+For $\psi_t-c\psi_x=0$ with $\psi(x,0)=x^2-3$, the profile is
+$f(x)=x^2-3$ and therefore
+\[
+  \psi(x,t)=(x+ct)^2-3.
+\]
+\end{eg}
+
+\begin{eg}[Forced transport]
+Solve
+\[
+  \psi_t+5\psi_x=e^{-t},\qquad \psi(x,0)=e^{-x^2}.
+\]
+Now choose $x'(t)=5$, so $x(t)=x_0+5t$ and
+$x_0=x-5t$. Along this line the chain rule gives
+$d\psi(x(t),t)/dt=e^{-t}$. Integration from $0$ to $t$ yields
+\[
+  \psi(x_0+5t,t)
+  =\psi(x_0,0)+\int_0^t e^{-s}\,ds
+  =e^{-x_0^2}+1-e^{-t}.
+\]
+Consequently
+\[
+  \boxed{\psi(x,t)=e^{-(x-5t)^2}+1-e^{-t}.}
+\]
+The initial profile moves to the right with speed $5$, while the
+forcing adds the same amount $1-e^{-t}$ on each characteristic.
+Equivalently one could integrate without the lower endpoint and
+write $f(x-5t)-e^{-t}$; then the initial condition fixes
+$f(x)=1+e^{-x^2}$.
+\end{eg}
+
+\subsection{The second-order wave equation}
+
+The first-order equation selects a single direction of travel. In
+\[
+  \psi_{tt}-c^2\psi_{xx}=0,\qquad c>0,
+\]
+both directions occur. For $\psi\in C^2$ the mixed derivatives commute,
+and the operator factors as
+\[
+  (\partial_t-c\partial_x)(\partial_t+c\partial_x)
+   =\partial_t^2-c^2\partial_x^2.
+\]
+The two first-order operators commute. The first annihilates
+$f(x+ct)$ and the second annihilates $g(x-ct)$; thus a sum of such
+travelling profiles is a solution. To establish that this accounts
+for all solutions, change coordinates to their characteristic labels.
+
+\begin{prop}[General solution on the line]
+On $\mathbb R$ in space and time, the general $C^2$ solution of the
+second-order wave equation is
+\[
+  \boxed{\psi(x,t)=f(x+ct)+g(x-ct),}
+\]
+where $f,g$ are arbitrary $C^2$ functions. The same form holds
+locally on open domains.
+\end{prop}
+\begin{proof}
+Set $\zeta=x+ct$ and $\eta=x-ct$. Since $c\ne0$, this change is
+invertible, with $x=(\zeta+\eta)/2$ and $t=(\zeta-\eta)/(2c)$.
+The chain rule gives
+\[
+ \partial_x=\partial_\zeta+\partial_\eta,\qquad
+ \partial_t=c\partial_\zeta-c\partial_\eta.
+\]
+Thus $\partial_t-c\partial_x=-2c\partial_\eta$ and
+$\partial_t+c\partial_x=2c\partial_\zeta$. In these coordinates the
+equation reads $-4c^2\psi_{\eta\zeta}=0$. On each product of coordinate
+intervals, $\partial_\zeta\psi$ depends only on $\zeta$. Integrating
+with respect to $\zeta$ gives $f(\zeta)$ plus an arbitrary function
+$g(\eta)$. On the whole plane the transformed domain is the whole
+$(\zeta,\eta)$ plane, so this representation is global.
+\end{proof}
+
+\begin{eg}[An initial profile at rest]
+Take the initial data
+\[
+  \psi(x,0)=\frac{1}{1+x^2},\qquad \psi_t(x,0)=0.
+\]
+At $t=0$ the left- and right-moving profiles must satisfy
+\[
+ f(x)+g(x)=\frac1{1+x^2},\qquad
+ c f'(x)-c g'(x)=0 .
+\]
+The second equation gives $f-g=A$ for a constant $A$. Hence
+$f(x)=1/[2(1+x^2)]+A/2$ and $g(x)=1/[2(1+x^2)]-A/2$. Their constants
+cancel from the resulting solution:
+\[
+  \boxed{\psi(x,t)=\frac12\left[
+    \frac1{1+(x+ct)^2}+\frac1{1+(x-ct)^2}
+    \right].}
+\]
+The zero initial velocity is the condition that makes the two
+travelling profiles equal, up to the cancelling constants.
+Each carries half the initial profile, one to the left and one
+to the right.
+\end{eg}
