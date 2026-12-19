@@ -1,0 +1,273 @@
+% !TeX root = ../main.tex
+% Primary reference: Daniel Naylor, Probability, printed pp. 73--86 (before historical models).
+\section{Limit Theorems and Sampling}\label{pia:limits-and-sampling}
+
+\subsection{Convergence in distribution}\label{pia:convergence-in-distribution}
+\begin{defi}
+Write \(X_n\xrightarrow{d}X\) if \(F_{X_n}(x)\to F_X(x)\) at every
+continuity point of \(F_X\).
+\end{defi}
+\begin{eg}
+If \(X_n\) is uniform on \(\{1/n,2/n,\ldots,1\}\), its CDF on
+\([0,1]\) is \(\lfloor nx\rfloor/n\), converging to \(x\).
+Thus \(X_n\xrightarrow{d}\mathrm{Unif}[0,1]\), although none of the
+\(X_n\) has a density.
+If \(X_n\) equals \(0\) or \(1+1/n\), each with probability \(1/2\),
+then \(X_n\xrightarrow{d}\operatorname{Bernoulli}(1/2)\).
+For \(0<x<1\) the CDF is \(1/2\), and for \(x>1\) it is eventually
+\(1\). At \(x=1\), however, every \(F_{X_n}(1)=1/2\) whereas
+\(F_X(1)=1\); this does not violate the definition.
+\end{eg}
+For \(X=c\) constant, convergence in distribution is equivalent to
+\(\mathbb P(|X_n-c|>\varepsilon)\to0\) for every \(\varepsilon>0\).
+In the forward direction bound the two tails using the CDF at
+\(c-\varepsilon,c+\varepsilon\). In the reverse direction, for
+\(x<c\) or \(x>c\), bound the relevant CDF tail by
+\(\mathbb P(|X_n-c|>|x-c|/2)\).
+If \(F_X\) is continuous and \(X_n\xrightarrow{d}X\), then
+\(\mathbb P(a\le X_n\le b)\to\mathbb P(a\le X\le b)\).
+For finite endpoints use
+\(F_{X_n}(b)-F_{X_n}(a-)\), bounding \(F_{X_n}(a-)\) between
+\(F_{X_n}(a-\delta)\) and \(F_{X_n}(a)\) before letting
+\(\delta\downarrow0\). Infinite endpoints need only one CDF bound.
+
+\subsection{Laws of large numbers and the central limit theorem}
+Let \(X_1,X_2,\ldots\) be independent and identically distributed,
+with mean \(\mu\), and put \(S_n=\sum_{j=1}^n X_j\).
+
+\begin{thm}[Weak law of large numbers]
+If \(\mathbb E|X_1|<\infty\), then for every \(\varepsilon>0\),
+\(\mathbb P(|S_n/n-\mu|>\varepsilon)\to0\).
+\end{thm}
+\begin{proof}[Proof in the finite-variance case]
+Independence gives \(\operatorname{Var}(S_n)=n\sigma^2\), where
+\(\sigma^2=\operatorname{Var}(X_1)\). Chebyshev's inequality gives
+\[
+ \mathbb P(|S_n/n-\mu|>\varepsilon)
+ \le \frac{\operatorname{Var}(S_n)}{n^2\varepsilon^2}
+ =\frac{\sigma^2}{n\varepsilon^2}\longrightarrow0,
+\]
+with \(\varepsilon\) fixed. The argument does not cover infinite variance.
+\end{proof}
+
+\begin{thm}[Central limit theorem]
+If \(0<\sigma^2=\operatorname{Var}(X_1)<\infty\), then
+\[
+ \frac{S_n-n\mu}{\sigma\sqrt n}\xrightarrow{d}N(0,1).
+\]
+\end{thm}
+The weak law controls \(S_n/n\); the central limit theorem identifies
+the scale \(\sqrt n\) and the shape of the fluctuations of \(S_n\).
+For \(Z\sim N(0,1)\), the resulting approximation is
+\[
+ \mathbb P(a\le S_n\le b)\approx
+ \mathbb P\left(\frac{a-n\mu}{\sigma\sqrt n}\le Z\le
+                \frac{b-n\mu}{\sigma\sqrt n}\right).
+\]
+In particular, endpoints \(a=n\mu+\sigma\sqrt n\,z_a\) and
+\(b=n\mu+\sigma\sqrt n\,z_b\) with fixed \(z_a,z_b\) give a limit
+equal to \(\mathbb P(z_a\le Z\le z_b)\).
+
+\subsection{Moment generating functions and limits}
+\begin{thm}[Continuity theorem for MGFs]
+Suppose the MGFs of \(X_n\) and \(X\) are finite on a common open
+interval about zero and \(m_{X_n}(\theta)\to m_X(\theta)\) there.
+Then \(X_n\xrightarrow{d}X\).
+\end{thm}
+The proof is deferred in the source. For an MGF finite near zero,
+expansion gives
+\[
+ m_X(t)=1+t\mathbb E[X]+\tfrac12t^2\mathbb E[X^2]+o(t^2).
+\]
+For the weak law under this additional assumption,
+\[
+ m_{S_n/n}(\theta)
+ =\bigl[m_{X_1}(\theta/n)\bigr]^n
+ =\bigl[1+\mu\theta/n+o(1/n)\bigr]^n\longrightarrow e^{\mu\theta}.
+\]
+This is the MGF of the constant \(\mu\), so convergence in probability
+follows from the preceding equivalence.
+
+\begin{thm}[Strong law of large numbers]
+Under the same iid and finite absolute mean assumptions as for the
+weak law, \(\mathbb P(S_n/n\to\mu)=1\).
+\end{thm}
+This is almost sure convergence, a statement about the entire
+sequence on one probability space. Naylor states it without proof.
+
+For the MGF proof of the central limit theorem when the MGF exists
+near zero, first replace \(X_i\) by \((X_i-\mu)/\sigma\). In this
+normalisation the mean is \(0\) and the second moment is \(1\), so
+for fixed \(\theta\),
+\[
+ m_{S_n/\sqrt n}(\theta)
+ =\bigl[m_{X_1}(\theta/\sqrt n)\bigr]^n
+ =\bigl[1+\theta^2/(2n)+o(1/n)\bigr]^n
+ \longrightarrow e^{\theta^2/2}.
+\]
+The limit is the standard normal MGF. This proof needs existence
+of the MGF near zero, unlike the stated finite-variance theorem.
+
+\subsection{Convexity and Jensen's inequality}
+For \(f(x)=x^2\), nonnegative variance says
+\(\mathbb E[f(X)]\ge f(\mathbb E[X])\). Convexity gives the general
+condition behind this inequality.
+\begin{defi}
+A real function on an interval is convex if
+\[
+ f(tx+(1-t)y)\le tf(x)+(1-t)f(y)\qquad (0\le t\le1).
+\]
+It is strictly convex if this is strict for \(x\ne y\) and \(0<t<1\).
+It is concave if \(-f\) is convex. Equivalently, a function is convex
+if its epigraph is convex.
+\end{defi}
+At an interior point \(y\), there is a supporting line
+\(\ell(x)=f(y)+m(x-y)\le f(x)\).
+For \(x<y<z\), write \(y\) as a convex combination of \(x,z\)
+and rearrange to obtain
+\[
+ \frac{f(y)-f(x)}{y-x}\le
+ \frac{f(z)-f(y)}{z-y}.
+\]
+Any \(m\) between the supremum of the left slopes and the infimum
+of the right slopes works. For twice differentiable \(f\),
+convexity is equivalent to \(f''\ge0\). Thus \(x\mapsto1/x\) is
+convex on \((0,\infty)\) and concave on \((-\infty,0)\).
+
+\begin{thm}[Jensen's inequality]
+Let \(X\) be integrable and \(f\) convex on an interval containing
+its values, with \(\mathbb E[f(X)]\) defined. Then
+\(\mathbb E[f(X)]\ge f(\mathbb E[X])\).
+Reverse the inequality for concave \(f\). For strictly convex \(f\),
+equality requires that \(X\) be almost surely constant.
+\end{thm}
+\begin{proof}
+Take \(y=\mathbb E[X]\) and a supporting line at \(y\). Since
+\(f\ge\ell\), \(\mathbb E[f(X)]\ge\mathbb E[\ell(X)]
+=\ell(\mathbb E[X])=f(\mathbb E[X])\).
+If the mean is an endpoint, \(X\) is already almost surely that point.
+For strict convexity, equality of \(f\) with its supporting line at
+a second point would force equality along the joining segment.
+Thus expectation can be equal only when \(X=y\) almost surely.
+\end{proof}
+\begin{eg}[Arithmetic and geometric means]
+For positive \(x_1,\ldots,x_n\), choose an index uniformly and
+let \(X\) be the corresponding value. Apply Jensen to
+\(f(x)=-\log x\), whose second derivative is \(1/x^2>0\):
+\[
+ -\frac1n\sum_i\log x_i\ge
+ -\log\!\left(\frac1n\sum_i x_i\right),\qquad
+ \left(\prod_i x_i\right)^{1/n}\le \frac1n\sum_i x_i .
+\]
+Equality holds when all the values coincide. For \(n=2\) the
+inequality also follows from \((x_1-x_2)^2\ge0\).
+\end{eg}
+
+\subsection{Sampling by inversion and rejection}\label{pia:sampling}
+If \(U\sim\mathrm{Unif}[0,1]\) and \(F\) is the target CDF, use
+\(Y=F^{-1}(U)\). Here the inverse is the quantile
+\(F^{-1}(u)=\inf\{x:F(x)\ge u\}\) for \(0<u<1\), so flat portions
+of \(F\) cause no ambiguity. Right continuity gives
+\[
+ \mathbb P(Y\le x)=\mathbb P(U\le F(x))=F(x).
+\]
+Thus \(Y\) has the target distribution.
+
+For rejection sampling, take iid \(U_n\) uniform on the unit cube
+in \(\mathbb R^d\), each generated with independent uniform
+coordinates. Let \(A\) be a measurable subset of the cube with
+volume \(a>0\), and \(N=\min\{n:U_n\in A\}\). Then
+\(\mathbb P(N>n)=(1-a)^n\to0\). For measurable \(B\subseteq A\),
+\[
+ \mathbb P(U_N\in B)
+ =\sum_{n\ge1}(1-a)^{n-1}\operatorname{vol}(B)
+ =\frac{\operatorname{vol}(B)}{a}.
+\]
+The accepted point is therefore uniform on \(A\).
+
+For a bounded density \(f\) on \([0,1]\), choose a uniform point
+\((U^{(1)},U^{(2)})\) in
+\(A=\{(x,y):0\le x\le1,\ 0\le y\le f(x)\}\), by rejecting outside
+\(A\) from any bounding box. The area of \(A\) is \(1\), and for
+\(0\le u\le1\),
+\(\mathbb P(U^{(1)}\le u)=\int_0^u f(x)\,dx\).
+Thus its horizontal coordinate has density \(f\).
+For a bounded density on \([-K,K]^d\), use the analogous subgraph
+in \(\mathbb R^{d+1}\) and retain the first \(d\) coordinates.
+
+\subsection{Multivariate normal random variables}\label{pia:gaussian-vectors}
+Independent normal variables have normal linear combinations:
+rescale them and multiply their MGFs. Normal marginals alone
+are not sufficient. This motivates the definition.
+
+\begin{defi}
+A random vector \(\mathbf X=(X_1,\ldots,X_d)^\top\) is Gaussian
+if \(\mathbf u^\top\mathbf X\) is Gaussian for every
+\(\mathbf u\in\mathbb R^d\), allowing variance zero.
+Its mean is \(\boldsymbol\mu=\mathbb E[\mathbf X]\), and its
+covariance matrix is \(V=(\operatorname{Cov}(X_i,X_j))_{ij}\).
+\end{defi}
+In particular,
+\(\operatorname{Var}(bX+cY)
+=b^2\operatorname{Var}(X)+c^2\operatorname{Var}(Y)
++2bc\operatorname{Cov}(X,Y)\).
+In vector notation \(V\) is symmetric and
+\[
+ \mathbf u^\top\mathbf X\sim
+ N(\mathbf u^\top\boldsymbol\mu,\mathbf u^\top V\mathbf u),
+ \qquad
+ m_{\mathbf X}(\mathbf u)
+ =\exp\!\left(\mathbf u^\top\boldsymbol\mu+
+                    \tfrac12\mathbf u^\top V\mathbf u\right).
+\]
+As the joint MGF on a neighbourhood of zero determines the law,
+\(\boldsymbol\mu,V\) determine the Gaussian law. For positive definite
+\(V\), its density is
+\[
+ f_{\mathbf X}(\mathbf x)
+ =\frac{\exp[-\tfrac12(\mathbf x-\boldsymbol\mu)^\top
+                         V^{-1}(\mathbf x-\boldsymbol\mu)]}
+ {(2\pi)^{d/2}\sqrt{\det V}}.
+\]
+If \(V\) is singular, a zero-variance linear combination is
+constant almost surely; there is no density with respect to
+\(d\)-dimensional volume.
+% Naylor p.85: the density uses V^{-1}; the mixed MGF exponent is
+% u_1 u_2 Cov(X_1,X_2), not twice this.
+
+\begin{prop}
+For a jointly Gaussian pair, zero covariance is equivalent to independence.
+\end{prop}
+\begin{proof}
+Independence implies zero covariance. Conversely, the joint MGF is
+the product of the two marginal MGFs times
+\(\exp(u_1u_2\operatorname{Cov}(X_1,X_2))\).
+At zero covariance it factors, hence by uniqueness agrees with
+the law of a pair of independent variables with these marginals.
+The converse is not true for general pairs.
+\end{proof}
+
+Covariance changes with units: for example,
+\(\operatorname{Cov}(100X,Y)=100\operatorname{Cov}(X,Y)\).
+For positive finite variances the \emph{correlation} is
+\[
+ \operatorname{Corr}(X,Y)=
+ \frac{\operatorname{Cov}(X,Y)}
+ {\sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)}}\in[-1,1],
+\]
+by Cauchy--Schwarz on the centred variables.
+
+\begin{prop}[Independent residual of a Gaussian pair]
+If \((X,Y)\) is jointly Gaussian and \(\operatorname{Var}(X)>0\), write
+\[
+ a=\frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)},\qquad
+ Y=aX+Z.
+\]
+Then \(Z\) is Gaussian and independent of \(X\).
+\end{prop}
+\begin{proof}
+Take \(Z=Y-aX\). Every linear combination \(uX+vZ\) equals
+\((u-av)X+vY\), so \((X,Z)\) is jointly Gaussian. The choice
+of \(a\) ensures \(\operatorname{Cov}(X,Z)=
+\operatorname{Cov}(X,Y)-a\operatorname{Var}(X)=0\).
+\end{proof}

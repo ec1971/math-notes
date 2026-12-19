@@ -1,0 +1,349 @@
+% !TeX root = ../main.tex
+% Primary: Daniel Naylor, Probability, printed pp. 56--73 (before convergence).
+\section{Continuous Random Variables}
+\label{pia:continuous-random-variables}
+
+\subsection{Distribution functions and densities}
+
+\begin{defi}
+A real random variable on $(\Omega,\mathcal F,\mathbb P)$ is a
+function $X:\Omega\to\mathbb R$ for which $\{X\le x\}\in\mathcal F$
+for every $x$. Its \emph{cumulative distribution function} is
+$F_X(x)=\mathbb P(X\le x)$.
+\end{defi}
+This event condition agrees with the discrete definition for a
+countable range. A die has a step-function CDF; a spinner with a
+uniform angle has a CDF rising linearly over one turn.
+
+\begin{prop}[Properties of a CDF]
+The function $F_X$ is nondecreasing and right-continuous. It tends
+to $0$ at $-\infty$ and to $1$ at $+\infty$, and
+\[
+ \begin{aligned}
+ \mathbb P(X>x)&=1-F_X(x),&
+ \mathbb P(a<X\le b)&=F_X(b)-F_X(a),\\
+ F_X(x-)&=\mathbb P(X<x),&
+ \mathbb P(X=x)&=F_X(x)-F_X(x-).
+ \end{aligned}
+\]
+\end{prop}
+\begin{proof}
+Inclusions of the events $\{X\le x\}$ give monotonicity, and
+differences of nested events give the finite-interval identity.
+The events $\{X\le x+1/n\}$ decrease to $\{X\le x\}$,
+whereas $\{X\le x-1/n\}$ increase to $\{X<x\}$. Continuity of
+probability gives the one-sided limits, and monotonicity extends
+the sequential calculations to arbitrary approaches. Applying
+the same continuity to $\{X\le n\}\uparrow\Omega$ and
+$\{X\le -n\}\downarrow\varnothing$ gives the limits at infinity.
+\end{proof}
+
+The CDF has no jumps exactly when $\mathbb P(X=x)=0$ for every
+$x$. In this course the continuous distributions considered are
+given by a density; continuity of the CDF alone does not imply
+existence of a density. A \emph{probability density} $f_X$ is
+nonnegative, has integral one, and satisfies
+\[
+  F_X(x)=\int_{-\infty}^x f_X(u)\,du,\qquad
+  \mathbb P(X\in B)=\int_B f_X(u)\,du
+\]
+for measurable $B$. In particular, endpoint inclusion makes no
+difference in interval probabilities. If $f_X$ is continuous at
+$x$, then $\mathbb P(x<X\le x+h)=h f_X(x)+o(h)$ for $h\downarrow0$.
+The density value $f_X(x)$ is not itself a probability.
+
+\begin{eg}
+For $U\sim\operatorname{Unif}[a,b]$, $a<b$, the density equals
+$1/(b-a)$ on $[a,b]$ and zero outside. The CDF is $0$ below $a$,
+$(x-a)/(b-a)$ on $[a,b]$, and $1$ above $b$.
+\end{eg}
+
+\begin{eg}[Exponential waiting time]
+For $\lambda>0$, $X\sim\operatorname{Exp}(\lambda)$ has density
+$\lambda e^{-\lambda x}$ for $x>0$, zero otherwise. Integration
+gives total mass one, and for $x\ge0$,
+\[
+ F_X(x)=1-e^{-\lambda x},\qquad
+ \mathbb P(X\ge x)=e^{-\lambda x}.
+\]
+This is the continuous waiting-time analogue of the geometric
+distribution. In particular for $s,t\ge0$,
+\[
+ \mathbb P(X\ge s+t\mid X\ge s)
+   =\frac{e^{-\lambda(s+t)}}{e^{-\lambda s}}
+   =\mathbb P(X\ge t).
+\]
+Thus the additional waiting time has the original waiting-time law.
+\end{eg}
+
+\subsection{Expectation and variance}
+
+For $X$ with density $f_X$, expectation is
+$\mathbb E[X]=\int_{\mathbb R}x f_X(x)\,dx$. More generally
+$\mathbb E[g(X)]=\int_{\mathbb R}g(x)f_X(x)\,dx$ whenever the
+positive and negative parts are not both infinite. The usual
+linearity holds for integrable variables, without independence.
+For $X\ge0$ the useful tail identity is
+\[
+ \mathbb E[X]=\int_0^\infty\mathbb P(X\ge u)\,du .
+\]
+For a density, write $x=\int_0^x du$ and exchange the nonnegative
+integrals:
+\[
+ \int_0^\infty x f_X(x)\,dx
+   =\int_0^\infty\int_u^\infty f_X(x)\,dx\,du.
+\]
+For finite second moments,
+$\operatorname{Var}(X)=\mathbb E[X^2]-\mathbb E[X]^2$ and
+$\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$.
+
+\begin{eg}
+For $U\sim\operatorname{Unif}[a,b]$, integrating $x$ and $x^2$
+against the constant density yields
+\[
+ \mathbb E[U]=(a+b)/2,\qquad
+ \mathbb E[U^2]=(a^2+ab+b^2)/3,\qquad
+ \operatorname{Var}(U)=(b-a)^2/12 .
+\]
+Equivalently, $U$ has the law of $a+(b-a)V$ with
+$V\sim\operatorname{Unif}[0,1]$ and the moments follow by scaling.
+\end{eg}
+
+\begin{eg}
+For $X\sim\operatorname{Exp}(\lambda)$, integration by parts
+gives $\mathbb E[X]=\int_0^\infty e^{-\lambda x}dx=1/\lambda$
+and $\mathbb E[X^2]=2\int_0^\infty xe^{-\lambda x}dx=2/\lambda^2$;
+in each integration the exponential makes the boundary term at
+infinity vanish. Thus $\operatorname{Var}(X)=1/\lambda^2$.
+\end{eg}
+
+\subsection{Transformations and the normal distribution}
+
+\begin{thm}[Monotone change of variable]
+Let $X$ have density $f$ supported in an interval $I$. Suppose
+$g:I\to J$ is a strictly monotone differentiable bijection
+with differentiable inverse $h$. Then $Y=g(X)$ has density
+\[
+  f_Y(y)=f(h(y))|h'(y)|,\qquad y\in J,
+\]
+and zero outside $J$.
+\end{thm}
+\begin{proof}
+For increasing $g$, $F_Y(y)=F_X(h(y))$; the chain rule, or
+integration by substitution in the CDF, gives $f(h(y))h'(y)$.
+For decreasing $g$ the inequality reverses and the tail is
+$1-F_X(h(y))$, since the law has no atoms. This supplies the
+opposite sign. Thus the absolute value is necessary.
+\end{proof}
+With the same substitution, $\int_J y f_Y(y)\,dy=
+\int_I g(x)f(x)\,dx$, whenever expectation is defined.
+In particular if $X\sim\operatorname{Exp}(\lambda)$ and $c>0$,
+then $cX\sim\operatorname{Exp}(\lambda/c)$: its CDF on
+$y\ge0$ is $1-e^{-\lambda y/c}$ and its density is
+$(\lambda/c)e^{-\lambda y/c}$.
+
+\begin{defi}
+The normal law $\mathrm N(\mu,\sigma^2)$, $\mu\in\mathbb R$ and
+$\sigma>0$, has density
+\[
+ f(x)=\frac1{\sigma\sqrt{2\pi}}
+          \exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right).
+\]
+For $\mu=0,\sigma=1$ the law is standard normal; write $\varphi$
+for its density and $\Phi$ for its CDF.
+\end{defi}
+
+To normalise $\varphi$, set $I=\int_{\mathbb R}e^{-x^2/2}dx$.
+Squaring and using polar coordinates gives
+\[
+ I^2=\int_{\mathbb R^2}e^{-(x^2+y^2)/2}\,dx\,dy
+     =2\pi\int_0^\infty r e^{-r^2/2}\,dr=2\pi.
+\]
+If $Z$ is standard normal then symmetry gives $\mathbb E[Z]=0$.
+Since $(e^{-x^2/2})'=-xe^{-x^2/2}$, integration by parts yields
+\[
+ \mathbb E[Z^2]
+  =\frac{1}{\sqrt{2\pi}}\left(
+       [-xe^{-x^2/2}]_{-\infty}^{\infty}
+       +\int_{\mathbb R}e^{-x^2/2}dx\right)=1.
+\]
+The monotone change-of-variable formula gives $\mu+\sigma Z$ the
+density of $X\sim\mathrm N(\mu,\sigma^2)$, so $X$ has mean $\mu$
+and variance $\sigma^2$. Standardisation gives
+\[
+ F_X(x)=\Phi((x-\mu)/\sigma),\qquad
+ \mathbb P(a\le X\le b)
+   =\Phi((b-\mu)/\sigma)-\Phi((a-\mu)/\sigma).
+\]
+Thus the probability of lying within $k$ standard deviations
+of $\mu$ is $\Phi(k)-\Phi(-k)$. The normal law has support
+$\mathbb R$, although its rapid tail decay may make the mass
+below zero negligible when $\mu/\sigma$ is large.
+
+A \emph{median} $m$ of an atomless law satisfies
+$F_X(m)=1/2$, equivalently $\mathbb P(X\le m)=\mathbb P(X\ge m)=1/2$.
+It need not be unique. For a law symmetric about its finite
+mean, including the normal, the mean is a median.
+
+\subsection{Joint densities and sums}
+
+For $\mathbf X=(X_1,\ldots,X_n)$, a joint density $f$ represents
+probability by integration over subsets of $\mathbb R^n$.
+The joint CDF is its integral over
+$\prod_i(-\infty,x_i]$. The marginal density of $X_i$ is
+obtained by integrating $f$ over all coordinates other than the
+$i$th. Independence means that the joint CDF factors into the
+marginal CDFs.
+
+\begin{prop}
+For variables with a joint density, independence holds if and
+only if the joint density is the product of the marginal
+densities, almost everywhere. More generally, factorisation
+$f(\mathbf x)=\prod_i g_i(x_i)$ with $g_i\ge0$ implies independence,
+with $f_{X_i}=g_i/\int_{\mathbb R}g_i$.
+\end{prop}
+\begin{proof}
+The product of marginal densities integrates over each
+lower orthant to the product of the marginal CDFs; if the
+variables are independent this is the joint CDF, so the densities
+agree almost everywhere. Conversely, for a factorised joint
+density, the nonnegative integrals of the $g_i$ are positive
+and finite, and their product is $1$ by integration of the
+joint density. Thus the normalised factors still multiply to $f$,
+and integration over lower orthants gives independence.
+\end{proof}
+
+For independent $X,Y$, the CDF of $Z=X+Y$ is obtained by integrating
+$f_X(x)f_Y(y)$ over $x+y\le z$. Substitute $w=x+y$ in the inner
+integral and reverse the order:
+\[
+ \begin{aligned}
+ F_Z(z)
+ &=\int_{\mathbb R}f_X(x)\int_{-\infty}^{z-x}f_Y(y)\,dy\,dx\\
+ &=\int_{-\infty}^z\left(\int_{\mathbb R}
+               f_X(x)f_Y(w-x)\,dx\right)dw.
+ \end{aligned}
+\]
+Hence the inner integral at $w=z$ is a density, the
+\emph{convolution} $f_X*f_Y$. Its discrete counterpart for
+nonnegative integer values is
+$\mathbb P(X+Y=k)=\sum_{j=0}^k\mathbb P(X=j)\mathbb P(Y=k-j)$.
+
+\begin{eg}
+For independent $\operatorname{Exp}(\lambda)$ variables, convolution
+at $z>0$ gives
+$\int_0^z\lambda^2e^{-\lambda x}e^{-\lambda(z-x)}dx
+=\lambda^2z e^{-\lambda z}$. This is the shape-$2$ gamma law.
+In Naylor's notation $J(n,\lambda)$, for $n=1,2,\ldots$ and
+$\lambda>0$, the density is
+\[
+ f(x)=\frac{\lambda^n}{(n-1)!}x^{n-1}e^{-\lambda x}
+ \quad (x>0),\qquad f(x)=0\quad(x\le0).
+\]
+Its normalisation follows by substituting $u=\lambda x$ and
+integrating by parts $n-1$ times. Shape $1$ is exponential.
+The sum of $n$ independent rate-$\lambda$ exponentials has this
+law, as will follow from its generating function. The same
+method below proves that independent normal variables add to
+a normal with means and variances added.
+\end{eg}
+
+\subsection{Changing several variables}
+
+\begin{thm}[Density under a smooth change of variables]
+Suppose $\mathbf X$ has density $f_{\mathbf X}$ on $D\subseteq
+\mathbb R^n$, and $\mathbf g$ is a continuously differentiable
+bijection from $D$ onto $E$ with continuously differentiable
+inverse and nonsingular derivative. Then $\mathbf U=\mathbf
+g(\mathbf X)$ has density
+\[
+ f_{\mathbf U}(\mathbf u)
+ =f_{\mathbf X}(\mathbf g^{-1}(\mathbf u))
+       |\det D\mathbf g^{-1}(\mathbf u)|,\qquad \mathbf u\in E,
+\]
+and zero elsewhere.
+\end{thm}
+\begin{proof}
+For a measurable subset $B\subseteq E$, substitute
+$\mathbf x=\mathbf g^{-1}(\mathbf u)$ in
+$\mathbb P(\mathbf U\in B)=\int_{\mathbf g^{-1}(B)}
+ f_{\mathbf X}(\mathbf x)\,d\mathbf x$.
+\end{proof}
+One may omit probability-zero singularities or boundaries when
+choosing coordinates. Where both derivatives are nonsingular,
+the inverse determinant is the reciprocal of the forward
+determinant, evaluated at the corresponding point.
+
+\begin{eg}[Radial symmetry]
+For independent standard normals $X,Y$, the joint density is
+$e^{-(x^2+y^2)/2}/(2\pi)$. In polar coordinates
+$(x,y)=(r\cos\theta,r\sin\theta)$, the absolute determinant for
+$(r,\theta)\mapsto(x,y)$ is $r$. Thus for $r>0$ and
+$0\le\theta<2\pi$,
+\[
+ f_{R,\Theta}(r,\theta)=\frac{1}{2\pi}\,r e^{-r^2/2}.
+\]
+Both factors integrate to one on their respective ranges; hence
+$R$ and $\Theta$ are independent, and $\Theta$ is uniform over a
+turn. The origin and the choice of angular cut have no probability
+mass.
+\end{eg}
+For comparison, if $X,Y\ge0$ and $Z=X+Y$, the change
+$(x,y)\mapsto(x,z)$ gives the support restriction $z\ge x\ge0$
+and density $f_{X,Y}(x,z-x)$ there. Even when that expression
+factors without the support restriction, the indicator of the
+wedge still matters; it does not generally factor.
+
+\subsection{Moment generating functions}
+\label{pia:moment-generating-functions}
+
+The \emph{moment generating function} is
+$m_X(\theta)=\mathbb E[e^{\theta X}]$ where finite; for a density
+it is $\int_{\mathbb R}e^{\theta x}f_X(x)\,dx$.
+In particular $m_X(0)=1$.
+If it exists on an open interval containing $0$, it uniquely
+determines the distribution (uniqueness theorem, stated without
+proof here), and
+\[
+                 m_X^{(n)}(0)=\mathbb E[X^n].
+\]
+Indeed differentiating $e^{\theta X}$ $n$ times gives
+$X^ne^{\theta X}$. On a sufficiently small neighbourhood of
+$0$ its absolute value is bounded by a constant times $e^{tX}+e^{-tX}$
+for $t>0$ inside the interval of finiteness, which justifies
+differentiating under the expectation. For independent
+$X_1,\ldots,X_n$, wherever the factors are finite,
+\[
+              m_{X_1+\cdots+X_n}(\theta)=\prod_i m_{X_i}(\theta),
+\]
+since the exponential of the sum is a product and expectation
+factors under independence.
+
+\begin{eg}
+For $X\sim J(n,\lambda)$, when $\theta<\lambda$ its MGF integrand
+is $(\lambda/(\lambda-\theta))^n$ times the density of
+$J(n,\lambda-\theta)$. Consequently
+\[
+ m_X(\theta)=\left(\frac{\lambda}{\lambda-\theta}\right)^n.
+\]
+For $\theta\ge\lambda$ the integral is infinite. At $n=1$
+this is the exponential MGF; multiplication and uniqueness
+now show that $n$ independent $\operatorname{Exp}(\lambda)$
+variables sum to $J(n,\lambda)$.
+\end{eg}
+
+\begin{eg}
+For $X\sim\mathrm N(\mu,\sigma^2)$, completing the square,
+\[
+ \theta x-\frac{(x-\mu)^2}{2\sigma^2}
+   =-\frac{(x-\mu-\sigma^2\theta)^2}{2\sigma^2}
+      +\mu\theta+\frac{\sigma^2\theta^2}{2},
+\]
+leaves a normal density of shifted mean times a constant. Thus
+$m_X(\theta)=\exp(\mu\theta+\sigma^2\theta^2/2)$ for every
+$\theta\in\mathbb R$. Multiplication and uniqueness give
+\[
+ X_1+X_2\sim\mathrm N(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)
+\]
+for independent $X_i\sim\mathrm N(\mu_i,\sigma_i^2)$.
+\end{eg}

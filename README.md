@@ -13,6 +13,7 @@ not a record of completed study.
 - [Measure theory](measure-theory/main.tex) — following Terence Tao
 - [IMPA measure theory lectures](impa-measure-theory/main.tex) — Claudio Landim's recordings with Hubert Lacoin's commentary
 - [Probability](probability/main.tex)
+- [Part IA Probability](probability-ia/main.tex) — Cambridge Part IA, following Daniel Naylor
 - [Markov chains](markov-chains/main.tex) — Cambridge Part IB
 - [Number theory](number-theory/main.tex)
 - [Calculus](calculus/main.tex) — calculus foundations and techniques, initially following Daniel Naylor

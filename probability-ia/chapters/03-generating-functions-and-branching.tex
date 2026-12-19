@@ -1,0 +1,153 @@
+% !TeX root = ../main.tex
+% Primary: Daniel Naylor, Probability, printed pp. 47--55.
+\section{Generating Functions and Branching Processes}
+\label{pia:generating-functions-and-branching}
+
+\subsection{Probability generating functions}
+
+\begin{defi}
+For a random variable $X$ taking values in $\{0,1,\ldots\}$, its
+\emph{probability generating function} (PGF) is
+\[
+ G_X(z)=\mathbb E[z^X]=\sum_{k\ge0}\mathbb P(X=k)z^k,\qquad |z|<1.
+\]
+\end{defi}
+The series converges absolutely also at $z=\pm1$. In particular
+$G_X(1)=1$, and on approaching $1$ from below the limit is also $1$.
+
+\begin{eg}
+For $X\sim\operatorname{Bern}(p)$, $G_X(z)=1-p+pz$. For
+$X\sim\operatorname{Poisson}(\lambda)$,
+\[
+ G_X(z)=e^{-\lambda}\sum_{k\ge0}\frac{(\lambda z)^k}{k!}
+       =e^{\lambda(z-1)}.
+\]
+\end{eg}
+
+\begin{prop}[Recovering probabilities and moments]
+Write $(k)_j=k(k-1)\cdots(k-j+1)$, with $(k)_0=1$. Then
+\[
+ \mathbb P(X=j)=\frac{G_X^{(j)}(0)}{j!},\qquad
+ G_X^{(j)}(1-)=\mathbb E[(X)_j].
+\]
+The latter equality permits the value $+\infty$. In particular
+$\mathbb E[X]=G'_X(1-)$ and $\mathbb E[X^2]=G''_X(1-)+G'_X(1-)$.
+If $\mathbb E[X^2]<\infty$,
+\[
+ \operatorname{Var}(X)
+   =G''_X(1-)+G'_X(1-)-\bigl(G'_X(1-)\bigr)^2.
+\]
+\end{prop}
+\begin{proof}
+Termwise differentiation inside the radius of convergence gives
+\[
+ G_X^{(j)}(z)=\sum_{k\ge j}(k)_j\mathbb P(X=k)z^{k-j}.
+\]
+At zero only the term $k=j$ remains. As $z\uparrow1$ the
+nonnegative terms increase to $(k)_j\mathbb P(X=k)$. Finally
+$X^2=(X)_2+X$ gives the second-moment and variance formulas.
+\end{proof}
+
+Thus the PGF determines the distribution. More generally, the
+falling factorials form a basis of $\mathbb R[X]$: each is monic
+of its own degree, so one can remove successively the highest
+degree of a polynomial. Its expectation can then be found from
+factorial moments whenever the required moments are finite.
+
+\subsection{Sums and random sums}
+
+For independent nonnegative integer-valued $X_1,\ldots,X_n$,
+independence gives
+\[
+ G_{X_1+\cdots+X_n}(z)
+  =\mathbb E\!\left[\prod_{i=1}^nz^{X_i}\right]
+  =\prod_{i=1}^n G_{X_i}(z).
+\]
+In particular, the sum of $n$ independent $\operatorname{Bern}(p)$
+variables has PGF $(1-p+pz)^n$, that of $\operatorname{Bin}(n,p)$.
+Two independent Poisson variables of means $\lambda,\mu$ have
+sum PGF $e^{\lambda(z-1)}e^{\mu(z-1)}=e^{(\lambda+\mu)(z-1)}$;
+the sum is therefore $\operatorname{Poisson}(\lambda+\mu)$.
+
+\begin{prop}[PGF of a random sum]
+Let $X_1,X_2,\ldots$ be independent and identically distributed as
+$X$, and let $N$ be nonnegative integer-valued and independent
+of the sequence. For $Y=\sum_{i=1}^NX_i$, with the empty sum zero,
+\[
+             \boxed{G_Y(z)=G_N(G_X(z)).}
+\]
+\end{prop}
+\begin{proof}
+Conditional on $N=n$, independence of $N$ and the sequence leaves
+the first $n$ laws unchanged. The conditional generating function
+is therefore $G_X(z)^n$, also for $n=0$. Averaging over $N$ gives
+$\sum_{n\ge0}\mathbb P(N=n)G_X(z)^n=G_N(G_X(z))$.
+\end{proof}
+
+\begin{eg}[Poisson thinning]
+For $N\sim\operatorname{Poisson}(\lambda)$, retain each item
+independently with probability $p$, also independently of the
+original count. The number retained is the random sum of
+$\operatorname{Bern}(p)$ indicators, so its PGF is
+$e^{\lambda[(1-p+pz)-1]}=e^{\lambda p(z-1)}$.
+It is Poisson with mean $\lambda p$.
+\end{eg}
+
+\subsection{Branching processes}
+
+In a Bienaym\'e--Galton--Watson process, each individual has an
+independent number of children with a common law $X$. Let $Z_n$
+count generation $n$, starting at $Z_0=1$. Then $Z_1\sim X$ and,
+given $Z_n=k$, $Z_{n+1}$ is a sum of $k$ independent copies of $X$.
+State $0$ is absorbing. For $\mu=\mathbb E[X]<\infty$, conditioning gives
+\[
+ \mathbb E[Z_{n+1}\mid Z_n]=\mu Z_n,
+ \qquad \mathbb E[Z_n]=\mu^n.
+\]
+The cases $\mu<1,\ \mu=1,\ \mu>1$ are called subcritical,
+critical and supercritical, respectively (the last includes
+infinite mean). If $G$ is the offspring PGF and $G_n$ is
+the PGF of $Z_n$, then $G_0(z)=z$ and the random-sum rule gives
+\[
+ G_{n+1}=G_n\circ G,\qquad G_n=G^{\circ n}.
+\]
+
+\begin{defi}
+The \emph{extinction probability} is
+$q=\mathbb P(\bigcup_{n\ge1}\{Z_n=0\})$.
+\end{defi}
+Equivalently, the total population is finite: every generation is
+finite, and infinitely many nonempty generations give infinitely
+many individuals. Since $0$ is absorbing, $q_n=G_n(0)$ increases
+to $q$. For $\mu<1$, Markov already gives $\mathbb P(Z_n\ge1)\le\mu^n\to0$.
+A growing mean by itself does not determine extinction.
+
+\begin{thm}[Extinction criterion]
+The extinction probability is the smallest solution of
+$G(z)=z$ in $[0,1]$. If $\mathbb P(X=1)\ne1$, then
+\[
+  q=1\quad\Longleftrightarrow\quad \mu\le1.
+\]
+\end{thm}
+\begin{proof}
+By the composition formula, $q_{n+1}=G(q_n)$; continuity on
+$[0,1]$ gives $q=G(q)$. Equivalently, conditional on $Z_1=k$,
+extinction requires extinction of all $k$ independent descendant
+trees, with probability $q^k$, so averaging also gives $G(q)=q$.
+For any fixed point $t\in[0,1]$, monotonicity yields
+$q_n=G^{\circ n}(0)\le G^{\circ n}(t)=t$. Taking the limit proves
+minimality.
+
+Put $H(z)=G(z)-z$. Then $H(0)\ge0$, $H(1)=0$ and
+$H'(1-)=\mu-1$. If $\mathbb P(X\ge2)>0$, then $H''>0$ on
+$(0,1)$, so $H$ is strictly convex. For $\mu\le1$, this makes
+$H$ strictly decreasing on $(0,1)$ and positive on $[0,1)$.
+For $\mu>1$, $H$ is negative just to the left of $1$; hence
+there is a root in $[0,1)$, using $H(0)\ge0$ and continuity.
+Strict convexity makes that root unique in $[0,1)$. If
+$\mathbb P(X\ge2)=0$ and $\mathbb P(X=1)\ne1$, then
+$H(z)=\mathbb P(X=0)(1-z)$ and the only root is $1$.
+\end{proof}
+
+If $X=1$ almost surely then $Z_n=1$, $G(z)=z$ and $q=0$ despite
+$\mu=1$. Whenever $\mathbb P(X=0)=0$, $0$ is the smallest fixed point.

@@ -1,0 +1,397 @@
+% !TeX root = ../main.tex
+% Primary reference: Daniel Naylor, Probability, printed pp. 2--22.
+\section{Probability Spaces and Events}
+
+\subsection{Outcomes, events and probability measures}
+
+On a fair die, the event of a multiple of three has probability
+$2/6$, and the event of a prime has probability $3/6$. These events
+overlap at $3$, so the probability of either is $(2+3-1)/6=2/3$,
+not $5/6$. The probability of not rolling a multiple of three is
+$1-2/6=2/3$. The distinction between individual outcomes and sets of
+outcomes is built into the formal definition.
+
+\begin{defi}[Probability space]
+A \emph{sample space} $\Omega$ is a set of outcomes. A
+\emph{$\sigma$-algebra} $\mathcal F$ on $\Omega$ is a collection of
+subsets, the events, containing $\Omega$ and closed under complements
+in $\Omega$ and countable unions. A probability measure is a map
+$\mathbb P:\mathcal F\to[0,1]$ with $\mathbb P(\Omega)=1$ and
+\[
+  \mathbb P\left(\bigcup_{j\ge1}A_j\right)
+      =\sum_{j\ge1}\mathbb P(A_j)
+  \quad\text{for pairwise disjoint }A_j\in\mathcal F.
+\]
+The triple $(\Omega,\mathcal F,\mathbb P)$ is a probability space.
+\end{defi}
+
+The complement axiom gives $\varnothing=\Omega^c\in\mathcal F$;
+De Morgan's laws give closure under countable intersections, and
+$A\setminus B=A\cap B^c$ is therefore an event. Probabilities are
+assigned to events, so $\mathbb P(2)$ for the die abbreviates
+$\mathbb P(\{2\})$. For finite or countable $\Omega$ one can take
+$\mathcal F=\mathcal P(\Omega)$; the probabilities of singletons then
+determine the whole measure by countable additivity.
+
+On an uncountable space these individual probabilities need not
+determine the measure. For a uniform choice on $[0,1]$, all measurable
+singletons must have the same mass $\alpha$. For each $n$, the
+$n+1$ distinct points $0,1,1/2,\ldots,1/n$ would have total mass
+$(n+1)\alpha$, so $\alpha=0$. This does not imply
+$\mathbb P([0,1/3])=0$: the interval is an \emph{uncountable} union
+of singletons. The uniform measure assigns probabilities through
+length, not a sum of masses over individual points. Likewise, if
+$\Omega$ is the set of continuous functions $f:[0,1]\to\mathbb R$
+with $f(0)=1$, asking for the probability of differentiability
+requires specifying a measure and a measurable event; the sample
+space alone does not answer it.
+
+\begin{prop}[Elementary probability identities]
+For events $A,B$,
+\[
+ \begin{gathered}
+ \mathbb P(\varnothing)=0,\qquad
+ \mathbb P(A^c)=1-\mathbb P(A),\qquad
+ A\subseteq B\ \Longrightarrow\ \mathbb P(A)\le\mathbb P(B),\\
+ \mathbb P(A\cup B)=\mathbb P(A)+\mathbb P(B)-\mathbb P(A\cap B).
+ \end{gathered}
+\]
+\end{prop}
+\begin{proof}
+Use countable additivity on $\Omega,\varnothing,\varnothing,\ldots$
+to obtain $\mathbb P(\varnothing)=0$ and hence finite additivity on
+disjoint events. Partition $\Omega$ into $A,A^c$ for the complement,
+$B$ into $A,B\setminus A$ for monotonicity, and $A\cup B$ into
+$A,B\setminus A$ for the last formula; subtract the overlap from
+$\mathbb P(B)$.
+\end{proof}
+
+\subsection{Uniform finite models and counting}
+
+For a finite nonempty sample space with all outcomes equally likely,
+$\mathbb P(A)=|A|/|\Omega|$. Choose the outcomes before counting, so
+that equiprobability is justified.
+
+\begin{eg}
+Choosing $k$ distinct marbles without replacement from $n$ labelled
+marbles gives an unordered $k$-element subset, so
+$|\Omega|=\binom nk$. For a well-shuffled deck, use $52!$ equally likely
+permutations. There are $52$ choices for the first card, $12$ then
+$11$ for the next cards if they share its suit, and $49!$ ways to finish.
+Thus the probability that the first three have the same suit is
+\[
+   \frac{52\cdot12\cdot11\cdot49!}{52!}
+      =\frac{12}{51}\frac{11}{50}=\frac{22}{425}.
+\]
+\end{eg}
+
+\begin{eg}[Coincident birthdays]
+Assume $n$ birthdays are independent and uniform among $365$ days.
+Count the complement of a coincidence. For $n\le365$ it has
+$365\cdot364\cdots(365-n+1)$ assignments among $365^n$, so
+\[
+  \mathbb P(\text{coincidence})
+  =1-\prod_{j=0}^{n-1}\left(1-\frac{j}{365}\right).
+\]
+This is approximately $0.476$ at $n=22$ and $0.507$ at $n=23$.
+For $n\ge366$ a coincidence is certain.
+\end{eg}
+
+A uniform measure on a countably infinite set, with all singleton
+events measurable, is impossible. Countable additivity of common
+singleton mass $\alpha$ gives total mass zero if $\alpha=0$ and an
+infinite sum if $\alpha>0$, neither equal to one. This applies to
+$\mathbb N$ and $\mathbb Q\cap[0,1]$, but does not prevent nonuniform
+probability measures on those sets.
+
+\subsubsection{Multinomial counting and the random walk}
+
+To partition $n$ distinct objects into labelled parts of sizes
+$n_1,\ldots,n_k$, $\sum_i n_i=n$, choose the first part, then the next
+from the remaining objects, and continue. Multiplying the binomial
+counts cancels the intermediate factorials, giving
+\[
+  \binom{n}{n_1,\ldots,n_k}=\frac{n!}{n_1!\cdots n_k!}.
+\]
+Swapping two labelled parts changes the allocation, even if their
+sizes agree.
+
+For the simple symmetric walk $X_0=0$, $|X_j-X_{j-1}|=1$,
+the $2^n$ sign sequences are equally likely. Only the all-positive
+sequence ends at $n$, so $\mathbb P(X_n=n)=2^{-n}$. Return to zero
+is impossible for odd $n$; for even $n$ choose the $n/2$ positive
+steps:
+\[
+  \mathbb P(X_n=0)=2^{-n}\binom n{n/2}
+     =\frac{n!}{2^n((n/2)!)^2}.
+\]
+For sequences $a_n,b_n$ with $b_n\ne0$ eventually, $a_n\sim b_n$
+means $a_n/b_n\to1$. For example $n^2+5n+6/n\sim n^2$,
+but exponentiation does not preserve the equivalence: the ratio of
+their exponentials is $e^{5n+6/n}$.
+
+\begin{thm}[Stirling's formula]
+As $n\to\infty$,
+\[
+ n!\sim\sqrt{2\pi n}(n/e)^n.
+\]
+\end{thm}
+The weaker statement $\log(n!)\sim n\log n$ follows directly by
+comparison of the sum of $\log j$ with integrals of the increasing
+function $\log x$:
+\[
+ n\log n-n+1
+ =\int_1^n\log x\,dx
+ \le\log(n!)
+ \le\int_1^{n+1}\log x\,dx
+ =(n+1)\log(n+1)-n.
+\]
+Both bounds are asymptotic to $n\log n$. The full Stirling formula
+gives, along even $n$, $2^{-n}\binom n{n/2}\sim\sqrt{2/(\pi n)}$.
+
+\subsubsection{Ordered compositions}
+
+An ordered composition here is a tuple of \emph{nonnegative}
+integers $(m_1,\ldots,m_k)$ with sum $m$, e.g.\ $(3,0,1,2)$ for
+$m=6$, $k=4$. Place $k-1$ bars among $m$ stars, with adjacent bars
+allowed; the number of stars in each compartment is the
+corresponding part. This bijection gives $\binom{m+k-1}{m}$
+compositions for $k\ge1$.
+
+\subsection{Unions of events}
+
+\begin{prop}[Subadditivity and continuity]
+For any sequence of events,
+\[
+  \mathbb P\left(\bigcup_{j\ge1}A_j\right)
+      \le\sum_{j\ge1}\mathbb P(A_j).
+\]
+If $A_j\subseteq A_{j+1}$, then
+$\mathbb P(\bigcup_jA_j)=\lim_{j\to\infty}\mathbb P(A_j)$.
+\end{prop}
+\begin{proof}
+Put $B_1=A_1$ and
+$B_j=A_j\setminus\bigcup_{i<j}A_i$. Each outcome in the union
+belongs to its first $B_j$, so the $B_j$ are disjoint and have the same
+union as the $A_j$. Countable additivity and $B_j\subseteq A_j$
+give the bound. In the increasing case,
+$A_j=\bigcup_{i\le j}B_i$, so $\mathbb P(A_j)$ is the $j$th
+partial sum of the disjoint series for the union.
+\end{proof}
+
+\begin{thm}[Inclusion--exclusion]
+For events $A_1,\ldots,A_n$,
+\[
+  \mathbb P\left(\bigcup_{i=1}^n A_i\right)
+    =\sum_{\varnothing\ne I\subseteq\{1,\ldots,n\}}
+       (-1)^{|I|+1}\mathbb P\left(\bigcap_{i\in I}A_i\right).
+\]
+\end{thm}
+\begin{proof}
+The case of two events is the elementary union formula. For the
+inductive step put $U=\bigcup_{i<n}A_i$. Then
+$\mathbb P(U\cup A_n)=\mathbb P(U)+\mathbb P(A_n)-\mathbb P(U\cap A_n)$.
+Apply induction to $U$ and to $\bigcup_{i<n}(A_i\cap A_n)$.
+The first expansion supplies the subsets not containing $n$.
+The subtraction flips the sign of each term indexed by a nonempty
+set $J\subseteq\{1,\ldots,n-1\}$, giving the required coefficient
+for $I=J\cup\{n\}$; the singleton $\{n\}$ is contributed separately.
+\end{proof}
+
+If the sum is truncated at sets of size $r$, denote it by $S_r$.
+The \emph{Bonferroni inequalities} are
+$\mathbb P(\bigcup_iA_i)\le S_r$ for odd $r$ and
+$\mathbb P(\bigcup_iA_i)\ge S_r$ for even $r$.
+Indeed an outcome in $k\ge1$ events is counted with total weight
+\[
+ \sum_{j=1}^r(-1)^{j+1}\binom{k}{j}
+   =1-(-1)^r\binom{k-1}{r},
+\]
+using Pascal's identity (with out-of-range binomial coefficients
+zero). The weight is therefore above or below its correct value
+one according to the parity of $r$, and outcomes outside the union
+receive zero weight. Integrating this pointwise comparison proves
+the bound. For a finite uniform space, multiplying all formulas by
+$|\Omega|$ yields their counting versions.
+
+\begin{eg}[Surjections]
+For functions $\{1,\ldots,n\}\to\{1,\ldots,m\}$, let $B_i$ be the
+event that $i$ is omitted. Omitting specified $k$ values leaves
+$(m-k)^n$ possible functions. Subtracting the union of the $B_i$
+from all $m^n$ functions gives
+\[
+  \#\{\text{surjections}\}
+     =\sum_{k=0}^m(-1)^k\binom mk(m-k)^n.
+\]
+\end{eg}
+
+\begin{eg}[Derangements]
+For a uniform permutation $\sigma$ of $\{1,\ldots,n\}$, set
+$A_i=\{\sigma(i)=i\}$. Fixing $k$ specified positions leaves
+$(n-k)!$ permutations, so
+\[
+ \mathbb P(\text{no fixed points})
+   =\sum_{k=0}^n(-1)^k\binom nk\frac{(n-k)!}{n!}
+   =\sum_{k=0}^n\frac{(-1)^k}{k!}\longrightarrow e^{-1}.
+\]
+For uniform arbitrary functions instead of permutations, each of
+the $n$ inputs has $n-1$ allowed outputs. The probability is
+$(1-1/n)^n$, with the same limit but a different counting argument.
+\end{eg}
+
+\subsection{Independence}
+
+Events $A,B$ are independent, written $A\perp\!\!\!\perp B$, if
+$\mathbb P(A\cap B)=\mathbb P(A)\mathbb P(B)$. A family is independent
+if for every finite choice of distinct indices $i_1,\ldots,i_k$,
+\[
+  \mathbb P(A_{i_1}\cap\cdots\cap A_{i_k})
+      =\prod_{j=1}^k\mathbb P(A_{i_j}).
+\]
+Pairwise independence checks only the cases $k=2$.
+
+\begin{eg}
+For two fair tosses use the four equiprobable strings. Let $A$ be
+first toss heads, $B$ second toss heads, and $C$ equal tosses.
+Each event has probability $1/2$, and every pair intersects in
+$\{HH\}$ of probability $1/4$. The triple intersection is also
+$\{HH\}$, of probability $1/4$ rather than $1/8$. Thus the events
+are pairwise independent but not independent.
+\end{eg}
+
+For a uniform arbitrary function $f:\{1,\ldots,n\}\to\{1,\ldots,n\}$,
+the events $f(i)=i$ are independent: $k$ specified fixed values
+restrict the count to $n^{n-k}$ out of $n^n$. For permutations,
+two distinct fixed positions have probability $(n-2)!/n!
+=1/[n(n-1)]$, not $1/n^2$ when $n\ge2$.
+
+If $A,B$ are independent,
+\[
+  \mathbb P(A\cap B^c)=\mathbb P(A)-\mathbb P(A\cap B)
+     =\mathbb P(A)\mathbb P(B^c).
+\]
+In particular $A$ is independent of $\Omega$ and $\varnothing$.
+More generally it is independent of any event of probability zero
+or one: for probability zero use monotonicity, and for probability
+one use the complement identity.
+
+\subsection{Conditional probability}
+
+For an event $B$ with $\mathbb P(B)>0$, define
+\[
+  \boxed{\mathbb P(A\mid B)=\frac{\mathbb P(A\cap B)}{\mathbb P(B)}.}
+\]
+For independent $A,B$ this equals $\mathbb P(A)$. For fixed $B$,
+nonnegativity and $\mathbb P(\Omega\mid B)=1$ are immediate. If
+the $A_j$ are pairwise disjoint, so are $A_j\cap B$, so
+intersecting with $B$ and dividing the original countable-additivity
+identity by $\mathbb P(B)$ proves countable additivity of
+$\mathbb P(\,\cdot\mid B)$. One may therefore work either on
+$(\Omega,\mathcal F)$ with this new measure or on $B$ with its
+trace $\sigma$-algebra $\{A\cap B:A\in\mathcal F\}$.
+
+Rearranging the definition and iterating gives the product rule
+\[
+  \mathbb P\left(\bigcap_{i=1}^n A_i\right)
+    =\mathbb P(A_1)\prod_{k=2}^n
+        \mathbb P\left(A_k\,\middle|\,\bigcap_{i<k}A_i\right)
+\]
+whenever the conditioning events have positive probability. If any
+initial intersection has probability zero, the full intersection has
+probability zero and subsequent conditional factors need not be defined.
+
+\begin{eg}
+For a uniform permutation of $n$ objects, condition on
+$\sigma(1)=i_1,\ldots,\sigma(k-1)=i_{k-1}$ with distinct $i_j$.
+There are $(n-k+1)!$ completions. If $i_k$ is already used, none
+have $\sigma(k)=i_k$; otherwise $(n-k)!$ do. The new entry is
+therefore uniform among the remaining $n-k+1$ values.
+\end{eg}
+
+\subsection{Total probability and Bayes' formula}
+
+\begin{prop}
+If $(B_j)$ is a finite or countable partition of $\Omega$ into events
+with $\mathbb P(B_j)>0$, then
+\[
+  \mathbb P(A)=\sum_j\mathbb P(A\mid B_j)\mathbb P(B_j).
+\]
+If also $\mathbb P(A)>0$, then
+\[
+  \mathbb P(B_j\mid A)=
+     \frac{\mathbb P(A\mid B_j)\mathbb P(B_j)}
+          {\sum_i\mathbb P(A\mid B_i)\mathbb P(B_i)} .
+\]
+\end{prop}
+\begin{proof}
+The $A\cap B_j$ are disjoint and their union is $A$, giving the
+first formula by additivity and the product rule. The second divides
+$\mathbb P(A\cap B_j)=\mathbb P(A\mid B_j)\mathbb P(B_j)$ by
+$\mathbb P(A)$. In particular
+$\mathbb P(B\mid A)\mathbb P(A)=\mathbb P(A\mid B)\mathbb P(B)$
+when both conditionals are defined.
+\end{proof}
+
+\begin{eg}
+A lecture falls on a weekday with probability $2/3$ or a weekend
+with probability $1/3$. The probability of forgetting notes is
+$1/8$ on weekdays and $1/2$ on weekends. Total probability gives
+$(2/3)(1/8)+(1/3)(1/2)=1/4$. Given forgotten notes, the
+probability it is a weekend is $(1/3)(1/2)/(1/4)=2/3$.
+\end{eg}
+
+\begin{eg}
+For a disease with prevalence $p$, let the false-negative probability
+be $\alpha$ and the false-positive probability $\beta$.
+Then
+\[
+  \mathbb P(\text{infected}\mid\text{positive})
+    =\frac{p(1-\alpha)}{p(1-\alpha)+(1-p)\beta}.
+\]
+If $p(1-\alpha)\ll(1-p)\beta$, the expression is approximately
+$p(1-\alpha)/[(1-p)\beta]$. The false-positive probability alone
+does not give the fraction of positive tests that are false positives.
+\end{eg}
+
+\begin{eg}[Simpson's paradox]
+Let $A$ be a change of colour, $B$ blue rather than green, and $C$
+Cambridge rather than Oxford. The inequalities
+$\mathbb P(A\mid B\cap C)>\mathbb P(A\mid B^c\cap C)$ and
+$\mathbb P(A\mid B\cap C^c)>\mathbb P(A\mid B^c\cap C^c)$
+do not imply $\mathbb P(A\mid B)>\mathbb P(A\mid B^c)$: the two
+averages can weight the Cambridge and Oxford groups differently.
+For instance, the following entries give changes out of each group:
+\[
+  \begin{array}{c|cc}
+        &\text{blue}&\text{green}\\\hline
+    \text{Cambridge}&9/10&80/100\\
+    \text{Oxford}&20/100&1/10
+  \end{array}
+\]
+The blue proportion is larger in each row, but pooling the rows gives
+$29/110<81/110$.
+\end{eg}
+
+\subsubsection{Total probability within an event}
+
+If $(C_j)$ partitions an event $B$ of positive probability, with each
+$\mathbb P(C_j)>0$, then
+\[
+  \mathbb P(A\mid B)=
+     \sum_j\mathbb P(A\mid C_j)\mathbb P(C_j\mid B).
+\]
+Indeed, $A\cap B$ is the disjoint union of the $A\cap C_j$;
+divide their summed masses by $\mathbb P(B)$ and use
+$\mathbb P(C_j\mid B)=\mathbb P(C_j)/\mathbb P(B)$.
+Equal prior masses $\mathbb P(C_j)$ give equal weights in this
+average; if the conditional probabilities $\mathbb P(A\mid C_j)$
+are all equal, the average equals their common value.
+
+\begin{eg}
+In a well-shuffled deck let $A$ be that the first two cards
+are aces and $B$ that the first is an ace. Partition $B$ by the
+identity of the first ace. Given any one of these four possibilities,
+the second card is uniform among the $51$ remaining, three of which
+are aces. Thus $\mathbb P(A\mid B)=3/51$ by the conditional
+partition formula, and $\mathbb P(A)=(4/52)(3/51)$ since $A\subseteq B$.
+\end{eg}
