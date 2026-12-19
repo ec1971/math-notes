@@ -72,7 +72,10 @@ where
 \[
  \boxed{V_{\rm eff}(r)=V(r)+\frac{m\ell^2}{2r^2}.}
 \]
-The additional term is the angular momentum barrier.
+The additional term is the angular momentum barrier. It is
+the angular kinetic energy \(\tfrac12mr^2\dot\theta^2\)
+expressed in terms of the conserved \(\ell\), not an additional
+interaction.
 The energy reduces to the same one-dimensional problem:
 \[
  E=\tfrac12m(\dot r^2+r^2\dot\theta^2)+V(r)
@@ -104,6 +107,31 @@ For \(E>0\) the motion is unbound; at \(E=0\) it can also
 reach arbitrarily large radius, with speed tending to zero.
 \end{eg}
 
+A dimensionless section through the effective potential shows
+why the same negative energy gives two radii. Write
+\(s=r/r_*\) and scale both \(V_{\rm eff}\) and \(E\) by
+\(|V_{\rm eff}(r_*)|\); the plotted curve is \(s^{-2}-2s^{-1}\).
+
+\begin{center}
+\begin{tikzpicture}[xscale=1.6,yscale=1.15,every node/.style={font=\small}]
+  \draw[->] (0,0)--(3.55,0) node[right] {$s$};
+  \draw[->] (0,-1.29)--(0,.69) node[above] {scaled energy};
+  \draw[thick,domain=.44:3.42,samples=65]
+    plot (\x,{1/(\x*\x)-2/\x});
+  \draw[dashed,gray] (0,-.75)--(3.05,-.75)
+    node[right,text=black] {$E/|V_{\rm eff}(r_*)|$};
+  \draw[densely dotted] (1,0)--(1,-1);
+  \fill (1,-1) circle[radius=.025];
+  \fill ({2/3},-.75) circle[radius=.025];
+  \fill (2,-.75) circle[radius=.025];
+  \node[above] at (1,0) {$1$};
+  \node[above left] at ({2/3},-.75) {$r_{\min}/r_*$};
+  \node[below right] at (2,-.75) {$r_{\max}/r_*$};
+  \draw[thick] ({2/3},-1.23)--(2,-1.23);
+  \node[below] at (1.33,-1.23) {allowed radial interval};
+\end{tikzpicture}
+\end{center}
+
 \subsubsection{Stability of circular orbits}
 
 At fixed \(\ell\), a circular orbit requires \(V_{\rm eff}'(r_*)=0\).
@@ -111,6 +139,8 @@ For a small radial displacement \(s\),
 \(m\ddot s=-V_{\rm eff}''(r_*)s+o(s)\). A nondegenerate minimum
 therefore supplies a restoring force (and nearby energies confine
 the radius locally); a nondegenerate maximum is unstable.
+At a minimum the linearised radial angular frequency is
+\(\sqrt{V_{\rm eff}''(r_*)/m}\).
 
 For \(V(r)=-K/r^n\), \(n\ge1\), \(K>0\), the stationary
 condition is \(m\ell^2=nK r_*^{2-n}\). Substituting it gives
@@ -122,7 +152,13 @@ condition is \(m\ell^2=nK r_*^{2-n}\). Substituting it gives
 \]
 Thus the circular orbits are stable for \(n<2\), and unstable
 for \(n>2\). At \(n=2\), the stationary condition cancels the
-entire effective potential, leaving no restoring force. In
+entire effective potential, leaving no restoring force.
+If \(n>2\), the negative \(r^{-n}\) term wins over the
+positive \(r^{-2}\) barrier at small \(r\), and \(V_{\rm eff}\)
+has a maximum, not a minimum. A trajectory on the inner
+allowed branch can then fall towards the centre despite
+\(\ell\ne0\); the angular momentum barrier does not prevent
+this for every attractive potential. In
 \(d>2\) spatial dimensions a radial gravitational potential
 scales as \(-r^{-(d-2)}\), so the model provides no stable
 circular orbit for \(d>3\).
@@ -182,6 +218,12 @@ Only the branch compatible with \(r_0-ex>0\) describes the
 physical path. The radius diverges as \(\cos\theta\to-1/e\)
 within the admissible angle range.
 
+The radial range makes eccentricity concrete. In Zhang's
+examples Mercury has \(e\) about \(0.2\), while Halley's
+comet has \(e\) about \(0.97\). In this conic model,
+\(r_{\max}/r_{\min}=(1+e)/(1-e)\): the second path is
+far more elongated, but remains bound since \(e<1\).
+
 In \(u\)-coordinates the energy takes the form
 \[
 \begin{aligned}
@@ -218,6 +260,30 @@ sweeps signed area is
 This follows by taking the infinitesimal triangular area of
 \(\mathbf x\) and \(d\mathbf x\). Therefore equal areas are swept
 in equal times, independent of the particular central law.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.26,every node/.style={font=\small}]
+  \begin{scope}[shift={(-.9,0)}]
+    \fill[gray!23] (.9,0)--({1.5*cos(26)},{1.2*sin(26)})
+      plot[domain=26:55,samples=18] ({1.5*cos(\x)},{1.2*sin(\x)})
+      --cycle;
+    \draw[thick] (0,0) ellipse (1.5 and 1.2);
+    \coordinate (P) at ({1.5*cos(26)},{1.2*sin(26)});
+    \coordinate (Q) at ({1.5*cos(55)},{1.2*sin(55)});
+  \end{scope}
+  \draw (0,0)--(P) node[midway,below right] {$r$};
+  \draw (0,0)--(Q);
+  \draw (.18,.204) arc[start angle=49,end angle=93,radius=.272];
+  \fill (0,0) circle[radius=.025] node[below] {focus};
+  \node[above right] at (P) {$\mathbf x(t)$};
+  \node[above] at (Q) {$\mathbf x(t+\delta t)$};
+  \node at (.22,.53) {$\delta\mathcal A$};
+\end{tikzpicture}
+
+\small The radius vector starts at a focus, not at the centre of the
+ellipse. To first order, the swept area is the triangle formed by
+the two radii.
+\end{center}
 
 For an inverse-square force \(k\) has dimensions \(L^3T^{-2}\),
 suggesting \(T^2\) proportional to the cube of an orbital length
