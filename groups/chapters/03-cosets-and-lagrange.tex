@@ -1,0 +1,160 @@
+% !TeX root = ../main.tex
+% Primary: Daniel Naylor, Groups, Ch. 3 (printed pp. 24--28).
+% Secondary check: Zixuan Zhang, Groups, Lagrange's Theorem.
+\section{Cosets and Lagrange}
+\label{sec:groups-cosets-lagrange}
+
+A subgroup need not contain every element of its ambient group.
+Translating the subgroup by elements of the group produces equally
+sized pieces. The fact that these pieces partition the whole group
+leads to a divisibility condition on subgroup orders.
+
+\subsection{Left and right cosets}
+
+\begin{defi}[Cosets]
+Let $H\le G$ and $g\in G$. The \emph{left coset} of $H$ with
+representative $g$ is $gH=\{gh:h\in H\}$. The \emph{right coset}
+is $Hg=\{hg:h\in H\}$. The representative lies in both cosets,
+since $e\in H$, but is not in general uniquely determined by either.
+\end{defi}
+
+\begin{eg}[Cosets of $A_3$ in $S_3$]
+Let $H=A_3=\{e,(1,2,3),(1,3,2)\}$. Multiplication on the left by
+$(1,2)$ gives
+\[
+  (1,2)H=\{(1,2),(2,3),(1,3)\},
+\]
+using right-to-left composition. On the other hand, $(1,2,3)H=H$:
+its multiplier is already in $H$. The two cosets give the disjoint
+union $S_3=H\mathbin{\dot\cup}(1,2)H$.
+\end{eg}
+
+\begin{lemma}[Translation gives a bijection]
+For each $g\in G$, the map $H\to gH$, $h\mapsto gh$, is a
+bijection. In particular, if $H$ is finite then $|gH|=|H|$.
+\end{lemma}
+\begin{proof}
+Every element of $gH$ has the form $gh$, so the map is surjective.
+If $gh_1=gh_2$, cancellation gives $h_1=h_2$, so it is injective.
+Equivalently, the inverse of the translation sends $x$ to $g^{-1}x$.
+\end{proof}
+
+\begin{prop}[The coset partition]
+The distinct left cosets of $H$ partition $G$.
+\end{prop}
+\begin{proof}
+Every $g\in G$ lies in $gH$. Now suppose $c\in aH\cap bH$.
+Write $c=ak$ with $k\in H$. For $h\in H$ we have $ch=a(kh)\in aH$,
+so $cH\subseteq aH$. Conversely $a=ck^{-1}$, and multiplication
+on the right by elements of $H$ gives $aH\subseteq cH$. Thus
+$aH=cH$; the same reasoning for $b$ gives $bH=cH$. Hence two cosets
+with any point in common must be equal.
+\end{proof}
+
+For $n\ge2$, the split into even and odd permutations likewise
+gives $S_n=A_n\mathbin{\dot\cup}(1,2)A_n$. In fact if $\sigma$ is
+odd, then $(1,2)\sigma$ is even, so
+$\sigma=(1,2)((1,2)\sigma)\in(1,2)A_n$; the converse follows by
+multiplicativity of sign.
+
+\begin{lemma}[Equality of cosets]
+\label{lem:groups-equal-left-cosets}
+For $a,b\in G$,
+\[
+   \boxed{aH=bH\quad\Longleftrightarrow\quad a^{-1}b\in H.}
+\]
+\end{lemma}
+\begin{proof}
+If $aH=bH$, then $b\in aH$ and $b=ah$ for some $h\in H$, so
+$a^{-1}b=h$. Conversely, if $a^{-1}b\in H$ then $b\in aH\cap bH$,
+and the coset partition gives equality.
+\end{proof}
+
+Inversion sends $gH$ to $Hg^{-1}$. Thus the distinct right cosets
+also partition $G$, and there are as many right cosets as left cosets.
+
+\subsection{Lagrange's theorem}
+
+\begin{thm}[Lagrange]
+If $H\le G$ and $G$ is finite, then $|H|$ divides $|G|$.
+\end{thm}
+\begin{proof}
+Choose one representative from each distinct left coset. If there
+are $k$ cosets, their disjoint union is $G$, and each has $|H|$
+elements by translation. Therefore $|G|=k|H|$.
+\end{proof}
+
+\begin{defi}[Index]
+The number of distinct left cosets of $H$ in $G$ is the
+\emph{index} $|G:H|$. Write $(G:H)=\{gH:g\in G\}$ for the set
+of left cosets. For finite $G$,
+\[
+   |G:H|=\frac{|G|}{|H|}.
+\]
+The index can be finite even when $G$ and $H$ are both infinite:
+for instance, the two cosets of $2\mathbb Z$ in $\mathbb Z$ are
+the even and odd integers.
+\end{defi}
+
+\begin{cor}[Orders of elements]
+If $G$ is finite and $g\in G$, then $\operatorname{ord}(g)$
+divides $|G|$. In particular, $g^{|G|}=e$.
+\end{cor}
+\begin{proof}
+The cyclic subgroup $\langle g\rangle$ has order $\operatorname{ord}(g)$.
+By Lagrange, $|G|=k\operatorname{ord}(g)$ for some integer $k$.
+Consequently $g^{|G|}=(g^{\operatorname{ord}(g)})^k=e$.
+\end{proof}
+
+\begin{cor}[Groups of prime order]
+A group of prime order $p$ is cyclic.
+\end{cor}
+\begin{proof}
+Choose $g\ne e$. Then $|\langle g\rangle|$ is a divisor of $p$
+larger than $1$, so $|\langle g\rangle|=p$ and
+$\langle g\rangle=G$.
+\end{proof}
+
+\subsection{The Fermat--Euler theorem}
+
+\begin{defi}[Euler's totient]
+For $n\ge1$ set
+\[
+   \varphi(n)=|\{1\le a\le n:\gcd(a,n)=1\}|.
+\]
+For example, the eligible integers for $n=12$ are $1,5,7,11$,
+so $\varphi(12)=4$.
+\end{defi}
+
+\begin{thm}[Fermat--Euler]
+If $n\ge1$ and $\gcd(a,n)=1$, then
+\[
+  \boxed{a^{\varphi(n)}\equiv1\pmod n.}
+\]
+In particular, for a prime $p$ and $p\nmid a$, one has
+$a^{p-1}\equiv1\pmod p$ (Fermat's little theorem).
+\end{thm}
+\begin{proof}
+The congruence for $n=1$ is automatic. For $n\ge2$, let
+$R_n=\{0,1,\ldots,n-1\}$ and let $\bar a$ denote the representative
+of $a$ in $R_n$. Put
+\[
+   R_n^\times=\{a\in R_n:\gcd(a,n)=1\}.
+\]
+Changing a representative by a multiple of $n$ does not change
+its gcd with $n$, so $R_n^\times$ has $\varphi(n)$ elements.
+
+Multiplication modulo $n$ makes this set a group. Associativity
+is inherited from integer multiplication, and $\bar 1$ is the
+identity. For closure, no prime divisor of $n$ can divide the
+product of two integers both coprime to $n$. To get an inverse,
+take $\bar a\in R_n^\times$. B\'ezout gives integers $u,v$ with
+$au+nv=1$, hence $au\equiv1\pmod n$. Moreover any common divisor
+of $u$ and $n$ divides $au+nv=1$, so $\bar u\in R_n^\times$:
+the inverse lies in the set under consideration.
+
+Apply the element-order corollary in this group to obtain
+$\bar a^{\,|R_n^\times|}=\bar1$. Translating back to congruences
+gives the result. For $n=p$ prime, exactly $1,\ldots,p-1$ are
+coprime to $p$ among the integers counted, so $\varphi(p)=p-1$.
+\end{proof}

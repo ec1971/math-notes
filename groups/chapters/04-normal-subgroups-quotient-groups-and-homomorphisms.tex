@@ -1,0 +1,311 @@
+% !TeX root = ../main.tex
+% Primary: Daniel Naylor, Groups, Ch. 4 (printed pp. 29--36).
+% Secondary check: Zixuan Zhang, Groups, normal subgroups and quotients.
+\section{Normal Subgroups, Quotient Groups and Homomorphisms}
+\label{sec:groups-normal-and-quotient}
+
+Equal-size cosets need not multiply like group elements. Normality
+is the condition that makes their product independent of the
+representatives; the resulting quotient records exactly what a
+homomorphism can distinguish.
+
+\subsection{Normal subgroups}
+\label{sec:groups-normal-subgroups}
+
+Let $K\le G$. We would like to multiply left cosets by
+$(gK)(hK)=(gh)K$. The product must not depend on which representatives
+$g$ and $h$ are chosen. If $Kh=hK$, the product of the two sets
+$gK$ and $hK$ reduces to $g(Kh)K=ghKK=ghK$. This motivates the
+condition below.
+
+\begin{defi}[Normal subgroup]
+A subgroup $K\le G$ is \emph{normal} if $gK=Kg$ for every $g\in G$.
+We write $K\trianglelefteq G$.
+\end{defi}
+
+\begin{eg}
+In $S_3$ the subgroup $K=\{e,(1,2,3),(1,3,2)\}$ is normal.
+For $g\in K$, both cosets equal $K$; for any transposition $g$,
+both cosets consist of the three transpositions. In contrast,
+$H=\{e,(1,2)\}$ is not normal: with composition from right to left,
+\[
+  (1,3)H=\{(1,3),(1,2,3)\},
+  \qquad H(1,3)=\{(1,3),(1,3,2)\}.
+\]
+\end{eg}
+
+\begin{prop}[Conjugation criterion]
+For $K\le G$ the following are equivalent:
+\[
+ \begin{aligned}
+  gK&=Kg                       &&(g\in G),\\
+  gKg^{-1}&=K                  &&(g\in G),\\
+  gkg^{-1}&\in K               &&(g\in G,\ k\in K).
+ \end{aligned}
+\]
+\end{prop}
+\begin{proof}
+The first condition gives the second on multiplying both sets on the
+right by $g^{-1}$; the second gives the third immediately. For the
+converse, $gkg^{-1}\in K$ gives $gk=(gkg^{-1})g\in Kg$, and
+$g^{-1}kg\in K$ gives $kg=g(g^{-1}kg)\in gK$. The two inclusions
+give equality.
+\end{proof}
+
+The subgroups $\{e\}$ and $G$ are normal. Every subgroup of an
+abelian group is normal, since $gkg^{-1}=k$. Kernels of group
+homomorphisms are normal, as shown in the proof of the first
+isomorphism theorem below; in particular
+$A_n=\ker(\operatorname{sgn})\trianglelefteq S_n$.
+
+\begin{eg}
+In the dihedral group $D_{2n}$ write the elements as $r^i$ and $r^is$,
+where $r^n=e=s^2$ and $srs=r^{-1}$. Conjugation by $r^i$ fixes
+$r^j$, whereas conjugation by $r^is$ sends it to
+\[
+  (r^is)r^j(r^is)^{-1}
+  =r^i(sr^js)r^{-i}=r^{-j}.
+\]
+Both results belong to $\langle r\rangle$, so the rotation subgroup
+is normal. It is also normal by the index-two criterion.
+\end{eg}
+
+\begin{prop}[Subgroups of index two]
+If $|G:K|=2$, then $K\trianglelefteq G$.
+\end{prop}
+\begin{proof}
+For $g\in K$ both cosets equal $K$. If $g\notin K$, its left coset
+and its right coset each have to be $G\setminus K$: there are two
+left cosets, and inversion bijects the left cosets with the right
+cosets. Thus $gK=Kg$ for all $g$.
+\end{proof}
+
+\subsection{Quotient groups}
+\label{sec:groups-quotient-groups}
+
+\begin{prop}[Coset multiplication]
+If $K\trianglelefteq G$, the set of left cosets is a group under
+\[
+  \boxed{(gK)(hK)=(gh)K.}
+\]
+It is the \emph{quotient group} (or \emph{factor group}) $G/K$.
+\end{prop}
+\begin{proof}
+Suppose $gK=\widehat gK$ and $hK=\widehat hK$. Then
+$\widehat g^{-1}g$ and $\widehat h^{-1}h$ belong to $K$.
+Normality permits the conjugation in
+\[
+  (\widehat g\widehat h)^{-1}gh
+    =(\widehat h^{-1}h)\bigl(h^{-1}(\widehat g^{-1}g)h\bigr)\in K.
+\]
+Thus $ghK=\widehat g\widehat hK$ by the coset equality criterion;
+the operation is well-defined.
+
+The result of a product is again a coset. The identity is $eK=K$
+and the inverse of $gK$ is $g^{-1}K$. Finally,
+\[
+  \bigl((gK)(hK)\bigr)(\ell K)=(gh)\ell K
+     =g(h\ell)K=(gK)\bigl((hK)(\ell K)\bigr),
+\]
+by associativity in $G$.
+\end{proof}
+
+\begin{remark}
+The representative rule also forces normality. If it is well-defined,
+then for each $k\in K$, using $eK=kK$ in the first factor of
+$(eK)(gK)$ gives $gK=kgK$, hence $g^{-1}kg\in K$. The conjugation
+criterion applies.
+\end{remark}
+
+\begin{eg}
+For $n\ge2$, $S_n/A_n$ consists of $A_n$ and $(1,2)A_n$, the even and
+odd cosets. The second coset squares to $A_n$, so the quotient is
+isomorphic to $C_2$.
+\end{eg}
+
+\begin{eg}
+For the square, write $D_8=\langle a,b\mid a^4=e=b^2,\ bab=a^{-1}\rangle$,
+with $a$ a rotation and $b$ a reflection. Let $K=\{e,a^2\}$.
+Conjugating $a^2$ by $a^i$ fixes it, and conjugating by $a^ib$
+gives $a^{-2}=a^2$. Thus $K\trianglelefteq D_8$. By Lagrange
+there are four cosets:
+\[
+  K=\{e,a^2\},\quad aK=\{a,a^3\},\quad
+  bK=\{b,a^2b\},\quad abK=\{ab,a^3b\}.
+\]
+Their multiplication table, with the row factor first, is
+\[
+  \begin{array}{c|cccc}
+       &K&aK&bK&abK\\\hline
+    K  &K&aK&bK&abK\\
+    aK &aK&K&abK&bK\\
+    bK &bK&abK&K&aK\\
+    abK&abK&bK&aK&K
+  \end{array}
+\]
+For example, $(aK)^2=a^2K=K$ and $(bK)(aK)=baK=a^{-1}bK=abK$.
+Every nonidentity coset has order two. This is the four-element
+group with three nonidentity involutions from the first chapter.
+\end{eg}
+
+\begin{eg}
+In $(\mathbb Z,+)$ the subgroups are $n\mathbb Z$ for $n\ge0$,
+and all are normal. For $n=5$, the distinct cosets are
+$5\mathbb Z,1+5\mathbb Z,\ldots,4+5\mathbb Z$. Addition gives, for example,
+\[
+ \begin{aligned}
+  (1+5\mathbb Z)+(2+5\mathbb Z)&=3+5\mathbb Z,\\
+  (3+5\mathbb Z)+(4+5\mathbb Z)&=7+5\mathbb Z=2+5\mathbb Z.
+ \end{aligned}
+\]
+For any $n\ge1$, send $k+n\mathbb Z$ to the unique remainder of $k$
+in $\{0,1,\ldots,n-1\}$. Two integers give the same coset precisely
+when their difference is divisible by $n$, which is precisely when
+their remainders agree. The map is therefore well-defined and injective,
+and each possible remainder occurs. Addition of cosets maps to
+addition of remainders modulo $n$. Hence
+\[
+  \mathbb Z/n\mathbb Z
+    \cong(\{0,1,\ldots,n-1\},+_n)\cong C_n.
+\]
+\end{eg}
+
+\subsection{The first isomorphism theorem}
+\label{sec:groups-first-isomorphism}
+
+Recall that a homomorphism $\theta:G\to H$ satisfies
+$\theta(xy)=\theta(x)\theta(y)$. In particular,
+$\theta(e_G)=e_H$ and $\theta(x^{-1})=\theta(x)^{-1}$.
+Its image and kernel are
+\[
+  \operatorname{Im}\theta=\{\theta(g):g\in G\},\qquad
+  \ker\theta=\{g\in G:\theta(g)=e_H\}.
+\]
+
+\begin{thm}[First isomorphism theorem]
+Let $\theta:G\to H$ be a group homomorphism. Then
+$\operatorname{Im}\theta\le H$, $\ker\theta\trianglelefteq G$, and
+\[
+  \boxed{G/\ker\theta\cong\operatorname{Im}\theta.}
+\]
+\end{thm}
+
+\begin{defi}[Simple group]
+A group $G$ is \emph{simple} if $G\ne\{e\}$ and its only normal
+subgroups are $\{e\}$ and $G$. A cyclic group of prime order is
+simple by Lagrange's theorem.
+\end{defi}
+
+\begin{proof}[Proof of the first isomorphism theorem]
+The image contains $e_H$ and is a subgroup by the one-step
+subgroup test: $\theta(x)\theta(y)^{-1}=\theta(xy^{-1})$.
+Write $K=\ker\theta$. It contains $e_G$, and for $k,l\in K$,
+$\theta(kl^{-1})=e_H$, so $K\le G$. For $g\in G$ and $k\in K$,
+\[
+  \theta(gkg^{-1})
+    =\theta(g)e_H\theta(g)^{-1}=e_H.
+\]
+Thus $K$ is normal and the quotient $G/K$ is defined.
+
+Define $\bar\theta:G/K\to\operatorname{Im}\theta$ by
+$\bar\theta(gK)=\theta(g)$. The decisive point is
+\[
+  gK=hK
+  \iff h^{-1}g\in K
+  \iff \theta(h)^{-1}\theta(g)=e_H
+  \iff \theta(g)=\theta(h).
+\]
+The forward implication establishes independence of the representative;
+the reverse implication gives injectivity. The codomain is the image,
+so $\bar\theta$ is surjective. Finally,
+\[
+  \bar\theta((gK)(hK))
+    =\bar\theta(ghK)
+    =\theta(gh)=\theta(g)\theta(h)
+    =\bar\theta(gK)\bar\theta(hK).
+\]
+Hence $\bar\theta$ is an isomorphism.
+\end{proof}
+
+\begin{eg}
+For $n\ge2$, the sign map $\operatorname{sgn}:S_n\to\{1,-1\}$
+is surjective: the identity has sign $1$ and a transposition has
+sign $-1$. Its kernel is $A_n$, so
+\[
+  S_n/A_n\cong\{1,-1\}\cong C_2,
+  \qquad |A_n|=\frac{|S_n|}{2}.
+\]
+\end{eg}
+
+\begin{eg}
+For $\theta:(\mathbb R,+)\to(\mathbb C^\times,\cdot)$,
+$\theta(r)=e^{2\pi i r}$, the exponential addition law gives
+the homomorphism property. The image is the multiplicative unit
+circle $S^1=\{z\in\mathbb C:|z|=1\}$ by polar form, and
+$\theta(r)=1$ exactly when $r\in\mathbb Z$. Hence
+$\mathbb R/\mathbb Z\cong S^1$.
+\end{eg}
+
+\begin{eg}
+Multiplicativity of the determinant gives a homomorphism
+$\det:\mathrm{GL}_2(\mathbb R)\to\mathbb R^\times$.
+For $\alpha\ne0$, the matrix $\operatorname{diag}(\alpha,1)$
+has determinant $\alpha$, so the map is surjective.
+Its kernel is $\mathrm{SL}_2(\mathbb R)$, the subgroup of
+determinant-one matrices. Thus
+\[
+  \mathrm{SL}_2(\mathbb R)\trianglelefteq\mathrm{GL}_2(\mathbb R),
+  \qquad
+  \mathrm{GL}_2(\mathbb R)/\mathrm{SL}_2(\mathbb R)
+    \cong\mathbb R^\times.
+\]
+\end{eg}
+
+\begin{eg}
+For $n\ge1$, reduction modulo $n$ maps $(\mathbb Z,+)$ onto
+the residues $\{0,\ldots,n-1\}$ under addition modulo $n$.
+Its kernel consists exactly of the multiples of $n$.
+The induced isomorphism takes $g+n\mathbb Z$ to the residue of
+$g$, recovering the description of $\mathbb Z/n\mathbb Z$.
+\end{eg}
+
+Conversely, every normal subgroup $K$ is a kernel: the natural
+projection $G\to G/K$, $g\mapsto gK$, is surjective, preserves
+products, and sends $g$ to the identity coset precisely when
+$g\in K$. Thus the homomorphic images of $G$ are, up to
+isomorphism, exactly its quotients by normal subgroups.
+
+\begin{lemma}[Trivial kernel criterion]
+A homomorphism $\theta:G\to H$ is injective if and only if
+$\ker\theta=\{e_G\}$.
+\end{lemma}
+\begin{proof}
+If $\theta$ is injective, only $e_G$ maps to $e_H$.
+Conversely, if the kernel is trivial, then
+$\theta(g)=\theta(h)$ implies $h^{-1}g\in\ker\theta$ and hence
+$g=h$.
+\end{proof}
+
+\subsection{Products involving normal subgroups}
+
+\begin{lemma}[Products of subgroups]
+If $N\trianglelefteq G$ and $H\le G$, then
+$NH=\{nh:n\in N,\ h\in H\}$ is a subgroup of $G$.
+If also $H\trianglelefteq G$, then $NH\trianglelefteq G$.
+\end{lemma}
+\begin{proof}
+Normality allows a factor of $N$ to move to the left:
+$hn=(hnh^{-1})h$ with $hnh^{-1}\in N$. Thus
+\[
+ \begin{aligned}
+  (n_1h_1)(n_2h_2)&=n_1(h_1n_2h_1^{-1})h_1h_2\in NH,\\
+  (nh)^{-1}&=(h^{-1}n^{-1}h)h^{-1}\in NH.
+ \end{aligned}
+\]
+Together with $e=ee\in NH$, this proves $NH\le G$.
+If $H$ is also normal, then for any $g\in G$,
+\[
+  g(nh)g^{-1}=(gng^{-1})(ghg^{-1})\in NH.
+\]
+The conjugation criterion gives normality.
+\end{proof}
