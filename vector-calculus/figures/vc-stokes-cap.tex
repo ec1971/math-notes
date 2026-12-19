@@ -1,0 +1,30 @@
+% Orthographic sketch: (x,y,z) projects to (x,z+0.29y).
+\begin{tikzpicture}[scale=1.48,>=stealth]
+  \def\a{52}
+  \pgfmathsetmacro{\rr}{sin(\a)}
+  \pgfmathsetmacro{\hh}{cos(\a)}
+  \pgfmathsetmacro{\ry}{.29*\rr}
+  % Exact projected silhouette of the unit sphere. The upper silhouette
+  % meets the projected boundary where the viewing direction is tangent.
+  \pgfmathsetmacro{\rs}{sqrt(1+.29*.29)}
+  \pgfmathsetmacro{\ss}{asin(\hh*\rs)}
+  \pgfmathsetmacro{\join}{asin(.29*\hh/\rr)}
+  \fill[black!6]
+    plot[domain={180-\ss}:\ss,samples=35] ({cos(\x)},{\rs*sin(\x)})
+    -- plot[domain=\join:{-180-\join},samples=30]
+       ({\rr*cos(\x)},{\hh+\ry*sin(\x)}) -- cycle;
+  \draw[densely dashed,black!55] plot[domain=\join:{180-\join},samples=26]
+    ({\rr*cos(\x)},{\hh+\ry*sin(\x)});
+  \draw plot[domain=\ss:{180-\ss},samples=35] ({cos(\x)},{\rs*sin(\x)});
+  \draw plot[domain={-180-\join}:\join,samples=30]
+    ({\rr*cos(\x)},{\hh+\ry*sin(\x)});
+  \draw[densely dotted] (0,0) -- (0,1.08);
+  \draw[densely dotted] (0,0) -- (\rr,\hh);
+  \draw (0,.26) arc[start angle=90,end angle=38,radius=.26];
+  \node at (.15,.23) {$\alpha$};
+  \node[below] at (0,0) {$O$};
+  \draw[arrows={-stealth},thick] plot[domain=-111:-70,samples=12]
+    ({\rr*cos(\x)},{\hh+\ry*sin(\x)});
+  \node[left] at (-.70,.415) {$C:\ +\varphi$};
+  \draw[arrows={-stealth},thick] (.56,.829) -- (.75,1.11) node[right] {$\mathbf n$};
+\end{tikzpicture}

@@ -63,8 +63,19 @@ Contracting two slots reduces rank by two: for the first two slots,
 \[
  \delta_{ij}T_{ijk_1\ldots k_{p-2}}=T_{iik_1\ldots k_{p-2}}.
 \]
-Orthogonality cancels the two contracted transformation factors, so
-the remaining slots obey the tensor law. Examples are
+For example, contracting the first two slots after transformation
+gives
+\[
+ \begin{aligned}
+ T'_{iik_1\ldots k_{p-2}}
+ &=R_{ia}R_{ib}R_{k_1\ell_1}\cdots R_{k_{p-2}\ell_{p-2}}
+    T_{ab\ell_1\ldots\ell_{p-2}}\\
+ &=R_{k_1\ell_1}\cdots R_{k_{p-2}\ell_{p-2}}
+    T_{aa\ell_1\ldots\ell_{p-2}},
+ \end{aligned}
+\]
+since \(R_{ia}R_{ib}=\delta_{ab}\). Hence the remaining indices
+obey the tensor law. Examples are
 \(\operatorname{tr}T=T_{ii}\), the product and contraction
 \(\delta_{ij}a_ib_j=\mathbf a\cdot\mathbf b\), and matrix
 multiplication \((ST)_{ij}=S_{ik}T_{kj}\).
@@ -86,8 +97,13 @@ on basis vectors recovers exactly the array \(T\).
 \subsection{Symmetry and decomposition in three dimensions}\label{vc:tensor-symmetry}
 A tensor is symmetric or antisymmetric in a pair of slots if swapping
 them multiplies its components by \(+1\) or \(-1\), respectively.
-The transformation factors for those two slots swap with their
-dummy indices, so the condition is independent of basis. A tensor
+For the first two slots, if \(T_{ab\ldots}=\pm T_{ba\ldots}\), then
+\[
+ T'_{ji\ldots}=R_{ja}R_{ib}\cdots T_{ab\ldots}
+             =R_{jb}R_{ia}\cdots T_{ba\ldots}
+             =\pm T'_{ij\ldots}.
+\]
+Thus the condition is independent of basis. A tensor
 symmetric or antisymmetric in every pair is called totally symmetric
 or totally antisymmetric. A totally antisymmetric tensor vanishes
 whenever any two indices agree; its independent components are
@@ -112,7 +128,13 @@ The reverse formula follows from
 \(\epsilon_{ijk}\epsilon_{klm}=\delta_{il}\delta_{jm}-\delta_{im}\delta_{jl}\)
 and \(A_{ij}=-A_{ji}\). Here \(B\) transforms as a vector under
 proper rotations, and as an axial vector under a general orthogonal
-change: \(B'_i=(\det R)R_{ij}B_j\).
+change. In fact, the determinant identity in the next subsection,
+contracted with one further \(R\) and using \(RR^\top=I\), gives
+\(\epsilon_{ijk}R_{ja}R_{kb}=(\det R)R_{ic}\epsilon_{cab}\). Hence
+\[
+ B'_i=\tfrac12\epsilon_{ijk}R_{ja}R_{kb}A_{ab}
+     =(\det R)R_{ic}B_c.
+\]
 % Naylor p.80: the symmetric part needs T_ji and the final trace term
 % needs a plus sign. The axial-vector qualification follows from p.81.
 
@@ -160,9 +182,12 @@ region \(V\), the tensor
 \[
  T_{ij\ldots k}=\int_V f(r)x_ix_j\cdots x_k\,dV
 \]
-is invariant: under rotation the component factors turn the
-integrand into \(f(r)x'_ix'_j\cdots x'_k\), and changing variables to
-\(\mathbf x'\) leaves \(V\), \(r\), and the volume element unchanged.
+is invariant. In the transformed components, the factors
+\(R_{ia}x_a,R_{jb}x_b,\ldots,R_{kc}x_c\) are
+\(x'_i,x'_j,\ldots,x'_k\). On changing variables to \(\mathbf x'\)
+the region \(V\) and \(r=|\mathbf x|\) are unchanged, and
+\(dV=|\det R|^{-1}dV'=dV'\). This leaves the same integral for
+the primed components.
 For a ball with radial density \(\rho(r)\), the rank-two case is
 \[
  T_{ij}=\int_V\rho(r)x_ix_j\,dV=\alpha\delta_{ij},
@@ -172,8 +197,12 @@ This finds the component coefficient without integrating three
 different coordinate expressions.
 
 \subsection{Tensor fields}\label{vc:tensor-fields}
-A tensor field assigns a tensor to each point. A scalar field
-\(\phi\) gives the vector field \(\nabla\phi=(\partial_i\phi)\mathbf e_i\).
+A tensor field assigns a tensor to each point. In components a
+rank-\(p\) field on \(\mathbb R^n\) is a map to
+\(\mathbb R^{n^p}\), with the tensor transformation rule under a
+change of orthonormal axes. In particular, the components
+\((\partial_i\phi)\) of the gradient of a scalar field \(\phi\)
+form a rank-one field.
 More generally, for a sufficiently differentiable rank-\(p\) field,
 its array of \(q\) derivatives
 \[
@@ -183,8 +212,19 @@ its array of \(q\) derivatives
 has rank \(p+q\) under the constant orthogonal changes under
 consideration. Indeed \(x_j=R_{ij}x'_i\) gives
 \(\partial/\partial x'_i=R_{ij}\partial/\partial x_j\) by the chain rule.
-Each derivative contributes one factor of \(R\); constancy of \(R\)
-allows these to pass through the derivatives of the transformed field.
+The component rule for the field is
+\(T'_{j_1\ldots j_p}(\mathbf x')
+=R_{j_1b_1}\cdots R_{j_pb_p}T_{b_1\ldots b_p}(\mathbf x)\).
+Since \(R\) is constant, the derivative operators pass through those
+matrix entries, giving
+\[
+ X'_{i_1\ldots i_qj_1\ldots j_p}(\mathbf x')
+ =R_{i_1a_1}\cdots R_{i_qa_q}
+  R_{j_1b_1}\cdots R_{j_pb_p}
+  X_{a_1\ldots a_qb_1\ldots b_p}(\mathbf x).
+\]
+In particular \(\partial'_i\phi'=R_{ij}\partial_j\phi\) at
+corresponding points.
 
 \subsection{Conductivity and inertia}\label{vc:tensor-physical}
 An electric field \(\mathbf E\) produces current density
@@ -195,10 +235,19 @@ For a planar material invariant under proper planar rotations,
  (\sigma_{ij})=\sigma_{xx}I+\sigma_{xy}
  \begin{pmatrix}0&1\\-1&0\end{pmatrix}.
 \]
-Indeed commuting with a quarter-turn forces this form, and it then
-commutes with every planar rotation. The antisymmetric coefficient
-\(\sigma_{xy}\) is the Hall conductivity; invariance under a reflection
-as well would force it to vanish.
+The constitutive law is basis-independent because
+\(\mathbf J'=R\boldsymbol\sigma R^\top\mathbf E'\), in coordinates.
+For a planar material, invariance under a quarter-turn \(K\)
+is equivalent to \(K\boldsymbol\sigma=\boldsymbol\sigma K\).
+With \(K=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\)
+this gives \(\sigma_{yy}=\sigma_{xx}\) and
+\(\sigma_{yx}=-\sigma_{xy}\). Conversely any matrix
+\(\sigma_{xx}I+\sigma_{xy}K\) commutes with all
+\(R_\theta=\cos\theta\,I+\sin\theta\,K\).
+The antisymmetric coefficient \(\sigma_{xy}\) is the Hall
+conductivity. For a reflection
+\(H=\operatorname{diag}(1,-1)\), \(HKH^\top=-K\),
+so reflection invariance would force \(\sigma_{xy}=0\).
 
 For particles of masses \(m_a\) at positions \(\mathbf x_a\) relative
 to the rotation origin, rigid rotation gives
@@ -246,10 +295,20 @@ The two terms in \(I_{11}=\rho\int_V(y^2+z^2)\,dV\) give, respectively,
  \qquad
  I_{11}=I_{22}=M\left(\frac{a^2}{4}+\frac{L^2}{3}\right).
 \]
-For example, \(I_{13}=-\rho\int_V xz\,dV=0\) since the angular
-factor integrates \(\cos\varphi\) over a full period; the other
-off-diagonal entries vanish by the same coordinate symmetries.
-Hence the three displayed moments are the diagonal entries.
+For example,
+\[
+ I_{13}=-\rho\int_0^{2\pi}\!\cos\varphi\,d\varphi
+                 \int_0^a r^2\,dr\int_{-L}^L z\,dz=0 .
+\]
+The \(I_{23}\) integral has \(\sin\varphi\) in place of
+\(\cos\varphi\), and \(I_{12}\) has angular factor
+\(\cos\varphi\sin\varphi\); both average to zero. Thus
+\[
+ I=\operatorname{diag}\left(
+ M\left(\frac{a^2}{4}+\frac{L^2}{3}\right),
+ M\left(\frac{a^2}{4}+\frac{L^2}{3}\right),
+ \frac{Ma^2}{2}\right).
+\]
 \end{eg}
 % Naylor p.86: the transverse moment integral is I_11, not a second I_33;
 % its sine coordinate is y, not x.

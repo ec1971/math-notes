@@ -19,15 +19,6 @@ where \(\partial_i=\partial/\partial x_i\). Thus
 \[
   \nabla\phi=(\partial_i\phi)\mathbf e_i .
 \]
-Along a differentiable curve \(\mathbf x(t)\) the chain rule gives
-\[
- \frac{d}{dt}\phi(\mathbf x(t))
-   =(\partial_i\phi)\dot x_i
-   =\nabla\phi\cdot\dot{\mathbf x}.
-\]
-In particular, \(\nabla\phi\) is orthogonal to the tangent of every
-curve on which \(\phi\) is constant.
-
 \begin{eg}
 Let \(r=|\mathbf x|\) and \(\phi=-1/r\) for \(r>0\).
 Differentiation gives \(\partial_x\phi=x/r^3\), and similarly for
@@ -37,6 +28,15 @@ the other two components. Hence
   \qquad \hat{\mathbf r}=\frac{\mathbf x}{r}.
 \]
 \end{eg}
+
+Along a differentiable curve \(\mathbf x(t)\) the chain rule gives
+\[
+ \frac{d}{dt}\phi(\mathbf x(t))
+   =(\partial_i\phi)\dot x_i
+   =\nabla\phi\cdot\dot{\mathbf x}.
+\]
+In particular, \(\nabla\phi\) is orthogonal to the tangent of every
+curve on which \(\phi\) is constant.
 
 \subsection{Divergence and curl}
 
@@ -77,6 +77,36 @@ For \(\mathbf F=(y,-x,0)\), the divergence is zero and
 the other components vanish. Its arrows circulate clockwise as
 viewed from the positive \(z\)-axis.
 \end{eg}
+
+\begin{center}
+\begin{tikzpicture}[scale=.80,>=stealth,every node/.style={font=\small}]
+  \draw[->,gray] (-1.8,0)--(2.35,0) node[right] {$x$};
+  \draw[->,gray] (0,-1.15)--(0,1.46) node[above] {$y$};
+  \foreach \x in {-1.35,-.7,0,.7,1.35} {
+    \foreach \y in {-.8,-.4,.4,.8} {
+      \pgfmathsetmacro{\h}{.29*\x*\x}
+      \ifdim\h pt>0pt
+        \draw[->,blue!65!black] (\x,\y)--({\x+\h},\y);
+      \else
+        \fill[blue!65!black] (\x,\y) circle[radius=.025];
+      \fi
+    }
+  }
+  \node at (0,-1.54) {$\mathbf F=(x^2,0,0)$};
+  \begin{scope}[xshift=6.0cm]
+    \draw[->,gray] (-1.8,0)--(2.04,0) node[right] {$x$};
+    \draw[->,gray] (0,-1.15)--(0,1.46) node[above] {$y$};
+    \foreach \x/\y in {-1/0,-.8/.8,0/1,.8/.8,1/0,.8/-.8,0/-1,-.8/-.8} {
+      \draw[->,blue!65!black] (\x,\y)--({\x+.38*\y},{\y-.38*\x});
+    }
+    \node at (0,-1.54) {$\mathbf F=(y,-x,0)$};
+  \end{scope}
+\end{tikzpicture}
+
+\small Left: horizontal speed decreases towards the axis on the left
+and increases away from it on the right. Right: the arrows are tangent
+to circles and point clockwise, as viewed from positive $z$.
+\end{center}
 
 For radial computations differentiate \(r^2=x_ix_i\):
 \[
@@ -269,6 +299,29 @@ The scale factors are \(1,\rho,1\). Indeed,
 with distance \(\rho\,d\varphi\) around a circle.
 One can take \(0\le\varphi<2\pi\), with a smooth chart locally
 away from its cut and the axis \(\rho=0\).
+On that chart \(\rho=\sqrt{x^2+y^2}\) and \(\varphi\) is the
+argument of \(x+iy\): \(\tan\varphi=y/x\) where defined,
+with the quadrant fixed by the signs of \(x,y\).
+
+\begin{center}
+\begin{tikzpicture}[scale=.87,>=stealth,every node/.style={font=\small}]
+  \draw[->,gray] (0,0)--(-.95,-.65) node[left] {$x$};
+  \draw[->,gray] (0,0)--(2.65,0) node[right] {$y$};
+  \draw[->,gray] (0,0)--(0,2.42) node[above] {$z$};
+  \coordinate (P0) at (1.2,-.57);
+  \coordinate (P) at (1.2,1.3);
+  \draw[->] (0,0)--(P0) node[pos=.66,below] {$\rho$};
+  \draw[densely dashed] (P0)--(P);
+  \draw[densely dashed] (0,1.87)--(P);
+  \fill (P) circle[radius=.025];
+  \draw[->,blue!65!black] (P)--++(.78,-.37) node[right] {$\mathbf e_\rho$};
+  \draw[->,blue!65!black] (P)--++(.6,.13) node[right] {$\mathbf e_\varphi$};
+  \draw[->,blue!65!black] (P)--++(0,.78) node[above] {$\mathbf e_z$};
+\end{tikzpicture}
+
+\small The local frame is attached to the point: the radial and
+azimuthal axes turn when the azimuth changes.
+\end{center}
 \end{eg}
 
 \begin{eg}[Spherical polar coordinates]
@@ -288,7 +341,12 @@ The unit basis is
 Here the scale factors are \(1,r,r\sin\theta\). In particular the
 circle of fixed \(r,\theta\) has radius \(r\sin\theta\), not \(r\).
 The coordinate formulas apply where \(r>0\) and \(0<\theta<\pi\),
-with a local choice of azimuth.
+with a local choice of azimuth. To recover the angles,
+\(\cos\theta=z/r\) fixes \(\theta\) on \([0,\pi]\), and
+\(\varphi\) has the same branch convention as in cylindrical
+coordinates. Where \(z\ne0\), the relation
+\(\tan\theta=\sqrt{x^2+y^2}/z\) follows; the sign of \(z\)
+distinguishes the two hemispheres.
 \end{eg}
 
 \subsubsection{Gradient, divergence and curl in these coordinates}

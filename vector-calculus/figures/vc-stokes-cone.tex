@@ -1,0 +1,35 @@
+% Same projection as the cap. Here a=.51 and b=1.15 in diagram units.
+\begin{tikzpicture}[scale=1.59,>=stealth]
+  \def\rA{.51}\def\rB{1.15}
+  \pgfmathsetmacro{\eta}{asin(.29)}
+  \fill[black!6]
+    ({-\rB*cos(\eta)},{\rB*(1-.29*sin(\eta))})
+    -- plot[domain={180+\eta}:{360-\eta},samples=38]
+       ({\rB*cos(\x)},{\rB*(1+.29*sin(\x))})
+    -- plot[domain={360-\eta}:{180+\eta},samples=38]
+       ({\rA*cos(\x)},{\rA*(1+.29*sin(\x))}) -- cycle;
+  \draw plot[domain=0:360,samples=50]
+    ({\rB*cos(\x)},{\rB*(1+.29*sin(\x))});
+  \draw[densely dashed,black!55] plot[domain=-\eta:{180+\eta},samples=26]
+    ({\rA*cos(\x)},{\rA*(1+.29*sin(\x))});
+  \draw plot[domain={180+\eta}:{360-\eta},samples=35]
+    ({\rA*cos(\x)},{\rA*(1+.29*sin(\x))});
+  \foreach \side in {-1,1}{
+    \draw ({\side*\rA*cos(\eta)},{\rA*(1-.29*sin(\eta))})
+      -- ({\side*\rB*cos(\eta)},{\rB*(1-.29*sin(\eta))});
+  }
+  \draw[densely dotted,arrows={-stealth}] (0,0) -- (0,1.64) node[above] {$z$};
+  \draw[arrows={-stealth},thick] plot[domain=-113:-67,samples=13]
+    ({\rB*cos(\x)},{\rB*(1+.29*sin(\x))});
+  \draw[arrows={-stealth},thick] plot[domain=-60:-121,samples=13]
+    ({\rA*cos(\x)},{\rA*(1+.29*sin(\x))});
+  \node[left] at (-1.13,1.12) {$C_b:\ +\varphi$};
+  \node[left] at (-.58,.42) {$-C_a:\ -\varphi$};
+  % At phi=-25 degrees, the normal is proportional to (-cos phi,-sin phi,1).
+  \pgfmathsetmacro{\px}{.8*cos(-25)}
+  \pgfmathsetmacro{\py}{.8*(1+.29*sin(-25))}
+  \draw[arrows={-stealth},thick] (\px,\py) -- ++({-.32*cos(-25)},{.32*(1-.29*sin(-25))})
+       node[right] {$\mathbf n$};
+  \node[right] at (1.17,1.18) {$z=b$};
+  \node[right] at (.56,.51) {$z=a$};
+\end{tikzpicture}

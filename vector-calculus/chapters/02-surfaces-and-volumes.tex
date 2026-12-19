@@ -40,10 +40,17 @@ parameter region $D'$. Write
   J=\frac{\partial(x,y)}{\partial(u,v)}
     =\begin{pmatrix}x_u&x_v\\y_u&y_v\end{pmatrix}.
 \]
-A small parameter rectangle maps, to first order, to the
-parallelogram with sides $\mathbf x_u\,\Delta u$ and
-$\mathbf x_v\,\Delta v$. Its area is
-$|\det J|\,\Delta u\,\Delta v$. Thus, by change of variables,
+Writing $\mathbf h=(\Delta u,\Delta v)^{\mathsf T}$, the local
+displacement is $J\mathbf h+o(|\mathbf h|)$. A small parameter
+rectangle therefore maps, to first order, to the parallelogram with
+sides $\mathbf x_u\,\Delta u$ and $\mathbf x_v\,\Delta v$. Their
+cross product (embedding the plane in $\mathbb R^3$) is normal to the
+plane with magnitude
+\[
+   |x_u y_v-y_u x_v|\,\Delta u\,\Delta v
+       =|\det J|\,\Delta u\,\Delta v.
+\]
+Thus, by change of variables,
 \[
   \boxed{\int_D\phi(x,y)\,dA
     =\iint_{D'}\phi(x(u,v),y(u,v))\,|\det J|\,du\,dv.}
@@ -64,7 +71,41 @@ Thus $dA=\rho\,d\rho\,d\varphi$. The origin and any chosen angular
 cut do not affect the integral, since they have area zero.
 
 On the first-quadrant disk of radius $R$, the parameter region is
-$[0,R]\times[0,\pi/2]$. Hence
+$[0,R]\times[0,\pi/2]$. The edge $\rho=0$ collapses to the origin;
+$\rho=R$ maps to the circular arc, and the angular edges map to the
+two straight radii. In particular a rectangular mesh cell maps to
+an annular sector, not a Cartesian rectangle.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \begin{scope}
+    \fill[black!8] (0,0) rectangle (2.65,1.85);
+    \fill[black!25] (1.15,.44) rectangle (1.77,.91);
+    \draw (0,0) rectangle (2.65,1.85);
+    \draw[->] (0,0)--(3.05,0) node[right] {$\rho$};
+    \draw[->] (0,0)--(0,2.18) node[above] {$\varphi$};
+    \node[below left] at (0,0) {$0$};
+    \node[below] at (2.65,0) {$R$};
+    \node[left] at (0,1.85) {$\pi/2$};
+    \node at (2.11,1.38) {$D'$};
+  \end{scope}
+  \draw[->] (3.55,1.05)--(4.65,1.05) node[midway,above] {\scriptsize polar map};
+  \begin{scope}[shift={(5.18,0)}]
+    \fill[black!8] (0,0)--(2.25,0) arc[start angle=0,end angle=90,radius=2.25]--cycle;
+    \fill[black!25] (21:.97)--(21:1.50)
+        arc[start angle=21,end angle=44,radius=1.50]--(44:.97)
+        arc[start angle=44,end angle=21,radius=.97]--cycle;
+    \draw (2.25,0) arc[start angle=0,end angle=90,radius=2.25];
+    \draw[->] (0,0)--(2.70,0) node[right] {$x$};
+    \draw[->] (0,0)--(0,2.63) node[above] {$y$};
+    \node[below left] at (0,0) {$0$};
+    \node[below] at (2.25,0) {$R$};
+    \node[left] at (0,2.25) {$R$};
+    \node at (1.24,1.30) {$D$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+Hence
 \[
   \int_D e^{-(x^2+y^2)/2}\,dA
     =\int_0^{\pi/2}\int_0^R e^{-\rho^2/2}\rho\,d\rho\,d\varphi
@@ -78,8 +119,8 @@ $\int_0^\infty e^{-x^2/2}\,dx=\sqrt{\pi/2}$.
 
 \subsection{Volume integrals}
 
-For a region $V\subseteq\mathbb R^3$, the integral
-$\int_V\phi\,dV$ is the limit of analogous sums
+For a region $V\subseteq\mathbb R^3$, the Cartesian volume element
+is $dV=dx\,dy\,dz$. The integral $\int_V\phi\,dV$ is the limit of analogous sums
 $\sum_j\phi(\mathbf x_j)\Delta V_j$. One can integrate between the
 lower and upper surfaces $z_1(x,y)$ and $z_2(x,y)$ over the
 projection $D$, or integrate first over the horizontal cross-section
@@ -88,10 +129,14 @@ $D(z)$:
   \int_V\phi\,dV
    =\int_D\left(\int_{z_1(x,y)}^{z_2(x,y)}
           \phi(x,y,z)\,dz\right)dA
-   =\int\left(\int_{D(z)}\phi(x,y,z)\,dA\right)dz.
+   =\int_{z_{\min}}^{z_{\max}}
+      \left(\int_{D(z)}\phi(x,y,z)\,dA\right)dz.
 \]
-For $\mathbf x=\mathbf x(u,v,w)$ the three first-order edge vectors
-form a parallelepiped. Its volume is the absolute scalar triple product
+Here $[z_{\min},z_{\max}]$ is the range of heights for a bounded
+region (use the corresponding improper limits when appropriate).
+In particular $\int_V dV$ is its volume. Under a smooth invertible
+change $\mathbf x=\mathbf x(u,v,w)$ with nonsingular derivative in the
+interior, the three first-order edge vectors form a parallelepiped. Its volume is the absolute scalar triple product
 of the edges. Consequently
 \[
   dV=\left|\det\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|
@@ -106,7 +151,14 @@ The ranges are $r\ge0$, $0\le\theta\le\pi$ and $0\le\varphi<2\pi$.
 The derivative columns in the $(r,\theta,\varphi)$ order are
 $\mathbf e_r,r\mathbf e_\theta,r\sin\theta\,\mathbf e_\varphi$,
 where the orthonormal spherical frame is right-handed off the
-axis. Thus
+axis. Explicitly the two angular unit vectors are
+\[
+  \mathbf e_\theta=(\cos\theta\cos\varphi,\cos\theta\sin\varphi,
+                    -\sin\theta),\qquad
+  \mathbf e_\varphi=(-\sin\varphi,\cos\varphi,0).
+\]
+Their cross product is $\mathbf e_r$; the scalar triple product
+of the three derivative columns is therefore $r^2\sin\theta$. Thus
 \[
  dV=r^2\sin\theta\,dr\,d\theta\,d\varphi.
 \]
@@ -162,8 +214,10 @@ the total mass and centre of mass:
  \mathbf X=\frac1M\int_V\rho(\mathbf x)\mathbf x\,dV \quad(M>0).
 \]
 For the solid upper hemisphere of constant density $\rho$,
-$M=2\pi\rho R^3/3$ and the horizontal components of $\mathbf X$
-vanish by symmetry. The vertical component is
+$M=2\pi\rho R^3/3$. The horizontal components vanish by reflection
+symmetry; equivalently, the $x$ and $y$ integrals contain respectively
+$\int_0^{2\pi}\cos\varphi\,d\varphi=0$ and
+$\int_0^{2\pi}\sin\varphi\,d\varphi=0$. The vertical component is
 \[
   \frac{\rho}{M}\int_H z\,dV
    =\frac{2\pi\rho}{M}\int_0^R r^3\,dr
@@ -193,8 +247,10 @@ set is a double cone, singular at its vertex.
 
 The boundary $\partial S$ of a smooth surface with boundary
 consists of curves with no endpoints, expressed formally as
-$\partial(\partial S)=0$. In the course, a \emph{closed} surface is
-a bounded surface without boundary. The two signs of a unit normal
+$\partial(\partial S)=0$. A surface is \emph{bounded} if it lies
+inside a ball of finite radius, and \emph{unbounded} otherwise.
+In the course, a \emph{closed} surface is a bounded surface without
+boundary (the regular closed surfaces used below are compact). The two signs of a unit normal
 give two local choices. A surface is \emph{orientable} if its unit
 normal can be chosen continuously everywhere. The sphere is
 orientable; the M\"obius band is not, although its boundary is a
@@ -205,7 +261,33 @@ below are taken on orientable surfaces.
 
 Near a regular parameter point, the coordinate increments determine
 a tangent parallelogram with area
-$|\mathbf x_u\times\mathbf x_v|\,du\,dv$. Thus
+$|\mathbf x_u\times\mathbf x_v|\,du\,dv$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.94]
+  \draw[black!40] (0,0) .. controls (1.4,.8) and (3.2,.38) .. (4.7,.96)
+     .. controls (5.08,1.63) and (5.11,2.13) .. (5.21,2.71)
+     .. controls (3.5,2.12) and (2.1,2.66) .. (.60,1.92)
+     .. controls (.30,1.29) and (.19,.71) .. cycle;
+  \draw[black!35] (.18,.60) .. controls (1.7,1.37) and (3.55,.91) .. (4.93,1.58);
+  \draw[black!35] (.37,1.26) .. controls (1.9,1.98) and (3.52,1.50) .. (5.07,2.15);
+  \draw[black!35] (1.37,.34) .. controls (1.47,1.09) and (1.80,1.86) .. (2.02,2.35);
+  \draw[black!35] (2.96,.49) .. controls (3.10,1.07) and (3.31,1.98) .. (3.58,2.40);
+  \coordinate (P) at (1.55,1.04);
+  \coordinate (U) at (3.22,1.13);
+  \coordinate (V) at (1.78,1.75);
+  \coordinate (Q) at (3.45,1.84);
+  \fill[black!17] (P)--(U)--(Q)--(V)--cycle;
+  \draw[densely dashed] (U)--(Q)--(V);
+  \draw[->,thick] (P)--(U) node[midway,below] {$\mathbf x_u\,du$};
+  \draw[->,thick] (P)--(V) node[midway,left] {$\mathbf x_v\,dv$};
+  \draw[->] (P)--(1.43,2.39) node[left] {$\mathbf n$};
+  \fill (P) circle (1.3pt) node[below left] {$\mathbf x(u,v)$};
+\end{tikzpicture}
+\end{center}
+The solid arrows are the first-order displacements, so the shaded
+parallelogram lies in the tangent plane rather than on the curved
+surface. Thus
 \[
   \boxed{\int_S\phi\,dS
    =\iint_D\phi(\mathbf x(u,v))|\mathbf x_u\times\mathbf x_v|\,du\,dv.}
@@ -257,6 +339,31 @@ reverses the flux. If $\mathbf F$ is a fluid velocity, the signed
 volume crossing a small patch during $\Delta t$ is approximately
 $\mathbf F\cdot\mathbf n\,\Delta S\,\Delta t$, so flux is the signed
 volume-flow rate through the surface.
+
+\begin{center}
+\begin{tikzpicture}[scale=.94]
+  \coordinate (A) at (1.15,.33);
+  \coordinate (B) at (1.72,1.66);
+  \coordinate (C) at (2.58,2.02);
+  \coordinate (D) at (2.01,.69);
+  \fill[black!12] (A)--(B)--(C)--(D)--cycle;
+  \draw (A)--(B)--(C)--(D)--cycle;
+  \node[below left] at (A) {$\Delta S$};
+  \draw[densely dashed] (2.86,.85)--(3.43,2.18)--(4.29,2.54)--(3.72,1.21)--cycle;
+  \draw[->,thick] (A)--(2.86,.85);
+  \draw[->,thick] (C)--(4.29,2.54) node[midway,above] {$\mathbf F\,\Delta t$};
+  \coordinate (P) at (1.90,1.05);
+  \coordinate (H) at (3.47,.91);
+  \coordinate (T) at (3.61,1.57);
+  \draw[->] (P)--(2.92,.96) node[midway,below] {$\mathbf n$};
+  \draw[dotted] (2.92,.96)--(H)--(T);
+  \draw[->,thick] (P)--(T);
+\end{tikzpicture}
+\end{center}
+In this schematic the solid patch and its dashed translate bound a
+swept prism. Its signed normal height is
+$\mathbf F\cdot\mathbf n\,\Delta t$; the part of the displacement
+parallel to the patch does not contribute to the volume.
 
 \begin{eg}
 Take $\mathbf F=(-x,0,z)$ on the outward-oriented spherical cap above.

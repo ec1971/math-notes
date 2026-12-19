@@ -57,7 +57,8 @@ have opposite outward normals on their common face, so their
 shared fluxes cancel. A staircase approximation by boxes suggests
 the result, but the convergence of the boundary flux should not
 be inferred from convergence of volumes alone. The following
-proof uses projected areas instead.
+proof uses projected areas instead. The componentwise idea also works in
+higher dimensions by projecting onto coordinate hyperplanes.
 
 \begin{lemma}[Planar divergence theorem]
 For a bounded planar region $D$ with piecewise smooth boundary
@@ -81,8 +82,15 @@ On the upper graph $n_y\,ds=|dx|$; on the lower graph
 $n_y\,ds=-|dx|$. Indeed $|dx|$ is the projection of the arc length
 onto the horizontal axis, and the sign records whether the outward
 normal has positive or negative $y$-component. Any vertical side
-has $n_y=0$. Thus the right side is the outward flux. Where a
-vertical line meets several intervals, apply the argument to each
+has $n_y=0$. Thus the right side is the outward flux.
+
+\begin{center}
+  \input{figures/vc-divergence-projection}
+  \par\smallskip{\small The same strip of width $dx$ meets both graphs; their outward normals
+  give opposite projection signs.}
+\end{center}
+
+Where a vertical line meets several intervals, apply the argument to each
 interval or subdivide into graph pieces; fluxes on internal cuts
 cancel. Interchanging $x$ and $y$ proves the result for the
 other coordinate component, and linearity gives the lemma.
@@ -198,8 +206,12 @@ opposite directions, so their integrals cancel. Thus the
 formula includes multiply connected regions with the indicated
 orientations, and no field values in the holes are required.
 For the field $P=x^2y$, $Q=xy^2$ used in the notes,
-the area integrand is $y^2-x^2$; the evaluation for the specific
-region is left to its example-sheet question.
+the area integrand is $y^2-x^2$. The pictured region lies between
+the parabola $y^2=4ax$ and the line $x=a$, where $a>0$:
+\[
+   A=\{(x,y):0\le x\le a,\ -2\sqrt{ax}\le y\le2\sqrt{ax}\}.
+\]
+The evaluation is left to Example Sheet~1, Question~9.
 
 \subsection{Stokes' theorem}
 \label{vc-stokes-theorem}
@@ -231,8 +243,12 @@ and shrinking to $\mathbf x$, Stokes' theorem gives
 \]
 Thus the normal component is circulation per unit area. On
 adjoining surface pieces the circulation around each is counted
-with opposite directions on the shared edge, so only the outer
-boundary remains.
+with opposite directions on the shared edge, leaving only $\partial S$.
+
+\begin{center}
+  \input{figures/vc-stokes-shared-edge}
+  \par\smallskip{\small Consistent normals give opposite traversals of the shared edge.}
+\end{center}
 
 \begin{cor}[Irrotational fields]
 If $\nabla\times\mathbf F=0$ on an open region and every closed
@@ -254,7 +270,12 @@ outside the domain.
 
 \begin{eg}[A spherical cap]
 Take the outward-oriented sphere of radius $R$ restricted to
-$0\le\theta\le\alpha$, and $\mathbf F=(0,xz,0)$.
+$0\le\theta\le\alpha$, with $0<\alpha<\pi$, and $\mathbf F=(0,xz,0)$.
+
+\begin{center}
+  \input{figures/vc-stokes-cap}
+  \par\smallskip{\small The radial normal points out of the sphere; its induced rim direction is increasing $\varphi$.}
+\end{center}
 Its curl is $(-x,0,z)$. On the sphere
 $\mathbf n=(x,y,z)/R$. Integrating first in $\varphi$,
 \[
@@ -263,12 +284,15 @@ $\mathbf n=(x,y,z)/R$. Integrating first in $\varphi$,
   &= R^3\int_0^\alpha\!\int_0^{2\pi}
         (\cos^2\theta-\sin^2\theta\cos^2\varphi)
         \sin\theta\,d\varphi\,d\theta\\
-  &=\pi R^3\sin^2\alpha\cos\alpha.
+  &=\pi R^3\int_0^\alpha(3\cos^2\theta-1)\sin\theta\,d\theta
+    =\pi R^3\sin^2\alpha\cos\alpha.
  \end{aligned}
 \]
 For the boundary circle, increasing $\varphi$ in
 $\mathbf x(\varphi)=R(\sin\alpha\cos\varphi,\sin\alpha\sin\varphi,
-\cos\alpha)$ gives the induced orientation. Since
+\cos\alpha)$ gives the induced orientation: on the rim,
+$\mathbf e_\varphi\times\mathbf e_r=\mathbf e_\theta$, which
+points towards larger $\theta$, out of the cap. Since
 $dy=R\sin\alpha\cos\varphi\,d\varphi$, the circulation is
 \[
    \oint_C xz\,dy
@@ -278,15 +302,26 @@ $dy=R\sin\alpha\cos\varphi\,d\varphi$, the circulation is
 \end{eg}
 
 \begin{eg}[The lateral surface of a truncated cone]
-Parametrise $z^2=x^2+y^2$, $0<a\le z\le b$, by
+For $0<a<b$, parametrise $z^2=x^2+y^2$, $a\le z\le b$, by
 $\mathbf x(\rho,\varphi)=(\rho\cos\varphi,\rho\sin\varphi,\rho)$,
-where $a\le\rho\le b$ and $0\le\varphi<2\pi$. Take the
+where $a\le\rho\le b$ and $0\le\varphi<2\pi$. The coordinate
+tangents are $\mathbf x_\rho=\mathbf e_\rho+\mathbf e_z$ and
+$\mathbf x_\varphi=\rho\mathbf e_\varphi$, with
+$\mathbf e_\rho=(\cos\varphi,\sin\varphi,0)$. Take the
 orientation given by
 \[
    \mathbf x_\rho\times\mathbf x_\varphi
       =\rho(-\cos\varphi,-\sin\varphi,1),
 \]
-whose radial component points inward. For the same field
+whose radial component points inward and whose vertical component
+points up.
+
+\begin{center}
+  \input{figures/vc-stokes-cone}
+  \par\smallskip{\small The normal points inward and up; the upper and lower rims have opposite senses.}
+\end{center}
+
+For the same field
 $\mathbf F=(0,xz,0)$,
 \[
   (\nabla\times\mathbf F)\cdot d\mathbf S
@@ -296,7 +331,10 @@ $\mathbf F=(0,xz,0)$,
      =\pi(b^3-a^3).
 \]
 The induced boundary is $C_b-C_a$, where each $C_r$ is
-parametrised with increasing $\varphi$. On $C_r$, $xz\,dy
+parametrised with increasing $\varphi$. Indeed
+$\mathbf e_\varphi\times(-\mathbf e_\rho+\mathbf e_z)
+=\mathbf e_\rho+\mathbf e_z$ goes up the cone, out at $z=b$;
+the opposite tangent is needed at $z=a$. On $C_r$, $xz\,dy
 =r^3\cos^2\varphi\,d\varphi$, so the two circle contributions
 give $\pi b^3-\pi a^3$. Reversing the chosen normal reverses
 both sides.
@@ -356,8 +394,16 @@ $\nabla\times\mathbf B=\mu_0\mathbf J$. Stokes' theorem gives
 \]
 where $I$ is the signed current through $S$. For an ideal
 infinitely long straight wire along the $z$-axis, take $S$ to
-be a transverse disk of radius $\rho$ exterior to the wire
-at its rim, with upward normal. The azimuthal field form for
+be a transverse disk of radius $\rho$ whose rim is outside the
+wire, with upward normal. Its positive boundary direction is
+increasing $\varphi$.
+
+\begin{center}
+  \input{figures/vc-stokes-wire}
+  \par\smallskip{\small The current is drawn along $+z$; the chosen normal fixes the positive circulation on the rim.}
+\end{center}
+
+The azimuthal field form for
 the straight wire is
 $\mathbf B=b(\rho)(-\sin\varphi,\cos\varphi,0)$. On the circular
 rim,
