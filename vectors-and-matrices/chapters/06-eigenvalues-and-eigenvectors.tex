@@ -109,6 +109,11 @@ The zero vector belongs to $E_\lambda$ but is not an eigenvector.
 In particular $m_\lambda\ge1$. The bound $m_\lambda\le M_\lambda$
 will follow from the basis calculation below.
 
+The \emph{defect} of $\lambda$ (Zhang) is
+$\Delta_\lambda=M_\lambda-m_\lambda$; it measures how many
+eigenvector directions are missing relative to the algebraic
+multiplicity.
+
 \begin{eg}
 Let
 \[
@@ -137,7 +142,7 @@ $v_1=-v_2+v_3$ and
 \[
   E_{-2}=\operatorname{span}\{(-1,1,0)^\top,(1,0,1)^\top\}.
 \]
-Hence $m_{-2}=2<3=M_{-2}$.
+Hence $m_{-2}=2<3=M_{-2}$, so $\Delta_{-2}=1$.
 \end{eg}
 
 \begin{prop}[Independence across distinct eigenspaces]
@@ -391,6 +396,23 @@ $\ker_{\mathbb R}(A-\lambda I)$ spans the complex eigenspace over
 $\mathbb C$; it is also independent over $\mathbb C$, by separating
 real and imaginary parts of a linear relation.
 \end{proof}
+
+For completeness, the Gram--Schmidt construction used by Zhang
+works with the complex inner product as well as the real one.
+Starting with independent $\mathbf w_1,\ldots,\mathbf w_r$, define
+successively
+\[
+ \mathbf v_j=\mathbf w_j-\sum_{i<j}
+        \mathbf u_i(\mathbf u_i^\dagger\mathbf w_j),
+ \qquad \mathbf u_j=\frac{\mathbf v_j}{\|\mathbf v_j\|}.
+\]
+Each subtracted term is the projection along $\mathbf u_i$,
+so $\mathbf v_j$ is orthogonal to the preceding $\mathbf u_i$.
+It is nonzero by independence of the $\mathbf w_j$, since the
+preceding $\mathbf u_i$ span the preceding $\mathbf w_i$.
+The span is unchanged at each step because $\mathbf v_j$
+differs from $\mathbf w_j$ by a vector in the preceding span.
+In particular this can be done entirely within one eigenspace.
 
 \subsubsection{Unitary and orthogonal diagonalisation}
 \label{sec:vm-unitary-orthogonal-diagonalisation}
@@ -662,7 +684,25 @@ Since $A=PDP^{-1}$, evaluation commutes with this similarity:
 \[
   \chi_A(A)=P\chi_A(D)P^{-1}=0.
 \]
-The theorem does not require a basis of eigenvectors. The
-general proof for non-diagonalisable matrices, beyond the
-direct $2\times2$ check, is outside the scope here.
+\end{proof}
+
+\begin{proof}[Adjugate proof (non-examinable)]
+This argument, following Zhang, does not assume an eigenbasis. Since each
+cofactor of $A-tI$ has degree at most $n-1$, write
+$\operatorname{adj}(A-tI)=\sum_{r=0}^{n-1} B_r t^r$.
+The adjugate identity gives the matrix polynomial identity
+\[
+ \left(\sum_{r=0}^{n-1}B_r t^r\right)(A-tI)
+     =\chi_A(t)I .
+\]
+Put $B_{-1}=B_n=0$. Comparing coefficients gives
+$c_r I=B_rA-B_{r-1}$ for $0\le r\le n$. Multiply the
+$r$th identity on the right by $A^r$ and sum:
+\[
+ \sum_{r=0}^n c_rA^r
+   =\sum_{r=0}^n\bigl(B_rA^{r+1}-B_{r-1}A^r\bigr)=0.
+\]
+The terms cancel in adjacent pairs. Keeping the powers on the
+right makes the calculation valid without assuming that the
+coefficient matrices commute with $A$.
 \end{proof}
