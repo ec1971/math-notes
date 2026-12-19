@@ -1,0 +1,668 @@
+% !TeX root = ../main.tex
+% Primary: Daniel Naylor, Vectors and Matrices, Ch. 6 (printed pp. 80--97).
+% Secondary check: Zixuan Zhang, Vectors and Matrices (Michaelmas 2025).
+\section{Eigenvalues and Eigenvectors}
+\label{sec:vm-eigenvalues-and-eigenvectors}
+
+A linear map generally changes both the magnitude and direction of
+a vector. We look first for directions in which its action reduces
+to multiplication by a scalar. When those directions supply a basis,
+the map has a diagonal matrix in that basis.
+
+\subsection{Eigenvalues and eigenvectors}
+
+\begin{defi}
+Let $T:V\to V$ be linear over $\mathbb F=\mathbb R$ or $\mathbb C$.
+A nonzero vector $\mathbf v\in V$ is an \emph{eigenvector} with
+\emph{eigenvalue} $\lambda\in\mathbb F$ if $T(\mathbf v)=\lambda\mathbf v$.
+\end{defi}
+
+For a matrix $A$ on $\mathbb F^n$,
+\[
+  A\mathbf v=\lambda\mathbf v
+  \quad\Longleftrightarrow\quad
+  (A-\lambda I)\mathbf v=\mathbf 0.
+\]
+Thus a nonzero solution exists precisely when $A-\lambda I$ is
+singular, by the determinant criterion from
+\autoref{sec:vm-determinants-and-inverses}. With the convention used here, the \emph{characteristic polynomial}
+is $\chi_A(t)=\det(A-tI)$. First find the roots in the chosen field;
+then solve $(A-\lambda I)\mathbf v=\mathbf0$ for each root.
+
+\begin{eg}[A complex matrix with distinct roots]
+For $A=\begin{pmatrix}2&i\\-i&2\end{pmatrix}$ on $\mathbb C^2$,
+\[
+  \chi_A(t)=(2-t)^2-1,
+\]
+with roots $1$ and $3$. At $\lambda=1$ the first row gives
+$v_1+iv_2=0$; at $\lambda=3$ it gives $-v_1+iv_2=0$.
+The second row is redundant in each case, so the eigenvectors are
+the nonzero multiples of $(1,i)^\top$ and $(1,-i)^\top$ respectively.
+\end{eg}
+
+\begin{eg}[A double root with only one eigenvector direction]
+For $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ on $\mathbb R^2$,
+$\chi_A(t)=(1-t)^2$. At the sole eigenvalue $1$ the equation is
+$v_2=0$, so all eigenvectors are nonzero multiples of $(1,0)^\top$.
+A double root therefore need not give two independent eigenvectors.
+\end{eg}
+
+\begin{eg}
+For the plane rotation
+\[
+  U=\begin{pmatrix}\cos\theta&-\sin\theta\\
+                    \sin\theta&\cos\theta\end{pmatrix},
+  \qquad
+  \chi_U(t)=t^2-2t\cos\theta+1.
+\]
+Over $\mathbb C$, the roots are $e^{\pm i\theta}$ and the corresponding
+directions, when $\sin\theta\ne0$, are $(1,\mp i)^\top$, as direct
+multiplication shows. For $\sin\theta\ne0$ there is no real eigenvalue.
+When $\theta\in\pi\mathbb Z$, $U=\cos\theta\,I$; the roots coincide,
+and every nonzero vector over the chosen field is an eigenvector.
+\end{eg}
+
+\begin{prop}[Characteristic roots, trace and determinant]
+For $A$ of size $n\times n$ with $n\ge1$, let $\lambda_1,\ldots,\lambda_n$
+be the complex roots of $\chi_A$, counted with multiplicity. There are
+$n$ such roots, in particular at least one complex eigenvalue. Then
+\[
+  \chi_A(t)=(-1)^n\prod_{j=1}^n(t-\lambda_j),\qquad
+  \operatorname{tr}A=\sum_{j=1}^n\lambda_j,\qquad
+  \det A=\prod_{j=1}^n\lambda_j.
+\]
+If $A$ has real entries, its non-real roots occur in conjugate pairs
+with equal multiplicity.
+\end{prop}
+\begin{proof}
+In the determinant expansion of $A-tI$, factors of $t$ occur only
+on the diagonal. The leading coefficient is $(-1)^n$; the coefficient
+of $t^{n-1}$ is $(-1)^{n-1}\sum_j A_{jj}$, since a nonidentity
+permutation moves at least two indices. The fundamental theorem of
+algebra gives the displayed factorization. Comparing the coefficient
+of $t^{n-1}$ gives the trace; substituting $t=0$ gives the determinant.
+For real $A$ the coefficients are real, so conjugation takes each
+root to its conjugate and preserves its multiplicity.
+\end{proof}
+
+For a diagonal matrix these facts are immediate: its diagonal entries
+are the roots, and its standard basis vectors are eigenvectors. For
+a real matrix a non-real characteristic root is an eigenvalue only
+after the field is extended to $\mathbb C$.
+
+\subsection{Eigenspaces and multiplicities}
+
+\begin{defi}
+For an eigenvalue $\lambda$ of $A$, its \emph{eigenspace} is
+\[
+  E_\lambda=\ker(A-\lambda I)
+    =\{\mathbf v:A\mathbf v=\lambda\mathbf v\}.
+\]
+Its \emph{geometric multiplicity} is $m_\lambda=\dim E_\lambda$,
+the nullity of $A-\lambda I$;
+its \emph{algebraic multiplicity} $M_\lambda$ is the multiplicity of
+$\lambda$ as a root of $\chi_A$, so
+$\chi_A(t)=(t-\lambda)^{M_\lambda}f(t)$ with $f(\lambda)\ne0$.
+\end{defi}
+
+The zero vector belongs to $E_\lambda$ but is not an eigenvector.
+In particular $m_\lambda\ge1$. The bound $m_\lambda\le M_\lambda$
+will follow from the basis calculation below.
+
+\begin{eg}
+Let
+\[
+  A=\begin{pmatrix}-2&2&-3\\2&1&-6\\-1&-2&0\end{pmatrix},
+  \qquad \chi_A(t)=(5-t)(t+3)^2.
+\]
+At $5$, subtracting $5I$ and reducing the rows gives $v_2=2v_1$ and $v_3=-v_1$,
+whereas at $-3$ all rows are multiples of $(1,2,-3)$, so
+$v_1=-2v_2+3v_3$. Thus
+\[
+  E_5=\operatorname{span}\{(1,2,-1)^\top\},\qquad
+  E_{-3}=\operatorname{span}\{(-2,1,0)^\top,(3,0,1)^\top\}.
+\]
+The geometric multiplicities are $1$ and $2$, agreeing with the
+respective algebraic multiplicities.
+\end{eg}
+
+\begin{eg}
+Let
+\[
+  A=\begin{pmatrix}-3&-1&1\\-1&-3&1\\-2&-2&0\end{pmatrix},
+  \qquad \chi_A(t)=-(t+2)^3.
+\]
+The rows of $A+2I$ are multiples of $(-1,-1,1)$, so
+$v_1=-v_2+v_3$ and
+\[
+  E_{-2}=\operatorname{span}\{(-1,1,0)^\top,(1,0,1)^\top\}.
+\]
+Hence $m_{-2}=2<3=M_{-2}$.
+\end{eg}
+
+\begin{prop}[Independence across distinct eigenspaces]
+Eigenvectors $\mathbf v_1,\ldots,\mathbf v_r$ with pairwise distinct
+eigenvalues $\lambda_1,\ldots,\lambda_r$ are linearly independent.
+More generally, the union of bases chosen for the corresponding
+eigenspaces is linearly independent.
+\end{prop}
+\begin{proof}
+For the first assertion, suppose there is a nontrivial relation
+$\sum_j a_j\mathbf v_j=\mathbf0$ with as few nonzero coefficients as
+possible. Relabel so $a_1\ne0$. Applying $A-\lambda_1I$ gives
+\[
+  \sum_{j>1}a_j(\lambda_j-\lambda_1)\mathbf v_j=\mathbf0.
+\]
+There were at least two nonzero coefficients, and precisely one has
+been removed, contradicting minimality.
+
+Alternatively, applying $\prod_{j\ne k}(A-\lambda_jI)$ to the relation
+kills all terms except
+$a_k\prod_{j\ne k}(\lambda_k-\lambda_j)\mathbf v_k$.
+The nonzero factors imply $a_k=0$ for each $k$.
+
+For the union of bases, group a relation by eigenspace to obtain
+$\sum_j\mathbf w_j=\mathbf0$ with $\mathbf w_j\in E_{\lambda_j}$.
+The same product isolates $\mathbf w_k$ and forces it to vanish.
+Independence within each chosen basis then forces all original
+coefficients to vanish.
+\end{proof}
+
+\subsection{Diagonalisability and similarity}
+
+\subsubsection{The eigenbasis criterion}
+
+An eigenvector is a direction on which $A$ acts by scalar
+multiplication. A basis of such directions lets us describe the
+action on an arbitrary vector by scaling its coordinates separately.
+
+\begin{prop}[An eigenbasis gives a diagonal matrix]
+Let $A$ be an $n\times n$ matrix over $\mathbb F=\mathbb R$
+or $\mathbb C$. There is a basis of eigenvectors
+$\mathbf v_1,\ldots,\mathbf v_n$ for $\mathbb F^n$, with
+$A\mathbf v_i=\lambda_i\mathbf v_i$, if and only if there is an
+invertible matrix $P$ over $\mathbb F$ such that
+\[
+  P^{-1}AP=D,\qquad D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n).
+\]
+In this case $A$ is \emph{diagonalisable} over $\mathbb F$.
+\end{prop}
+\begin{proof}
+Let the columns of $P$ be $\mathbf v_1,\ldots,\mathbf v_n$.
+Column $i$ of $AP$ is $A\mathbf v_i$, whereas column $i$
+of $PD$ is $\lambda_i\mathbf v_i$. Thus $AP=PD$ if and
+only if the columns satisfy the eigenvector equations with the
+eigenvalues in the same order. Those columns form a basis if and
+only if $P$ is invertible, in which case $AP=PD$ is equivalent
+to $P^{-1}AP=D$.
+\end{proof}
+
+\begin{eg}
+The rotation
+\[
+  U=\begin{pmatrix}\cos\theta&-\sin\theta\\
+                    \sin\theta&\cos\theta\end{pmatrix}
+\]
+has eigenvectors $(1,-i)^\top,(1,i)^\top$ with eigenvalues
+$e^{i\theta},e^{-i\theta}$, respectively. These vectors are
+independent over $\mathbb C$, since the determinant of the
+matrix formed by taking them as columns is $2i$. Hence
+\[
+  P=\begin{pmatrix}1&1\\-i&i\end{pmatrix},\qquad
+  P^{-1}=\frac12\begin{pmatrix}1&i\\1&-i\end{pmatrix},
+  \qquad
+  P^{-1}UP=\begin{pmatrix}e^{i\theta}&0\\0&e^{-i\theta}\end{pmatrix}.
+\]
+If $\sin\theta\ne0$, neither eigenvalue is real, so $U$ is not
+diagonalisable over $\mathbb R$. If $\sin\theta=0$, then
+$U=I$ or $-I$, which is already diagonal over $\mathbb R$.
+\end{eg}
+
+\subsubsection{Criteria from the multiplicities}
+
+\begin{prop}[Geometric multiplicity cannot exceed algebraic multiplicity]
+For every eigenvalue $\lambda$, $m_\lambda\le M_\lambda$.
+\end{prop}
+\begin{proof}
+Extend a basis of $E_\lambda$ to a basis of the whole space and
+let $P$ contain these vectors as columns, with the eigenvectors first.
+For $m=m_\lambda$, the first $m$ columns of $P^{-1}AP$ are
+$\lambda\mathbf e_1,\ldots,\lambda\mathbf e_m$. Consequently
+\[
+ P^{-1}(A-tI)P=
+ \begin{pmatrix}
+  (\lambda-t)I_m & B\\
+  0 & C-tI_{n-m}
+ \end{pmatrix}
+\]
+for suitable blocks $B,C$. The determinant is unchanged by
+conjugation with $P$. Expanding down the first $m$ columns now
+extracts $(\lambda-t)^m$, leaving $\det(C-tI_{n-m})$.
+Thus $\chi_A$ vanishes to order at least $m$ at $\lambda$.
+\end{proof}
+
+\begin{thm}[Criteria for diagonalisability]
+Let $A$ be an $n\times n$ matrix over $\mathbb F$, and
+let $\lambda_1,\ldots,\lambda_r$ be its distinct eigenvalues
+in $\mathbb F$. Then $A$ is diagonalisable over $\mathbb F$
+if and only if its characteristic polynomial splits over
+$\mathbb F$ and
+\[
+  m_{\lambda_i}=M_{\lambda_i}\qquad(1\le i\le r).
+\]
+In particular, $n$ distinct eigenvalues in $\mathbb F$ suffice.
+\end{thm}
+\begin{proof}
+Choose a basis in each eigenspace. Their union is linearly
+independent by the independence of distinct eigenspaces. It has
+$\sum_i m_{\lambda_i}$ elements and spans all the eigenvectors,
+so an eigenbasis exists exactly when $\sum_i m_{\lambda_i}=n$.
+But $m_{\lambda_i}\le M_{\lambda_i}$ for every $i$, and
+\[
+  \sum_i m_{\lambda_i}\le\sum_i M_{\lambda_i}\le n.
+\]
+Equality in the second inequality holds exactly when there are
+no roots still missing over $\mathbb F$; equality in the first
+then holds exactly when every multiplicity agrees. In the
+distinct-eigenvalue case, one nonzero vector from each of the
+$n$ eigenspaces already gives an eigenbasis.
+\end{proof}
+
+\begin{eg}
+Return to the two $3\times3$ matrices from the multiplicity
+examples. For the first, the eigenvalue $5$ has both multiplicities
+$1$ and the eigenvalue $-3$ has both multiplicities $2$.
+Putting the earlier eigenspace bases into the columns gives
+\[
+  A=\begin{pmatrix}-2&2&-3\\2&1&-6\\-1&-2&0\end{pmatrix},
+  \quad
+  P=\begin{pmatrix}1&-2&3\\2&1&0\\-1&0&1\end{pmatrix},
+  \quad
+  P^{-1}=\frac18
+    \begin{pmatrix}1&2&-3\\-2&4&6\\1&2&5\end{pmatrix}.
+\]
+Indeed $AP=P\operatorname{diag}(5,-3,-3)$, so
+$P^{-1}AP=\operatorname{diag}(5,-3,-3)$.
+
+For the second,
+\[
+  A=\begin{pmatrix}-3&-1&1\\-1&-3&1\\-2&-2&0\end{pmatrix},
+\]
+the only eigenvalue is $-2$, with $M_{-2}=3$ and $m_{-2}=2$.
+Hence $A$ is not diagonalisable. There is also a direct check:
+if $P^{-1}AP$ were diagonal then it would have to be $-2I$,
+which would give $A=P(-2I)P^{-1}=-2I$, a contradiction.
+\end{eg}
+
+\subsubsection{Similarity and its invariants}
+\label{sec:vm-similarity-invariants}
+
+\begin{defi}[Similarity]
+Two $n\times n$ matrices $A,B$ over $\mathbb F$ are
+\emph{similar} over $\mathbb F$ if $B=P^{-1}AP$ for some
+invertible $P$ over $\mathbb F$.
+\end{defi}
+
+This is an equivalence relation. The identity matrix gives
+reflexivity, $A=PBP^{-1}$ gives symmetry, and if
+$C=Q^{-1}BQ$, then $C=(PQ)^{-1}A(PQ)$, giving transitivity.
+When $P$'s columns are taken as a new basis, $A$ and $B$
+describe the same linear map in the old and new coordinates.
+Eigenspace coordinates transform in the same way:
+$B\mathbf x=\lambda\mathbf x$ iff
+$A(P\mathbf x)=\lambda(P\mathbf x)$.
+
+\begin{prop}[Invariants under similarity]
+Suppose $B=P^{-1}AP$. Then $B^r=P^{-1}A^rP$ for integers
+$r\ge0$. If either matrix is invertible, so is the other, with
+$B^{-1}=P^{-1}A^{-1}P$. Moreover
+\[
+  \operatorname{tr}B=\operatorname{tr}A,\qquad
+  \det B=\det A,\qquad
+  \chi_B(t)=\chi_A(t).
+\]
+\end{prop}
+\begin{proof}
+In a product of copies of $P^{-1}AP$ the adjacent factors
+$PP^{-1}$ cancel, giving the powers formula (also immediate for
+$r=0$). Multiplying $P^{-1}AP$ by $P^{-1}A^{-1}P$ in either
+order gives $I$; applying the same argument with $A,B$ reversed
+handles the other implication.
+
+Cyclicity of trace gives
+$\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(APP^{-1})
+=\operatorname{tr}A$. Multiplicativity of the determinant gives
+$\det(P^{-1}AP)=(\det P)^{-1}(\det A)(\det P)=\det A$.
+Finally,
+\[
+  B-tI=P^{-1}(A-tI)P,
+\]
+since $P^{-1}IP=I$, so taking determinants of these similar
+matrices gives the characteristic-polynomial identity.
+\end{proof}
+
+\subsection{Hermitian and symmetric matrices}
+
+\subsubsection{Real eigenvalues and orthogonal eigenspaces}
+
+Recall that a complex matrix $A$ is \emph{Hermitian} if
+$A^\dagger=A$, or equivalently $A_{ij}=\overline{A_{ji}}$.
+For a real matrix this reduces to symmetry, $A^\top=A$.
+The complex inner product is
+$\mathbf v^\dagger\mathbf w=\sum_i\overline{v_i}w_i$; on real vectors
+it is $\mathbf v^\top\mathbf w=\mathbf v\cdot\mathbf w$.
+For Hermitian $A$, the adjoint moves $A$ from one argument
+to the other:
+\[
+  (A\mathbf v)^\dagger\mathbf w
+  =\mathbf v^\dagger A^\dagger\mathbf w
+  =\mathbf v^\dagger A\mathbf w.
+\]
+
+\begin{prop}[Eigenvalues and eigenspaces of a Hermitian matrix]
+Every eigenvalue of a Hermitian matrix is real, and its distinct
+eigenspaces are orthogonal. If the matrix is real symmetric,
+each eigenspace admits a basis of real eigenvectors.
+\end{prop}
+\begin{proof}
+If $A\mathbf v=\lambda\mathbf v$ with $\mathbf v\ne0$, then
+\[
+  \lambda\mathbf v^\dagger\mathbf v
+  =\mathbf v^\dagger A\mathbf v
+  =(A\mathbf v)^\dagger\mathbf v
+  =\overline{\lambda}\mathbf v^\dagger\mathbf v.
+\]
+Since $\mathbf v^\dagger\mathbf v>0$, it follows that
+$\lambda=\overline{\lambda}$. If $A\mathbf w=\mu\mathbf w$, then
+\[
+  \mu\mathbf v^\dagger\mathbf w
+  =\mathbf v^\dagger A\mathbf w
+  =(A\mathbf v)^\dagger\mathbf w
+  =\lambda\mathbf v^\dagger\mathbf w.
+\]
+Thus $\lambda\ne\mu$ gives $\mathbf v^\dagger\mathbf w=0$.
+
+If $A$ is real and $\mathbf v=\mathbf u+i\mathbf z$ is a complex
+eigenvector, then $\lambda$ is real and comparison of real and
+imaginary parts gives $A\mathbf u=\lambda\mathbf u$ and
+$A\mathbf z=\lambda\mathbf z$. At least one of $\mathbf u,\mathbf z$
+is nonzero. The same separation shows that any real basis of
+$\ker_{\mathbb R}(A-\lambda I)$ spans the complex eigenspace over
+$\mathbb C$; it is also independent over $\mathbb C$, by separating
+real and imaginary parts of a linear relation.
+\end{proof}
+
+\subsubsection{Unitary and orthogonal diagonalisation}
+\label{sec:vm-unitary-orthogonal-diagonalisation}
+
+\begin{thm}[Unitary and orthogonal diagonalisation]
+Every Hermitian matrix has an orthonormal eigenbasis
+$\mathbf u_1,\ldots,\mathbf u_n$. With
+$P=(\mathbf u_1\ \cdots\ \mathbf u_n)$ and
+$D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$,
+\[
+  \mathbf u_i^\dagger\mathbf u_j=\delta_{ij},\qquad
+  P^\dagger=P^{-1},\qquad P^\dagger AP=D.
+\]
+For a real symmetric matrix, the eigenbasis can be chosen real:
+$P$ is orthogonal and $P^\top AP=D$.
+\end{thm}
+
+The existence of an eigenbasis is the diagonalisability part of the
+theorem; its proof is not required in Naylor's notes. Once existence
+is known, choose an orthonormal basis separately in each eigenspace.
+Gram--Schmidt stays within that eigenspace, and distinct eigenspaces
+are already orthogonal. For the real symmetric case choose real bases
+and perform Gram--Schmidt over $\mathbb R$. Finally $AP=PD$ by
+columns, and $P^\dagger P=I$ by orthonormality.
+
+\begin{eg}
+For
+\[
+  A=\begin{pmatrix}2&i\\-i&2\end{pmatrix},
+\]
+the eigenvalues are $1,3$, with respective eigenvectors
+$(1,i)^\top,(1,-i)^\top$. Normalising gives
+\[
+  P=\frac{1}{\sqrt{2}}\begin{pmatrix}1&1\\ i&-i\end{pmatrix}.
+\]
+The inner product of the columns is
+$\tfrac12(1+(-i)(-i))=0$; both have norm one. Hence $P$ is unitary
+and $P^\dagger AP=\operatorname{diag}(1,3)$.
+\end{eg}
+
+\begin{eg}
+For
+\[
+  A=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix},
+\]
+one has
+$A\mathbf x=(x_1+x_2+x_3)(1,1,1)^\top-\mathbf x$.
+Thus $A$ acts by $-1$ on the plane $x_1+x_2+x_3=0$
+and by $2$ along $(1,1,1)^\top$. An orthonormal eigenbasis is
+\[
+  \mathbf u_1=\frac{1}{\sqrt2}\begin{pmatrix}1\\-1\\0\end{pmatrix},
+  \qquad
+  \mathbf u_2=\frac{1}{\sqrt6}\begin{pmatrix}1\\1\\-2\end{pmatrix},
+  \qquad
+  \mathbf u_3=\frac{1}{\sqrt3}\begin{pmatrix}1\\1\\1\end{pmatrix}.
+\]
+With these columns, $P$ is real orthogonal and
+$P^\top AP=\operatorname{diag}(-1,-1,2)$.
+\end{eg}
+
+\subsection{Quadratic forms}
+
+\subsubsection{Principal axes}
+
+\begin{eg}
+Consider $F(\mathbf x)=2x_1^2-4x_1x_2+5x_2^2$. Its matrix is
+\[
+  A=\begin{pmatrix}2&-2\\-2&5\end{pmatrix},
+  \qquad F(\mathbf x)=\mathbf x^\top A\mathbf x.
+\]
+The off-diagonal entries are $-2$, not $-4$, since each contributes
+one term to the coefficient of $x_1x_2$.
+The characteristic polynomial is $t^2-7t+6=(t-1)(t-6)$.
+Corresponding orthonormal eigenvectors are
+\[
+  \mathbf u_1=\frac1{\sqrt5}\binom{2}{1},
+  \qquad
+  \mathbf u_2=\frac1{\sqrt5}\binom{-1}{2}.
+\]
+The coordinates $x'_i=\mathbf u_i\cdot\mathbf x$ thus satisfy
+\[
+  x'_1=\frac{2x_1+x_2}{\sqrt5},\qquad
+  x'_2=\frac{-x_1+2x_2}{\sqrt5},\qquad
+  F(\mathbf x)=(x'_1)^2+6(x'_2)^2.
+\]
+The transformation preserves length:
+$(x'_1)^2+(x'_2)^2=x_1^2+x_2^2$.
+\end{eg}
+
+\begin{defi}[Quadratic form]
+A real \emph{quadratic form} is a function $F:\mathbb R^n\to\mathbb R$
+of the form
+\[
+  F(\mathbf x)=\mathbf x^\top A\mathbf x=x_iA_{ij}x_j,
+\]
+where $A$ is real symmetric.
+\end{defi}
+
+\begin{prop}[Principal axes]
+For the symmetric matrix $A$ of a quadratic form, take an orthonormal
+eigenbasis $\mathbf u_1,\ldots,\mathbf u_n$ as in
+\autoref{sec:vm-unitary-orthogonal-diagonalisation}. Suppose it has
+eigenvalues $\lambda_1,\ldots,\lambda_n$. In the coordinates
+$x'_i=\mathbf u_i\cdot\mathbf x$,
+\[
+  \boxed{F(\mathbf x)=\sum_{i=1}^n\lambda_i(x'_i)^2.}
+\]
+The directions of the $\mathbf u_i$ are the \emph{principal axes}
+of $F$.
+\end{prop}
+\begin{proof}
+Let $P$ have columns $\mathbf u_i$. Then
+\[
+  P^\top P=I,\qquad
+  P^\top AP=D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n).
+\]
+The coordinate change is $\mathbf x'=P^\top\mathbf x$, or
+$\mathbf x=P\mathbf x'=\sum_i x'_i\mathbf u_i$. Substitution gives
+\[
+  F(\mathbf x)
+   =(\mathbf x')^\top P^\top AP\mathbf x'
+   =(\mathbf x')^\top D\mathbf x'.
+\]
+Since $P$ is orthogonal, $\lVert\mathbf x\rVert^2
+=\lVert\mathbf x'\rVert^2$; the new coordinates describe the same
+Euclidean geometry.
+\end{proof}
+
+\subsubsection{Level sets in two and three dimensions}
+
+\begin{eg}[Plane level curves]
+Consider the symmetric matrix
+\[
+  A=\begin{pmatrix}\alpha&\beta\\\beta&\alpha\end{pmatrix}.
+\]
+The unit eigenvectors $(1,1)^\top/\sqrt2$ and
+$(-1,1)^\top/\sqrt2$ have eigenvalues $\alpha+\beta$ and
+$\alpha-\beta$. Thus
+\[
+\begin{aligned}
+  F(\mathbf x)
+  &=\alpha x_1^2+2\beta x_1x_2+\alpha x_2^2\\
+  &=(\alpha+\beta)(x'_1)^2+(\alpha-\beta)(x'_2)^2,\qquad
+  x'_1=\frac{x_1+x_2}{\sqrt2},\quad
+  x'_2=\frac{-x_1+x_2}{\sqrt2}.
+\end{aligned}
+\]
+For $(\alpha,\beta)=(3/2,-1/2)$, the level $F=1$ has equation
+$(x'_1)^2+2(x'_2)^2=1$, an ellipse.
+For $(\alpha,\beta)=(-1/2,3/2)$, it has equation
+$(x'_1)^2-2(x'_2)^2=1$, a hyperbola with branches along the first
+principal axis.
+\end{eg}
+
+\begin{eg}[Surfaces in three dimensions]
+If all three eigenvalues are positive, $F=1$ is an ellipsoid with
+semiaxis lengths $1/\sqrt{\lambda_i}$ in the principal directions.
+
+For the symmetric matrix with zeros on the diagonal and ones
+elsewhere, the eigenvalues are $-1,-1,2$, with the third principal
+axis parallel to $(1,1,1)^\top$. Hence
+\[
+  F(\mathbf x)=2x_1x_2+2x_2x_3+2x_3x_1
+             =-(x'_1)^2-(x'_2)^2+2(x'_3)^2.
+\]
+Writing $r^2=(x'_1)^2+(x'_2)^2$, the level $F=1$ satisfies
+$r^2=2(x'_3)^2-1$. It exists only for
+$\lvert x'_3\rvert\ge 1/\sqrt2$, giving two sheets.
+The level $F=-1$ satisfies $r^2=1+2(x'_3)^2$ and has a
+nonzero circular cross-section at every height, giving one sheet.
+\end{eg}
+% Source errata: Naylor pp. 91--92 writes vector-valued codomains;
+% quadratic forms are scalar-valued. The p. 95 F=-1 level is one-sheeted.
+
+\subsection{The Cayley--Hamilton theorem}
+
+\subsubsection{Polynomials of a matrix}
+
+Let $A$ be an $n\times n$ complex matrix. For the polynomial
+$f(t)=c_0+c_1t+\cdots+c_kt^k$, define
+\[
+  f(A)=c_0 I+c_1 A+\cdots+c_kA^k.
+\]
+The scalar constant becomes a multiple of $I$, since $A^0=I$.
+The same definition works for a power series when the series of
+matrices converges. For example,
+\[
+  \exp A=\sum_{r=0}^\infty\frac{A^r}{r!}
+        = I+A+\frac{A^2}{2!}+\cdots
+\]
+converges for every $A$: in the maximum absolute row-sum norm,
+$\|A^r\|\le\|A\|^r$, so the series is bounded termwise in norm by
+the convergent scalar exponential series.
+
+\begin{prop}[Diagonal and similar matrices]
+Let $D$ be diagonal with entries $\lambda_i$. For $r\ge 0$,
+\[
+  D^r=\operatorname{diag}(\lambda_1^r,\ldots,\lambda_n^r),
+  \qquad
+  f(D)=\operatorname{diag}(f(\lambda_1),\ldots,f(\lambda_n)).
+\]
+If $B=P^{-1}AP$ for an invertible $P$, then
+\[
+  B^r=P^{-1}A^rP,\qquad f(B)=P^{-1}f(A)P.
+\]
+\end{prop}
+\begin{proof}
+A product of diagonal matrices multiplies the corresponding
+diagonal entries, which proves the first power formula.
+For $r=0$, both power formulas give $I$. For higher powers
+of $B$, recall from \autoref{sec:vm-similarity-invariants} how
+the adjacent factors $PP^{-1}$ cancel:
+\[
+ (P^{-1}A^rP)(P^{-1}AP)=P^{-1}A^{r+1}P.
+\]
+Substitute the power formulas into the sum defining $f$.
+\end{proof}
+
+\subsubsection{The characteristic identity}
+
+Recall the sign convention
+\[
+  \chi_A(t)=\det(A-tI)=c_0+c_1t+\cdots+c_nt^n,
+  \qquad c_0=\det A,\quad c_n=(-1)^n.
+\]
+First form this scalar polynomial and \emph{then} evaluate it at
+$A$. The symbol $\chi_A(A)$ is not a determinant with a matrix
+substituted into its scalar argument.
+
+\begin{thm}[Cayley--Hamilton]
+Every square matrix $A$ satisfies its characteristic equation:
+\[
+  \boxed{\chi_A(A)=c_0 I+c_1 A+\cdots+c_n A^n=0.}
+\]
+\end{thm}
+
+When $A$ is invertible, this identity gives another way to
+express its inverse. Isolate the constant term and factor out
+$A$:
+\[
+ c_0 I=-A(c_1I+c_2A+\cdots+c_n A^{n-1}).
+\]
+Since $c_0=\det A\ne0$, multiplying by $A^{-1}$ gives
+\[
+  \boxed{A^{-1}=-\frac{1}{c_0}
+          (c_1I+c_2A+\cdots+c_n A^{n-1}).}
+\]
+The characteristic identity still holds when $c_0=0$; only the
+inverse formula requires $c_0\ne0$.
+
+\begin{proof}[Proof in the cases treated here]
+In size $2\times2$, if
+$A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ then
+\[
+  \chi_A(t)=t^2-(a+d)t+(ad-bc).
+\]
+The resulting identity
+$A^2-(a+d)A+(ad-bc)I=0$ can be checked by direct substitution.
+
+Now suppose $A$ is diagonalisable, with
+$D=P^{-1}AP=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$.
+Each $\lambda_j$ is a root of $\chi_A$, so
+\[
+  \chi_A(D)
+  =\operatorname{diag}(\chi_A(\lambda_1),\ldots,\chi_A(\lambda_n))
+  =0.
+\]
+Since $A=PDP^{-1}$, evaluation commutes with this similarity:
+\[
+  \chi_A(A)=P\chi_A(D)P^{-1}=0.
+\]
+The theorem does not require a basis of eigenvectors. The
+general proof for non-diagonalisable matrices, beyond the
+direct $2\times2$ check, is outside the scope here.
+\end{proof}
