@@ -4,12 +4,10 @@
 \section{Eigenvalues and Eigenvectors}
 \label{sec:vm-eigenvalues-and-eigenvectors}
 
-A linear map generally changes both the magnitude and direction of
-a vector. We look first for directions in which its action reduces
-to multiplication by a scalar. When those directions supply a basis,
-the map has a diagonal matrix in that basis.
-
 \subsection{Eigenvalues and eigenvectors}
+
+An eigenvector is a direction on which the map acts by scalar
+multiplication.
 
 \begin{defi}
 Let $T:V\to V$ be linear over $\mathbb F=\mathbb R$ or $\mathbb C$.
@@ -25,19 +23,28 @@ For a matrix $A$ on $\mathbb F^n$,
 \]
 Thus a nonzero solution exists precisely when $A-\lambda I$ is
 singular, by the determinant criterion from
-\autoref{sec:vm-determinants-and-inverses}. With the convention used here, the \emph{characteristic polynomial}
-is $\chi_A(t)=\det(A-tI)$. First find the roots in the chosen field;
-then solve $(A-\lambda I)\mathbf v=\mathbf0$ for each root.
+\autoref{sec:vm-determinants-and-inverses}. Thus the eigenvalues
+are the roots in the chosen field of the \emph{characteristic
+polynomial} $\chi_A(t)=\det(A-tI)$. For each root $\lambda$,
+its eigenvectors are the nonzero solutions of
+$(A-\lambda I)\mathbf v=\mathbf0$.
 
 \begin{eg}[A complex matrix with distinct roots]
 For $A=\begin{pmatrix}2&i\\-i&2\end{pmatrix}$ on $\mathbb C^2$,
 \[
-  \chi_A(t)=(2-t)^2-1,
+  \chi_A(t)=(2-t)^2-1=(1-t)(3-t).
 \]
-with roots $1$ and $3$. At $\lambda=1$ the first row gives
-$v_1+iv_2=0$; at $\lambda=3$ it gives $-v_1+iv_2=0$.
-The second row is redundant in each case, so the eigenvectors are
-the nonzero multiples of $(1,i)^\top$ and $(1,-i)^\top$ respectively.
+At either root the two rows of $A-\lambda I$ are proportional,
+so the first row suffices. The resulting directions are
+\[
+ \begin{aligned}
+ \lambda=1:\quad &v_1+iv_2=0\quad\Longrightarrow\quad
+       \mathbf v=v_1(1,i)^\top,\\
+ \lambda=3:\quad &-v_1+iv_2=0\quad\Longrightarrow\quad
+       \mathbf v=v_1(1,-i)^\top .
+ \end{aligned}
+\]
+In both cases $v_1\ne0$ for an eigenvector.
 \end{eg}
 
 \begin{eg}[A double root with only one eigenvector direction]
@@ -55,9 +62,15 @@ For the plane rotation
   \qquad
   \chi_U(t)=t^2-2t\cos\theta+1.
 \]
-Over $\mathbb C$, the roots are $e^{\pm i\theta}$ and the corresponding
-directions, when $\sin\theta\ne0$, are $(1,\mp i)^\top$, as direct
-multiplication shows. For $\sin\theta\ne0$ there is no real eigenvalue.
+Over $\mathbb C$, the roots are $e^{\pm i\theta}$. The sign in the
+corresponding eigenvector is determined by the first row:
+\[
+ U\binom{1}{\mp i}
+   =\binom{\cos\theta\pm i\sin\theta}
+         {\sin\theta\mp i\cos\theta}
+   =e^{\pm i\theta}\binom{1}{\mp i}.
+\]
+For $\sin\theta\ne0$ there is no real eigenvalue.
 When $\theta\in\pi\mathbb Z$, $U=\cos\theta\,I$; the roots coincide,
 and every nonzero vector over the chosen field is an eigenvector.
 \end{eg}
@@ -120,9 +133,18 @@ Let
   A=\begin{pmatrix}-2&2&-3\\2&1&-6\\-1&-2&0\end{pmatrix},
   \qquad \chi_A(t)=(5-t)(t+3)^2.
 \]
-At $5$, subtracting $5I$ and reducing the rows gives $v_2=2v_1$ and $v_3=-v_1$,
-whereas at $-3$ all rows are multiples of $(1,2,-3)$, so
-$v_1=-2v_2+3v_3$. Thus
+At $5$, divide the second row of $(A-5I)\mathbf v=\mathbf0$
+by $2$ and negate the third. Subtracting the resulting equations gives
+\[
+ \begin{aligned}
+ v_1-2v_2-3v_3&=0,\qquad v_1+2v_2+5v_3=0,\\
+ 4v_2+8v_3&=0
+    \quad\Longrightarrow\quad v_2=-2v_3,\quad v_1=-v_3.
+ \end{aligned}
+\]
+These values satisfy the first row too. At $-3$ all rows of
+$A+3I$ are multiples of $(1,2,-3)$, so $v_1=-2v_2+3v_3$.
+Therefore
 \[
   E_5=\operatorname{span}\{(1,2,-1)^\top\},\qquad
   E_{-3}=\operatorname{span}\{(-2,1,0)^\top,(3,0,1)^\top\}.
@@ -177,9 +199,7 @@ coefficients to vanish.
 
 \subsubsection{The eigenbasis criterion}
 
-An eigenvector is a direction on which $A$ acts by scalar
-multiplication. A basis of such directions lets us describe the
-action on an arbitrary vector by scaling its coordinates separately.
+In an eigenbasis, $A$ scales each coordinate separately.
 
 \begin{prop}[An eigenbasis gives a diagonal matrix]
 Let $A$ be an $n\times n$ matrix over $\mathbb F=\mathbb R$
@@ -203,15 +223,10 @@ to $P^{-1}AP=D$.
 \end{proof}
 
 \begin{eg}
-The rotation
-\[
-  U=\begin{pmatrix}\cos\theta&-\sin\theta\\
-                    \sin\theta&\cos\theta\end{pmatrix}
-\]
-has eigenvectors $(1,-i)^\top,(1,i)^\top$ with eigenvalues
-$e^{i\theta},e^{-i\theta}$, respectively. These vectors are
-independent over $\mathbb C$, since the determinant of the
-matrix formed by taking them as columns is $2i$. Hence
+For the plane rotation $U$, use the eigenvectors
+$(1,-i)^\top,(1,i)^\top$ in the order $e^{i\theta},e^{-i\theta}$.
+The matrix $P$ formed from them has determinant $2i$, so
+they give a basis over $\mathbb C$:
 \[
   P=\begin{pmatrix}1&1\\-i&i\end{pmatrix},\qquad
   P^{-1}=\frac12\begin{pmatrix}1&i\\1&-i\end{pmatrix},
@@ -277,26 +292,20 @@ $n$ eigenspaces already gives an eigenbasis.
 Return to the two $3\times3$ matrices from the multiplicity
 examples. For the first, the eigenvalue $5$ has both multiplicities
 $1$ and the eigenvalue $-3$ has both multiplicities $2$.
-Putting the earlier eigenspace bases into the columns gives
+Taking the earlier eigenspace bases as the columns of $P$, we get
 \[
-  A=\begin{pmatrix}-2&2&-3\\2&1&-6\\-1&-2&0\end{pmatrix},
-  \quad
-  P=\begin{pmatrix}1&-2&3\\2&1&0\\-1&0&1\end{pmatrix},
-  \quad
-  P^{-1}=\frac18
-    \begin{pmatrix}1&2&-3\\-2&4&6\\1&2&5\end{pmatrix}.
+ \begin{aligned}
+ P&=\begin{pmatrix}1&-2&3\\2&1&0\\-1&0&1\end{pmatrix},&
+ P^{-1}&=\frac18\begin{pmatrix}1&2&-3\\-2&4&6\\1&2&5\end{pmatrix},\\
+ P^{-1}AP&=\operatorname{diag}(5,-3,-3).
+ \end{aligned}
 \]
-Indeed $AP=P\operatorname{diag}(5,-3,-3)$, so
-$P^{-1}AP=\operatorname{diag}(5,-3,-3)$.
+The order of the diagonal entries is the order of the eigenvectors
+in $P$.
 
-For the second,
-\[
-  A=\begin{pmatrix}-3&-1&1\\-1&-3&1\\-2&-2&0\end{pmatrix},
-\]
-the only eigenvalue is $-2$, with $M_{-2}=3$ and $m_{-2}=2$.
-Hence $A$ is not diagonalisable. There is also a direct check:
-if $P^{-1}AP$ were diagonal then it would have to be $-2I$,
-which would give $A=P(-2I)P^{-1}=-2I$, a contradiction.
+For the second matrix, $-2$ has $M_{-2}=3$ but $m_{-2}=2$,
+so there is no eigenbasis. Equivalently, any diagonal form
+would have to be $-2I$, but $P(-2I)P^{-1}=-2I\ne A$.
 \end{eg}
 
 \subsubsection{Similarity and its invariants}
@@ -350,19 +359,9 @@ matrices gives the characteristic-polynomial identity.
 
 \subsubsection{Real eigenvalues and orthogonal eigenspaces}
 
-Recall that a complex matrix $A$ is \emph{Hermitian} if
-$A^\dagger=A$, or equivalently $A_{ij}=\overline{A_{ji}}$.
-For a real matrix this reduces to symmetry, $A^\top=A$.
-The complex inner product is
-$\mathbf v^\dagger\mathbf w=\sum_i\overline{v_i}w_i$; on real vectors
-it is $\mathbf v^\top\mathbf w=\mathbf v\cdot\mathbf w$.
-For Hermitian $A$, the adjoint moves $A$ from one argument
-to the other:
-\[
-  (A\mathbf v)^\dagger\mathbf w
-  =\mathbf v^\dagger A^\dagger\mathbf w
-  =\mathbf v^\dagger A\mathbf w.
-\]
+For a Hermitian matrix $A^\dagger=A$, so moving $A$ across
+an inner product replaces it by the same matrix. The key is to
+keep track of which scalar is conjugated.
 
 \begin{prop}[Eigenvalues and eigenspaces of a Hermitian matrix]
 Every eigenvalue of a Hermitian matrix is real, and its distinct
@@ -372,10 +371,13 @@ each eigenspace admits a basis of real eigenvectors.
 \begin{proof}
 If $A\mathbf v=\lambda\mathbf v$ with $\mathbf v\ne0$, then
 \[
-  \lambda\mathbf v^\dagger\mathbf v
-  =\mathbf v^\dagger A\mathbf v
-  =(A\mathbf v)^\dagger\mathbf v
-  =\overline{\lambda}\mathbf v^\dagger\mathbf v.
+ \begin{aligned}
+ \lambda\mathbf v^\dagger\mathbf v
+   &=\mathbf v^\dagger A\mathbf v\\
+   &=\mathbf v^\dagger A^\dagger\mathbf v
+     =(A\mathbf v)^\dagger\mathbf v\\
+   &=\overline{\lambda}\mathbf v^\dagger\mathbf v.
+ \end{aligned}
 \]
 Since $\mathbf v^\dagger\mathbf v>0$, it follows that
 $\lambda=\overline{\lambda}$. If $A\mathbf w=\mu\mathbf w$, then
@@ -406,13 +408,17 @@ successively
         \mathbf u_i(\mathbf u_i^\dagger\mathbf w_j),
  \qquad \mathbf u_j=\frac{\mathbf v_j}{\|\mathbf v_j\|}.
 \]
-Each subtracted term is the projection along $\mathbf u_i$,
-so $\mathbf v_j$ is orthogonal to the preceding $\mathbf u_i$.
-It is nonzero by independence of the $\mathbf w_j$, since the
-preceding $\mathbf u_i$ span the preceding $\mathbf w_i$.
-The span is unchanged at each step because $\mathbf v_j$
-differs from $\mathbf w_j$ by a vector in the preceding span.
-In particular this can be done entirely within one eigenspace.
+The subtracted terms are the projections onto the preceding
+orthonormal vectors. In fact, for $k<j$,
+\[
+ \mathbf u_k^\dagger\mathbf v_j
+  =\mathbf u_k^\dagger\mathbf w_j
+    -\sum_{i<j}\delta_{ki}(\mathbf u_i^\dagger\mathbf w_j)=0.
+\]
+At each step $\mathbf v_j$ differs from $\mathbf w_j$ by a vector
+in the preceding span. That keeps the enlarged span unchanged
+and ensures $\mathbf v_j\ne0$ by independence of the $\mathbf w_i$.
+Thus the procedure can be carried out inside each eigenspace.
 
 \subsubsection{Unitary and orthogonal diagonalisation}
 \label{sec:vm-unitary-orthogonal-diagonalisation}
@@ -449,8 +455,11 @@ $(1,i)^\top,(1,-i)^\top$. Normalising gives
   P=\frac{1}{\sqrt{2}}\begin{pmatrix}1&1\\ i&-i\end{pmatrix}.
 \]
 The inner product of the columns is
-$\tfrac12(1+(-i)(-i))=0$; both have norm one. Hence $P$ is unitary
-and $P^\dagger AP=\operatorname{diag}(1,3)$.
+$\tfrac12(1+(-i)(-i))=0$; both have norm one. Hence
+\[
+ P^\dagger=P^{-1},\qquad
+ P^\dagger AP=\begin{pmatrix}1&0\\0&3\end{pmatrix}.
+\]
 \end{eg}
 
 \begin{eg}
@@ -461,16 +470,18 @@ For
 one has
 $A\mathbf x=(x_1+x_2+x_3)(1,1,1)^\top-\mathbf x$.
 Thus $A$ acts by $-1$ on the plane $x_1+x_2+x_3=0$
-and by $2$ along $(1,1,1)^\top$. An orthonormal eigenbasis is
+and by $2$ along $(1,1,1)^\top$. In the plane,
+$(1,-1,0)^\top$ and $(1,1,-2)^\top$ are perpendicular.
+Normalise these and the third direction to obtain
 \[
-  \mathbf u_1=\frac{1}{\sqrt2}\begin{pmatrix}1\\-1\\0\end{pmatrix},
-  \qquad
-  \mathbf u_2=\frac{1}{\sqrt6}\begin{pmatrix}1\\1\\-2\end{pmatrix},
-  \qquad
-  \mathbf u_3=\frac{1}{\sqrt3}\begin{pmatrix}1\\1\\1\end{pmatrix}.
+ P=\begin{pmatrix}
+   1/\sqrt2 & 1/\sqrt6 & 1/\sqrt3\\
+   -1/\sqrt2 & 1/\sqrt6 & 1/\sqrt3\\
+   0 & -2/\sqrt6 & 1/\sqrt3
+  \end{pmatrix},
+ \qquad P^\top AP=\operatorname{diag}(-1,-1,2).
 \]
-With these columns, $P$ is real orthogonal and
-$P^\top AP=\operatorname{diag}(-1,-1,2)$.
+The columns are orthonormal, so $P^{-1}=P^\top$.
 \end{eg}
 
 \subsection{Quadratic forms}
@@ -483,8 +494,8 @@ Consider $F(\mathbf x)=2x_1^2-4x_1x_2+5x_2^2$. Its matrix is
   A=\begin{pmatrix}2&-2\\-2&5\end{pmatrix},
   \qquad F(\mathbf x)=\mathbf x^\top A\mathbf x.
 \]
-The off-diagonal entries are $-2$, not $-4$, since each contributes
-one term to the coefficient of $x_1x_2$.
+The mixed coefficient is $A_{12}+A_{21}=2A_{12}$, so each
+off-diagonal entry is $-2$, not $-4$.
 The characteristic polynomial is $t^2-7t+6=(t-1)(t-6)$.
 Corresponding orthonormal eigenvectors are
 \[
@@ -615,20 +626,18 @@ Let $D$ be diagonal with entries $\lambda_i$. For $r\ge 0$,
   f(D)=\operatorname{diag}(f(\lambda_1),\ldots,f(\lambda_n)).
 \]
 If $B=P^{-1}AP$ for an invertible $P$, then
-\[
-  B^r=P^{-1}A^rP,\qquad f(B)=P^{-1}f(A)P.
-\]
+$f(B)=P^{-1}f(A)P$.
 \end{prop}
 \begin{proof}
 A product of diagonal matrices multiplies the corresponding
-diagonal entries, which proves the first power formula.
-For $r=0$, both power formulas give $I$. For higher powers
-of $B$, recall from \autoref{sec:vm-similarity-invariants} how
-the adjacent factors $PP^{-1}$ cancel:
+diagonal entries, giving the power formula and hence $f(D)$.
+For similar matrices substitute the power identity from
+\autoref{sec:vm-similarity-invariants} term by term:
 \[
- (P^{-1}A^rP)(P^{-1}AP)=P^{-1}A^{r+1}P.
+ f(B)=\sum_{r=0}^k c_rP^{-1}A^rP
+     =P^{-1}\left(\sum_{r=0}^k c_rA^r\right)P
+     =P^{-1}f(A)P .
 \]
-Substitute the power formulas into the sum defining $f$.
 \end{proof}
 
 \subsubsection{The characteristic identity}
@@ -699,10 +708,14 @@ Put $B_{-1}=B_n=0$. Comparing coefficients gives
 $c_r I=B_rA-B_{r-1}$ for $0\le r\le n$. Multiply the
 $r$th identity on the right by $A^r$ and sum:
 \[
+ \begin{aligned}
  \sum_{r=0}^n c_rA^r
-   =\sum_{r=0}^n\bigl(B_rA^{r+1}-B_{r-1}A^r\bigr)=0.
+   &=\sum_{r=0}^{n-1}B_rA^{r+1}-\sum_{r=1}^{n}B_{r-1}A^r\\
+   &=0.
+ \end{aligned}
 \]
-The terms cancel in adjacent pairs. Keeping the powers on the
-right makes the calculation valid without assuming that the
-coefficient matrices commute with $A$.
+The boundary terms vanish by $B_{-1}=B_n=0$, and in the second
+sum the index $r-1$ runs from $0$ to $n-1$. The cancellation
+does not require the $B_r$ to commute with $A$: the powers of
+$A$ stay on the right throughout.
 \end{proof}
