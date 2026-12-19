@@ -1,0 +1,399 @@
+% !TeX root = ../main.tex
+% Primary: Daniel Naylor, Numbers and Sets, Ch. 5 (printed pp. 55--61).
+% Secondary check: Zixuan Zhang, Numbers and Sets.
+\section{Countability}
+\label{sec:ns-countability}
+
+\subsection{Countable sets}
+
+To compare sizes of infinite sets, use bijections rather than their
+relative positions or the order in which their elements are presented.
+
+\begin{defi}[Countability]
+A set $X$ is \emph{countable} if it is finite or admits a bijection
+with $\mathbb N=\{1,2,\ldots\}$. Thus a countable set can be listed
+without repetitions, with a finite list allowed to terminate.
+\end{defi}
+
+Finite sets and $\mathbb N$ are countable by definition. To enumerate
+$\mathbb Z$, alternate positive and negative integers after zero:
+\[
+  0,1,-1,2,-2,3,-3,\ldots,\qquad
+  x_n=
+  \begin{cases}
+    n/2,&n\ \text{even},\\
+    -(n-1)/2,&n\ \text{odd}.
+  \end{cases}
+\]
+
+\begin{prop}
+Every subset of $\mathbb N$ is countable.
+\end{prop}
+\begin{proof}
+If $S\subseteq\mathbb N$ is finite, there is nothing to prove.
+If $S$ is infinite, repeatedly choose the least element not yet
+listed, using well-ordering. This gives a strictly increasing
+sequence $(s_n)$. If $k\in S$ has not appeared by step $k$, the first
+$k$ terms must all be less than $k$, which is impossible. Thus
+$n\mapsto s_n$ is a bijection onto $S$.
+\end{proof}
+
+\begin{remark}
+An increasing enumeration need not work outside $\mathbb N$. The set
+$\{1/2,2/3,3/4,\ldots\}\cup\{1\}$ is countable, as the list starting
+$1,1/2,2/3,3/4,\ldots$ shows. Repeatedly taking the least remaining
+element would never reach $1$.
+\end{remark}
+
+\begin{prop}[Three criteria for countability]
+For a set $X$, the following are equivalent:
+\begin{enumerate}
+  \item $X$ is countable;
+  \item there is an injection $X\to\mathbb N$;
+  \item $X=\varnothing$ or there is a surjection $\mathbb N\to X$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+A finite set or a set in bijection with $\mathbb N$ admits an injection
+into $\mathbb N$. Conversely, an injection identifies $X$ bijectively
+with its image, a countable subset of $\mathbb N$. If $X$ is countably
+infinite, the enumeration is already a surjection; if it is finite and
+nonempty, repeat the final term after the finite list. Finally, for a
+surjection $f:\mathbb N\to X$, the map
+\[
+  x\longmapsto \min\{n\in\mathbb N:f(n)=x\}
+\]
+is an injection: least preimages exist by well-ordering, and distinct
+elements have disjoint preimages.
+\end{proof}
+
+In particular, any subset of a countable set is countable: restrict
+an injection into $\mathbb N$.
+
+\subsection{Products and unions}
+
+\begin{prop}
+The set $\mathbb N\times\mathbb N$ is countable.
+\end{prop}
+\begin{proof}[First proof: diagonal enumeration]
+Start at $(1,1)$ and traverse each diagonal of fixed coordinate sum
+from its largest first coordinate to its smallest:
+\[
+  (1,1),\ (2,1),(1,2),\ (3,1),(2,2),(1,3),\ \ldots.
+\]
+From $(p,q)$ the next point is $(p-1,q+1)$ if $p>1$; at the end
+of the diagonal, $(1,q)$ is followed by $(q+1,1)$. The first case
+visits each point of the current diagonal once, and the second
+increases the sum by one and starts at the opposite end of the new
+diagonal. Thus every pair occurs exactly once.
+\end{proof}
+
+\begin{proof}[Second proof: prime factorisation]
+The map $(p,q)\mapsto 2^p3^q$ is an injection into $\mathbb N$,
+by uniqueness of prime factorisation.
+\end{proof}
+
+For two countable sets, coordinatewise injections into
+$\mathbb N$ give an injection of their product into
+$\mathbb N\times\mathbb N$. In particular $\mathbb Z^2$ is
+countable, and induction gives countability of $\mathbb Z^k$
+for each positive integer $k$.
+
+\begin{prop}[Countable unions]
+A union of a countable family of countable sets is countable.
+\end{prop}
+\begin{proof}[First proof: encode indices]
+Index the sets by $\mathbb N$, padding a finite family with empty sets
+if necessary. Choose for each $A_i$ an enumeration
+$a^{(i)}_1,a^{(i)}_2,\ldots$, finite when appropriate. For each $x$ in
+the union, take the least $i$ with $x\in A_i$ and the index $j$ of $x$
+in that list. Then $x\mapsto 2^i3^j$ is injective: the two exponents
+recover a single position in a single list.
+\end{proof}
+
+\begin{proof}[Second proof: arbitrary countable index set]
+For a countable index set $I$, choose injections $f:I\to\mathbb N$
+and $g_i:A_i\to\mathbb N$. For $x\in\bigcup_{i\in I}A_i$ set
+\[
+  m_x=\min\{f(i):i\in I,\ x\in A_i\},\qquad f(i_x)=m_x .
+\]
+The index $i_x$ is unique since $f$ is injective. The map
+$x\mapsto(m_x,g_{i_x}(x))$ is injective into $\mathbb N^2$:
+the first coordinate determines $i_x$, and the second distinguishes
+elements in that set.
+\end{proof}
+
+\begin{remark}
+For an arbitrary countable family, choosing the enumerations or the
+injections $g_i$ simultaneously uses countable choice. The later
+selection of least indices uses well-ordering instead.
+\end{remark}
+
+\subsection{The rationals and the algebraic numbers}
+
+\begin{eg}
+Every rational has a representation with positive denominator, so
+\[
+  \mathbb Q=\bigcup_{n\in\mathbb N}\frac1n\mathbb Z
+    =\bigcup_{n\in\mathbb N}\{m/n:m\in\mathbb Z\}.
+\]
+For each $n$, scaling by $1/n$ gives a bijection with $\mathbb Z$.
+The countable-union result therefore applies even though different
+denominators can represent the same rational.
+\end{eg}
+
+\begin{prop}[Countability of the algebraic numbers]
+The set $\mathcal A$ of real algebraic numbers is countable.
+\end{prop}
+\begin{proof}
+An algebraic number is a root of a nonzero integer polynomial.
+Nonzero constants contribute no roots, so it suffices to use degrees
+$d\ge1$. For fixed $d$, the polynomials of degree $d$ inject into
+$\mathbb Z^{d+1}$ by
+\[
+  a_dx^d+\cdots+a_1x+a_0
+     \longmapsto (a_d,\ldots,a_1,a_0),\qquad a_d\ne0 .
+\]
+Therefore the polynomials of each degree, and hence their union over
+$d\in\mathbb N$, form countable sets. Each polynomial has finitely many
+roots, so $\mathcal A$ is a countable union of finite sets.
+\end{proof}
+
+\subsection{Uncountability and diagonal arguments}
+
+\begin{defi}
+A set is \emph{uncountable} if it is not countable.
+\end{defi}
+
+\begin{thm}[Cantor's decimal argument]
+The interval $(0,1)$ is uncountable. Consequently $\mathbb R$
+is uncountable.
+\end{thm}
+\begin{proof}
+If $(0,1)$ were countable, it could be listed as $r_1,r_2,\ldots$.
+Write $r_n=0.d_{n1}d_{n2}\cdots$, using for each number the
+decimal expansion not ending in an infinite string of $9$'s.
+Define $r=0.d_1d_2\cdots$ by
+\[
+ d_n=\begin{cases}
+       1,&d_{nn}\ne1,\\
+       2,&d_{nn}=1.
+     \end{cases}
+\]
+All its digits are $1$ or $2$, so $r\in(0,1)$ and this is its
+canonical decimal expansion. It differs from the canonical
+expansion of $r_n$ at the $n$-th digit, so $r\ne r_n$ for every
+$n$. Thus no such list exists. A subset of a countable set is
+countable, so $\mathbb R$ cannot be countable either.
+\end{proof}
+
+The diagonal in the argument is the list of entries $d_{nn}$:
+changing its $n$-th entry ensures that the new number is absent
+from row $n$. The decimal convention matters because two
+different digit strings can otherwise represent the same number.
+
+\begin{cor}
+There are uncountably many transcendental real numbers.
+\end{cor}
+\begin{proof}
+Let $\mathcal A$ be the countable set of algebraic numbers. If
+$\mathbb R\setminus\mathcal A$ were countable, then
+$\mathbb R=(\mathbb R\setminus\mathcal A)\cup\mathcal A$
+would be a union of two countable sets.
+\end{proof}
+
+\begin{thm}
+The power set $\mathcal P(\mathbb N)$ is uncountable.
+\end{thm}
+\begin{proof}[First proof]
+Suppose the subsets of $\mathbb N$ could all be listed as
+$S_1,S_2,\ldots$. Set
+\[
+  S=\{n\in\mathbb N:n\notin S_n\}.
+\]
+For each $n$, the sets $S$ and $S_n$ disagree about membership
+of $n$, so $S$ is missing from the list.
+\end{proof}
+\begin{proof}[Second proof]
+Write $x\in(0,1)$ in its binary expansion $0.x_1x_2\cdots$
+not ending in an infinite string of $1$'s. Define
+\[
+  f(x)=\{n\in\mathbb N:x_n=1\}.
+\]
+For example, $0.11101000\cdots$ with zeros thereafter gives
+$\{1,2,3,5\}$. The set $f(x)$ determines all the binary digits
+of $x$, so $f$ is an injection from $(0,1)$ into
+$\mathcal P(\mathbb N)$. Its domain is uncountable.
+\end{proof}
+
+\begin{thm}[Cantor's theorem]
+For any set $X$, there is no surjection
+$f:X\to\mathcal P(X)$, and hence no bijection.
+\end{thm}
+\begin{proof}
+Given such a function $f$, form the subset
+\[
+  S=\{x\in X:x\notin f(x)\}.
+\]
+For each $x\in X$, the sets $S$ and $f(x)$ disagree about
+membership of $x$: $x\in S$ if and only if $x\notin f(x)$.
+Thus $S$ is a subset of $X$ omitted by $f$.
+\end{proof}
+
+\begin{remark}
+The membership test echoes Russell's paradox. It also rules out
+a universal set $V$: every subset of $V$ would itself belong
+to $V$, so $\mathcal P(V)\subseteq V$. Sending each element of
+$\mathcal P(V)$ to itself and each other element of $V$ to
+$\varnothing$ would give a surjection $V\to\mathcal P(V)$,
+contrary to Cantor's theorem.
+\end{remark}
+
+\subsection{Countability of disjoint open intervals}
+
+\begin{eg}
+Let $(A_i)_{i\in I}$ be a pairwise disjoint family of nonempty
+open intervals in $\mathbb R$. Then $I$ is countable. Ordering
+the intervals left to right does not necessarily give a list:
+there need not be a next interval.
+\end{eg}
+
+\begin{proof}[First proof]
+Fix an enumeration $q_1,q_2,\ldots$ of the rationals. Every
+$A_i$ meets $\mathbb Q$ by density. Assign to $i$ the rational
+$q_{k_i}$, where $k_i=\min\{k:q_k\in A_i\}$. This specifies the
+point without choosing independently in each interval. Disjoint
+intervals cannot have the same assigned rational, so the
+assignment injects $I$ into $\mathbb Q$.
+\end{proof}
+
+\begin{proof}[Second proof]
+For each $n\ge1$, let $I_n$ consist of indices of intervals of
+length at least $1/n$, with unbounded intervals of infinite
+length. Every member of $I_n$ contains a point of
+$\frac{1}{2n}\mathbb Z$: its length is greater than the spacing
+between consecutive points of this lattice. For the lattice
+$\frac{1}{n}\mathbb Z$ with larger spacing, equality of lengths
+would not suffice, as $(0,1/n)$ shows.
+Fix an enumeration of the finer lattice and assign the first point
+in each interval. Disjointness makes this an injection of $I_n$
+into a countable set. Every nonempty open interval has positive
+length, so $I=\bigcup_{n\ge1}I_n$, a countable union of countable
+sets.
+\end{proof}
+
+\begin{remark}[Choosing a countability argument]
+To prove uncountability, construct an element missing from any
+purported list, or inject a known uncountable set into the one
+under study. To prove countability, give a list or an injection
+into $\mathbb N$, or express the set as a countable union of
+countable sets. In problems involving subsets of the real line,
+the countability and density of $\mathbb Q$ often give a way
+to label the objects.
+\end{remark}
+
+\subsection{Comparing cardinalities}
+
+A bijection identifies two sets as having the same cardinality.
+An injection $A\to B$ says that $A$ has cardinality at most that
+of $B$. For nonempty sets, a surjection in the opposite direction
+expresses the same comparison, using choice in one direction.
+
+\begin{lemma}[Injections and reverse surjections]
+Let $A$ and $B$ be nonempty sets. There is an injection $A\to B$
+if and only if there is a surjection $B\to A$.
+\end{lemma}
+\begin{proof}
+Given an injection $f:A\to B$, fix $a_0\in A$ and define $q:B\to A$
+by sending $f(a)$ to $a$ and sending each point outside $f(A)$
+to $a_0$. Injectivity makes the first rule well-defined, and
+$q(f(a))=a$ gives surjectivity.
+
+Conversely, given a surjection $q:B\to A$, choose one point
+$f(a)\in q^{-1}(\{a\})$ for each $a\in A$. Then $q(f(a))=a$, so
+$f(a)=f(a')$ implies $a=a'$. The simultaneous choice from all
+fibres uses the axiom of choice in general.
+\end{proof}
+
+\begin{thm}[Schr\"oder--Bernstein]
+If there are injections $f:A\to B$ and $g:B\to A$, then there
+is a bijection $A\to B$.
+\end{thm}
+\begin{proof}
+Use tagged copies of $A$ and $B$, even if the original sets
+overlap. Starting at a tagged point at time $0$, trace its
+ancestors backwards: from $a\in A$ pass to $g^{-1}(a)$ if it
+exists; from $b\in B$ pass to $f^{-1}(b)$ if it exists.
+These predecessors are unique by injectivity. A chain stops
+when there is no predecessor. A chain that can always be
+continued belongs to the nonterminating case, whether it
+repeats points or not.
+
+Let $A_0$ consist of the points of $A$ whose chains stop after
+an even number of steps (at a point of $A$), $A_1$ those whose
+chains stop after an odd number (at a point of $B$), and
+$A_\infty$ those whose chains do not stop. Define
+$B_0,B_1,B_\infty$ in the same way by the number of steps;
+a $B_0$ chain ends in $B$ and a $B_1$ chain ends in $A$.
+
+The chain starting at $f(a)$ first moves to $a$ and then
+follows the chain starting at $a$. Thus $f$ carries $A_0$ into
+$B_1$ and $A_\infty$ into $B_\infty$. Conversely, every point
+in $B_1$ or $B_\infty$ has a predecessor in $A$; removing the
+first step shows that the predecessor lies in $A_0$ or $A_\infty$, respectively.
+Hence these restrictions of $f$ are bijections onto $B_1$
+and $B_\infty$. Likewise $g$ bijects $B_0$ with $A_1$.
+Therefore
+\[
+  h(a)=
+  \begin{cases}
+    f(a), & a\in A_0\cup A_\infty,\\
+    g^{-1}(a), & a\in A_1
+  \end{cases}
+\]
+is a bijection: its three pieces have disjoint images
+$B_1$, $B_\infty$ and $B_0$, which partition $B$.
+\end{proof}
+
+\begin{eg}
+There is a bijection between $[0,1]$ and $[0,1]\cup[2,3]$.
+For Schr\"oder--Bernstein, use inclusion in one direction
+and the injection $x\mapsto x/3$ in the other.
+\end{eg}
+
+The separate assertion that any two sets are comparable by
+injections is a consequence of the axiom of choice; it does not
+follow from Schr\"oder--Bernstein, which starts with injections
+in both directions. Its proof is left to Logic and Set Theory.
+
+\subsection{Iterating the power set}
+
+Write $\mathcal P^0(S)=S$ and
+$\mathcal P^{n+1}(S)=\mathcal P(\mathcal P^n(S))$.
+The singleton map injects $S$ into $\mathcal P(S)$, but there
+is no injection $\mathcal P(S)\to S$: together with the singleton
+map, Schr\"oder--Bernstein would give a bijection, contrary to
+Cantor's theorem. Thus each step in the sequence of iterated
+power sets strictly increases cardinality.
+
+Now set
+\[
+  X=\bigcup_{n\ge0}\mathcal P^n(\mathbb N).
+\]
+There cannot be an injection $X\to\mathcal P^n(\mathbb N)$ for
+any $n$: restriction to the subset
+$\mathcal P^{n+1}(\mathbb N)\subseteq X$ would give an injection
+of the power set into $\mathcal P^n(\mathbb N)$. This argument
+does not require the sets in the union to be disjoint or nested.
+
+Repeat the construction with the new starting set:
+\[
+  X'=\bigcup_{n\ge0}\mathcal P^n(X),\qquad
+  X''=\bigcup_{n\ge0}\mathcal P^n(X'),\qquad\ldots.
+\]
+For each such union, restriction to the next power set rules
+out an injection into any of the individual terms. Nor is
+$X,X',X'',\ldots$ exhaustive: let $Y=X\cup X'\cup X''\cup\cdots$.
+For any term $S$ of this sequence, $\mathcal P(S)$ is contained
+in its successor and hence in $Y$. An injection $Y\to S$ would
+therefore restrict to a forbidden injection $\mathcal P(S)\to S$.
