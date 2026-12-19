@@ -1,0 +1,579 @@
+% !TeX root = ../main.tex
+% Primary: Daniel Naylor, Groups, Ch. 6 (printed pp. 43--63).
+% Secondary check: Zixuan Zhang, Groups.
+
+\section{Group Actions}
+\label{sec:groups-actions}
+
+A group can be studied through the permutations it induces on a set.
+The action axioms say that multiplication in the group corresponds to
+performing those permutations successively.
+
+\subsection{An action and its associated homomorphism}
+
+\begin{defi}[Group action]
+Let $G$ be a group and $X$ a nonempty set. An \emph{action} of
+$G$ on $X$ is a map $\rho:G\times X\to X$, written
+$\rho(g,x)=g(x)$, such that
+\[
+  (gh)(x)=g(h(x)),\qquad e(x)=x
+  \qquad(g,h\in G,\ x\in X).
+\]
+\end{defi}
+
+\begin{eg}[Trivial action and permutation actions]
+For any $G$ and $X$, setting $g(x)=x$ gives the trivial action.
+The symmetric group $S_n$, and any subgroup of it, acts on
+$\{1,\ldots,n\}$ by evaluation. For example with
+$\sigma=(1,2)$ and $\tau=(1,3)$,
+$\tau\sigma=(1,2,3)$. Input $1$ follows
+$1\xrightarrow{\sigma}2\xrightarrow{\tau}2$, so
+$(\tau\sigma)(1)=2$, as the action axiom requires.
+\end{eg}
+
+\begin{eg}[The same square symmetries acting on two sets]
+Let $D_8$ act on the edges of a square, labelled $a,b,c,d$
+clockwise starting at the top. Let $r$ be the clockwise
+quarter-turn and $t$ reflection across the horizontal line
+through the centre. Then on edges,
+\[
+   r=(a,b,c,d),\qquad t=(a,c);
+\]
+the reflection fixes the left and right edges $d,b$ as sets.
+On vertices labelled $1,2,3,4$ clockwise from the upper left,
+the same symmetries instead give
+\[
+   r=(1,2,3,4),\qquad t=(1,4)(2,3).
+\]
+Both are actions: a composition moves each edge or vertex in
+the same way as applying the symmetries successively.
+\end{eg}
+
+\begin{eg}[Actions on the group itself]
+The \emph{left regular action} is $(g,k)\mapsto gk$.
+Indeed $(gh)k=g(hk)$, and $ek=k$. The \emph{right regular action}
+is $(g,k)\mapsto kg^{-1}$. The inverse is needed because
+\[
+ k(gh)^{-1}=(kh^{-1})g^{-1},
+\]
+so the parameter $h$ acts first, then $g$, just as for a
+left action; the identity again fixes every $k$.
+
+Conjugation gives another action, $(g,k)\mapsto gkg^{-1}$.
+Conjugation by $e$ is the identity, and
+\[
+   (gh)k(gh)^{-1}=g(hkh^{-1})g^{-1}.
+\]
+If $N\trianglelefteq G$, the same formula defines an action
+on $N$: normality ensures $gng^{-1}\in N$.
+\end{eg}
+
+\begin{eg}[Left coset action]
+If $H\le G$, write $G/H$ here for the set of left cosets,
+not necessarily a quotient group. Define $g(kH)=(gk)H$.
+This does not require $H$ to be normal: if $kH=k'H$, left
+multiplication by $g$ carries the two equal sets to equal sets.
+We have $(gh)(kH)=g(h(kH))$ and $e(kH)=kH$.
+\end{eg}
+
+To pass from the action to permutations, fix $g$ and consider
+the single map $\theta_g:x\mapsto g(x)$. A two-sided inverse
+is what makes this map a bijection: a right inverse shows
+surjectivity and a left inverse shows injectivity. For example,
+doubling on $\mathbb Z$ has a left inverse taking $2x$ to $x$
+and each odd integer to $0$, but it has no right inverse.
+
+\begin{prop}[Actions are homomorphisms into a symmetric group]
+Every action of $G$ on $X$ defines a homomorphism
+\[
+   \theta:G\longrightarrow\operatorname{Sym}(X),\qquad
+   \theta(g)=\theta_g,\quad \theta_g(x)=g(x).
+\]
+Conversely, any such homomorphism defines an action by this formula.
+\end{prop}
+\begin{proof}
+The two compositions $\theta_{g^{-1}}\theta_g$ and
+$\theta_g\theta_{g^{-1}}$ agree with $\theta_e=\operatorname{id}_X$
+by the action axioms. Thus each $\theta_g$ is a permutation.
+For all $x\in X$,
+\[
+  \theta_{gh}(x)=(gh)(x)=g(h(x))
+                 =(\theta_g\circ\theta_h)(x),
+\]
+which gives the homomorphism property. Conversely, for a
+homomorphism $\theta$, the compatibility with multiplication
+and the identity in $\operatorname{Sym}(X)$ gives the two
+action axioms when evaluated at $x$.
+\end{proof}
+
+\subsection{Kernels and faithful actions}
+
+The kernel of $\theta$ consists of the elements acting as the
+identity on all of $X$. It is normal in $G$, and the first
+isomorphism theorem gives
+\[
+  G/\ker\theta \cong \operatorname{Im}\theta
+  \le \operatorname{Sym}(X).
+\]
+An action is \emph{faithful} if $\ker\theta=\{e\}$. Thus a faithful
+action embeds $G$ into $\operatorname{Sym}(X)$. In particular,
+if $X$ is finite and $|G|\nmid|\operatorname{Sym}(X)|$ for
+finite $G$, the action cannot be faithful. An infinite $G$
+cannot embed into the symmetric group of a finite set either.
+
+\begin{eg}[Kernels of the basic actions]
+The trivial action has kernel $G$, and the natural action
+of $S_n$ is faithful. The action of $D_8$ on the edges is
+faithful: a nonidentity rotation moves an edge, and each
+reflection interchanges at least one pair of edges.
+In the left regular action, $gk=k$ for all $k$ implies
+$g=e$ by taking $k=e$. The analogous argument at $k=e$
+also proves faithfulness of the right regular action.
+
+For conjugation on $G$, acting trivially means
+$gkg^{-1}=k$ for every $k\in G$, so the kernel is the centre
+$Z(G)$. For conjugation on a normal subgroup $N$, we require
+the same equality only for $k\in N$. The kernel is then the
+\emph{centraliser of $N$ in $G$},
+$C_G(N)=\{g\in G:gn=ng\text{ for all }n\in N\}$.
+
+For the left coset action, $g$ fixes $kH$ exactly when
+$gkH=kH$, equivalently $k^{-1}gk\in H$. Thus its kernel is
+\[
+  \operatorname{Core}_G(H)=\bigcap_{k\in G}kHk^{-1}
+                         \trianglelefteq G,\qquad
+  \operatorname{Core}_G(H)\le H.
+\]
+The last inclusion comes from the term $k=e$.
+\end{eg}
+
+\begin{thm}[Cayley's theorem]
+Every group $G$ is isomorphic to a subgroup of
+$\operatorname{Sym}(X)$ for some nonempty set $X$.
+\end{thm}
+\begin{proof}
+Take $X=G$ and use the left regular action.
+It is faithful, so $g\mapsto(k\mapsto gk)$ gives an
+injective homomorphism $G\to\operatorname{Sym}(G)$.
+\end{proof}
+
+\subsection{Orbits and stabilisers}
+
+\begin{defi}[Orbit and transitivity]
+For a group $G$ acting on $X$, the \emph{orbit} of $x\in X$
+is $\operatorname{Orb}_G(x)=\{g(x):g\in G\}$.
+The action is \emph{transitive} if for every $x_1,x_2\in X$
+there exists $g\in G$ with $g(x_1)=x_2$; equivalently,
+$\operatorname{Orb}_G(x)=X$ for every $x\in X$.
+\end{defi}
+
+\begin{eg}
+For the trivial action each orbit is a singleton. The natural
+$S_n$-action is transitive. Its subgroup
+$H=\langle(1,2)(3,4,5)\rangle$ acting on $\{1,2,3,4,5\}$
+has two orbits, $\{1,2\}$ and $\{3,4,5\}$, since each
+power acts separately on those two cycles.
+The edge action of $D_8$ is transitive because the powers of
+$r$ take $a$ to all four edges. In the left regular action,
+$(hk^{-1})k=h$ for any $h,k\in G$, so the orbit of $k$
+is all of $G$. Under conjugation on $G$, the orbit of $k$
+is its \emph{conjugacy class}
+$\operatorname{ccl}_G(k)=\{gkg^{-1}:g\in G\}$.
+Elements in the same class are called conjugate.
+\end{eg}
+
+\begin{lemma}[Orbits partition the acted-on set]
+The distinct orbits of an action of $G$ on $X$ partition $X$.
+Each is $G$-invariant, and $G$ acts transitively on it.
+\end{lemma}
+\begin{proof}
+Every $x$ is in its orbit since $e(x)=x$. If $y=g(x)$,
+then for any $h$, $h(y)=(hg)(x)$; hence the orbit of $y$
+is contained in that of $x$. Applying the same argument to
+$x=g^{-1}(y)$ gives equality. Therefore intersecting orbits
+are equal. This also shows that the relation of reaching one
+point from another by a group element is an equivalence relation.
+
+The equality of orbits implies invariance:
+$g(h(x))=(gh)(x)$ stays in the same orbit. If $y=g(x)$ and
+$z=h(x)$, then $hg^{-1}$ takes $y$ to $z$, proving
+transitivity on the orbit.
+\end{proof}
+
+\begin{defi}[Stabiliser]
+The \emph{stabiliser} of $x\in X$ is
+$\operatorname{Stab}_G(x)=\{g\in G:g(x)=x\}$.
+\end{defi}
+
+\begin{eg}
+For the trivial action $\operatorname{Stab}_G(x)=G$.
+For $S_n$ on $\{1,\ldots,n\}$, fixing $1$ leaves an
+arbitrary permutation of the other points, so
+$\operatorname{Stab}_{S_n}(1)\cong S_{n-1}$ for $n\ge2$.
+For $H=\langle(1,2)(3,4,5)\rangle$, the even powers of
+the generator fix $1$, hence
+\[
+ \operatorname{Stab}_H(1)=\langle(3,4,5)\rangle
+                         =\{e,(3,4,5),(3,5,4)\}.
+\]
+For the edge action, $\operatorname{Stab}_{D_8}(b)=\{e,t\}$:
+the four images $r^j(b)$ are distinct, and $r^jt(b)=r^j(b)$.
+For left multiplication the stabiliser of each $k\in G$
+is $\{e\}$ by cancellation. For conjugation the stabiliser
+of $k$ is its \emph{centraliser}
+$C_G(k)=\{g\in G:gk=kg\}$, since $gkg^{-1}=k$ is equivalent
+to $gk=kg$.
+\end{eg}
+
+\begin{lemma}
+For every $x\in X$, $\operatorname{Stab}_G(x)\le G$, and
+$\ker\theta=\bigcap_{x\in X}\operatorname{Stab}_G(x)$.
+\end{lemma}
+\begin{proof}
+The identity fixes $x$, and if $g,h$ fix $x$, then
+$(gh)(x)=g(h(x))=x$. Applying $g^{-1}$ to $g(x)=x$
+gives $g^{-1}(x)=x$. The kernel identity just says that
+acting trivially means fixing every point.
+\end{proof}
+
+\begin{thm}[Orbit--stabiliser theorem]
+Let $G$ act on $X$, and let $x\in X$.
+The orbit of $x$ is in bijection with the set of left
+cosets of $S=\operatorname{Stab}_G(x)$. In particular,
+for finite $G$,
+\[
+ \boxed{|G|=|\operatorname{Stab}_G(x)|\,|\operatorname{Orb}_G(x)|.}
+\]
+\end{thm}
+\begin{proof}
+To compare two images of $x$, apply $h^{-1}$ to both:
+\[
+ g(x)=h(x)
+ \quad\Longleftrightarrow\quad (h^{-1}g)(x)=x
+ \quad\Longleftrightarrow\quad h^{-1}g\in S
+ \quad\Longleftrightarrow\quad gS=hS .
+\]
+This chain says both that $g(x)\mapsto gS$ is well-defined
+and that distinct points give distinct cosets. Every coset
+is $gS$ for some $g$, so the map is onto. When $G$ is
+finite, Lagrange's theorem gives $|G|=|S|\,[G:S]$;
+the bijection identifies the index with the orbit size.
+\end{proof}
+
+\subsection{Symmetry groups of regular solids}
+
+Let $G$ be the group of isometries preserving a regular solid, and
+$G^+$ its rotation subgroup. Every symmetry fixes the centre, so
+with the centre at the origin these are orthogonal transformations;
+rotations have determinant $1$. The action on vertices is faithful:
+four affinely independent points determine an isometry of $\mathbb R^3$.
+
+\begin{eg}[Tetrahedron]
+The tetrahedron is self-dual. Label its vertices $1,2,3,4$.
+A rotation about the axis through vertex $1$ and the opposite
+face centre induces $(2,3,4)$ or $(2,4,3)$. There are four such
+axes, each with two nonidentity rotations; the axis through
+opposite edge midpoints gives a half-turn interchanging two
+pairs of vertices, with three such axes. The determinant of an
+orthogonal map multiplies the tetrahedron's signed volume, and a
+vertex swap negates that signed volume. Thus every rotation gives
+an even permutation. The rotations just counted and the identity
+realise all twelve even permutations, so $G^+\cong A_4$.
+
+For the full group, the vertex action is transitive. The stabiliser
+of vertex $1$ acts faithfully on the opposite equilateral face
+and realises its full dihedral group: the three rotations about
+the vertex axis and the three reflection symmetries extending the
+reflections of that face. Hence its order is $6$ and
+$|G|=4\cdot6=24$ by orbit--stabiliser. The faithful vertex action
+therefore identifies $G$ with $S_4$. In $G^+$ the vertex stabiliser
+is just the cyclic group of order $3$. The full group also
+includes a four-cycle: $(1,2,3,4)=(1,2)(2,3,4)$.
+\end{eg}
+
+\begin{eg}[Cube]
+The cube is dual to the octahedron, and their symmetries agree
+by passing between faces of one and vertices of the other.
+The rotation count for the cube is
+\[
+  \begin{array}{c|r|l}
+    \text{axis through opposite}&\text{number of axes}
+        &\text{nonidentity rotations}\\ \hline
+    \text{face centres}&3&6\text{ of order }4,\ 3\text{ of order }2\\
+    \text{vertices}&4&8\text{ of order }3\\
+    \text{edge midpoints}&6&6\text{ of order }2
+  \end{array}
+\]
+Together with the identity these give $24$ rotations. Alternatively,
+the vertex orbit has size $8$ and a vertex stabiliser has order $3$.
+
+The action of $G^+$ on the four body diagonals is faithful. If
+a rotation fixes the four lines, a direction vector on each is
+an eigenvector of sign $1$ or $-1$. No two body diagonals are
+orthogonal, so preservation of their pairwise dot products makes
+all signs equal. The directions span $\mathbb R^3$ and $-I$ is
+not a rotation in three dimensions, so the rotation is $I$.
+Consequently $G^+\cong S_4$. The four diagonals form one orbit,
+and the stabiliser of a diagonal is isomorphic to $S_3$; it
+induces all permutations of the three remaining diagonals.
+
+The full symmetry group acts faithfully on the six faces, since
+the face centres span $\mathbb R^3$. The face stabiliser is $D_8$:
+it restricts faithfully to the square face, and every symmetry of
+the square extends to the cube fixing that face. Thus $|G|=6\cdot8=48$.
+In contrast, central inversion $j:\mathbf x\mapsto-\mathbf x$
+fixes every body diagonal as a line, but exchanges opposite
+faces; with the usual dice labelling its face permutation is
+$(1,6)(2,5)(3,4)$. It commutes with every symmetry and lies
+outside $G^+$. Therefore
+\[
+  G=G^+\langle j\rangle,\qquad
+  G^+\cap\langle j\rangle=\{e\},\qquad
+  G\cong S_4\times C_2.
+\]
+\end{eg}
+
+\begin{eg}[Dodecahedron]
+The dodecahedron, dual to the icosahedron, has $12$ pentagonal faces,
+$30$ edges and $20$ vertices. The rotations act transitively on
+faces and the face stabiliser is cyclic of order $5$, so
+$|G^+|=12\cdot5=60$. The rotations other than the identity are
+\[
+  6\cdot4=24\text{ of order }5,\qquad
+  10\cdot2=20\text{ of order }3,\qquad
+  15\cdot1=15\text{ of order }2,
+\]
+about opposite face centres, opposite vertices and opposite
+edge midpoints, respectively.
+
+The five inscribed cubes obtained from face diagonals are permuted
+by $G^+$, giving a homomorphism $G^+\to S_5$. To see faithfulness,
+its kernel $K$ lies in the rotation group of any one inscribed
+cube, so $|K|$ divides both $24$ and $60$, hence divides $12$.
+It cannot contain a rotation of order $5$. If it contained a
+vertex-axis rotation of order $3$, normality would force it to
+contain one nonidentity rotation about each of the ten vertex
+axes, by transitivity on those axes. The rotations act transitively on faces,
+and the rotation group of a face acts transitively on its edges
+and vertices; this also gives transitivity on edge and vertex
+axes. Closure under inverses then
+forces all twenty. If it contained an edge half-turn, transitivity
+on edge axes would force all fifteen. Thus $K=\{e\}$.
+The image has index $2$ in $S_5$ and is $A_5$:
+in the quotient of order $2$ all transpositions have the same
+image, since they are conjugate, and that image is nontrivial
+since transpositions generate $S_5$. Hence even permutations
+are precisely the kernel of this quotient map. In the five-cube
+action the rotations of orders $5,3,2$ become $5$-cycles,
+$3$-cycles and double transpositions, respectively.
+\end{eg}
+
+\begin{thm}[Cauchy's theorem]
+If $G$ is finite and a prime $p$ divides $|G|$, then $G$ has
+an element of order $p$.
+\end{thm}
+\begin{proof}
+Let $C_p$ act by cyclic shift on
+\[
+  X=\{(x_1,\ldots,x_p)\in G^p:x_1\cdots x_p=e\}.
+\]
+A shift preserves the condition: its new product is
+$x_1^{-1}(x_1\cdots x_p)x_1=e$. The $p$th shift is the identity,
+so this defines the action. Choosing the first $p-1$ entries
+determines the last, giving $|X|=|G|^{p-1}$. Every orbit has size
+$1$ or $p$ by orbit--stabiliser, so the number of singleton orbits
+is divisible by $p$. There is one from $(e,\ldots,e)$ and therefore
+at least one more. A tuple fixed by the shift has all entries equal
+to some $x$; a nonidentity such tuple gives $x^p=e$ with $x\ne e$,
+hence $\operatorname{ord}(x)=p$.
+\end{proof}
+
+\subsection{The conjugacy action}
+\label{sec:groups-conjugacy}
+
+For the action of $G$ on itself by conjugation, the orbit of $x$
+is its \emph{conjugacy class} $\operatorname{ccl}_G(x)$ and its
+stabiliser is its \emph{centraliser}:
+\[
+  \operatorname{ccl}_G(x)=\{gxg^{-1}:g\in G\},\qquad
+  C_G(x)=\{g\in G:gx=xg\}.
+\]
+The classes partition $G$; for finite $G$,
+$|\operatorname{ccl}_G(x)|=|G:C_G(x)|$. Conjugates have the same
+order because $(gxg^{-1})^m=gx^mg^{-1}$. The centre satisfies
+\[
+  Z(G)=\bigcap_{x\in G} C_G(x)
+      =\{z\in G:|\operatorname{ccl}_G(z)|=1\}.
+\]
+In particular $G$ is abelian exactly when $Z(G)=G$. A subgroup
+is normal precisely when it is a union of whole conjugacy classes:
+this is invariance under conjugation. In particular $Z(G)$ is normal.
+
+\begin{prop}[Centre of a nontrivial finite $p$-group]
+If $|G|=p^n$ for prime $p$ and $n\ge1$, then $p$ divides $|Z(G)|$.
+\end{prop}
+\begin{proof}
+Every class size divides $p^n$. The classes not in the centre have
+size greater than $1$ and thus divisible by $p$. Summing the class
+sizes yields $|G|\equiv |Z(G)|\pmod p$. Since $e\in Z(G)$,
+the centre has at least $p$ elements.
+\end{proof}
+
+\begin{lemma}
+If $G/Z(G)$ is cyclic, then $G$ is abelian.
+\end{lemma}
+\begin{proof}
+Write $Z=Z(G)$ and let $yZ$ generate $G/Z$. Every $g,h\in G$
+have the forms $g=y^iz_1$, $h=y^jz_2$ with $z_1,z_2\in Z$.
+The central factors commute with everything and the powers of
+$y$ commute, so $gh=hg$.
+\end{proof}
+
+\begin{cor}
+Every group of order $p^2$ is abelian, and the isomorphism types
+are $C_{p^2}$ and $C_p\times C_p$.
+\end{cor}
+The combination of the centre and cyclic-quotient results gives
+abelianness: the centre has order $p$ or $p^2$, so the quotient is
+cyclic in either case. The classification argument is left to
+the example sheet, as in the source.
+
+A group of order $p^n$ is a finite $p$-group. The term $p$-group
+also applies to groups all of whose elements have $p$-power order;
+the Pr\"ufer group $C_{p^\infty}$ is an infinite example.
+
+\subsubsection{Cycle types and centralisers in the symmetric group}
+
+The \emph{cycle type} lists the disjoint cycle lengths in decreasing
+order, including one-cycles. For example $(1,2,3,4)(5,6,7)\in S_8$
+has type $(4,3,1)$, while the identity in $S_5$ has type $(1,1,1,1,1)$.
+
+\begin{thm}[Conjugacy in $S_n$]
+Two permutations in $S_n$ are conjugate if and only if their cycle
+types agree.
+\end{thm}
+\begin{proof}
+Conjugating by $\tau$ replaces each entry $a$ of each cycle by
+$\tau(a)$: if $\sigma(a)=b$, then
+$(\tau\sigma\tau^{-1})(\tau(a))=\tau(b)$. This preserves the type.
+Conversely, match the cycles by length, and choose $\tau$ to
+send successive entries of each cycle to successive entries of
+its matched cycle. The resulting relabelling conjugates them.
+\end{proof}
+
+For example, with distinct $1,k,l$, the relabelling rule gives
+\[
+ \begin{aligned}
+ (1,4)(1,2,3)(1,4)^{-1}&=(4,2,3),\\
+ (1,l)(1,k)(1,l)^{-1}&=(l,k).
+ \end{aligned}
+\]
+Conjugacy classes therefore correspond
+to partitions of $n$ into positive integers. With $k_l$ cycles
+of length $l$, the number of permutations of the type is
+\[
+  \frac{n!}{\prod_l l^{k_l}k_l!}.
+\]
+Arrange the $n$ entries in cycle slots and divide by the $l$
+cyclic starting points of each length-$l$ cycle and by the
+$k_l!$ reorderings of the same-length cycles.
+
+In $S_4$, class sizes, signs and centralisers are as follows.
+The centraliser order is $24$ divided by the class size.
+\[
+\begin{array}{c|r|r|l}
+ x&|\operatorname{ccl}_{S_4}(x)|&\operatorname{sgn}(x)&C_{S_4}(x)\\ \hline
+ e&1&1&S_4\\
+ (1,2)&6&-1&\langle(1,2),(3,4)\rangle\cong C_2\times C_2\\
+ (1,2,3)&8&1&\langle(1,2,3)\rangle\cong C_3\\
+ (1,2)(3,4)&3&1&\langle(1,3,2,4),(1,2)\rangle\cong D_8\\
+ (1,2,3,4)&6&-1&\langle(1,2,3,4)\rangle\cong C_4
+\end{array}
+\]
+For $(1,2)(3,4)$ the four-cycle $r=(1,3,2,4)$ satisfies
+$r^2=(1,2)(3,4)$ and conjugation by $(1,2)$ inverts $r$.
+Thus the proposed subgroup centralises $r^2$ and has all eight
+elements required by the class size.
+
+\subsubsection{Splitting of classes in the alternating group}
+
+For $x\in A_n$, $n\ge2$,
+$C_{A_n}(x)=C_{S_n}(x)\cap A_n$. If the larger centraliser
+has no odd permutations, the smaller centraliser has the same
+order; the $S_n$-class splits into two $A_n$-classes of half its
+size. If it contains an odd permutation, the sign restricted
+to $C_{S_n}(x)$ is surjective and the smaller centraliser has
+half the order, so there is no splitting. This follows in both
+cases by orbit--stabiliser and $|A_n|=|S_n|/2$; only the
+$S_n$-classes lying in $A_n$ are under consideration.
+
+In $A_4$, the eight $3$-cycles split into two classes of size $4$.
+In particular $(1,2,3)$ and $(1,3,2)$ are not conjugate in $A_4$:
+a conjugator interchanging them preserves their support and
+reverses the cyclic order, so is an odd permutation on the three
+moved points and fixes the fourth. The class sizes and centralisers are
+\[
+\begin{array}{c|r|l}
+ x&|\operatorname{ccl}_{A_4}(x)|&C_{A_4}(x)\\ \hline
+ e&1&A_4\\
+ (1,2,3)&4&\langle(1,2,3)\rangle\\
+ (1,3,2)&4&\langle(1,3,2)\rangle\\
+ (1,2)(3,4)&3&\{e,(1,2)(3,4),(1,3)(2,4),(1,4)(2,3)\}
+\end{array}
+\]
+The last centraliser is a Klein four-group, a normal subgroup of
+$A_4$ since it consists of the identity and the entire class of
+double transpositions.
+
+In $S_5$, the class-size formula and orbit--stabiliser give
+\[
+\begin{array}{c|r|r|l}
+ x&|\operatorname{ccl}_{S_5}(x)|&\operatorname{sgn}(x)&C_{S_5}(x)\\ \hline
+ e&1&1&S_5\\
+ (1,2)&10&-1&\langle(1,2)\rangle\times\operatorname{Sym}\{3,4,5\}\\
+ (1,2)(3,4)&15&1&\langle(1,3,2,4),(1,2)\rangle\cong D_8\\
+ (1,2,3)&20&1&\langle(1,2,3),(4,5)\rangle\cong C_6\\
+ (1,2,3)(4,5)&20&-1&\langle(1,2,3),(4,5)\rangle\cong C_6\\
+ (1,2,3,4)&30&-1&\langle(1,2,3,4)\rangle\cong C_4\\
+ (1,2,3,4,5)&24&1&\langle(1,2,3,4,5)\rangle\cong C_5
+\end{array}
+\]
+For the two mixed types used in the source's count, the formula
+gives $5!/(2!2^2)=15$ for $(2,2,1)$ and $5!/(3\cdot2)=20$ for
+$(3,2)$. In $A_5$ the centraliser of a $3$-cycle loses the odd
+factor $(4,5)$ and that of a double transposition loses half its
+elements, so neither class splits. The centraliser of a $5$-cycle
+is already even, so its class splits:
+\[
+\begin{array}{c|r|l}
+ x&|\operatorname{ccl}_{A_5}(x)|&C_{A_5}(x)\\ \hline
+ e&1&A_5\\
+ (1,2)(3,4)&15&\langle(1,2)(3,4),(1,3)(2,4)\rangle\\
+ (1,2,3)&20&\langle(1,2,3)\rangle\\
+ (1,2,3,4,5)&12&\langle(1,2,3,4,5)\rangle\\
+ (2,1,3,4,5)&12&\langle(2,1,3,4,5)\rangle
+\end{array}
+\]
+The last representatives are related by the odd conjugator $(1,2)$.
+An even conjugator between them would give, after composition with
+$(1,2)^{-1}$, an odd element centralising a $5$-cycle, which is
+impossible.
+
+\begin{thm}
+The group $A_5$ is simple.
+\end{thm}
+\begin{proof}
+A normal subgroup is a union of classes containing the identity,
+so its order is $1+15a+20b+12c$ with $a,b\in\{0,1\}$ and
+$c\in\{0,1,2\}$. If its order is not $1$ or $60$, the only
+divisors of $60$ at least $13$ are $15,20,30$.
+None is an allowed sum: the possible contributions beyond $1$
+would be $14,19,29$, none of which is $15a+20b+12c$.
+Hence no nontrivial proper normal subgroup exists.
+\end{proof}
+
+The source notes that $A_5$ is the smallest nonabelian simple
+group and that $A_n$ is simple for every $n\ge5$. The classification
+of finite simple groups consists of the cyclic groups of prime order,
+the alternating groups $A_n$ for $n\ge5$, the finite simple groups
+of Lie type, and the $26$ sporadic groups.
