@@ -6,26 +6,23 @@
 \usepackage[a4paper,left=16mm,right=16mm,top=15mm,bottom=15mm,includeheadfoot,headheight=13.6pt,headsep=7pt,footskip=21pt]{geometry}
 \usepackage{booktabs,tabularx,microtype,enumitem,fancyhdr,xcolor,needspace}
 \usepackage[hidelinks,bookmarksnumbered=false,pdftitle={Groups: Course Outline},pdfauthor={Jingchao Liu},pdfsubject={Cambridge Part IA Mathematics}]{hyperref}
-\definecolor{MapGreen}{HTML}{155942}
-\definecolor{MapBlue}{HTML}{16477A}
-\definecolor{MapRed}{HTML}{8B332C}
-\newcommand{\Action}[1]{\textcolor{MapBlue}{#1}}
-\newcommand{\Caution}[1]{\textcolor{MapRed}{#1}}
+% Print outline: the unit title is the heading; bold bullets carry its claims.
+\newlist{OutlinePoints}{itemize}{1}
+\setlist[OutlinePoints]{label=$\bullet$,leftmargin=1.25em,itemsep=5pt plus 1pt,topsep=3pt,parsep=3pt plus 1pt}
+\newcommand{\OutlinePoint}[1]{\item \textbf{#1}\enspace\ignorespaces}
+\newcommand{\OutlineDetail}[1]{\par\noindent\hangindent=1.1em\hangafter=1\makebox[1.1em][l]{--}\textbf{#1}\enspace\ignorespaces}
+\newcommand{\OutlineCondition}[1]{\underline{#1}}
+\newcommand{\Action}[1]{#1}
+\newcommand{\Caution}[1]{\par\noindent\hangindent=1.1em\hangafter=1\makebox[1.1em][l]{$\triangleright$}\textbf{CAUTION:} #1\par}
 \newcommand{\Naylor}{\href{https://danielnaylor.uk/notes/IA/Michaelmas/Groups/lecture1.pdf}{Daniel Naylor, \emph{Groups}}}
 \newcommand{\Zhang}{\href{https://academic.micfong.space/}{Zixuan Zhang, \emph{Part IA Groups}}}
-\makeatletter
-\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
-  {-2.7ex \@plus -.6ex \@minus -.2ex}%
-  {.95ex \@plus .18ex}%
-  {\normalfont\large\bfseries\color{MapGreen}}}
-\makeatother
 \raggedbottom
 \linespread{1.075}
 \widowpenalty=10000
 \clubpenalty=10000
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt plus 1pt minus .5pt}
-\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=4pt,label=$\bullet$}
+\setlist[itemize]{leftmargin=1.3em,itemsep=2pt,topsep=3pt,label=--}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\itshape Groups: Course Outline}
@@ -36,7 +33,7 @@
 \newcommand{\PartBookmark}[2]{\gdef\PendingPartBookmark{\pdfbookmark[0]{#2}{chapter:#1}\global\let\PendingPartBookmark\empty}}
 
 \newcommand{\Unit}[3]{%
-  \par\Needspace{9\baselineskip}\addvspace{14pt}%
+  \par\Needspace{6\baselineskip}\addvspace{14pt}%
   \noindent\begin{minipage}[t]{\linewidth}
     \PendingPartBookmark
     \pdfbookmark[1]{#2}{bookmark:#1}%
@@ -49,12 +46,12 @@
 \newcommand{\TOCGroup}[1]{\multicolumn{3}{@{}l}{\textbf{#1}}\\[.4ex]}
 \newcommand{\TOCEntry}[3]{\hspace{1em}\hyperlink{unit:#1}{#2}&
  #3&\hyperlink{unit:#1}{\pageref*{unit-page:#1}}\\}
-\newcommand{\coverrule}{\textcolor{MapGreen}{\rule{36mm}{1.1pt}}}
+\newcommand{\coverrule}{\rule{36mm}{1.1pt}}
 \begin{document}
 \thispagestyle{empty}
 \pdfbookmark[0]{Cover}{cover}
 \vspace*{28mm}
-{\large\textcolor{MapGreen}{Cambridge Mathematics \enspace\(\cdot\)\enspace Part IA}\par}
+{\large Cambridge Mathematics \enspace\(\cdot\)\enspace Part IA\par}
 \vspace{15mm}
 {\fontsize{34}{38}\selectfont\bfseries Groups\par}
 \vspace{2mm}
@@ -132,69 +129,67 @@ numbers are clickable. Naylor ranges give the printed pages of the primary notes
 \end{tabularx}
 \par\medskip
 {\small
-\textcolor{MapGreen}{Topic headings}\enspace
-\Action{Methods and key identities}\enspace
-\Caution{Conditions or pitfalls to check}\par}
+\textbf{Reading key:} Bold bullets state the main points; dashes give supporting steps or cases. Underlining marks a condition or distinction. \(\triangleright\) \textbf{CAUTION} flags a pitfall.\par}
 
 \clearpage
 \PartBookmark{basic}{Basic definitions and examples}
 \Unit{group-axioms}{Group axioms and first examples}{2--5}
-\subsection*{Notation and axioms}
+\begin{OutlinePoints}
+\OutlinePoint{Notation and axioms.}
 Write \(\forall,\exists,\Rightarrow,\therefore\) for universal and existential quantification, implication and conclusion. The number systems are \(\mathbb Z,\mathbb N,\mathbb Q,\mathbb R,\mathbb C\). A binary operation on \(X\) is a function \(*:X\times X\to X\); each ordered pair has one output in \(X\).
 
 A group \((G,*)\) has closure, a two-sided identity \(e\), a two-sided inverse for each element, and associativity:
 \[
-\color{MapBlue}
 x*y\in G,\qquad e*x=x*e=x,\qquad
 x*x^{-1}=x^{-1}*x=e,\qquad x*(y*z)=(x*y)*z.
 \]
 All variables range over \(G\). Closure is already implicit in the codomain of a binary operation on \(G\).
 
-\subsection*{Test the set and operation together}
+\OutlinePoint{Test the set and operation together.}
 \((\mathbb Z,+),(\mathbb Q,+),(\mathbb R,+)\) have identity \(0\) and inverse \(-x\). Subtraction on \(\mathbb Z\) fails associativity. Multiplication on \(\mathbb Z\) lacks inverses for elements such as \(2\), and multiplication on \(\mathbb Q\) fails at \(0\); \(\mathbb Q\setminus\{0\}\) is a multiplicative group. In \(\{\pm1\}\) under multiplication the identity is \(1\) and both elements are self-inverse.
 
 For addition modulo \(3\), add and reduce to \(\{0,1,2\}\); the identity is \(0\), and \(1,2\) are inverses. Naylor's four-element table has identity \(e\), with
 \[
-\color{MapBlue}
 a^2=b^2=c^2=e,\qquad ab=ba=c,\quad bc=cb=a,\quad ca=ac=b.
 \]
 A table specifies the whole operation, but associativity must still hold. Here one can identify \(e,a,b,c\) with the pairs \(00,10,01,11\) under coordinatewise addition modulo \(2\).
 
 An equilateral triangle's symmetries under composition are the three rotations \(e,\sigma,\sigma^2\) and the three reflections \(\tau,\tau\circ\sigma,\tau\circ\sigma^2\). Real \(2\times2\) matrices form \(M_2(\mathbb R)\) under entrywise addition, with zero matrix and additive negatives. Invertible real \(2\times2\) matrices form \(\operatorname{GL}_2(\mathbb R)\) under multiplication, with identity \(I\).
 
-\subsection*{Identity and inverses are unique}
+\OutlinePoint{Identity and inverses are unique.}
 For two identities \(e,e'\), \(e=e*e'=e'\). If \(y,z\) are both inverses of \(x\), then \(y=y*(x*z)=(y*x)*z=z\). Associativity allows a product to be written without brackets; the operation symbol can also be suppressed when it is clear.
+\end{OutlinePoints}
 
 \Unit{subgroup-test}{Group laws and subgroups}{6--7}
-\subsection*{Inverse laws, cancellation and order}
+\begin{OutlinePoints}
+\OutlinePoint{Inverse laws, cancellation and order.}
 \[
-\color{MapBlue}
 (xy)^{-1}=y^{-1}x^{-1},\qquad (x^{-1})^{-1}=x,\qquad
 xy=xz\Rightarrow y=z.
 \]
 For the first law multiply by the proposed inverse in both orders; for cancellation multiply by \(x^{-1}\) on the left. A group is abelian if \(xy=yx\) for all \(x,y\). Among the groups above, all are abelian except triangle symmetries and \(\operatorname{GL}_2(\mathbb R)\). The order \(|G|\) of a finite group is its number of elements; otherwise the group is infinite.
 
-\subsection*{Restriction to a subset}
+\OutlinePoint{Restriction to a subset.}
 For \(H\subseteq G\), \(H\le G\) means \(H\) is a group with the restricted operation:
 \[
-\color{MapBlue}
 e_G\in H,\qquad h,k\in H\Rightarrow hk\in H,\qquad h\in H\Rightarrow h^{-1}\in H.
 \]
 Associativity is inherited. Examples are \(\mathbb Z\le\mathbb Q\le\mathbb R\) additively, the sign subgroup of the nonzero rationals, the rotations \(\{e,\sigma,\sigma^2\}\) of a triangle, and \(\operatorname{SL}_2(\mathbb R)=\{A\in\operatorname{GL}_2(\mathbb R):\det A=1\}\). The latter uses multiplicativity of determinant and \(\det A^{-1}=1/\det A\). The trivial and improper subgroups are \(\{e\}\) and \(G\).
 
-\subsection*{All subgroups of the integers}
+\OutlinePoint{All subgroups of the integers.}
 The additive subgroups are \(n\mathbb Z=\{nk:k\in\mathbb Z\}\), \(n\ge0\). These contain \(0\) and are closed under addition and negatives. Conversely, \(\{0\}=0\mathbb Z\); otherwise inverses ensure a positive element. Let \(n\) be the least positive element of \(H\). Then \(n\mathbb Z\subseteq H\); for any \(h\in H\), divide \(h=nq+r\) with \(0\le r<n\). Since \(r=h-nq\in H\), minimality gives \(r=0\).
+\end{OutlinePoints}
 
 \Unit{group-maps}{Functions, homomorphisms and isomorphisms}{7--11}
-\subsection*{Functions and bijections}
+\begin{OutlinePoints}
+\OutlinePoint{Functions and bijections.}
 A function \(f:A\to B\) assigns each \(a\in A\) one value in \(B\). If \(g:A\to B\), \(f:B\to C\), then \((f\circ g)(a)=f(g(a))\). For \(f(x)=x+1,\ g(x)=2x\) on \(\mathbb Z\), these orders give \(2x+1\) and \(2x+2\). Two functions with the same source and target are equal iff their values agree at every input.
 
 A bijection has exactly one preimage for each target element. Defining \(f^{-1}(b)\) to be that preimage gives \(f\circ f^{-1}=\mathrm{id}_B\) and \(f^{-1}\circ f=\mathrm{id}_A\). For the translation \(x\mapsto x+1\), the inverse is \(x\mapsto x-1\). The composition of bijections is bijective: for any output pull back uniquely through the two maps in reverse order.
 
-\subsection*{Preserving operations}
+\OutlinePoint{Preserving operations.}
 A homomorphism \(\theta:G\to H\) satisfies \(\theta(x*_G y)=\theta(x)*_H\theta(y)\). For example,
 \[
-\color{MapBlue}
 (\{0,1,2,3\},+_4)\longrightarrow(\{1,i,-1,-i\},\times),
 \qquad n\longmapsto e^{\pi i n/2}.
 \]
@@ -202,30 +197,32 @@ Reducing the sum modulo \(4\) does not change its image, since the exponent chan
 
 Every homomorphism satisfies \(\theta(e_G)=e_H\) and \(\theta(g^{-1})=\theta(g)^{-1}\). Cancel one factor in \(\theta(e_G)=\theta(e_G)^2\), then apply \(\theta\) to \(gg^{-1}=g^{-1}g=e_G\). Its image \(\theta(G)=\{\theta(g):g\in G\}\) is a subgroup: these two identities give the identity and inverses, and \(\theta(g)\theta(h)=\theta(gh)\) gives closure.
 
-\subsection*{Isomorphism}
+\OutlinePoint{Isomorphism.}
 An isomorphism is a bijective homomorphism; its existence is written \(G\cong H\). The modulo-\(4\) and fourth-root groups above are isomorphic. Compositions of homomorphisms preserve products by applying the homomorphism laws consecutively; compositions of isomorphisms are also bijective. The inverse of an isomorphism preserves products: if \(y=\theta(x)\) and \(z=\theta(w)\), then \(yz=\theta(xw)\), so \(\theta^{-1}(yz)=\theta^{-1}(y)\theta^{-1}(z)\). Thus isomorphism is transitive and symmetric.
+\end{OutlinePoints}
 
 \Unit{cyclic-groups}{Cyclic groups, element order and generated subgroups}{11--12}
-\subsection*{Powers and generators}
+\begin{OutlinePoints}
+\OutlinePoint{Powers and generators.}
 For \(g\in G\), \(g^n\) is the product of \(n\) copies of \(g\) for \(n>0\), \(g^0=e\), and \(g^n=(g^{-1})^{-n}\) for \(n<0\). Powers of a single element satisfy \(g^r g^s=g^{r+s}\). A group \(H\) is cyclic if all its elements are powers of one \(h\in H\), written \(H=\langle h\rangle\). It is abelian, since powers of one element commute. In additive notation powers mean multiples: \(\mathbb Z=\langle1\rangle=\langle-1\rangle\), and every \(n\mathbb Z\) is cyclic. Also \(\{\pm1\}=\langle-1\rangle\) multiplicatively, and modulo \(4\) either \(1\) or \(3\) generates.
 
-\subsection*{Order and reduction of exponents}
+\OutlinePoint{Order and reduction of exponents.}
 The order \(o(g)\) is the least positive integer \(m\) such that \(g^m=e\), if it exists; otherwise it is infinite. If \(o(g)=m<\infty\), then
 \[
-\color{MapBlue}
 g^n=e\iff m\mid n\quad(n>0).
 \]
 Multiples work because \(g^m=e\). For the converse, divide \(n=qm+r\), \(0\le r<m\); \(g^n=g^r=e\) forces \(r=0\) by minimality. Thus exponents may be reduced modulo \(m\), and distinct residues give different powers (otherwise their positive difference below \(m\) gives the identity).
 
-\subsection*{Generated subgroups and the abstract cyclic group}
+\OutlinePoint{Generated subgroups and the abstract cyclic group.}
 The powers \(\langle g\rangle=\{g^n:n\in\mathbb Z\}\) form the smallest subgroup containing \(g\): they are closed under products and inverses, and every subgroup containing \(g\) contains all powers. With \(o(g)=m\), the list is \(e,g,\ldots,g^{m-1}\), with \(g^{m-1}=g^{-1}\); in the infinite case, all integer powers are distinct. Hence subgroup size agrees with element order in the finite case, and both are infinite otherwise.
 
 \(C_n=\langle x\rangle\) with \(o(x)=n\) denotes the abstract cyclic group of order \(n\). Addition modulo \(n\) and multiplication of \(n\)-th roots of unity are realisations, via \(k\mapsto x^k\) and \(k\mapsto e^{2\pi i k/n}\). For \(g_1,\ldots,g_k\in G\), the subgroup \(\langle g_1,\ldots,g_k\rangle\) is the intersection of all subgroups of \(G\) containing every \(g_i\); the intersection is itself a subgroup since all conditions hold in each intersectand.
-
+\end{OutlinePoints}
 
 \PartBookmark{symmetries}{Dihedral and symmetric groups}
 \Unit{dihedral-groups}{Dihedral groups: the symmetries of a regular polygon}{13--15}
-\subsection*{Composition and the polygon}
+\begin{OutlinePoints}
+\OutlinePoint{Composition and the polygon.}
 Composition of maps \(X\to X\) is associative:
 \((f\circ(g\circ h))(x)=f(g(h(x)))=((f\circ g)\circ h)(x)\).
 For a regular \(n\)-gon, \(n\ge3\), put its vertices at
@@ -240,7 +237,7 @@ and reflection \(t(z)=\overline z\) are symmetries:
 \]
 The last relation follows from \(\overline\omega=\omega^{-1}\).
 
-\subsection*{Why rotations and reflections exhaust the group}
+\OutlinePoint{Why rotations and reflections exhaust the group.}
 Given a symmetry \(f\), write \(f(1)=\omega^k\) and let
 \(g=r^{-k}\circ f\). Then \(g\) fixes \(1\) and sends the neighbour
 \(\omega\) to \(\omega\) or \(\omega^{-1}\), the only vertices at its
@@ -268,9 +265,11 @@ reflections, two in diagonals and two in lines through opposite
 side midpoints. The small dihedral cases \(D_2\cong C_2\) and
 \(D_4\cong \mathbb Z/2\mathbb Z\times\mathbb Z/2\mathbb Z\) are the
 only abelian ones. Naylor also notes the infinite case \(D_\infty\).
+\end{OutlinePoints}
 
 \Unit{symmetric-groups}{Symmetric groups and permutation notation}{15--17}
-\subsection*{Permutations are bijections of a set to itself}
+\begin{OutlinePoints}
+\OutlinePoint{Permutations are bijections of a set to itself.}
 For any set \(X\), \(\operatorname{Sym}(X)\) is the group of bijections
 \(X\to X\) under composition. Composition preserves bijectivity,
 the identity fixes every point, and if \(f\) is bijective then
@@ -298,9 +297,11 @@ a symmetry fixing every vertex fixes three noncollinear points, so
 the embedding is injective. For a cyclic labelling of the square,
 Naylor gives \(r=(1\,2\,3\,4)\) and an edge-axis reflection
 \(t=(1\,4)(2\,3)\) as generators of the embedded \(D_8\).
+\end{OutlinePoints}
 
 \Unit{cycle-decomposition}{Cycles, decomposition and order}{17--20}
-\subsection*{Read a cycle as a closed orbit}
+\begin{OutlinePoints}
+\OutlinePoint{Read a cycle as a closed orbit.}
 For distinct \(a_1,\ldots,a_k\), the \(k\)-cycle
 \((a_1\,a_2\,\cdots\,a_k)\) sends \(a_i\) to the next entry,
 \(a_k\) to \(a_1\), and fixes all other points. For example \((1\,2\,3)\)
@@ -313,7 +314,6 @@ on either support the other is the identity, and off both both
 are the identity. Thus \((1\,2)(3\,4\,5)=(3\,4\,5)(1\,2)\).
 In contrast,
 \[
-\color{MapBlue}
 \begin{aligned}
  (1\,2\,3)(2\,4)&=(1\,2\,4\,3),&
  (2\,4)(1\,2\,3)&=(1\,4\,2\,3),\\
@@ -321,9 +321,9 @@ In contrast,
  (2\,3)(1\,2\,3)&=(1\,3).
  \end{aligned}
 \]
-It is conventional to suppress \(1\)-cycles unless they need counting.
+It is conventional to suppress \(1\)-cycles \OutlineCondition{unless they need counting}.
 
-\subsection*{Decompose a permutation by following its iterates}
+\OutlinePoint{Decompose a permutation by following its iterates.}
 Every permutation is a product of disjoint cycles, unique up to
 reordering cycles and rotating each list (and omitting fixed points).
 Starting at \(a\), follow \(a,\sigma(a),\sigma^2(a),\ldots\).
@@ -336,16 +336,18 @@ powers would put the start in it. These iterates also determine each
 cycle uniquely. For the image row \(2,4,5,7,6,3,1,9,8\), the cycles are
 \((1\,2\,4\,7)(3\,5\,6)(8\,9)\).
 
-\subsection*{The order is a least common multiple}
+\OutlinePoint{The order is a least common multiple.}
 For disjoint cycles \(\sigma,\tau\) of orders \(a,b\),
 \(\Action{o(\sigma\tau)=\operatorname{lcm}(a,b)}\).
 They commute, so \((\sigma\tau)^m=\sigma^m\tau^m\), and the disjoint
 supports make this the identity exactly when each factor is the
 identity, i.e.\ \(a\mid m\) and \(b\mid m\). The same argument gives
 the least common multiple of all cycle lengths.
+\end{OutlinePoints}
 
 \Unit{sign-permutations}{Transpositions and the well-defined sign}{20--22}
-\subsection*{Transpositions generate the symmetric group}
+\begin{OutlinePoints}
+\OutlinePoint{Transpositions generate the symmetric group.}
 For \(n\ge2\) it suffices to split each cycle:
 \[
  \Action{(a_1\,a_2\,\cdots\,a_k)
@@ -357,19 +359,17 @@ has a four-transposition expression of either form; inserting
 \((1\,2)(1\,2)=e\) gives a six-transposition expression.
 The length of an expression is not unique, but its parity is.
 
-\subsection*{Multiplication by a transposition joins or splits cycles}
+\OutlinePoint{Multiplication by a transposition joins or splits cycles.}
 Write \(c(\sigma)\) for the number of disjoint cycles including
 fixed points, so \(c(e)=n\). In \(\sigma(k\,l)\), right
 multiplication swaps the arrows out of \(k,l\) and changes no others.
 If the letters lie in different cycles, the two are joined:
 \[
-\color{MapBlue}
 (k\,a_1\,\ldots\,a_r)(l\,b_1\,\ldots\,b_s)(k\,l)
  =(k\,b_1\,\ldots\,b_s\,l\,a_1\,\ldots\,a_r).
 \]
 If they lie in the same cycle, it is split:
 \[
-\color{MapBlue}
 (k\,a_1\,\ldots\,a_r\,l\,b_1\,\ldots\,b_s)(k\,l)
  =(k\,b_1\,\ldots\,b_s)(l\,a_1\,\ldots\,a_r).
 \]
@@ -381,14 +381,16 @@ Either intermediate list can be empty. The change in \(c\) is
 \]
 is independent of the chosen expression.
 
-\subsection*{The subgroup lattice of the triangle group}
+\OutlinePoint{The subgroup lattice of the triangle group.}
 In \(D_6=\{e,r,r^2,t,rt,r^2t\}\), the middle level of the subgroup
 lattice consists of \(\langle r\rangle\), \(\langle t\rangle\),
 \(\langle rt\rangle\), \(\langle r^2t\rangle\). Each lies between
 \(\{e\}\) and \(D_6\); none contains another. These inclusions give the subgroup lattice.
+\end{OutlinePoints}
 
 \Unit{alternating-groups}{The sign homomorphism and alternating groups}{22--23}
-\subsection*{Sign multiplies, and the even permutations form a group}
+\begin{OutlinePoints}
+\OutlinePoint{Sign multiplies, and the even permutations form a group.}
 For \(n\ge2\), sign is a nontrivial homomorphism
 \[
  \Action{\operatorname{sgn}:(S_n,\circ)\longrightarrow(\{\pm1\},\times),
@@ -404,110 +406,115 @@ its length. Equivalently \(A_n=\ker(\operatorname{sgn})\).
 A \(k\)-cycle has sign \((-1)^{k-1}\): even-length cycles are odd,
 and odd-length cycles are even. The order of \(A_n\) is \(n!/2\).
 
-\subsection*{Read \(A_4\) from possible cycle decompositions}
+\OutlinePoint{Read \(A_4\) from possible cycle decompositions.}
 Besides \(e\), the three double transpositions are
-\((1\,2)(3\,4),(1\,3)(2\,4),(1\,4)(2\,3)\).
+\((1\,2)(3\,4),\allowbreak (1\,3)(2\,4),\allowbreak (1\,4)(2\,3)\).
 The other eight elements are the two \(3\)-cycles on each of the
 four \(3\)-element subsets. Single transpositions and \(4\)-cycles
 are odd and are excluded.
-
+\end{OutlinePoints}
 
 \PartBookmark{cosets}{Cosets and Lagrange}
 \Unit{cosets-lagrange}{Cosets, index and Lagrange}{24--28}
-\subsection*{Cosets are translates of a subgroup}
+\begin{OutlinePoints}
+\OutlinePoint{Cosets are translates of a subgroup.}
 For \(H\le G\) and \(g\in G\), \(gH=\{gh:h\in H\}\) and \(Hg=\{hg:h\in H\}\) are the left and right cosets. Left multiplication gives a bijection \(H\to gH\), with inverse multiplication by \(g^{-1}\). In \(S_3\), \(H=A_3=\{e,(123),(132)\}\); \((12)H\) consists of the three transpositions, while \((123)H=H\). More generally \(S_n=A_n\sqcup(12)A_n\) for \(n\ge2\), with \(\sqcup\) denoting disjoint union.
-\Action{The left cosets partition \(G\), and \(aH=bH\) if and only if \(a^{-1}b\in H\).}
+\Action{The left cosets partition \(G\), and \(aH=bH\) \OutlineCondition{if and only if} \(a^{-1}b\in H\).}
 Every \(g\) belongs to \(gH\). If \(c\in aH\), write \(c=ah\); then \(cH=ahH=aH\), so any intersection forces equality. Taking \(c=b\) gives the equality test. In particular a coset containing \(e\) is \(H\) itself.
 
-\subsection*{Count the parts, then apply the result to a cyclic subgroup}
+\OutlinePoint{Count the parts, then apply the result to a cyclic subgroup.}
 The set of left cosets is \((G:H)\); its size \(|G:H|\) is the index. For finite \(G\),
 \[
-\color{MapBlue}
 |G|=|G:H|\,|H|,\qquad o(g)=|\langle g\rangle|\mid |G|,
  \qquad g^{|G|}=e .
 \]
 Each part of the partition has size \(|H|\), which proves Lagrange's theorem. The index can be finite even when both groups are infinite. If \(|G|=p\) is prime, any nonidentity element generates \(G\): its order divides \(p\) and is not \(1\).
 
-\subsection*{Apply Lagrange to the units modulo \(n\)}
+\OutlinePoint{Apply Lagrange to the units modulo \(n\).}
 Euler's totient \(\phi(n)\) counts \(1\le a\le n\) coprime to \(n\); for instance \(\phi(12)=4\) from \(1,5,7,11\). The units \(R_n^*\) are the coprime residue classes, represented among \(0,\ldots,n-1\), with multiplication modulo \(n\). Products are coprime to \(n\), the identity is the class of \(1\), associativity descends from integer multiplication, and Bézout \(au+nv=1\) gives inverse \([u]\). Therefore for \((a,n)=1\), Lagrange gives \(a^{\phi(n)}\equiv1\pmod n\), with \(n=1\) trivial. For prime \(p\) and \(p\nmid a\), \(\phi(p)=p-1\), giving Fermat's little theorem.
+\end{OutlinePoints}
 
 \PartBookmark{quotients}{Normal subgroups, quotients and homomorphisms}
 \Unit{normal-quotient}{Normal subgroups and quotient multiplication}{29--33}
-\subsection*{Conjugation is the normality test}
+\begin{OutlinePoints}
+\OutlinePoint{Conjugation is the normality test.}
 To multiply cosets via their representatives, require \(K\trianglelefteq G\):
 \[
-\color{MapBlue}
 gK=Kg\ \forall g
  \quad\Longleftrightarrow\quad gKg^{-1}=K\ \forall g
  \quad\Longleftrightarrow\quad gkg^{-1}\in K\ \forall g,\ k\in K .
 \]
 In the last implication, inclusion applied to \(g\) and \(g^{-1}\) gives equality. The trivial subgroup and \(G\) are normal; so is every subgroup of an abelian group. Kernels are normal since \(\theta(gkg^{-1})=\theta(g)\theta(k)\theta(g)^{-1}\); in particular \(A_n=\ker(\mathrm{sgn})\trianglelefteq S_n\). In \(S_3\), both translates of \(A_3\) by a transposition are the transpositions. By contrast, \((13)\{e,(12)\}=\{(13),(123)\}\) but \(\{e,(12)\}(13)=\{(13),(132)\}\) with right-to-left composition. If \(|G:K|=2\), both cosets \(gK,Kg\) for \(g\notin K\) equal the complement of \(K\). In \(D_{2n}\), \(\langle r\rangle\) is normal by index \(2\), or by the conjugations \(r^i r^j r^{-i}=r^j\) and \((r^it)r^j(r^it)^{-1}=r^{-j}\).
 
-\subsection*{Check independence of representatives}
+\OutlinePoint{Check independence of representatives.}
 For products \((gK)(hK)=ghK\) to be independent of representatives, write the first factor of \(K(gK)\) as either \(e\) or \(k\in K\). Equality \(kgK=gK\) forces \(g^{-1}kg\in K\), hence normality. For a normal \(K\), the quotient (factor group) \(G/K\) consists of its cosets with this product. If \(gK=\hat gK,\ hK=\hat hK\), then \(\hat g^{-1}g,\hat h^{-1}h\in K\) and
 \[
-\color{MapBlue}
 (\hat g\hat h)^{-1}gh
  =(\hat h^{-1}h)(h^{-1}\hat g^{-1}gh)\in K
 \]
 by normality. Thus the product is well-defined; associativity descends from \(G\), the identity is \(K\), and the inverse is \(g^{-1}K\).
 
-\subsection*{Three concrete quotients}
+\OutlinePoint{Three concrete quotients.}
 In \(S_n/A_n\) the two cosets give \(C_2\) for \(n\ge2\). In \(D_8=\langle a,b\mid a^4=b^2=e,\ bab=a^{-1}\rangle\), the subgroup \(K=\{e,a^2\}\) is normal since conjugation fixes \(a^2=a^{-2}\). The four cosets are \(K,\ aK=\{a,a^3\},\ bK=\{b,a^2b\},\ abK=\{ab,a^3b\}\). Each of the three nonidentity cosets squares to \(K\); two distinct nonidentity cosets multiply to the third, so the quotient is the Klein four-group. All subgroups \(n\mathbb Z\) of \(\mathbb Z\) (including \(n=0\) for the trivial subgroup) are normal. For example, \(\mathbb Z/5\mathbb Z\) has representatives \(0,\ldots,4\), with \(1+2\mapsto3\), \(3+4\mapsto2\). For \(n\ge1\), \(g+n\mathbb Z\mapsto[g]_n\) is an isomorphism to addition modulo \(n\): two cosets agree precisely when their integers differ by a multiple of \(n\).
+\end{OutlinePoints}
 
 \Unit{homomorphisms}{Kernels, images and the first isomorphism theorem}{33--36}
-\subsection*{The fibres are kernel cosets}
+\begin{OutlinePoints}
+\OutlinePoint{The fibres are kernel cosets.}
 For a homomorphism \(\theta:G\to H\), \(\theta(xy)=\theta(x)\theta(y)\); the image \(\theta(G)\le H\) and kernel \(\{g:\theta(g)=e_H\}\trianglelefteq G\). A nontrivial group is simple if its only normal subgroups are \(\{e\}\) and itself; \(C_p\) for prime \(p\) is an example. An injection identifies no distinct inputs, a surjection hits the whole codomain, and a bijection is both.
 \Action{For \(K=\ker\theta\), the map \(G/K\to\operatorname{Im}\theta\), \(gK\mapsto\theta(g)\), is an isomorphism.}
 Indeed, \(gK=hK\iff h^{-1}g\in K\iff\theta(g)=\theta(h)\); the two directions give well-definedness and injectivity. The quotient product and \(\theta(gh)=\theta(g)\theta(h)\) give the homomorphism law, and every image value is hit.
 
-\subsection*{Identify image and kernel before naming a quotient}
+\OutlinePoint{Identify image and kernel before naming a quotient.}
 For sign on \(S_n\), \(n\ge2\), the image is \(\{\pm1\}\), giving \(S_n/A_n\cong C_2\) and \(|A_n|=|S_n|/2\). For \(r\mapsto e^{2\pi ir}\) from \((\mathbb R,+)\), the image is the multiplicative complex unit circle and kernel is \(\mathbb Z\), so \(\mathbb R/\mathbb Z\) is isomorphic to that circle. The determinant maps \(\mathrm{GL}_2(\mathbb R)\) onto \(\mathbb R^\times\): \(\operatorname{diag}(\alpha,1)\) realises each \(\alpha\ne0\). Its kernel is \(\mathrm{SL}_2(\mathbb R)\), giving \(\mathrm{GL}_2(\mathbb R)/\mathrm{SL}_2(\mathbb R)\cong\mathbb R^\times\). Reduction modulo \(n\) has kernel \(n\mathbb Z\). Conversely, the natural surjection \(g\mapsto gK\) has kernel \(K\) for every normal \(K\), so quotients and homomorphic images describe the same groups up to isomorphism. The fibre identity also shows \(\theta\) injective exactly when \(\ker\theta=\{e\}\).
 
-\subsection*{Products with normal subgroups}
+\OutlinePoint{Products with normal subgroups.}
 If \(N\trianglelefteq G\) and \(H\le G\), then \(NH\le G\). Move \(h\) past \(n\) by \(hn=(hnh^{-1})h\), preserving membership of the new first factor in \(N\); this proves closure and puts \(h^{-1}n^{-1}\) back in \(NH\). If \(M\) is also normal, \(NM\trianglelefteq G\) because \(g(nm)g^{-1}=(gng^{-1})(gmg^{-1})\in NM\).
+\end{OutlinePoints}
 
 \PartBookmark{small}{Direct products and small groups}
 \Unit{direct-products}{External and internal direct products}{37--39}
-\subsection*{Calculate componentwise}
+\begin{OutlinePoints}
+\OutlinePoint{Calculate componentwise.}
 In \(H\times K\), \((h,k)(h',k')=(hh',kk')\), the identity is \((e_H,e_K)\), and the inverse is \((h^{-1},k^{-1})\); associativity holds componentwise. Orders of finite factors multiply, and the product is abelian exactly when both factors are. The embedded factors are \(H\times\{e_K\}\) and \(\{e_H\}\times K\). Since \((h,k)^m=(h^m,k^m)\), its order is the least common multiple of the two orders when finite, or infinite if either is infinite.
 In \(C_2\times C_2\), all three nonidentity elements square to \(e\), and two distinct ones multiply to the third; thus \(C_2\times C_2\not\cong C_4\). In \(C_2\times C_3\) a pair of generators has order \(6\), so the group is cyclic. In general \(C_m\times C_n\cong C_{mn}\) precisely when \(\gcd(m,n)=1\): the largest possible element order is \(\operatorname{lcm}(m,n)\).
 
-\subsection*{Recognise the same construction inside a group}
+\OutlinePoint{Recognise the same construction inside a group.}
 For \(H,K\le G\), if \(HK=G,\ H\cap K=\{e\}\) and every \(h\in H\) commutes with every \(k\in K\), then \(G\) is their internal direct product. The map \((h,k)\mapsto hk\) is multiplicative by cross-commutation, surjective by \(HK=G\), and injective because \(h_1k_1=h_2k_2\) gives \(h_2^{-1}h_1=k_2k_1^{-1}\in H\cap K\).
 Equivalently require both factors normal instead of cross-commutation: if \(g=h_1k_1\), conjugating \(k\in K\) by \(g\) reduces to conjugation by \(k_1\), so \(K\) is normal, and likewise \(H\). Conversely \(h^{-1}k^{-1}hk\) lies in both normal factors, making them commute. For \(G=\langle a\rangle\cong C_{15}\), take \(H=\langle a^3\rangle\cong C_5,\ K=\langle a^5\rangle\cong C_3\), with trivial intersection and \(a^j=(a^3)^{2j}(a^5)^{-j}\), so \(G\cong C_5\times C_3\).
+\end{OutlinePoints}
 
 \Unit{small-groups}{Recognising dihedral groups and classifying orders up to ten}{39--42}
-\subsection*{Recognise the dihedral multiplication}
+\begin{OutlinePoints}
+\OutlinePoint{Recognise the dihedral multiplication.}
 The generators \(r:z\mapsto e^{2\pi i/n}z\) and \(t:z\mapsto\overline z\) give \(D_{2n}=\{r^j,r^jt:0\le j<n\}\). For \(|G|=2n,\ n\ge3\), if \(b\) has order \(n\), \(a\) has order \(2\) and \(aba=b^{-1}\), then \(G\cong D_{2n}\). Indeed \(\langle b\rangle\) has index \(2\), and \(a\notin\langle b\rangle\) since \(b\ne b^{-1}\). The forms are \(b^j,b^ja\), with \(ab^j=b^{-j}a\) and \((b^ja)^2=e\); these laws make \(r\mapsto b,\,t\mapsto a\) an isomorphism.
 
-\subsection*{Orders one through seven}
+\OutlinePoint{Orders one through seven.}
 Order \(1\) gives the trivial group; prime orders \(2,3,5,7\) give cyclic groups. At order \(4\), an element of order \(4\) generates; otherwise every nonidentity element has order \(2\). Such a group is abelian since \((xy)^{-1}=y^{-1}x^{-1}=yx=xy\). Choose distinct nonidentity \(a,b\); the four elements \(e,a,b,ab\) give \(C_2\times C_2\) by the internal criterion.
 At order \(6\), possible nontrivial orders are \(2,3,6\). If all are \(2\), two distinct ones would give a subgroup of order \(4\), impossible by Lagrange. Hence there is \(b\) of order \(3\) (square an element of order \(6\) if needed). For \(a\notin\langle b\rangle\), index \(2\) gives \(a^2\in\langle b\rangle\). If \(a^2=b\) or \(b^2\), \(a\) has order \(6\). Otherwise \(a^2=e\); its conjugation sends \(b\) to \(b\) or \(b^{-1}\). In the first case \(ab\) has order \(6\) by the direct product criterion; in the second \(G\cong D_6\cong S_3\). Thus \(C_6\) and \(D_6\) differ by commutativity.
 
-\subsection*{Order eight: follow the outside element}
+\OutlinePoint{Order eight: follow the outside element.}
 If every nonidentity element has order \(2\), use \(\langle a,b\rangle\cong C_2\times C_2\) and an outside element \(c\) of order \(2\) to get \(C_2^3\). If an element has order \(8\), the group is \(C_8\). Otherwise pick \(a\) of order \(4\); \(\langle a\rangle\) is normal of index \(2\). An outside \(b\) has \(b^2\in\langle a\rangle\); the odd powers \(a,a^3\) would give order \(8\). Set \(bab^{-1}=a^i\); conjugating twice fixes \(a\) since \(b^2\in\langle a\rangle\), hence \(i^2\equiv1\pmod4\) and \(i=\pm1\bmod4\).
 If \(i=1\), use \(b\) when \(b^2=e\), or \(ba^{-1}\) when \(b^2=a^2\), as an outside involution; the result is \(C_4\times C_2\). If \(i=-1\), \(b^2=e\) gives \(D_8\), and \(b^2=a^2\) gives
 \[
-\color{MapBlue}
 Q_8=\langle a,b\mid a^4=e,\ b^2=a^2,\ bab^{-1}=a^{-1}\rangle .
 \]
 Its quaternion form is \(\{\pm1,\pm i,\pm j,\pm k\}\) with \(ij=k,\ jk=i,\ ki=j\), reversed products negated, and \(i^2=j^2=k^2=-1\). A matrix model in \(\mathrm{SL}_2(\mathbb C)\) uses \(\pm I\) and both signs of
 \[
-\color{MapBlue}
 \begin{pmatrix}i&0\\0&-i\end{pmatrix},\qquad
  \begin{pmatrix}0&i\\i&0\end{pmatrix},\qquad
  \begin{pmatrix}0&-1\\1&0\end{pmatrix}.
 \]
 The three abelian groups are distinguished by maximum order \(8,4,2\); the two nonabelian ones differ by the number of order-\(4\) elements: \(2\) in \(D_8\), \(6\) in \(Q_8\).
 
-\subsection*{Orders nine and ten}
+\OutlinePoint{Orders nine and ten.}
 For order \(9\), use the later theorem that groups of order \(p^2\) are abelian. Order \(9\) of an element gives \(C_9\); otherwise choose \(a,b\) of order \(3\) with \(b\notin\langle a\rangle\), and the three cosets of \(\langle a\rangle\) give \(G=\langle a\rangle\langle b\rangle\cong C_3\times C_3\). Order \(10\) gives \(C_{10}\) or \(D_{10}\) (the notes leave the proof to the sheet). The number of isomorphism types grows quickly at powers of two; the notes quote roughly \(5\times10^{10}\) at order \(2^{10}\).
-
+\end{OutlinePoints}
 
 \PartBookmark{actions}{Group actions}
 \Unit{action-definition}{Actions, permutations and kernels}{43--47}
-\subsection*{The action law and its basic models}
+\begin{OutlinePoints}
+\OutlinePoint{The action law and its basic models.}
 An action of \(G\) on a nonempty set \(X\) is a map \(\rho:G\times X\to X\), written \(g(x)\), with \((gh)(x)=g(h(x))\) and \(e(x)=x\).
 \begin{itemize}
 \item Trivial action: \(g(x)=x\) for all \(g,x\). Natural action: \(S_n\) and its subgroups permute \(\{1,\ldots,n\}\). In \(S_3\), \(\tau=(13),\ \sigma=(12)\) give \(\tau\sigma=(123)\); at \(1\) this sends \(1\mapsto2\mapsto2\).
@@ -517,7 +524,7 @@ An action of \(G\) on a nonempty set \(X\) is a map \(\rho:G\times X\to X\), wri
 \item Left coset action for \(H\le G\): \(g(kH)=gkH\). If \(kH=\ell H\), multiplying the equal sets on the left by \(g\) proves independence of representative.
 \end{itemize}
 
-\subsection*{Permutation representation and faithfulness}
+\OutlinePoint{Permutation representation and faithfulness.}
 A two-sided inverse gives bijectivity: a right inverse gives surjectivity and a left inverse injectivity. On \(\mathbb Z\), \(f(x)=2x\) and \(u(2x)=x,\ u(2x+1)=0\) show that one side alone does not suffice.
 For an action, \(\theta_g(x)=g(x)\) is a permutation with inverse \(\theta_{g^{-1}}\). The action law gives \(\theta_{gh}=\theta_g\theta_h\), so \(\theta:G\to\operatorname{Sym}(X)\) is a homomorphism; conversely any such homomorphism gives an action by evaluation.
 \[
@@ -530,16 +537,18 @@ Faithfulness means \(\ker\theta=\{e\}\). The trivial action has kernel \(G\); th
 \ker\theta=\bigcap_{k\in G}kHk^{-1}=\operatorname{Core}_G(H)\le H.}
 \]
 For finite \(G,X\), if \(|G|\nmid|\operatorname{Sym}(X)|\) the action cannot be faithful by Lagrange. Cayley's theorem follows from the faithful left regular action: if \(gk=k\) for every \(k\), take \(k=e\). Thus \(G\) embeds in \(\operatorname{Sym}(G)\).
+\end{OutlinePoints}
 
 \Unit{orbit-stabiliser}{Orbits, stabilisers and orbit--stabiliser}{48--51}
-\subsection*{Orbits and transitivity}
+\begin{OutlinePoints}
+\OutlinePoint{Orbits and transitivity.}
 \(\operatorname{Orb}_G(x)=\{g(x):g\in G\}\). An action is transitive if any point can be sent to any other, equivalently there is one orbit. The trivial action yields singletons; \(S_n\) on its natural set, \(D_8\) on edges, and \(G\) acting left regularly are transitive. For \(H=\langle(12)(345)\rangle\), the two orbits are \(\{1,2\}\), \(\{3,4,5\}\). The conjugation orbit of \(k\) is its conjugacy class \(\operatorname{ccl}_G(k)=\{gkg^{-1}:g\in G\}\).
 Distinct orbits partition \(X\): \(x\sim y\) if \(y=g(x)\) is an equivalence relation, using \(e,g^{-1},hg\). Equivalently, \(y=g(x)\) gives \(\operatorname{Orb}_G(y)=\operatorname{Orb}_G(x)\) as \(h\) ranges over \(G\) in \(h(g(x))\). Each orbit is invariant and the restricted action transitive: if \(y=g(x),z=h(x)\), then \((hg^{-1})(y)=z\).
 
-\subsection*{Stabilisers}
+\OutlinePoint{Stabilisers.}
 \(\operatorname{Stab}_G(x)=\{g:g(x)=x\}\le G\): it contains \(e\), products fix \(x\), and applying \(g^{-1}\) to \(g(x)=x\) proves inverse closure. The kernel is the intersection of all point stabilisers. For the trivial action each stabiliser is \(G\); in \(S_n\), the stabiliser of \(1\) is \(S_{n-1}\) on the remaining points. In \(H=\langle(12)(345)\rangle\), it is \(\langle(345)\rangle=\{e,(345),(354)\}\). For \(D_8\) on edges the stabiliser of \(b\) consists of the identity and the horizontal reflection; a left-regular stabiliser is trivial. For conjugation the stabiliser is \(C_G(k)=\{g:gk=kg\}\).
 
-\subsection*{The coset bijection}
+\OutlinePoint{The coset bijection.}
 For \(K=\operatorname{Stab}_G(x)\),
 \[
 \Action{g(x)=h(x)\iff h^{-1}g\in K\iff gK=hK.}
@@ -547,26 +556,30 @@ For \(K=\operatorname{Stab}_G(x)\),
 Consequently \(g(x)\mapsto gK\) is well-defined, injective and onto the left cosets of \(K\). Thus \(|\operatorname{Orb}_G(x)|=[G:K]\), and if \(G\) is finite,
 \(\lvert G\rvert=\lvert\operatorname{Orb}_G(x)\rvert\lvert K\rvert\).
 Use an orbit to count reachable positions, then count only the symmetries fixing one of them.
+\end{OutlinePoints}
 
 \Unit{regular-solids}{Symmetries of regular solids}{51--56}
-\subsection*{Tetrahedron (self-dual)}
+\begin{OutlinePoints}
+\OutlinePoint{Tetrahedron (self-dual).}
 Symmetries are ambient isometries carrying the solid to itself. For the tetrahedron the action on the four vertices is faithful because the vertices affinely span space. A vertex-to-opposite-face axis gives the two rotations \((234),(243)\) when vertex \(1\) is fixed: four axes give eight \(3\)-cycles. The three axes joining midpoints of opposite edges give three half-turns (double transpositions). Including the identity, the twelve rotations give \(G^+\cong A_4\).
 For all symmetries the orbit of vertex \(1\) has size \(4\), and its stabiliser acts as the dihedral group \(D_6\) on the opposite triangle, generated by a \(3\)-cycle and a reflection interchanging two vertices. Its rotational part is \(C_3\). Hence \(|G|=4\cdot6=24\), and the faithful vertex action gives \(G\cong S_4\). For example \((1234)=(12)(234)\).
 
-\subsection*{Cube (dual to the octahedron)}
+\OutlinePoint{Cube (dual to the octahedron).}
 The rotations act faithfully on the four unoriented body diagonals. Indeed, a rotation fixing each diagonal sends its axis vector to itself or its negative; since the vectors have nonzero pairwise dot products, the signs coincide, and common sign \(-1\) would be \(-I\), not a rotation.
 The three axes through opposite face centres give six quarter-turns of order \(4\) and three half-turns. The four vertex-diagonal axes give eight rotations of order \(3\), and the six axes through opposite edge midpoints give six half-turns. With the identity there are \(24\) rotations, giving \(G^+\cong S_4\). The diagonal orbit has size \(4\), stabiliser \(S_3\); alternatively the vertex orbit has size \(8\) and vertex stabiliser \(C_3\).
 
 For the full group \(G\), the face action is faithful with orbit size \(6\) and stabiliser \(D_8\), so \(|G|=48\). The body-diagonal action of \(G\) is not faithful: central inversion \(g=-I\) fixes every diagonal as a line. On dice labels it is \((16)(25)(34)\). The subgroup \(G^+\) is normal of index two, \(\langle g\rangle\) is central, their intersection is trivial and their product has order \(48\); hence \(G\cong G^+\times\langle g\rangle\).
 
-\subsection*{Dodecahedron (dual to the icosahedron)}
+\OutlinePoint{Dodecahedron (dual to the icosahedron).}
 There are \(12\) pentagonal faces, \(30\) edges and \(20\) vertices. Rotations act transitively on faces and a face stabiliser has order \(5\), giving \(60\) rotations. The action on the five embedded cubes is faithful (geometric fact used by Naylor), so its image in \(S_5\) has index two and equals \(A_5\): transpositions are conjugate and generate \(S_5\), so the unique nontrivial map from \(S_5\) to \(C_2\) is sign. Face axes give \(24\) rotations as \(5\)-cycles; vertex axes give \(20\) as \(3\)-cycles; edge axes give \(15\) as double transpositions.
+\end{OutlinePoints}
 
 \Unit{cauchy-conjugation}{Cauchy's theorem and conjugation}{56--60}
-\subsection*{Cauchy's theorem by cyclic shifts}
+\begin{OutlinePoints}
+\OutlinePoint{Cauchy's theorem by cyclic shifts.}
 For a finite group \(G\) and a prime \(p\) dividing \(|G|\), take \(X=\{(x_1,\ldots,x_p):x_1\cdots x_p=e\}\) and let \(C_p\) rotate the entries. A shift conjugates the product by the initial segment moved to the end, so preserves \(X\), even without commutativity. Shifts compose by adding their exponents modulo \(p\). We have \(|X|=|G|^{p-1}\) since the final entry is determined, and orbit sizes are \(1\) or \(p\). Thus the number of fixed tuples is divisible by \(p\). Besides \((e,\ldots,e)\), one fixes all cyclic shifts, so is \((x,\ldots,x)\) with \(x\ne e\) and \(x^p=e\). Its order is \(p\).
 
-\subsection*{Class equation and centralisers}
+\OutlinePoint{Class equation and centralisers.}
 Under conjugation, classes partition \(G\), and for finite \(G\),
 \[
 \Action{|\operatorname{ccl}_G(x)|=[G:C_G(x)],\qquad
@@ -575,13 +588,14 @@ Under conjugation, classes partition \(G\), and for finite \(G\),
 Class sizes divide \(|G|\). Conjugates have the same order since \((gxg^{-1})^m=gx^mg^{-1}\). Also \(Z(G)=\bigcap_xC_G(x)\lhd G\), and \(x\) is central exactly when its class is a singleton. A subgroup is normal precisely when it is a union of classes. \(G\) is abelian exactly when \(Z(G)=G\).
 
 If \(|G|=p^n\) with \(n\ge1\), the nonsingleton class sizes are multiples of \(p\), so \(p\mid|Z(G)|\); \(e\in Z(G)\) implies \(|Z(G)|\ge p\). If \(G/Z(G)=\langle yZ(G)\rangle\), every pair of elements can be written \(y^iz_1,y^jz_2\) with central \(z_1,z_2\) and therefore commutes. It follows that every group of order \(p^2\) is abelian, and the two possibilities (identified in the source as a sheet exercise) are \(C_{p^2}\) and \(C_p\times C_p\). A finite \(p\)-group has order a power of \(p\); more generally a \(p\)-group has elements of \(p\)-power order, e.g. the Prüfer group \(C_{p^\infty}\).
+\end{OutlinePoints}
 
 \Unit{permutation-conjugacy}{Conjugacy in symmetric and alternating groups}{60--63}
-\subsection*{Cycle type and symmetric groups}
+\begin{OutlinePoints}
+\OutlinePoint{Cycle type and symmetric groups.}
 The cycle type lists disjoint cycle lengths in decreasing order, including fixed points. Thus \((1234)(567)\in S_8\) has type \((4,3,1)\), and \(e\in S_5\) has type \((1,1,1,1,1)\). Conjugation by \(\tau\) replaces each label \(a\) by \(\tau(a)\), since \(\tau\sigma\tau^{-1}(\tau(a))=\tau(\sigma(a))\). Therefore conjugacy in \(S_n\) is exactly equality of cycle type: for the converse match the successive labels in corresponding cycles. The number of classes is the partition number of \(n\). E.g. \((14)(123)(14)^{-1}=(423)\), and \((1\ell)(1k)(1\ell)=(\ell k)\) for distinct \(1,k,\ell\).
 
 \[
-\color{MapBlue}
 \begin{array}{c|rcc|l}
 x\in S_4&|\operatorname{ccl}|&\mathrm{sgn}&|C|&C_{S_4}(x)\\\hline
 e&1&+&24&S_4\\
@@ -592,17 +606,16 @@ e&1&+&24&S_4\\
 \end{array}
 \]
 
-\subsection*{When an even class splits}
+\OutlinePoint{When an even class splits.}
 For \(x\in A_n\), \(C_{A_n}(x)=C_{S_n}(x)\cap A_n\). If the whole centraliser is even, it is unchanged in \(A_n\) and the \(S_n\)-class splits into two equal classes; if an odd centraliser element exists, the centraliser halves and the class size is unchanged. In \(A_4\), the centraliser of \((123)\) is \(\langle(123)\rangle\), also its centraliser in \(S_4\); \((123)\) and \((132)\) are not conjugate in \(A_4\) because every conjugator fixes \(4\) and reverses the \(3\)-cycle, hence is odd. The classes of \(A_4\) have sizes \(1,4,4,3\); the double transposition centraliser is \(\{e,(12)(34),(13)(24),(14)(23)\}\).
 
-\subsection*{Count the types in \(S_5\) and \(A_5\)}
+\OutlinePoint{Count the types in \(S_5\) and \(A_5\).}
 If there are \(k_\ell\) cycles of length \(\ell\), write all \(n!\) arrangements into ordered cycle slots and divide by rotations of each cycle and permutations of equal-sized cycles:
 \[
 \Action{\#=\frac{n!}{\prod_{\ell}\ell^{k_\ell}k_\ell!}.}
 \]
 E.g. types \((2,2,1)\) and \((3,2)\) in \(S_5\) give \(120/(2^2\,2!)=15\) and \(120/(3\cdot2)=20\).
 \[
-\color{MapBlue}
 \begin{array}{c|rcc|l}
 x\in S_5&|\operatorname{ccl}|&\mathrm{sgn}&|C|&C_{S_5}(x)\\\hline
 e&1&+&120&S_5\\
@@ -616,13 +629,14 @@ e&1&+&120&S_5\\
 \]
 In \(A_5\) the class representatives are \(e,(12)(34),(123),(12345),(21345)\), with sizes \(1,15,20,12,12\). The respective centralisers are \(A_5,C_2^2,\langle(123)\rangle,\langle(12345)\rangle,\langle(21345)\rangle\): the last two arise from the split \(5\)-cycles.
 
-\subsection*{Simplicity of \(A_5\)}
+\OutlinePoint{Simplicity of \(A_5\).}
 A nontrivial group is simple if it has no nontrivial proper normal subgroup. A normal \(N\lhd A_5\) has order \(1+15a+20b+12c\) with \(a,b\in\{0,1\}\), \(c\in\{0,1,2\}\). Among these sums only \(1,60\) divide \(60\); thus \(A_5\) is simple. It is the smallest nonabelian simple group; \(A_n\) is simple for \(n\ge5\) (proved later), whereas \(A_4\) is not. Naylor's panorama: the finite classification includes the prime cyclic groups (the only abelian simple groups), the alternating groups for \(n\ge5\), groups of Lie type, and \(26\) sporadic groups including the Monster and Baby Monster.
-
+\end{OutlinePoints}
 
 \PartBookmark{matrix}{Matrix groups}
 \Unit{linear-group}{General and special linear groups}{64--66}
-\subsection*{The determinant maps onto the nonzero scalars}
+\begin{OutlinePoints}
+\OutlinePoint{The determinant maps onto the nonzero scalars.}
 For a field $F$, $M_n(F)$ is the set of $n\times n$ matrices,
 and $\mathrm{GL}_n(F)=\{A\in M_n(F):\det A\ne0\}$ is a group
 under multiplication. Closure and inverses follow from multiplicativity
@@ -647,7 +661,7 @@ Here $F$ may be $\mathbb R,\mathbb C,\mathbb Q$ or the prime field
 $\mathbb F_p$ with arithmetic modulo $p$. In $\mathbb F_p$, every
 nonzero $a$ has an inverse because B\'ezout gives $ax+py=1$.
 
-\subsection*{Count independent columns over a finite field}
+\OutlinePoint{Count independent columns over a finite field.}
 For $\mathrm{GL}_3(\mathbb F_p)$, choose a nonzero first column
 ($p^3-1$ choices), then a second outside its $p$-element span, then
 a third outside the $p^2$-element span of the first two.
@@ -658,16 +672,18 @@ Thus the correct products are
 \]
 The factor for column two uses the ambient $p^3$ vectors, and the
 determinant kernel here is $\mathrm{SL}_3$, not $\mathrm{SL}_2$.
+\end{OutlinePoints}
 
 \Unit{matrix-actions}{Matrix actions and conjugacy in dimension two}{66--68}
-\subsection*{Action on vectors and orbit decomposition}
+\begin{OutlinePoints}
+\OutlinePoint{Action on vectors and orbit decomposition.}
 $\mathrm{GL}_n(\mathbb C)$ acts on $\mathbb C^n$ by $(A,v)\mapsto Av$:
 $I_nv=v$ and $(AB)v=A(Bv)$. The action is faithful because a matrix
 fixing the standard basis is $I_n$. The orbits are $\{0\}$ and
 $\mathbb C^n\setminus\{0\}$. To carry nonzero $v$ to nonzero $w$,
 extend each to a basis and map the first basis to the second.
 
-\subsection*{Conjugation records a change of basis}
+\OutlinePoint{Conjugation records a change of basis.}
 $\mathrm{GL}_n(\mathbb C)$ acts on $M_n(\mathbb C)$ by
 $P\cdot A=PAP^{-1}$, since consecutive conjugations multiply the
 conjugating matrices. Conjugate matrices are coordinate descriptions
@@ -689,9 +705,11 @@ types under conjugation:
 In the third case $N=A-\lambda I$ satisfies $N^2=0$ and $N\ne0$.
 Choose $w$ with $Nw\ne0$; the basis $(Nw,w)$ gives the displayed block.
 For an invertible matrix all the displayed eigenvalues are nonzero.
+\end{OutlinePoints}
 
 \Unit{orthogonal-groups}{Orthogonal groups, determinant and isometries}{68--70}
-\subsection*{The transpose provides the inverse}
+\begin{OutlinePoints}
+\OutlinePoint{The transpose provides the inverse.}
 $(A^\top)_{ij}=A_{ji}$,
 $(AB)^\top=B^\top A^\top$ and $\det A^\top=\det A$.
 For invertible $A$, transposing $AA^{-1}=I$ gives
@@ -705,7 +723,7 @@ equation $(\det A)^2=1$ guarantees invertibility; $A^{-1}=A^\top$ is
 orthogonal and $(AB)^\top AB=B^\top B=I$ for two orthogonal factors.
 These facts and $I\in\mathrm O_n(\mathbb R)$ give the subgroup property.
 
-\subsection*{A reflection witnesses the negative determinant}
+\OutlinePoint{A reflection witnesses the negative determinant.}
 The determinant map from $\mathrm O_n(\mathbb R)$ onto $\{\pm1\}$
 is surjective: $\operatorname{diag}(-1,1,\ldots,1)$ has determinant $-1$.
 Its kernel $\mathrm{SO}_n(\mathbb R)$ is the special orthogonal group,
@@ -718,9 +736,11 @@ Applying this to $x-y$ shows $|Ax-Ay|=|x-y|$.
 A real eigenvalue therefore has absolute value one; for a complex
 eigenvector use the Hermitian norm, also preserved by the real
 orthogonal matrix, to obtain the same conclusion.
+\end{OutlinePoints}
 
 \Unit{plane-orthogonal}{Rotations and reflections in the plane}{71--72}
-\subsection*{The sign picks the second column}
+\begin{OutlinePoints}
+\OutlinePoint{The sign picks the second column.}
 The first column of $A\in\mathrm O_2(\mathbb R)$ is
 $(\cos\theta,\sin\theta)^\top$, and the second must be
 $\pm(-\sin\theta,\cos\theta)^\top$. Thus the possibilities are
@@ -741,9 +761,11 @@ $\mathrm O_2(\mathbb R)=\mathrm{SO}_2(\mathbb R)\cup J\mathrm{SO}_2(\mathbb R)$.
 Every orientation-reversing element is a reflection. A rotation $R$ is
 $(RJ)J$, the product of two reflections since $RJ$ has determinant $-1$.
 Thus two reflections suffice for all of $\mathrm O_2$.
+\end{OutlinePoints}
 
 \Unit{space-orthogonal}{The fixed axis and three reflections in space}{72--74}
-\subsection*{An element of \(\mathrm{SO}_3\) fixes a direction}
+\begin{OutlinePoints}
+\OutlinePoint{An element of \(\mathrm{SO}_3\) fixes a direction.}
 If $A\in\mathrm{SO}_3(\mathbb R)$ then
 \[
  \Action{\det(A-I)=\det\bigl(A(I-A^\top)\bigr)
@@ -758,7 +780,7 @@ preserves the perpendicular plane, acting there by an orthogonal
 $2\times2$ block of determinant $1$. Thus $PAP^{-1}=\operatorname{diag}(R_\theta,1)$:
 $A$ rotates about the axis $\mathbb Rv$.
 
-\subsection*{Plane reflections generate \(\mathrm O_3\)}
+\OutlinePoint{Plane reflections generate \(\mathrm O_3\).}
 A reflection through a plane with unit normal $n$ fixes the plane,
 takes $n$ to $-n$, and maps $x$ to $x-2(x\cdot n)n$. It is conjugate
 to $J_3=\operatorname{diag}(-1,1,1)$.
@@ -777,10 +799,12 @@ line reflections, which extend to plane reflections fixing its axis.
 Since $\mathrm O_3=\mathrm{SO}_3\cup J_3\mathrm{SO}_3$, add one reflection
 in the second coset. Three are sometimes necessary: $-I_3$ has
 determinant $-1$ but fixes no plane, so it is neither one nor two reflections.
+\end{OutlinePoints}
 
 \PartBookmark{mobius}{M\"obius groups}
 \Unit{mobius-group}{M\"obius transformations and the matrix quotient}{75--78}
-\subsection*{The determinant rules out a constant map}
+\begin{OutlinePoints}
+\OutlinePoint{The determinant rules out a constant map.}
 For $a,b,c,d\in\mathbb C$ with $ad-bc\ne0$ set
 \[
  \Action{f(z)=\frac{az+b}{cz+d},\qquad
@@ -804,7 +828,7 @@ $\operatorname{adj}(A)B=\mu I$ with $\mu=a\delta-c\beta$ nonzero.
 Thus $B$ is a nonzero scalar multiple of $A$. Conversely that scaling does
 not change the quotient.
 
-\subsection*{Composition multiplies the matrices in the same order}
+\OutlinePoint{Composition multiplies the matrices in the same order.}
 Composing the maps of $A$ and $B$ gives the coefficients of $AB$:
 for example the numerator is $(a\alpha+b\gamma)z+(a\beta+b\delta)$.
 The formula extends at poles by the stated values, equivalently by
@@ -823,7 +847,7 @@ For the second quotient, scale $A$ by a reciprocal square root of
 $\det A$ to make its determinant one. The scalar matrices of
 determinant one are $I$ and $-I$.
 
-\subsection*{Three elementary types generate all transformations}
+\OutlinePoint{Three elementary types generate all transformations.}
 They are $z\mapsto az$ ($a\ne0$), $z\mapsto z+b$, and $z\mapsto1/z$.
 When $c=0$, use an affine map $az/d+b/d$. When $c\ne0$, rewrite
 \[
@@ -831,9 +855,11 @@ When $c=0$, use an affine map $az/d+b/d$. When $c\ne0$, rewrite
 \]
 The successive operations are translate by $d/c$, invert, multiply by
 $(bc-ad)/c^2$, and translate by $a/c$.
+\end{OutlinePoints}
 
 \Unit{mobius-triples}{Three-point normalization and fixed points}{79--81}
-\subsection*{Sharp triple transitivity}
+\begin{OutlinePoints}
+\OutlinePoint{Sharp triple transitivity.}
 An action is triply transitive if an element carrying each point of one
 ordered triple of distinct points to the corresponding point of any other
 exists, and sharply so if it is unique. To send $(z_0,z_1,z_\infty)$
@@ -849,7 +875,7 @@ If $h$ normalizes the target ordered triple, $h^{-1}g$ carries the
 original triple to the target. An element fixing $0,1,\infty$ is the
 identity, by the coefficient check above; hence the map is unique.
 
-\subsection*{Conjugacy distinguishes one fixed point from two}
+\OutlinePoint{Conjugacy distinguishes one fixed point from two.}
 Apply $\phi$ to the three matrix conjugacy types. A diagonal matrix
 with distinct nonzero eigenvalues gives $z\mapsto \nu z$, $\nu\ne0,1$;
 a scalar gives the identity; a nontrivial Jordan block gives
@@ -858,9 +884,11 @@ gives $z\mapsto z+1$. Therefore each nonidentity map is conjugate to
 one of the two nontrivial forms. A conjugating map carries fixed points
 bijectively onto fixed points. The dilation has exactly $0,\infty$
 as fixed points; the translation has only $\infty$.
+\end{OutlinePoints}
 
 \Unit{mobius-circles}{Generalized circles and their images}{81--82}
-\subsection*{A line is a circle through infinity}
+\begin{OutlinePoints}
+\OutlinePoint{A line is a circle through infinity.}
 A circle in $\mathbb C_\infty$ is either an ordinary circle
 $|z-z_0|=r>0$ or a Euclidean line together with $\infty$.
 A line can be described by $|z-a|=|z-b|$ for $a\ne b$.
@@ -877,7 +905,7 @@ determine a unique generalized circle: three noncollinear finite
 points give their circumcircle; for three finite collinear points
 or a triple containing $\infty$, the applicable line is unique.
 
-\subsection*{Test the generators to prove circle preservation}
+\OutlinePoint{Test the generators to prove circle preservation.}
 For the image variable $w$, substitution gives the following new
 coefficient triples $(A',B',C')$:
 \[
@@ -894,9 +922,11 @@ circles. For $f(z)=(z-i)/(z+i)$, the points $0,1,\infty$ map to
 $-1,-i,1$ respectively. Hence the extended real line maps to the unit
 circle. The complementary components map to complementary components;
 $f(i)=0$ locates the image of the upper half-plane inside the circle.
+\end{OutlinePoints}
 
 \Unit{cross-ratios}{Cross-ratios and the four-point circle test}{82--84}
-\subsection*{Fix the convention by normalizing three of the points}
+\begin{OutlinePoints}
+\OutlinePoint{Fix the convention by normalizing three of the points.}
 For four distinct finite points define
 \[
  \Action{[z_1,z_2,z_3,z_4]
@@ -924,11 +954,12 @@ point is the corresponding cross-ratio. Equal ratios make the
 normalized quadruples identical, and composing one normalization with
 the other's inverse supplies the required map.
 
-\subsection*{Four distinct points are on one generalized circle iff the ratio is real}
+\OutlinePoint{Four distinct points are on one generalized circle iff the ratio is real.}
 Let $C$ be the unique generalized circle through $z_1,z_2,z_4$.
 The normalization sending these to $0,1,\infty$ sends $C$ to the
 extended real line by circle preservation and uniqueness. The
 remaining point $z_3$ lies on $C$ exactly when its normalized image,
 $[z_1,z_2,z_3,z_4]$, is real.
+\end{OutlinePoints}
 
 \end{document}

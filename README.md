@@ -30,7 +30,7 @@ not a record of completed study.
 
 All standalone course outlines live in [`outlines/`](outlines/), separate from the learning notebooks.
 
-- Differential Equations: [course outline](outlines/differential-equations.tex) · [at a glance](outlines/differential-equations-at-a-glance.tex)
+- Differential Equations: [course outline](outlines/differential-equations.tex)
 - Groups: [course outline](outlines/groups.tex)
 - Numbers and Sets: [course outline](outlines/numbers-and-sets.tex)
 - Vectors and Matrices: [course outline](outlines/vectors-and-matrices.tex)
