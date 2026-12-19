@@ -49,8 +49,6 @@ direction. A differentiable function at an interior local maximum or
 minimum is stationary, by applying the one-variable first derivative
 test along each coordinate line. The converse fails. At a saddle point
 there are points of larger and smaller value arbitrarily close to it.
-In the nondegenerate case below, nearby contours have elliptical shape
-at extrema and hyperbolic shape at saddles.
 
 \subsection{Classification by the Hessian}
 
@@ -161,7 +159,7 @@ Sylvester's criterion gives
 where $H>0$ and $H<0$ mean positive and negative definite.
 The second statement applies the first to $-H$.
 
-For completeness, if $H$ is positive definite then every leading block
+If $H$ is positive definite, every leading block
 is positive definite by restricting the quadratic form to vectors
 supported in its coordinates. Each block therefore has positive
 determinant. Conversely, suppose all the leading determinants are
@@ -177,9 +175,16 @@ Completing the square in the first coordinate gives
  =a\left(x+\frac{\mathbf b^\top\mathbf z}{a}\right)^2
    +\mathbf z^\top K\mathbf z .
 \]
-Subtracting appropriate multiples of the first row in each
-leading block shows that the leading determinants of $K$ are
-$\Delta_{j+1}/a>0$. Thus $K$ is positive definite by induction,
+For a leading block of size $j+1$, restrict $\mathbf b$ to
+$\mathbf b_j$ and $C,K$ to their leading $j\times j$ blocks.
+Eliminating the first column below its pivot gives
+\[
+ \Delta_{j+1}
+ =\det\begin{pmatrix}a&\mathbf b_j^\top\\\mathbf b_j&C_j\end{pmatrix}
+ =\det\begin{pmatrix}a&\mathbf b_j^\top\\0&K_j\end{pmatrix}
+ =a\det K_j .
+\]
+Thus every $\det K_j>0$, so $K$ is positive definite by induction
 and the completed square proves $H>0$.
 
 The weak versions of these leading-minor tests do not characterize
@@ -220,16 +225,23 @@ For
 \[
   f(x,y)=4x^3-12xy+y^2+10y-6,
 \]
-the stationarity equations are
-$f_x=12x^2-12y=0$ and $f_y=-12x+2y+10=0$.
-Thus $y=x^2$ and $x^2-6x+5=0$, giving $(1,1)$ and $(5,25)$.
-The mixed derivative is $f_{xy}=-12$, and
+the stationarity equations give
 \[
-  H(x,y)=\begin{pmatrix}24x&-12\\-12&2\end{pmatrix}.
+ \begin{aligned}
+  0=f_x&=12(x^2-y) &&\Longrightarrow\quad y=x^2,\\
+  0=f_y&=2(y-6x+5) &&\Longrightarrow\quad (x-1)(x-5)=0.
+ \end{aligned}
 \]
-At $(1,1)$ the determinant is $24\cdot2-144=-96$, so this is
-a saddle. At $(5,25)$ it is $120\cdot2-144=96$, and
-$f_{xx}=120>0$, so this is a strict local minimum.
+The two stationary points are $(1,1)$ and $(5,25)$. For
+$H(x,y)=\begin{pmatrix}24x&-12\\-12&2\end{pmatrix}$,
+the determinant is $48x-144$, so
+\[
+ \begin{array}{c|rr|l}
+  (x,y)&\det H&H_{11}&\text{classification}\\ \hline
+  (1,1)&-96&24&\text{saddle}\\
+  (5,25)&96&120&\text{strict local minimum}
+ \end{array}
+\]
 
 At the saddle, the quadratic contour equation is
 \[
@@ -239,7 +251,11 @@ At the saddle level the quadratic right-hand side is zero.
 Writing $\delta y=k\,\delta x$ gives $k^2-12k+12=0$,
 so the crossing directions are
 $\delta y=(6\pm2\sqrt6)\delta x$. These are the asymptotes of the
-quadratic model hyperbolas, not a claim that the actual saddle-level
-branches are straight. Indeed the exact increment also contains
-$4(\delta x)^3$.
+quadratic model hyperbolas. The actual saddle-level branches need
+not be straight: writing $u=\delta x$, $v=\delta y$, the exact
+level equation is
+\[
+ f(1+u,1+v)-f(1,1)
+   =v^2-12uv+12u^2+4u^3=0 .
+\]
 \end{eg}

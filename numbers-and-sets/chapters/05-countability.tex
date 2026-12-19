@@ -6,9 +6,6 @@
 
 \subsection{Countable sets}
 
-To compare sizes of infinite sets, use bijections rather than their
-relative positions or the order in which their elements are presented.
-
 \begin{defi}[Countability]
 A set $X$ is \emph{countable} if it is finite or admits a bijection
 with $\mathbb N=\{1,2,\ldots\}$. Thus a countable set can be listed
@@ -39,10 +36,9 @@ $n\mapsto s_n$ is a bijection onto $S$.
 \end{proof}
 
 \begin{remark}
-An increasing enumeration need not work outside $\mathbb N$. The set
-$\{1/2,2/3,3/4,\ldots\}\cup\{1\}$ is countable, as the list starting
-$1,1/2,2/3,3/4,\ldots$ shows. Repeatedly taking the least remaining
-element would never reach $1$.
+For $S=\{n/(n+1):n\in\mathbb N\}\cup\{1\}$, repeatedly taking
+the least remaining element never reaches $1$. A bijective
+enumeration is instead $x_1=1$ and $x_{n+1}=n/(n+1)$ for $n\ge1$.
 \end{remark}
 
 \begin{prop}[Three criteria for countability]
@@ -180,17 +176,14 @@ Define $r=0.d_1d_2\cdots$ by
        2,&d_{nn}=1.
      \end{cases}
 \]
-All its digits are $1$ or $2$, so $r\in(0,1)$ and this is its
-canonical decimal expansion. It differs from the canonical
-expansion of $r_n$ at the $n$-th digit, so $r\ne r_n$ for every
-$n$. Thus no such list exists. A subset of a countable set is
-countable, so $\mathbb R$ cannot be countable either.
+All the new digits are $1$ or $2$, so $r\in(0,1)$ and
+its expansion meets the same convention as the listed ones.
+For each $n$, $d_n\ne d_{nn}$: the $n$-th digits of $r$ and
+$r_n$ differ, so $r\ne r_n$. Fixing the decimal convention
+is what lets the differing digits imply differing numbers.
+Thus the list omits $r$, and $\mathbb R$ cannot be countable
+since it contains $(0,1)$.
 \end{proof}
-
-The diagonal in the argument is the list of entries $d_{nn}$:
-changing its $n$-th entry ensures that the new number is absent
-from row $n$. The decimal convention matters because two
-different digit strings can otherwise represent the same number.
 
 \begin{cor}
 There are uncountably many transcendental real numbers.
@@ -211,8 +204,11 @@ $S_1,S_2,\ldots$. Set
 \[
   S=\{n\in\mathbb N:n\notin S_n\}.
 \]
-For each $n$, the sets $S$ and $S_n$ disagree about membership
-of $n$, so $S$ is missing from the list.
+For every $n$, the defining test is
+\[
+ n\in S\quad\Longleftrightarrow\quad n\notin S_n.
+\]
+Thus $n$ witnesses $S\ne S_n$, so the list omits $S$.
 \end{proof}
 \begin{proof}[Second proof]
 Write $x\in(0,1)$ in its binary expansion $0.x_1x_2\cdots$
@@ -235,9 +231,13 @@ Given such a function $f$, form the subset
 \[
   S=\{x\in X:x\notin f(x)\}.
 \]
-For each $x\in X$, the sets $S$ and $f(x)$ disagree about
-membership of $x$: $x\in S$ if and only if $x\notin f(x)$.
-Thus $S$ is a subset of $X$ omitted by $f$.
+If $f$ were onto, then $S=f(x_0)$ for some $x_0\in X$. At
+that point the membership test would give
+\[
+ x_0\in S\quad\Longleftrightarrow\quad x_0\notin f(x_0)
+        \quad\Longleftrightarrow\quad x_0\notin S,
+\]
+a contradiction.
 \end{proof}
 
 \begin{remark}
@@ -259,12 +259,14 @@ there need not be a next interval.
 \end{eg}
 
 \begin{proof}[First proof]
-Fix an enumeration $q_1,q_2,\ldots$ of the rationals. Every
-$A_i$ meets $\mathbb Q$ by density. Assign to $i$ the rational
-$q_{k_i}$, where $k_i=\min\{k:q_k\in A_i\}$. This specifies the
-point without choosing independently in each interval. Disjoint
-intervals cannot have the same assigned rational, so the
-assignment injects $I$ into $\mathbb Q$.
+Fix an enumeration $q_1,q_2,\ldots$ of $\mathbb Q$ and define
+\[
+ i\longmapsto k_i=\min\{k\in\mathbb N:q_k\in A_i\}.
+\]
+Density makes the set of indices nonempty. If $k_i=k_j$ then
+$q_{k_i}\in A_i\cap A_j$, so disjointness gives $i=j$.
+Thus this is an injection $I\to\mathbb N$, with no independent
+choices of rationals required.
 \end{proof}
 
 \begin{proof}[Second proof]
@@ -281,16 +283,6 @@ into a countable set. Every nonempty open interval has positive
 length, so $I=\bigcup_{n\ge1}I_n$, a countable union of countable
 sets.
 \end{proof}
-
-\begin{remark}[Choosing a countability argument]
-To prove uncountability, construct an element missing from any
-purported list, or inject a known uncountable set into the one
-under study. To prove countability, give a list or an injection
-into $\mathbb N$, or express the set as a countable union of
-countable sets. In problems involving subsets of the real line,
-the countability and density of $\mathbb Q$ often give a way
-to label the objects.
-\end{remark}
 
 \subsection{Comparing cardinalities}
 
@@ -351,8 +343,14 @@ Therefore
     g^{-1}(a), & a\in A_1
   \end{cases}
 \]
-is a bijection: its three pieces have disjoint images
-$B_1$, $B_\infty$ and $B_0$, which partition $B$.
+is a bijection. The restrictions can be read off from the
+ancestry calculation:
+\[
+  A_0\xrightarrow[\sim]{f}B_1,\qquad
+  A_\infty\xrightarrow[\sim]{f}B_\infty,\qquad
+  A_1\xrightarrow[\sim]{g^{-1}}B_0.
+\]
+Each restriction is bijective and the three images partition $B$.
 \end{proof}
 
 \begin{eg}
