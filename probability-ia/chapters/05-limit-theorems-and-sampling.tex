@@ -31,6 +31,26 @@ For finite endpoints use
 \(F_{X_n}(a-\delta)\) and \(F_{X_n}(a)\) before letting
 \(\delta\downarrow0\). Infinite endpoints need only one CDF bound.
 
+For random variables on a common probability space, write
+\(X_n\xrightarrow{\mathbb P}X\) if
+\(\mathbb P(|X_n-X|>\varepsilon)\to0\) for every \(\varepsilon>0\).
+Write \(X_n\to X\) \emph{almost surely} when
+\(\mathbb P(\{\omega:X_n(\omega)\to X(\omega)\})=1\).
+Almost sure convergence implies convergence in probability:
+for fixed \(\varepsilon>0\) the events
+\(A_n=\bigcap_{m\ge n}\{|X_m-X|\le\varepsilon\}\) increase to an
+event of probability one, so
+\(\mathbb P(|X_n-X|\le\varepsilon)\ge\mathbb P(A_n)\to1\).
+The converse need not hold. Convergence in probability in turn
+implies convergence in distribution, since
+\[
+ F_X(x-\varepsilon)-\mathbb P(|X_n-X|>\varepsilon)
+ \le F_{X_n}(x)
+ \le F_X(x+\varepsilon)+\mathbb P(|X_n-X|>\varepsilon).
+\]
+Take limits in \(n\), then \(\varepsilon\downarrow0\) at a
+continuity point of \(F_X\).
+
 \subsection{Laws of large numbers and the central limit theorem}
 Let \(X_1,X_2,\ldots\) be independent and identically distributed,
 with mean \(\mu\), and put \(S_n=\sum_{j=1}^n X_j\).
@@ -68,6 +88,31 @@ In particular, endpoints \(a=n\mu+\sigma\sqrt n\,z_a\) and
 \(b=n\mu+\sigma\sqrt n\,z_b\) with fixed \(z_a,z_b\) give a limit
 equal to \(\mathbb P(z_a\le Z\le z_b)\).
 
+\begin{eg}[Binomial and Poisson normal approximations]
+With \(0<p<1\) fixed, \(\operatorname{Bin}(n,p)\) is a sum of iid
+Bernoulli variables, giving the normal approximation
+\(N(np,np(1-p))\). For integer \(n\), \(\operatorname{Poi}(n)\)
+is a sum of \(n\) independent \(\operatorname{Poi}(1)\) variables,
+giving \(N(n,n)\). These approximate large-sample fluctuations.
+The law \(\operatorname{Bin}(n,\lambda/n)\), by contrast, has
+the fixed Poisson limit of rare arrivals from Chapter~2; its
+summand law changes with \(n\).
+\end{eg}
+
+\begin{eg}[Sampling error for a proportion]
+If \(S_N\sim\operatorname{Bin}(N,p)\) from independent samples
+with \(0<p<1\), then \(\widehat p_N=S_N/N\to p\) almost surely. Its CLT standard
+error is \(\sqrt{p(1-p)/N}\), so for absolute error \(0.04\)
+at approximate probability \(0.99\), require
+\[
+ \frac{0.04\sqrt N}{\sqrt{p(1-p)}}\ge 2.58,
+ \qquad \mathbb P(|Z|\le2.58)\simeq0.99,\quad Z\sim N(0,1).
+\]
+Since \(p(1-p)\le1/4\), Zhang obtains the conservative normal-approximation
+choice \(N=\lceil (2.58/0.08)^2\rceil=1041\).
+This is not an exact finite-\(N\) confidence guarantee.
+\end{eg}
+
 \subsection{Moment generating functions and limits}
 \begin{thm}[Continuity theorem for MGFs]
 Suppose the MGFs of \(X_n\) and \(X\) are finite on a common open
@@ -94,6 +139,24 @@ weak law, \(\mathbb P(S_n/n\to\mu)=1\).
 \end{thm}
 This is almost sure convergence, a statement about the entire
 sequence on one probability space. Naylor states it without proof.
+The argument below is Zhang's non-examinable fourth-moment case.
+
+\begin{proof}
+Assume \(\mathbb E|X_1|^4<\infty\), and put \(Y_i=X_i-\mu\) and
+\(T_n=\sum_{i=1}^nY_i\).
+In expanding \(T_n^4\), any term with an index appearing exactly
+once has zero expectation by independence and centring.
+Only fourth powers and pairs of squares remain:
+\[
+ \mathbb E[T_n^4]
+ =n\mathbb E[Y_1^4]+6\binom n2(\mathbb E[Y_1^2])^2
+ \le3n^2\mathbb E[Y_1^4].
+\]
+Thus \(\sum_n\mathbb E[(T_n/n)^4]<\infty\). By monotone convergence,
+the nonnegative random sum \(\sum_n(T_n/n)^4\) has finite expectation
+and is therefore finite almost surely. Its terms then tend to
+zero, proving the claim under this stronger hypothesis.
+\end{proof}
 
 For the MGF proof of the central limit theorem when the MGF exists
 near zero, first replace \(X_i\) by \((X_i-\mu)/\sigma\). In this
@@ -108,7 +171,19 @@ for fixed \(\theta\),
 The limit is the standard normal MGF. This proof needs existence
 of the MGF near zero, unlike the stated finite-variance theorem.
 
-\subsection{Convexity and Jensen's inequality}
+For the MGF expansion, if \(\mathbb E e^{\delta|X_1|}<\infty\) for
+some \(\delta>0\), the exponential Taylor remainder satisfies
+\[
+ \bigl|e^{tX_1}-1-tX_1-\tfrac12t^2X_1^2\bigr|
+ \le \tfrac16 |t|^3|X_1|^3e^{|t||X_1|}.
+\]
+For \(|t|\le\delta/2\), \(|X_1|^3e^{(\delta/2)|X_1|}\) is bounded by
+a constant times \(e^{\delta|X_1|}\). Its expectation is finite,
+so the MGF remainder is \(O(|t|^3)\); at \(t=\theta/\sqrt n\)
+this is \(O(n^{-3/2})\). Thus the error multiplied by \(n\)
+vanishes in the exponential limit.
+
+\subsection{Convexity and Jensen's inequality}\label{pia:jensen}
 For \(f(x)=x^2\), nonnegative variance says
 \(\mathbb E[f(X)]\ge f(\mathbb E[X])\). Convexity gives the general
 condition behind this inequality.
@@ -167,12 +242,27 @@ inequality also follows from \((x_1-x_2)^2\ge0\).
 If \(U\sim\mathrm{Unif}[0,1]\) and \(F\) is the target CDF, use
 \(Y=F^{-1}(U)\). Here the inverse is the quantile
 \(F^{-1}(u)=\inf\{x:F(x)\ge u\}\) for \(0<u<1\), so flat portions
-of \(F\) cause no ambiguity. Right continuity gives
+of \(F\) cause no ambiguity. If \(u\le F(x)\), the infimum
+is at most \(x\). Conversely, right continuity at \(F^{-1}(u)\)
+gives \(F(F^{-1}(u))\ge u\), by taking a sequence in the defining
+set decreasing to its infimum. Monotonicity then gives the reverse
+implication. It follows that
 \[
  \mathbb P(Y\le x)=\mathbb P(U\le F(x))=F(x).
 \]
 Thus \(Y\) has the target distribution.
 
+\begin{eg}[Box--Muller transformation]
+Take independent \(U,V\sim\mathrm{Unif}(0,1)\), put
+\(\Theta=2\pi U\) and \(R=\sqrt{-2\log V}\). For \(r\ge0\),
+\(\mathbb P(R\ge r)=\mathbb P(V\le e^{-r^2/2})=e^{-r^2/2}\).
+Thus \(\Theta\) is uniform and independent of \(R\), whose density
+is \(r e^{-r^2/2}\) for \(r>0\). The inverse polar change of
+variables divides their joint density by the Jacobian \(r\);
+hence \((R\cos\Theta,R\sin\Theta)\) has joint density
+\((2\pi)^{-1}e^{-(x^2+y^2)/2}\), the product of two standard
+normal densities.
+\end{eg}
 For rejection sampling, take iid \(U_n\) uniform on the unit cube
 in \(\mathbb R^d\), each generated with independent uniform
 coordinates. Let \(A\) be a measurable subset of the cube with
@@ -194,6 +284,42 @@ For a bounded density \(f\) on \([0,1]\), choose a uniform point
 Thus its horizontal coordinate has density \(f\).
 For a bounded density on \([-K,K]^d\), use the analogous subgraph
 in \(\mathbb R^{d+1}\) and retain the first \(d\) coordinates.
+
+In a rectangular proposal box \([0,1]\times[0,M]\), with
+\(M\ge\sup f\), the acceptance probability is \(1/M\), since the
+subgraph has area \(1\). A vertical strip above \([0,u]\) contributes
+thin slices of area \(f(x)\,dx\); conditioning on acceptance
+turns that area into the target CDF. More generally the
+acceptance probability is the ratio of subgraph volume to box volume.
+
+% Naylor pp. 83--84: draw the subgraph and its restriction in one chart.
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \fill[black!10] (0,0)--(0,.41)
+       .. controls (.88,.40) and (1.02,1.44) .. (2.1,1.46)
+       .. controls (2.87,1.49) and (3.03,.77) .. (4,.77)--(4,0)--cycle;
+  \begin{scope}
+    \clip (0,0) rectangle (1.63,2.05);
+    \fill[black!25] (0,0)--(0,.41)
+       .. controls (.88,.40) and (1.02,1.44) .. (2.1,1.46)
+       .. controls (2.87,1.49) and (3.03,.77) .. (4,.77)--(4,0)--cycle;
+  \end{scope}
+  \draw[densely dashed] (0,0) rectangle (4,2.05);
+  \draw[thick] (0,.41) .. controls (.88,.40) and (1.02,1.44) .. (2.1,1.46)
+       .. controls (2.87,1.49) and (3.03,.77) .. (4,.77)
+       node[above right] {$y=f(x)$};
+  \draw[densely dotted] (1.63,0)--(1.63,2.05);
+  \draw[arrows={-stealth}] (0,0)--(4.22,0) node[right] {$x$};
+  \draw[arrows={-stealth}] (0,0)--(0,2.30) node[above] {$y$};
+  \node[left] at (0,2.05) {$M$};
+  \node[below left] at (0,0) {$0$};
+  \node[below] at (1.63,0) {$u$};
+  \node[below] at (4,0) {$1$};
+  \node at (2.50,.63) {$A$};
+\end{tikzpicture}
+\par\smallskip{\small The accepted subgraph is shaded; its darker part
+has horizontal coordinate at most \(u\).}
+\end{center}
 
 \subsection{Multivariate normal random variables}\label{pia:gaussian-vectors}
 Independent normal variables have normal linear combinations:
@@ -220,9 +346,47 @@ In vector notation \(V\) is symmetric and
  =\exp\!\left(\mathbf u^\top\boldsymbol\mu+
                     \tfrac12\mathbf u^\top V\mathbf u\right).
 \]
-As the joint MGF on a neighbourhood of zero determines the law,
-\(\boldsymbol\mu,V\) determine the Gaussian law. For positive definite
-\(V\), its density is
+Here \(V\) is positive semidefinite since these variances are
+nonnegative. As the joint MGF on a neighbourhood of zero determines
+the law, \(\boldsymbol\mu,V\) determine the Gaussian law.
+
+\paragraph{Joint MGFs and independence.}
+For a general vector the joint MGF is
+\(m_{\mathbf X}(\mathbf u)=\mathbb E[e^{\mathbf u^\top\mathbf X}]\).
+Finiteness on a neighbourhood of zero gives uniqueness of the law
+and permits differentiation at zero. In particular
+\[
+ \partial_i^r m_{\mathbf X}(\mathbf0)=\mathbb E[X_i^r],
+ \qquad
+ \partial_i^r\partial_j^s m_{\mathbf X}(\mathbf0)
+ =\mathbb E[X_i^rX_j^s].
+\]
+Independence gives \(m_{\mathbf X}(\mathbf u)=\prod_i m_{X_i}(u_i)\)
+by factorisation of expectation. Conversely, if this identity holds
+near zero, the joint MGF equals that of the independent product
+of the marginal laws, so uniqueness gives independence.
+
+\paragraph{Construction and density.}
+For Gaussian \(\mathbf X\) and a real matrix \(A\) (possibly
+rectangular), \(A\mathbf X+\mathbf b\) is Gaussian since
+\(\mathbf u^\top(A\mathbf X+\mathbf b)=(A^\top\mathbf u)^\top
+\mathbf X+\mathbf u^\top\mathbf b\).
+Its mean and covariance are \(A\boldsymbol\mu+\mathbf b\)
+and \(AVA^\top\), respectively.
+Conversely let \(V\) be real symmetric positive semidefinite.
+Write \(V=Q\operatorname{diag}(\lambda_i)Q^\top\) with \(Q\) orthogonal,
+and take \(B=Q\operatorname{diag}(\sqrt{\lambda_i})Q^\top\).
+A vector \(\mathbf Z\) of independent standard normal components
+is Gaussian, since each of its linear combinations is normal.
+Then \(\boldsymbol\mu+B\mathbf Z\) is Gaussian with mean
+\(\boldsymbol\mu\) and covariance \(BB^\top=V\), so realizes the
+law for every such \(V\).
+
+For positive definite \(V\), \(B\) is invertible.
+Change variables \(\mathbf z=B^{-1}(\mathbf x-\boldsymbol\mu)\)
+in the standard joint normal density:
+\(|\mathbf z|^2=(\mathbf x-\boldsymbol\mu)^\top V^{-1}
+(\mathbf x-\boldsymbol\mu)\) and \(|\det B|=\sqrt{\det V}\). Thus
 \[
  f_{\mathbf X}(\mathbf x)
  =\frac{\exp[-\tfrac12(\mathbf x-\boldsymbol\mu)^\top
@@ -236,15 +400,20 @@ constant almost surely; there is no density with respect to
 % u_1 u_2 Cov(X_1,X_2), not twice this.
 
 \begin{prop}
-For a jointly Gaussian pair, zero covariance is equivalent to independence.
+The components of a Gaussian vector are independent if and only if
+its covariance matrix is diagonal. This includes constant components.
 \end{prop}
 \begin{proof}
-Independence implies zero covariance. Conversely, the joint MGF is
-the product of the two marginal MGFs times
-\(\exp(u_1u_2\operatorname{Cov}(X_1,X_2))\).
-At zero covariance it factors, hence by uniqueness agrees with
-the law of a pair of independent variables with these marginals.
-The converse is not true for general pairs.
+Independence implies zero off-diagonal covariances. Conversely, the
+joint MGF is the product of the marginal MGFs times
+\[
+ \exp\left(\sum_{i<j}u_i u_j\operatorname{Cov}(X_i,X_j)\right).
+\]
+A diagonal covariance therefore gives factorisation and independence.
+For a positive definite diagonal \(V\) the same result can be read
+off from the factored density, but the MGF proof also covers zeros
+on the diagonal. Zero covariance need not imply independence without
+joint Gaussianity.
 \end{proof}
 
 Covariance changes with units: for example,
@@ -257,6 +426,24 @@ For positive finite variances the \emph{correlation} is
 \]
 by Cauchy--Schwarz on the centred variables.
 
+For a Gaussian pair with standard deviations \(\sigma_1,\sigma_2>0\)
+and correlation \(\rho\), the covariance matrix is
+\[
+ V=\begin{pmatrix}\sigma_1^2&\rho\sigma_1\sigma_2\\
+                  \rho\sigma_1\sigma_2&\sigma_2^2\end{pmatrix}.
+\]
+Conversely for any \(|\rho|\le1\) this is a possible covariance:
+at a vector \((u_1,u_2)\), its quadratic form is
+\((\sigma_1u_1+\rho\sigma_2u_2)^2+(1-\rho^2)\sigma_2^2u_2^2\).
+It is positive definite precisely when \(|\rho|<1\). With
+\(z_i=(x_i-\mu_i)/\sigma_i\), substituting \(\det V\) and
+\(V^{-1}\) into the general density gives
+\[
+ f(x_1,x_2)=\frac{\exp[-(z_1^2-2\rho z_1z_2+z_2^2)/(2(1-\rho^2))]}
+ {2\pi\sigma_1\sigma_2\sqrt{1-\rho^2}}\qquad(|\rho|<1).
+\]
+At \(\rho=\pm1\) it is a singular distribution on a line, not a
+two-dimensional density.
 \begin{prop}[Independent residual of a Gaussian pair]
 If \((X,Y)\) is jointly Gaussian and \(\operatorname{Var}(X)>0\), write
 \[
@@ -271,3 +458,20 @@ Take \(Z=Y-aX\). Every linear combination \(uX+vZ\) equals
 of \(a\) ensures \(\operatorname{Cov}(X,Z)=
 \operatorname{Cov}(X,Y)-a\operatorname{Var}(X)=0\).
 \end{proof}
+
+
+In particular, writing \(\mu_i=\mathbb E[X_i]\) and
+\(\sigma_i^2=\operatorname{Var}(X_i)>0\) for a Gaussian pair,
+the independent residual has mean \(\mu_2-a\mu_1\) and variance
+\(\sigma_2^2-2a\operatorname{Cov}(X_1,X_2)+a^2\sigma_1^2
+=\sigma_2^2(1-\rho^2)\).
+Conditioning on \(X_1\) leaves this residual distribution unchanged,
+so
+\[
+ \mathbb E[X_2\mid X_1]=
+ \mu_2+\rho\frac{\sigma_2}{\sigma_1}(X_1-\mu_1),
+ \qquad
+ \operatorname{Var}(X_2\mid X_1)=\sigma_2^2(1-\rho^2).
+\]
+Thus the conditional distribution is Gaussian with the displayed
+parameters, allowing a constant when \(|\rho|=1\).

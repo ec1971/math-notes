@@ -27,6 +27,13 @@ summation, and set \(X(x)=x\). The image of a pre-existing \(X\)
 can contain values occurring only on null events, so need not
 coincide with \(\{x:p_X(x)>0\}\).
 
+For a discrete variable the distribution can also be encoded by
+\(F_X(t)=\mathbb P(X\le t)=\sum_{x\le t}p_X(x)\).
+Its lower-tail events are countable unions of fibres; conversely,
+\(\{X=x\}=\{X\le x\}\setminus\bigcup_{j\ge1}\{X\le x-1/j\}\).
+Joint fibres of a discrete random vector are intersections of
+coordinate fibres.
+
 \begin{eg}
 A random arrival configuration may be an element of an uncountable
 sample space. If only finitely many arrivals occur by each finite
@@ -68,6 +75,11 @@ the countable sets \(A_i\cap\operatorname{Im}X_i\) gives
 \(\mathbb P(X_i\in A_i\text{ for all }i)=\prod_i\mathbb P(X_i\in A_i)\):
 the joint sum factors because its terms are nonnegative.
 
+Every subfamily of an independent family is independent: take
+the sets for omitted coordinates to be all of \(\mathbb R\).
+Functions of separate independent variables preserve independence,
+since their events pull back to events about the original variables.
+
 \begin{eg}
 For independent \(X_i\sim\operatorname{Bern}(p)\), a binary vector
 with exactly \(k\) ones has mass \(p^k(1-p)^{n-k}\). There are
@@ -80,6 +92,18 @@ each \(\sigma(i)\) is uniform but
 \(\mathbb P(\sigma(1)=\sigma(2)=1)=0\), whereas the two marginal
 probabilities have product \(1/n^2\). Thus the entries are not independent.
 \end{eg}
+
+For \(n\) independent trials each assigning one label \(j\) with
+probability \(p_j\), where \(\sum_jp_j=1\), the counts \(K_j\)
+have the \emph{multinomial law}. For nonnegative \(k_j\) summing
+to \(n\),
+\[
+ \mathbb P(K_1=k_1,\ldots,K_d=k_d)
+ =\frac{n!}{k_1!\cdots k_d!}\prod_{j=1}^d p_j^{k_j}.
+\]
+The factorial ratio counts the assignments of labels; independence
+gives the same product of probabilities for each assignment. The
+individual counts are binomial but their sum is fixed.
 
 For \(0<p\le1\), the geometric law used here counts the number
 of independent Bernoulli trials up to and including the first
@@ -221,6 +245,9 @@ an equal mixture at \(-n,n\), and the symmetric walk endpoint
 \(n-2B\) for \(B\sim\operatorname{Bin}(n,1/2)\) all have mean
 zero. The mean alone does not describe their spread.
 
+The \(j\)th raw moment is \(\mathbb E[X^j]\), when it exists.
+Variance is the second moment about the mean rather than about zero.
+
 \begin{defi}
 If \(X\) has finite mean \(\mu\), its variance is
 \(\operatorname{Var}(X)=\mathbb E[(X-\mu)^2]\).
@@ -233,6 +260,13 @@ For finite second moment, expansion gives
 The centred variable for \(aX+b\) is \(a(X-\mu)\), so
 translation does not change variance and scaling multiplies
 it by \(a^2\).
+
+For square-integrable \(X\) and any constant \(c\),
+\[
+ \mathbb E[(X-c)^2]=\operatorname{Var}(X)+(c-\mu)^2.
+\]
+The cross term is \(2(\mu-c)\mathbb E[X-\mu]=0\).
+Thus the mean uniquely minimises mean squared distance to a constant.
 
 \begin{eg}
 For \(X\sim\operatorname{Po}(\lambda)\), cancel
@@ -247,6 +281,16 @@ variance is close to the square of the mean, whereas for
 Poisson the variance equals the mean. For a Bernoulli \(U\),
 \(U^2=U\), giving variance \(p(1-p)\).
 \end{eg}
+
+Zhang also computes the binomial variance directly. If
+\(X\sim\operatorname{Bin}(n,p)\) and \(n\ge2\), insert
+\(k(k-1)\binom nk=n(n-1)\binom{n-2}{k-2}\) into the mass sum.
+Shifting the index leaves a binomial mass sum of \(1\), so
+\(\mathbb E[X(X-1)]=n(n-1)p^2\) and
+\[
+ \operatorname{Var}(X)=n(n-1)p^2+np-n^2p^2=np(1-p).
+\]
+The constant and Bernoulli laws give the cases \(n=0,1\).
 
 \begin{prop}
 If \(X,Y\) are independent and \(f(X),g(Y)\) are integrable,
@@ -295,6 +339,20 @@ example for \(X\) uniform on \(\{-1,0,1\}\), \(Y=X^2\), by symmetry.
 In general variance need not add: taking \(Y=-X\) for nonconstant
 \(X\) makes the variance of the sum zero, not \(2\operatorname{Var}(X)\).
 
+\begin{eg}[A shared random factor]
+In Zhang's example, let \(B_1,B_2,B_3\) be independent fair
+Bernoulli variables and put \(U_i=(2B_i-1)B_3\) for \(i=1,2\).
+The means vanish and
+\[
+ \mathbb E[U_1U_2]=
+ \mathbb E[2B_1-1]\mathbb E[2B_2-1]\mathbb E[B_3^2]=0.
+\]
+But \(\mathbb P(U_1=U_2=0)=1/2\), while the two marginal
+probabilities of zero have product \(1/4\). The same factor
+controls whether either variable vanishes, although the signs
+cancel in the covariance.
+\end{eg}
+
 \begin{eg}
 For the fixed-point count \(Z=\sum_i1_{A_i}\) of a uniform
 permutation with \(n\ge2\), use
@@ -326,6 +384,58 @@ The \emph{standard deviation} \(\sigma\) has the units of \(X\)
 and scales by \(|a|\) under multiplication by \(a\). If \(\sigma>0\),
 \(\mathbb P(|X-\mu|\ge k\sigma)\le1/k^2\) for \(k>0\).
 
+\subsubsection{Cauchy--Schwarz and finite Jensen inequalities}
+
+\begin{prop}[Cauchy--Schwarz]
+For square-integrable \(X,Y\),
+\[
+ \mathbb E[|XY|]\le\sqrt{\mathbb E[X^2]\mathbb E[Y^2]}.
+\]
+If both second moments are positive, equality holds exactly
+when \(|X|=c|Y|\) almost surely for some \(c>0\).
+\end{prop}
+\begin{proof}
+The product is integrable since \(2|XY|\le X^2+Y^2\).
+A zero second moment makes the claim immediate. Otherwise
+the quadratic \(\mathbb E[(|X|-t|Y|)^2]\) is nonnegative,
+and its minimum at \(t=\mathbb E[|XY|]/\mathbb E[Y^2]\) is
+\[
+ \mathbb E[X^2]-\frac{\mathbb E[|XY|]^2}{\mathbb E[Y^2]}\ge0.
+\]
+Equality forces the squared variable at the minimum to vanish
+almost surely; proportional absolute values give equality.
+\end{proof}
+
+For a convex function \(f\), Jensen's inequality
+(Section~\ref{pia:jensen}) can be applied to a random choice
+among the indices \(1,\ldots,n\), with weights \(w_i\ge0\)
+summing to \(1\). The value at index \(i\) is \(x_i\); repeated
+values are allowed. Consequently
+\[
+ f\!\left(\sum_iw_ix_i\right)\le\sum_iw_if(x_i).
+\]
+For \(x_i>0\), apply this to \(f(x)=-\log x\) and exponentiate:
+\[
+ \prod_i x_i^{w_i}\le\sum_i w_i x_i.
+\]
+Equality holds precisely when the values with positive weights
+coincide. Equal weights give the arithmetic--geometric mean
+inequality discussed in Section~\ref{pia:jensen}.
+
+\subsubsection{The distribution of a sum}
+
+The events \(\{X=n-k,Y=k\}\) partition \(\{X+Y=n\}\).
+For independent integer-valued \(X,Y\), this gives the convolution
+\[
+ \mathbb P(X+Y=n)=\sum_k p_X(n-k)p_Y(k).
+\]
+For independent Poisson variables of means \(\lambda,\mu\), the
+sum runs over \(0\le k\le n\). Factoring out
+\(e^{-(\lambda+\mu)}/n!\) leaves
+\(\sum_{k=0}^n\binom nk\lambda^{n-k}\mu^k=(\lambda+\mu)^n\).
+Thus their sum is Poisson with mean \(\lambda+\mu\); a second
+proof below uses generating functions.
+
 \subsection{Conditional expectation}
 
 \begin{defi}
@@ -354,6 +464,58 @@ or apply that argument to the two parts of an integrable \(X\).
 For \(X=1_A\) this is the law of total probability.
 \end{proof}
 
+\begin{defi}[Conditioning on a discrete variable]
+For \(\mathbb P(Y=y)>0\), put
+\[
+ p_{X\mid Y=y}(x)=\frac{\mathbb P(X=x,Y=y)}{\mathbb P(Y=y)},
+ \qquad g(y)=\mathbb E[X\mid Y=y].
+\]
+For integrable \(X\), \(\mathbb E[X\mid Y]\) is the random
+variable \(g(Y)\). The missing values of \(g\) on null fibres
+can be chosen arbitrarily without changing it almost surely.
+\end{defi}
+
+\begin{prop}[Rules for discrete conditioning]
+Conditional expectation is linear on integrable variables
+and preserves constants. Moreover,
+\[
+ \mathbb E[\mathbb E[X\mid Y]]=\mathbb E[X],\qquad
+ \mathbb E[f(Y)X\mid Y]=f(Y)\mathbb E[X\mid Y],
+\]
+where the second formula assumes \(f(Y)X\) is integrable.
+In particular \(\mathbb E[X\mid X]=X\), and conditioning
+\(\mathbb E[X\mid Y]\) again on \(Y\) leaves it unchanged.
+If \(X,Y\) are independent, then \(\mathbb E[X\mid Y]=\mathbb E[X]\).
+If \(Y,Z\) are independent, then
+\(\mathbb E[\mathbb E[X\mid Y]\mid Z]=\mathbb E[X]\), with no
+independence assumption on \(X\).
+\end{prop}
+\begin{proof}
+On a fibre \(Y=y\), apply linearity for the conditional mass
+function and pull out the constant \(f(y)\). A function of \(Y\)
+is already constant on each fibre, giving the repeated-conditioning
+statements. The bound \(|g(y)|\le\mathbb E[|X|\mid Y=y]\) and
+total expectation make \(g(Y)\) integrable. The tower identity
+then follows by total expectation over those fibres.
+Under independence, conditioning does not change the law of
+\(X\). Finally, \(g(Y)\) is independent of \(Z\) when \(Y,Z\)
+are independent, so the last identity follows by the tower property.
+\end{proof}
+
+\begin{eg}[A trial given the total number of successes]
+Let \(X_1,\ldots,X_n\) be independent Bernoulli trials with
+a common success probability and \(Y=\sum_iX_i\). Given \(Y=k\),
+every \(k\)-element set of successful positions is equally likely.
+For \(1\le k\le n\) of positive probability,
+\[
+ \mathbb E[X_1\mid Y=k]=
+ \frac{\binom{n-1}{k-1}}{\binom nk}=\frac{k}{n};
+\]
+for \(k=0\) the conditional mean is zero. Alternatively, all
+\(\mathbb E[X_i\mid Y]\) agree by symmetry and sum to
+\(\mathbb E[Y\mid Y]=Y\) by linearity. Each is therefore \(Y/n\).
+\end{eg}
+
 \begin{eg}[Random sums]
 Let \(X_1,X_2,\ldots\) be independent identically distributed
 integrable variables with mean \(\mu\), and let \(N\) be a
@@ -370,6 +532,8 @@ calculation; independence of \(N\) from the sequence is used.
 
 \subsection{Random walks and gambler's ruin}
 
+A discrete-time stochastic process is a sequence of random variables
+on a common probability space.
 For independent identically distributed increments \(X_i\),
 the \emph{random walk} starting at \(x\) is \(S_0=x\) and
 \(S_n=x+X_1+\cdots+X_n\). In the simple walk on \(\mathbb Z\),

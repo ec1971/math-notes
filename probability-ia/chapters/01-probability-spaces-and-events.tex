@@ -97,6 +97,17 @@ This is approximately $0.476$ at $n=22$ and $0.507$ at $n=23$.
 For $n\ge366$ a coincidence is certain.
 \end{eg}
 
+\begin{eg}[Largest digit]
+For $n\ge1$ independent uniform digits from $0$ to $9$, let $M$
+be the largest. The event $\{M\le k\}$ allows $k+1$ choices per
+digit. Subtracting $\{M\le k-1\}$ gives
+\[
+ \mathbb P(M\le k)=\frac{(k+1)^n}{10^n},\qquad
+ \mathbb P(M=k)=\frac{(k+1)^n-k^n}{10^n}\quad(0\le k\le9).
+\]
+The event subtracted at $k=0$ is empty.
+\end{eg}
+
 A uniform measure on a countably infinite set, with all singleton
 events measurable, is impossible. Countable additivity of common
 singleton mass $\alpha$ gives total mass zero if $\alpha=0$ and an
@@ -115,6 +126,14 @@ counts cancels the intermediate factorials, giving
 \]
 Swapping two labelled parts changes the allocation, even if their
 sizes agree.
+
+A strictly increasing map $f:\{1,\ldots,k\}\to\{1,\ldots,n\}$
+is determined by its range, giving $\binom nk$ choices.
+For weakly increasing $f$, the list $f(i)+i-1$ is strictly
+increasing into $\{1,\ldots,n+k-1\}$. Conversely the $i$th
+entry of such a list lies between $i$ and $n+i-1$, so
+subtracting $i-1$ gives a weakly increasing map into the
+original range. This bijection gives $\binom{n+k-1}k$ choices.
 
 For the simple symmetric walk $X_0=0$, $|X_j-X_{j-1}|=1$,
 the $2^n$ sign sequences are equally likely. Only the all-positive
@@ -149,6 +168,47 @@ function $\log x$:
 Both bounds are asymptotic to $n\log n$. The full Stirling formula
 gives, along even $n$, $2^{-n}\binom n{n/2}\sim\sqrt{2/(\pi n)}$.
 
+\begin{proof}[Full Stirling formula, non-examinable (Zhang)]
+The logarithmic estimate alone is too weak to exponentiate.
+For $f\in C^2([a,b])$, integration by parts twice with
+$w(x)=(x-a)(b-x)$ gives
+\[
+ \int_a^b f(x)\,dx
+ =\frac{b-a}{2}\bigl(f(a)+f(b)\bigr)-\frac12\int_a^b w(x)f''(x)\,dx.
+\]
+Here $w$ vanishes at the endpoints and $w''=-2$.
+For $f(x)=\log x$ on $[k,k+1]$, the positive remainder is
+\[
+ a_k=\frac12\int_0^1\frac{t(1-t)}{(k+t)^2}\,dt\le\frac{1}{12k^2}.
+\]
+Summing through $k=n-1$, the trapezoidal terms add to
+$\log(n!)-\tfrac12\log n$: only the final nonzero endpoint has
+half weight. Thus
+\[
+ \log(n!)=n\log n-n+\tfrac12\log n+1-\sum_{k=1}^{n-1}a_k.
+\]
+The remainder series converges, so $n!\sim C n^n e^{-n}\sqrt n$,
+where $C=\exp(1-\sum_{k\ge1}a_k)>0$.
+
+Set $b_n=2^{-2n}\binom{2n}{n}$. The proved asymptotic form
+gives $b_n\sim\sqrt2/(C\sqrt n)$. To determine $C$ independently,
+let $I_m=\int_0^{\pi/2}\cos^m\theta\,d\theta$. Integrating
+$\cos^{m-1}\theta$ against $\cos\theta\,d\theta$ gives
+$I_m=(m-1)(I_{m-2}-I_m)$ for $m\ge2$. From $I_0=\pi/2$ and
+$I_1=1$, iteration gives
+\[
+ I_{2n}=\frac{\pi}{2}b_n,\qquad I_{2n+1}=\frac{1}{(2n+1)b_n}.
+\]
+Since $0\le\cos\theta\le1$ on the integration interval,
+\[
+ 1\le\frac{I_{2n}}{I_{2n+1}}
+   \le\frac{I_{2n}}{I_{2n+2}}=\frac{2n+2}{2n+1}.
+\]
+Thus $\tfrac{\pi}{2}(2n+1)b_n^2\to1$, or
+$b_n\sim1/\sqrt{\pi n}$. Comparing the two expressions for
+$b_n$ yields $C=\sqrt{2\pi}$.
+\end{proof}
+
 \subsubsection{Ordered compositions}
 
 An ordered composition here is a tuple of \emph{nonnegative}
@@ -168,6 +228,8 @@ For any sequence of events,
 \]
 If $A_j\subseteq A_{j+1}$, then
 $\mathbb P(\bigcup_jA_j)=\lim_{j\to\infty}\mathbb P(A_j)$.
+If $A_{j+1}\subseteq A_j$, then
+$\mathbb P(\bigcap_jA_j)=\lim_{j\to\infty}\mathbb P(A_j)$.
 \end{prop}
 \begin{proof}
 Put $B_1=A_1$ and
@@ -177,6 +239,8 @@ union as the $A_j$. Countable additivity and $B_j\subseteq A_j$
 give the bound. In the increasing case,
 $A_j=\bigcup_{i\le j}B_i$, so $\mathbb P(A_j)$ is the $j$th
 partial sum of the disjoint series for the union.
+For a decreasing sequence, apply the increasing result to $A_j^c$
+and use $(\bigcup_j A_j^c)^c=\bigcap_j A_j$ and the complement rule.
 \end{proof}
 
 \begin{thm}[Inclusion--exclusion]
@@ -213,6 +277,21 @@ one according to the parity of $r$, and outcomes outside the union
 receive zero weight. Integrating this pointwise comparison proves
 the bound. For a finite uniform space, multiplying all formulas by
 $|\Omega|$ yields their counting versions.
+
+The alternate inductive proof of the Bonferroni bounds uses
+$U=\bigcup_{i<n}A_i$ and $D=\bigcup_{i<n}(A_i\cap A_n)$.
+For $r\ge2$,
+\[
+ S_r(A_1,\ldots,A_n)
+   =S_r(A_1,\ldots,A_{n-1})+\mathbb P(A_n)
+       -S_{r-1}(A_1\cap A_n,\ldots,A_{n-1}\cap A_n).
+\]
+For $r$ odd, the first truncation bounds $\mathbb P(U)$ from
+above and the second bounds $\mathbb P(D)$ from below.
+The subtraction therefore gives an upper bound on
+$\mathbb P(U)+\mathbb P(A_n)-\mathbb P(D)$. For $r$ even
+all inequalities reverse. Induct on the number of events,
+using exactness for one event and subadditivity for $r=1$.
 
 \begin{eg}[Surjections]
 For functions $\{1,\ldots,n\}\to\{1,\ldots,m\}$, let $B_i$ be the
@@ -257,6 +336,9 @@ Each event has probability $1/2$, and every pair intersects in
 $\{HH\}$ of probability $1/4$. The triple intersection is also
 $\{HH\}$, of probability $1/4$ rather than $1/8$. Thus the events
 are pairwise independent but not independent.
+Zhang's variant takes the complementary third event that the tosses
+differ. The pair probabilities remain $1/4$, but the triple
+intersection is now empty.
 \end{eg}
 
 For a uniform arbitrary function $f:\{1,\ldots,n\}\to\{1,\ldots,n\}$,
@@ -281,7 +363,7 @@ For an event $B$ with $\mathbb P(B)>0$, define
 \[
   \boxed{\mathbb P(A\mid B)=\frac{\mathbb P(A\cap B)}{\mathbb P(B)}.}
 \]
-For independent $A,B$ this equals $\mathbb P(A)$. For fixed $B$,
+With $\mathbb P(B)>0$, independence is equivalent to equality with $\mathbb P(A)$. For fixed $B$,
 nonnegativity and $\mathbb P(\Omega\mid B)=1$ are immediate. If
 the $A_j$ are pairwise disjoint, so are $A_j\cap B$, so
 intersecting with $B$ and dividing the original countable-additivity
@@ -306,6 +388,22 @@ $\sigma(1)=i_1,\ldots,\sigma(k-1)=i_{k-1}$ with distinct $i_j$.
 There are $(n-k+1)!$ completions. If $i_k$ is already used, none
 have $\sigma(k)=i_k$; otherwise $(n-k)!$ do. The new entry is
 therefore uniform among the remaining $n-k+1$ values.
+\end{eg}
+
+\begin{eg}[The conditioning event matters]
+Use a toy model of two children with independent equiprobable
+labels $B,G$ in birth order. Given at least one $B$, the outcomes
+$BB,BG,GB$ give probability $1/3$ for $BB$. Given the elder has
+label $B$, only $BB,BG$ remain, and the answer is $1/2$.
+
+Now append independent uniform weekdays to both labels and
+condition on at least one $B$ born on Thursday. Of $14^2$
+equally likely ordered outcomes, $14+14-1=27$ satisfy the
+condition, subtracting the outcome with two Thursday-born $B$
+labels. Of those, $7+7-1=13$ have label $B$ for both children.
+The conditional probability is $13/27$. This conclusion concerns
+the given event, not an unspecified protocol for selecting a fact
+to reveal.
 \end{eg}
 
 \subsection{Total probability and Bayes' formula}
@@ -338,6 +436,27 @@ with probability $1/3$. The probability of forgetting notes is
 $1/8$ on weekdays and $1/2$ on weekends. Total probability gives
 $(2/3)(1/8)+(1/3)(1/2)=1/4$. Given forgotten notes, the
 probability it is a weekend is $(1/3)(1/2)/(1/4)=2/3$.
+Multiply along each branch of the tree to obtain a joint mass;
+add the two leaves marked \emph{forgot} to obtain the total mass
+of forgetting.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \node (O) at (0,0) {$\Omega$};
+  \node (W) at (2.2,1.05) {weekday};
+  \node (E) at (2.2,-1.05) {weekend};
+  \node[right] (WF) at (4.75,1.60) {forgot: $1/12$};
+  \node[right] (WK) at (4.75,.53) {remembered: $7/12$};
+  \node[right] (EF) at (4.75,-.53) {forgot: $1/6$};
+  \node[right] (EK) at (4.75,-1.60) {remembered: $1/6$};
+  \draw (O)--(W) node[midway,above left] {$2/3$};
+  \draw (O)--(E) node[midway,below left] {$1/3$};
+  \draw (W)--(WF) node[midway,above] {$1/8$};
+  \draw (W)--(WK) node[midway,below] {$7/8$};
+  \draw (E)--(EF) node[midway,above] {$1/2$};
+  \draw (E)--(EK) node[midway,below] {$1/2$};
+\end{tikzpicture}
+\end{center}
 \end{eg}
 
 \begin{eg}
@@ -351,6 +470,10 @@ Then
 If $p(1-\alpha)\ll(1-p)\beta$, the expression is approximately
 $p(1-\alpha)/[(1-p)\beta]$. The false-positive probability alone
 does not give the fraction of positive tests that are false positives.
+With Zhang's hypothetical values $p=0.001$, $1-\alpha=0.98$
+and $\beta=0.01$, the two routes to a positive result have masses
+$0.00098$ and $0.00999$. Only the first counts toward the posterior,
+so the model gives $0.00098/(0.00098+0.00999)\approx0.0893$.
 \end{eg}
 
 \begin{eg}[Simpson's paradox]
@@ -370,6 +493,20 @@ For instance, the following entries give changes out of each group:
 \]
 The blue proportion is larger in each row, but pooling the rows gives
 $29/110<81/110$.
+
+In Zhang's hypothetical admissions table the London fractions
+are $15/37$ admitted from state schools and $5/13$ from independent
+schools; in Cambridge they are $10/13$ and $23/37$. State is
+higher within both locations, but the pooled fractions are $25/50$
+and $28/50$. For admission $A$, London $L$, and school type $T$,
+\[
+ \mathbb P(A\mid T)
+   =\mathbb P(A\mid L\cap T)\mathbb P(L\mid T)
+     +\mathbb P(A\mid L^c\cap T)\mathbb P(L^c\mid T).
+\]
+The London weights are $37/50$ and $13/50$. If both school types
+had the same weights, the two within-location inequalities would
+persist on pooling.
 \end{eg}
 
 \subsubsection{Total probability within an event}
@@ -393,5 +530,5 @@ are aces and $B$ that the first is an ace. Partition $B$ by the
 identity of the first ace. Given any one of these four possibilities,
 the second card is uniform among the $51$ remaining, three of which
 are aces. Thus $\mathbb P(A\mid B)=3/51$ by the conditional
-partition formula, and $\mathbb P(A)=(4/52)(3/51)$ since $A\subseteq B$.
+partition formula, and $\mathbb P(A)=(4/52)(3/51)=1/221$ since $A\subseteq B$.
 \end{eg}
