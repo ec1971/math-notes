@@ -1,0 +1,267 @@
+% !TeX root = ../main.tex
+% Primary reference: Daniel Naylor, Vector Calculus, printed pp. 77--87.
+\section{Tensors}\label{vc:tensors}
+
+\subsection{Components under an orthogonal change of basis}\label{vc:tensor-transform}
+Let \((\mathbf e_i)\) and \((\mathbf e'_i)\) be orthonormal bases of
+\(\mathbb R^n\), and write \(\mathbf e'_i=R_{ij}\mathbf e_j\).
+Taking inner products gives
+\[
+ \delta_{ij}=\mathbf e'_i\cdot\mathbf e'_j=R_{ik}R_{jk},
+ \qquad RR^\top=I,\qquad \det R=\pm1.
+\]
+Thus \(R\in O(n)\); \(SO(n)\) consists of the matrices with determinant \(1\).
+A determinant-\(-1\) transformation is a rotation composed with a reflection:
+multiplying by a fixed reflection gives determinant \(1\).
+The vector itself does not change when the basis changes:
+\[
+ \mathbf x=x_j\mathbf e_j=x'_iR_{ij}\mathbf e_j,
+ \qquad x_j=R_{ij}x'_i,\qquad x'_i=R_{ij}x_j.
+\]
+
+\begin{defi}[Tensor]
+A rank-\(p\) tensor has components \(T_{i_1\ldots i_p}\) that transform
+under an orthonormal change of basis by
+\[
+ T'_{i_1\ldots i_p}
+   =R_{i_1j_1}\cdots R_{i_pj_p}T_{j_1\ldots j_p}.
+\]
+A rank-zero tensor is a scalar; a rank-one tensor is a vector.
+For rank two this reads \(T'=RTR^\top\).
+\end{defi}
+
+\begin{eg}
+The Kronecker delta is unchanged by every orthogonal change of basis:
+\(\delta'_{ij}=R_{ik}R_{jl}\delta_{kl}=R_{ik}R_{jk}=\delta_{ij}\).
+\end{eg}
+
+\subsection{Multilinear maps and tensor operations}\label{vc:tensor-operations}
+Equivalently, a rank-\(p\) tensor is a multilinear map from
+\((\mathbb R^n)^p\) to \(\mathbb R\), with
+\[
+ T(\mathbf a,\ldots,\mathbf c)
+   =T_{i_1\ldots i_p}a_{i_1}\cdots c_{i_p}.
+\]
+Each tensor transformation factor \(R_{i_sj_s}\) pairs with a component
+factor \(R_{i_sk_s}\); summing over \(i_s\) gives \(\delta_{j_sk_s}\),
+so the value is independent of basis. Conversely,
+\(T_{i_1\ldots i_p}=T(\mathbf e_{i_1},\ldots,\mathbf e_{i_p})\)
+transforms by multilinearity. Leaving the first index uncontracted
+instead defines a vector-valued map of \(p-1\) vectors,
+\(a_i=T_{ij_1\ldots j_{p-1}}b_{j_1}\cdots c_{j_{p-1}}\).
+In particular \(u_i=T_{ij}v_j\) becomes \(u'_i=T'_{ij}v'_j\)
+because \(T'=RTR^\top\) and \(\mathbf v'=R\mathbf v\) in components.
+
+Tensors of the same rank can be added and multiplied by scalars.
+For ranks \(p,q\) the tensor product has rank \(p+q\):
+\[
+ (S\otimes T)_{i_1\ldots i_pj_1\ldots j_q}
+   =S_{i_1\ldots i_p}T_{j_1\ldots j_q}.
+\]
+For example, \((\mathbf a\otimes\mathbf b)_{ij}=a_i b_j\).
+Contracting two slots reduces rank by two: for the first two slots,
+\[
+ \delta_{ij}T_{ijk_1\ldots k_{p-2}}=T_{iik_1\ldots k_{p-2}}.
+\]
+Orthogonality cancels the two contracted transformation factors, so
+the remaining slots obey the tensor law. Examples are
+\(\operatorname{tr}T=T_{ii}\), the product and contraction
+\(\delta_{ij}a_ib_j=\mathbf a\cdot\mathbf b\), and matrix
+multiplication \((ST)_{ij}=S_{ik}T_{kj}\).
+
+\begin{prop}[Quotient rule]
+An array \(T_{i_1\ldots i_pj_1\ldots j_q}\) is a rank-\((p+q)\) tensor
+if and only if its contraction against every rank-\(q\) tensor
+\(u_{j_1\ldots j_q}\) gives a rank-\(p\) tensor.
+\end{prop}
+\begin{proof}
+The forward implication is contraction. Conversely test against
+\(u_{j_1\ldots j_q}=c_{j_1}\cdots d_{j_q}\) and contract the resulting
+rank-\(p\) tensor with \(p\) arbitrary vectors. The full contraction
+is a basis-independent scalar and is separately linear in each of
+the \(p+q\) vectors. It thus defines a multilinear map; evaluation
+on basis vectors recovers exactly the array \(T\).
+\end{proof}
+
+\subsection{Symmetry and decomposition in three dimensions}\label{vc:tensor-symmetry}
+A tensor is symmetric or antisymmetric in a pair of slots if swapping
+them multiplies its components by \(+1\) or \(-1\), respectively.
+The transformation factors for those two slots swap with their
+dummy indices, so the condition is independent of basis. A tensor
+symmetric or antisymmetric in every pair is called totally symmetric
+or totally antisymmetric. A totally antisymmetric tensor vanishes
+whenever any two indices agree; its independent components are
+indexed by strictly increasing \(p\)-tuples. There are
+\(\binom np\) of them, and the tensor vanishes for \(p>n\).
+
+In \(\mathbb R^3\) write
+\[
+ S_{ij}=\tfrac12(T_{ij}+T_{ji}),\qquad
+ A_{ij}=\tfrac12(T_{ij}-T_{ji}),\qquad
+ Q=S_{ii},\qquad P_{ij}=S_{ij}-\tfrac13Q\delta_{ij}.
+\]
+Here \(S\) is symmetric, \(A\) antisymmetric, and \(P\) traceless.
+In a positively oriented orthonormal basis the antisymmetric part
+can also be recorded by three components \(B_k\):
+\[
+ B_k=\tfrac12\epsilon_{klm}A_{lm},
+ \qquad A_{ij}=\epsilon_{ijk}B_k,\qquad
+ T_{ij}=P_{ij}+\epsilon_{ijk}B_k+\tfrac13Q\delta_{ij}.
+\]
+The reverse formula follows from
+\(\epsilon_{ijk}\epsilon_{klm}=\delta_{il}\delta_{jm}-\delta_{im}\delta_{jl}\)
+and \(A_{ij}=-A_{ji}\). Here \(B\) transforms as a vector under
+proper rotations, and as an axial vector under a general orthogonal
+change: \(B'_i=(\det R)R_{ij}B_j\).
+% Naylor p.80: the symmetric part needs T_ji and the final trace term
+% needs a plus sign. The axial-vector qualification follows from p.81.
+
+\subsection{Isotropic tensors and integrals}\label{vc:isotropic-tensors}
+A tensor is \emph{isotropic} if its components are unchanged by
+every rotation. Scalars are isotropic, and \(\delta_{ij}\) is
+invariant even under all of \(O(n)\).
+In three dimensions, the alternating symbol obeys
+\[
+ R_{il}R_{jm}R_{kn}\epsilon_{lmn}=(\det R)\epsilon_{ijk}.
+\]
+The left-hand side is the determinant with rows \(i,j,k\) of \(R\),
+in that order. Thus \(\epsilon_{ijk}\) is invariant for \(SO(3)\),
+not for reflections.
+
+\begin{prop}
+In \(\mathbb R^3\), the only isotropic rank-one tensor is zero.
+The isotropic tensors of ranks two and three are
+\(\alpha\delta_{ij}\) and \(\beta\epsilon_{ijk}\), respectively.
+\end{prop}
+\begin{proof}
+Half-turns about coordinate axes negate the vector components
+perpendicular to the axes, so invariance forces them all to vanish.
+For rank two, a half-turn about one of two distinct indices
+negates the corresponding off-diagonal component. Quarter-turns
+interchanging coordinate directions give equality of the diagonal
+components. For rank three, let \(m_1,m_2,m_3\) count the occurrences
+of the three indices in a component. Invariance under the three
+coordinate half-turns requires \(m_1,m_2,m_3\) to have the same parity
+if the component is nonzero. Their sum is three, so each is one.
+A quarter-turn exchanging two indices contributes one minus sign
+on such a component. Hence exchanging either pair reverses its
+sign and every component is determined by \(T_{123}\).
+\end{proof}
+
+More generally the isotropic tensors in \(\mathbb R^3\) are generated
+by \(\delta\) and \(\epsilon\); in particular the rank-four form is
+\[
+ T_{ijkl}=\alpha\delta_{ij}\delta_{kl}
+          +\beta\delta_{ik}\delta_{jl}
+          +\gamma\delta_{il}\delta_{jk}.
+\]
+For an integrable radial weight \(f(r)\) on a spherically symmetric
+region \(V\), the tensor
+\[
+ T_{ij\ldots k}=\int_V f(r)x_ix_j\cdots x_k\,dV
+\]
+is invariant: under rotation the component factors turn the
+integrand into \(f(r)x'_ix'_j\cdots x'_k\), and changing variables to
+\(\mathbf x'\) leaves \(V\), \(r\), and the volume element unchanged.
+For a ball with radial density \(\rho(r)\), the rank-two case is
+\[
+ T_{ij}=\int_V\rho(r)x_ix_j\,dV=\alpha\delta_{ij},
+ \qquad 3\alpha=T_{ii}=\int_V\rho(r)r^2\,dV.
+\]
+This finds the component coefficient without integrating three
+different coordinate expressions.
+
+\subsection{Tensor fields}\label{vc:tensor-fields}
+A tensor field assigns a tensor to each point. A scalar field
+\(\phi\) gives the vector field \(\nabla\phi=(\partial_i\phi)\mathbf e_i\).
+More generally, for a sufficiently differentiable rank-\(p\) field,
+its array of \(q\) derivatives
+\[
+ X_{i_1\ldots i_qj_1\ldots j_p}
+   =\partial_{i_1}\cdots\partial_{i_q}T_{j_1\ldots j_p}
+\]
+has rank \(p+q\) under the constant orthogonal changes under
+consideration. Indeed \(x_j=R_{ij}x'_i\) gives
+\(\partial/\partial x'_i=R_{ij}\partial/\partial x_j\) by the chain rule.
+Each derivative contributes one factor of \(R\); constancy of \(R\)
+allows these to pass through the derivatives of the transformed field.
+
+\subsection{Conductivity and inertia}\label{vc:tensor-physical}
+An electric field \(\mathbf E\) produces current density
+\(J_i=\sigma_{ij}E_j\), with conductivity tensor \(\sigma_{ij}\).
+In an isotropic three-dimensional material, \(\sigma_{ij}=\sigma\delta_{ij}\).
+For a planar material invariant under proper planar rotations,
+\[
+ (\sigma_{ij})=\sigma_{xx}I+\sigma_{xy}
+ \begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Indeed commuting with a quarter-turn forces this form, and it then
+commutes with every planar rotation. The antisymmetric coefficient
+\(\sigma_{xy}\) is the Hall conductivity; invariance under a reflection
+as well would force it to vanish.
+
+For particles of masses \(m_a\) at positions \(\mathbf x_a\) relative
+to the rotation origin, rigid rotation gives
+\(\dot{\mathbf x}_a=\boldsymbol\omega\times\mathbf x_a\).
+The vector triple-product identity gives
+\[
+ \begin{aligned}
+ \mathbf L
+ &=\sum_a m_a\mathbf x_a\times(\boldsymbol\omega\times\mathbf x_a)\\
+ &=\sum_a m_a\bigl(|\mathbf x_a|^2\boldsymbol\omega
+              -(\mathbf x_a\cdot\boldsymbol\omega)\mathbf x_a\bigr).
+ \end{aligned}
+\]
+Consequently \(L_i=I_{ij}\omega_j\), where the discrete and continuous
+forms of the inertia tensor are
+\[
+ I_{ij}=\sum_a m_a\bigl(|\mathbf x_a|^2\delta_{ij}-(x_a)_i(x_a)_j\bigr),
+ \qquad
+ I_{ij}=\int_V\rho(\mathbf x)(|\mathbf x|^2\delta_{ij}-x_ix_j)\,dV.
+\]
+
+\begin{eg}[Sphere]
+For a ball of radius \(R\) with radial density, the invariant
+integral above gives
+\[
+ I_{ij}=\tfrac23\delta_{ij}\int_V\rho(r)r^2\,dV
+       =\tfrac{8\pi}{3}\delta_{ij}\int_0^R\rho(r)r^4\,dr.
+\]
+\end{eg}
+
+\begin{eg}[Cylinder]
+Let a uniform cylinder of density \(\rho\) have radius \(a\),
+axis \(z\), and \(-L\le z\le L\); its mass is \(M=2\pi a^2L\rho\).
+In cylindrical coordinates \(x=r\cos\varphi,\ y=r\sin\varphi\),
+\(dV=r\,dr\,d\varphi\,dz\). Thus
+\[
+ I_{33}=\rho(2\pi)(2L)\int_0^a r^3\,dr
+       =\rho\pi La^4=\tfrac12Ma^2.
+\]
+The two terms in \(I_{11}=\rho\int_V(y^2+z^2)\,dV\) give, respectively,
+\[
+ \rho(2L)\pi\frac{a^4}{4}
+ \quad\text{and}\quad
+ \rho\pi a^2\frac{2L^3}{3},
+ \qquad
+ I_{11}=I_{22}=M\left(\frac{a^2}{4}+\frac{L^2}{3}\right).
+\]
+For example, \(I_{13}=-\rho\int_V xz\,dV=0\) since the angular
+factor integrates \(\cos\varphi\) over a full period; the other
+off-diagonal entries vanish by the same coordinate symmetries.
+Hence the three displayed moments are the diagonal entries.
+\end{eg}
+% Naylor p.86: the transverse moment integral is I_11, not a second I_33;
+% its sine coordinate is y, not x.
+
+For a general rigid body, \(I_{ij}=I_{ji}\). The spectral theorem gives
+an orthonormal eigenbasis; changing the sign of one eigenvector if
+necessary makes the basis positively oriented. Thus
+\(I'=RIR^\top=\operatorname{diag}(I_1,I_2,I_3)\) with \(R\in SO(3)\).
+These eigenvector directions are principal axes of inertia.
+Along any such direction \(\mathbf L=I\boldsymbol\omega\) is parallel
+to \(\boldsymbol\omega\). If an eigenvalue is repeated, every
+direction in its eigenspace also has this property. Otherwise,
+when \(\boldsymbol\omega\) has components in eigenspaces with unequal
+moments, the two vectors are not parallel, the phenomenon underlying
+the wobble referred to in the source.

@@ -19,6 +19,7 @@ not a record of completed study.
 - [Differential equations](differential-equations/main.tex) — Cambridge Part IA
 - [Groups](groups/main.tex) — Cambridge Part IA, following Daniel Naylor
 - [Vectors and matrices](vectors-and-matrices/main.tex) — Cambridge Part IA, following Daniel Naylor
+- [Vector calculus](vector-calculus/main.tex) — Cambridge Part IA, following Daniel Naylor
 - [Part IA Problem Solving Notes](part-ia-problem-solving/main.tex) — example-sheet revisit plan, formula sheet, and general techniques
 - [Putnam and Beyond](putnam/main.tex) — paused
 - [AI and machine learning](ai/main.tex)
