@@ -1,0 +1,775 @@
+% !TeX root = ../main.tex
+% Primary: Daniel Naylor, Vectors and Matrices, Ch. 5 (printed pp. 60--79).
+% Secondary check: Zixuan Zhang, Vectors and Matrices (Michaelmas 2025).
+\section{Determinants and Inverses}
+\label{sec:vm-determinants-and-inverses}
+
+A square matrix describes how a linear map acts on a basis.
+We first build a scalar that detects whether the images still form
+a basis. The same construction will give a formula for the inverse
+and explain what can go wrong when solving a system of equations.
+
+\subsection{Determinants in two and three dimensions}
+
+Let $T:\mathbb R^n\to\mathbb R^n$ have matrix $M$ in the
+standard basis. By \hyperref[cor:vm-rank-injectivity-surjectivity]{rank--nullity},
+\[
+  \ker T=\{\mathbf 0\}
+  \quad\Longleftrightarrow\quad
+  \operatorname{Im}T=\mathbb R^n.
+\]
+Under either condition, $\mathbf e'_i=T(\mathbf e_i)$ form a basis,
+and $T^{-1}$ is determined by $T^{-1}(\mathbf e'_i)=\mathbf e_i$.
+We seek a scalar $\det M$ that detects when this basis exists and
+a matrix $\widetilde M$ satisfying $M\widetilde M=(\det M)I$.
+If $\det M\ne0$, this gives $M^{-1}=(\det M)^{-1}\widetilde M$.
+
+Write $\mathbf C_j(M)=M\mathbf e_j$ for column $j$. In two
+dimensions the signed area of the parallelogram formed by the columns is
+\[
+  \det M=[\mathbf C_1(M),\mathbf C_2(M)]
+  =\varepsilon_{ij}M_{i1}M_{j2}
+  =M_{11}M_{22}-M_{12}M_{21}.
+\]
+It is the signed area scale factor of $M$: its absolute value scales
+ordinary area, and a negative sign reverses orientation. It is nonzero
+precisely when the columns are independent. Direct multiplication
+gives $M\widetilde M=(\det M)I$ for
+\[
+  \widetilde M=
+  \begin{pmatrix}M_{22}&-M_{12}\\-M_{21}&M_{11}\end{pmatrix}.
+\]
+
+In three dimensions the analogous scalar is the signed volume
+of the parallelepiped formed by the columns:
+\[
+  \det M=[\mathbf C_1,\mathbf C_2,\mathbf C_3]
+  =\mathbf C_1\cdot(\mathbf C_2\times\mathbf C_3)
+  =\varepsilon_{ijk}M_{i1}M_{j2}M_{k3}.
+\]
+This is the signed volume scale factor, and it is nonzero
+precisely when the columns are independent. Take the rows of
+$\widetilde M$ to be the transposes of
+$\mathbf C_2\times\mathbf C_3$, $\mathbf C_3\times\mathbf C_1$,
+and $\mathbf C_1\times\mathbf C_2$, respectively. The first row
+dotted with the first column gives $\det M$, and dotted with either
+other column gives zero. Cyclic permutation gives the remaining rows
+of the product, so $\widetilde M M=(\det M)I$. If $\det M\ne0$,
+$M$ is invertible by column independence, and the same inverse formula follows.
+
+\begin{eg}
+For
+\[
+  M=\begin{pmatrix}1&3&0\\0&-1&2\\4&1&-1\end{pmatrix},
+\]
+the cyclic cross products are $(-1,3,6)^\top$, $(8,-1,-2)^\top$,
+and $(4,11,-1)^\top$. Hence
+\[
+  \widetilde M=\begin{pmatrix}-1&3&6\\8&-1&-2\\4&11&-1\end{pmatrix},
+  \qquad \det M=-1+4\cdot6=23,\qquad M^{-1}=\tfrac1{23}\widetilde M.
+\]
+\end{eg}
+
+\subsection{The alternating symbol and alternating forms}
+
+Let $S_n$ be the group of permutations of $\{1,\ldots,n\}$, of
+order $n!$. By the parity result from Groups, the signature
+$\varepsilon(\sigma)=(-1)^k$, where $k$ counts transpositions
+in a decomposition of $\sigma$, is well-defined and multiplicative.
+
+\begin{defi}[Alternating symbol]
+For $i_1,\ldots,i_n\in\{1,\ldots,n\}$, set
+$\varepsilon_{i_1\cdots i_n}=\varepsilon(\rho)$ if $i_j=\rho(j)$
+for a permutation $\rho$, and set it to zero if the indices repeat.
+\end{defi}
+
+For $\sigma\in S_n$,
+\[
+  \varepsilon_{\sigma(i_1)\cdots\sigma(i_n)}
+    =\varepsilon(\sigma)\varepsilon_{i_1\cdots i_n}.
+\]
+Repeated indices give zero on both sides. Otherwise the new tuple
+corresponds to $\sigma\rho$, and multiplicativity gives the identity.
+Exchanging two slots likewise changes the sign: in the nonzero case,
+this composes $\rho$ on the right with the corresponding transposition.
+
+\begin{defi}[Normalized alternating form]
+Let $\mathbb F=\mathbb R$ or $\mathbb C$. For
+$\mathbf v_1,\ldots,\mathbf v_n\in\mathbb F^n$, define
+\[
+  \begin{aligned}
+    [\mathbf v_1,\ldots,\mathbf v_n]
+      &=\varepsilon_{i_1\cdots i_n}
+        (\mathbf v_1)_{i_1}\cdots(\mathbf v_n)_{i_n}\\
+      &=\sum_{\rho\in S_n}\varepsilon(\rho)
+        (\mathbf v_1)_{\rho(1)}\cdots(\mathbf v_n)_{\rho(n)}.
+  \end{aligned}
+\]
+\end{defi}
+
+The form is linear in each slot and $[\mathbf e_1,\ldots,\mathbf e_n]=1$.
+It is also alternating:
+\[
+  [\mathbf v_{\sigma(1)},\ldots,\mathbf v_{\sigma(n)}]
+    =\varepsilon(\sigma)[\mathbf v_1,\ldots,\mathbf v_n].
+\]
+In the sum on the left, the index attached to $\mathbf v_j$ is
+$\rho(\sigma^{-1}(j))$. Reindex by $\rho'=\rho\sigma^{-1}$
+and use $\varepsilon(\rho)=\varepsilon(\rho')\varepsilon(\sigma)$.
+
+These properties determine the form uniquely. Expand each vector in
+the standard basis by multilinearity. Interchanging two equal arguments
+both preserves the value and negates it, so terms with repeated basis
+vectors vanish. Each remaining basis tuple is a permutation of
+$(\mathbf e_1,\ldots,\mathbf e_n)$, so its value is the corresponding
+signature. If one argument is a linear combination of the others,
+multilinearity similarly reduces the form to terms with repeated
+arguments, and it is zero.
+
+\begin{eg}
+In $\mathbb C^4$, let
+\[
+  \mathbf v_1=i\mathbf e_1+2\mathbf e_4,\quad
+  \mathbf v_2=5i\mathbf e_3,\quad
+  \mathbf v_3=3\mathbf e_1+2i\mathbf e_2,\quad
+  \mathbf v_4=-i\mathbf e_3+\mathbf e_4.
+\]
+Extract $5i$ from the second slot. The $\mathbf e_3$ term in the
+fourth slot then vanishes. With only $\mathbf e_4$ in that slot,
+the $\mathbf e_4$ term in the first slot vanishes. The remaining
+$\mathbf e_1$ in the first slot kills the $\mathbf e_1$ term in
+the third. Thus
+\[
+  [\mathbf v_1,\mathbf v_2,\mathbf v_3,\mathbf v_4]
+    =(5i)(i)(2i)[\mathbf e_1,\mathbf e_3,\mathbf e_2,\mathbf e_4]=10i.
+\]
+\end{eg}
+
+\begin{prop}[Independence criterion]
+For $\mathbf v_1,\ldots,\mathbf v_n\in\mathbb F^n$,
+\[
+  [\mathbf v_1,\ldots,\mathbf v_n]\ne0
+  \quad\Longleftrightarrow\quad
+  \mathbf v_1,\ldots,\mathbf v_n\text{ are linearly independent}.
+\]
+\end{prop}
+\begin{proof}
+A dependence relation with some nonzero coefficient expresses one
+vector as a linear combination of the others, so the form vanishes.
+Conversely, if the vectors are independent, they form a basis.
+Write $\mathbf e_i=A_{ai}\mathbf v_a$ and expand:
+\[
+  1=[\mathbf e_1,\ldots,\mathbf e_n]
+    =A_{a_1 1}\cdots A_{a_n n}
+       \varepsilon_{a_1\cdots a_n}[\mathbf v_1,\ldots,\mathbf v_n].
+\]
+Antisymmetry evaluates the basis permutations, and repeated indices
+give zero. The right-hand side cannot equal $1$ if the form vanishes.
+\end{proof}
+Thus, in particular, the four complex vectors above are independent.
+
+\subsection{Determinants in \texorpdfstring{$\mathbb R^n$ and $\mathbb C^n$}{real and complex coordinate spaces}}
+
+\subsubsection{Definition and the transpose property}
+
+Let $\mathbb F=\mathbb R$ or $\mathbb C$, and let $M$ be an
+$n\times n$ matrix over $\mathbb F$. Its columns
+$\mathbf C_a=M\mathbf e_a$ record what the corresponding linear map
+does to the standard basis. Applying the alternating form to those
+columns gives a scalar.
+
+\begin{defi}[Determinant]
+The \emph{determinant} of $M$, also denoted $|M|$, is
+\[
+  \boxed{\det M=[\mathbf C_1,\ldots,\mathbf C_n]
+   =\varepsilon_{i_1\ldots i_n}M_{i_1 1}\cdots M_{i_n n}
+   =\sum_{\sigma\in S_n}\varepsilon(\sigma)
+        \prod_{a=1}^n M_{\sigma(a),a}.}
+\]
+\end{defi}
+
+\begin{prop}[Transpose property]
+For any square $M$, $\det M^\top=\det M$. In particular, writing
+$\mathbf R_1,\ldots,\mathbf R_n$ for its rows, we have
+\[
+  \det M=[\mathbf R_1,\ldots,\mathbf R_n]
+   =\sum_{\rho\in S_n}\varepsilon(\rho)
+        \prod_{i=1}^n M_{i,\rho(i)}.
+\]
+\end{prop}
+\begin{proof}
+In a term of the column formula take $\rho=\sigma^{-1}$ and put
+$i=\sigma(a)$. Then
+\[
+  \prod_{a=1}^n M_{\sigma(a),a}=\prod_{i=1}^n M_{i,\rho(i)},
+  \qquad \varepsilon(\sigma)=\varepsilon(\rho).
+\]
+Inversion permutes the terms of the sum. The resulting row formula
+is the column formula for $M^\top$.
+\end{proof}
+
+\begin{eg}
+For a $3\times3$ matrix, group the terms in
+$\varepsilon_{ijk}M_{i1}M_{j2}M_{k3}$ by the first index $i$. The
+other two indices occur in the two possible orders with opposite signs:
+\[
+\begin{aligned}
+ \det M={}&M_{11}\begin{vmatrix}M_{22}&M_{23}\\M_{32}&M_{33}\end{vmatrix}
+         -M_{21}\begin{vmatrix}M_{12}&M_{13}\\M_{32}&M_{33}\end{vmatrix}\\
+         &\quad+M_{31}\begin{vmatrix}M_{12}&M_{13}\\M_{22}&M_{23}\end{vmatrix}.
+\end{aligned}
+\]
+This is expansion down the first column. The same formula works over
+$\mathbb C$; there is no conjugation.
+\end{eg}
+
+The determinant is multilinear and alternating in the columns by
+definition, and likewise in the rows by the transpose property.
+In particular, $\det I=1$.
+
+\begin{thm}[Invertibility criterion]
+For an $n\times n$ matrix $M$ over $\mathbb F$, the following
+are equivalent:
+\begin{enumerate}
+ \item $\det M\ne0$;
+ \item the columns of $M$ are linearly independent;
+ \item the rows of $M$ are linearly independent;
+ \item $\operatorname{rank}M=n$;
+ \item $\ker M=\{\mathbf 0\}$;
+ \item $M^{-1}$ exists.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+The alternating form is nonzero exactly when its $n$ arguments
+are independent. This gives the column criterion and, using the
+transpose property, the row criterion. The columns span the image,
+so column independence is equivalent to rank $n$. Rank--nullity
+then gives the kernel criterion. Since the domain and codomain both
+have dimension $n$, a trivial kernel makes the map bijective, so
+it has an inverse; conversely an invertible map has trivial kernel.
+\end{proof}
+
+\subsubsection{Expansion along a row or column}
+\label{sec:vm-expansion-by-minors}
+
+\begin{defi}[Minor]
+The minor $M^{ia}$ is the determinant of the matrix obtained
+from $M$ by deleting row $i$ and column $a$. The determinant
+of the empty matrix is $1$, so the convention includes $n=1$.
+\end{defi}
+
+\begin{prop}[Expansion by minors]
+Fixing column $a$ in the first sum and row $i$ in the second,
+\[
+  \boxed{\det M
+   =\sum_i (-1)^{i+a}M_{ia}M^{ia}
+   =\sum_a (-1)^{i+a}M_{ia}M^{ia}.}
+\]
+\end{prop}
+
+The cofactor calculation below proves both expansions. In practice
+a row or column with many zero entries gives the fewest minors to
+evaluate.
+
+\begin{eg}
+Return to the alternating-form example over $\mathbb C^4$:
+\[
+ M=\begin{pmatrix}
+ i&0&3&0\\
+ 0&0&2i&0\\
+ 0&5i&0&-i\\
+ 2&0&0&1
+ \end{pmatrix}.
+\]
+Expanding along row $3$ leaves
+\[
+  \det M=-(5i)M^{32}-(-i)M^{34}.
+\]
+The minor $M^{32}$ is $-2$: its middle row has the single
+entry $2i$ in the middle column, and the remaining minor is
+$\left|\begin{smallmatrix}i&0\\2&1\end{smallmatrix}\right|=i$.
+The minor $M^{34}$ vanishes because its second column is zero.
+Thus $\det M=10i$, as before. Expansion down column $2$
+would retain only the term $-(5i)M^{32}$.
+\end{eg}
+
+\begin{lemma}[An identity block]
+If $A$ is $r\times r$, then
+\[
+  \det\begin{pmatrix}A&0\\0&I_{n-r}\end{pmatrix}=\det A.
+\]
+\end{lemma}
+\begin{proof}
+Expand along the last column. Its only nonzero entry is the
+diagonal $1$, which comes with positive sign and leaves
+one fewer identity row and column. Repeat to remove the identity
+block. By expanding at the other end the same reasoning gives
+$\det\operatorname{diag}(I,A)=\det A$.
+\end{proof}
+
+\subsubsection{Simplifying determinants by elementary operations}
+
+\begin{prop}[Row and column operations]
+The following rules apply to either rows or columns.
+\begin{enumerate}
+ \item Scaling one row or column by $\lambda$ multiplies the
+ determinant by $\lambda$. In particular
+ $\det(\lambda M)=\lambda^n\det M$.
+ \item Adding a scalar multiple of a different row or column does
+ not change the determinant.
+ \item Exchanging two rows or columns negates the determinant.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Scaling uses linearity in one slot and exchanging uses alternation.
+For the addition rule, multilinearity produces the original
+determinant and a second term with two equal slots. The second term
+vanishes.
+\end{proof}
+
+\begin{eg}
+Let $a\in\mathbb C$ and
+$A=\left(\begin{smallmatrix}1&1&a\\a&1&1\\1&a&1\end{smallmatrix}\right)$.
+Subtract column $3$ from column $1$, and take a factor $1-a$
+from the resulting first column. Repeating with column $2$ gives
+\[
+\begin{aligned}
+ \det A
+ &=(1-a)\begin{vmatrix}1&1&a\\-1&1&1\\0&a&1\end{vmatrix}\\
+ &=(1-a)^2\begin{vmatrix}1&1&a\\-1&0&1\\0&-1&1\end{vmatrix}.
+\end{aligned}
+\]
+Add rows $2$ and $3$ to row $1$. The first row becomes
+$(0,0,a+2)$, so
+\[
+  \det A=(1-a)^2(a+2)\begin{vmatrix}-1&0\\0&-1\end{vmatrix}
+       =\boxed{(1-a)^2(a+2)}.
+\]
+Here the factors were taken out by multilinearity, not by
+dividing by $1-a$; the computation also applies at $a=1$.
+\end{eg}
+
+\subsubsection{Multiplicativity}
+
+Applying $M$ to the arguments of the alternating form still gives
+an alternating multilinear form. Its value on the ordered standard
+basis is $\det M$, so that is the factor by which it differs
+from the original form.
+
+\begin{lemma}[Action on the alternating symbol]
+For an $n\times n$ matrix $M$,
+\[
+ \varepsilon_{i_1\ldots i_n} M_{i_1a_1}\cdots M_{i_na_n}
+   =(\det M)\varepsilon_{a_1\ldots a_n}.
+\]
+\end{lemma}
+\begin{proof}
+The left-hand side is
+$[M\mathbf e_{a_1},\ldots,M\mathbf e_{a_n}]$. If an $a_j$
+repeats, both sides vanish. Otherwise $(a_1,\ldots,a_n)$
+is a permutation of $(1,\ldots,n)$; reordering the slots gives
+the claimed sign times $[M\mathbf e_1,\ldots,M\mathbf e_n]=\det M$.
+\end{proof}
+
+By multilinearity, expand each $\mathbf v_a$ in standard-basis
+coordinates. The lemma then gives
+\[
+ [M\mathbf v_1,\ldots,M\mathbf v_n]
+   =(\det M)[\mathbf v_1,\ldots,\mathbf v_n].
+\]
+In $\mathbb R^2$ and $\mathbb R^3$ this is the signed area or signed
+volume formula; the ordinary magnitude scales by $|\det M|$.
+
+\begin{thm}[Product of determinants]
+If $M,N$ are $n\times n$ matrices over $\mathbb F$, then
+\[
+  \boxed{\det(MN)=(\det M)(\det N).}
+\]
+\end{thm}
+\begin{proof}
+The $a$th column of $MN$ is $M$ applied to the $a$th column
+of $N$. Substituting $(MN)_{ia}=M_{ik}N_{ka}$ in the alternating
+symbol formula, and contracting the $M$-entries first, gives
+\[
+\begin{aligned}
+ \det(MN)
+ &=\bigl(\varepsilon_{i_1\ldots i_n}
+      M_{i_1k_1}\cdots M_{i_nk_n}\bigr)
+      N_{k_1 1}\cdots N_{k_n n}\\
+ &=(\det M)\varepsilon_{k_1\ldots k_n}N_{k_1 1}\cdots N_{k_n n}
+  =(\det M)(\det N).
+\end{aligned}
+\]
+\end{proof}
+
+\begin{eg}
+For square blocks $A,B$, not necessarily of the same size,
+\[
+ \begin{pmatrix}A&0\\0&B\end{pmatrix}
+ =\begin{pmatrix}A&0\\0&I\end{pmatrix}
+  \begin{pmatrix}I&0\\0&B\end{pmatrix}.
+\]
+Multiplicativity and the identity-block calculation therefore
+give $\det\operatorname{diag}(A,B)=(\det A)(\det B)$.
+\end{eg}
+
+\begin{eg}
+For an invertible matrix $M$, multiplicativity in $M^{-1}M=I$
+gives $\det(M^{-1})=(\det M)^{-1}$. For a real orthogonal
+matrix $R$ and a complex unitary matrix $U$, respectively,
+\[
+  R^\top R=I,\qquad U^\dagger U=I.
+\]
+Taking the determinant of the first identity gives
+$(\det R)^2=1$, so $\det R=\pm1$. The second gives
+\[
+  1=\det(U^\dagger)\det U
+    =\overline{\det U}\,\det U,
+  \qquad |\det U|=1.
+\]
+For the middle equality use the transpose property and conjugate the
+determinant's permutation formula, whose signs are real.
+\end{eg}
+
+\subsection{Minors, cofactors and inverses}
+
+\subsubsection{Cofactors and determinant expansions}
+
+For an $n\times n$ matrix $M$, let $M^{ia}$ be the determinant
+obtained by deleting row $i$ and column $a$. The \emph{cofactor}
+of $M_{ia}$ is
+\[
+  \Delta_{ia}=(-1)^{i+a}M^{ia}.
+\]
+Equivalently, $\Delta_{ia}$
+is the determinant of $M$ with column $a$ replaced by $\mathbf e_i$:
+expansion in the column permutation formula leaves only terms using
+position $(i,a)$. Moving that row and column to the first position
+contributes the sign $(-1)^{(i-1)+(a-1)}$.
+
+\begin{prop}[Cofactor expansion]
+The \hyperref[sec:vm-expansion-by-minors]{two minor expansions}
+take the following form for a fixed column $a$ and a fixed row $i$:
+\[
+  \det M=\sum_{j=1}^n M_{ja}\Delta_{ja},
+  \qquad
+  \det M=\sum_{b=1}^n M_{ib}\Delta_{ib}.
+\]
+\end{prop}
+\begin{proof}
+Write $\mathbf C_a=\sum_j M_{ja}\mathbf e_j$ and expand by multilinearity in column
+$a$. The coefficient of $M_{ja}$ is the determinant with $\mathbf e_j$ in
+that column, namely $\Delta_{ja}$. Apply the column result to
+$M^\top$ for the row result: corresponding deleted submatrices
+are transposes, so their determinants and cofactor signs agree.
+\end{proof}
+
+\subsubsection{The adjugate and the inverse}
+
+The \emph{adjugate} is the transpose of the cofactor matrix:
+\[
+  \widetilde M=\operatorname{adj}(M)=\Delta^\top,
+  \qquad (\widetilde M)_{ai}=\Delta_{ia}.
+\]
+
+\begin{prop}[Adjugate identities and the inverse]
+For every square matrix $M$,
+\[
+  \widetilde M M=M\widetilde M=(\det M)I.
+\]
+In particular, $M$ is invertible if and only if $\det M\ne0$; in that
+case
+\[
+  \boxed{M^{-1}=\frac{\widetilde M}{\det M}.}
+\]
+\end{prop}
+\begin{proof}
+Replace column $a$ by column $b$. The cofactors in column $a$ are
+unchanged because their minors omit that column. Therefore the
+determinant of the new matrix is $\sum_i M_{ib}\Delta_{ia}$.
+If $a=b$ it is $\det M$; otherwise the new matrix has two equal
+columns and its determinant vanishes. The same argument with row
+$i$ replaced by row $j$ yields the second identity:
+\[
+  \begin{aligned}
+    (\widetilde M M)_{ab}
+      &=\sum_i\Delta_{ia}M_{ib}=(\det M)\delta_{ab},\\
+    (M\widetilde M)_{ji}
+      &=\sum_a M_{ja}\Delta_{ia}=(\det M)\delta_{ji}.
+  \end{aligned}
+\]
+When $\det M\ne0$, division gives a two-sided inverse. When
+$\det M=0$, an inverse would contradict
+$\det(MM^{-1})=\det M\,\det(M^{-1})=1$.
+\end{proof}
+
+\begin{remark}
+The adjugate identities hold even when $M$ is singular; only the
+division by $\det M$ requires a nonzero determinant. The transpose
+is what makes row $a$ of $\widetilde M$ supply the cofactors of
+column $a$ of $M$.
+\end{remark}
+
+\begin{eg}
+Let
+\[
+  A=\begin{pmatrix}1&1&a\\a&1&1\\1&a&1\end{pmatrix},
+  \qquad \det A=(a-1)^2(a+2).
+\]
+For example, deleting row $1$ and column $2$ gives
+$A^{12}=\det\begin{pmatrix}a&1\\1&1\end{pmatrix}=a-1$, so
+$\Delta_{12}=-(a-1)=1-a$. The full cofactor matrix is
+\[
+  \Delta=\begin{pmatrix}
+  1-a&1-a&a^2-1\\
+  a^2-1&1-a&1-a\\
+  1-a&a^2-1&1-a
+  \end{pmatrix}.
+\]
+Transpose and use $a^2-1=-(1-a)(1+a)$. For $a\ne1,-2$ this gives
+\[
+ A^{-1}=\frac{1}{(1-a)(a+2)}
+ \begin{pmatrix}
+  1&-(1+a)&1\\
+  1&1&-(1+a)\\
+  -(1+a)&1&1
+ \end{pmatrix}.
+\]
+At $a=1$ or $a=-2$, the original determinant is zero, so no inverse
+exists.
+\end{eg}
+
+\subsection{Systems of linear equations}
+
+\subsubsection{Existence, uniqueness and the homogeneous system}
+\label{sec:vm-linear-system-solution-set}
+
+Let $A$ be an $n\times n$ real matrix. The $i$th equation in
+$A\mathbf x=\mathbf b$ is $\sum_{j=1}^n A_{ij}x_j=b_i$.
+The determinant answers whether there is a unique solution
+\emph{for every} right-hand side. When the determinant vanishes,
+the image of $A$ decides whether a particular right-hand side
+is attainable, and its kernel describes the freedom that remains.
+
+\begin{prop}[Solution set of a linear system]
+The system $A\mathbf x=\mathbf b$ is consistent if and only if
+$\mathbf b\in\operatorname{Im}A$. If $\mathbf x_0$ is one solution,
+the complete solution set is
+\[
+  \boxed{\mathbf x_0+\ker A
+  =\{\mathbf x_0+\mathbf u:\mathbf u\in\ker A\}.}
+\]
+In particular, for a square matrix:
+\begin{enumerate}
+  \item If $\det A\ne0$, there is the unique solution
+        $\mathbf x=A^{-1}\mathbf b$ for every $\mathbf b$.
+  \item If $\det A=0$ and $\mathbf b\notin\operatorname{Im}A$,
+        there is no solution.
+  \item If $\det A=0$ and $\mathbf b\in\operatorname{Im}A$,
+        there are infinitely many solutions.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Existence is the definition of $\mathbf b\in\operatorname{Im}A$.
+Once $A\mathbf x_0=\mathbf b$, subtracting this equality gives
+\[
+  A\mathbf x=\mathbf b
+  \quad\Longleftrightarrow\quad
+  A(\mathbf x-\mathbf x_0)=\mathbf 0.
+\]
+Thus the differences between solutions are precisely the solutions
+of the homogeneous system $A\mathbf u=\mathbf 0$.
+If $\det A\ne0$, the image is all of $\mathbb R^n$ and the kernel
+is $\{\mathbf 0\}$. If $\det A=0$, rank--nullity gives
+$\operatorname{rank}A<n$ and
+$k=\dim\ker A=n-\operatorname{rank}A>0$. When a solution exists,
+a basis $\mathbf u_1,\ldots,\mathbf u_k$ of the kernel gives
+\[
+  \mathbf x=\mathbf x_0+\sum_{i=1}^k\lambda_i\mathbf u_i,
+  \qquad \lambda_1,\ldots,\lambda_k\in\mathbb R.
+\]
+At least one coefficient is free, so there are infinitely many
+solutions. The image and translated-kernel statements hold for
+rectangular matrices as well.
+\end{proof}
+
+\begin{eg}[A parameter in the matrix and in the right-hand side]
+Reuse the matrix of the preceding inverse calculation and set
+\[
+ A=\begin{pmatrix}1&1&a\\a&1&1\\1&a&1\end{pmatrix},
+ \qquad \mathbf b=\begin{pmatrix}1\\c\\1\end{pmatrix},
+ \qquad a,c\in\mathbb R.
+\]
+The determinant $(a-1)^2(a+2)$ singles out $a=1$ and $a=-2$.
+Only these values require a separate consistency test.
+\begin{itemize}
+  \item If $a\ne1,-2$, applying the inverse gives
+  \[
+   \mathbf x=\frac{1}{(1-a)(a+2)}
+   \begin{pmatrix}2-(1+a)c\\ c-a\\ c-a\end{pmatrix}.
+  \]
+  \item If $a=1$, all columns equal $(1,1,1)^\top$ and the
+  homogeneous equation is $u_1+u_2+u_3=0$. Thus
+  \[
+   \operatorname{Im}A=\operatorname{span}\{(1,1,1)^\top\},
+   \qquad
+   \ker A=\operatorname{span}\{(-1,1,0)^\top,(-1,0,1)^\top\}.
+  \]
+  Consistency requires $c=1$. Then $\mathbf x_0=(1,0,0)^\top$
+  works, and the general solution is
+  $\mathbf x=(1-\lambda-\mu,\lambda,\mu)^\top$.
+  \item If $a=-2$, the first two columns, $(1,-2,1)^\top$
+  and $(1,1,-2)^\top$, are independent and the three columns
+  add to zero. Each has coordinate sum zero, so their span is
+  the entire plane $b_1+b_2+b_3=0$. Moreover,
+  \[
+    \ker A=\operatorname{span}\{(1,1,1)^\top\}
+  \]
+  by rank--nullity and the column relation. Therefore the
+  consistency condition is $c=-2$. In that case
+  $\mathbf x_0=(1,0,0)^\top$ works again, and the solution set is
+  $\mathbf x=(1+\lambda,\lambda,\lambda)^\top$.
+\end{itemize}
+The parameters $\lambda,\mu$ are arbitrary real numbers; an
+inconsistent right-hand side has no solution.
+\end{eg}
+
+\subsubsection{Geometry in three dimensions}
+
+For a real $3\times3$ matrix with rows $\mathbf R_i$, the
+system $A\mathbf x=\mathbf b$ consists of
+\[
+ \mathbf R_i\cdot\mathbf x=b_i,\qquad i=1,2,3.
+\]
+Each nonzero row gives a plane with normal $\mathbf R_i$.
+A zero row gives no constraint when $b_i=0$ and makes the
+system inconsistent when $b_i\ne0$.
+
+In the homogeneous case the planes pass through the origin.
+Their common intersection is the orthogonal complement of the
+span of their normals, namely $\ker A$. If $r=\operatorname{rank}A$,
+rank--nullity gives its dimension as $3-r$, so the normals span
+an $r$-dimensional space. In the inhomogeneous case the right-hand
+sides shift the planes without changing their normals. By
+the \hyperref[sec:vm-linear-system-solution-set]{solution-set formula}, if the
+translated planes have a common point, their intersection is a
+translate of the homogeneous intersection.
+
+\begin{center}
+\begin{tabular}{c|l|l}
+Rank & $\mathbf b=\mathbf 0$ & General $\mathbf b$ \\ \hline
+$3$ & Origin & One point for every $\mathbf b$ \\
+$2$ & Line through the origin & A line or no intersection \\
+$1$ & Plane through the origin & A plane or no intersection \\
+$0$ & All of $\mathbb R^3$ &
+      All of $\mathbb R^3$ if $\mathbf b=\mathbf 0$; else none
+\end{tabular}
+\end{center}
+
+For rank two, two independent normals give a line of intersection
+for their two planes. A third normal is a linear combination of
+those two, so its plane contains the entire line if its constant is
+the same linear combination of their constants; otherwise it
+misses the line. For rank one, the nonzero normals are parallel,
+so the corresponding planes must coincide or have empty common
+intersection.
+
+\subsubsection{Gaussian elimination}
+
+Elimination solves $A\mathbf x=\mathbf b$ directly, without
+finding an inverse, and also applies when $A$ is $m\times n$.
+Each step must preserve the solution set: swapping equations or
+subtracting a multiple of one equation from another is reversible.
+Apply the operation to the right-hand side as well as to the
+coefficients.
+
+\begin{eg}[A consistency condition from elimination]
+Consider
+\[
+\begin{aligned}
+ 3x_1+2x_2+x_3&=b_1,\\
+ 6x_1+3x_2+3x_3&=b_2,\\
+ 6x_1+2x_2+4x_3&=b_3.
+\end{aligned}
+\]
+Subtract twice the first equation from both the second and the
+third. The latter equations become
+\[
+ -x_2+x_3=b_2-2b_1,\qquad
+ -2x_2+2x_3=b_3-2b_1.
+\]
+Subtracting twice the new second equation from the new third
+cancels both remaining unknowns and gives
+\[
+ 0=b_3-2b_2+2b_1.
+\]
+If this condition fails, the system is inconsistent. If it holds,
+$x_3$ is arbitrary and back-substitution in the second and first
+equations gives respectively
+\[
+ x_2=x_3-b_2+2b_1,\qquad
+ x_1=\frac{-3b_1+2b_2-3x_3}{3}.
+\]
+Thus there is one free variable, not three: the zero equation
+imposes a condition on $\mathbf b$, while the other two still
+determine $x_2$ and $x_1$ once $x_3$ is chosen.
+\end{eg}
+
+\begin{prop}[Echelon form and back-substitution]
+Let $A$ be an $m\times n$ real matrix. By swapping equations,
+subtracting multiples of equations, and, if needed, relabelling
+the unknowns by swapping columns, one obtains $M\mathbf x=\mathbf d$
+in the corresponding unknown order, where
+\[
+ M=\begin{pmatrix}\widehat M&B\\0&0\end{pmatrix}.
+\]
+The block $\widehat M$ is $r\times r$ upper triangular with
+$M_{ii}\ne0$ for $1\le i\le r$; $r=\operatorname{rank}A$.
+The system is consistent exactly when $d_{r+1}=\cdots=d_m=0$.
+In that case $x_{r+1},\ldots,x_n$ are arbitrary and the pivot
+unknowns $x_r,\ldots,x_1$ are determined successively. Undo any
+variable relabelling at the end.
+\end{prop}
+\begin{proof}
+In the active submatrix choose a nonzero entry as the next pivot.
+Move its row and, if necessary, its column to the front of that
+submatrix. Then subtract the appropriate multiple of the pivot
+row from every row below it, making those entries in the pivot
+column zero. Repeat on the submatrix below and to the right of the
+pivot. If the active submatrix has no nonzero entry, no further
+pivot is possible. The previous pivots and the zeros below them
+are unchanged by these operations. This gives the asserted
+block form. In particular, a zero candidate pivot does not by
+itself imply that elimination is finished.
+
+The row operations amount to left multiplication by invertible
+matrices; column swaps permute the columns. Neither changes
+rank. The last $m-r$ rows of $M$ are zero, so its image has
+dimension at most $r$. The first $r$ columns are independent
+because the triangular equation $\widehat M\mathbf v=\mathbf 0$ forces
+$v_r,\ldots,v_1$ to vanish in that order. Hence
+$\operatorname{rank}M=\operatorname{rank}A=r$.
+
+The bottom rows require $d_i=0$ for $i>r$. When this holds,
+use the top rows in decreasing order of $i$:
+\[
+ x_i=\frac{d_i-\sum_{j=i+1}^n M_{ij}x_j}{M_{ii}},
+ \qquad i=r,r-1,\ldots,1.
+\]
+At each step the other coordinates in that row have already
+been fixed, either freely or by the subsequent rows.
+\end{proof}
+
+For a square coefficient matrix, row additions leave the
+determinant unchanged and each row or column exchange negates
+it. With only these operations, $\det A=\pm\det M$. If
+$r=m=n$ then
+\[
+  \det M=M_{11}\cdots M_{rr}\ne0,
+\]
+by repeated expansion along the first column of each remaining
+upper-triangular submatrix. Thus both $M$ and $A$ are invertible.
+If $r<n$ then a square $M$
+has a zero row and both determinants vanish. If one also
+rescales pivot rows, their nonzero scaling factors must be
+included when recovering the original determinant.
