@@ -50,14 +50,22 @@ plane with magnitude
    |x_u y_v-y_u x_v|\,\Delta u\,\Delta v
        =|\det J|\,\Delta u\,\Delta v.
 \]
-Thus, by change of variables,
+The determinant's sign records orientation; area uses its absolute
+value. This gives the local area factor needed in the following rule.
+
+\begin{prop}[Planar change of variables]
+Under the change of coordinates above, with $D$ the image of $D'$,
 \[
   \boxed{\int_D\phi(x,y)\,dA
     =\iint_{D'}\phi(x(u,v),y(u,v))\,|\det J|\,du\,dv.}
 \]
-The determinant's sign records orientation, but area uses its
-absolute value. The integrand and the region both have to be
-expressed in the new coordinates.
+\end{prop}
+\begin{proof}
+Use the parameter rectangles in the area sums. Their images contribute
+the field value at $\mathbf x(u,v)$ and the area factor $|\det J|$
+computed above. In particular, both the integrand's argument and
+the domain are converted to the new coordinates.
+\end{proof}
 
 \begin{eg}[Plane polar coordinates]
 For $x=\rho\cos\varphi$, $y=\rho\sin\varphi$ with $\rho\ge0$ and
@@ -157,8 +165,14 @@ axis. Explicitly the two angular unit vectors are
                     -\sin\theta),\qquad
   \mathbf e_\varphi=(-\sin\varphi,\cos\varphi,0).
 \]
-Their cross product is $\mathbf e_r$; the scalar triple product
-of the three derivative columns is therefore $r^2\sin\theta$. Thus
+Their cross product is $\mathbf e_r$. Keeping the column order
+$(r,\theta,\varphi)$, the signed volume factor is therefore
+\[
+ \mathbf x_r\cdot(\mathbf x_\theta\times\mathbf x_\varphi)
+ =\mathbf e_r\cdot(r^2\sin\theta\,\mathbf e_r)
+ =r^2\sin\theta .
+\]
+This is nonnegative on the chosen range of $\theta$. Thus
 \[
  dV=r^2\sin\theta\,dr\,d\theta\,d\varphi.
 \]
@@ -232,13 +246,18 @@ $\int_0^{2\pi}\sin\varphi\,d\varphi=0$. The vertical component is
 
 A surface can be specified implicitly by $F(\mathbf x)=0$, or
 parametrically by $\mathbf x(u,v)$. At a regular point of a level
-surface, $\nabla F\ne\mathbf0$. Any tangent is the velocity of a
-curve on which $F$ is constant and is therefore perpendicular to
-$\nabla F$. Thus a unit normal is $\pm\nabla F/|\nabla F|$.
-For a parametrised surface the two coordinate tangents are
-$\mathbf x_u,\mathbf x_v$; the parametrisation is regular when
-$\mathbf x_u\times\mathbf x_v\ne\mathbf0$, and that cross product
-is then normal to the surface.
+surface, $\nabla F\ne\mathbf0$. If $\mathbf c(t)$ is a curve in
+the surface through such a point, then
+\[
+ 0=\frac{d}{dt}F(\mathbf c(t))
+   =\nabla F(\mathbf c(t))\cdot\dot{\mathbf c}(t).
+\]
+This holds for every tangent velocity, so a unit normal is
+$\pm\nabla F/|\nabla F|$. For a parametrised surface, hold $v$ fixed
+to obtain the tangent $\mathbf x_u$, and hold $u$ fixed to obtain
+$\mathbf x_v$. The parametrisation is regular when these two tangents
+are independent, exactly when their cross product is nonzero;
+the cross product then supplies the normal.
 
 \begin{eg}
 For the sphere $F=x^2+y^2+z^2-R^2=0$ with $R>0$,
@@ -297,15 +316,20 @@ surface. Thus
 \]
 The value does not depend on orientation, and $\int_S dS$ is the
 surface area. To check invariance, let $(\widetilde u,\widetilde v)$
-be another regular parametrisation of the same patch. The chain
-rule and bilinearity yield
+be another regular parametrisation of the same patch. Write
+$a=\widetilde u$ and $b=\widetilde v$ for the two new parameters.
+The chain rule gives $\mathbf x_u=a_u\mathbf x_a+b_u\mathbf x_b$
+and $\mathbf x_v=a_v\mathbf x_a+b_v\mathbf x_b$. In their cross
+product the terms with two copies of the same tangent vanish:
 \[
-  \mathbf x_u\times\mathbf x_v
-   =\det\frac{\partial(\widetilde u,\widetilde v)}{\partial(u,v)}
-      \,\mathbf x_{\widetilde u}\times\mathbf x_{\widetilde v}.
+ \mathbf x_u\times\mathbf x_v
+   =(a_u b_v-b_u a_v)(\mathbf x_a\times\mathbf x_b)
+   =\det\frac{\partial(a,b)}{\partial(u,v)}
+          (\mathbf x_a\times\mathbf x_b).
 \]
-Taking magnitudes, the determinant factor is exactly the area
-Jacobian for the parameter change. This calculation applies on
+The minus sign comes from $\mathbf x_b\times\mathbf x_a
+=-\mathbf x_a\times\mathbf x_b$. On taking magnitudes the factor
+is exactly the area Jacobian for the parameter change. This calculation applies on
 overlapping regular patches, and one may split a surface into
 patches to compute the integral without counting overlaps twice.
 
@@ -335,10 +359,11 @@ $\mathbf n$,
    =\iint_D\mathbf F(\mathbf x(u,v))\cdot
             (\mathbf x_u\times\mathbf x_v)\,du\,dv.}
 \]
-For the opposite parameter orientation insert a minus sign. The
-cross-product change of variables above proves invariance when the
-geometric normal is kept fixed; replacing $\mathbf n$ by $-\mathbf n$
-reverses the flux. If $\mathbf F$ is a fluid velocity, the signed
+If the coordinate order gives the opposite normal, put a minus
+sign in the parametrised formula. For a fixed geometric normal,
+this compensates for the negative Jacobian in the cross-product
+transformation above. Changing the geometric normal itself from
+$\mathbf n$ to $-\mathbf n$, by contrast, reverses the flux. If $\mathbf F$ is a fluid velocity, the signed
 volume crossing a small patch during $\Delta t$ is approximately
 $\mathbf F\cdot\mathbf n\,\Delta S\,\Delta t$, so flux is the signed
 volume-flow rate through the surface.

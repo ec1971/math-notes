@@ -110,10 +110,15 @@ graphs $z_-(x,y)$ and $z_+(x,y)$ above the planar region $D$,
    =\int_D\int_{z_-}^{z_+}\partial_zF\,dz\,dA
    =\int_D\bigl[F(x,y,z_+)-F(x,y,z_-)\bigr]\,dA.
 \]
-A boundary surface element has projected area $|n_z|\,dS$. Thus
-$n_z\,dS=dA$ on top and $n_z\,dS=-dA$ below. Vertical sides
-give no flux for this field. This identifies the last integral
-with $\int_{\partial V}F n_z\,dS$. For piecewise smooth boundaries
+A boundary surface element projects onto the horizontal plane with
+area $|n_z|\,dS$. The outward normal is upward on the top graph and
+downward on the bottom graph; vertical parts have $n_z=0$. Thus
+\[
+ \int_{\partial V}F n_z\,dS
+   =\int_D F(x,y,z_+)\,dA-\int_D F(x,y,z_-)\,dA ,
+\]
+which is exactly the difference obtained by integrating
+$\partial_z F$ over the vertical segments. For piecewise smooth boundaries
 the same calculation applies on the graph pieces, summing over
 the component intervals of the vertical sections; opposite
 normals cancel the flux introduced by subdivision. The argument
@@ -128,10 +133,16 @@ same domain,
 \]
 \end{cor}
 \begin{proof}
-Apply Gauss' theorem to $\mathbf F=\phi\mathbf a$ for a constant
-vector $\mathbf a$. Its divergence is $\mathbf a\cdot\nabla\phi$,
-so the two displayed vectors have equal dot products with every
-$\mathbf a$ and hence are equal.
+To turn the vector identity into a scalar flux calculation, fix a
+constant vector $\mathbf a$ and apply Gauss' theorem to
+$\mathbf F=\phi\mathbf a$. Then
+\[
+ \mathbf a\cdot\int_V\nabla\phi\,dV
+     =\int_V\nabla\cdot(\phi\mathbf a)\,dV
+     =\int_{\partial V}\phi\mathbf a\cdot d\mathbf S
+     =\mathbf a\cdot\int_{\partial V}\phi\,d\mathbf S .
+\]
+Equality for every $\mathbf a$ gives equality of the vectors.
 \end{proof}
 
 \subsection{An application: conservation laws}
@@ -146,15 +157,23 @@ change of its content is minus the outward flux:
   \frac{dQ_V}{dt}
      =-\int_{\partial V}\mathbf J\cdot d\mathbf S.
 \]
-For smooth fields, differentiate under the volume integral and use
-Gauss' theorem. Since the resulting integral of
-$\partial_t\rho+\nabla\cdot\mathbf J$ is zero for every $V$,
-the integrand is zero by continuity. Conversely, integrating this
-pointwise equation recovers the balance:
+For smooth fields the region is fixed, so differentiating its
+content and applying Gauss' theorem to the flux gives
+\[
+ \int_V\partial_t\rho\,dV
+   =\frac{dQ_V}{dt}
+   =-\int_{\partial V}\mathbf J\cdot d\mathbf S
+   =-\int_V\nabla\cdot\mathbf J\,dV .
+\]
+The continuous integrand \(\partial_t\rho+\nabla\cdot\mathbf J\)
+must vanish: otherwise it has one strict sign on some small ball,
+contrary to its zero integral there. We obtain the
+\emph{continuity equation}
 \[
    \boxed{\partial_t\rho+\nabla\cdot\mathbf J=0.}
 \]
-This is the \emph{continuity equation}. No normal current through
+Conversely, integrating this pointwise equation and applying Gauss'
+theorem recovers the regional balance. No normal current through
 $\partial V$ implies constant $Q_V$. For all of $\mathbb R^3$ the
 same conclusion follows by taking large spheres if the total
 quantity is integrable and the outward flux tends to zero (with
@@ -194,10 +213,11 @@ region on the left, then
 \]
 \end{thm}
 \begin{proof}
-Apply the planar divergence theorem to $\mathbf F=(Q,-P)$.
-For an arc-length parametrisation with the stated orientation,
-$\mathbf t=(x'(s),y'(s))$ and the outward normal is
-$\mathbf n=(y'(s),-x'(s))$. Thus
+To use the planar divergence theorem, turn the tangential
+line integrand into an outward normal flux. The region lies to
+the left of the tangent $\mathbf t=(x'(s),y'(s))$, so a clockwise
+quarter-turn gives the outward normal $\mathbf n=(y'(s),-x'(s))$.
+Apply the same turn to $(P,Q)$, obtaining $\mathbf F=(Q,-P)$. Thus
 \[
   \mathbf F\cdot\mathbf n\,ds=Q\,dy+P\,dx,\qquad
   \nabla\cdot\mathbf F=\partial_xQ-\partial_yP.
@@ -367,9 +387,20 @@ pulls back to
     =\int_A(\partial_u F_v-\partial_v F_u)\,du\,dv.
 \]
 In this calculation $F_u,F_v$ are the components in the line
-integrand, not derivatives of $\mathbf F$. For a $C^2$
-parametrisation the mixed second derivatives of $\mathbf x$
-cancel. The chain rule and the contraction of alternating symbols give
+integrand, not derivatives of $\mathbf F$. Write the product rule for each term, with
+$\partial_j F_i$ denoting a Cartesian derivative evaluated at
+$\mathbf x(u,v)$:
+\[
+ \begin{aligned}
+ \partial_u F_v &= (\partial_jF_i)(x_u)_j(x_v)_i
+                    +F_i\partial_u\partial_v x_i,\\
+ \partial_v F_u &= (\partial_jF_i)(x_v)_j(x_u)_i
+                    +F_i\partial_v\partial_u x_i .
+ \end{aligned}
+\]
+The last terms cancel because the parametrisation is $C^2$.
+The remaining factors are alternating in $u,v$; contract them as
+follows:
 \[
  \begin{aligned}
  \partial_u F_v-\partial_v F_u
