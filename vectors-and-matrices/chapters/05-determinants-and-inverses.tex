@@ -428,19 +428,24 @@ In particular the four vectors of the example are independent.
 \subsubsection{Definition and the transpose property}
 
 Let $\mathbb F=\mathbb R$ or $\mathbb C$, and let $M$ be an
-$n\times n$ matrix over $\mathbb F$. Its columns
-$\mathbf C_a=M\mathbf e_a$ record what the corresponding linear map
-does to the standard basis. Applying the alternating form to those
-columns gives a scalar.
+$n\times n$ matrix over $\mathbb F$. The determinant applies the
+alternating form to the images of the standard basis, continuing
+the signed-area and signed-volume constructions in lower dimensions.
 
 \begin{defi}[Determinant]
-The \emph{determinant} of $M$, also denoted $|M|$, is
+Write $\mathbf C_a=M\mathbf e_a$ for column $a$ of $M$.
+The \emph{determinant} of $M$, also denoted $|M|$, is the scalar
 \[
-  \boxed{\det M=[\mathbf C_1,\ldots,\mathbf C_n]
-   =\varepsilon_{i_1\ldots i_n}M_{i_1 1}\cdots M_{i_n n}
-   =\sum_{\sigma\in S_n}\varepsilon(\sigma)
-        \prod_{a=1}^n M_{\sigma(a),a}.}
+ \begin{aligned}
+ \det M&=[\mathbf C_1,\ldots,\mathbf C_n]\\
+       &=\varepsilon_{i_1\cdots i_n}M_{i_1 1}\cdots M_{i_n n}\\
+       &=\sum_{\sigma\in S_n}\varepsilon(\sigma)
+             \prod_{a=1}^n M_{\sigma(a),a}.
+ \end{aligned}
 \]
+In the repeated-index expression, $i_a$ selects the entry from
+column $a$. Only choices that use each row once survive; these
+are exactly $i_a=\sigma(a)$ for $\sigma\in S_n$.
 \end{defi}
 
 \begin{prop}[Transpose property]
@@ -453,32 +458,36 @@ $\mathbf R_1,\ldots,\mathbf R_n$ for its rows, we have
 \]
 \end{prop}
 \begin{proof}
-Transposition exchanges the two entry indices. In the permutation
-sum this exchanges the roles of the variable row and the fixed
-column:
+We compare the column formula for $M^\top$ with that for $M$.
+Since $(M^\top)_{\sigma(a),a}=M_{a,\sigma(a)}$, transposing
+gives the row expression
 \[
- \begin{aligned}
  \det M^\top
-   &=\sum_{\sigma\in S_n}\varepsilon(\sigma)
-         \prod_{a=1}^n (M^\top)_{\sigma(a),a}\\
-   &=\sum_{\sigma\in S_n}\varepsilon(\sigma)
-         \prod_{a=1}^n M_{a,\sigma(a)}\\
-   &=\sum_{\rho\in S_n}\varepsilon(\rho)
-         \prod_{i=1}^n M_{\rho(i),i}
-    =\det M .
- \end{aligned}
+ =\sum_{\sigma\in S_n}\varepsilon(\sigma)
+       \prod_{a=1}^n M_{a,\sigma(a)} .
 \]
-In the third equality, set $i=\sigma(a)$ within each product,
-so $a=\rho(i)$ for $\rho=\sigma^{-1}$. Scalar factors may be
-reordered, and $\varepsilon(\rho)=\varepsilon(\sigma)$ because
-$\varepsilon(\sigma^{-1})\varepsilon(\sigma)=1$.
-The second line is the row formula for $\det M$.
+First fix $\sigma$ and reorder the factors by column. With
+$i=\sigma(a)$ and $a=\sigma^{-1}(i)$, the new dummy index $i$
+runs over the same set $\{1,\ldots,n\}$ as $a$, and
+\[
+ \prod_{a=1}^n M_{a,\sigma(a)}
+   =\prod_{i=1}^n M_{\sigma^{-1}(i),i}.
+\]
+Now reindex the outer sum by $\rho=\sigma^{-1}$. Inversion is
+a bijection of $S_n$ with inverse $\sigma=\rho^{-1}$, and
+$\varepsilon(\rho)=\varepsilon(\sigma)$ by the sign rule.
+Thus the sum is exactly
+$\sum_{\rho\in S_n}\varepsilon(\rho)\prod_i M_{\rho(i),i}=\det M$.
+In particular, the row expression above also equals $\det M$.
 \end{proof}
 
 \begin{eg}
 For a $3\times3$ matrix, group the terms in
 $\varepsilon_{ijk}M_{i1}M_{j2}M_{k3}$ by the first index $i$. The
-other two indices occur in the two possible orders with opposite signs:
+other two indices occur in the two possible orders with opposite signs.
+For instance, $i=2$ leaves $(j,k)=(3,1)$ with sign $+1$ and
+$(j,k)=(1,3)$ with sign $-1$. Together they give
+$M_{21}(M_{32}M_{13}-M_{12}M_{33})$, the middle term below:
 \[
 \begin{aligned}
  \det M={}&M_{11}\begin{vmatrix}M_{22}&M_{23}\\M_{32}&M_{33}\end{vmatrix}
@@ -490,9 +499,21 @@ This is expansion down the first column. The same formula works over
 $\mathbb C$; there is no conjugation.
 \end{eg}
 
-The determinant is multilinear and alternating in the columns by
-definition, and likewise in the rows by the transpose property.
-In particular, $\det I=1$.
+\begin{prop}[Properties of the determinant]
+\begin{enumerate}
+ \item The determinant is multilinear and alternating in the columns.
+ \item It is multilinear and alternating in the rows.
+ \item $\det I=1$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+\textit{(1)} Apply the alternating-form properties to the columns.
+
+\textit{(2)} Apply (1) to $M^\top$ and use the transpose property.
+
+\textit{(3)} The columns of $I$ are the ordered standard basis, so
+normalization of the alternating form gives $\det I=1$.
+\end{proof}
 
 \begin{thm}[Invertibility criterion]
 For an $n\times n$ matrix $M$ over $\mathbb F$, the following
@@ -507,13 +528,23 @@ are equivalent:
 \end{enumerate}
 \end{thm}
 \begin{proof}
-The alternating form is nonzero exactly when its $n$ arguments
-are independent. This gives the column criterion and, using the
-transpose property, the row criterion. The columns span the image,
-so column independence is equivalent to rank $n$. Rank--nullity
-then gives the kernel criterion. Since the domain and codomain both
-have dimension $n$, a trivial kernel makes the map bijective, so
-it has an inverse; conversely an invertible map has trivial kernel.
+\textit{(1) $\Longleftrightarrow$ (2).}
+Apply the independence criterion for the alternating form to the columns.
+
+\textit{(1) $\Longleftrightarrow$ (3).}
+Apply the same criterion to $M^\top$ and use $\det M^\top=\det M$.
+
+\textit{(2) $\Longleftrightarrow$ (4) $\Longleftrightarrow$ (5).}
+The $n$ columns span the image, so they are independent precisely
+when that image has dimension $n$. Rank--nullity then identifies
+rank $n$ with a trivial kernel.
+
+\textit{(5) $\Longleftrightarrow$ (6).}
+$(\Rightarrow)$ A trivial kernel makes the map injective. Since
+the domain and codomain have the same finite dimension, it is also
+surjective and hence invertible.
+$(\Leftarrow)$ If $M^{-1}$ exists, then $M\mathbf u=\mathbf0$
+implies $\mathbf u=M^{-1}\mathbf0=\mathbf0$.
 \end{proof}
 
 \subsubsection{Expansion along a row or column}
@@ -526,11 +557,15 @@ of the empty matrix is $1$, so the convention includes $n=1$.
 \end{defi}
 
 \begin{prop}[Expansion by minors]
-Fixing column $a$ in the first sum and row $i$ in the second,
+One can compute the determinant from the entries and minors
+along any chosen column or row:
 \[
-  \boxed{\det M
-   =\sum_i (-1)^{i+a}M_{ia}M^{ia}
-   =\sum_a (-1)^{i+a}M_{ia}M^{ia}.}
+ \begin{aligned}
+ \det M&=\sum_{i=1}^n (-1)^{i+a}M_{ia}M^{ia}
+                    &&\text{with column }a\text{ fixed},\\
+ \det M&=\sum_{a=1}^n (-1)^{i+a}M_{ia}M^{ia}
+                    &&\text{with row }i\text{ fixed}.
+ \end{aligned}
 \]
 \end{prop}
 
@@ -599,10 +634,20 @@ The following rules apply to either rows or columns.
 \end{enumerate}
 \end{prop}
 \begin{proof}
-Scaling uses linearity in one slot and exchanging uses alternation.
-For the addition rule, multilinearity produces the original
-determinant and a second term with two equal slots. The second term
-vanishes.
+It suffices to prove the rules for columns; transposition gives
+the row versions.
+
+\textit{(1)} By linearity in the scaled column, $\lambda$ comes
+outside the determinant. Scaling every column extracts the factor
+once in each of the $n$ slots.
+
+\textit{(2)} Replacing $\mathbf C_a$ by $\mathbf C_a+\lambda\mathbf C_b$
+with $a\ne b$ gives two terms by multilinearity: the original
+determinant and $\lambda$ times the determinant with column $a$
+replaced by $\mathbf C_b$. The latter vanishes because columns
+$a$ and $b$ now agree.
+
+\textit{(3)} Exchanging two columns negates the alternating form.
 \end{proof}
 
 \begin{eg}
@@ -633,10 +678,9 @@ by $1-a$ was used.
 
 \subsubsection{Multiplicativity}
 
-Applying $M$ to the arguments of the alternating form still gives
-an alternating multilinear form. Its value on the ordered standard
-basis is $\det M$, so that is the factor by which it differs
-from the original form.
+The columns of $MN$ are obtained by applying $M$ to the columns
+of $N$. First examine what applying $M$ does to the alternating
+form on tuples of standard basis vectors.
 
 \begin{lemma}[Action on the alternating symbol]
 For an $n\times n$ matrix $M$,
@@ -646,11 +690,15 @@ For an $n\times n$ matrix $M$,
 \]
 \end{lemma}
 \begin{proof}
-The left-hand side is
-$[M\mathbf e_{a_1},\ldots,M\mathbf e_{a_n}]$. If an $a_j$
-repeats, both sides vanish. Otherwise $(a_1,\ldots,a_n)$
-is a permutation of $(1,\ldots,n)$; reordering the slots gives
-the claimed sign times $[M\mathbf e_1,\ldots,M\mathbf e_n]=\det M$.
+Fix $a_1,\ldots,a_n$; the $i_j$ are summed. Since $M_{ia}$
+is component $i$ of $M\mathbf e_a$, the left-hand side is
+$[M\mathbf e_{a_1},\ldots,M\mathbf e_{a_n}]$.
+If an $a_j$ repeats, the form has two equal arguments and the
+alternating symbol on the right is also zero. Otherwise write
+$a_j=\sigma(j)$ for $\sigma\in S_n$. By total antisymmetry
+the form is
+$\varepsilon(\sigma)[M\mathbf e_1,\ldots,M\mathbf e_n]$,
+which equals $\varepsilon_{a_1\cdots a_n}\det M$.
 \end{proof}
 
 By multilinearity, expand each $\mathbf v_a$ in standard-basis
@@ -724,12 +772,16 @@ determinant's permutation formula, whose signs are real.
 \subsubsection{Cofactors and determinant expansions}
 \label{sec:vm-cofactor-proof}
 
-The \emph{cofactor} of entry $M_{ia}$ is
-$\Delta_{ia}=(-1)^{i+a}M^{ia}$, where $M^{ia}$ is its minor.
-To see why this is the coefficient in a column expansion,
-replace column $a$ by $\mathbf e_i$. Move row $i$ and column $a$
-to the first positions, keeping all other rows and columns in
-order. The $i-1$ row swaps and $a-1$ column swaps give the sign
+\begin{defi}[Cofactor]
+The \emph{cofactor} of entry $M_{ia}$ is the signed minor
+$\Delta_{ia}=(-1)^{i+a}M^{ia}$.
+\end{defi}
+
+\begin{proof}[Proof of the determinant expansions]
+To isolate the coefficient of $M_{ia}$ while holding the other
+columns fixed, replace column $a$ by $\mathbf e_i$. Move row
+$i$ and column $a$ to the first positions, keeping the other
+rows and columns in order. The $i-1$ row swaps and $a-1$ column swaps give the sign
 $(-1)^{i+a-2}$. In the resulting matrix only permutation terms
 using entry $(1,1)=1$ survive, and their remaining factors form
 the determinant $M^{ia}$. Hence
@@ -743,18 +795,23 @@ in slot $a$. With $a$ fixed, this gives
 \[
   \det M=\sum_i M_{ia}\Delta_{ia}.
 \]
-Applying the same argument to $M^\top$ proves the
-\hyperref[sec:vm-expansion-by-minors]{row expansion}: the deleted
-submatrices are transposes, so the minor and its sign agree on
-both sides.
+Apply the column result to $M^\top$ to obtain the
+\hyperref[sec:vm-expansion-by-minors]{row expansion}.
+Deleting row $a$ and column $i$ of $M^\top$ gives the transpose
+of the matrix obtained by deleting row $i$ and column $a$ of $M$.
+The two minors agree by the transpose property, and their signs
+agree since $(-1)^{a+i}=(-1)^{i+a}$.
+\end{proof}
 
 \subsubsection{The adjugate and the inverse}
 
+\begin{defi}[Adjugate]
 The \emph{adjugate} is the transpose of the cofactor matrix:
 \[
   \widetilde M=\operatorname{adj}(M)=\Delta^\top,
   \qquad (\widetilde M)_{ai}=\Delta_{ia}.
 \]
+\end{defi}
 
 \begin{prop}[Adjugate identities and the inverse]
 For every square matrix $M$,
@@ -768,8 +825,11 @@ case
 \]
 \end{prop}
 \begin{proof}
-Put $\mathbf C_b=\sum_i M_{ib}\mathbf e_i$ in slot $a$.
-Linearity in that slot gives
+Fix columns $a$ and $b$. To find the $(a,b)$ entry of
+$\widetilde M M$, replace column $a$ of $M$ by
+$\mathbf C_b=\sum_i M_{ib}\mathbf e_i$. Its cofactors do not
+change because their minors omit column $a$. Expanding along
+that column gives
 \[
  \begin{aligned}
  [\mathbf C_1,\ldots,\mathbf C_{a-1},\mathbf C_b,
@@ -778,13 +838,11 @@ Linearity in that slot gives
    &=(\det M)\delta_{ab}.
  \end{aligned}
 \]
-The cofactors do not change: their minors omit column $a$.
-For $a=b$ this is the original determinant; otherwise the
-modified matrix has two copies of column $b$.
-To recognize the sum as a matrix product, contract $i$ and
-leave $a,b$ free. The cofactor's column index $a$ must be the
-first index of the left factor; this is why the cofactor
-matrix is transposed:
+The last equality uses the original determinant when $a=b$
+and the repeated columns when $a\ne b$. In the sum over $i$,
+$a$ and $b$ remain free. The index $a$ must come first on the
+left factor to put this sum in entry $(a,b)$; this is why
+the cofactor matrix is transposed:
 \[
  \begin{aligned}
  (\widetilde M M)_{ab}
@@ -793,7 +851,9 @@ matrix is transposed:
     =(\det M)\delta_{ab}.
  \end{aligned}
 \]
-Similarly, replacing row $i$ by row $j$ gives
+For the other product, fix rows $i$ and $j$. Replacing row $i$
+by row $j$ leaves the cofactors from row $i$ unchanged. The
+row expansion now sums over $a$:
 \[
  (M\widetilde M)_{ji}
   =\sum_a M_{ja}(\widetilde M)_{ai}
@@ -880,10 +940,16 @@ If $A\mathbf x_0=\mathbf b$, then
  \quad\Longleftrightarrow\quad \mathbf x-\mathbf x_0\in\ker A.
  \end{aligned}
 \]
-If $\det A\ne0$, $A$ is invertible, so $\mathbf x=A^{-1}\mathbf b$.
-If $\det A=0$, then $k=n-\operatorname{rank}A>0$ by rank--nullity.
-When the system is consistent, choose a basis
-$\mathbf u_1,\ldots,\mathbf u_k$ of $\ker A$. Its solutions are
+\textit{(1)} If $\det A\ne0$, $A$ is invertible, so
+$\mathbf x=A^{-1}\mathbf b$ is the unique solution.
+
+\textit{(2)} If $\mathbf b\notin\operatorname{Im}A$, there is no
+particular solution, hence no solution at all.
+
+\textit{(3)} If $\det A=0$, then $k=n-\operatorname{rank}A>0$ by
+rank--nullity. When $\mathbf b\in\operatorname{Im}A$, take a
+particular solution $\mathbf x_0$ and a basis
+$\mathbf u_1,\ldots,\mathbf u_k$ of $\ker A$. The solutions are
 \[
  \mathbf x=\mathbf x_0+\sum_{i=1}^k\lambda_i\mathbf u_i,
  \qquad \lambda_1,\ldots,\lambda_k\in\mathbb R.
@@ -908,21 +974,28 @@ Reuse the matrix of the preceding inverse calculation and set
 \]
 If $a\ne1,-2$, the preceding inverse gives a unique solution
 for every $c$. Only the two singular values need a consistency
-test. At $a=1$ all three columns equal $(1,1,1)^\top$.
-Thus $\mathbf b$ is in the image exactly when $c=1$, and
+test.
+
+\textit{Case $a=1$.}
+All three columns equal $(1,1,1)^\top$, so their span contains
+$\mathbf b$ exactly when $c=1$. The one homogeneous equation is
+$u_1+u_2+u_3=0$, giving
 \[
  \ker A=\{\,\mathbf u:u_1+u_2+u_3=0\,\}
        =\operatorname{span}\{(-1,1,0)^\top,(-1,0,1)^\top\}.
 \]
-At $a=-2$ the first two columns $(1,-2,1)^\top$ and
-$(1,1,-2)^\top$ are independent, and all three columns sum
-to zero. Each column has coordinate sum zero, so their image
-is the plane $b_1+b_2+b_3=0$. Thus $c=-2$ is necessary and
-sufficient, and $\ker A=\operatorname{span}\{(1,1,1)^\top\}$.
+
+\textit{Case $a=-2$.}
+The first two columns $(1,-2,1)^\top$ and $(1,1,-2)^\top$
+are independent; the third is minus their sum. All have
+coordinate sum zero, so their two-dimensional span is the
+plane $b_1+b_2+b_3=0$. Thus the system is consistent exactly
+when $c=-2$. The column relation puts $(1,1,1)^\top$ in
+$\ker A$; since the rank is $2$, this vector spans the kernel.
 In both consistent singular cases the first column is $\mathbf b$,
 so $\mathbf x_0=(1,0,0)^\top$ is a particular solution.
 
-Put $D=(1-a)(a+2)$. Putting the cases together, all solutions are
+With $D=(1-a)(a+2)$, the cases give
 \[
  \begin{cases}
  \displaystyle\mathbf x=\frac1D
@@ -1044,6 +1117,7 @@ unknowns $x_r,\ldots,x_1$ are determined successively. Undo any
 variable relabelling at the end.
 \end{prop}
 \begin{proof}
+\textit{Construction.}
 In the active submatrix choose a nonzero entry as the next pivot.
 Move its row and, if necessary, its column to the front of that
 submatrix. Then subtract the appropriate multiple of the pivot
@@ -1055,16 +1129,18 @@ are unchanged by these operations. This gives the asserted
 block form. In particular, a zero candidate pivot does not by
 itself imply that elimination is finished.
 
+\textit{Rank.}
 The row operations amount to left multiplication by invertible
-matrices; column swaps permute the columns. Neither changes
-rank. The last $m-r$ rows of $M$ are zero, so its image has
+matrices; column swaps permute the columns. Neither changes rank. The last $m-r$ rows of $M$ are zero, so its image has
 dimension at most $r$. The first $r$ columns are independent
 because the triangular equation $\widehat M\mathbf v=\mathbf 0$ forces
 $v_r,\ldots,v_1$ to vanish in that order. Hence
 $\operatorname{rank}M=\operatorname{rank}A=r$.
 
-The bottom rows require $d_i=0$ for $i>r$. When this holds,
-use the top rows in decreasing order of $i$:
+\textit{Consistency and back-substitution.}
+The bottom rows have zero coefficients, so impose $d_i=0$ for
+$i>r$ on the data. When this holds, the last $n-r$ unknowns can
+be chosen freely. Then use the top rows in decreasing order of $i$:
 \[
  x_i=\frac{d_i-\sum_{j=i+1}^n M_{ij}x_j}{M_{ii}},
  \qquad i=r,r-1,\ldots,1.
