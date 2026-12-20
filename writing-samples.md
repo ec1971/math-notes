@@ -22,9 +22,9 @@ This sample is for **lecture walkthroughs**, not for recording permanent notes. 
 
 **Theorem.** For $n\times n$ matrices $M,N$,
 
-$
+$$
 \boxed{\det(MN)=\det M\det N.}
-$
+$$
 
 The result itself is probably familiar. What is worth studying here is how it emerges from the properties of alternating forms.
 
@@ -40,27 +40,27 @@ But how do we establish this algebraically, including over $\mathbb C^n$?
 
 Naylor introduces the identity
 
-$
+$$
 \boxed{\varepsilon_{i_1\cdots i_n} M_{i_1a_1}\cdots M_{i_na_n}
  =(\det M)\varepsilon_{a_1\cdots a_n}.}
-$
+$$
 
 At first sight, the index notation makes this look more complicated than it really is.
 
 Recall that
 
-$
+$$
 \det M = \varepsilon_{i_1\cdots i_n} M_{i_1 1}\cdots M_{i_n n}.
-$
+$$
 
 In the lemma, instead of taking columns $1,\ldots,n$ in their natural order, we take columns $a_1,\ldots,a_n$.
 
 Writing $\mathbf C_a=M\mathbf e_a$, the lemma is simply
 
-$
+$$
 \boxed{[\mathbf C_{a_1},\ldots,\mathbf C_{a_n}]
  = \varepsilon_{a_1\cdots a_n}[\mathbf C_1,\ldots,\mathbf C_n].}
-$
+$$
 
 This formulation should look much more familiar.
 
