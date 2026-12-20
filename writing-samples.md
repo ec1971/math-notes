@@ -13,3 +13,57 @@ Jingchao Liu selected the [Second-Order Linear Differential Equations chapter](d
 - **Connect related techniques selectively.** The difference quotient explaining the factor of x and the connection to Example Sheet 2, Q4 are useful reusable insights. Do not record every conversational observation.
 
 The model is not a rigid template: use definitions, lemmas, theorems, propositions, proofs, examples and remarks as the mathematics requires. Keep connected prose economical, use displayed equations for decisive derivations, and box important final formulas selectively. Expand locally when a conceptual or logical transition would otherwise feel abrupt. The aim is a rigorous learning reference, not a transcript and not a minimal exam answer.
+
+## Reconstructed lecture sample: introducing a proof
+
+This sample is for **lecture walkthroughs**, not for recording permanent notes. The second-order ODE chapter above remains the model for permanent notes. For a proof-heavy block, state the result; make it plausible; translate the notation into a familiar mathematical object; then pause just before the decisive proof move.
+
+### 5.3(d) Multiplicative property — pp. 70–71
+
+**Theorem.** For $n\times n$ matrices $M,N$,
+
+$
+\boxed{\det(MN)=\det M\det N.}
+$
+
+The result itself is probably familiar. What is worth studying here is how it emerges from the properties of alternating forms.
+
+#### Motivation
+
+Geometrically, the result is natural. Over $\mathbb R^n$, the determinant represents the signed volume scaling factor of a linear transformation.
+
+Applying $N$ followed by $M$ scales signed volume first by $\det N$, then by $\det M$.
+
+But how do we establish this algebraically, including over $\mathbb C^n$?
+
+#### The key lemma
+
+Naylor introduces the identity
+
+$
+\boxed{\varepsilon_{i_1\cdots i_n} M_{i_1a_1}\cdots M_{i_na_n}
+ =(\det M)\varepsilon_{a_1\cdots a_n}.}
+$
+
+At first sight, the index notation makes this look more complicated than it really is.
+
+Recall that
+
+$
+\det M = \varepsilon_{i_1\cdots i_n} M_{i_1 1}\cdots M_{i_n n}.
+$
+
+In the lemma, instead of taking columns $1,\ldots,n$ in their natural order, we take columns $a_1,\ldots,a_n$.
+
+Writing $\mathbf C_a=M\mathbf e_a$, the lemma is simply
+
+$
+\boxed{[\mathbf C_{a_1},\ldots,\mathbf C_{a_n}]
+ = \varepsilon_{a_1\cdots a_n}[\mathbf C_1,\ldots,\mathbf C_n].}
+$
+
+This formulation should look much more familiar.
+
+**Can you see how to prove the lemma by considering two cases: when the indices** $a_1,\ldots,a_n$ **are distinct, and when some of them coincide?**
+
+*Source: [Daniel Naylor, Vectors and Matrices, §5.3(d), pp. 70–71](https://danielnaylor.uk/notes/IA/Michaelmas/VM/lecture1.pdf#page=70).*
