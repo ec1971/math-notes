@@ -658,28 +658,67 @@ vectors are either collinear everywhere or form a basis of
 phase space at every point of $I$.
 
 \paragraph{Generalisation to linear systems.}
-Write an $n$th-order homogeneous linear ODE as a first-order
-system $\mathbf Y'+A(x)\mathbf Y=0$. For example,
-$y'''+py''+qy'+ry=0$ gives
+We use the notation of \href{https://www.damtp.cam.ac.uk/user/examples/A3c.pdf\#page=2}{Example Sheet 3, Q7}: $\mathbf W$ is a matrix
+of solution columns and $W=\det\mathbf W$ is its determinant.
+
+\begin{prop}[Abel's identity in order $n$]
+Let $y_1,\ldots,y_n$ solve the real homogeneous equation
 \[
-  \mathbf Y=\begin{pmatrix}y\\y'\\y''\end{pmatrix},
-  \qquad
-  A=\begin{pmatrix}0&-1&0\\0&0&-1\\r&q&p\end{pmatrix}.
+ y^{(n)}+p_1(x)y^{(n-1)}+\cdots+p_{n-1}(x)y'+p_n(x)y=0
 \]
-More generally, for a linear system $\mathbf Y'+A(x)\mathbf Y=0$
-with continuous coefficients, the determinant $W$ of a matrix
-of $n$ solution vectors satisfies
+with continuous coefficients on an interval $I$. Put
+$W_{ij}=y_j^{(i-1)}$ for the entries of $\mathbf W$. Then for
+$x,x_0\in I$,
 \[
-  W'+\operatorname{tr}(A)W=0,
-  \qquad
-  \boxed{W(x)=W(x_0)\exp\left(
-    -\int_{x_0}^x\operatorname{tr}(A(t))\,dt\right).}
+ \boxed{W(x)=W(x_0)\exp\left(-\int_{x_0}^x p_1(t)\,dt\right).}
 \]
-Example Sheet 3, Q7 establishes the scalar $n$th-order case
-by constructing the corresponding matrix and applying the
-logarithmic determinant differentiation identity.
-For a normalized scalar $n$th-order ODE, $\operatorname{tr}(A)$
-is the coefficient of $y^{(n-1)}$; in the example above it is $p$.
+If the solutions are independent, $W(x_0)\ne0$.
+\end{prop}
+\begin{proof}
+For each solution, let
+$\mathbf Y_j=(y_j,y_j',\ldots,y_j^{(n-1)})^{\mathsf T}$.
+Differentiation takes each state entry to the next one, except
+for the last, whose derivative is given by the ODE. Thus
+$\mathbf Y_j'=A\mathbf Y_j$, where $A$ has $1$s immediately
+above the diagonal, last row $(-p_n,-p_{n-1},\ldots,-p_1)$,
+and zeros elsewhere. The same $A$ applies to every column, so
+\[
+ \mathbf W'=(A\mathbf Y_1\ \cdots\ A\mathbf Y_n)=A\mathbf W .
+\]
+
+If the solutions are dependent then $W=0$ and the formula is
+immediate. Otherwise, if $\mathbf W(x_*)$ were singular at
+some $x_*\in I$, it would have a nonzero kernel vector
+$(c_1,\ldots,c_n)^{\mathsf T}$. Then $z=\sum_j c_jy_j$ would
+solve the same equation with all initial data
+$z(x_*),\ldots,z^{(n-1)}(x_*)$ zero. Uniqueness would give
+$z\equiv0$, a contradiction. Hence $\mathbf W$ is invertible
+throughout $I$.
+
+For an invertible matrix $\mathbf W$, logarithmic determinant
+differentiation gives
+\[
+ \begin{aligned}
+ \frac{d}{dx}\ln|W|
+  &=\operatorname{tr}(\mathbf W'\mathbf W^{-1})\\
+  &=\operatorname{tr}(A)=-p_1(x).
+ \end{aligned}
+\]
+For the first equality, write
+$\mathbf W(x+h)=(I+h\mathbf W'\mathbf W^{-1}+o(h))\mathbf W(x)$
+and use $\det(I+hH)=1+h\operatorname{tr}(H)+O(h^2)$.
+The linear term picks one column of $hH$ and keeps the other
+identity columns; each such term contributes its diagonal entry.
+In the last equality only the bottom-right entry of $A$ contributes.
+Integrating gives the logarithm of $|W(x)/W(x_0)|$. Since the
+continuous, nonzero $W$ has constant sign on $I$, this ratio
+is positive without the absolute value, giving the stated formula.
+\end{proof}
+
+The same argument for a first-order system $\mathbf Y'=A\mathbf Y$
+gives $W'=\operatorname{tr}(A)W$ for the determinant of any matrix of
+solution columns. In Naylor's convention $\mathbf Y'+A_{\rm N}\mathbf Y=0$,
+$A_{\rm N}=-A$, so this reads $W'+\operatorname{tr}(A_{\rm N})W=0$.
 
 \subsubsection{Linear equidimensional ODEs}
 
