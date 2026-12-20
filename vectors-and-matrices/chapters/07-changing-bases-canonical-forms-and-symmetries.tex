@@ -7,6 +7,10 @@
 \subsection{Changing bases in general}
 \label{sec:vm-basis-change}
 
+A change of bases keeps the map $T$ fixed but changes both the
+coordinates it takes as input and the coordinates in which its
+output is read.
+
 Let $T:V\to W$ be linear, with ordered bases
 $\mathbf e_1,\ldots,\mathbf e_n$ for $V$ and
 $\mathbf f_1,\ldots,\mathbf f_m$ for $W$. Its matrix $A\in\mathbb F^{m\times n}$
@@ -93,15 +97,17 @@ Expand $T(\mathbf e'_i)$ in the old codomain basis in two ways:
         =\sum_{a,b}\mathbf f_a Q_{ab}A'_{bi}.
   \end{aligned}
 \]
-Compare the coefficients of $\mathbf f_a$ for each input
-$\mathbf e'_i$:
+Fix the input $\mathbf e'_i$ and the output basis vector
+$\mathbf f_a$. Since the output basis is independent, the two
+coefficients of $\mathbf f_a$ must agree:
 \[
- (AP)_{ai}=\sum_j A_{aj}P_{ji}
-          =\sum_b Q_{ab}A'_{bi}=(QA')_{ai}.
+ \underbrace{\sum_j A_{aj}P_{ji}}_{(AP)_{ai}}
+    =\underbrace{\sum_b Q_{ab}A'_{bi}}_{(QA')_{ai}}.
 \]
-The indices $a,i$ are free on both sides; $j$ runs over old domain
-coordinates and $b$ over new codomain coordinates. Thus $AP=QA'$,
-and left multiplication by $Q^{-1}$ gives the result.
+The dummy index $j$ runs over the old domain basis, whereas $b$ runs
+over the new codomain basis; neither changes the fixed pair $(a,i)$.
+As the equality holds for every such pair, $AP=QA'$.
+Left multiplication by $Q^{-1}$ gives $A'=Q^{-1}AP$.
 \end{proof}
 
 \subsubsection{The coordinate-column calculation}
@@ -134,9 +140,14 @@ to left in the product:
      \ \xrightarrow{\ A\ }\ Y
      \ \xrightarrow{\ Q^{-1}\ }\ Y'.
 \]
-This gives $Y'=Q^{-1}(A(PX'))=A'X'$ for every $X'$:
-$P$ goes from new coordinates to old, and $Q^{-1}$ goes from old
-coordinates to new.
+Reading the arrows in order gives
+\[
+ Y'=Q^{-1}Y=Q^{-1}AX=(Q^{-1}AP)X',
+ \qquad\text{where also }Y'=A'X'.
+\]
+Every new input column $X'$ occurs, so the two matrices agree.
+The first arrow changes the input to old coordinates; the last
+changes the output back to new coordinates.
 
 \subsubsection{Endomorphisms and eigenbases}
 
@@ -171,41 +182,48 @@ above the diagonal.
 \subsubsection{The two-dimensional cases}
 
 \begin{prop}[Jordan forms in two dimensions]
-A $2\times2$ complex matrix is similar to one of
-\[
- \begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix}
- \quad(\lambda_1\ne\lambda_2),\qquad
- \lambda I,\qquad
- J_2(\lambda)=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}.
-\]
-The first case has characteristic polynomial
-$(t-\lambda_1)(t-\lambda_2)$; the other two have
-$(t-\lambda)^2$.
+A $2\times2$ complex matrix is similar to one of the following.
+\begin{enumerate}
+ \item $\operatorname{diag}(\lambda_1,\lambda_2)$ if
+       $\lambda_1\ne\lambda_2$, with characteristic polynomial
+       $(t-\lambda_1)(t-\lambda_2)$.
+ \item $\lambda I$ if $M_\lambda=m_\lambda=2$.
+ \item $J_2(\lambda)=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}$
+       if $M_\lambda=2$ and $m_\lambda=1$.
+\end{enumerate}
+In the last two cases the characteristic polynomial is $(t-\lambda)^2$.
 \end{prop}
 \begin{proof}
-Over $\mathbb C$, the characteristic polynomial splits. If its
-roots are distinct, eigenvectors for the two roots give a basis.
-If $\lambda$ is a double root and $m_\lambda=2$, an eigenbasis
-again exists, and the matrix in that basis is $\lambda I$.
+Over $\mathbb C$ the characteristic polynomial splits, so these
+cases exhaust the possibilities.
 
-It remains to consider $M_\lambda=2$, $m_\lambda=1$. Choose a
-nonzero eigenvector $\mathbf v$, and extend it to an ordered basis
-$(\mathbf v,\mathbf w)$. Write
+\textit{(1)} Eigenvectors for distinct roots are independent and
+give the two basis vectors.
+
+\textit{(2)} When $m_\lambda=2$, both basis vectors are eigenvectors
+with eigenvalue $\lambda$, so the matrix in that basis is $\lambda I$.
+
+\textit{(3)} Choose a nonzero eigenvector $\mathbf v$ and extend it to
+an ordered basis $(\mathbf v,\mathbf w)$. Write
 \[
  A\mathbf v=\lambda\mathbf v,\qquad
- A\mathbf w=\alpha\mathbf v+\beta\mathbf w.
+ A\mathbf w=\alpha\mathbf v+\beta\mathbf w,\qquad
+ [A]_{(\mathbf v,\mathbf w)}
+   =\begin{pmatrix}\lambda&\alpha\\0&\beta\end{pmatrix}.
 \]
-In this basis the matrix is triangular with diagonal entries
-$\lambda,\beta$. Since $\lambda$ is the only root, $\beta=\lambda$.
-Also $\alpha\ne0$, since otherwise $\mathbf w$ would be a second
-independent eigenvector. With $\mathbf u=\alpha\mathbf v$, we have
+The characteristic polynomial of this triangular matrix is
+$(\lambda-t)(\beta-t)$. Since $\lambda$ is the only root,
+$\beta=\lambda$. If $\alpha=0$, then $\mathbf w$ would be a
+second independent eigenvector, contrary to $m_\lambda=1$.
+Rescale the first basis vector to $\mathbf u=\alpha\mathbf v$;
+then
 \[
  A\mathbf u=\lambda\mathbf u,\qquad
- A\mathbf w=\mathbf u+\lambda\mathbf w.
+ A\mathbf w=\mathbf u+\lambda\mathbf w .
 \]
-These are the two columns of $J_2(\lambda)$ in the ordered basis
-$(\mathbf u,\mathbf w)$: the extra $1$ belongs in the second
-column, above the diagonal.
+These two images are the columns of $J_2(\lambda)$ in the basis
+$(\mathbf u,\mathbf w)$. The coefficient $1$ is in row $1$,
+column $2$ because $\mathbf u$ occurs in the image of $\mathbf w$.
 \end{proof}
 
 \begin{eg}[Constructing the basis directly]
@@ -218,9 +236,10 @@ Set $N=A-3I=\begin{pmatrix}-2&4\\-1&2\end{pmatrix}$.
 By \hyperref[sec:vm-eigenvalues-and-eigenvectors]{Cayley--Hamilton}, $N^2=0$. Choose a vector $\mathbf w$ with
 $N\mathbf w\ne\mathbf0$, for instance $\mathbf w=(1,0)^\top$,
 and put $\mathbf u=N\mathbf w=(-2,-1)^\top$.
-Then $N\mathbf u=N^2\mathbf w=\mathbf0$, but $N\mathbf w$ is
-nonzero. Thus $\mathbf u,\mathbf w$ are independent. In the ordered
-basis $(\mathbf u,\mathbf w)$ the images are
+Then $N\mathbf u=N^2\mathbf w=\mathbf0$, but $N\mathbf w=\mathbf u\ne
+\mathbf0$. A multiple of $\mathbf u$ would be killed by $N$, so
+$\mathbf w$ cannot be such a multiple. In the ordered basis
+$(\mathbf u,\mathbf w)$ the images are
 \[
  A\mathbf u=3\mathbf u,\qquad A\mathbf w=\mathbf u+3\mathbf w .
 \]
@@ -269,15 +288,18 @@ The general existence proof is deferred to Part IB. Working over
 $\mathbb C$ guarantees that the characteristic polynomial splits;
 the $2\times2$ argument is not a proof of the general case.
 
-To verify the diagonalisability criterion from the stated form,
-if all blocks have size $1$, $J$ is already diagonal. Conversely,
-for each $\lambda$, the block decomposition gives algebraic
-multiplicity equal to the sum of the sizes of its $\lambda$-blocks,
-and geometric multiplicity equal to their number. Indeed, a block
-with a different diagonal entry $\mu$ contributes nothing to
-$\ker(J-\lambda I)$, because its shifted diagonal entries
-$\mu-\lambda$ are nonzero. A block larger than $1$ thus forces
-$m_\lambda<M_\lambda$ for some $\lambda$, ruling out an eigenbasis.
+\begin{proof}[Diagonalisability criterion]
+$(\Rightarrow)$ The characteristic polynomial multiplies across
+blocks, whereas the kernel of $J-\lambda I$ is the direct sum of
+the kernels on its blocks. A $\lambda$-block of size $p$ contributes
+$p$ to $M_\lambda$ but only $1$ to $m_\lambda$. A $\mu$-block with
+$\mu\ne\lambda$ contributes to neither count, because the shifted
+block is triangular with nonzero diagonal $\mu-\lambda$. A block
+larger than $1$ therefore forces $m_\lambda<M_\lambda$ for its
+eigenvalue, which is impossible if $A$ is diagonalisable.
+
+$(\Leftarrow)$ If every block has size $1$, then $J$ itself is diagonal.
+\end{proof}
 
 \subsection{Quadrics and conics}
 
@@ -313,8 +335,11 @@ $\mathbf z=P^\top\mathbf y$ the quadric is
 \]
 \end{prop}
 \begin{proof}
-Set $\mathbf d=\tfrac12A^{-1}\mathbf b$, so $A\mathbf d=\tfrac12\mathbf b$.
-Symmetry of $A$ makes the two cross terms equal:
+Choose the translation so that its cross term reproduces
+$\mathbf b^\top\mathbf x$. Indeed, for $\mathbf y=\mathbf x+\mathbf d$,
+symmetry gives $2\mathbf d^\top A\mathbf x=(2A\mathbf d)^\top\mathbf x$.
+Thus we want $2A\mathbf d=\mathbf b$, and invertibility gives
+$\mathbf d=\tfrac12A^{-1}\mathbf b$. Now
 \[
  \begin{aligned}
  \mathbf y^\top A\mathbf y
@@ -325,6 +350,8 @@ Symmetry of $A$ makes the two cross terms equal:
  &=Q(\mathbf x)+k .
  \end{aligned}
 \]
+Here $\mathbf d^\top A\mathbf d=\tfrac12\mathbf d^\top\mathbf b
+=\tfrac14\mathbf b^\top A^{-1}\mathbf b$.
 Now $\mathbf y=P\mathbf z$, so
 $\mathbf y^\top A\mathbf y=\mathbf z^\top(P^\top AP)\mathbf z
 =\sum_i\lambda_i z_i^2$.
@@ -384,15 +411,25 @@ the equation becomes
 \[
   \lambda_1(x'_1)^2+b'_1x'_1+b'_2x'_2+c=0.
 \]
-Complete the square only in $x'_1$. This gives
+Only $x'_1$ has a quadratic term. Completing its square changes
+the constant but leaves the linear term in $x'_2$:
+\[
+ \lambda_1(x'_1)^2+b'_1x'_1
+ =\lambda_1\left(x'_1+\frac{b'_1}{2\lambda_1}\right)^2
+       -\frac{(b'_1)^2}{4\lambda_1}.
+\]
+Hence the equation is
 \[
   \lambda_1(x''_1)^2+b'_2x'_2+c'=0,\qquad
-  x''_1=x'_1+\frac{b'_1}{2\lambda_1},
-  \qquad c'=c-\frac{(b'_1)^2}{4\lambda_1}.
+  x''_1=x'_1+\frac{b'_1}{2\lambda_1},\quad
+  c'=c-\frac{(b'_1)^2}{4\lambda_1}.
 \]
-If $b'_2=0$, the coordinate $x'_2$ is unrestricted. The locus is two
-parallel lines for $c'<0$, one line for $c'=0$, and empty for $c'>0$.
-If $b'_2\ne0$, put $x''_2=x'_2+c'/b'_2$ to obtain
+\emph{If $b'_2=0$,} then $\lambda_1(x''_1)^2=-c'$ and $x'_2$ is
+unrestricted. Thus there are two parallel lines for $c'<0$, one
+line for $c'=0$, and no points for $c'>0$.
+
+\emph{If $b'_2\ne0$,} absorb the constant into the remaining linear
+term by setting $x''_2=x'_2+c'/b'_2$. This gives
 \[
   \lambda_1(x''_1)^2+b'_2x''_2=0.
 \]
@@ -451,23 +488,35 @@ by retaining the absolute value in the distance equation.
 
 \subsubsection{Orthogonal transformations and rotations}
 
-An orthogonal coordinate change respects Euclidean geometry. For a
-real $n\times n$ matrix $R$, the following conditions are equivalent:
-\[
-\begin{aligned}
- &R^\top R=RR^\top=I,\\
- &(R\mathbf x)\cdot(R\mathbf y)=\mathbf x\cdot\mathbf y
-       \quad \text{for every }\mathbf x,\mathbf y\in\mathbb R^n,\\
- &\text{the columns of }R\text{ form an orthonormal basis},\\
- &\text{the rows of }R\text{ form an orthonormal basis}.
-\end{aligned}
-\]
-Indeed, the transformed inner product is
-$\mathbf x^\top R^\top R\mathbf y$, so testing standard-basis pairs
-gives $R^\top R=I$. The entries of $R^\top R$ are the dot
-products of columns, and those of $RR^\top$ are the dot
-products of rows. Either matrix identity forces $R^{-1}=R^\top$
-because $R$ is square.
+An orthogonal transformation respects Euclidean geometry.
+We can recognise it either from the inner product it preserves or
+from the rows and columns of its matrix.
+
+\begin{prop}[Recognising orthogonal matrices]
+For a real $n\times n$ matrix $R$, the following are equivalent.
+\begin{enumerate}
+ \item $R^\top R=RR^\top=I$.
+ \item $(R\mathbf x)\cdot(R\mathbf y)=\mathbf x\cdot\mathbf y$
+       for every $\mathbf x,\mathbf y\in\mathbb R^n$.
+ \item The columns of $R$ form an orthonormal basis.
+ \item The rows of $R$ form an orthonormal basis.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Either identity in (1) implies $R^{-1}=R^\top$, since $R$ is square.
+
+\textit{(1) $\Longleftrightarrow$ (2).}
+$(\Rightarrow)$ Substitute $R^\top R=I$ into
+$(R\mathbf x)\cdot(R\mathbf y)=\mathbf x^\top R^\top R\mathbf y$.
+$(\Leftarrow)$ Evaluate at each pair of standard basis vectors:
+$(R^\top R)_{ij}=\mathbf e_i^\top R^\top R\mathbf e_j=\delta_{ij}$.
+
+\textit{(1) $\Longleftrightarrow$ (3), and (1) $\Longleftrightarrow$ (4).}
+The entry $(R^\top R)_{ij}$ is the dot product of columns $i,j$,
+whereas $(RR^\top)_{ij}$ is the dot product of rows $i,j$.
+In either case these entries equal $\delta_{ij}$ precisely when
+the corresponding $n$ vectors form an orthonormal basis.
+\end{proof}
 
 \begin{defi}[Orthogonal and special orthogonal groups]
 The real $n\times n$ orthogonal matrices form the \emph{orthogonal group}
@@ -522,16 +571,23 @@ axes or re-express a fixed vector in rotated axes.
 
 \subsubsection{Two-dimensional Minkowski space}
 
-Replace the Euclidean dot product by the symmetric bilinear form
+We now ask which matrices preserve a pairing in which the two
+coordinate directions contribute with opposite signs, instead of
+the Euclidean dot product.
+
+\begin{defi}[Minkowski metric]
+On $\mathbb R^2$, with coordinates indexed by $0,1$, the
+\emph{Minkowski metric} is the symmetric bilinear form
 \[
   (\mathbf x,\mathbf y)_J
     =\mathbf x^\top J\mathbf y=x_0y_0-x_1y_1,\qquad
   J=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
 \]
-Here the coordinates are indexed by $0,1$. This is the
-\emph{Minkowski metric}; $\mathbb R^2$ equipped with it is
-\emph{two-dimensional Minkowski space}. It is not an inner product
-in the positive-definite sense: $x_0^2-x_1^2$ can be negative, and
+Equipped with this form, $\mathbb R^2$ is
+\emph{two-dimensional Minkowski space}.
+\end{defi}
+It is not an inner product in the positive-definite sense:
+$x_0^2-x_1^2$ can be negative, and
 is zero for nonzero vectors on $x_0=\pm x_1$. The standard basis
 satisfies
 \[
@@ -541,57 +597,68 @@ satisfies
 \]
 
 \begin{prop}[Preserving the Minkowski metric]
-A real $2\times2$ matrix $M$ preserves this bilinear form if and
-only if $M^\top JM=J$. The matrices with this property form
-a group, and each obeys
-\[
-  \det M=\pm1,\qquad M_{00}\ge1\ \text{or}\ M_{00}\le-1.
-\]
+Let $M$ be a real $2\times2$ matrix.
+\begin{enumerate}
+ \item $M$ preserves the form if and only if $M^\top JM=J$.
+ \item Every such $M$ has $\det M=\pm1$ and $|M_{00}|\ge1$.
+ \item The matrices preserving the form constitute a group.
+\end{enumerate}
 \end{prop}
 \begin{proof}
-For every $\mathbf x,\mathbf y$ we have
+\textit{(1)} For every $\mathbf x,\mathbf y$,
 \[
   (M\mathbf x,M\mathbf y)_J
    =\mathbf x^\top (M^\top JM)\mathbf y.
 \]
-Equality with $\mathbf x^\top J\mathbf y$ for all pairs is
-equivalent to the matrix identity, by testing the basis pairs.
-It gives $(\det M)^2\det J=\det J$, and $\det J=-1$, so $M$ is
-invertible and $\det M=\pm1$. The identity map, compositions
-and, by substituting $\mathbf x=M^{-1}\mathbf u$ and
-$\mathbf y=M^{-1}\mathbf w$, inverses all preserve the form.
-Finally the first column has Minkowski square $1$, so
-$M_{00}^2-M_{10}^2=1$ and $|M_{00}|\ge1$.
+$(\Rightarrow)$ Test $\mathbf x=\mathbf e_i$ and $\mathbf y=\mathbf e_j$:
+equality of the pairings gives $(M^\top JM)_{ij}=J_{ij}$.
+$(\Leftarrow)$ Substitute $M^\top JM=J$ into the displayed formula.
+
+\textit{(2)} Taking determinants gives $(\det M)^2\det J=\det J$.
+Since $\det J=-1$, this yields $\det M=\pm1$, so $M$ is invertible.
+The first column satisfies
+$(M\mathbf e_0,M\mathbf e_0)_J=(\mathbf e_0,\mathbf e_0)_J=1$,
+that is, $M_{00}^2-M_{10}^2=1$. Hence $|M_{00}|\ge1$.
+
+\textit{(3)} The identity and compositions preserve the form.
+For inverses, substitute $\mathbf x=M^{-1}\mathbf u$ and
+$\mathbf y=M^{-1}\mathbf w$ into the preservation identity to obtain
+$(\mathbf u,\mathbf w)_J=(M^{-1}\mathbf u,M^{-1}\mathbf w)_J$.
 \end{proof}
 
 \subsubsection{Lorentz transformations}
 
 In the convention here the two-dimensional Lorentz group of
-boosts is the part with $\det M=1$ and $M_{00}\ge1$. To see how
-these two conditions determine the allowed matrices, write the
-first column as $(a,b)^\top$. From $a^2-b^2=1$ and $a\ge1$ there
-is a unique $\theta\in\mathbb R$ with
-$a=\cosh\theta$, $b=\sinh\theta$ (choose $\theta$ using
-$b=\sinh\theta$). Write the second column as $(p,q)^\top$. The Minkowski
-pairing of the columns gives $ap-bq=0$, so, since $a\ne0$,
-$(p,q)^\top=k(b,a)^\top$ for some $k$. The two remaining
-conditions determine $k$:
+boosts is the part with $\det M=1$ and $M_{00}\ge1$. The columns
+of such a matrix must have the same pairings as
+$\mathbf e_0,\mathbf e_1$. This determines the first column up to
+one parameter, then fixes the second column up to a sign.
+
+\emph{First column.} Write it as $(a,b)^\top$. Its Minkowski
+square is $1$, so $a^2-b^2=1$. Choose the unique real $\theta$
+with $b=\sinh\theta$; then $a\ge1$ forces $a=\cosh\theta$.
+
+\emph{Second column.} Write it as $(p,q)^\top$. Orthogonality
+gives $ap-bq=0$. As $a\ne0$, we have $p=bq/a$, so the column
+is $k(b,a)^\top$ with $k=q/a$. The two remaining conditions give
 \[
  \begin{aligned}
- p^2-q^2&=k^2(b^2-a^2)=-k^2=-1,\\
- \det M&=aq-bp=k(a^2-b^2)=k=1.
+ p^2-q^2&=k^2(b^2-a^2)=-k^2=-1
+           &&\Longrightarrow k=\pm1,\\
+ \det M&=aq-bp=k(a^2-b^2)=k=1
+           &&\Longrightarrow k=1.
  \end{aligned}
 \]
-The norm condition gives the two signs, and the determinant
-condition selects $k=1$. Conversely these columns give the
-required pairings and determinant. Hence exactly the matrices
+Thus the matrix must be
 \[
   \boxed{M(\theta)=\begin{pmatrix}
     \cosh\theta & \sinh\theta\\
     \sinh\theta & \cosh\theta
-  \end{pmatrix},\qquad \theta\in\mathbb R}
+  \end{pmatrix},\qquad \theta\in\mathbb R.}
 \]
-are obtained.
+Conversely, $\cosh^2\theta-\sinh^2\theta=1$ gives the two
+Minkowski squares $1,-1$ and determinant $1$; the mixed pairing
+is zero and $M_{00}=\cosh\theta\ge1$.
 
 The hyperbolic addition formulas give
 \[

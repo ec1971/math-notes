@@ -15,19 +15,30 @@ A nonzero vector $\mathbf v\in V$ is an \emph{eigenvector} with
 \emph{eigenvalue} $\lambda\in\mathbb F$ if $T(\mathbf v)=\lambda\mathbf v$.
 \end{defi}
 
-For a matrix $A$ on $\mathbb F^n$,
+For a matrix $A$ on $\mathbb F^n$, subtracting $\lambda I$ turns
+the search for an eigenvector into a search for a nontrivial kernel.
+
+\begin{defi}[Characteristic polynomial]
+The \emph{characteristic polynomial} of an $n\times n$ matrix $A$
+is $\chi_A(t)=\det(A-tI)$.
+\end{defi}
+
+\begin{prop}[Characteristic equation]
+A scalar $\lambda\in\mathbb F$ is an eigenvalue of $A$ if and only if
+$\chi_A(\lambda)=0$. Its eigenvectors are the nonzero solutions of
+$(A-\lambda I)\mathbf v=\mathbf0$.
+\end{prop}
+\begin{proof}
+For $\mathbf v\ne\mathbf0$,
 \[
   A\mathbf v=\lambda\mathbf v
   \quad\Longleftrightarrow\quad
-  (A-\lambda I)\mathbf v=\mathbf 0.
+  (A-\lambda I)\mathbf v=\mathbf0.
 \]
-Thus a nonzero solution exists precisely when $A-\lambda I$ is
-singular, by the determinant criterion from
-\autoref{sec:vm-determinants-and-inverses}. Thus the eigenvalues
-are the roots in the chosen field of the \emph{characteristic
-polynomial} $\chi_A(t)=\det(A-tI)$. For each root $\lambda$,
-its eigenvectors are the nonzero solutions of
-$(A-\lambda I)\mathbf v=\mathbf0$.
+Such a vector exists exactly when $A-\lambda I$ has a nontrivial
+kernel, or equivalently when $\det(A-\lambda I)=0$ by the
+invertibility criterion in \autoref{sec:vm-determinants-and-inverses}.
+\end{proof}
 
 \begin{eg}[A complex matrix with distinct roots]
 For $A=\begin{pmatrix}2&i\\-i&2\end{pmatrix}$ on $\mathbb C^2$,
@@ -76,26 +87,35 @@ and every nonzero vector over the chosen field is an eigenvector.
 \end{eg}
 
 \begin{prop}[Characteristic roots, trace and determinant]
-For $A$ of size $n\times n$ with $n\ge1$, let $\lambda_1,\ldots,\lambda_n$
-be the complex roots of $\chi_A$, counted with multiplicity. There are
-$n$ such roots, in particular at least one complex eigenvalue. Then
-\[
-  \chi_A(t)=(-1)^n\prod_{j=1}^n(t-\lambda_j),\qquad
-  \operatorname{tr}A=\sum_{j=1}^n\lambda_j,\qquad
-  \det A=\prod_{j=1}^n\lambda_j.
-\]
-If $A$ has real entries, its non-real roots occur in conjugate pairs
-with equal multiplicity.
+Let $A$ be $n\times n$ with $n\ge1$.
+\begin{enumerate}
+ \item There are $n$ complex roots $\lambda_1,\ldots,\lambda_n$ of $\chi_A$,
+       counted with multiplicity, and $\chi_A(t)=(-1)^n\prod_j(t-\lambda_j)$.
+ \item $\displaystyle\operatorname{tr}A=\sum_{j=1}^n\lambda_j$.
+ \item $\displaystyle\det A=\prod_{j=1}^n\lambda_j$.
+ \item If $A$ is real, its non-real roots occur in conjugate pairs
+       with equal multiplicity.
+\end{enumerate}
 \end{prop}
 \begin{proof}
-In the determinant expansion of $A-tI$, factors of $t$ occur only
-on the diagonal. The leading coefficient is $(-1)^n$; the coefficient
-of $t^{n-1}$ is $(-1)^{n-1}\sum_j A_{jj}$, since a nonidentity
-permutation moves at least two indices. The fundamental theorem of
-algebra gives the displayed factorization. Comparing the coefficient
-of $t^{n-1}$ gives the trace; substituting $t=0$ gives the determinant.
-For real $A$ the coefficients are real, so conjugation takes each
-root to its conjugate and preserves its multiplicity.
+\textit{(1)} In the determinant expansion of $A-tI$, the identity
+permutation gives $\prod_j(A_{jj}-t)$. Any other permutation moves
+at least two indices, selecting at least two off-diagonal entries
+with no $t$ in them. Thus only the identity term can contribute to
+degrees $n$ and $n-1$. Its leading coefficient is $(-1)^n$, so the
+fundamental theorem of algebra gives the stated factorisation.
+
+\textit{(2)} To get $t^{n-1}$ in the identity term, choose $A_{jj}$
+from one factor and $-t$ from all the others. In the factored
+polynomial choose $-\lambda_j$ from one factor and $t$ from the
+others. The coefficients are respectively
+$(-1)^{n-1}\sum_j A_{jj}$ and $(-1)^{n-1}\sum_j\lambda_j$.
+
+\textit{(3)} Put $t=0$ in the factorisation.
+
+\textit{(4)} For real $A$ the coefficients are real. Conjugating
+the factorisation $(t-\lambda)^m f(t)$ with $f(\lambda)\ne0$ shows that
+$\overline{\lambda}$ has the same multiplicity.
 \end{proof}
 
 For a diagonal matrix these facts are immediate: its diagonal entries
@@ -105,7 +125,11 @@ after the field is extended to $\mathbb C$.
 
 \subsection{Eigenspaces and multiplicities}
 
-\begin{defi}
+The characteristic polynomial counts how often a root occurs;
+the kernel of $A-\lambda I$ counts the independent directions
+available at that root.
+
+\begin{defi}[Eigenspace and multiplicities]
 For an eigenvalue $\lambda$ of $A$, its \emph{eigenspace} is
 \[
   E_\lambda=\ker(A-\lambda I)
@@ -174,14 +198,19 @@ More generally, the union of bases chosen for the corresponding
 eigenspaces is linearly independent.
 \end{prop}
 \begin{proof}
-For the first assertion, suppose there is a nontrivial relation
+For the first assertion, use contradiction: applying $A-\lambda_1I$
+can remove the term from $E_{\lambda_1}$ without removing any of the
+other nonzero terms. Choose a nontrivial relation
 $\sum_j a_j\mathbf v_j=\mathbf0$ with as few nonzero coefficients as
-possible. Relabel so $a_1\ne0$. Applying $A-\lambda_1I$ gives
+possible, and relabel so $a_1\ne0$. Then
 \[
-  \sum_{j>1}a_j(\lambda_j-\lambda_1)\mathbf v_j=\mathbf0.
+ \mathbf0=(A-\lambda_1I)\sum_j a_j\mathbf v_j
+     =\sum_j a_j(\lambda_j-\lambda_1)\mathbf v_j
+     =\sum_{j>1}a_j(\lambda_j-\lambda_1)\mathbf v_j.
 \]
-There were at least two nonzero coefficients, and precisely one has
-been removed, contradicting minimality.
+There were at least two nonzero coefficients, because no $\mathbf v_j$
+is zero. For $j>1$ the factor $\lambda_j-\lambda_1$ is nonzero, so we
+have removed exactly one coefficient, contradicting minimality.
 
 Alternatively, applying $\prod_{j\ne k}(A-\lambda_jI)$ to the relation
 kills all terms except
@@ -213,13 +242,22 @@ invertible matrix $P$ over $\mathbb F$ such that
 In this case $A$ is \emph{diagonalisable} over $\mathbb F$.
 \end{prop}
 \begin{proof}
-Let the columns of $P$ be $\mathbf v_1,\ldots,\mathbf v_n$.
-Column $i$ of $AP$ is $A\mathbf v_i$, whereas column $i$
-of $PD$ is $\lambda_i\mathbf v_i$. Thus $AP=PD$ if and
-only if the columns satisfy the eigenvector equations with the
-eigenvalues in the same order. Those columns form a basis if and
-only if $P$ is invertible, in which case $AP=PD$ is equivalent
-to $P^{-1}AP=D$.
+For $P=(\mathbf v_1\ \cdots\ \mathbf v_n)$, column $i$ of $AP$
+is $A\mathbf v_i$, and column $i$ of $PD$ is $\lambda_i\mathbf v_i$.
+Whenever $P$ is invertible, this gives
+\[
+ P^{-1}AP=D
+ \quad\Longleftrightarrow\quad AP=PD
+ \quad\Longleftrightarrow\quad A\mathbf v_i=\lambda_i\mathbf v_i
+                 \quad (1\le i\le n).
+\]
+$(\Rightarrow)$ Given an eigenbasis, put its vectors in the columns
+of $P$. This makes $P$ invertible, and the eigenvector equations give
+$P^{-1}AP=D$.
+
+$(\Leftarrow)$ Given an invertible $P$ with $P^{-1}AP=D$, the column
+equations show that its columns are eigenvectors. Invertibility means
+that they form a basis.
 \end{proof}
 
 \begin{eg}
@@ -244,10 +282,14 @@ $U=I$ or $-I$, which is already diagonal over $\mathbb R$.
 For every eigenvalue $\lambda$, $m_\lambda\le M_\lambda$.
 \end{prop}
 \begin{proof}
-Extend a basis of $E_\lambda$ to a basis of the whole space and
-let $P$ contain these vectors as columns, with the eigenvectors first.
-For $m=m_\lambda$, the first $m$ columns of $P^{-1}AP$ are
-$\lambda\mathbf e_1,\ldots,\lambda\mathbf e_m$. Consequently
+Use a basis that puts the eigenspace first: each of its basis
+vectors contributes a factor $\lambda-t$ to the characteristic
+polynomial. Extend a basis $\mathbf v_1,\ldots,\mathbf v_m$ of
+$E_\lambda$, where $m=m_\lambda$, to a basis of the whole space,
+and let $P$ have these vectors as its first $m$ columns. For
+$1\le i\le m$,
+$P^{-1}AP\mathbf e_i=P^{-1}A\mathbf v_i=\lambda\mathbf e_i$.
+Consequently
 \[
  P^{-1}(A-tI)P=
  \begin{pmatrix}
@@ -256,36 +298,47 @@ $\lambda\mathbf e_1,\ldots,\lambda\mathbf e_m$. Consequently
  \end{pmatrix}
 \]
 for suitable blocks $B,C$. The determinant is unchanged by
-conjugation with $P$. Expanding down the first $m$ columns now
-extracts $(\lambda-t)^m$, leaving $\det(C-tI_{n-m})$.
-Thus $\chi_A$ vanishes to order at least $m$ at $\lambda$.
+conjugation with $P$. Each of the first $m$ columns has just
+its diagonal entry $\lambda-t$, whose cofactor sign is positive.
+Expanding down those columns therefore leaves
+$\chi_A(t)=(\lambda-t)^m\det(C-tI_{n-m})$; if $m=n$ only the factor
+$(\lambda-t)^n$ remains. Thus $\chi_A$ vanishes to order at least
+$m$ at $\lambda$.
 \end{proof}
 
 \begin{thm}[Criteria for diagonalisability]
-Let $A$ be an $n\times n$ matrix over $\mathbb F$, and
-let $\lambda_1,\ldots,\lambda_r$ be its distinct eigenvalues
-in $\mathbb F$. Then $A$ is diagonalisable over $\mathbb F$
-if and only if its characteristic polynomial splits over
-$\mathbb F$ and
-\[
-  m_{\lambda_i}=M_{\lambda_i}\qquad(1\le i\le r).
-\]
-In particular, $n$ distinct eigenvalues in $\mathbb F$ suffice.
+Let $A$ be an $n\times n$ matrix over $\mathbb F$, and let
+$\lambda_1,\ldots,\lambda_r$ be its distinct eigenvalues in $\mathbb F$.
+\begin{enumerate}
+ \item $A$ is diagonalisable over $\mathbb F$ if and only if
+       $\chi_A$ splits over $\mathbb F$ and
+       $m_{\lambda_i}=M_{\lambda_i}$ for every $i$.
+ \item If $A$ has $n$ distinct eigenvalues in $\mathbb F$,
+       it is diagonalisable over $\mathbb F$.
+\end{enumerate}
 \end{thm}
 \begin{proof}
-Choose a basis in each eigenspace. Their union is linearly
-independent by the independence of distinct eigenspaces. It has
-$\sum_i m_{\lambda_i}$ elements and spans all the eigenvectors,
-so an eigenbasis exists exactly when $\sum_i m_{\lambda_i}=n$.
-But $m_{\lambda_i}\le M_{\lambda_i}$ for every $i$, and
+\textit{(1)} Choose a basis in each eigenspace. Their union is linearly
+independent by the independence of distinct eigenspaces, and its span
+contains every eigenvector. Hence an eigenbasis exists exactly when
+the union has $n$ elements. Compare the two counts:
 \[
-  \sum_i m_{\lambda_i}\le\sum_i M_{\lambda_i}\le n.
+  \underbrace{\sum_i m_{\lambda_i}}_{\text{vectors in the union}}
+   \ \le\ \underbrace{\sum_i M_{\lambda_i}}_{\text{roots in }\mathbb F}
+   \ \le\ n,
 \]
-Equality in the second inequality holds exactly when there are
-no roots still missing over $\mathbb F$; equality in the first
-then holds exactly when every multiplicity agrees. In the
-distinct-eigenvalue case, one nonzero vector from each of the
-$n$ eigenspaces already gives an eigenbasis.
+where roots are counted with multiplicity.
+
+$(\Rightarrow)$ An eigenbasis forces equality throughout. The right-hand
+equality says $\chi_A$ splits; the left-hand equality says every
+$m_{\lambda_i}$ equals $M_{\lambda_i}$, since each gap is nonnegative.
+
+$(\Leftarrow)$ Splitting gives $\sum_i M_{\lambda_i}=n$, and equality
+of the multiplicities makes $\sum_i m_{\lambda_i}=n$. The union is
+therefore an eigenbasis.
+
+\textit{(2)} One nonzero vector from each of the $n$ distinct
+eigenspaces gives $n$ independent vectors, hence an eigenbasis.
 \end{proof}
 
 \begin{eg}
@@ -327,49 +380,60 @@ $B\mathbf x=\lambda\mathbf x$ iff
 $A(P\mathbf x)=\lambda(P\mathbf x)$.
 
 \begin{prop}[Invariants under similarity]
-Suppose $B=P^{-1}AP$. Then $B^r=P^{-1}A^rP$ for integers
-$r\ge0$. If either matrix is invertible, so is the other, with
-$B^{-1}=P^{-1}A^{-1}P$. Moreover
-\[
-  \operatorname{tr}B=\operatorname{tr}A,\qquad
-  \det B=\det A,\qquad
-  \chi_B(t)=\chi_A(t).
-\]
+Suppose $B=P^{-1}AP$ with $P$ invertible.
+\begin{enumerate}
+ \item $B^r=P^{-1}A^rP$ for integers $r\ge0$.
+ \item $A$ is invertible if and only if $B$ is, and then
+       $B^{-1}=P^{-1}A^{-1}P$.
+ \item $\operatorname{tr}B=\operatorname{tr}A$.
+ \item $\det B=\det A$.
+ \item $\chi_B(t)=\chi_A(t)$.
+\end{enumerate}
 \end{prop}
 \begin{proof}
-In a product of copies of $P^{-1}AP$ the adjacent factors
-$PP^{-1}$ cancel, giving the powers formula (also immediate for
-$r=0$). Multiplying $P^{-1}AP$ by $P^{-1}A^{-1}P$ in either
-order gives $I$; applying the same argument with $A,B$ reversed
-handles the other implication.
+\textit{(1)} For $r\ge1$, write $B^r=(P^{-1}AP)^r$ and cancel
+each adjacent $PP^{-1}$. For $r=0$, use $P^{-1}IP=I$.
 
-Cyclicity of trace gives
+\textit{(2)} When $A^{-1}$ exists, multiplying $P^{-1}AP$ by
+$P^{-1}A^{-1}P$ in either order gives $I$. When $B^{-1}$ exists,
+apply the same calculation to $A=PBP^{-1}$.
+
+\textit{(3)} Cyclicity gives
 $\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(APP^{-1})
-=\operatorname{tr}A$. Multiplicativity of the determinant gives
+=\operatorname{tr}A$.
+
+\textit{(4)} By multiplicativity,
 $\det(P^{-1}AP)=(\det P)^{-1}(\det A)(\det P)=\det A$.
-Finally,
-\[
-  B-tI=P^{-1}(A-tI)P,
-\]
-since $P^{-1}IP=I$, so taking determinants of these similar
-matrices gives the characteristic-polynomial identity.
+
+\textit{(5)} Since $P^{-1}IP=I$, shifting by $tI$ gives
+$B-tI=P^{-1}(A-tI)P$. Apply (4) to the shifted matrices.
 \end{proof}
 
 \subsection{Hermitian and symmetric matrices}
 
 \subsubsection{Real eigenvalues and orthogonal eigenspaces}
 
-For a Hermitian matrix $A^\dagger=A$, so moving $A$ across
-an inner product replaces it by the same matrix. The key is to
-keep track of which scalar is conjugated.
+For $A^\dagger=A$, moving $A$ across an inner product leaves the
+matrix unchanged:
+\[
+ (A\mathbf v)^\dagger\mathbf w
+   =\mathbf v^\dagger A^\dagger\mathbf w
+   =\mathbf v^\dagger A\mathbf w .
+\]
+A scalar from the first slot is conjugated; a scalar from the second
+slot is not.
 
 \begin{prop}[Eigenvalues and eigenspaces of a Hermitian matrix]
-Every eigenvalue of a Hermitian matrix is real, and its distinct
-eigenspaces are orthogonal. If the matrix is real symmetric,
-each eigenspace admits a basis of real eigenvectors.
+Let $A$ be Hermitian.
+\begin{enumerate}
+ \item Every eigenvalue is real.
+ \item Distinct eigenspaces are orthogonal.
+ \item If $A$ is real symmetric, each eigenspace admits a basis of
+       real eigenvectors.
+\end{enumerate}
 \end{prop}
 \begin{proof}
-If $A\mathbf v=\lambda\mathbf v$ with $\mathbf v\ne0$, then
+\textit{(1)} If $A\mathbf v=\lambda\mathbf v$ with $\mathbf v\ne0$, then
 \[
  \begin{aligned}
  \lambda\mathbf v^\dagger\mathbf v
@@ -380,16 +444,20 @@ If $A\mathbf v=\lambda\mathbf v$ with $\mathbf v\ne0$, then
  \end{aligned}
 \]
 Since $\mathbf v^\dagger\mathbf v>0$, it follows that
-$\lambda=\overline{\lambda}$. If $A\mathbf w=\mu\mathbf w$, then
+$\lambda=\overline{\lambda}$.
+
+\textit{(2)} If also $A\mathbf w=\mu\mathbf w$, then
 \[
   \mu\mathbf v^\dagger\mathbf w
   =\mathbf v^\dagger A\mathbf w
   =(A\mathbf v)^\dagger\mathbf w
-  =\lambda\mathbf v^\dagger\mathbf w.
+  =\overline{\lambda}\,\mathbf v^\dagger\mathbf w
+  =\lambda\mathbf v^\dagger\mathbf w,
 \]
-Thus $\lambda\ne\mu$ gives $\mathbf v^\dagger\mathbf w=0$.
+using (1) in the last equality. Thus $\lambda\ne\mu$ gives
+$\mathbf v^\dagger\mathbf w=0$.
 
-If $A$ is real and $\mathbf v=\mathbf u+i\mathbf z$ is a complex
+\textit{(3)} If $A$ is real and $\mathbf v=\mathbf u+i\mathbf z$ is a complex
 eigenvector, then $\lambda$ is real and comparison of real and
 imaginary parts gives $A\mathbf u=\lambda\mathbf u$ and
 $A\mathbf z=\lambda\mathbf z$. At least one of $\mathbf u,\mathbf z$
@@ -541,12 +609,17 @@ Let $P$ have columns $\mathbf u_i$. Then
   P^\top AP=D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n).
 \]
 The coordinate change is $\mathbf x'=P^\top\mathbf x$, or
-$\mathbf x=P\mathbf x'=\sum_i x'_i\mathbf u_i$. Substitution gives
+$\mathbf x=P\mathbf x'=\sum_i x'_i\mathbf u_i$. Equivalently,
+$x'_i=\mathbf u_i\cdot\mathbf x$, since row $i$ of $P^\top$ is
+$\mathbf u_i^\top$. Substituting in both copies of $\mathbf x$
+gives
 \[
   F(\mathbf x)
-   =(\mathbf x')^\top P^\top AP\mathbf x'
-   =(\mathbf x')^\top D\mathbf x'.
+   =(\mathbf x')^\top(P^\top AP)\mathbf x'
+   =(\mathbf x')^\top D\mathbf x'
+   =\sum_{i=1}^n \lambda_i(x'_i)^2 .
 \]
+The mixed terms disappear because $D$ has no off-diagonal entries.
 Since $P$ is orthogonal, $\lVert\mathbf x\rVert^2
 =\lVert\mathbf x'\rVert^2$; the new coordinates describe the same
 Euclidean geometry.
@@ -678,8 +751,16 @@ $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ then
 \[
   \chi_A(t)=t^2-(a+d)t+(ad-bc).
 \]
-The resulting identity
-$A^2-(a+d)A+(ad-bc)I=0$ can be checked by direct substitution.
+For the direct substitution, group the entries of $A^2$ by the
+factor $a+d$:
+\[
+ A^2=\begin{pmatrix}
+ a^2+bc &(a+d)b\\
+ (a+d)c &d^2+bc
+ \end{pmatrix}
+ =(a+d)A+(bc-ad)I .
+\]
+Thus $A^2-(a+d)A+(ad-bc)I=0$.
 
 Now suppose $A$ is diagonalisable, with
 $D=P^{-1}AP=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$.
