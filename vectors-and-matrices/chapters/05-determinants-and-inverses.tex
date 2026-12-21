@@ -1014,9 +1014,9 @@ At $a=1$ or $a=-2$ the determinant vanishes, so no inverse exists.
 \subsubsection{Existence, uniqueness and the homogeneous system}
 \label{sec:vm-linear-system-solution-set}
 
-For a real $n\times n$ matrix $A$, the system $A\mathbf x=\mathbf b$
-has $i$th equation $A_{ij}x_j=b_i$. The determinant decides
-whether every right-hand side has a unique solution.
+Write the system as $A\mathbf x=\mathbf b$, with $i$th equation
+$A_{ij}x_j=b_i$. First ask whether $\mathbf b$ is in the image;
+the kernel then determines how many solutions there are.
 
 \begin{prop}[Solution set of a linear system]
 The system $A\mathbf x=\mathbf b$ is consistent if and only if
@@ -1037,40 +1037,29 @@ In particular, for a square matrix:
 \end{enumerate}
 \end{prop}
 \begin{proof}
-A solution exists precisely when $\mathbf b\in\operatorname{Im}A$.
-If $A\mathbf x_0=\mathbf b$, then
+For a real $m\times n$ matrix $A$, existence is exactly the
+condition $\mathbf b\in\operatorname{Im}A$. If $A\mathbf x_0=\mathbf b$,
+then
 \[
- \begin{aligned}
  A\mathbf x=\mathbf b
- &\quad\Longleftrightarrow\quad A\mathbf x-A\mathbf x_0=\mathbf 0\\
- &\quad\Longleftrightarrow\quad A(\mathbf x-\mathbf x_0)=\mathbf 0
- \quad\Longleftrightarrow\quad \mathbf x-\mathbf x_0\in\ker A.
- \end{aligned}
+ \iff A(\mathbf x-\mathbf x_0)=\mathbf0
+ \iff \mathbf x-\mathbf x_0\in\ker A.
 \]
-\textit{(1)} If $\det A\ne0$, $A$ is invertible, so
-$\mathbf x=A^{-1}\mathbf b$ is the unique solution.
-
-\textit{(2)} If $\mathbf b\notin\operatorname{Im}A$, there is no
-particular solution, hence no solution at all.
-
-\textit{(3)} If $\det A=0$, then $k=n-\operatorname{rank}A>0$ by
-rank--nullity. When $\mathbf b\in\operatorname{Im}A$, take a
-particular solution $\mathbf x_0$ and a basis
-$\mathbf u_1,\ldots,\mathbf u_k$ of $\ker A$. The solutions are
+If $\mathbf u_1,\ldots,\mathbf u_k$ is a basis of the kernel, every
+solution therefore has the form
 \[
  \mathbf x=\mathbf x_0+\sum_{i=1}^k\lambda_i\mathbf u_i,
- \qquad \lambda_1,\ldots,\lambda_k\in\mathbb R.
+ \qquad \lambda_i\in\mathbb R,\qquad k=n-\operatorname{rank}A .
 \]
-There is at least one free coefficient, so these give infinitely many
-solutions. The image and translated-kernel statements do not require
-$A$ to be square.
+For square $A$, invertibility is equivalent to
+$\operatorname{Im}A=\mathbb R^n$ and to $\ker A=\{\mathbf0\}$.
+In this case $k=0$ and $\mathbf x=A^{-1}\mathbf b$. Otherwise
+$k>0$, so a consistent system has infinitely many solutions.
 \end{proof}
 
-The two-by-two inverse calculation already eliminates each
-variable in turn from $A\mathbf x=\mathbf b$,
-recovering the coordinates from $\mathbf b$. Those equations
-hold even when $\det A=0$; in that case they give necessary
-conditions on $\mathbf b$ rather than formulas for $\mathbf x$.
+The two-by-two elimination identities also apply before dividing by
+$\det A$: when it is zero, their right-hand sides are necessary
+consistency conditions, not formulas for the unknowns.
 
 \begin{eg}[A parameter in the matrix and in the right-hand side]
 Reuse the matrix of the preceding inverse calculation and set
@@ -1079,9 +1068,14 @@ Reuse the matrix of the preceding inverse calculation and set
  \qquad \mathbf b=\begin{pmatrix}1\\c\\1\end{pmatrix},
  \qquad a,c\in\mathbb R.
 \]
-If $a\ne1,-2$, the preceding inverse gives a unique solution
-for every $c$. Only the two singular values need a consistency
-test.
+If $a\ne1,-2$, use the preceding inverse with
+$D=(1-a)(a+2)$:
+\[
+ \mathbf x=\frac1D
+ \begin{pmatrix}1&-(1+a)&1\\1&1&-(1+a)\\-(1+a)&1&1\end{pmatrix}
+ \begin{pmatrix}1\\c\\1\end{pmatrix}
+ =\frac1D\begin{pmatrix}2-(1+a)c\\c-a\\c-a\end{pmatrix}.
+\]
 
 \textit{Case $a=1$.}
 All three columns equal $(1,1,1)^\top$, so their span contains
@@ -1102,15 +1096,12 @@ $\ker A$; since the rank is $2$, this vector spans the kernel.
 In both consistent singular cases the first column is $\mathbf b$,
 so $\mathbf x_0=(1,0,0)^\top$ is a particular solution.
 
-With $D=(1-a)(a+2)$, the cases give
+Thus the solutions at the singular values are
 \[
  \begin{cases}
- \displaystyle\mathbf x=\frac1D
-             \begin{pmatrix}2-(1+a)c\\c-a\\c-a\end{pmatrix}
-             & a\ne1,-2,\\[6pt]
- \mathbf x=(1-\lambda-\mu,\lambda,\mu)^\top & a=1,\ c=1,\\
- \mathbf x=(1+\lambda,\lambda,\lambda)^\top & a=-2,\ c=-2,\\
- \text{none} & a=1,\ c\ne1\ \text{or}\ a=-2,\ c\ne-2 ,
+ (1-\lambda-\mu,\lambda,\mu)^\top & a=1,\ c=1,\\
+ (1+\lambda,\lambda,\lambda)^\top & a=-2,\ c=-2,\\
+ \text{none} & a=1,\ c\ne1\ \text{or}\ a=-2,\ c\ne-2,
  \end{cases}
  \qquad \lambda,\mu\in\mathbb R.
 \]
@@ -1131,15 +1122,11 @@ Each nonzero row gives a plane with normal $\mathbf R_i$.
 A zero row gives no constraint when $b_i=0$ and makes the
 system inconsistent when $b_i\ne0$.
 
-In the homogeneous case the planes pass through the origin.
-Their common intersection is the orthogonal complement of the
-span of their normals, namely $\ker A$. If $r=\operatorname{rank}A$,
-rank--nullity gives its dimension as $3-r$, so the normals span
-an $r$-dimensional space. In the inhomogeneous case the right-hand
-sides shift the planes without changing their normals. By
-the \hyperref[sec:vm-linear-system-solution-set]{solution-set formula}, if the
-translated planes have a common point, their intersection is a
-translate of the homogeneous intersection.
+The homogeneous intersection is the orthogonal complement of the
+span of the row normals, namely $\ker A$. Its dimension is $3-r$,
+where $r=\operatorname{rank}A$. Changing $\mathbf b$ translates the
+planes without changing their normals; if they still intersect at
+$\mathbf x_0$, the intersection is $\mathbf x_0+\ker A$.
 
 \begin{center}
 \begin{tabular}{c|l|l}
@@ -1152,22 +1139,21 @@ $0$ & All of $\mathbb R^3$ &
 \end{tabular}
 \end{center}
 
-For rank two, two independent normals give a line of intersection
-for their two planes. A third normal is a linear combination of
-those two, so its plane contains the entire line if its constant is
-the same linear combination of their constants; otherwise it
-misses the line. For rank one, the nonzero normals are parallel,
-so the corresponding planes must coincide or have empty common
-intersection.
+For rank two, suppose $\mathbf R_1,\mathbf R_2$ are independent
+and $\mathbf R_3=\alpha\mathbf R_1+\beta\mathbf R_2$.
+On the intersection line of the first two planes one has
+$\mathbf R_3\cdot\mathbf x=\alpha b_1+\beta b_2$, so the third plane
+contains the line exactly when $b_3=\alpha b_1+\beta b_2$.
+For example, $x_1=0$ and $x_2=0$ meet in the $x_3$-axis, which
+the plane $x_1+x_2=1$ misses. At rank one the planes are parallel:
+$x_1=0$, $2x_1=0$ and $x_1=1$ have no common point, while putting
+$0$ on the right of all three makes them coincide.
 
 \subsubsection{Gaussian elimination}
 
-Elimination solves $A\mathbf x=\mathbf b$ directly, without
-finding an inverse, and also applies when $A$ is $m\times n$.
-Each step must preserve the solution set: swapping equations or
-subtracting a multiple of one equation from another is reversible.
-Apply the operation to the right-hand side as well as to the
-coefficients.
+For a rectangular or square system perform reversible row
+operations on the augmented matrix $(A\mid\mathbf b)$, so the
+right-hand side changes with the coefficients.
 
 \begin{eg}[A consistency condition from elimination]
 Consider
@@ -1178,9 +1164,8 @@ Consider
  6x_1+2x_2+4x_3&=b_3.
 \end{aligned}
 \]
-Use the first row to clear $x_1$, then the new second row to clear
-$x_2$ from the third row. Applying every operation also to the
-right-hand side gives
+The first pivot clears $x_1$ from rows 2 and 3; the second clears
+$x_2$ from row 3:
 \[
 \begin{aligned}
  \left(\begin{array}{rrr|l}
@@ -1196,16 +1181,16 @@ right-hand side gives
  \end{array}\right).
 \end{aligned}
 \]
-The last row imposes the condition $b_3-2b_2+2b_1=0$ on the data,
-not on $\mathbf x$. If it fails, there is no solution. If it holds,
-take $x_3=t$ freely. The second row gives $x_2=t-b_2+2b_1$;
-the first then gives the remaining coordinate. Thus all solutions are
+The last row requires $b_3-2b_2+2b_1=0$. If this holds, set $x_3=t$;
+back-substitution gives
 \[
- \mathbf x=
- \begin{pmatrix}(-3b_1+2b_2)/3\\-b_2+2b_1\\0\end{pmatrix}
- +t\begin{pmatrix}-1\\1\\1\end{pmatrix},
- \qquad t\in\mathbb R.
+ \begin{aligned}
+ x_2&=t-b_2+2b_1,\\
+ x_1&=\tfrac13(b_1-2x_2-t)=\tfrac13(2b_2-3b_1)-t .
+ \end{aligned}
 \]
+Varying $t\in\mathbb R$ gives all solutions. If the last row's
+condition fails, there is no solution.
 \end{eg}
 
 \begin{prop}[Echelon form and back-substitution]
@@ -1219,41 +1204,31 @@ in the corresponding unknown order, where
 The block $\widehat M$ is $r\times r$ upper triangular with
 $M_{ii}\ne0$ for $1\le i\le r$; $r=\operatorname{rank}A$.
 The system is consistent exactly when $d_{r+1}=\cdots=d_m=0$.
-In that case $x_{r+1},\ldots,x_n$ are arbitrary and the pivot
-unknowns $x_r,\ldots,x_1$ are determined successively. Undo any
-variable relabelling at the end.
+In that case the last $n-r$ variables are free and the pivot variables
+are determined by back-substitution. In particular, a consistent
+system is uniquely solvable if and only if $r=n$. Restore the original
+unknown order after solving.
 \end{prop}
 \begin{proof}
-\textit{Construction.}
-In the active submatrix choose a nonzero entry as the next pivot.
-Move its row and, if necessary, its column to the front of that
-submatrix. Then subtract the appropriate multiple of the pivot
-row from every row below it, making those entries in the pivot
-column zero. Repeat on the submatrix below and to the right of the
-pivot. If the active submatrix has no nonzero entry, no further
-pivot is possible. The previous pivots and the zeros below them
-are unchanged by these operations. This gives the asserted
-block form. In particular, a zero candidate pivot does not by
-itself imply that elimination is finished.
+In the remaining submatrix, move a nonzero entry to the pivot
+position by row and, if needed, column exchanges. At pivot $M_{ii}$,
+subtract $M_{ki}/M_{ii}$ times row $i$ from each row $k>i$.
+Repeat below and to the right. The preceding pivot columns retain
+their zeros below the diagonal, and the process stops when the
+remaining submatrix is zero.
 
-\textit{Rank.}
-The row operations amount to left multiplication by invertible
-matrices; column swaps permute the columns. Neither changes rank. The last $m-r$ rows of $M$ are zero, so its image has
-dimension at most $r$. The first $r$ columns are independent
-because the triangular equation $\widehat M\mathbf v=\mathbf 0$ forces
-$v_r,\ldots,v_1$ to vanish in that order. Hence
-$\operatorname{rank}M=\operatorname{rank}A=r$.
+The row and column operations preserve rank. The last $m-r$ rows
+are zero, while the first $r$ columns are independent because
+$\widehat M$ has nonzero diagonal. Thus
+$\operatorname{rank}A=\operatorname{rank}M=r$.
 
-\textit{Consistency and back-substitution.}
-The bottom rows have zero coefficients, so impose $d_i=0$ for
-$i>r$ on the data. When this holds, the last $n-r$ unknowns can
-be chosen freely. Then use the top rows in decreasing order of $i$:
+The bottom rows require $d_i=0$ for $i>r$. When they vanish,
+choose $x_{r+1},\ldots,x_n$ freely and determine the other variables
+in the order
 \[
  x_i=\frac{d_i-\sum_{j=i+1}^n M_{ij}x_j}{M_{ii}},
  \qquad i=r,r-1,\ldots,1.
 \]
-At each step the other coordinates in that row have already
-been fixed, either freely or by the subsequent rows.
 \end{proof}
 
 For a square coefficient matrix, row additions leave the

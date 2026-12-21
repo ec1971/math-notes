@@ -7,10 +7,6 @@
 \subsection{Changing bases in general}
 \label{sec:vm-basis-change}
 
-A change of bases keeps the map $T$ fixed but changes both the
-coordinates it takes as input and the coordinates in which its
-output is read.
-
 Let $T:V\to W$ be linear, with ordered bases
 $\mathbf e_1,\ldots,\mathbf e_n$ for $V$ and
 $\mathbf f_1,\ldots,\mathbf f_m$ for $W$. Its matrix $A\in\mathbb F^{m\times n}$
@@ -18,17 +14,14 @@ is defined by
 \[
   T(\mathbf e_i)=\sum_a \mathbf f_a A_{ai}.
 \]
-In particular, the $i$th column of $A$ gives the coordinates of
-$T(\mathbf e_i)$ in the codomain basis. If
-$\mathbf x=\sum_i x_i\mathbf e_i$ and $\mathbf y=T(\mathbf x)$,
-then
+Column $i$ records $T(\mathbf e_i)$ in the basis $(\mathbf f_a)$.
+By linearity,
 \[
-  T(\mathbf x)=\sum_i x_i T(\mathbf e_i)
-       =\sum_a\mathbf f_a\left(\sum_i A_{ai}x_i\right),
-  \qquad y_a=\sum_i A_{ai}x_i.
+  T\!\left(\sum_i x_i\mathbf e_i\right)
+   =\sum_i x_iT(\mathbf e_i)=\sum_a\mathbf f_a\left(\sum_i A_{ai}x_i\right).
 \]
-Thus $Y=AX$, where $X$ and $Y$ are the coordinate columns of
-$\mathbf x$ and $\mathbf y$ in their respective bases.
+Thus $Y=AX$, where $X,Y$ are the coordinate columns in their
+respective bases.
 
 Now let $\mathbf e'_i$ and $\mathbf f'_a$ be new bases of $V$ and $W$,
 and let $A'$ represent the same map in these bases. Define
@@ -37,10 +30,9 @@ $P\in\mathbb F^{n\times n}$ and $Q\in\mathbb F^{m\times m}$ by
   \mathbf e'_i=\sum_j\mathbf e_j P_{ji},\qquad
   \mathbf f'_a=\sum_b\mathbf f_b Q_{ba}.
 \]
-Their columns are the new basis vectors expressed in the old bases.
-These columns are independent because the new vectors form bases,
-so $P$ and $Q$ are invertible. Reversing the roles of the bases
-replaces $P,Q$ by $P^{-1},Q^{-1}$.
+Their columns give the new basis vectors in old coordinates.
+Since those vectors form bases, $P,Q$ are invertible; reversing
+the change of bases replaces them by $P^{-1},Q^{-1}$.
 
 \begin{prop}[Matrix of a linear map after a change of bases]
 With the conventions above,
@@ -65,24 +57,19 @@ The columns give
   \quad P=\begin{pmatrix}1&1\\-1&1\end{pmatrix},
   \quad Q=\begin{pmatrix}1&0&1\\0&1&0\\-1&0&1\end{pmatrix}.
 \]
-The columns of $AP$ give the images of the new domain basis vectors
-in the old codomain basis. Multiplying by $Q^{-1}$ expresses
-those same images in the new codomain basis:
+The columns of $AP$ are the images of the new input basis vectors,
+still in the old output coordinates. Convert them by $Q^{-1}$:
 \[
  \begin{aligned}
  AP&=\begin{pmatrix}2&0\\0&4\\-2&0\end{pmatrix},\\
- A'&=Q^{-1}AP=\begin{pmatrix}2&0\\0&4\\0&0\end{pmatrix}.
+ A'&=\begin{pmatrix}\tfrac12&0&-\tfrac12\\0&1&0\\
+                       \tfrac12&0&\tfrac12\end{pmatrix}
+      \begin{pmatrix}2&0\\0&4\\-2&0\end{pmatrix}
+    =\begin{pmatrix}2&0\\0&4\\0&0\end{pmatrix}.
  \end{aligned}
 \]
-The columns agree with the direct calculation
-\[
- \begin{aligned}
- T(\mathbf e'_1)&=T(\mathbf e_1)-T(\mathbf e_2)
-       =2(\mathbf f_1-\mathbf f_3)=2\mathbf f'_1,\\
- T(\mathbf e'_2)&=T(\mathbf e_1)+T(\mathbf e_2)
-       =4\mathbf f_2=4\mathbf f'_2.
- \end{aligned}
-\]
+Directly, $T(\mathbf e'_1)=2(\mathbf f_1-\mathbf f_3)=2\mathbf f'_1$
+and $T(\mathbf e'_2)=4\mathbf f_2=4\mathbf f'_2$.
 \end{eg}
 
 \begin{proof}[Proof of the change-of-bases formula]
@@ -97,17 +84,13 @@ Expand $T(\mathbf e'_i)$ in the old codomain basis in two ways:
         =\sum_{a,b}\mathbf f_a Q_{ab}A'_{bi}.
   \end{aligned}
 \]
-Fix the input $\mathbf e'_i$ and the output basis vector
-$\mathbf f_a$. Since the output basis is independent, the two
-coefficients of $\mathbf f_a$ must agree:
+For fixed $(a,i)$, compare the coefficients of $\mathbf f_a$:
 \[
  \underbrace{\sum_j A_{aj}P_{ji}}_{(AP)_{ai}}
     =\underbrace{\sum_b Q_{ab}A'_{bi}}_{(QA')_{ai}}.
 \]
-The dummy index $j$ runs over the old domain basis, whereas $b$ runs
-over the new codomain basis; neither changes the fixed pair $(a,i)$.
-As the equality holds for every such pair, $AP=QA'$.
-Left multiplication by $Q^{-1}$ gives $A'=Q^{-1}AP$.
+Here $j$ runs over the old input basis and $b$ over the new output
+basis. Thus $AP=QA'$, giving $A'=Q^{-1}AP$.
 \end{proof}
 
 \subsubsection{The coordinate-column calculation}
@@ -133,21 +116,14 @@ the standard basis need not be its coordinates in the chosen basis:
 Thus $X=(3,2)^\top$, not $(5,1)^\top$.
 \end{eg}
 
-The diagram of coordinate changes can therefore be read from right
-to left in the product:
+The alternative derivation follows the coordinate columns:
 \[
   X'\ \xrightarrow{\ P\ }\ X
      \ \xrightarrow{\ A\ }\ Y
      \ \xrightarrow{\ Q^{-1}\ }\ Y'.
 \]
-Reading the arrows in order gives
-\[
- Y'=Q^{-1}Y=Q^{-1}AX=(Q^{-1}AP)X',
- \qquad\text{where also }Y'=A'X'.
-\]
-Every new input column $X'$ occurs, so the two matrices agree.
-The first arrow changes the input to old coordinates; the last
-changes the output back to new coordinates.
+The composite sends $X'$ to $Q^{-1}APX'$, while by definition
+$Y'=A'X'$. Hence $A'=Q^{-1}AP$.
 
 \subsubsection{Endomorphisms and eigenbases}
 
@@ -166,18 +142,16 @@ then
   P=(\mathbf v_1\ \cdots\ \mathbf v_n),\qquad
   P^{-1}AP=\operatorname{diag}(\lambda_1,\ldots,\lambda_n).
 \]
-Indeed $AP=P\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$ says
-exactly that each column of $P$ is an eigenvector with the stated
-eigenvalue. Thus diagonalisability is equivalent to existence of an
-eigenbasis. For a Hermitian matrix $A^\dagger=A$ one can choose an
-orthonormal eigenbasis; then $P^\dagger=P^{-1}$.
+Thus an eigenbasis is precisely a basis in which the matrix is
+diagonal. For a Hermitian $A$ the eigenbasis can be chosen
+orthonormal, so $P^{-1}=P^\dagger$.
 
 \subsection{Jordan canonical (normal) form}
 
-If there are too few eigenvectors to diagonalise $A$, choose
-basis vectors whose images under $A-\lambda I$ are the preceding
-vectors in a chain. In dimension two, this gives one extra $1$
-above the diagonal.
+In the defective two-dimensional case, replace a second
+eigenvector by a vector $\mathbf w$ with
+$(A-\lambda I)\mathbf w$ a nonzero eigenvector. This gives one
+entry above the diagonal.
 
 \subsubsection{The two-dimensional cases}
 
@@ -221,9 +195,8 @@ then
  A\mathbf u=\lambda\mathbf u,\qquad
  A\mathbf w=\mathbf u+\lambda\mathbf w .
 \]
-These two images are the columns of $J_2(\lambda)$ in the basis
-$(\mathbf u,\mathbf w)$. The coefficient $1$ is in row $1$,
-column $2$ because $\mathbf u$ occurs in the image of $\mathbf w$.
+The coefficient $1$ is in entry $(1,2)$: it is the coefficient
+of $\mathbf u$ in the second image.
 \end{proof}
 
 \begin{eg}[Constructing the basis directly]
@@ -236,10 +209,9 @@ Set $N=A-3I=\begin{pmatrix}-2&4\\-1&2\end{pmatrix}$.
 By \hyperref[sec:vm-eigenvalues-and-eigenvectors]{Cayley--Hamilton}, $N^2=0$. Choose a vector $\mathbf w$ with
 $N\mathbf w\ne\mathbf0$, for instance $\mathbf w=(1,0)^\top$,
 and put $\mathbf u=N\mathbf w=(-2,-1)^\top$.
-Then $N\mathbf u=N^2\mathbf w=\mathbf0$, but $N\mathbf w=\mathbf u\ne
-\mathbf0$. A multiple of $\mathbf u$ would be killed by $N$, so
-$\mathbf w$ cannot be such a multiple. In the ordered basis
-$(\mathbf u,\mathbf w)$ the images are
+Then $N\mathbf u=N^2\mathbf w=\mathbf0$, whereas
+$N\mathbf w\ne\mathbf0$, so $\mathbf u,\mathbf w$ are independent.
+In this order the basis images are
 \[
  A\mathbf u=3\mathbf u,\qquad A\mathbf w=\mathbf u+3\mathbf w .
 \]
@@ -284,21 +256,16 @@ occur in more than one block. A matrix is diagonalisable if and only
 if all its Jordan blocks have size $1$.
 \end{thm}
 
-The general existence proof is deferred to Part IB. Working over
-$\mathbb C$ guarantees that the characteristic polynomial splits;
-the $2\times2$ argument is not a proof of the general case.
+The general existence proof is deferred to Part IB.
 
 \begin{proof}[Diagonalisability criterion]
-$(\Rightarrow)$ The characteristic polynomial multiplies across
-blocks, whereas the kernel of $J-\lambda I$ is the direct sum of
-the kernels on its blocks. A $\lambda$-block of size $p$ contributes
-$p$ to $M_\lambda$ but only $1$ to $m_\lambda$. A $\mu$-block with
-$\mu\ne\lambda$ contributes to neither count, because the shifted
-block is triangular with nonzero diagonal $\mu-\lambda$. A block
-larger than $1$ therefore forces $m_\lambda<M_\lambda$ for its
-eigenvalue, which is impossible if $A$ is diagonalisable.
-
-$(\Leftarrow)$ If every block has size $1$, then $J$ itself is diagonal.
+A $\lambda$-block of size $p$ contributes $p$ to $M_\lambda$ and
+$1$ to $m_\lambda$, since the determinant multiplies across blocks
+and their kernels form a direct sum. A block for $\mu\ne\lambda$
+contributes to neither: $J_p(\mu)-\lambda I$ is invertible.
+Thus any block larger than $1$ makes $m_\lambda<M_\lambda$ and rules
+out diagonalisability. Conversely, if all blocks have size $1$,
+then $J$ is diagonal.
 \end{proof}
 
 \subsection{Quadrics and conics}
@@ -335,11 +302,9 @@ $\mathbf z=P^\top\mathbf y$ the quadric is
 \]
 \end{prop}
 \begin{proof}
-Choose the translation so that its cross term reproduces
-$\mathbf b^\top\mathbf x$. Indeed, for $\mathbf y=\mathbf x+\mathbf d$,
-symmetry gives $2\mathbf d^\top A\mathbf x=(2A\mathbf d)^\top\mathbf x$.
-Thus we want $2A\mathbf d=\mathbf b$, and invertibility gives
-$\mathbf d=\tfrac12A^{-1}\mathbf b$. Now
+For $\mathbf y=\mathbf x+\mathbf d$, symmetry makes the cross term
+$(2A\mathbf d)^\top\mathbf x$. Match it to $\mathbf b^\top\mathbf x$
+by taking $\mathbf d=\tfrac12A^{-1}\mathbf b$. Then
 \[
  \begin{aligned}
  \mathbf y^\top A\mathbf y
@@ -439,15 +404,15 @@ orthogonal changes or translations.
 
 \subsubsection{Focus, directrix and polar form of a conic}
 
-The following description, developed in Zhang's conics section,
-concerns nondegenerate conics. For a focus $F$, a line $D$ not through
-$F$, and eccentricity $e>0$, the focus--directrix equation is
+A nondegenerate conic can be described by a focus $F$ and a
+directrix $D$ not through $F$. For eccentricity $e>0$, the
+focus--directrix equation is (Zhang)
 \[
        |\mathbf x-F|=e\,\operatorname{dist}(\mathbf x,D).
 \]
 It gives an ellipse for $0<e<1$, a parabola for $e=1$ and a hyperbola
-for $e>1$. The circle is the $e=0$ limiting case of the ellipses,
-with coincident foci; it does not have a finite directrix.
+for $e>1$. The circle is the $e=0$ limit of the ellipses at fixed semimajor
+axis, with coincident foci and no finite directrix.
 
 \begin{eg}[Cartesian forms and dimensions]
 For a central conic choose $a>0$, focus $(ae,0)$ and directrix
@@ -472,25 +437,25 @@ $(x-a)^2+y^2=(x+a)^2$, hence $y^2=4ax$.
 For polar coordinates with origin $F$, orient the polar axis
 toward the directrix, and let $d$ be its distance from $F$.
 Then the exact relation is $r=e|d-r\cos\theta|$.
-Where the point and focus are on the same side of the directrix,
+Put $\ell=ed$. On the focus side of $D$, solving the distance
+equation gives
 \[
- r=\frac{\ell}{1+e\cos\theta},\qquad \ell=ed.
+ r=\frac{\ell}{1+e\cos\theta},\qquad
+ \ell=
+ \begin{cases}
+ a(1-e^2) & \text{ellipse},\\
+ 2a & \text{parabola},\\
+ a(e^2-1) & \text{hyperbola}.
+ \end{cases}
 \]
-For a central conic the above Cartesian data give
-$d=|a/e-ae|$, so $\ell=a|1-e^2|$; for the parabola $d=2a$ and
-$\ell=2a$. The formula then gives respectively the three focal
-polar equations with numerators $a(1-e^2)$, $a(e^2-1)$ and $2a$.
-For a hyperbola this branch formula is used only for angles
-giving positive $r$; the other side of the directrix is described
-by retaining the absolute value in the distance equation.
+Indeed $d=|a/e-ae|$ for either central conic and $d=2a$ for a
+parabola. Use the formula only where its denominator is positive.
+For the other hyperbola branch, on the far side of $D$, the
+other sign gives $r=\ell/(e\cos\theta-1)$ where $e\cos\theta>1$.
 
 \subsection{Symmetries and transformation groups}
 
 \subsubsection{Orthogonal transformations and rotations}
-
-An orthogonal transformation respects Euclidean geometry.
-We can recognise it either from the inner product it preserves or
-from the rows and columns of its matrix.
 
 \begin{prop}[Recognising orthogonal matrices]
 For a real $n\times n$ matrix $R$, the following are equivalent.
@@ -505,17 +470,13 @@ For a real $n\times n$ matrix $R$, the following are equivalent.
 \begin{proof}
 Either identity in (1) implies $R^{-1}=R^\top$, since $R$ is square.
 
-\textit{(1) $\Longleftrightarrow$ (2).}
-$(\Rightarrow)$ Substitute $R^\top R=I$ into
-$(R\mathbf x)\cdot(R\mathbf y)=\mathbf x^\top R^\top R\mathbf y$.
-$(\Leftarrow)$ Evaluate at each pair of standard basis vectors:
-$(R^\top R)_{ij}=\mathbf e_i^\top R^\top R\mathbf e_j=\delta_{ij}$.
-
-\textit{(1) $\Longleftrightarrow$ (3), and (1) $\Longleftrightarrow$ (4).}
-The entry $(R^\top R)_{ij}$ is the dot product of columns $i,j$,
-whereas $(RR^\top)_{ij}$ is the dot product of rows $i,j$.
-In either case these entries equal $\delta_{ij}$ precisely when
-the corresponding $n$ vectors form an orthonormal basis.
+Preservation of the dot product means
+$\mathbf x^\top R^\top R\mathbf y=\mathbf x^\top\mathbf y$
+for all $\mathbf x,\mathbf y$. Testing the standard basis pairs
+gives $(R^\top R)_{ij}=\delta_{ij}$, and this identity also suffices.
+The entries of $R^\top R$ are column dot products; those of
+$RR^\top$ are row dot products. Hence the corresponding $n$
+vectors form an orthonormal basis exactly when the product is $I$.
 \end{proof}
 
 \begin{defi}[Orthogonal and special orthogonal groups]
@@ -571,9 +532,8 @@ axes or re-express a fixed vector in rotated axes.
 
 \subsubsection{Two-dimensional Minkowski space}
 
-We now ask which matrices preserve a pairing in which the two
-coordinate directions contribute with opposite signs, instead of
-the Euclidean dot product.
+Replace the Euclidean dot product by a form in which the
+two coordinate directions have opposite signs.
 
 \begin{defi}[Minkowski metric]
 On $\mathbb R^2$, with coordinates indexed by $0,1$, the
@@ -605,14 +565,10 @@ Let $M$ be a real $2\times2$ matrix.
 \end{enumerate}
 \end{prop}
 \begin{proof}
-\textit{(1)} For every $\mathbf x,\mathbf y$,
-\[
-  (M\mathbf x,M\mathbf y)_J
-   =\mathbf x^\top (M^\top JM)\mathbf y.
-\]
-$(\Rightarrow)$ Test $\mathbf x=\mathbf e_i$ and $\mathbf y=\mathbf e_j$:
-equality of the pairings gives $(M^\top JM)_{ij}=J_{ij}$.
-$(\Leftarrow)$ Substitute $M^\top JM=J$ into the displayed formula.
+\textit{(1)} The transformed form is
+$(M\mathbf x,M\mathbf y)_J=\mathbf x^\top M^\top JM\mathbf y$.
+Equality with $\mathbf x^\top J\mathbf y$ for the standard basis
+pairs is exactly $M^\top JM=J$, which also suffices.
 
 \textit{(2)} Taking determinants gives $(\det M)^2\det J=\det J$.
 Since $\det J=-1$, this yields $\det M=\pm1$, so $M$ is invertible.
@@ -620,27 +576,20 @@ The first column satisfies
 $(M\mathbf e_0,M\mathbf e_0)_J=(\mathbf e_0,\mathbf e_0)_J=1$,
 that is, $M_{00}^2-M_{10}^2=1$. Hence $|M_{00}|\ge1$.
 
-\textit{(3)} The identity and compositions preserve the form.
-For inverses, substitute $\mathbf x=M^{-1}\mathbf u$ and
-$\mathbf y=M^{-1}\mathbf w$ into the preservation identity to obtain
-$(\mathbf u,\mathbf w)_J=(M^{-1}\mathbf u,M^{-1}\mathbf w)_J$.
+\textit{(3)} The identity and products preserve the form.
+For an inverse, apply the preservation identity to
+$M^{-1}\mathbf u,M^{-1}\mathbf w$.
 \end{proof}
 
 \subsubsection{Lorentz transformations}
 
-In the convention here the two-dimensional Lorentz group of
-boosts is the part with $\det M=1$ and $M_{00}\ge1$. The columns
-of such a matrix must have the same pairings as
-$\mathbf e_0,\mathbf e_1$. This determines the first column up to
-one parameter, then fixes the second column up to a sign.
-
-\emph{First column.} Write it as $(a,b)^\top$. Its Minkowski
-square is $1$, so $a^2-b^2=1$. Choose the unique real $\theta$
-with $b=\sinh\theta$; then $a\ge1$ forces $a=\cosh\theta$.
-
-\emph{Second column.} Write it as $(p,q)^\top$. Orthogonality
-gives $ap-bq=0$. As $a\ne0$, we have $p=bq/a$, so the column
-is $k(b,a)^\top$ with $k=q/a$. The two remaining conditions give
+The two-dimensional Lorentz group of boosts consists of the
+matrices preserving $J$ with $\det M=1$ and $M_{00}\ge1$. Let
+$(a,b)^\top$ and $(p,q)^\top$ be the two columns. The first has
+$a^2-b^2=1$ with $a\ge1$, so write
+$(a,b)=(\cosh\theta,\sinh\theta)$. Orthogonality gives $ap-bq=0$,
+hence $(p,q)=k(b,a)$. The Minkowski square of this column fixes
+its magnitude; the determinant fixes its sign:
 \[
  \begin{aligned}
  p^2-q^2&=k^2(b^2-a^2)=-k^2=-1

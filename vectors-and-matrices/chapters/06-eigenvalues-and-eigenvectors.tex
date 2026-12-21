@@ -6,17 +6,11 @@
 
 \subsection{Eigenvalues and eigenvectors}
 
-An eigenvector is a direction on which the map acts by scalar
-multiplication.
-
 \begin{defi}
 Let $T:V\to V$ be linear over $\mathbb F=\mathbb R$ or $\mathbb C$.
 A nonzero vector $\mathbf v\in V$ is an \emph{eigenvector} with
 \emph{eigenvalue} $\lambda\in\mathbb F$ if $T(\mathbf v)=\lambda\mathbf v$.
 \end{defi}
-
-For a matrix $A$ on $\mathbb F^n$, subtracting $\lambda I$ turns
-the search for an eigenvector into a search for a nontrivial kernel.
 
 \begin{defi}[Characteristic polynomial]
 The \emph{characteristic polynomial} of an $n\times n$ matrix $A$
@@ -43,26 +37,26 @@ invertibility criterion in \autoref{sec:vm-determinants-and-inverses}.
 \begin{eg}[A complex matrix with distinct roots]
 For $A=\begin{pmatrix}2&i\\-i&2\end{pmatrix}$ on $\mathbb C^2$,
 \[
-  \chi_A(t)=(2-t)^2-1=(1-t)(3-t).
+  \chi_A(t)=\begin{vmatrix}2-t&i\\-i&2-t\end{vmatrix}
+           =(2-t)^2-1=(1-t)(3-t).
 \]
-At either root the two rows of $A-\lambda I$ are proportional,
-so the first row suffices. The resulting directions are
+At each root the second row is a multiple of the first, so
 \[
  \begin{aligned}
- \lambda=1:\quad &v_1+iv_2=0\quad\Longrightarrow\quad
-       \mathbf v=v_1(1,i)^\top,\\
- \lambda=3:\quad &-v_1+iv_2=0\quad\Longrightarrow\quad
-       \mathbf v=v_1(1,-i)^\top .
+ \lambda=1:\quad &v_1+iv_2=0
+       &&\Longrightarrow\quad (v_1,v_2)^\top=v_1(1,i)^\top,\\
+ \lambda=3:\quad &-v_1+iv_2=0
+       &&\Longrightarrow\quad (v_1,v_2)^\top=v_1(1,-i)^\top,
  \end{aligned}
+ \qquad v_1\ne0.
 \]
-In both cases $v_1\ne0$ for an eigenvector.
 \end{eg}
 
 \begin{eg}[A double root with only one eigenvector direction]
 For $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ on $\mathbb R^2$,
-$\chi_A(t)=(1-t)^2$. At the sole eigenvalue $1$ the equation is
-$v_2=0$, so all eigenvectors are nonzero multiples of $(1,0)^\top$.
-A double root therefore need not give two independent eigenvectors.
+$\chi_A(t)=(1-t)^2$. At the sole eigenvalue,
+$(A-I)\mathbf v=(v_2,0)^\top=\mathbf0$, so the eigenvectors
+are the nonzero multiples of $(1,0)^\top$.
 \end{eg}
 
 \begin{eg}
@@ -73,17 +67,17 @@ For the plane rotation
   \qquad
   \chi_U(t)=t^2-2t\cos\theta+1.
 \]
-Over $\mathbb C$, the roots are $e^{\pm i\theta}$. The sign in the
-corresponding eigenvector is determined by the first row:
+Over $\mathbb C$, the roots are $e^{\pm i\theta}$, and the
+eigenvector signs can be read off from
 \[
  U\binom{1}{\mp i}
    =\binom{\cos\theta\pm i\sin\theta}
          {\sin\theta\mp i\cos\theta}
    =e^{\pm i\theta}\binom{1}{\mp i}.
 \]
-For $\sin\theta\ne0$ there is no real eigenvalue.
-When $\theta\in\pi\mathbb Z$, $U=\cos\theta\,I$; the roots coincide,
-and every nonzero vector over the chosen field is an eigenvector.
+If $\sin\theta\ne0$, there is no real eigenvalue; in particular
+the quarter-turn has $\chi_U(t)=t^2+1$. If $\sin\theta=0$,
+then $U=\cos\theta\,I$ and every nonzero vector is an eigenvector.
 \end{eg}
 
 \begin{prop}[Characteristic roots, trace and determinant]
@@ -98,24 +92,23 @@ Let $A$ be $n\times n$ with $n\ge1$.
 \end{enumerate}
 \end{prop}
 \begin{proof}
-\textit{(1)} In the determinant expansion of $A-tI$, the identity
-permutation gives $\prod_j(A_{jj}-t)$. Any other permutation moves
-at least two indices, selecting at least two off-diagonal entries
-with no $t$ in them. Thus only the identity term can contribute to
-degrees $n$ and $n-1$. Its leading coefficient is $(-1)^n$, so the
-fundamental theorem of algebra gives the stated factorisation.
-
-\textit{(2)} To get $t^{n-1}$ in the identity term, choose $A_{jj}$
-from one factor and $-t$ from all the others. In the factored
-polynomial choose $-\lambda_j$ from one factor and $t$ from the
-others. The coefficients are respectively
-$(-1)^{n-1}\sum_j A_{jj}$ and $(-1)^{n-1}\sum_j\lambda_j$.
-
-\textit{(3)} Put $t=0$ in the factorisation.
-
-\textit{(4)} For real $A$ the coefficients are real. Conjugating
-the factorisation $(t-\lambda)^m f(t)$ with $f(\lambda)\ne0$ shows that
-$\overline{\lambda}$ has the same multiplicity.
+A nonidentity permutation selects at least two off-diagonal
+entries of $A-tI$, so its term has degree at most $n-2$. The
+identity term gives the two highest coefficients:
+\[
+ \begin{aligned}
+ \prod_j(A_{jj}-t)
+    &=(-1)^n t^n+(-1)^{n-1}\left(\sum_j A_{jj}\right)t^{n-1}\\
+    &\quad+\text{terms of degree at most }n-2 .
+ \end{aligned}
+\]
+The fundamental theorem of algebra gives the factorisation in (1).
+In that factorisation the coefficient of $t^{n-1}$ is
+$(-1)^{n-1}\sum_j\lambda_j$, and the constant term is
+$\prod_j\lambda_j$. This proves (2) and (3).
+If $A$ is real, conjugating the coefficients of the factorisation
+$(t-\lambda)^m f(t)$, where $f(\lambda)\ne0$, preserves
+$\chi_A$ and gives the same multiplicity at $\overline{\lambda}$.
 \end{proof}
 
 For a diagonal matrix these facts are immediate: its diagonal entries
@@ -124,10 +117,6 @@ a real matrix a non-real characteristic root is an eigenvalue only
 after the field is extended to $\mathbb C$.
 
 \subsection{Eigenspaces and multiplicities}
-
-The characteristic polynomial counts how often a root occurs;
-the kernel of $A-\lambda I$ counts the independent directions
-available at that root.
 
 \begin{defi}[Eigenspace and multiplicities]
 For an eigenvalue $\lambda$ of $A$, its \emph{eigenspace} is
@@ -142,14 +131,10 @@ $\lambda$ as a root of $\chi_A$, so
 $\chi_A(t)=(t-\lambda)^{M_\lambda}f(t)$ with $f(\lambda)\ne0$.
 \end{defi}
 
-The zero vector belongs to $E_\lambda$ but is not an eigenvector.
-In particular $m_\lambda\ge1$. The bound $m_\lambda\le M_\lambda$
-will follow from the basis calculation below.
-
-The \emph{defect} of $\lambda$ (Zhang) is
-$\Delta_\lambda=M_\lambda-m_\lambda$; it measures how many
-eigenvector directions are missing relative to the algebraic
-multiplicity.
+The zero vector belongs to $E_\lambda$, though it is not an
+eigenvector. For an eigenvalue $1\le m_\lambda\le M_\lambda$
+(the upper bound is proved below). Zhang calls
+$\Delta_\lambda=M_\lambda-m_\lambda$ the \emph{defect}.
 
 \begin{eg}
 Let
@@ -173,8 +158,7 @@ Therefore
   E_5=\operatorname{span}\{(1,2,-1)^\top\},\qquad
   E_{-3}=\operatorname{span}\{(-2,1,0)^\top,(3,0,1)^\top\}.
 \]
-The geometric multiplicities are $1$ and $2$, agreeing with the
-respective algebraic multiplicities.
+Thus $m_5=M_5=1$ and $m_{-3}=M_{-3}=2$.
 \end{eg}
 
 \begin{eg}
@@ -191,6 +175,35 @@ $v_1=-v_2+v_3$ and
 Hence $m_{-2}=2<3=M_{-2}$, so $\Delta_{-2}=1$.
 \end{eg}
 
+\begin{eg}[A single eigenvector direction in dimension three (Zhang)]
+For $A=\begin{pmatrix}4&1&0\\0&4&1\\0&0&4\end{pmatrix}$,
+triangularity gives $\chi_A(t)=(4-t)^3$. Since
+$(A-4I)\mathbf v=(v_2,v_3,0)^\top$, we have
+$E_4=\operatorname{span}\{(1,0,0)^\top\}$ and
+$M_4=3$, $m_4=1$, $\Delta_4=2$.
+\end{eg}
+
+\begin{eg}[Eigenspaces of reflection and rotation (Zhang)]
+Let $\mathbf n\ne\mathbf0$. Reflection in the plane
+$\mathbf n^\perp$ fixes that plane and negates $\mathbf n$:
+\[
+ E_1=\mathbf n^\perp,\qquad E_{-1}=\operatorname{span}\{\mathbf n\},
+ \qquad \chi_H(t)=(1-t)^2(-1-t).
+\]
+Thus the geometric and algebraic multiplicities are $2$ at $1$
+and $1$ at $-1$. A rotation about $\mathbf n$ fixes
+$\operatorname{span}\{\mathbf n\}$ and rotates $\mathbf n^\perp$
+through $\theta$. In an adapted basis,
+\[
+ \chi_R(t)=(1-t)(t^2-2t\cos\theta+1).
+\]
+If $\sin\theta\ne0$, the only real eigenspace is
+$E_1=\operatorname{span}\{\mathbf n\}$; the complex roots on
+$\mathbf n^\perp$ are $e^{\pm i\theta}$.
+For a half-turn, $E_{-1}=\mathbf n^\perp$; for a full turn,
+$R=I$ and $E_1=\mathbb R^3$.
+\end{eg}
+
 \begin{prop}[Independence across distinct eigenspaces]
 Eigenvectors $\mathbf v_1,\ldots,\mathbf v_r$ with pairwise distinct
 eigenvalues $\lambda_1,\ldots,\lambda_r$ are linearly independent.
@@ -198,11 +211,9 @@ More generally, the union of bases chosen for the corresponding
 eigenspaces is linearly independent.
 \end{prop}
 \begin{proof}
-For the first assertion, use contradiction: applying $A-\lambda_1I$
-can remove the term from $E_{\lambda_1}$ without removing any of the
-other nonzero terms. Choose a nontrivial relation
-$\sum_j a_j\mathbf v_j=\mathbf0$ with as few nonzero coefficients as
-possible, and relabel so $a_1\ne0$. Then
+Choose a nontrivial relation $\sum_j a_j\mathbf v_j=\mathbf0$
+with as few nonzero coefficients as possible, and relabel so
+$a_1\ne0$. Applying $A-\lambda_1I$ removes the first term:
 \[
  \mathbf0=(A-\lambda_1I)\sum_j a_j\mathbf v_j
      =\sum_j a_j(\lambda_j-\lambda_1)\mathbf v_j
@@ -212,23 +223,21 @@ There were at least two nonzero coefficients, because no $\mathbf v_j$
 is zero. For $j>1$ the factor $\lambda_j-\lambda_1$ is nonzero, so we
 have removed exactly one coefficient, contradicting minimality.
 
-Alternatively, applying $\prod_{j\ne k}(A-\lambda_jI)$ to the relation
-kills all terms except
-$a_k\prod_{j\ne k}(\lambda_k-\lambda_j)\mathbf v_k$.
-The nonzero factors imply $a_k=0$ for each $k$.
-
-For the union of bases, group a relation by eigenspace to obtain
-$\sum_j\mathbf w_j=\mathbf0$ with $\mathbf w_j\in E_{\lambda_j}$.
-The same product isolates $\mathbf w_k$ and forces it to vanish.
-Independence within each chosen basis then forces all original
-coefficients to vanish.
+Alternatively, for a relation grouped as
+$\sum_j\mathbf w_j=\mathbf0$, with $\mathbf w_j\in E_{\lambda_j}$,
+apply $\prod_{j\ne k}(A-\lambda_jI)$. Every term except the
+$k$th has a zero factor, leaving
+\[
+ \mathbf0=\left(\prod_{j\ne k}(\lambda_k-\lambda_j)\right)\mathbf w_k .
+\]
+Thus $\mathbf w_k=\mathbf0$ for every $k$. This proves the first
+assertion by taking $\mathbf w_k=a_k\mathbf v_k$, and the second by
+using independence of the basis within each eigenspace.
 \end{proof}
 
 \subsection{Diagonalisability and similarity}
 
 \subsubsection{The eigenbasis criterion}
-
-In an eigenbasis, $A$ scales each coordinate separately.
 
 \begin{prop}[An eigenbasis gives a diagonal matrix]
 Let $A$ be an $n\times n$ matrix over $\mathbb F=\mathbb R$
@@ -242,22 +251,14 @@ invertible matrix $P$ over $\mathbb F$ such that
 In this case $A$ is \emph{diagonalisable} over $\mathbb F$.
 \end{prop}
 \begin{proof}
-For $P=(\mathbf v_1\ \cdots\ \mathbf v_n)$, column $i$ of $AP$
-is $A\mathbf v_i$, and column $i$ of $PD$ is $\lambda_i\mathbf v_i$.
-Whenever $P$ is invertible, this gives
+Let $P=(\mathbf v_1\ \cdots\ \mathbf v_n)$. Comparing column $i$
+of $AP$ and $PD$ gives
 \[
- P^{-1}AP=D
- \quad\Longleftrightarrow\quad AP=PD
- \quad\Longleftrightarrow\quad A\mathbf v_i=\lambda_i\mathbf v_i
-                 \quad (1\le i\le n).
+ AP=PD \iff A\mathbf v_i=\lambda_i\mathbf v_i
+                  \quad (1\le i\le n).
 \]
-$(\Rightarrow)$ Given an eigenbasis, put its vectors in the columns
-of $P$. This makes $P$ invertible, and the eigenvector equations give
-$P^{-1}AP=D$.
-
-$(\Leftarrow)$ Given an invertible $P$ with $P^{-1}AP=D$, the column
-equations show that its columns are eigenvectors. Invertibility means
-that they form a basis.
+When the columns form a basis, $P$ is invertible and
+$AP=PD\iff P^{-1}AP=D$. This proves both directions.
 \end{proof}
 
 \begin{eg}
@@ -413,15 +414,14 @@ $B-tI=P^{-1}(A-tI)P$. Apply (4) to the shifted matrices.
 
 \subsubsection{Real eigenvalues and orthogonal eigenspaces}
 
-For $A^\dagger=A$, moving $A$ across an inner product leaves the
-matrix unchanged:
+A matrix $A$ is Hermitian if $A^\dagger=A$. Then
 \[
  (A\mathbf v)^\dagger\mathbf w
    =\mathbf v^\dagger A^\dagger\mathbf w
    =\mathbf v^\dagger A\mathbf w .
 \]
-A scalar from the first slot is conjugated; a scalar from the second
-slot is not.
+Here $\mathbf v^\dagger\mathbf w=\sum_i\overline v_iw_i$;
+for real vectors this is the dot product.
 
 \begin{prop}[Eigenvalues and eigenspaces of a Hermitian matrix]
 Let $A$ be Hermitian.
@@ -467,17 +467,16 @@ $\mathbb C$; it is also independent over $\mathbb C$, by separating
 real and imaginary parts of a linear relation.
 \end{proof}
 
-For completeness, the Gram--Schmidt construction used by Zhang
-works with the complex inner product as well as the real one.
-Starting with independent $\mathbf w_1,\ldots,\mathbf w_r$, define
-successively
+To choose an orthonormal basis of an eigenspace, use Zhang's
+complex Gram--Schmidt construction. For independent
+$\mathbf w_1,\ldots,\mathbf w_r$ put
 \[
  \mathbf v_j=\mathbf w_j-\sum_{i<j}
         \mathbf u_i(\mathbf u_i^\dagger\mathbf w_j),
  \qquad \mathbf u_j=\frac{\mathbf v_j}{\|\mathbf v_j\|}.
 \]
-The subtracted terms are the projections onto the preceding
-orthonormal vectors. In fact, for $k<j$,
+The subtracted projections make $\mathbf v_j$ orthogonal to
+the preceding vectors: for $k<j$,
 \[
  \mathbf u_k^\dagger\mathbf v_j
   =\mathbf u_k^\dagger\mathbf w_j
@@ -589,6 +588,13 @@ of the form
 \]
 where $A$ is real symmetric.
 \end{defi}
+
+For an arbitrary real matrix $M$, only its symmetric part contributes:
+if $K=\tfrac12(M-M^\top)$, then
+$\mathbf x^\top K\mathbf x=(\mathbf x^\top K\mathbf x)^\top
+=\mathbf x^\top K^\top\mathbf x=-\mathbf x^\top K\mathbf x$.
+Consequently $\mathbf x^\top M\mathbf x
+=\mathbf x^\top\bigl(\tfrac12(M+M^\top)\bigr)\mathbf x$.
 
 \begin{prop}[Principal axes]
 For the symmetric matrix $A$ of a quadratic form, take an orthonormal
@@ -720,9 +726,8 @@ Recall the sign convention
   \chi_A(t)=\det(A-tI)=c_0+c_1t+\cdots+c_nt^n,
   \qquad c_0=\det A,\quad c_n=(-1)^n.
 \]
-First form this scalar polynomial and \emph{then} evaluate it at
-$A$. The symbol $\chi_A(A)$ is not a determinant with a matrix
-substituted into its scalar argument.
+Here $\chi_A(A)$ means evaluation of the scalar polynomial at $A$,
+not substitution into the determinant.
 
 \begin{thm}[Cayley--Hamilton]
 Every square matrix $A$ satisfies its characteristic equation:
@@ -731,19 +736,13 @@ Every square matrix $A$ satisfies its characteristic equation:
 \]
 \end{thm}
 
-When $A$ is invertible, this identity gives another way to
-express its inverse. Isolate the constant term and factor out
-$A$:
+If $c_0=\det A\ne0$, factor out $A$ from the nonconstant terms:
 \[
- c_0 I=-A(c_1I+c_2A+\cdots+c_n A^{n-1}).
+ \begin{aligned}
+ c_0 I&=-A(c_1I+c_2A+\cdots+c_n A^{n-1}),\\
+ A^{-1}&=-\frac{1}{c_0}(c_1I+c_2A+\cdots+c_n A^{n-1}).
+ \end{aligned}
 \]
-Since $c_0=\det A\ne0$, multiplying by $A^{-1}$ gives
-\[
-  \boxed{A^{-1}=-\frac{1}{c_0}
-          (c_1I+c_2A+\cdots+c_n A^{n-1}).}
-\]
-The characteristic identity still holds when $c_0=0$; only the
-inverse formula requires $c_0\ne0$.
 
 \begin{proof}[Proof in the cases treated here]
 In size $2\times2$, if
