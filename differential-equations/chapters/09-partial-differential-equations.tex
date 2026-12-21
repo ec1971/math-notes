@@ -4,9 +4,6 @@
 \section{Partial Differential Equations}
 \label{sec:de-wave-equations}
 
-For the profiles $\psi(x,t)$ below, the method of characteristics
-turns a first-order PDE into an ODE along a path in the $(x,t)$ plane.
-
 \subsection{The first-order wave equation}
 
 \begin{prop}[Unforced transport]
@@ -77,21 +74,20 @@ Solve
 \[
   \psi_t+5\psi_x=e^{-t},\qquad \psi(x,0)=e^{-x^2}.
 \]
-To reach $(x,t)$ along a characteristic, start at $(x-5t,0)$.
-Keeping the starting point $x_0=x-5t$ fixed as $s$ varies gives
+On the characteristic $x=x_0+5t$, the equation becomes
 \[
- \begin{aligned}
- \frac{d}{ds}\psi(x_0+5s,s)
-   &=\psi_t(x_0+5s,s)+5\psi_x(x_0+5s,s)=e^{-s},\\
- \psi(x,t)&=\psi(x_0,0)+\int_0^t e^{-s}\,ds\\
-          &=\boxed{e^{-(x-5t)^2}+1-e^{-t}.}
- \end{aligned}
+ \frac{d}{dt}\psi(x_0+5t,t)=e^{-t}
+ \quad\Longrightarrow\quad
+ \psi(x_0+5t,t)=f(x_0)-e^{-t}.
 \]
-The initial profile moves to the right with speed $5$, while the
-forcing adds the same amount $1-e^{-t}$ on each characteristic.
-Equivalently one could integrate without the lower endpoint and
-write $f(x-5t)-e^{-t}$; then the initial condition fixes
-$f(x)=1+e^{-x^2}$.
+The integration constant can depend on the line label $x_0$.
+At $t=0$ we have $f(x_0)-1=e^{-x_0^2}$; at $(x,t)$ we have
+$x_0=x-5t$. Hence
+\[
+ \boxed{\psi(x,t)=1+e^{-(x-5t)^2}-e^{-t}.}
+\]
+The initial profile travels to the right, while the forcing
+adds the same amount $1-e^{-t}$ on each characteristic.
 \end{eg}
 
 \subsection{The second-order wave equation}
@@ -161,6 +157,20 @@ In $f(x+ct)+g(x-ct)$ the constants cancel, leaving
     \frac1{1+(x+ct)^2}+\frac1{1+(x-ct)^2}
     \right].}
 \]
-Thus zero initial velocity splits the displacement equally between
-a left-moving and a right-moving profile.
+Thus zero initial velocity splits the initial displacement
+equally between a left-moving and a right-moving profile.
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=1.8cm,>=stealth]
+ \draw[->] (-3.7,0)--(3.7,0) node[right] {$x$};
+ \draw[->] (0,-.04)--(0,1.12) node[above] {$\psi$};
+ \draw[thick,domain=-3.5:3.5,samples=100,variable=\q]
+   plot ({\q},{1/(1+\q*\q)});
+ \draw[thick,dashed,domain=-3.5:3.5,samples=100,variable=\q]
+   plot ({\q},{.5/(1+(\q+2)^2)+.5/(1+(\q-2)^2)});
+ \draw[->] (-1.25,.64)--(-2.25,.64);
+ \draw[->] (1.25,.64)--(2.25,.64);
+ \node at (2.65,.90) {$t=0$ (solid)};
+ \node at (2.65,1.08) {$ct=2$ (dashed)};
+\end{tikzpicture}
+\end{center}
 \end{eg}
