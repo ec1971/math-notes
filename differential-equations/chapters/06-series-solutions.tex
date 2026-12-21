@@ -2,12 +2,12 @@
 % Primary source: Naylor, Differential Equations, Section 7, pp. 75--81.
 \section{Series Solutions}
 
-For a homogeneous second-order linear equation
+Consider the homogeneous second-order linear equation
 \begin{equation}
-  p(x)y''+q(x)y'+r(x)y=0, \label{eq:de-series-ode}
+  p(x)y''+q(x)y'+r(x)y=0. \label{eq:de-series-ode}
 \end{equation}
-the ratios $q/p$ and $r/p$ near $x_0$ determine whether to try a
-Taylor series or a power series times a leading power $(x-x_0)^\sigma$.
+We seek series solutions about $x_0$. Their form depends on the
+analyticity of the ratios $q/p$ and $r/p$ near $x_0$.
 
 \subsection{Classification of singular points}
 
@@ -76,20 +76,16 @@ analytically. Thus $0$ is irregular singular even though $q/p$ does
 not diverge.
 \end{eg}
 
-Zhang's variant has $-2xy'$ in place of $-2y'$. Then
-$q/p\to0$ as $x\downarrow0$, but
-\[
- x\frac qp=-\frac{2x^2}{1+\sqrt{x}}
- =-2x^2+2x^{5/2}+O(x^3).
-\]
-The fractional power still obstructs analyticity at the origin.
-The value or limit of a simplified ratio is not an analyticity test.
-
 \subsection{Method of Frobenius}
 
 \begin{thm}[Fuchs's theorem]
-At an ordinary point $x_0$, there are two independent solutions of
-\eqref{eq:de-series-ode} given by convergent Taylor series about $x_0$.
+At an ordinary point $x_0$, there are two linearly independent
+solutions of \eqref{eq:de-series-ode} of the form
+\[
+  y=\sum_{n\ge0}a_n(x-x_0)^n,
+\]
+with the series convergent in a neighbourhood of $x_0$.
+
 At a regular singular point there is at least one solution of the form
 \[
   \boxed{y=(x-x_0)^\sigma\sum_{n\ge0}a_n(x-x_0)^n,\qquad a_0\ne0,}
@@ -126,15 +122,32 @@ Since $a_0\ne0$, the exponent must satisfy the \emph{indicial equation}
   \boxed{I(\sigma)=\sigma(\sigma-1)+A_0\sigma+B_0=0.}
 \]
 
-To obtain the recurrence, expand $A=\sum_{j\ge0}A_j h^j$ and
-$B=\sum_{j\ge0}B_j h^j$. The term of degree $n+\sigma$ in either
-product combines an index $j$ with an index $n-j$. Thus for $n\ge1$,
+Expand the analytic coefficients as
 \[
-  I(n+\sigma)a_n
-    =-\sum_{j=1}^n\bigl[A_j(n+\sigma-j)+B_j\bigr]a_{n-j}.
+  A(x)=\sum_{j\ge0}A_jh^j,\qquad
+  B(x)=\sum_{j\ge0}B_jh^j.
 \]
-The $j=0$ terms, together with $h^2y''$, give the coefficient
-$I(n+\sigma)$ on the left.
+In the product $A(x)hy'$, the coefficient of $h^{n+\sigma}$ is
+\[
+  \sum_{j=0}^n A_j(n+\sigma-j)a_{n-j},
+\]
+and the corresponding coefficient in $B(x)y$ is
+$\sum_{j=0}^n B_ja_{n-j}$. Hence
+\[
+  \begin{aligned}
+    0={}&(n+\sigma)(n+\sigma-1)a_n\\
+       &+\sum_{j=0}^n
+          [A_j(n+\sigma-j)+B_j]a_{n-j}.
+  \end{aligned}
+\]
+Separating the $j=0$ terms gives the recurrence, for $n\ge1$,
+\[
+  \boxed{I(n+\sigma)a_n
+    =-\sum_{j=1}^n[A_j(n+\sigma-j)+B_j]a_{n-j}.}
+\]
+Thus each root of the indicial equation determines a succession of
+coefficient equations. If $I(n+\sigma)\ne0$ for every $n\ge1$,
+the coefficients are determined by the choice of $a_0$.
 
 \begin{eg}[Taylor series at an ordinary point]
 Return to $(1-x^2)y''-2xy'+2y=0$ and expand about $0$.
@@ -148,26 +161,37 @@ Multiplying the ODE by $x^2$ aligns the terms before matching powers:
  (1-x^2)(x^2y'')-2x^2(xy')+2x^2y=0.
 \]
 The coefficients of $1$ and $x$ vanish automatically. For $n\ge2$,
-the coefficient of $x^n$ gives
-\begin{align*}
+matching the coefficient of $x^n$ gives
+\[
+  \begin{aligned}
   n(n-1)a_n
     &=\bigl[(n-2)(n-3)+2(n-2)-2\bigr]a_{n-2}\\
-    &=n(n-3)a_{n-2},\qquad
-      a_n=\frac{n-3}{n-1}a_{n-2}.
-\end{align*}
-The odd series is $a_1x$, since $a_3=0$. For even $n\ge4$,
-\[
- a_n=\frac{n-3}{n-1}\frac{n-5}{n-3}\cdots
-               \frac{-1}{1}a_0=-\frac{a_0}{n-1},
- \qquad a_2=-a_0 .
+    &=n(n-3)a_{n-2}.
+  \end{aligned}
 \]
-Thus the even series is
+Thus
+\[
+  \boxed{a_n=\frac{n-3}{n-1}a_{n-2}\qquad(n\ge2),}
+\]
+where $a_0,a_1$ are arbitrary.
+
+Since $a_3=0$, all subsequent odd coefficients vanish, giving the
+odd solution $a_1x$. For even $n\ge4$, the product telescopes:
+\[
+  a_n=\frac{n-3}{n-1}\frac{n-5}{n-3}\cdots
+               \frac{-1}{1}a_0=-\frac{a_0}{n-1},
+ \qquad a_2=-a_0.
+\]
+Hence the even solution is
 \[
   a_0\left(1-x^2-\frac{x^4}{3}-\frac{x^6}{5}-\cdots\right).
 \]
-Summing the even series, using
-$\log((1+x)/(1-x))=2\sum_{k\ge0}x^{2k+1}/(2k+1)$ for $|x|<1$,
-gives the general solution
+Using the identity
+\[
+  \log\left(\frac{1+x}{1-x}\right)
+    =2\sum_{k\ge0}\frac{x^{2k+1}}{2k+1},\qquad |x|<1,
+\]
+we obtain the general solution
 \[
   \boxed{y=a_1x+
     a_0\left[1-\frac{x}{2}\log\left(\frac{1+x}{1-x}\right)\right].}
@@ -196,27 +220,30 @@ $y=\sum_{n\ge0}a_nx^{n+\sigma}$ with $a_0\ne0$:
   \bigl[2(n+\sigma)(2n+2\sigma-1)
        -(2n+2\sigma+1)x^2\bigr]x^{n+\sigma}=0.
 \]
-The first two coefficients give
+The coefficient of $x^\sigma$ gives the indicial equation
 \[
-  \begin{aligned}
-    [x^\sigma]:\quad &2a_0\sigma(2\sigma-1)=0,
-                       &&\sigma=0\ \text{or}\ \tfrac12,\\
-    [x^{\sigma+1}]:\quad &2a_1(\sigma+1)(2\sigma+1)=0,
-                       &&a_1=0\ \text{for either root}.
-  \end{aligned}
+   2\sigma(2\sigma-1)=0
+   \implies \boxed{\sigma=0,\ \tfrac12.}
 \]
-For $n\ge2$, the term multiplied by $x^2$ contributes at index $n-2$.
-Matching the coefficient of $x^{n+\sigma}$ gives
+The next coefficient satisfies
 \[
-  \begin{aligned}
-    0&=2(n+\sigma)(2n+2\sigma-1)a_n
-          -(2n+2\sigma-3)a_{n-2},\\
-    a_n&=\frac{2n+2\sigma-3}{2(n+\sigma)(2n+2\sigma-1)}a_{n-2}.
-  \end{aligned}
+  2a_1(\sigma+1)(2\sigma+1)=0,
 \]
+so $a_1=0$ for either root.
 
-Thus all odd coefficients vanish. Setting $a_0=1$ in each
-series gives the two solutions
+For $n\ge2$, the term multiplied by $x^2$ contributes at index
+$n-2$. Equating the coefficient of $x^{n+\sigma}$ gives
+\[
+  2(n+\sigma)(2n+2\sigma-1)a_n
+      =(2n+2\sigma-3)a_{n-2}.
+\]
+Hence
+\[
+  \boxed{a_n=\frac{2n+2\sigma-3}
+                   {2(n+\sigma)(2n+2\sigma-1)}a_{n-2}.}
+\]
+As $a_1=0$, all odd coefficients vanish. Setting $a_0=1$ for
+each root gives the two solutions
 \begin{align*}
   y_1&=1+\frac{x^2}{4\cdot3}
            +\frac{5x^4}{8\cdot7\cdot4\cdot3}+\cdots,
@@ -231,94 +258,131 @@ make the two solutions linearly independent on $x>0$ near zero.
 
 \subsection{Second solutions}
 
-Let $\sigma_1\le\sigma_2$ be the real indicial roots at a regular
-singular point. Work on a sufficiently small interval $0<h<\delta$,
-where $h=x-x_0$.
+Suppose the indicial equation has real roots $\sigma_1\le\sigma_2$.
+Put $d=\sigma_2-\sigma_1$ and work on a sufficiently small interval
+$0<h<\delta$, where $h=x-x_0$. Since
+\[
+  I(t)=(t-\sigma_1)(t-\sigma_2),
+\]
+the coefficients of the new terms in the two recurrences are
+\[
+  \begin{aligned}
+    I(\sigma_1+n)&=n(n-d),\\
+    I(\sigma_2+n)&=n(n+d),\qquad n\ge1.
+  \end{aligned}
+\]
+The larger root always gives a Frobenius solution. For the smaller
+root, if $d$ is a positive integer, the recurrence at $n=d$ becomes
+a compatibility condition on the earlier coefficients rather than
+an equation determining $a_d$.
 
 \begin{prop}[Forms of the second solution]
-Let $d=\sigma_2-\sigma_1$ and take
-$y_1=h^{\sigma_2}a(h)$, where $a$ is analytic and $a(0)\ne0$.
-An independent solution has the following form, with $b$ analytic:
+Let $y_1=h^{\sigma_2}a(h)$ be a Frobenius solution with $a$ analytic
+and $a(0)\ne0$. An independent second solution has the following
+form, with $b$ analytic.
 \begin{enumerate}
-  \item If $d\notin\mathbb Z$, then $y_2=h^{\sigma_1}b(h)$
-    with $b(0)\ne0$. Its leading power dominates that of $y_1$
-    as $h\downarrow0$.
-  \item If $d$ is a positive integer, then
+  \item If $d\notin\mathbb Z$,
+    \[
+      y_2=h^{\sigma_1}b(h),\qquad b(0)\ne0.
+    \]
+
+  \item If $d$ is a positive integer,
     \[
       y_2=h^{\sigma_1}b(h)+c\,y_1\log h,
       \qquad b(0)\ne0,
     \]
-    where $c$ may be zero.
-  \item If $d=0$, then
+    where $c$ may vanish.
+
+  \item If $d=0$,
     \[
       y_2=h^{\sigma_1}b(h)+c\,y_1\log h,\qquad c\ne0.
     \]
 \end{enumerate}
 \end{prop}
 
-The recurrence shows where the cases diverge. Since
-$I(t)=(t-\sigma_1)(t-\sigma_2)$, the coefficient of the new term
-in the smaller-root recurrence is
+\begin{proof}
+We use reduction of order to establish the origin of the logarithm.
+Since $a(0)\ne0$, the solution $y_1$ is nonzero for sufficiently
+small $h>0$. Set $y_2=y_1v$. For the normalized equation,
 \[
-  I(\sigma_1+n)=n(n-d),\qquad n\ge1.
+  v'=\frac{\exp\left(-\int A(x)/h\,dx\right)}{y_1^2}.
 \]
-For $d$ a positive integer, the equation at $n=d$ does not determine
-the next coefficient. Instead it imposes a compatibility condition
-on the earlier coefficients. If the condition fails, there is no pure
-smaller-root series with nonzero leading coefficient. For a repeated
-root the factor is $n^2$, so once the leading coefficient is fixed,
-the pure series is unique and cannot give a second independent solution.
-
-\begin{proof}[Proof of the second-solution forms]
-Take $y_1=h^{\sigma_2}a(h)$ from the larger-root recurrence, which
-has coefficient $I(\sigma_2+n)=n(n+d)\ne0$ for $n\ge1$.
-The convergent Frobenius solution is nonzero on a sufficiently small
-one-sided interval, since $a(0)\ne0$. Seek $y_2=y_1v$. Reduction of
-order in the normalized equation gives, up to nonzero scale,
-\[
-  v'=\frac{\exp\!\left(-\int A(x)/h\,dx\right)}{y_1^2}.
-\]
-Write $A(x_0+h)=A_0+h\,\widetilde A(h)$, where $\widetilde A$ is
-analytic. The singular part integrates explicitly:
+Write $A(x_0+h)=A_0+h\widetilde A(h)$, where $\widetilde A$
+is analytic. Separating the singular part of the integral gives
 \[
   \begin{aligned}
     v'&=h^{-A_0-2\sigma_2}
-        \frac{\exp\!\left(-\int_0^h\widetilde A(s)\,ds\right)}{a(h)^2}\\
-       &=h^{-d-1}C(h),\qquad
-         C(h)=\frac{\exp\!\left(-\int_0^h\widetilde A(s)\,ds\right)}
-                      {a(h)^2}.
+        \frac{\exp\left(-\int_0^h\widetilde A(s)\,ds\right)}
+             {a(h)^2}\\
+      &=h^{-d-1}C(h),
   \end{aligned}
 \]
-In the second line we used $\sigma_1+\sigma_2=1-A_0$. The numerator
-of $C$ is analytic with value $1$ at zero and the denominator is
-analytic and nonzero there. Thus $C$ is analytic and
+where the last equality uses
+$\sigma_1+\sigma_2=1-A_0$. Here $C$ is analytic at zero, with
 $C(0)=1/a(0)^2\ne0$.
 
-Write $C(h)=\sum_{n\ge0}C_nh^n$ and integrate termwise. For $n\ne d$,
-the term $C_n h^{n-d-1}$ integrates to $C_n h^{n-d}/(n-d)$.
-Multiplying back by $y_1$ gives an analytic series times
-$h^{\sigma_1}$. For $d>0$ its leading coefficient is
-$-a(0)C_0/d\ne0$. A logarithm comes only from the term with $n=d$,
-if that index occurs, and contributes $C_d y_1\log h$. For $d=0$,
-this coefficient is $C_0\ne0$; for a positive integer $d$ it may
-vanish. The integration constant just adds a multiple of $y_1$,
-and $v'\ne0$ ensures independence.
+Expanding $C(h)=\sum_{n\ge0}C_nh^n$ gives
+\[
+  v'=\sum_{n\ge0}C_nh^{n-d-1}.
+\]
+The logarithm arises precisely when the exponent is $-1$, i.e.\
+when $n=d$:
+\[
+  \int C_nh^{n-d-1}\,dh
+  =
+  \begin{cases}
+    \dfrac{C_n}{n-d}h^{n-d},&n\ne d,\\[4pt]
+    C_d\log h,&n=d.
+  \end{cases}
+\]
+
+Multiplying the termwise integral by $y_1=h^{\sigma_2}a(h)$ gives
+\[
+  y_2=h^{\sigma_1}b(h)+c\,y_1\log h,
+\]
+where
+\[
+  b(h)=a(h)\sum_{\substack{n\ge0\\n\ne d}}
+                 \frac{C_n}{n-d}h^n
+\]
+is analytic near zero, and
+\[
+  c=\begin{cases}
+    0,&d\notin\mathbb Z,\\
+    C_d,&d\in\mathbb Z_{\ge0}.
+  \end{cases}
+\]
+For $d>0$, $b(0)=-a(0)C_0/d\ne0$. For $d=0$, the coefficient
+of the logarithm is $C_0\ne0$. The integration constant merely
+adds a multiple of $y_1$; since $v'\ne0$, the two solutions are
+linearly independent.
 \end{proof}
 
-Once $y_1$ is fixed and the independent solution is normalized,
-the logarithmic coefficient is fixed as well. Adding a multiple of
-$y_1$ to $y_2$ leaves it unchanged. To compute it
-directly by substitution, use
+For distinct real roots, the smaller exponent gives the dominant
+term of the general solution as $h\downarrow0$, provided its
+coefficient is nonzero. For a repeated root, the recurrence has
+$I(\sigma_1+n)=n^2$, so a pure series is uniquely determined by
+its leading coefficient and cannot give two independent solutions.
+
+\paragraph{Finding the logarithmic coefficient.}
+Once $y_1$ and the normalization of the second solution are fixed,
+$c$ is determined by the equation. Adding a multiple of $y_1$
+does not change it.
+
+Let
+\[
+  L=h^2D^2+A(x)hD+B(x)I.
+\]
+By the product rule,
 \[
   \begin{aligned}
-    L[y]&=h^2y''+A(x)hy'+B(x)y,\\
     L[y_1\log h]
       &=(\log h)L[y_1]+2hy_1'+(A(x)-1)y_1\\
       &=2hy_1'+(A(x)-1)y_1.
   \end{aligned}
 \]
-The added term contains no logarithm and can cancel the failed
-coefficient match.
+The logarithm contributes a log-free term that can cancel an
+obstruction in the smaller-root recurrence.
 
 \begin{eg}[An integer gap with an obstructed recurrence]
 For $x^2y''-xy=0$, $0$ is regular singular because $xq/p=0$
@@ -328,18 +392,28 @@ $a_0\ne0$, gives
 \[
   a_0\sigma(\sigma-1)=0,\qquad \sigma=0\ \text{or}\ 1.
 \]
-For $n\ge1$, the coefficient of $x^{n+\sigma}$ gives the recurrence
+For $n\ge1$, the recurrence is
 \[
   (n+\sigma)(n+\sigma-1)a_n=a_{n-1}.
 \]
-Taking $\sigma=1$ gives $a_n=a_{n-1}/[n(n+1)]$, hence
+
+\textit{Case $\sigma=1$.} The recurrence gives
+\[
+  a_n=\frac{a_{n-1}}{n(n+1)}
+      =\frac{a_0}{n!(n+1)!}.
+\]
+Hence a Frobenius solution is
 \[
   y_1=a_0x\sum_{n\ge0}\frac{x^n}{n!(n+1)!}
      =a_0x\left(1+\frac{x}{2}+\frac{x^2}{12}+\cdots\right).
 \]
-For the smaller root, the $n=1$ equation would give $0=a_0$,
-contradicting the prescribed leading coefficient. Therefore an
-independent second solution requires a logarithm:
+
+\textit{Case $\sigma=0$.} The recurrence becomes
+\[
+  n(n-1)a_n=a_{n-1}.
+\]
+At $n=1$ this gives $0=a_0$, a contradiction. Hence the second
+solution requires a logarithm:
 \[
   y_2=\sum_{n\ge0}b_nx^n+c\,y_1\log x .
 \]
@@ -361,12 +435,16 @@ Hence the normalized second solution begins
   y_2=1-\tfrac34x^2+O(x^3)+y_1\log x,
 \]
 where the remainder belongs to the ordinary power-series part.
-Reduction of order gives the same coefficient. For the normalized
-$y_1$, we have
+\medskip
+\textit{Alternatively, by reduction of order.} For the normalized
+$y_1$,
 \[
-  v'=\frac{1}{y_1^2}=x^{-2}-x^{-1}+O(1),\qquad
-  v=-x^{-1}-\log x+O(x)
+  v'=\frac{1}{y_1^2}=x^{-2}-x^{-1}+O(1).
 \]
-after dropping the integration constant. The solution $-y_1v$ has
-leading coefficient $1$ and the logarithmic term $+y_1\log x$.
+Integrating and omitting the constant,
+\[
+  v=-x^{-1}-\log x+O(x).
+\]
+The solution $-y_1v$ has leading coefficient $1$ and the same
+logarithmic term $+y_1\log x$.
 \end{eg}
