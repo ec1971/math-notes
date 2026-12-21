@@ -1319,38 +1319,55 @@ Varying $t\in\mathbb R$ gives all solutions. If the last row's
 condition fails, there is no solution.
 \end{eg}
 
+\begin{samepage}
 \begin{prop}[Echelon form and back-substitution]
-Let $A$ be an $m\times n$ real matrix. By swapping equations,
-subtracting multiples of equations, and, if needed, relabelling
-the unknowns by swapping columns, one obtains $M\mathbf x=\mathbf d$
-in the corresponding unknown order, where
+Let $A$ be an $m\times n$ real matrix of rank $r$. Row operations
+and, if needed, a reordering of the unknowns reduce
+$A\mathbf x=\mathbf b$ to $M\mathbf x=\mathbf d$, where
+$\mathbf x$ is written in the new order and
 \[
  M=\begin{pmatrix}\widehat M&B\\0&0\end{pmatrix}.
 \]
-The block $\widehat M$ is $r\times r$ upper triangular with
-$M_{ii}\ne0$ for $1\le i\le r$; $r=\operatorname{rank}A$.
-The system is consistent exactly when $d_{r+1}=\cdots=d_m=0$.
-In that case the last $n-r$ variables are free and the pivot variables
-are determined by back-substitution. In particular, a consistent
-system is uniquely solvable if and only if $r=n$. Restore the original
-unknown order after solving.
+The block $\widehat M$ is $r\times r$ and upper triangular,
+with $M_{ii}\ne0$ for $1\le i\le r$.
+
+\smallskip
+\noindent\textbf{Consistency.} The system has a solution exactly when
+\[
+ d_{r+1}=\cdots=d_m=0.
+\]
+
+\noindent\textbf{Free variables.} If the system is consistent,
+choose the last $n-r$ variables freely and find the pivot variables
+by back-substitution. There is a unique solution exactly when $r=n$.
+Restore the original order of the unknowns after solving.
 \end{prop}
+\end{samepage}
+
 \begin{proof}
-In the remaining submatrix, move a nonzero entry to the pivot
-position by row and, if needed, column exchanges. At pivot $M_{ii}$,
-subtract $M_{ki}/M_{ii}$ times row $i$ from each row $k>i$.
-Repeat below and to the right. The preceding pivot columns retain
-their zeros below the diagonal, and the process stops when the
-remaining submatrix is zero.
+\textbf{Choose and clear each pivot.}
+Move a nonzero entry of the remaining submatrix to the pivot
+position by a row exchange and, if needed, a column exchange.
+At pivot $M_{ii}$, clear the entries below it by
+\[
+ R_k\gets R_k-\frac{M_{ki}}{M_{ii}}R_i,\qquad k>i.
+\]
+Repeat below and to the right. The earlier pivot columns keep
+their zeros below the diagonal. Stop when the remaining submatrix
+is zero.
 
-The row and column operations preserve rank. The last $m-r$ rows
-are zero, while the first $r$ columns are independent because
-$\widehat M$ has nonzero diagonal. Thus
-$\operatorname{rank}A=\operatorname{rank}M=r$.
+\smallskip
+\noindent\textbf{Count the pivots.}
+Row and column operations preserve rank. If there are $k$ pivots,
+the last $m-k$ rows are zero, and the first $k$ columns are
+independent by the nonzero diagonal of the triangular block.
+Thus $\operatorname{rank}M=k=\operatorname{rank}A=r$.
 
-The bottom rows require $d_i=0$ for $i>r$. When they vanish,
-choose $x_{r+1},\ldots,x_n$ freely and determine the other variables
-in the order
+\smallskip
+\noindent\textbf{Solve from the bottom up.}
+The zero rows require $d_i=0$ for $i>r$. When those conditions hold,
+choose $x_{r+1},\ldots,x_n$ and solve the pivot equations in reverse
+order:
 \[
  x_i=\frac{d_i-\sum_{j=i+1}^n M_{ij}x_j}{M_{ii}},
  \qquad i=r,r-1,\ldots,1.
