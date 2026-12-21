@@ -807,28 +807,82 @@ independence proof.
 
 \subsubsection{Particular integrals with constant coefficients}
 
-Consider $L[y]=f$, where $L=aD^2+bD+cI$, $a\ne0$.
-Once a particular integral $y_p$ is known, the general solution
-is $y=y_c+y_p$. For suitable forcing terms, a particular integral
-can be obtained by the \emph{method of undetermined coefficients}.
+Consider $L[y]=f$, where $L=aD^2+bD+cI$, $a\ne0$, with
+characteristic polynomial $P(m)=am^2+bm+c$.
+For suitable forcing terms, a particular integral can be obtained
+by the \emph{method of undetermined coefficients}.
 
-Choose a trial space closed under differentiation and containing
-the forcing. Substitution reduces the equation to a system for
-the trial coefficients. In the nonresonant cases the standard
-choices are
+\begin{prop}[Trial forms for particular integrals]
+The following table gives the usual trial forms:
 \[
-\begin{array}{l|l}
-  f(x)&\text{Trial particular integral}\\ \hline
-  e^{mx}&Ae^{mx}\\
-  \sin kx\text{ or }\cos kx&A\sin kx+B\cos kx\\
-  p_n(x)\text{ (degree }n\text{)}&
-     a_nx^n+\cdots+a_1x+a_0
+\begin{array}{l|l|l}
+ f(x)&\text{Nonresonant trial}&\text{Resonant trial}\\ \hline
+ Be^{mx}&Ae^{mx}&Ax^se^{mx}\\
+ B\cos kx+C\sin kx&A\cos kx+H\sin kx&
+ x^s(A\cos kx+H\sin kx)\\
+ p_n(x)&q_n(x)&x^sq_n(x)
 \end{array}
 \]
-Both trigonometric functions are needed because differentiation
-interchanges sine and cosine. For a sum of forcing terms,
-linearity allows us to add the corresponding particular
-integrals.
+Here $p_n,q_n$ are polynomials of degree $n$, with the
+coefficients of $q_n$ to be determined. For exponential,
+trigonometric ($k>0$), and polynomial forcing, resonance
+occurs when $m$, $ik$, and $0$, respectively, are roots of
+$P$. In each case $s$ is the multiplicity of that root
+($s=1$ or $2$ for a second-order equation).
+For a sum of forcing terms, add the corresponding particular
+integrals by linearity.
+\end{prop}
+
+\paragraph{Nonresonant forcing.}
+The trial is chosen so that differentiation produces functions
+of the same form. For exponential forcing,
+\[
+ L[Ae^{mx}]=AP(m)e^{mx}.
+\]
+If $P(m)\ne0$, choosing $A=B/P(m)$ gives a particular integral
+for $f(x)=Be^{mx}$.
+
+For trigonometric forcing, differentiation interchanges sine
+and cosine, so both terms must be included in the trial.
+Equivalently, solve for the complex forcing
+$(B-iC)e^{ikx}$ and take the real part.
+
+For polynomial forcing, differentiation lowers the degree.
+If $c=P(0)\ne0$, the leading coefficient of $L[q_n]$ is
+$c$ times the leading coefficient of $q_n$. Equating coefficients
+from highest to lowest degree determines the trial uniquely.
+
+\paragraph{Resonant forcing.}
+If $P(m)=0$, the exponential trial is itself a homogeneous
+solution and is annihilated by $L$, regardless of its coefficient.
+Multiplying by $x$ gives a new trial. Recall from the repeated-root
+calculation that
+\[
+ L[xe^{mx}]=e^{mx}\bigl(P'(m)+xP(m)\bigr).
+\]
+For a simple root, $P(m)=0$ but $P'(m)\ne0$, so
+\[
+ L[xe^{mx}]=P'(m)e^{mx},
+ \qquad y_p=\frac{B}{P'(m)}xe^{mx}.
+\]
+For a double root, both $P(m)$ and $P'(m)$ vanish.
+Multiplying by another factor of $x$ gives
+\[
+ \begin{aligned}
+ L[x^2e^{mx}]
+ &=e^{mx}\bigl(2a+2xP'(m)+x^2P(m)\bigr)\\
+ &=2ae^{mx}.
+ \end{aligned}
+\]
+Hence $y_p=Bx^2e^{mx}/(2a)$.
+
+The same argument applies to complex exponentials and therefore
+to trigonometric forcing. For polynomial forcing, a simple
+zero root means $c=0$, $b\ne0$: the highest-degree term of
+$L[xq_n]$ comes from the first derivative. A double zero root
+means $b=c=0$: the highest-degree term of $L[x^2q_n]$ comes
+from the second derivative. In either case, equating coefficients
+from highest to lowest determines the trial.
 
 \begin{eg}[Polynomial and exponential forcing]
 Solve $y''-5y'+6y=2x+e^{4x}$.
@@ -852,10 +906,6 @@ Thus the general solution is
     +\frac12e^{4x}+\frac13x+\frac5{18}.}
 \]
 \end{eg}
-
-If the forcing is a homogeneous solution, the usual trial
-form fails. The following example motivates its modification
-by detuning.
 
 \begin{eg}[Resonance and detuning]
 Consider an undamped oscillator driven at its natural
@@ -900,55 +950,6 @@ Hence
 \]
 The oscillation has a linearly growing envelope.
 \end{eg}
-
-\begin{remark}[Verifying the resonant exponential trial]
-Let $L=P(D)$ be a constant-coefficient differential operator
-and suppose $m$ is a root of its characteristic polynomial $P$.
-To verify the trial for $Ly=e^{mx}$, start from
-$L[e^{rx}]=P(r)e^{rx}$, with $r$ an independent parameter.
-Differentiation in $r$ commutes with $L$, which acts only on $x$.
-Differentiating once and twice, then setting $r=m$, gives
-\[
-  \begin{aligned}
-  L[xe^{mx}]&=\bigl(P'(m)+xP(m)\bigr)e^{mx},\\
-  L[x^2e^{mx}]&=\bigl(P''(m)+2xP'(m)+x^2P(m)\bigr)e^{mx}.
-  \end{aligned}
-\]
-More generally, if $m$ has multiplicity $k$, then
-$P^{(j)}(m)=0$ for $j<k$ and $P^{(k)}(m)\ne0$.
-After $k$ parameter derivatives, the product rule leaves only
-$L[x^ke^{mx}]=P^{(k)}(m)e^{mx}$.
-\end{remark}
-
-\begin{prop}[Trial forms for exponential and trigonometric forcing]
-Let $L=P(D)$ have real constant coefficients. For exponential
-forcing $Be^{mx}$ with $m$ real, choose the trial
-\[
-  \boxed{
-  y_p=
-  \begin{cases}
-    Ae^{mx},&P(m)\ne0,\\
-    Axe^{mx},&m\text{ is a simple root},\\
-    Ax^2e^{mx},&m\text{ is a double root}.
-  \end{cases}}
-\]
-For a root of multiplicity $k$, the trial is $Ax^ke^{mx}$.
-
-For forcing $B\cos(\omega x)+C\sin(\omega x)$ with $\omega>0$,
-choose
-\[
-  \boxed{y_p=x^k\bigl(U\cos(\omega x)+V\sin(\omega x)\bigr),}
-\]
-where $k$ is the multiplicity of $i\omega$, taken as zero if
-$P(i\omega)\ne0$. Include both terms even when the forcing has
-only one of them.
-\end{prop}
-\begin{proof}
-The exponential identity above gives $A=B/P^{(k)}(m)$,
-where $P^{(0)}=P$ in the nonresonant case. For trigonometric
-forcing, use $(B-iC)e^{i\omega x}$ as the complex forcing and
-take the real part of its particular integral.
-\end{proof}
 
 \begin{prop}[Power forcing and equidimensional resonance]
 For an equidimensional equation on $x>0$ with forcing $Bx^m$,
