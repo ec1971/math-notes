@@ -912,63 +912,97 @@ and $(-1)^{a+i}=(-1)^{i+a}$.
 
 \subsubsection{The adjugate and the inverse}
 
+Our objective is to construct a matrix $\widetilde M$ satisfying
+\[
+ \widetilde M M=(\det M)I.
+\]
+If $\det M\ne0$, then $(\det M)^{-1}\widetilde M$ is a left
+inverse of $M$, and hence its inverse since $M$ is square.
+
+Recall the expansion along column $a$:
+\[
+ \det M=\sum_i M_{ia}\Delta_{ia}.
+\]
+Instead of expanding the original column $a$, replace it by
+column $b$, writing $\mathbf C_b=\sum_i M_{ib}\mathbf e_i$.
+By multilinearity,
+\[
+ \begin{aligned}
+ &[\mathbf C_1,\ldots,\mathbf C_{a-1},
+   \underbrace{\mathbf C_b}_{a\text{th slot}},
+   \mathbf C_{a+1},\ldots,\mathbf C_n]\\
+ &\quad=\sum_i M_{ib}
+ [\mathbf C_1,\ldots,\mathbf C_{a-1},\mathbf e_i,
+   \mathbf C_{a+1},\ldots,\mathbf C_n]\\
+ &\quad=\sum_i M_{ib}\Delta_{ia}.
+ \end{aligned}
+\]
+Here $b$ determines the column supplying the coefficients
+$M_{ib}$, whereas $a$ determines the slot being expanded and
+hence the cofactors $\Delta_{ia}$.
+
+If $a=b$, the alternating form is the original determinant.
+If $a\ne b$, it has two identical columns and vanishes. Thus
+\[
+ \sum_i\Delta_{ia}M_{ib}
+ =\begin{cases}
+ \det M & a=b,\\
+ 0 & a\ne b
+ \end{cases}
+ =(\det M)\delta_{ab}.
+\]
+To recognize the left-hand side as a matrix product, recall
+that $(AB)_{ab}=\sum_i A_{ai}B_{ib}$. The cofactor indices
+are in the reverse order: $\Delta_{ia}=(\Delta^\top)_{ai}$,
+where $\Delta$ denotes the cofactor matrix. Hence
+\[
+ \begin{aligned}
+ (\Delta^\top M)_{ab}
+ &=\sum_i(\Delta^\top)_{ai}M_{ib}\\
+ &=\sum_i\Delta_{ia}M_{ib}\\
+ &=(\det M)\delta_{ab}.
+ \end{aligned}
+\]
+Since this holds for every $a,b$, we obtain
+\[
+ \Delta^\top M=(\det M)I.
+\]
+The transpose of the cofactor matrix is therefore precisely
+the matrix sought.
+
 \begin{defi}[Adjugate]
 The \emph{adjugate} is the transpose of the cofactor matrix:
 \[
-  \widetilde M=\operatorname{adj}(M)=\Delta^\top,
-  \qquad (\widetilde M)_{ai}=\Delta_{ia}.
+ \widetilde M=\operatorname{adj}(M)=\Delta^\top,
+ \qquad (\widetilde M)_{ai}=\Delta_{ia}.
 \]
 \end{defi}
 
 \begin{prop}[Adjugate identities and the inverse]
 For every square matrix $M$,
 \[
-  \widetilde M M=M\widetilde M=(\det M)I.
+ \widetilde M M=M\widetilde M=(\det M)I.
 \]
-In particular, $M$ is invertible if and only if $\det M\ne0$; in that
-case
+In particular, $M$ is invertible if and only if $\det M\ne0$;
+in that case
 \[
-  \boxed{M^{-1}=\frac{\widetilde M}{\det M}.}
+ \boxed{M^{-1}=\frac{\widetilde M}{\det M}.}
 \]
 \end{prop}
 \begin{proof}
-Fix columns $a$ and $b$. To find the $(a,b)$ entry of
-$\widetilde M M$, replace column $a$ of $M$ by
-$\mathbf C_b=\sum_i M_{ib}\mathbf e_i$. Its cofactors do not
-change because their minors omit column $a$. Expanding along
-that column gives
-\[
- \begin{aligned}
- [\mathbf C_1,\ldots,\mathbf C_{a-1},\mathbf C_b,
-                      \mathbf C_{a+1},\ldots,\mathbf C_n]
-   &=\sum_i \Delta_{ia}M_{ib}\\
-   &=(\det M)\delta_{ab}.
- \end{aligned}
-\]
-The last equality uses the original determinant when $a=b$
-and the repeated columns when $a\ne b$. In the sum over $i$,
-$a$ and $b$ remain free. The index $a$ must come first on the
-left factor to put this sum in entry $(a,b)$; this is why
-the cofactor matrix is transposed:
-\[
- \begin{aligned}
- (\widetilde M M)_{ab}
-   &=\sum_i(\widetilde M)_{ai}M_{ib}\\
-   &=\sum_i\Delta_{ia}M_{ib}
-    =(\det M)\delta_{ab}.
- \end{aligned}
-\]
-For the other product, fix rows $i$ and $j$. Replacing row $i$
-by row $j$ leaves the cofactors from row $i$ unchanged. The
-row expansion now sums over $a$:
+The first identity was established above. For the other product,
+replace row $i$ by row $j$ and expand along row $i$. The
+cofactors $\Delta_{ia}$ are unchanged since their minors omit
+row $i$. As before, the resulting determinant equals $\det M$
+if $i=j$ and vanishes otherwise. Hence
 \[
  (M\widetilde M)_{ji}
-  =\sum_a M_{ja}(\widetilde M)_{ai}
-  =\sum_a M_{ja}\Delta_{ia}=(\det M)\delta_{ji}.
+ =\sum_a M_{ja}\Delta_{ia}=(\det M)\delta_{ji}.
 \]
 Both identities hold for singular $M$ as well. If $\det M\ne0$,
-dividing them by $\det M$ gives a two-sided inverse. When
-$\det M=0$ the invertibility criterion above rules out an inverse.
+division by $\det M$ gives the stated two-sided inverse.
+If $\det M=0$, the invertibility criterion above rules out
+an inverse.
 \end{proof}
 
 \begin{eg}
