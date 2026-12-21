@@ -238,12 +238,49 @@ derivative can jump since the density jumps.
 
 \subsubsection{Boundary data and uniqueness}
 
-On the boundary of a region \(V\), \emph{Dirichlet data} prescribe
-\(\psi=f\); \emph{Neumann data} prescribe
-\(\partial_n\psi=\mathbf n\cdot\nabla\psi=g\), with
-\(\mathbf n\) the outward unit normal. To compare two solutions,
-use the following identities, valid for smooth functions on a
-bounded region with sufficiently regular boundary:
+On \(\partial V\), \emph{Dirichlet data} prescribe \(\psi=f\), and
+\emph{Neumann data} prescribe \(\partial_n\psi=\mathbf n\cdot\nabla\psi=g\),
+where \(\mathbf n\) is the outward unit normal.
+
+\begin{prop}[Uniqueness for Poisson's equation]
+Let \(V\) be bounded and connected, with sufficiently regular boundary.
+For the same source, two classical solutions regular up to the
+boundary with the same Dirichlet data coincide. Two solutions with the same Neumann data differ by
+a constant. For mixed data, uniqueness holds if a nonempty portion
+of the boundary has Dirichlet data.
+\end{prop}
+\begin{proof}
+Let \(u\) be the difference of two solutions. Then \(\nabla^2u=0\),
+so \(\nabla\cdot(u\nabla u)=|\nabla u|^2\). By the divergence theorem,
+\[
+  \int_V|\nabla u|^2\,dV
+     =\int_{\partial V}u\,\partial_nu\,dS=0.
+\]
+On each Dirichlet portion \(u=0\); on each Neumann portion
+\(\partial_nu=0\). Thus \(\nabla u=0\) in \(V\), and connectedness
+makes \(u\) constant. That constant is zero if Dirichlet data are
+prescribed on any nonempty portion.
+\end{proof}
+
+A radial function that satisfies the equation and the prescribed
+conditions is therefore the solution whenever uniqueness holds.
+For an unbounded domain the argument needs a condition at infinity
+to control the boundary term.
+
+Existence is a separate question. For example, integrating
+\(\nabla^2\psi=\rho\) with \(\partial_n\psi=g\) gives the
+necessary condition
+\[
+ \int_V\rho\,dV
+  =\int_V\nabla\cdot(\nabla\psi)\,dV
+  =\int_{\partial V}g\,dS.
+\]
+For \(\nabla^2\psi=-\rho\), the left side is instead
+\(-\int_V\rho\,dV\).
+
+\begin{prop}[Green's identities]
+For smooth \(\phi,\psi\) on a bounded region with sufficiently regular
+boundary,
 \[
 \begin{aligned}
  \int_V\phi\nabla^2\psi\,dV
@@ -253,59 +290,13 @@ bounded region with sufficiently regular boundary:
    &=\int_{\partial V}(\phi\partial_n\psi-\psi\partial_n\phi)\,dS .
 \end{aligned}
 \]
-For Green's first identity, the choice of field
-\(\phi\nabla\psi\) gives the two desired terms:
-\[
- \nabla\cdot(\phi\nabla\psi)
-    =\nabla\phi\cdot\nabla\psi+\phi\nabla^2\psi,
- \qquad (\phi\nabla\psi)\cdot\mathbf n=\phi\,\partial_n\psi .
-\]
-Apply the divergence theorem and move the gradient product to
-the right. For Green's second identity, subtract the first
-identity with \(\phi,\psi\) exchanged; the symmetric gradient
-product then cancels.
-
-\begin{prop}[Uniqueness for Poisson's equation]
-Let \(V\) be bounded and connected, with sufficiently regular
-boundary and classical solutions regular enough for Green's identity.
-For the same source:
-\begin{enumerate}
- \item The same Dirichlet data give at most one solution.
- \item For the same Neumann data, any two solutions differ by a constant.
- \item If the data are Dirichlet on a nonempty portion and Neumann
-       on the rest, the solution is unique if it exists.
-\end{enumerate}
 \end{prop}
 \begin{proof}
-The difference \(u\) of two solutions is harmonic and has zero
-data of the prescribed type at every boundary point. Use
-Green's first identity with both arguments equal to \(u\):
-\[
- \int_V|\nabla u|^2\,dV
-    =\int_{\partial V}u\,\partial_nu\,dS-\int_V u\nabla^2u\,dV
-    =0.
-\]
-The volume term vanishes by harmonicity. In the boundary term
-\(u\,\partial_nu\), the first factor is zero on a Dirichlet portion
-and the second on a Neumann portion. The gradient therefore
-vanishes, and connectedness makes \(u\) constant.
-
-\textit{(1), (3)} A zero Dirichlet value forces that constant to
-be zero. \textit{(2)} Neumann data do not determine the constant.
+Apply the divergence theorem to \(\phi\nabla\psi\), using
+\(\nabla\cdot(\phi\nabla\psi)=\nabla\phi\cdot\nabla\psi+\phi\nabla^2\psi\).
+This gives the first identity. Subtract its version with
+\(\phi,\psi\) exchanged to cancel the product of gradients.
 \end{proof}
-
-This is not an existence theorem. For pure Neumann data,
-integrating \(\nabla^2\psi=-\rho\) gives the necessary condition
-\[
-  \int_{\partial V}g\,dS=-\int_V\rho\,dV .
-\]
-For the convention \(\nabla^2\psi=\rho\), the right-hand sign is
-positive. The bounded-domain uniqueness argument also needs
-appropriate behaviour at infinity before it can be applied on
-an unbounded region: the boundary term at infinity must be
-controlled. In particular, when a radial function satisfies the
-equation and all the conditions, a suitable uniqueness result
-identifies it as the solution, not merely the only radial candidate.
 
 \subsubsection{Harmonic functions and the mean value property}
 
@@ -333,15 +324,19 @@ normalisation:
     \psi(\mathbf a+r\hat{\mathbf r}(\theta,\varphi))
     \sin\theta\,d\theta\,d\varphi.
 \]
-When differentiating at fixed angles, only the argument of
-\(\psi\) varies. Its derivative along the ray is
-\(\hat{\mathbf r}\cdot\nabla\psi=\partial_n\psi\) on the sphere.
-Reinstate the factor \(r^2\) to write this angular integral as a
-surface integral, then apply the divergence theorem:
+Differentiate at fixed angles. The radial derivative is the
+outward normal derivative on \(\partial B_r(\mathbf a)\), so
 \[
- m'(r)=\frac{1}{4\pi r^2}\int_{\partial B_r(\mathbf a)}\partial_n\psi\,dS
-      =\frac{1}{4\pi r^2}\int_{B_r(\mathbf a)}\nabla^2\psi\,dV=0.
+ \begin{aligned}
+ m'(r)
+   &=\frac1{4\pi}\int_0^{2\pi}\!\int_0^\pi
+        \partial_n\psi\,\sin\theta\,d\theta\,d\varphi\\
+   &=\frac1{4\pi r^2}\int_{\partial B_r(\mathbf a)}
+         \partial_n\psi\,dS\\
+   &=\frac1{4\pi r^2}\int_{B_r(\mathbf a)}\nabla^2\psi\,dV=0 .
+ \end{aligned}
 \]
+The last equality uses the divergence theorem and harmonicity.
 As \(r\to0\), continuity gives \(m(r)\to\psi(\mathbf a)\),
 so \(m(R)=\psi(\mathbf a)\).
 \end{proof}

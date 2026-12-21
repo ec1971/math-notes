@@ -1,6 +1,5 @@
 % !TeX root = ../main.tex
 % Primary: Daniel Naylor, Probability, printed pp. 56--73 (before convergence).
-% Supplementary results: Zixuan Zhang, Probability, printed pp. 56--74.
 \section{Continuous Random Variables}
 \label{pia:continuous-random-variables}
 
@@ -115,33 +114,32 @@ approaching $t$ from both sides. Thus $G(t)=e^{-\lambda t}$,
 which determines the exponential law. The forward implication
 was shown above.
 \end{proof}
-\source{Zhang, pp.~59--60, for the geometric discretisation
-and the rational-squeezing proof.}
 
 \subsection{Expectation and variance}
 
-For $X$ with density $f_X$, expectation is
-$\mathbb E[X]=\int_{\mathbb R}x f_X(x)\,dx$. More generally
-$\mathbb E[g(X)]=\int_{\mathbb R}g(x)f_X(x)\,dx$ whenever the
-positive and negative parts are not both infinite. For example,
-write $X=X_+-X_-$ with $X_+=\max(X,0)$ and $X_-=\max(-X,0)$;
-the integral for $\mathbb E[X]$ is the difference of their
-nonnegative expectations. The usual
-linearity holds for integrable variables, without independence.
-For $X\ge0$ the useful tail identity is
+For $X$ with density $f_X$ and measurable $g$,
+\[
+   \mathbb E[g(X)]=\int_{\mathbb R}g(x)f_X(x)\,dx
+\]
+when the positive and negative parts are not both infinite. In
+particular, for $g(x)=x$ this is the difference of the expectations
+of $X_+=\max(X,0)$ and $X_-=\max(-X,0)$. Linearity for integrable
+variables does not require independence.
+
+For $X\ge0$, the tail integral is
 \[
  \mathbb E[X]=\int_0^\infty\mathbb P(X\ge u)\,du .
 \]
-For a density, write $x=\int_0^x du$ and exchange the nonnegative
-integrals:
+For a density, write $x=\int_0^x du$ and exchange the two
+nonnegative integrals:
 \[
  \int_0^\infty x f_X(x)\,dx
-   =\int_0^\infty\int_u^\infty f_X(x)\,dx\,du.
+   =\int_0^\infty\int_u^\infty f_X(x)\,dx\,du
+   =\int_0^\infty\mathbb P(X\ge u)\,du.
 \]
-The indicator argument behind the discrete tail sum works here
-too: $X(\omega)=\int_0^\infty\mathbf 1_{\{X(\omega)\ge u\}}\,du$.
-Taking expectations and interchanging nonnegative integrals
-gives the same identity even without a density.
+The identity also holds without a density. Take expectations of
+$X(\omega)=\int_0^\infty\mathbf 1_{\{X(\omega)\ge u\}}\,du$
+and interchange the nonnegative integrals.
 
 For finite second moments,
 $\operatorname{Var}(X)=\mathbb E[(X-\mathbb E[X])^2]
@@ -300,12 +298,14 @@ nonnegative integer values is
 $\mathbb P(X+Y=k)=\sum_{j=0}^k\mathbb P(X=j)\mathbb P(Y=k-j)$.
 
 \begin{eg}
-For independent $\operatorname{Exp}(\lambda)$ variables, convolution
-at $z>0$ gives
-$\int_0^z\lambda^2e^{-\lambda x}e^{-\lambda(z-x)}dx
-=\lambda^2z e^{-\lambda z}$. This is the shape-$2$ gamma law.
-In Naylor's notation $J(n,\lambda)$, for $n=1,2,\ldots$ and
-$\lambda>0$, the density is
+For independent $X,Y\sim\operatorname{Exp}(\lambda)$,
+the convolution has support on $z>0$, with
+\[
+ f_{X+Y}(z)=\int_0^z\lambda^2e^{-\lambda x}e^{-\lambda(z-x)}\,dx
+      =\lambda^2z e^{-\lambda z}.
+\]
+This is the gamma law of shape $2$. The gamma law $J(n,\lambda)$,
+for $n=1,2,\ldots$ and $\lambda>0$, has density
 \[
  f(x)=\frac{\lambda^n}{(n-1)!}x^{n-1}e^{-\lambda x}
  \quad (x>0),\qquad f(x)=0\quad(x\le0).
@@ -329,16 +329,18 @@ It describes conditioning on $Y=y$ by a density, not by
 dividing by the zero probability $\mathbb P(Y=y)$.
 \end{defi}
 Integrating $f_{X,Y}=f_{X\mid Y}f_Y$ gives the continuous
-law of total probability:
+law of total probability. If $X$ is integrable, the same factorisation
+gives total expectation:
 \[
- f_X(x)=\int_{\mathbb R}f_{X\mid Y}(x\mid y) f_Y(y)\,dy .
+ \begin{aligned}
+  f_X(x)&=\int_{\mathbb R} f_{X\mid Y}(x\mid y) f_Y(y)\,dy,\\
+  g(y)&=\int_{\mathbb R} x f_{X\mid Y}(x\mid y)\,dx,\\
+  \mathbb E[X\mid Y]&=g(Y),\qquad
+  \mathbb E[X]=\int_{\mathbb R}g(y)f_Y(y)\,dy.
+ \end{aligned}
 \]
-For integrable $X$, put $g(y)=\int_{\mathbb R}x f_{X\mid Y}(x\mid y)\,dx$.
-Then $\mathbb E[X\mid Y]=g(Y)$, and integrating the displayed
-identity against $x$ gives $\mathbb E[g(Y)]=\mathbb E[X]$.
-Values of the conditional law on a marginal null set do not
-affect these identities.
-\source{Zhang, p.~69.}
+The last identity integrates the first against $x$ and exchanges
+integrals. Values on a marginal null set are immaterial.
 
 \subsection{Changing several variables}
 
@@ -441,7 +443,6 @@ The support is a product and each factor is normalised.
 Thus the spacings are independent and
 $Z_i\sim\operatorname{Exp}((n-i+1)\lambda)$.
 \end{eg}
-\source{Zhang, pp.~70--71.}
 
 \subsection{Moment generating functions}
 \label{pia:moment-generating-functions}
@@ -504,8 +505,6 @@ Different positive scalings have different laws but exactly the
 same finite MGF data. Thus the uniqueness hypothesis cannot be
 replaced by mere finiteness at zero.
 \end{eg}
-\source{Zhang, pp.~73--74, for the gamma extension and the
-Cauchy example.}
 
 \begin{eg}
 For $X\sim\mathrm N(\mu,\sigma^2)$, completing the square,
