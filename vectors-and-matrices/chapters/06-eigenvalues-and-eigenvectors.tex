@@ -1,6 +1,5 @@
 % !TeX root = ../main.tex
 % Primary: Daniel Naylor, Vectors and Matrices, Ch. 6 (printed pp. 80--97).
-% Secondary check: Zixuan Zhang, Vectors and Matrices (Michaelmas 2025).
 \section{Eigenvalues and Eigenvectors}
 \label{sec:vm-eigenvalues-and-eigenvectors}
 
@@ -18,6 +17,7 @@ is $\chi_A(t)=\det(A-tI)$.
 \end{defi}
 
 \begin{prop}[Characteristic equation]
+For an $n\times n$ matrix, $\chi_A$ is a polynomial of degree $n$.
 A scalar $\lambda\in\mathbb F$ is an eigenvalue of $A$ if and only if
 $\chi_A(\lambda)=0$. Its eigenvectors are the nonzero solutions of
 $(A-\lambda I)\mathbf v=\mathbf0$.
@@ -31,7 +31,9 @@ $(A-\lambda I)\mathbf v=\mathbf0$. Thus
  \iff \det(A-\lambda I)=0.
 \]
 The last equivalence is the invertibility criterion in
-\autoref{sec:vm-determinants-and-inverses}.
+\autoref{sec:vm-determinants-and-inverses}. Only the identity
+permutation in $\det(A-tI)$ contributes to the term in $t^n$,
+which is $(-t)^n$.
 \end{proof}
 
 \begin{eg}[A complex matrix with distinct roots]
@@ -132,9 +134,8 @@ $\chi_A(t)=(t-\lambda)^{M_\lambda}f(t)$ with $f(\lambda)\ne0$.
 \end{defi}
 
 The zero vector belongs to $E_\lambda$, though it is not an
-eigenvector. For an eigenvalue $1\le m_\lambda\le M_\lambda$
-(the upper bound is proved below). Zhang calls
-$\Delta_\lambda=M_\lambda-m_\lambda$ the \emph{defect}.
+eigenvector. For every eigenvalue, $1\le m_\lambda\le M_\lambda$;
+the upper bound is proved below.
 
 \begin{eg}
 Let
@@ -175,36 +176,7 @@ $v_1=-v_2+v_3$ and
 \[
   E_{-2}=\operatorname{span}\{(-1,1,0)^\top,(1,0,1)^\top\}.
 \]
-Hence $m_{-2}=2<3=M_{-2}$, so $\Delta_{-2}=1$.
-\end{eg}
-
-\begin{eg}[A single eigenvector direction in dimension three (Zhang)]
-For $A=\begin{pmatrix}4&1&0\\0&4&1\\0&0&4\end{pmatrix}$,
-triangularity gives $\chi_A(t)=(4-t)^3$. Since
-$(A-4I)\mathbf v=(v_2,v_3,0)^\top$, we have
-$E_4=\operatorname{span}\{(1,0,0)^\top\}$ and
-$M_4=3$, $m_4=1$, $\Delta_4=2$.
-\end{eg}
-
-\begin{eg}[Eigenspaces of reflection and rotation (Zhang)]
-Let $\mathbf n\ne\mathbf0$. Reflection in the plane
-$\mathbf n^\perp$ fixes that plane and negates $\mathbf n$:
-\[
- E_1=\mathbf n^\perp,\qquad E_{-1}=\operatorname{span}\{\mathbf n\},
- \qquad \chi_H(t)=(1-t)^2(-1-t).
-\]
-Thus the geometric and algebraic multiplicities are $2$ at $1$
-and $1$ at $-1$. A rotation about $\mathbf n$ fixes
-$\operatorname{span}\{\mathbf n\}$ and rotates $\mathbf n^\perp$
-through $\theta$. In an adapted basis,
-\[
- \chi_R(t)=(1-t)(t^2-2t\cos\theta+1).
-\]
-If $\sin\theta\ne0$, the only real eigenspace is
-$E_1=\operatorname{span}\{\mathbf n\}$; the complex roots on
-$\mathbf n^\perp$ are $e^{\pm i\theta}$.
-For a half-turn, $E_{-1}=\mathbf n^\perp$; for a full turn,
-$R=I$ and $E_1=\mathbb R^3$.
+Hence $m_{-2}=2<3=M_{-2}$.
 \end{eg}
 
 \begin{prop}[Independence across distinct eigenspaces]
@@ -464,25 +436,22 @@ $\mathbb C$; it is also independent over $\mathbb C$, by separating
 real and imaginary parts of a linear relation.
 \end{proof}
 
-To choose an orthonormal basis of an eigenspace, use Zhang's
-complex Gram--Schmidt construction. For independent
-$\mathbf w_1,\ldots,\mathbf w_r$ put
+To choose an orthonormal basis of an eigenspace, apply
+Gram--Schmidt to a basis $\mathbf w_1,\ldots,\mathbf w_r$:
 \[
  \mathbf v_j=\mathbf w_j-\sum_{i<j}
         \mathbf u_i(\mathbf u_i^\dagger\mathbf w_j),
  \qquad \mathbf u_j=\frac{\mathbf v_j}{\|\mathbf v_j\|}.
 \]
-The subtracted projections make $\mathbf v_j$ orthogonal to
-the preceding vectors: for $k<j$,
+For $k<j$, orthonormality gives
 \[
  \mathbf u_k^\dagger\mathbf v_j
   =\mathbf u_k^\dagger\mathbf w_j
-    -\sum_{i<j}\delta_{ki}(\mathbf u_i^\dagger\mathbf w_j)=0.
+   -\sum_{i<j}\delta_{ki}(\mathbf u_i^\dagger\mathbf w_j)=0.
 \]
-At each step $\mathbf v_j$ differs from $\mathbf w_j$ by a vector
-in the preceding span. That keeps the enlarged span unchanged
-and ensures $\mathbf v_j\ne0$ by independence of the $\mathbf w_i$.
-Thus the procedure can be carried out inside each eigenspace.
+Since $\mathbf v_j-\mathbf w_j$ is in the preceding span,
+the enlarged span is unchanged and $\mathbf v_j\ne0$ by the
+independence of the $\mathbf w_i$.
 
 \subsubsection{Unitary and orthogonal diagonalisation}
 \label{sec:vm-unitary-orthogonal-diagonalisation}
@@ -634,6 +603,7 @@ Euclidean geometry.
 \end{proof}
 
 \subsubsection{Level sets in two and three dimensions}
+\label{sec:vm-quadratic-level-sets}
 
 \begin{eg}[Plane level curves]
 Consider the symmetric matrix
@@ -657,6 +627,24 @@ $(x'_1)^2+2(x'_2)^2=1$, an ellipse.
 For $(\alpha,\beta)=(-1/2,3/2)$, it has equation
 $(x'_1)^2-2(x'_2)^2=1$, a hyperbola with branches along the first
 principal axis.
+
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.9cm,every node/.style={font=\small}]
+ \draw[->,thin] (-1.42,0)--(1.47,0) node[right] {$x'_1$};
+ \draw[->,thin] (0,-.89)--(0,1.04) node[above] {$x'_2$};
+ \draw[thick] (0,0) ellipse [x radius=.9cm,y radius=.6364cm];
+ \node[below] at (0,-1) {Ellipse};
+ \begin{scope}[xshift=4.8cm]
+  \draw[->,thin] (-1.82,0)--(1.89,0) node[right] {$x'_1$};
+  \draw[->,thin] (0,-.89)--(0,1.04) node[above] {$x'_2$};
+  \foreach \s in {-1,1}{
+   \draw[thick,domain=-.9:.9,samples=36,variable=\u]
+    plot ({\s*sqrt(1+2*\u*\u)},{\u});
+  }
+  \node[below] at (0,-1) {Hyperbola};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
 \end{eg}
 
 \begin{eg}[Surfaces in three dimensions]
@@ -675,6 +663,30 @@ $r^2=2(x'_3)^2-1$, so it exists only for $\lvert x'_3\rvert\ge 1/\sqrt2$
 and has two sheets. The level $F=-1$ has $r^2=1+2(x'_3)^2$,
 so its circular cross-section is nonzero at every height and it has
 one sheet.
+
+\begin{center}
+\begin{tikzpicture}[x=.88cm,y=.88cm,every node/.style={font=\small}]
+ \draw[->,thin] (-1.55,0)--(1.62,0) node[right] {$x'_1$};
+ \draw[->,thin] (0,-1.22)--(0,1.31) node[above] {$x'_3$};
+ \foreach \s in {-1,1}{
+  \draw[thick,domain=-1.25:1.25,samples=36,variable=\u]
+   plot ({\u},{\s*sqrt((1+\u*\u)/2)});
+ }
+ \node[below] at (0,-1.34) {$F=1$: two sheets};
+ \begin{scope}[xshift=4.8cm]
+  \draw[->,thin] (-1.75,0)--(1.82,0) node[right] {$x'_1$};
+  \draw[->,thin] (0,-1.22)--(0,1.31) node[above] {$x'_3$};
+  \foreach \s in {-1,1}{
+   \draw[thick,domain=-.9:.9,samples=36,variable=\u]
+    plot ({\s*sqrt(1+2*\u*\u)},{\u});
+  }
+  \node[below] at (0,-1.34) {$F=-1$: one sheet};
+ \end{scope}
+\end{tikzpicture}
+
+{\small The sections $x'_2=0$ generate the level surfaces by
+rotation about the $x'_3$-axis.}
+\end{center}
 \end{eg}
 % Source errata: Naylor pp. 91--92 writes vector-valued codomains;
 % quadratic forms are scalar-valued. The p. 95 F=-1 level is one-sheeted.
@@ -777,9 +789,11 @@ Since $A=PDP^{-1}$, evaluation commutes with this similarity:
 \]
 \end{proof}
 
+The proof for non-diagonalisable matrices is beyond the scope of
+the course. The following optional argument does not use an eigenbasis.
+
 \begin{proof}[Adjugate proof (non-examinable)]
-This argument, following Zhang, does not assume an eigenbasis. Since each
-cofactor of $A-tI$ has degree at most $n-1$, write
+Since each cofactor of $A-tI$ has degree at most $n-1$, write
 $\operatorname{adj}(A-tI)=\sum_{r=0}^{n-1} B_r t^r$.
 The adjugate identity gives the matrix polynomial identity
 \[

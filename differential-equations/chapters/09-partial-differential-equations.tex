@@ -1,8 +1,11 @@
 % !TeX root = ../main.tex
 % Primary: Daniel Naylor, Differential Equations (printed pp. 102--106).
-% Secondary check: Zixuan Zhang, Differential Equations, wave equations.
 \section{Partial Differential Equations}
 \label{sec:de-wave-equations}
+
+A partial differential equation relates derivatives with respect to
+more than one independent variable. Here the variables are position
+$x$ and time $t$.
 
 \subsection{The first-order wave equation}
 
@@ -19,17 +22,18 @@ for a differentiable function $f$. If $\psi(x,0)=f_0(x)$ is prescribed,
 then $f=f_0$.
 \end{prop}
 \begin{proof}
-Along a differentiable path $x=x(t)$ the chain rule gives
+Along a path $x=x(t)$, the PDE and chain rule give
 \[
- \frac{d}{dt}\psi(x(t),t)
-   =\psi_t+x'(t)\psi_x=(c+x'(t))\psi_x.
+  \frac{d}{dt}\psi(x(t),t)
+    =\psi_t+\dot x\,\psi_x=(c+\dot x)\psi_x.
 \]
-Choose $x'(t)=-c$, so $x(t)=x_0-ct$ and
-$d\psi(x(t),t)/dt=0$. These straight lines are the
-\emph{characteristics}; $x_0$ labels the line and is its position at
-$t=0$. The characteristic through $(x,t)$ has $x_0=x+ct$, so its
-constant value is $f(x_0)$. Conversely, the chain rule shows that
-every $\psi(x,t)=f(x+ct)$ solves the PDE.
+Choose $\dot x=-c$. Then the value of $\psi$ is constant along each
+\emph{characteristic}:
+\[
+  x(t)=x_0-ct,\qquad \psi(x_0-ct,t)=\psi(x_0,0)=f(x_0).
+\]
+At a given $(x,t)$ the label is $x_0=x+ct$, proving the representation.
+Conversely, the chain rule verifies the PDE for every such profile.
 \end{proof}
 
 The argument $x+ct$ corresponds to motion to the left: a feature
@@ -74,18 +78,19 @@ Solve
 \[
   \psi_t+5\psi_x=e^{-t},\qquad \psi(x,0)=e^{-x^2}.
 \]
-On the characteristic $x=x_0+5t$, the equation becomes
+On the characteristic $x=x_0+5t$,
 \[
- \frac{d}{dt}\psi(x_0+5t,t)=e^{-t}
- \quad\Longrightarrow\quad
- \psi(x_0+5t,t)=f(x_0)-e^{-t}.
+  \begin{aligned}
+    \frac{d}{dt}\psi(x_0+5t,t)&=e^{-t},\\
+    \psi(x_0+5t,t)&=\psi(x_0,0)+\int_0^t e^{-s}\,ds\\
+      &=e^{-x_0^2}+1-e^{-t}.
+  \end{aligned}
 \]
-The integration constant can depend on the line label $x_0$.
-At $t=0$ we have $f(x_0)-1=e^{-x_0^2}$; at $(x,t)$ we have
-$x_0=x-5t$. Hence
+At $(x,t)$ the initial label is $x_0=x-5t$. Thus
 \[
- \boxed{\psi(x,t)=1+e^{-(x-5t)^2}-e^{-t}.}
+  \boxed{\psi(x,t)=1+e^{-(x-5t)^2}-e^{-t}.}
 \]
+
 The initial profile travels to the right, while the forcing
 adds the same amount $1-e^{-t}$ on each characteristic.
 \end{eg}
@@ -117,22 +122,24 @@ where $f,g$ are arbitrary $C^2$ functions. The same form holds
 locally on open domains.
 \end{prop}
 \begin{proof}
-Set $\zeta=x+ct$ and $\eta=x-ct$. Since $c\ne0$, this change is
-invertible, with $x=(\zeta+\eta)/2$ and $t=(\zeta-\eta)/(2c)$.
-View $\psi$ as a function of $\zeta,\eta$. Varying $x$ at fixed
-$t$ changes both labels at rate $1$; varying $t$ at fixed $x$
-changes them at rates $c,-c$. The chain rule therefore gives
+Set $\zeta=x+ct$ and $\eta=x-ct$; the inverse is
 \[
- \partial_x=\partial_\zeta+\partial_\eta,\qquad
- \partial_t=c\partial_\zeta-c\partial_\eta.
+  x=\tfrac12(\zeta+\eta),\qquad t=\tfrac1{2c}(\zeta-\eta).
 \]
-Thus $\partial_t-c\partial_x=-2c\partial_\eta$ and
-$\partial_t+c\partial_x=2c\partial_\zeta$. In these coordinates the
-equation reads $-4c^2\psi_{\eta\zeta}=0$. On each product of coordinate
-intervals, $\partial_\zeta\psi$ depends only on $\zeta$. Integrating
-with respect to $\zeta$ gives $f(\zeta)$ plus an arbitrary function
-$g(\eta)$. On the whole plane the transformed domain is the whole
-$(\zeta,\eta)$ plane, so this representation is global.
+Write $\psi(x,t)=\Psi(\zeta,\eta)$. By the chain rule,
+\[
+  \begin{aligned}
+    \partial_x&=\partial_\zeta+\partial_\eta,&
+    \partial_t&=c\partial_\zeta-c\partial_\eta,\\
+    \partial_t-c\partial_x&=-2c\partial_\eta,&
+    \partial_t+c\partial_x&=2c\partial_\zeta.
+  \end{aligned}
+\]
+The transformed equation is $-4c^2\Psi_{\eta\zeta}=0$.
+On a rectangle in $(\zeta,\eta)$, $\Psi_\zeta$ therefore depends only on
+$\zeta$; integration gives $\Psi(\zeta,\eta)=f(\zeta)+g(\eta)$.
+The change of variables maps the whole plane onto the whole plane,
+so in that case the representation is global.
 \end{proof}
 
 \begin{eg}[An initial profile at rest]
