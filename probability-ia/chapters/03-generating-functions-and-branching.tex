@@ -5,234 +5,519 @@
 
 \subsection{Probability generating functions}
 
-\begin{defi}
-For a random variable $X$ taking values in $\{0,1,\ldots\}$, its
+A discrete distribution on the nonnegative integers is specified
+by the sequence of masses \(p_0,p_1,\ldots\). Encode these masses as
+the coefficients of a single power series. Operations on the
+distribution can then be performed by ordinary calculus.
+
+\begin{defi}[Probability generating function]
+For \(X\) taking values in \(\{0,1,2,\ldots\}\), the
 \emph{probability generating function} (PGF) is
 \[
- G_X(z)=\mathbb E[z^X]=\sum_{k\ge0}\mathbb P(X=k)z^k,\qquad |z|<1.
+ \boxed{G_X(z)=\mathbb E[z^X]
+       =\sum_{k=0}^\infty p_X(k)z^k,\qquad |z|\le1.}
 \]
+Here \(z^0=1\), including at \(z=0\).
 \end{defi}
-The series converges absolutely also at $z=\pm1$. In particular
-$G_X(1)=1$, and on approaching $1$ from below the limit is also $1$.
-
-\begin{eg}
-For $X\sim\operatorname{Bern}(p)$, $G_X(z)=1-p+pz$. For
-$X\sim\operatorname{Poisson}(\lambda)$,
+The series is absolutely convergent on \([-1,1]\), since
 \[
+ \sum_{k\ge0}p_X(k)|z|^k\le\sum_{k\ge0}p_X(k)=1.
+\]
+The same bound gives uniform convergence there, so \(G_X\) is
+continuous on \([-1,1]\) and analytic on \((-1,1)\). In particular,
+\[
+ G_X(0)=\mathbb P(X=0),\qquad G_X(1)=1.
+\]
+For some distributions the domain of convergence is larger.
+
+\begin{eg}[Standard generating functions]
+\begin{enumerate}
+ \item \(X\sim\operatorname{Bern}(p)\):
+ \[
+ G_X(z)=p_X(0)+p_X(1)z=1-p+pz.
+ \]
+ \item \(X\sim\operatorname{Bin}(n,p)\): by the binomial theorem,
+ \[
+ G_X(z)=\sum_{k=0}^n\binom nk p^k(1-p)^{n-k}z^k
+       =(1-p+pz)^n.
+ \]
+ \item \(X\sim\operatorname{Po}(\lambda)\): by the exponential series,
+ \[
  G_X(z)=e^{-\lambda}\sum_{k\ge0}\frac{(\lambda z)^k}{k!}
        =e^{\lambda(z-1)}.
-\]
+ \]
+ \item \(X\sim\operatorname{Geom}(p)\): writing \(q=1-p\),
+ \[
+ G_X(z)=\sum_{k\ge1}pq^{k-1}z^k
+       =pz\sum_{j\ge0}(qz)^j=\frac{pz}{1-qz}.
+ \]
+ If \(Y=X-1\) counts failures rather than trials, its PGF is
+ \(p/(1-qz)\).
+\end{enumerate}
 \end{eg}
 
-For the trials-to-first-success convention, a geometric variable
-of parameter \(p>0\) has
-\[
- G_X(z)=\sum_{k\ge1}p(1-p)^{k-1}z^k
-       =\frac{pz}{1-(1-p)z}.
-\]
-The alternative failures-counting convention removes the factor
-\(z\) in the numerator.
+\subsubsection{Recovering probabilities and moments}
 
-\begin{prop}[Recovering probabilities and moments]
-Write $(k)_j=k(k-1)\cdots(k-j+1)$, with $(k)_0=1$. Then
+\begin{prop}[Recovery of the mass function]
+The PGF determines the distribution of \(X\). Specifically,
 \[
- \mathbb P(X=j)=\frac{G_X^{(j)}(0)}{j!},\qquad
- G_X^{(j)}(1-)=\mathbb E[(X)_j].
-\]
-The latter equality permits the value $+\infty$. In particular
-$\mathbb E[X]=G'_X(1-)$ and $\mathbb E[X^2]=G''_X(1-)+G'_X(1-)$.
-If $\mathbb E[X^2]<\infty$,
-\[
- \operatorname{Var}(X)
-   =G''_X(1-)+G'_X(1-)-\bigl(G'_X(1-)\bigr)^2.
+ \boxed{\mathbb P(X=j)=\frac{G_X^{(j)}(0)}{j!},
+       \qquad j=0,1,2,\ldots.}
 \]
 \end{prop}
 \begin{proof}
-Termwise differentiation inside the radius of convergence gives
+The radius of convergence is at least \(1\), so termwise
+differentiation is valid for \(|z|<1\).
+After differentiating \(j\) times,
 \[
- G_X^{(j)}(z)=\sum_{k\ge j}(k)_j\mathbb P(X=k)z^{k-j}.
+ G_X^{(j)}(z)
+ =\sum_{k\ge j}k(k-1)\cdots(k-j+1)p_X(k)z^{k-j}.
 \]
-At zero only the term $k=j$ remains. As $z\uparrow1$ the
-nonnegative terms increase to $(k)_j\mathbb P(X=k)$. Finally
-$X^2=(X)_2+X$ gives the second-moment and variance formulas.
+Terms with \(k<j\) have vanished upon differentiation; on setting
+\(z=0\), all terms with \(k>j\) vanish as well. Thus
+\(G_X^{(j)}(0)=j!p_X(j)\).
 \end{proof}
 
-Thus the PGF determines the distribution. More generally, the
-falling factorials form a basis of $\mathbb R[X]$: each is monic
-of its own degree, so one can remove successively the highest
-degree of a polynomial. Its expectation can then be found from
-factorial moments whenever the required moments are finite.
+\begin{prop}[Recovery of factorial moments]
+Write \((x)_j=x(x-1)\cdots(x-j+1)\), with \((x)_0=1\).
+Then
+\[
+ \boxed{G_X^{(j)}(1-)=\mathbb E[(X)_j],}
+\]
+allowing \(+\infty\) for \(j\ge1\). In particular,
+\begin{align*}
+ \mathbb E[X]&=G_X'(1-),\\
+ \mathbb E[X^2]&=G_X''(1-)+G_X'(1-).
+\end{align*}
+If \(\mathbb E[X^2]<\infty\), then
+\[
+ \boxed{\operatorname{Var}(X)=G_X''(1-)+G_X'(1-)
+                           -[G_X'(1-)]^2.}
+\]
+\end{prop}
+\begin{proof}
+From the differentiated series,
+\[
+ G_X^{(j)}(z)=\sum_{k\ge j}(k)_j p_X(k)z^{k-j}.
+\]
+As \(z\uparrow1\) through nonnegative values, each summand
+increases to \((k)_j p_X(k)\). Monotone convergence therefore gives
+\(G_X^{(j)}(1-)=\sum_{k\ge j}(k)_j p_X(k)\).
+Now \((X)_1=X\) and \(X^2=(X)_2+X\); substitute into the
+variance identity.
+\end{proof}
+
+The falling factorials
+\[
+ 1,\quad x,\quad x(x-1),\quad x(x-1)(x-2),\ldots
+\]
+form a basis of \(\mathbb R[x]\): each is monic of its own degree.
+Subtract a multiple of the highest-degree falling factorial to
+reduce the degree of any polynomial, and repeat. Linear
+independence follows by considering the highest-degree term of a
+putative linear dependence. Thus factorial moments determine
+ordinary polynomial moments, whenever finite.
+
+\begin{eg}[Computing moments using PGFs]
+\begin{enumerate}
+ \item For \(X\sim\operatorname{Po}(\lambda)\),
+ \(G_X(z)=e^{\lambda(z-1)}\), so
+ \[
+ G_X^{(j)}(1)=\lambda^j,\qquad
+ \mathbb E[X]=\lambda,\quad
+ \operatorname{Var}(X)=\lambda^2+\lambda-\lambda^2=\lambda.
+ \]
+ \item For \(X\sim\operatorname{Bin}(n,p)\), \(n\ge2\),
+ \[
+ G_X'(1)=np,\qquad G_X''(1)=n(n-1)p^2.
+ \]
+ Hence \(\operatorname{Var}(X)=np(1-p)\). The cases \(n=0,1\)
+ follow directly.
+ \item For \(X\sim\operatorname{Geom}(p)\),
+ \[
+ G_X'(z)=\frac{p}{(1-qz)^2},\qquad
+ G_X''(z)=\frac{2pq}{(1-qz)^3}.
+ \]
+ Thus \(G_X'(1)=1/p\), \(G_X''(1)=2q/p^2\), giving
+ \(\operatorname{Var}(X)=q/p^2\).
+\end{enumerate}
+\end{eg}
+The coefficients recover the pmf, whereas derivatives at \(1\)
+recover moments. These are distinct uses of the same function.
 
 \subsection{Sums and random sums}
 
-For independent nonnegative integer-valued $X_1,\ldots,X_n$,
-independence gives
+\begin{prop}[PGF of a sum]
+If \(X_1,\ldots,X_n\) are independent nonnegative integer-valued
+random variables, then
 \[
- G_{X_1+\cdots+X_n}(z)
-  =\mathbb E\!\left[\prod_{i=1}^nz^{X_i}\right]
-  =\prod_{i=1}^n G_{X_i}(z).
-\]
-\begin{eg}
-(i) For independent \(X_i\sim\operatorname{Bern}(p)\),
-\[
- G_{\sum_{i=1}^n X_i}(z)=(1-p+pz)^n
- =G_{\operatorname{Bin}(n,p)}(z).
-\]
-Hence the sum has law \(\operatorname{Bin}(n,p)\). Equivalently,
-the binomial theorem gives this PGF directly from its mass function.
-The same argument gives the sum law \(\operatorname{Bin}(n+m,p)\)
-for independent binomial variables with counts \(n,m\).
-
-(ii) If \(X\sim\operatorname{Poisson}(\lambda)\) and
-\(Y\sim\operatorname{Poisson}(\mu)\) are independent, then
-\[
- G_{X+Y}(z)=e^{\lambda(z-1)}e^{\mu(z-1)}
- =e^{(\lambda+\mu)(z-1)}.
-\]
-Thus \(X+Y\sim\operatorname{Poisson}(\lambda+\mu)\).
-\end{eg}
-
-\begin{prop}[PGF of a random sum]
-Let $X_1,X_2,\ldots$ be independent and identically distributed as
-$X$, and let $N$ be nonnegative integer-valued and independent
-of the sequence. For $Y=\sum_{i=1}^NX_i$, with the empty sum zero,
-\[
-             \boxed{G_Y(z)=G_N(G_X(z)).}
+ \boxed{G_{\sum_{i=1}^nX_i}(z)=\prod_{i=1}^nG_{X_i}(z).}
 \]
 \end{prop}
 \begin{proof}
-For each $n$ with $\mathbb P(N=n)>0$, independence of $N$
-from the sequence leaves the summands' joint law unchanged:
+By independence,
 \[
- \mathbb E[z^Y\mid N=n]
-    =\mathbb E[z^{X_1+\cdots+X_n}]=G_X(z)^n.
+ G_{\sum_i X_i}(z)
+ =\mathbb E[z^{X_1+\cdots+X_n}]
+ =\mathbb E\left[\prod_i z^{X_i}\right]
+ =\prod_i\mathbb E[z^{X_i}].
 \]
-This includes $n=0$, when $z^Y=1$. Average over $N$:
+For \(|z|\le1\), the factors are bounded, so the expectations
+are well-defined.
+\end{proof}
+Multiplication of PGFs corresponds to convolution of masses.
+For two variables,
+\[
+ G_X(z)G_Y(z)
+ =\sum_{n\ge0}\left(\sum_{k=0}^n p_X(k)p_Y(n-k)\right)z^n.
+\]
+This explains why convolution becomes algebraic multiplication
+after passing to generating functions.
+
+\begin{eg}
+\begin{enumerate}
+ \item If \(X_i\) are independent \(\operatorname{Bern}(p)\),
+ then \(G_{\sum_i X_i}(z)=(1-p+pz)^n\), the PGF of
+ \(\operatorname{Bin}(n,p)\). Similarly, the sum of independent
+ \(\operatorname{Bin}(n,p)\) and \(\operatorname{Bin}(m,p)\)
+ variables is \(\operatorname{Bin}(n+m,p)\).
+ \item If \(X\sim\operatorname{Po}(\lambda)\) and
+ \(Y\sim\operatorname{Po}(\mu)\) are independent,
+ \[
+ G_{X+Y}(z)=e^{\lambda(z-1)}e^{\mu(z-1)}
+           =e^{(\lambda+\mu)(z-1)}.
+ \]
+ By uniqueness, \(X+Y\sim\operatorname{Po}(\lambda+\mu)\).
+\end{enumerate}
+\end{eg}
+
+\subsubsection{Random number of summands}
+
+\begin{prop}[PGF of a random sum]
+Let \(X_1,X_2,\ldots\) be i.i.d.\ nonnegative integer-valued
+variables with common law \(X\), and let \(N\) be a nonnegative
+integer-valued variable independent of the entire sequence.
+For \(Y=\sum_{i=1}^N X_i\), with empty sum zero,
+\[
+ \boxed{G_Y(z)=G_N(G_X(z)).}
+\]
+\end{prop}
+\begin{proof}
+Conditioning on \(N=n\) leaves the joint distribution of the
+summands unchanged. Thus
+\begin{align*}
+ \mathbb E[z^Y\mid N=n]
+ &=\mathbb E[z^{X_1+\cdots+X_n}\mid N=n]\\
+ &=\mathbb E[z^{X_1+\cdots+X_n}]
+ =G_X(z)^n.
+\end{align*}
+This also holds for \(n=0\). By total expectation,
 \[
  G_Y(z)=\sum_{n\ge0}\mathbb P(N=n)G_X(z)^n=G_N(G_X(z)).
 \]
+The composition is defined on \([-1,1]\), since \(|G_X(z)|\le1\).
 \end{proof}
 
-\begin{eg}[Poisson thinning]
-For $N\sim\operatorname{Poisson}(\lambda)$, retain each item
-independently with probability $p$, also independently of the
-original count. If $K$ is the number retained, then given $N=n$
-its PGF is $(1-p+pz)^n$. Averaging over $N$ gives
+\begin{cor}[Moments of a random sum]
+Under these hypotheses, if \(X,N\) have finite second moments,
 \[
- G_K(z)=G_N(1-p+pz)
-       =e^{\lambda[(1-p+pz)-1]}
-       =e^{\lambda p(z-1)},
- \qquad K\sim\operatorname{Poisson}(\lambda p).
+ \boxed{\begin{aligned}
+ \mathbb E[Y]&=\mathbb E[N]\mathbb E[X],\\
+ \operatorname{Var}(Y)&=\mathbb E[N]\operatorname{Var}(X)
+              +\operatorname{Var}(N)\mathbb E[X]^2.
+ \end{aligned}}
 \]
+\end{cor}
+\begin{proof}
+The first follows from total expectation, conditioning on \(N\).
+Write \(\mu=\mathbb E[X]\), \(v=\operatorname{Var}(X)\).
+Given \(N=n\), the mean and variance of \(Y\) are \(n\mu,nv\).
+Therefore
+\[
+ \mathbb E[Y^2\mid N=n]=nv+n^2\mu^2.
+\]
+Taking expectations gives a finite second moment, and subtracting
+\(\mathbb E[Y]^2\) gives the variance formula.
+\end{proof}
+The two terms in the variance arise from fluctuations in the
+summands and fluctuations in their number. The same formulas can
+be recovered by differentiating the composed PGF at \(1\).
+
+\begin{eg}[Poisson thinning]
+Let \(N\sim\operatorname{Po}(\lambda)\). Retain each item with
+probability \(p\), independently of all other items and of \(N\).
+Let \(X_i\) indicate retention of item \(i\), and \(K=\sum_{i=1}^N X_i\).
+Then \(X_i\sim\operatorname{Bern}(p)\), and
+\[
+ G_K(z)=G_N(G_X(z))
+       =\exp\!\bigl(\lambda[(1-p+pz)-1]\bigr)
+       =e^{\lambda p(z-1)}.
+\]
+Hence \(K\sim\operatorname{Po}(\lambda p)\), for \(p>0\);
+at \(p=0\) the retained count is identically zero.
+For example, if the number of misprints in a document is Poisson
+and each misprint is independently detected with probability \(1-p\),
+the number remaining undetected has mean \(\lambda p\) and is
+again Poisson.
 \end{eg}
 
 \subsection{Branching processes}
 
-In a Bienaym\'e--Galton--Watson process, each individual has an
-independent number of children with a common law $X$. Let $Z_n$
-count generation $n$, starting at $Z_0=1$. Then $Z_1\sim X$ and,
-given $Z_n=k$, $Z_{n+1}$ is a sum of $k$ independent copies of $X$.
-State $0$ is absorbing. For $\mu=\mathbb E[X]<\infty$, conditioning gives
-\[
- \mathbb E[Z_{n+1}\mid Z_n]=\mu Z_n,
- \qquad \mathbb E[Z_n]=\mu^n.
-\]
-The cases $\mu<1,\ \mu=1,\ \mu>1$ are called subcritical,
-critical and supercritical, respectively (the last includes
-infinite mean). If $G$ is the offspring PGF and $G_n$ is
-the PGF of $Z_n$, then $G_0(z)=z$ and the random-sum rule gives
-\[
- G_{n+1}=G_n\circ G,\qquad G_n=G^{\circ n}.
-\]
+\subsubsection{Population at generation \(n\)}
 
-There is also a first-generation decomposition. Given \(Z_1=k\),
-generation \(n+1\) is the sum of the generation-\(n\) populations
-of \(k\) independent descendant trees rooted at the children.
-This gives \(G_{n+1}=G\circ G_n\). Both compositions agree
-because \(G_n\) is the \(n\)-fold iterate of \(G\).
+\begin{defi}[Bienaym\'e--Galton--Watson process]
+Start with one individual. Every individual has a finite random
+number of children with common law \(X\) on \(\{0,1,2,\ldots\}\),
+independently of all other individuals.
 
-\begin{defi}
-The \emph{extinction probability} is
-$q=\mathbb P(\bigcup_{n\ge1}\{Z_n=0\})$.
+Let \(Z_n\) be the number of individuals in generation \(n\).
+Writing \(X_i^{(n)}\) for the offspring of individual \(i\)
+in generation \(n\),
+\[
+ \boxed{Z_0=1,\qquad Z_{n+1}=\sum_{i=1}^{Z_n}X_i^{(n)}.}
+\]
+The offspring variables in generation \(n\) are independent of
+the population history up to that generation. The state \(0\)
+is absorbing: if \(Z_n=0\), then \(Z_m=0\) for all \(m\ge n\).
 \end{defi}
-Equivalently, the total population is finite: every generation is
-finite, and infinitely many nonempty generations give infinitely
-many individuals. Since $0$ is absorbing, $q_n=G_n(0)$ increases
-to $q$. In particular $q_0=0$, since $Z_0=1$, and
-$q_1=\mathbb P(X=0)$. For $\mu<1$, Markov already gives $\mathbb P(Z_n\ge1)\le\mu^n\to0$.
-A growing mean by itself does not determine extinction.
-
-\begin{thm}[Extinction criterion]
-The extinction probability is the smallest solution of
-$G(z)=z$ in $[0,1]$. If $\mathbb P(X=1)\ne1$, then
-\[
-  q=1\quad\Longleftrightarrow\quad \mu\le1.
-\]
-\end{thm}
-\begin{proof}
-Continuity gives the fixed-point identity, and monotonicity gives
-its minimality. Indeed, for any fixed point $t\in[0,1]$,
-\[
-  q= \lim_{n\to\infty}q_{n+1}
-     =\lim_{n\to\infty}G(q_n)=G(q),
-  \qquad
-  q_n=G^{\circ n}(0)\le G^{\circ n}(t)=t.
-\]
-Taking the limit in the inequality gives $q\le t$.
-The identity $q=G(q)$ also follows by conditioning on $Z_1=k$:
-all $k$ independent descendant trees must become extinct,
-an event of conditional probability $q^k$.
-
-Put $H(z)=G(z)-z$. Then $H(0)\ge0$, $H(1)=0$ and
-$H'(1-)=\mu-1$. If $\mathbb P(X\ge2)>0$, then $H''>0$ on
-$(0,1)$, so $H$ is strictly convex. For $\mu\le1$, its derivative
-is strictly increasing toward the nonpositive left limit $H'(1-)$,
-so $H'(z)<0$ for $0<z<1$. Since $H(1)=0$, we have $H(z)>0$ on $[0,1)$.
-For $\mu>1$, $H$ is negative just to the left of $1$; hence
-there is a root in $[0,1)$, using $H(0)\ge0$ and continuity.
-That root is unique in $[0,1)$: three distinct roots including
-$1$ would give two distinct zeros of $H'$ by Rolle's theorem,
-contrary to strict increase of $H'$. If
-$\mathbb P(X\ge2)=0$ and $\mathbb P(X=1)\ne1$, then
-$H(z)=\mathbb P(X=0)(1-z)$ and the only root is $1$.
-\end{proof}
-
-For offspring supported on \(\{0,2\}\) with
-\(G(z)=1-a+az^2\), the mean is \(2a\) and
-\(G(z)-z=(z-1)(az-(1-a))\). The graphs below use
-\(a=\tfrac14,\tfrac12,\tfrac34\).
 
 \begin{center}
-\begin{tikzpicture}[scale=3.1,>=stealth,every node/.style={font=\small}]
-  \draw[->] (0,0)--(1.13,0) node[right] {$z$};
-  \draw[->] (0,0)--(0,1.13) node[above] {$G(z)$};
-  \draw[gray,densely dotted] (0,0)--(1,1);
-  \draw[thick,domain=0:1,samples=28] plot (\x,{.75+.25*\x*\x});
-  \draw[thick,dashed,domain=0:1,samples=28] plot (\x,{.5+.5*\x*\x});
-  \fill (1,1) circle[radius=.018];
-  \node[below left] at (0,0) {$0$};
-  \node[below] at (1,0) {$1$};
-  \node[below] at (.53,-.17) {subcritical (solid), critical (dashed)};
-  \begin{scope}[xshift=1.68cm]
-    \draw[->] (0,0)--(1.13,0) node[right] {$z$};
-    \draw[->] (0,0)--(0,1.13) node[above] {$G(z)$};
-    \draw[gray,densely dotted] (0,0)--(1,1);
-    \draw[thick,domain=0:1,samples=28] plot (\x,{.25+.75*\x*\x});
-    \draw[thin,gray,->] (0,0)--(0,.25)--(.25,.25);
-    \draw[thin,gray,->] (.25,.25)--(.25,.296875)--(.296875,.296875);
-    \draw[densely dashed,gray] (.3333,0)--(.3333,.3333);
-    \fill (.3333,.3333) circle[radius=.018];
-    \fill (1,1) circle[radius=.018];
-    \node[below left] at (0,0) {$0$};
-    \node[below] at (.3333,0) {$q$};
-    \node[below] at (1,0) {$1$};
-    \node[below] at (.53,-.17) {supercritical};
-  \end{scope}
+\begin{tikzpicture}[x=1cm,y=.82cm,font=\small]
+ \foreach \x/\y/\name in {0/0/a,-1.2/-1/b,0/-1/c,1.2/-1/d,-1.8/-2/e,-.6/-2/f,1.2/-2/g,-.6/-3/h,.6/-3/i,1.8/-3/j}
+  \node[circle,draw,fill=white,inner sep=1.7pt] (\name) at (\x,\y) {};
+ \draw (a)--(b) (a)--(c) (a)--(d);
+ \draw (b)--(e) (b)--(f) (d)--(g);
+ \draw (f)--(h) (g)--(i) (g)--(j);
+ \foreach \y/\n/\v in {0/0/1,-1/1/3,-2/2/3,-3/3/3}{
+  \node[right] at (2.45,\y) {\(Z_{\n}=\v\)};
+ }
+ \node[above] at (0,.15) {one ancestor};
 \end{tikzpicture}
-
-\small The dotted line is \(G=z\). The supercritical iteration
-starts at \(0\) and climbs to \(q=1/3\), not to the other root \(1\).
 \end{center}
+The model reduces population growth to a succession of random sums.
 
-If $X=1$ almost surely then $Z_n=1$, $G(z)=z$ and $q=0$ despite
-$\mu=1$. Whenever $\mathbb P(X=0)=0$, $0$ is the smallest fixed point.
+\begin{prop}[Mean population]
+If \(\mu=\mathbb E[X]<\infty\), then
+\[
+ \boxed{\mathbb E[Z_n]=\mu^n.}
+\]
+\end{prop}
+\begin{proof}
+Conditional on \(Z_n=k\), the next generation is the sum of
+\(k\) i.i.d.\ offspring counts, so
+\(\mathbb E[Z_{n+1}\mid Z_n=k]=k\mu\).
+By total expectation,
+\[
+ \mathbb E[Z_{n+1}]=\mu\mathbb E[Z_n].
+\]
+The result follows by induction from \(Z_0=1\).
+\end{proof}
+
+The regimes are classified by the mean offspring number:
+\[
+ \begin{array}{c|l}
+ \mu<1 &\text{subcritical}\\
+ \mu=1 &\text{critical}\\
+ \mu>1 &\text{supercritical (including infinite mean)}.
+ \end{array}
+\]
+The mean population does not by itself determine whether a
+particular realisation becomes extinct.
+
+\begin{prop}[PGF of the population]
+Let \(G=G_X\) and \(G_n=G_{Z_n}\). Then
+\[
+ \boxed{G_0(z)=z,\qquad
+        G_{n+1}(z)=G_n(G(z)),\qquad
+        G_n=G^{\circ n}.}
+\]
+Here \(G^{\circ n}\) denotes \(n\)-fold composition, not the \(n\)th power.
+\end{prop}
+\begin{proof}
+Since \(Z_0=1\), \(G_0(z)=z\). Conditional on \(Z_n=k\), the
+PGF of \(Z_{n+1}\) is \(G(z)^k\). Averaging over \(k\) gives
+\(G_{n+1}(z)=\mathbb E[G(z)^{Z_n}]=G_n(G(z))\).
+Induction gives the iterates.
+\end{proof}
+
+Alternatively, condition on the first generation \(Z_1=k\).
+Its \(k\) individuals each generate an independent descendant
+tree with the original branching law. Generation \(n+1\) is
+therefore the sum of \(k\) independent copies of \(Z_n\), giving
+\(G_{n+1}=G\circ G_n\). The two compositions agree because
+\(G_n=G^{\circ n}\).
+
+\subsubsection{Extinction as a fixed-point problem}
+
+\begin{defi}[Extinction probability]
+Let \(q_n=\mathbb P(Z_n=0)\). The probability of eventual
+extinction is
+\[
+ q=\mathbb P\left(\bigcup_{n\ge1}\{Z_n=0\}\right).
+\]
+\end{defi}
+Extinction is equivalent to finite total population: each
+generation is finite, whereas infinitely many nonempty
+generations contain infinitely many individuals altogether.
+
+Since \(0\) is absorbing, \(\{Z_n=0\}\subseteq\{Z_{n+1}=0\}\).
+By continuity from below and the population PGF,
+\[
+ \boxed{q_n=G_n(0),\qquad q_0=0,\qquad
+        q_{n+1}=G(q_n),\qquad q_n\uparrow q.}
+\]
+In particular \(q_1=\mathbb P(X=0)\).
+
+\begin{prop}[Fixed-point identity]
+The extinction probability satisfies
+\[
+ \boxed{q=G(q).}
+\]
+\end{prop}
+\begin{proof}
+\textit{(i) By iteration.} The PGF is continuous on \([0,1]\).
+Hence
+\[
+ q=\lim_{n\to\infty}q_{n+1}
+  =\lim_{n\to\infty}G(q_n)=G(q).
+\]
+
+\textit{(ii) By first-generation decomposition.}
+Given \(Z_1=k\), the process becomes extinct if and only if
+all \(k\) independent descendant trees become extinct. Each
+has probability \(q\) of doing so. By total probability,
+\[
+ q=\sum_{k\ge0}q^k\,\mathbb P(Z_1=k)
+   =\sum_{k\ge0}q^k\,\mathbb P(X=k)=G(q).
+\]
+The term for \(k=0\) is interpreted as \(q^0=1\).
+\end{proof}
+
+Since \(G(1)=1\), the fixed-point equation always has the
+solution \(1\). We must identify which solution is the
+extinction probability.
+
+\begin{thm}[Minimal fixed point]
+The extinction probability \(q\) is the smallest solution
+of \(G(z)=z\) on \([0,1]\).
+\end{thm}
+\begin{proof}
+Let \(t\in[0,1]\) be any fixed point. Since \(G\) is nondecreasing
+on \([0,1]\),
+\[
+ q_0=0\le t
+ \quad\Longrightarrow\quad
+ q_1=G(0)\le G(t)=t.
+\]
+Inductively \(q_n\le t\) for every \(n\); taking the limit gives
+\(q\le t\). Since \(q\) itself is a fixed point, it is the smallest.
+\end{proof}
+
+\subsubsection{Extinction criterion}
+
+\begin{thm}
+Suppose \(\mathbb P(X=1)\ne1\), and let \(\mu=\mathbb E[X]\),
+possibly infinite. Then
+\[
+ \boxed{q=1\quad\Longleftrightarrow\quad\mu\le1.}
+\]
+In the supercritical case there is exactly one fixed point in
+\([0,1)\); this is \(q\).
+\end{thm}
+\begin{proof}
+Let \(H(z)=G(z)-z\). We have
+\[
+ H(0)=\mathbb P(X=0)\ge0,\qquad H(1)=0,\qquad
+ H'(1-)=\mu-1.
+\]
+If \(\mathbb P(X\ge2)=0\), then
+\(H(z)=\mathbb P(X=0)(1-z)\). Since \(X\not\equiv1\),
+the coefficient is positive: \(\mu<1\) and \(1\) is the only
+fixed point.
+
+Otherwise,
+\[
+ H''(z)=G''(z)=\sum_{k\ge2}k(k-1)p_X(k)z^{k-2}>0
+ \qquad(0<z<1).
+\]
+Thus \(H\) is strictly convex and \(H'\) strictly increasing.
+\begin{enumerate}
+ \item If \(\mu\le1\), then \(H'(z)<H'(1-)\le0\) for
+ \(0<z<1\). Hence \(H(z)>H(1)=0\) for \(z<1\);
+ there are no fixed points other than \(1\).
+ \item If \(\mu>1\), then \(H'(z)>0\) sufficiently close to
+ \(1\), so \(H(z)<0\) just to the left of \(1\).
+ Together with \(H(0)\ge0\), continuity gives a root in
+ \([0,1)\). There cannot be two distinct roots there: with
+ the root at \(1\) there would be three roots, giving two
+ distinct zeros of \(H'\) by Rolle's theorem, contrary to
+ strict increase.
+\end{enumerate}
+The minimal fixed-point theorem now gives the criterion.
+\end{proof}
+
+For \(\mu<1\) there is also a direct proof: Markov's inequality
+gives
+\[
+ 1-q_n=\mathbb P(Z_n\ge1)\le\mathbb E[Z_n]=\mu^n\to0.
+\]
+The critical case is different: the mean remains \(1\), yet,
+unless \(X\equiv1\), extinction still occurs almost surely.
+Conversely, a diverging mean in the supercritical case alone
+does not establish positive survival probability.
+
+\begin{eg}[Zero or two children]
+Suppose \(\mathbb P(X=2)=a\) and \(\mathbb P(X=0)=1-a\).
+Then
+\[
+ G(z)=1-a+az^2,\quad \mu=2a,\quad
+ G(z)-z=(z-1)(az-(1-a)).
+\]
+The fixed points are \(1\) and \((1-a)/a\) if \(a>0\). Hence
+\[
+ q=\begin{cases}
+ 1,&0\le a\le1/2,\\
+ (1-a)/a,&1/2<a\le1.
+ \end{cases}
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=3cm,y=3cm,>=stealth,font=\small]
+ \draw[->] (0,0)--(1.12,0) node[right] {\(z\)};
+ \draw[->] (0,0)--(0,1.12) node[above] {\(G(z)\)};
+ \draw[gray,densely dotted] (0,0)--(1,1);
+ \draw[thick,domain=0:1,samples=28] plot (\x,{.75+.25*\x*\x});
+ \draw[thick,dashed,domain=0:1,samples=28] plot (\x,{.5+.5*\x*\x});
+ \fill (1,1) circle[radius=.016];
+ \node[below left] at (0,0) {\(0\)};
+ \node[below] at (1,0) {\(1\)};
+ \node[below,align=center] at (.5,-.12) {subcritical (solid)\\critical (dashed)};
+ \begin{scope}[shift={(1.68,0)}]
+  \draw[->] (0,0)--(1.12,0) node[right] {\(z\)};
+  \draw[->] (0,0)--(0,1.12) node[above] {\(G(z)\)};
+  \draw[gray,densely dotted] (0,0)--(1,1);
+  \draw[thick,domain=0:1,samples=28] plot (\x,{.25+.75*\x*\x});
+  \draw[thin,->] (0,0)--(0,.25)--(.25,.25);
+  \draw[thin,->] (.25,.25)--(.25,.296875)--(.296875,.296875);
+  \draw[densely dashed,gray] (.3333,0)--(.3333,.3333);
+  \fill (.3333,.3333) circle[radius=.016];
+  \fill (1,1) circle[radius=.016];
+  \node[below left] at (0,0) {\(0\)};
+  \node[below] at (.3333,0) {\(q\)};
+  \node[below] at (1,0) {\(1\)};
+  \node[below] at (.5,-.12) {supercritical};
+ \end{scope}
+\end{tikzpicture}
+\par\smallskip
+{\small The curves use \(a=1/4,1/2,3/4\). In the supercritical
+case the iteration from \(0\) approaches \(q=1/3\), not \(1\).}
+\end{center}
+\end{eg}
+
+\begin{remark}[Degenerate cases]
+If \(X=1\) almost surely, then \(Z_n=1\), \(G(z)=z\) and
+\(q=0\) despite \(\mu=1\).
+More generally, if \(\mathbb P(X=0)=0\), every individual has
+at least one child, so \(q=0\) directly (also the smallest
+fixed point of \(G\)).
+\end{remark}
