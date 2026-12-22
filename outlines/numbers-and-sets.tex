@@ -1,1090 +1,1109 @@
-% Standalone Part IA course outline. No project inputs are required.
-% Build from the repository root: latexmk -pdf -outdir=outlines/build outlines/numbers-and-sets.tex
-\RequirePackage{fix-cm}
+% Independently reconstructed from Daniel Naylor, Numbers and Sets (13 Jan 2022).
+% Standalone operational reference. Build: latexmk -pdf -outdir=outlines/build outlines/numbers-and-sets.tex
 \documentclass[10pt,a4paper]{article}
-\usepackage{amsmath,amssymb,mathtools}
-\usepackage[a4paper,left=16mm,right=16mm,top=15mm,bottom=15mm,includeheadfoot,headheight=13.6pt,headsep=7pt,footskip=21pt]{geometry}
-\usepackage{booktabs,tabularx,microtype,enumitem,fancyhdr,xcolor,needspace}
-\usepackage[hidelinks,bookmarksnumbered=false,pdftitle={Numbers and Sets: Course Outline},pdfauthor={Jingchao Liu},pdfsubject={Cambridge Part IA Mathematics}]{hyperref}
-% Monochrome hierarchy: rule, hanging sub-bullets, deeper exceptions only.
-\newlist{OutlinePoints}{itemize}{1}
-\setlist[OutlinePoints]{label=$\bullet$,leftmargin=1.25em,
-  itemsep=4pt plus 1pt,topsep=2pt,parsep=1pt plus .35pt}
-\newcommand{\OutlinePoint}[1]{\item \textbf{#1}\par\nobreak\ignorespaces}
-\newlist{OutlineDetails}{itemize}{1}
-\setlist[OutlineDetails]{label=\textendash,labelindent=.45em,
-  labelwidth=.65em,labelsep=.45em,leftmargin=1.55em,align=left,
-  topsep=0pt,partopsep=0pt,itemsep=.35pt plus .2pt,parsep=.6pt plus .2pt}
-\newcommand{\OutlineSub}{\item\ignorespaces}
-\newcommand{\OutlineDetail}[1]{\OutlineSub\textbf{#1}\enspace\ignorespaces}
-\newlist{OutlineExceptions}{itemize}{1}
-\setlist[OutlineExceptions]{label=$\triangleright$,labelindent=0pt,
-  labelwidth=.6em,labelsep=.5em,leftmargin=1.1em,align=left,
-  topsep=0pt,partopsep=0pt,itemsep=0pt,parsep=.6pt plus .2pt}
-\newcommand{\OutlineCondition}[1]{\underline{#1}}
-\newcommand{\Action}[1]{#1}
-\newcommand{\Caution}[1]{%
-  \begin{OutlineExceptions}\item \textbf{CAUTION:}\enspace #1%
-  \end{OutlineExceptions}}
-\newlist{OriginalOutlinePoints}{itemize}{1}
-\setlist[OriginalOutlinePoints]{label=$\bullet$,leftmargin=1.25em,
-  itemsep=5pt plus 1pt,topsep=3pt,parsep=3pt plus 1pt}
-\newcommand{\Naylor}{\href{https://danielnaylor.uk/notes/IA/Michaelmas/NS/lecture1.pdf}{Daniel Naylor, \emph{Numbers and Sets}}}
-\newcommand{\Zhang}{\href{https://academic.micfong.space/}{Zixuan Zhang, \emph{Part IA Numbers and Sets}}}
-\raggedbottom
-\linespread{1.075}
-\widowpenalty=10000
-\clubpenalty=10000
+\usepackage{amsmath,amssymb,mathtools,booktabs,tabularx,array,needspace,enumitem,fancyhdr,microtype}
+\usepackage[a4paper,left=19mm,right=19mm,top=18mm,bottom=18mm,includeheadfoot,
+ headheight=13pt,headsep=8pt,footskip=19pt]{geometry}
+\usepackage[hidelinks,pdftitle={Numbers and Sets: Course Reference},pdfauthor={Jingchao Liu}]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\powset}{\mathcal P}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\DeclareMathOperator{\im}{Im}
+\newcommand{\src}[1]{\hfill\textnormal{\footnotesize\itshape Naylor pp.~#1}}
+\newcommand{\topic}[2]{\par\Needspace{5\baselineskip}\subsection{#1}\vspace{-1.5ex}\noindent{\footnotesize\itshape Naylor pp.~#2}\par\nobreak\smallskip}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\term}[1]{\par\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\proofidea}{\term{Key argument}}
+\newcommand{\use}{\term{Method}}
+\newcommand{\eg}{\term{Example}}
+\newcommand{\warn}{\term{Caution}}
+\newcommand{\scope}[1]{\par\noindent\textit{Scope in Naylor:} #1\par}
+\newenvironment{lookup}[1]{\par\smallskip\noindent\renewcommand{\arraystretch}{1.18}%
+  \tabularx{\linewidth}{@{}#1@{}}\toprule}{\bottomrule\endtabularx\par\smallskip}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt plus 1pt minus .5pt}
-\setlist[itemize]{leftmargin=1.3em,itemsep=2pt,topsep=3pt,label=--}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\itshape Numbers and Sets: Course Outline}
-\fancyhead[R]{\small Part IA}
+\setlength{\parskip}{3.5pt plus .8pt minus .5pt}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\setlist[itemize]{leftmargin=1.4em,label=--,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=1pt,topsep=3pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Numbers and Sets}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
 \fancyfoot[L]{\small\hyperlink{contents}{Contents}}
 \fancyfoot[C]{\small\thepage}
-\newcommand{\PendingPartBookmark}{}
-\newcommand{\PartBookmark}[2]{\gdef\PendingPartBookmark{\pdfbookmark[0]{#2}{chapter:#1}\global\let\PendingPartBookmark\empty}}
-
-\newcommand{\Unit}[3]{%
-  \par\Needspace{6\baselineskip}\addvspace{14pt}%
-  \noindent\begin{minipage}[t]{\linewidth}
-    \PendingPartBookmark
-    \pdfbookmark[1]{#2}{bookmark:#1}%
-    {\Large\bfseries\hypertarget{unit:#1}{#2}\par}%
-    \label{unit-page:#1}%
-    \vspace{.5ex}%
-    {\small\itshape Naylor pp.~#3\par}%
-  \end{minipage}\par\nobreak
-}
-\newcommand{\TOCGroup}[1]{\multicolumn{3}{@{}l}{\textbf{#1}}\\[.4ex]}
-\newcommand{\TOCEntry}[3]{\hspace{1em}\hyperlink{unit:#1}{#2}&
- #3&\hyperlink{unit:#1}{\pageref*{unit-page:#1}}\\}
-\newcommand{\coverrule}{\rule{36mm}{1.1pt}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection. #1}{}}
+\setcounter{tocdepth}{2}
+\makeatletter
+\renewcommand*\l@section[2]{\addvspace{2pt}\@dottedtocline{1}{0em}{1.5em}{\bfseries #1}{\bfseries #2}}
+\makeatother
 \begin{document}
 \thispagestyle{empty}
-\pdfbookmark[0]{Cover}{cover}
-\vspace*{28mm}
-{\large Cambridge Mathematics \enspace\(\cdot\)\enspace Part IA\par}
-\vspace{15mm}
-{\fontsize{34}{38}\selectfont\bfseries Numbers and Sets\par}
-\vspace{2mm}
-{\LARGE Course Outline\par}
-\vspace{12mm}
-\coverrule\par
-\vspace{8mm}
-{\Large Jingchao Liu\par}
-\vfill
-{\small
-\textbf{Primary source:} \Naylor, 13 January 2022.\par
-\textbf{Cross-check:} \Zhang, Michaelmas 2025, version 20260608.\par
-}
-\vspace*{15mm}
+{\small Cambridge Mathematics\enspace$\cdot$\enspace Part IA\par}
+\vspace{4pt}
+{\LARGE\bfseries Numbers and Sets\par}
+{\large Course Reference\hfill\normalsize Jingchao Liu\par}
+\vspace{4pt}\hrule height .6pt\vspace{4pt}
+{\small Source: Daniel Naylor, \emph{Numbers and Sets}, 13 January 2022.
+Reconstructed from the complete lecture notes in source order, regrouped by mathematical structure and method.
+Page references refer to Naylor, not this document. Definitions and results are stated
+with their hypotheses; arguments retain the decisive steps. Additional short consequences
+and computational aids are included when they follow from the stated theory.
+Explicit examination-scope comments refer to Naylor; typographical slips and missing hypotheses are corrected.\par}
+\hypertarget{contents}{}{\footnotesize\setlength{\parskip}{0pt}\setlength{\baselineskip}{9pt}\tableofcontents}
 
 \clearpage
-\pdfbookmark[0]{Contents}{outline-contents}
-\section*{\hypertarget{contents}{Contents}}
-The PDF column gives the page in this outline. Topic titles and page
-numbers are clickable. Naylor ranges give the printed pages of the primary notes; adjacent ranges can overlap when two topics start on the same page.
+\section{Proofs, logic and induction}
+\topic{Implications and proof strategies}{3--6}
+An implication $P\Rightarrow Q$ asserts that whenever $P$ holds, $Q$ holds.
+Its converse $Q\Rightarrow P$ is a separate assertion. An equivalence
+$P\iff Q$ requires both implications.
+\begin{lookup}{p{.29\linewidth}Y}
+\textbf{Goal}&\textbf{Method}\\\midrule
+$P\Rightarrow Q$ & Assume $P$; derive $Q$. Alternatively prove its contrapositive $\neg Q\Rightarrow\neg P$.\\
+$P\iff Q$ & Prove each direction, or use only reversible steps.\\
+$P$ by contradiction & Assume $\neg P$ and derive an impossibility. For an implication assume $P$ and $\neg Q$.\\
+Disprove $\forall x,\ P(x)$ & Exhibit one admissible $x$ with $\neg P(x)$.\\
+$\exists x,\ P(x)$ & Construct a witness or prove its existence; to show uniqueness, compare two witnesses.\\
+\end{lookup}
+\eg $3\mid n^3-n$ since $n(n-1)(n+1)$ contains a multiple of $3$.
+If $n^2$ is even, $n$ is even: an odd $n=2k+1$ has odd square.
+But $9\mid n^2$ does not imply $9\mid n$ (take $n=6$).
+\warn Do not assume the existence of an object merely because it sounds natural:
+there is no smallest positive real, since $0<x/2<x$ whenever $x>0$.
+When manipulating an equation, distinguish implications from equivalences.
 
-
-\medskip
-\noindent
-\begin{tabularx}{\linewidth}{@{}X r r@{}}
-\toprule
-\textbf{Topic} & \textbf{Naylor} & \textbf{PDF}\\
-\midrule
-\TOCGroup{Proofs and logic}
-\TOCEntry{proofs}{Proofs, counterexamples and logic}{3--7}
-\addlinespace[.65ex]
-\TOCGroup{Elementary number theory}
-\TOCEntry{naturals-induction}{Natural numbers, induction and well-ordering}{8--10}
-\TOCEntry{integers-rationals}{Integers and rationals}{10}
-\TOCEntry{prime-existence}{Divisibility and existence of prime factorisations}{11}
-\TOCEntry{euclid-bezout}{Euclid's algorithm and B\'ezout's criterion}{12--14}
-\TOCEntry{prime-factorisation}{Unique prime factorisation and its applications}{15--16}
-\TOCEntry{congruences}{Modular arithmetic, units and linear congruences}{16--20}
-\TOCEntry{crt-powers}{Simultaneous congruences and modular powers}{20--22}
-\TOCEntry{wilson-squares}{Wilson's theorem and squares modulo a prime}{22--24}
-\TOCEntry{rsa}{Public-key cryptography: the RSA scheme}{24}
-\addlinespace[.65ex]
-\TOCGroup{The reals, sequences and complex numbers}
-\TOCEntry{reals-axioms}{The rational gap and the real axioms}{25--28}
-\TOCEntry{reals-complete}{Consequences of completeness}{28--30}
-\TOCEntry{reals-sequences}{Sequences and limits}{31--33}
-\TOCEntry{reals-series}{Series and decimal expansions}{34--36}
-\TOCEntry{reals-transcendence}{Euler's number and transcendence}{36--39}
-\TOCEntry{reals-complex}{Constructing the complex field}{39--40}
-\addlinespace[.65ex]
-\TOCGroup{Sets, functions and relations}
-\TOCEntry{sets}{Sets, set operations and products}{42--44}
-\TOCEntry{finite-binomial}{Finite sets and binomial coefficients}{44--47}
-\TOCEntry{inclusion-exclusion}{Inclusion--exclusion for finite unions}{47--48}
-\TOCEntry{functions}{Functions, image and finite versus infinite size}{48--51}
-\TOCEntry{composition-inverses}{Composition, inverse functions and preimages}{51--53}
-\TOCEntry{relations}{Relations, equivalence classes and quotients}{53--54}
-\addlinespace[.65ex]
-\TOCGroup{Countability and cardinality}
-\TOCEntry{countability}{Countable sets and countable constructions}{55--58}
-\TOCEntry{diagonal-arguments}{Uncountability and diagonal arguments}{58--60}
-\TOCEntry{cardinality}{Comparing cardinalities}{60--62}
-\addlinespace[.65ex]
-\TOCGroup{More about primes (non-examinable)}
-\TOCEntry{bertrand-bounds}{Bertrand's postulate: four bounds (non-examinable)}{63--65}
-\TOCEntry{bertrand-proof}{Bertrand's postulate: combine the bounds (non-examinable)}{65--66}
-\addlinespace[.65ex]
-\bottomrule
-\end{tabularx}
-\par\medskip
-{\small
-\textbf{Reading key:} Bold bullets state the main points; dashes give supporting steps or cases. Underlining marks a condition or distinction. \(\triangleright\) \textbf{CAUTION} flags a pitfall.\par}
-
-\clearpage
-\PartBookmark{proofs-part}{Proofs and logic}
-\Unit{proofs}{Proofs, counterexamples and logic}{3--7}
-\begin{OutlinePoints}
-\OutlinePoint{Proofs versus counterexamples: identify the hypotheses and the exact claim.}
-\begin{OutlineDetails}
-\OutlineSub A proof is a chain of justified statements deriving the conclusion from agreed assumptions. The opening statements illustrate different statuses: the infinitude of primes \(p\) with \(2p+1\) also prime is open; bounded prime gaps yield infinitely many primes \(p\) for which some \(p+2j\), \(1\le j\le123\), is prime. Bertrand's postulate gives a prime strictly between \(n\) and \(2n\) for integers \(n>1\). The fundamental theorem of algebra gives a complex root for every nonconstant complex polynomial. The opening list also asks about a proposed time bound for factoring integers and about the assumptions behind multiplication commutativity and \(1+1=2\); these are not interchangeable kinds of assertion.
-
-\OutlineDetail{Direct proof.} \(n^3-n=(n-1)n(n+1)\): one of the three
-consecutive factors is divisible by \(3\).
-\OutlineDetail{Contrapositive.} To prove \(n^2\) even implies \(n\) even, do
-not just prove the converse with \(n=2k\). Use \(n=2k+1\) to get
-\(n^2=2(2k^2+2k)+1\), a contradiction to evenness.
-\OutlineDetail{Counterexample.} Take \(n=6\) to disprove
-\(9\mid n^2\Rightarrow9\mid n\): a true antecedent and false conclusion suffice.
-\OutlineDetail{Exact solution set.} Prove both directions of each equivalence:
+\topic{Logical connectives and quantifiers}{6--7}
+\begin{center}\begin{tabular}{cc|cccc}\toprule
+$P$&$Q$&$P\land Q$&$P\lor Q$&$P\Rightarrow Q$&$P\iff Q$\\\midrule
+T&T&T&T&T&T\\
+T&F&F&T&F&F\\
+F&T&F&T&T&F\\
+F&F&F&F&T&T\\\bottomrule
+\end{tabular}\end{center}
+Here $\lor$ is inclusive. The negation of an implication is $P\land\neg Q$.
+De Morgan's laws and quantifier negation:
 \[
-x^2-5x+6=0\iff(x-2)(x-3)=0\iff x=2\ \text{or}\ x=3 .
-\]
-\Caution{Do not assume an extremum exists: if \(r>0\), then \(0<r/2<r\),
-so there is no least positive real.}
-\end{OutlineDetails}
-
-\OutlinePoint{Negating a statement: switch the quantifier before negating its predicate.}
-\begin{OutlineDetails}
-\item[]
-\[
-\begin{array}{cc|ccc}
-A&B&A\land B&A\lor B&A\Rightarrow B\\\hline
-F&F&F&F&T\\F&T&F&T&T\\T&F&F&T&F\\T&T&T&T&T
-\end{array}
-\]
-Here \(\lor\) is inclusive and \(\neg\) exchanges \(T\) and \(F\). In particular,
-\[
-\neg(A\land B)\iff\neg A\lor\neg B,\qquad
-(A\Rightarrow B)\iff\neg A\lor B\iff(\neg B\Rightarrow\neg A).
-\]
-The order of \(\forall\) and \(\exists\) matters. Negate one quantifier at a time:
-\[
-\boxed{\neg(\forall x\,A(x))\iff\exists x\,\neg A(x)},\qquad
-\boxed{\neg(\exists x\,A(x))\iff\forall x\,\neg A(x)}.
-\]
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\PartBookmark{elementary-arithmetic}{Elementary number theory}
-\Unit{naturals-induction}{Natural numbers, induction and well-ordering}{8--10}
-\begin{OutlinePoints}
-\OutlinePoint{Successor, operations and order.}
-\begin{OutlineDetails}
-\OutlineSub Naylor takes \(\mathbb N=\{1,2,\ldots\}\). The distinguished element is \(1\); successor never equals \(1\), and distinct inputs have distinct successors. The induction axiom gives completeness of the successor list by applying it to the property of lying on the list. Define addition recursively by \(n+(k+1)=(n+k)+1\) starting from successor; multiplication and powers are defined recursively in turn. Addition and multiplication are associative and commutative, and multiplication distributes over addition.
-
-\OutlineSub The order is \(a<b\) iff \(a+c=b\) for some \(c\in\mathbb N\). It is irreflexive, transitive and preserved by adding or multiplying by the same natural number.
-\end{OutlineDetails}
-
-\OutlinePoint{Choosing an induction proof.}
-\begin{OutlineDetails}
-\OutlineDetail{Only the preceding case is needed.}
-Weak induction: prove \(P(1)\) and \(P(n)\Rightarrow P(n+1)\).
-\OutlineDetail{Arbitrary smaller cases are needed.}
-Strong induction: prove \(P(1)\) and
-\((\forall m\le n,\ P(m))\Rightarrow P(n+1)\).
-\OutlineDetail{Minimality supplies the key step.}
-Use a least counterexample: by well-ordering every nonempty subset of
-\(\mathbb N\) has a least element.
-
-\OutlineSub For weak to strong, induct on \(Q(n):\forall m\le n,\ P(m)\); the reverse is immediate. For well-ordering to strong induction, take the least counterexample: it is not \(1\) and all smaller cases are true, forcing this case by the strong step. Conversely assume the set where \(P\) holds has no least element; strong induction proves \(\neg P(n)\) for every \(n\), since a true case with all smaller cases false would be least.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{integers-rationals}{Integers and rationals}{10}
-\begin{OutlinePoints}
-\OutlinePoint{The integers.}
-\begin{OutlineDetails}
-\OutlineSub \(\mathbb Z=\mathbb N\cup\{0\}\cup\{-n:n\in\mathbb N\}\). Arithmetic extends the natural-number operations, with additive identity \(0\) and inverse \(-a\) for each \(a\). The same definition of \(a<b\) gives the integer order; translating preserves it, and multiplying preserves it when the common multiplier is positive.
-\end{OutlineDetails}
-
-\OutlinePoint{The rationals.}
-\begin{OutlineDetails}
-\OutlineSub A representative \(a/b\) has \(a,b\in\mathbb Z,\ b\ne0\), with \(a/b=c/d\) iff \(ad=bc\). Arithmetic and order are
-\[
-\frac ab+\frac cd=\frac{ad+bc}{bd},\qquad
-\frac ab\frac cd=\frac{ac}{bd},\qquad
-\frac ab<\frac cd\iff ad<bc\quad(b,d>0).
-\]
-Arithmetic is independent of the representatives. Choose positive denominators before comparing. Each nonzero rational \(a/b\) has inverse \(b/a\). Under the usual inclusions \(\mathbb N\subset\mathbb Z\subset\mathbb Q\).
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{prime-existence}{Divisibility and existence of prime factorisations}{11}
-\begin{OutlinePoints}
-\OutlinePoint{Divisors, primes and composites.}
-\begin{OutlineDetails}
-\OutlineSub For \(a,b\in\mathbb Z\), \(a\mid b\) means \(b=ac\) for some \(c\in\mathbb Z\); \(a\nmid b\) is its negation. The integers \(\pm1,\pm b\) are always divisors of \(b\); the others are proper or nontrivial divisors in these notes. A natural \(n\ge2\) is prime if these are its only divisors, and composite otherwise. Neither label applies to \(1\).
-
-\OutlineSub Every \(n\ge2\) is a product of primes: \(2\) is prime; if \(n\) is composite, write \(n=ab\) with \(1<a,b<n\) and factor both by strong induction. There are infinitely many primes: a supposed complete list \(p_1,\ldots,p_k\) omits every prime divisor of \(p_1\cdots p_k+1\), since each \(p_i\) leaves remainder \(1\). The constructed number need not itself be prime.
-
-\Caution{This induction gives existence, not uniqueness.}
-For uniqueness the notes preview Euclid's lemma: if \(p\) is prime and \(p\mid ab\), then \(p\mid a\) or \(p\mid b\). The lemma is restated on p.~14; its proof follows on p.~15.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{euclid-bezout}{Euclid's algorithm and B\'ezout's criterion}{12--14}
-\begin{OutlinePoints}
-\OutlinePoint{Highest common factor and division.}
-\begin{OutlineDetails}
-\OutlineSub For positive \(a,b\), \(h=\operatorname{hcf}(a,b)=\gcd(a,b)=(a,b)\) means that \(h>0\) divides both and every common divisor divides \(h\). This gives uniqueness but does not by itself prove existence. Coprime means \(h=1\).
-
-\OutlineSub For \(n,k\in\mathbb N\) write \(n=qk+r\) with integers \(q,r\) and \(0\le r<k\). Induct on \(n\): increment \(r\) if \(r<k-1\); if \(r=k-1\), increment \(q\) and reset the remainder to zero. Two allowed remainders cannot differ by a nonzero multiple of \(k\), proving uniqueness.
-\end{OutlineDetails}
-
-\OutlinePoint{Need the hcf? Divide to remainder \(0\); reverse the steps for coefficients.}
-\begin{OutlineDetails}
-\OutlineDetail{Divide.} Replace \((a,b)\) by \((b,r)\), \(r=a-qb\).
-The positive divisors strictly decrease until remainder zero, in at most
-\(b\) divisions. For \(372,162\), the remainders are \(48,18,12,6,0\):
-the last nonzero divisor is \(6\).
-\OutlineDetail{Why the last nonzero divisor works.} \(d\mid a,b\) iff
-\(d\mid b,r\), by \(a=qb+r\) and \(r=a-qb\).
-\OutlineDetail{Reverse.} Each remainder is an integer combination of
-the preceding pair. Reversing gives \(h=xa+yb\), \(x,y\in\mathbb Z\).
-For \(87,52\), remainders \(35,17,1,0\) give
-\(1=35-2\cdot17=3\cdot87-5\cdot52\).
-
-\OutlineDetail{Alternative.} Use well-ordering to select the least positive integer combination \(h_*\) of \(a,b\). Each common divisor divides \(h_*\). On dividing either \(a\) or \(b\) by \(h_*\), the remainder is again an integer combination and cannot be positive and smaller than \(h_*\). Thus \(h_*\mid a,b\) and \(h_*=h\). This proves existence, whereas the algorithm computes \(h\) and coefficients.
-\end{OutlineDetails}
-
-\OutlinePoint{Integer equation \(ax+by=c\): test whether the hcf divides \(c\).}
-\begin{OutlineDetails}
-\item[]
-\[
-\boxed{\exists x,y\in\mathbb Z:\ ax+by=c\iff \operatorname{hcf}(a,b)\mid c}.
-\]
-\OutlineDetail{\(h\nmid c\).} No integer solution, since \(h\mid a,b\).
-\OutlineDetail{\(h\mid c\).} Scale an integer representation of \(h\)
-by \(c/h\). Thus \(320x+72y=33\) is impossible by parity; \(87x+52y=33\) is solved by scaling the coefficients above by \(33\). Page~14 ends by restating Euclid's lemma.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{prime-factorisation}{Unique prime factorisation and its applications}{15--16}
-\begin{OutlinePoints}
-\OutlinePoint{Euclid's lemma gives uniqueness.}
-\begin{OutlineDetails}
-\OutlineSub If \(p\) is prime, \(p\mid ab\) and \(p\nmid a\), then
-\(\operatorname{hcf}(a,p)=1\). Write \(xp+ya=1\) and multiply by
-\(b\): both terms on the left are divisible by \(p\), so \(p\mid b\).
-Induction on the number of factors gives \(p\mid a_1\cdots a_r\)
-only if \(p\mid a_i\) for some \(i\). \OutlineCondition{Primality is essential}.
-
-\OutlineSub Every \(n\ge2\) is a product of primes, unique up to reordering
-(the Fundamental Theorem of Arithmetic). Existence follows by
-factoring composite numbers into smaller positive factors and using
-strong induction. For uniqueness, if \(p_1\cdots p_k=q_1\cdots q_l\),
-then \(p_1\mid q_i\) for some \(i\), hence \(p_1=q_i\). Cancel that pair
-and apply induction to the smaller integer (with \(1\) the empty product).
-In contrast, in \(\mathbb Z[\sqrt{-3}]\) the factorizations
-\(4=2\cdot2=(1+\sqrt{-3})(1-\sqrt{-3})\) are inequivalent. The factors
-are irreducible: their multiplicative norms \(x^2+3y^2\) equal \(4\), but
-no element has norm \(2\); the only units are \(\pm1\).
-\end{OutlineDetails}
-
-\OutlinePoint{Divisors, highest common factor and least common multiple.}
-\begin{OutlineDetails}
-\OutlineSub The positive divisors of \(\prod_i p_i^{a_i}\) are exactly the products
-\(\prod_i p_i^{b_i}\) with \(0\le b_i\le a_i\). In \(2^3 3^7 11\), for
-example, no divisor contains a prime \(7\), and the three exponents
-range independently. Use the same prime list for \(x,y>0\), allowing
-zero exponents:
-\[
- \Action{\operatorname{hcf}(x,y)=\prod_i p_i^{\min(a_i,b_i)},\qquad
- \operatorname{lcm}(x,y)=\prod_i p_i^{\max(a_i,b_i)}.}
-\]
-Every common multiple is a multiple of the least common multiple. For
-\(2^3 3^7 5\,11^3\) and \(2^4 3^2 11\,13\), the highest common factor is
-\(2^3 3^2 11\) and the least common multiple is \(2^4 3^7 5\,11^3 13\).
-Adding the minimum and maximum exponents recovers \(a_i+b_i\), so
-\(\operatorname{hcf}(x,y)\operatorname{lcm}(x,y)=xy\).
-\end{OutlineDetails}
-
-\OutlinePoint{Erd\H{o}s's counting proof of infinitely many primes.}
-\begin{OutlineDetails}
-\OutlineSub Given \(p_1,\ldots,p_k\), pull the even part out of each exponent: every
-integer supported on these primes has the form
-\(m^2\prod_i p_i^{\epsilon_i}\), where \(\epsilon_i\in\{0,1\}\).
-Among integers at most \(M\), there are at most
-\(2^k\lfloor\sqrt M\rfloor\) such products, since \(m\le\sqrt M\).
-Choose \(M>4^k\); this count is less than \(M\), so another prime
-is needed. Applied to the first \(k-1\) primes with \(M=4^{k-1}+1\),
-this gives \(p_k<4^k\) for the \(k\)th prime, improving the earlier
-Euclidean bound \(2^{2^k}\). Naylor notes
-for comparison the prime number theorem \(p_k\sim k\log k\).
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-% Keep this unit block and its original outline formatting unchanged.
-\begingroup
-\let\OutlinePoints\OriginalOutlinePoints
-\let\endOutlinePoints\endOriginalOutlinePoints
-\renewcommand{\OutlinePoint}[1]{\item \textbf{#1}\enspace\ignorespaces}
-\renewcommand{\OutlineDetail}[1]{\par\noindent\hangindent=1.1em\hangafter=1%
-  \makebox[1.1em][l]{--}\textbf{#1}\enspace\ignorespaces}
-\renewcommand{\Caution}[1]{\par\noindent\hangindent=1.1em\hangafter=1%
-  \makebox[1.1em][l]{$\triangleright$}\textbf{CAUTION:} #1\par}
-\Unit{congruences}{Modular arithmetic, units and linear congruences}{16--20}
-\begin{OutlinePoints}
-\OutlinePoint{Residue classes and arithmetic.}
-For \(n\ge2\), \(\mathbb Z_n=\mathbb Z/n\mathbb Z\) identifies integers
-differing by multiples of \(n\):
-\[
- \Action{x\equiv y\pmod n\ \Longleftrightarrow\ n\mid(x-y)
-       \ \Longleftrightarrow\ x=y+kn\quad(k\in\mathbb Z).}
-\]
-The classes can be arranged cyclically as \(0,\ldots,n-1\);
-\(2\equiv16\pmod7\). Addition and multiplication do not depend on
-representatives: if \(a\equiv a'\), \(b\equiv b'\), both
-\((a-a')+(b-b')\) and \((a-a')b+a'(b-b')\) are divisible by \(n\).
-Thus powers can be reduced too. In the source's example
-\(2a^2+3b^3=1\), reduction modulo \(3\) requires \(2a^2\equiv1\);
-the three residues of \(a\) give \(0,2,2\), so no integer solution exists.
-
-\OutlinePoint{An inverse exists exactly for a unit.}
-An inverse of \(a\) is a class \(b\) with \(ab\equiv1\pmod n\).
-If it exists, \(a\) is a \emph{unit}. It is unique modulo \(n\):
-if \(ab\equiv ab'\equiv1\), then \(b\equiv bab'\equiv b'\).
-Units can be cancelled by multiplying by the inverse. For example,
-\(3\cdot7\equiv1\pmod{10}\), but \(4\) is not a unit and
-\(4\cdot3\equiv4\cdot8\pmod{10}\) although \(3\not\equiv8\).
-\[
- \Action{a\text{ is a unit mod }n
- \ \Longleftrightarrow\ ax+ny=1\text{ for some }x,y\in\mathbb Z
- \ \Longleftrightarrow\ \operatorname{hcf}(a,n)=1.}
-\]
-Find \(x=a^{-1}\) modulo \(n\) by reversing Euclid's algorithm.
-In particular every nonzero class modulo prime \(p\) is a unit.
-
-\OutlinePoint{Divide a common factor out of the modulus as well.}
-With \(d=\operatorname{hcf}(a,n)\), \(ax\equiv b\pmod n\) has a
-solution exactly when \(d\mid b\). Necessity follows from
-\(ax-b=kn\). If \(d\mid b\), divide this identity by \(d\) to obtain
-\[
-  \Action{(a/d)x\equiv b/d\pmod{n/d}.}
-\]
-For \(n/d>1\), the reduced coefficient is a unit, so there is one
-class modulo \(n/d\), giving \(d\) classes modulo \(n\). If \(n/d=1\)
-the reduced condition is automatic. With \(d=1\), the answer is the
-unique class \(x\equiv a^{-1}b\pmod n\).
-For \(7x\equiv2\pmod{10}\), multiply by \(3\) to get \(x\equiv6\).
-For \(7x\equiv4\pmod{30}\), \(13\cdot7-3\cdot30=1\) gives
-\(x\equiv22\pmod{30}\). For \(10x\equiv12\pmod{34}\),
-reduce to \(5x\equiv6\pmod{17}\), so \(x\equiv8\pmod{17}\)
-(\(8,25\) modulo \(34\)).
-\end{OutlinePoints}
-
-\Unit{crt-powers}{Simultaneous congruences and modular powers}{20--22}
-\begin{OutlinePoints}
-\OutlinePoint{Chinese remainder theorem: the coprime case.}
-For coprime \(m,n\ge2\) and arbitrary integers \(a,b\), the pair
-\(x\equiv a\pmod m,\ x\equiv b\pmod n\) determines exactly one
-class modulo \(mn\). Choose \(s,t\) with \(sm+tn=1\):
-\[
- \Action{x_0=a(tn)+b(sm).}
-\]
-The multiplier of \(a\) is \(1\) modulo \(m\), \(0\) modulo \(n\),
-and the multiplier of \(b\) has the reverse residues. Two solutions
-differ by a multiple of both \(m,n\), hence by a multiple of \(mn\).
-This extends by induction to pairwise coprime moduli, combining them
-successively and taking the product modulus.
-For example \(x\equiv1\pmod4,\ x\equiv2\pmod3\) gives
-\(x\equiv5\pmod{12}\). In contrast, \(x\equiv1\pmod4,\ x\equiv2\pmod6\)
-is impossible, by parity.
-
-\OutlinePoint{Totient, Fermat's little theorem and Fermat--Euler.}
-The Euler totient \(\varphi(m)\) counts integers \(1\le a\le m\)
-with \(\operatorname{hcf}(a,m)=1\); for \(m\ge2\) these represent the
-units modulo \(m\). Set \(\varphi(1)=1\). For a prime \(p\),
-\(\varphi(p)=p-1\), \(\varphi(p^2)=p^2-p\); for distinct primes \(p,q\),
-excluding multiples of either gives \(\varphi(pq)=pq-p-q+1=(p-1)(q-1)\).
-Powers of \(2\) first return to \(1\) at exponent \(3\) modulo \(7\)
-(\(2,4,1\)), and at exponent \(10\) modulo \(11\)
-(\(2,4,8,5,10,9,7,3,6,1\)). Then the cycle repeats.
-\[
- \Action{\begin{aligned}
- a^p&\equiv a\pmod p &&(p\text{ prime},\ a\in\mathbb Z),\\
- a^{p-1}&\equiv1\pmod p &&(p\nmid a),\\
- a^{\varphi(m)}&\equiv1\pmod m &&(\operatorname{hcf}(a,m)=1).
- \end{aligned}}
-\]
-For a unit \(a\), multiplication by \(a\) permutes the units:
-it preserves invertibility and is injective by cancellation.
-Taking products of all units gives \(a^{\varphi(m)}z\equiv z\);
-cancel their product \(z\), also a unit. For \(m=p\) the product
-is \((p-1)!\); the case \(p\mid a\) in \(a^p\equiv a\) is immediate.
-\end{OutlinePoints}
-
-\Unit{wilson-squares}{Wilson's theorem and squares modulo a prime}{22--24}
-\begin{OutlinePoints}
-\OutlinePoint{Pair the inverses, keeping the self-inverse units.}
-For prime \(p\), \(x^2\equiv1\pmod p\) iff \(x\equiv\pm1\pmod p\):
-factor \(x^2-1\) and apply Euclid's lemma. Modulo \(8\), all four
-odd classes square to \(1\), so primality matters. More generally a
-nonzero polynomial of degree \(k\) over \(\mathbb Z_p\) has at most
-\(k\) distinct roots: factor out one root at a time over the field.
-Wilson's theorem says \(\Action{(p-1)!\equiv-1\pmod p}\). For \(p=2\)
-it is immediate. Otherwise pair each unit with its inverse; the only
-unpaired factors are \(1,-1\). Modulo \(11\) the distinct inverse pairs
-are \((2,6),(3,4),(5,9),(7,8)\), leaving \(1,10\).
-
-\OutlinePoint{The odd-prime criterion and a square root from Wilson.}
-Let \(p\) be an odd prime. Then \(-1\) is a square modulo \(p\) exactly
-when \(p\equiv1\pmod4\). Put \(h=(p-1)/2\); replacing the upper half
-of the factors in \((p-1)!\) by their negatives gives
-\[
- \Action{-1\equiv(p-1)!\equiv(-1)^h(h!)^2\pmod p.}
-\]
-For \(p=4k+1\), \(h=2k\) and \(h!\) is a square root of \(-1\).
-For \(p=4k+3\), if \(z^2\equiv-1\), Fermat gives the contradiction
-\(1\equiv z^{p-1}\equiv(-1)^{2k+1}=-1\pmod p\).
-For example the square roots \(2\) modulo \(5\), \(5\) modulo \(13\),
-and \(14!\) modulo \(29\) work. The squares modulo \(7\) are
-\(0,1,2,4\) (check \(0,1,2,3\) since \((-x)^2=x^2\)); neither \(7\)
-nor \(19\) admits a square root of \(-1\).
-\end{OutlinePoints}
-
-\Unit{rsa}{Public-key cryptography: the RSA scheme}{24}
-\begin{OutlinePoints}
-\OutlinePoint{Keys, encryption and decryption.}
-Encode symbols as numbers (e.g.\ \(A\mapsto00\), \(B\mapsto01\))
-and group them into blocks \(0\le M<n\).
-Choose distinct large primes \(p,q\), let \(n=pq\), and choose \(e\)
-coprime to \(\varphi(n)=(p-1)(q-1)\). Publish \((n,e)\), keeping
-the factors and the decoding exponent \(d\) private. Compute \(d\)
-by inverting \(e\) modulo \(\varphi(n)\) using Euclid's algorithm:
-\[
- \Action{ed=1+k\varphi(n),\qquad
-    C\equiv M^e\pmod n,\qquad M\equiv C^d\pmod n.}
-\]
-Reduce at every multiplication; repeated squaring uses the binary
-expansion of the exponent. If \(\operatorname{hcf}(M,n)=1\),
-Fermat--Euler immediately gives \(C^d\equiv M\).
-\Caution{The Fermat--Euler cancellation needs a unit.}
-For the general message, work modulo \(r\) for each \(r=p,q\):
-if \(r\mid M\), both \(M^{ed}\) and \(M\) are zero there; otherwise
-\(r-1\mid ed-1\) so Fermat's little theorem gives the same residue.
-The Chinese remainder theorem then gives \(M^{ed}\equiv M\pmod n\)
-for all blocks.
-
-Factoring \(n\) reveals \(\varphi(n)\) and hence \(d\); conversely
-\(n,\varphi(n)\) reveal \(p+q=n+1-\varphi(n)\), so \(p,q\) are the
-roots of \(X^2-(p+q)X+n\). This is why computing the totient of this
-\(n\) is equivalent to factoring it. The notes distinguish that
-equivalence from the claim that every way of breaking RSA must factor \(n\).
-\end{OutlinePoints}
-
-\PartBookmark{reals}{The reals, sequences and complex numbers}
-\endgroup
-
-\Unit{reals-axioms}{The rational gap and the real axioms}{25--28}
-\begin{OutlinePoints}
-\OutlinePoint{Is \(\sqrt2\) rational? Test the prime exponents or the denominator lattice.}
-\begin{OutlineDetails}
-\OutlineSub Suppose \(x=a/b>0\), \(a,b\in\mathbb N\), and \(x^2=2\). Then \(a^2=2b^2\), impossible because the exponent of \(2\) is even on the left and odd on the right. More generally, if a positive integer is a rational square, it is an integer square. Alternatively \(cx+d\in b^{-1}\mathbb Z\) for integers \(c,d\), so any positive such value is at least \(1/b\). But \(0<x-1<1\); by expansion and \(x^2=2\), every \((x-1)^n\) lies in this lattice, and eventually \(0<(x-1)^n<1/b\).
-The set \(\{x\in\mathbb Q:x^2<2\}\) has rational upper bounds but no rational least one. A positive rational candidate with square \(<2\) can be increased slightly; one with square \(>2\) can be decreased slightly while remaining an upper bound.
-\end{OutlineDetails}
-
-\OutlinePoint{A complete ordered field.}
-\begin{OutlineDetails}
-\OutlineSub Addition has commutativity, associativity, identity \(0\), and additive inverses. Multiplication has commutativity, associativity, identity \(1\ne0\), and inverses away from \(0\); it distributes over addition. The order satisfies trichotomy and transitivity, is preserved by translation, and is preserved by multiplication by positive scalars. For example, if \(1<0\), translating gives \(0<-1\); multiplying the latter by \(-1>0\) gives \(0<1\), a contradiction. Identify \(a/b\in\mathbb Q\) with \(ab^{-1}\in\mathbb R\).
-The additional real axiom: every nonempty subset bounded above has a least upper bound. An upper bound \(u\) satisfies \(s\le u\) for every \(s\in S\); the smallest such \(u\) is \(\sup S\). The empty set has every real as an upper bound, without a least one; an unbounded-above set has none. \(\mathbb Q\) fails completeness. Constructing \(\mathbb R\) from \(\mathbb Q\) is possible but separate from using these axioms.
-\end{OutlineDetails}
-
-\OutlinePoint{Supremum candidate: rule out every smaller upper bound.}
-\begin{OutlineDetails}
-\OutlineDetail{Closed interval \([0,1]\).} Its supremum is \(1\), since
-\(1\in S\); any maximum is the supremum.
-\OutlineDetail{Open interval \((0,1)\).} Its supremum is also \(1\):
-a candidate \(0<c<1\) fails at \((1+c)/2>c\).
-In both intervals \(2\) is an upper bound but \(3/4\) is not
-(\(7/8\) belongs).
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{reals-complete}{Consequences of completeness}{28--30}
-\begin{OutlinePoints}
-\OutlinePoint{Need \(1/n<t\)? Use Archimedes. Need an infimum? Reflect the set.}
-\begin{OutlineDetails}
-\OutlineSub If \(\mathbb N\) were bounded above with \(c=\sup\mathbb N\), then \(c-1\) would not be an upper bound. Find \(n>c-1\); now \(n+1>c\) is also natural. Thus \(\mathbb N\) is unbounded and, for every \(t>0\), some \(n\) satisfies \(1/n<t\).
-A lower bound \(l\) has \(l\le s\) for every \(s\in S\). If \(S\ne\varnothing\) is bounded below, apply completeness to \(-S\) to get \(\boxed{\inf S=-\sup(-S)}\). In particular
-\[
-\inf\{1/n:n\in\mathbb N\}=0,\qquad
- \sup\{1-1/n:n\in\mathbb N\}=1.
-\]
-For the latter, a candidate \(c<1\) is exceeded by \(1-1/n\) when \(1/n<1-c\).
-\end{OutlineDetails}
-
-\OutlinePoint{Construct \texorpdfstring{\(\sqrt2\)}{sqrt(2)} by a supremum.}
-\begin{OutlineDetails}
-\OutlineSub Put \(c=\sup\{x\in\mathbb R:x^2<2\}\); the set contains \(1\) and is bounded above by \(2\). In particular \(1\le c\le2\). If \(c^2<2\), take \(0<t<\min(1,(2-c^2)/5)\); then \((c+t)^2<c^2+5t<2\). If \(c^2>2\), take \(0<t<\min(1,(c^2-2)/4)\); then \(c-t>0\) and \((c-t)^2\ge c^2-4t>2\), making \(c-t\) a smaller upper bound. Thus \(c^2=2\). The same perturbation argument with powers gives positive \(n\)th roots of every positive real.
-An irrational is a real outside \(\mathbb Q\). The numbers \(\sqrt2,\sqrt3,\sqrt5,\sqrt6\) are irrational by the rational-square criterion; \(2+3\sqrt5\notin\mathbb Q\) because subtracting \(2\) and dividing by \(3\) would make \(\sqrt5\) rational.
-\end{OutlineDetails}
-
-\OutlinePoint{Between two reals: pick a fine rational mesh or scale an irrational construction.}
-\begin{OutlineDetails}
-\OutlineSub For \(a<b\), translate by an integer to assume \(a\ge0\); choose \(n\) with \(1/n<b-a\). Let \(m\) be the least natural with \(m/n\ge b\), existing by Archimedes and well-ordering. Then \(c=(m-1)/n<b\) and \(c\le a\) would give \(m/n<b\). For an irrational between \(a,b\), take a nonzero rational \(r\in(a\sqrt2,b\sqrt2)\); then \(r/\sqrt2\) is irrational and lies between them. Notation: \(\varnothing\) is empty; \(S\setminus T\) keeps elements of \(S\) not in \(T\).
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{reals-sequences}{Sequences and limits}{31--33}
-\begin{OutlinePoints}
-\OutlinePoint{Prove convergence: bound the error for all \(n\ge N(\varepsilon)\).}
-\begin{OutlineDetails}
-\OutlineSub A sequence is ordered and permits repetitions. Define \(|x|=x\) for \(x\ge0\), \(-x\) otherwise; \(|a-b|\le|a-c|+|c-b|\). Convergence \(a_n\to\ell\) means
-\[
-\boxed{\forall\varepsilon>0\ \exists N\in\mathbb N\ \forall n\ge N:
- |a_n-\ell|<\varepsilon}.
-\]
-Occasional terms near the target do not suffice: interleaving terms approaching \(1\) with \(10\) does not give convergence to \(1\). The sequences \(1-1/n\), \(0\) on odd indices and \(1/n\) on even ones, and \(\sum_{j=1}^n 2^{-j}=1-2^{-n}\) converge to \(1,0,1\), respectively: their errors are at most \(1/n\), so choose \(N>1/\varepsilon\). The sequence \((-1)^n\) diverges; divergence need not be escape to infinity.
-\end{OutlineDetails}
-
-\OutlinePoint{Monotone sequence: check the bound in the direction of motion.}
-\begin{OutlineDetails}
-\OutlineDetail{Increasing and bounded above.}
-Use \(\ell=\sup_n a_n\): choose \(a_N>\ell-\varepsilon\), then
-\(\ell-\varepsilon<a_n\le\ell\) for \(n\ge N\).
-\OutlineDetail{Decreasing and bounded below.}
-Use \(\inf_n a_n\) by applying the increasing case to \(-a_n\).
-
-\OutlineSub Increasing means \(a_{n+1}\ge a_n\); decreasing reverses the
-inequality. A sequence is bounded when \(|a_n|\le B\) for some \(B\)
-and all \(n\). Convergence gives boundedness: use \(|\ell|+1\) for the
-tail and a maximum over the finitely many earlier magnitudes. If limits
-\(\ell,k\) differ, eventually both errors are below \(|\ell-k|/2\);
-the triangle inequality contradicts their separation.
-The bounded monotone convergence theorem is equivalent to completeness. The notes also state that every sequence has a monotone subsequence. Increasing alone is insufficient (\(a_n=n\)). If \(a_n\le d\) and \(a_n\to c\), then \(c\le d\), since for \(c>d\) the error bound \(c-d\) eventually forces \(a_n>d\). Strict inequalities can become equality at the limit. For \(a_n\to c,\ b_n\to d\), bound each error by \(\varepsilon/2\) beyond its own threshold and take their maximum to obtain \(a_n+b_n\to c+d\).
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{reals-series}{Series and decimal expansions}{34--36}
-\begin{OutlinePoints}
-\OutlinePoint{An infinite sum is a limit of finite sums.}
-\begin{OutlineDetails}
-\OutlineDetail{Partial sums.} Set \(s_k=\sum_{n=1}^k a_n\); the sum is
-\(\lim s_k\) if the limit exists.
-\OutlineDetail{Geometric, \(|r|<1\).} For \(a_n=r^n\), use
-\(s_k=r(1-r^k)/(1-r)\), so \(\sum_{n\ge1}r^n=r/(1-r)\).
-\OutlineDetail{Harmonic.} Each block \(2^m<n\le2^{m+1}\) contains
-\(2^m\) terms at least \(2^{-m-1}\), so contributes at least \(1/2\).
-Thus \(s_{2^k}\ge1+k/2\) and the series diverges.
-\OutlineDetail{Inverse squares.} Each block \(2^m\le n<2^{m+1}\)
-contributes at most \(2^{-m}\). Include the first term and take \(m\ge1\)
-to bound partial sums by \(2\); they converge by monotonicity. The
-stated sum is \(\pi^2/6\); the alternating harmonic example gives \(\log 2\).
-\end{OutlineDetails}
-
-\OutlinePoint{Decimal existence, ambiguity and periodicity.}
-\begin{OutlineDetails}
-\OutlineSub Digits \(d_j\in\{0,\ldots,9\}\) give nondecreasing truncations bounded by \(\sum_{j\ge1}9\,10^{-j}=1\); their limit is \(0.d_1d_2\ldots\). For \(0\le x<1\), greedily take each largest digit keeping the truncation
-\(s_n\le x\), so \(0\le x-s_n<10^{-n}\).
-\OutlineDetail{Ambiguity.} If expansions first differ at \(k\), the tail can compensate at most \(10^{-k}\); equality needs a gap of one digit, with all \(9\)s after the smaller digit and all \(0\)s after the larger. Thus \(0.47999\ldots=0.48000\ldots\), and all \(9\)s can reach \(1\).
-
-\OutlineDetail{Periodic digits to a fraction.} Eventually periodic means
-\(d_{n+k}=d_n\) for all \(n>l\), for some period \(k\ge1\) and prefix length \(l\ge0\). After shifting the prefix, a repeated \(k\)-digit block \(B\) contributes \(B/(10^k-1)\); for example \(10^4(0.7832\overline{147})-7832=147/(10^3-1)\). 
-\OutlineDetail{Fraction to decimal digits.} Write the denominator as \(2^a5^b q\), where \((q,10)=1\). Multiplying by \(10^{\max(a,b)}\) leaves an integer plus \(c/q\), \(0\le c<q\). If \(q=1\) it terminates. Otherwise, Euler gives \(q\mid10^{\varphi(q)}-1\); rewrite \(c/q=B/(10^{\varphi(q)}-1)\), with \(0\le B<10^{\varphi(q)}-1\). Repeat the block \(B\) padded with leading zeros.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{reals-transcendence}{Euler's number and transcendence}{36--39}
-\begin{OutlinePoints}
-\OutlinePoint{An integer part plus a fractional remainder.}
-\begin{OutlineDetails}
-\OutlineSub With \(0!=1\), \(e=\sum_{j\ge0}1/j!\). Its partial sums increase, and comparison \(1/j!\le2^{1-j}\) for \(j\ge2\), strict for \(j\ge3\), gives \(2<e<3\). If \(e=p/q\) with \(q\ge2\), then \(q!e\) and \(\sum_{j=0}^q q!/j!\) are integers, but the difference satisfies
-\[
-0<\sum_{j\ge1}\frac{q!}{(q+j)!}\le
- \sum_{j\ge1}(q+1)^{-j}=\frac1q<1.
-\]
-Thus \(e\) is irrational. This proof does not prove transcendence of \(e\).
-A real is algebraic if it is a root of a nonzero polynomial with integer coefficients (equivalently rational coefficients by clearing denominators); otherwise it is transcendental. For \(p/q\) use \(qx-p\), and for \(\sqrt2\) use \(x^2-2\).
-\end{OutlineDetails}
-
-\OutlinePoint{Liouville's construction: fast approximation versus integer denominators.}
-\begin{OutlineDetails}
-\OutlineSub For \(L=\sum_{k\ge1}10^{-k!}\), take \(L_n=\sum_{k=1}^n10^{-k!}=s/10^{n!}\). The tail satisfies \(0<L-L_n\le2\cdot10^{-(n+1)!}\), by comparison with a geometric tail. For a degree-\(d\) polynomial \(P(x)=\sum a_jx^j\), factor \(x^j-y^j\) to get \(|P(x)-P(y)|\le K|x-y|\) on \([0,1]\), for example with \(K=d\sum_{j=1}^d|a_j|\). A nonzero polynomial of degree \(d\) has at most \(d\) roots: factor off \(x-r\) at a root \(r\) and induct. Hence \(P(L_n)\ne0\) eventually, since the truncations are distinct.
-If \(P\) has integer coefficients and \(P(L)=0\), then \(10^{dn!}P(L_n)\) is a nonzero integer eventually, so
-\[
-10^{-dn!}\le |P(L_n)| \le 2K\,10^{-(n+1)!},
-\]
-impossible as \(n\to\infty\). Thus \(L\) is transcendental. The same denominator argument gives the Liouville criterion: a real with rational approximations \(p/q\), \(q\ge2\), satisfying \(0<|x-p/q|<q^{-n}\) for every \(n\) is transcendental. The notes call such reals Liouville numbers and flag a later existence proof.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{reals-complex}{Constructing the complex field}{39--40}
-\begin{OutlinePoints}
-\OutlinePoint{Ordered pairs make a square root of \texorpdfstring{\(-1\)}{-1}.}
-\begin{OutlineDetails}
-\OutlineSub Take \(\mathbb C=\mathbb R^2\) with
-\[
-(a,b)+(c,d)=(a+c,b+d),\qquad
- (a,b)(c,d)=(ac-bd,ad+bc).
-\]
-The identification \(a\leftrightarrow(a,0)\) preserves addition and multiplication. With \(i=(0,1)\), \(i^2=(-1,0)\), and every pair is uniquely \(a+bi\). For \(a+bi\ne0\), the identity \((a+bi)(a-bi)=a^2+b^2\) gives inverse \((a-bi)/(a^2+b^2)\).
-\end{OutlineDetails}
-
-\OutlinePoint{Field and roots.}
-\begin{OutlineDetails}
-\OutlineSub A field satisfies the arithmetic axioms (1)--(3) listed for \(\mathbb R\); this does not require its order or completeness. Examples are \(\mathbb C,\mathbb R,\mathbb Q,\mathbb Z_p\) for prime \(p\), but not \(\mathbb Z\). The fundamental theorem of algebra states that every nonconstant polynomial over \(\mathbb C\) has a complex root. The qualification \emph{nonconstant} excludes a nonzero constant, which has no root.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\PartBookmark{sets-part}{Sets, functions and relations}
-\Unit{sets}{Sets, set operations and products}{42--44}
-\begin{OutlinePoints}
-\OutlinePoint{Set equality: compare membership in both directions.}
-\begin{OutlineDetails}
-\OutlineSub A set is determined by which objects it contains. Order and repetitions in
-a list are immaterial. Write $x\in A$ for membership and $B\subseteq A$ when
-every member of $B$ belongs to $A$. A proper subset $B\subsetneq A$ also
-satisfies $B\ne A$. Prove equality by the two inclusions, or equivalently by
-showing that $x\in A$ \OutlineCondition{if and only if} $x\in B$ for every $x$. There is exactly
-one empty set $\varnothing$. The set $\{x\in A:P(x)\}$ is formed by selecting
-the elements of the already specified set $A$ that satisfy $P$.
-\end{OutlineDetails}
-
-\OutlinePoint{Union, intersection and difference.}
-\begin{OutlineDetails}
-\OutlineDetail{Union.} \(A\cup B=\{x:x\in A\text{ or }x\in B\}\).
-\OutlineDetail{Intersection.} \(A\cap B=\{x:x\in A\text{ and }x\in B\}\).
-Disjoint means \(A\cap B=\varnothing\).
-\OutlineDetail{Difference.} \(A\setminus B=\{x\in A:x\notin B\}\).
-\OutlineDetail{Laws.} Union and intersection are commutative and associative.
-Each distributes
-over the other:
-\[
-\Action{\begin{aligned}
- A\cup(B\cap C)&=(A\cup B)\cap(A\cup C),\\
- A\cap(B\cup C)&=(A\cap B)\cup(A\cap C).
+\boxed{\begin{aligned}
+\neg(P\land Q)&\iff\neg P\lor\neg Q,\\
+\neg(P\lor Q)&\iff\neg P\land\neg Q,\\
+\neg(\forall x,\ P(x))&\iff\exists x,\ \neg P(x),\\
+\neg(\exists x,\ P(x))&\iff\forall x,\ \neg P(x).
 \end{aligned}}
 \]
-For the second identity, $x$ is in the left side precisely if it is in $A$
-and in at least one of $B,C$; that is the condition for membership of at
-least one of $A\cap B,A\cap C$. This is the same argument as proving both
-inclusions separately.
-
-\OutlineSub For an indexed family $(A_i)_{i\in I}$, belonging to
-$\bigcap_{i\in I}A_i$ means belonging to every $A_i$; belonging to
-$\bigcup_{i\in I}A_i$ means belonging to some $A_i$. In particular, $I$ may
-be $\mathbb N$, but these are membership conditions, not limits.
-\end{OutlineDetails}
-
-\OutlinePoint{Cartesian products and power sets.}
-\begin{OutlineDetails}
-\OutlineSub $A\times B=\{(a,b):a\in A,\ b\in B\}$ consists of ordered pairs:
-$(a,b)=(a',b')$ iff $a=a'$ and $b=b'$. Thus the roles of the two factors
-matter. This extends to ordered tuples, e.g. $\mathbb R^3$ is the set
-of triples of real entries. The power set $\mathcal P(X)=\{Y:Y\subseteq X\}$
-has subsets, not elements of $X$, as its members. For $X=\{1,2\}$ its
-members are $\varnothing,\{1\},\{2\},X$.
-\end{OutlineDetails}
-
-\OutlinePoint{Subset selection needs an ambient set.}
-\begin{OutlineDetails}
-\OutlineSub If the collection $R=\{x:x\text{ is a set and }x\notin x\}$ were a set,
-applying its defining test to $R$ would give $R\in R$ iff $R\notin R$.
-This is Russell's paradox. A universal set would also yield $R$ by subset
-selection, so such a set cannot exist here. \Caution{A property alone does
-not authorize forming an unrestricted set of everything satisfying it.}
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{finite-binomial}{Finite sets and binomial coefficients}{44--47}
-\begin{OutlinePoints}
-\OutlinePoint{Finite size and the number of subsets.}
-\begin{OutlineDetails}
-\OutlineSub Let $\mathbb N_0=\{0,1,2,\ldots\}$. A set has size $n\in\mathbb N_0$ if
-it can be listed as $\{a_1,\ldots,a_n\}$ with distinct entries; write
-$|A|=n$. It is finite if it has such a size and infinite otherwise.
-The empty set has size zero. For $|A|=n$,
+\use Negate a compound assertion from the outside in, preserving quantifier
+order while exchanging $\forall$ and $\exists$. For example,
 \[
- \boxed{|\mathcal P(A)|=2^n}.
+\neg(\forall x\in A\ \exists y\in B:\ P(x,y))
+\iff \exists x\in A\ \forall y\in B:\ \neg P(x,y).
 \]
-There are two choices for each element, in or out. Equivalently,
-induct on $n$: each subset of the first $n-1$ elements has exactly two
-extensions, one containing the last element and one not. The empty set
-has one subset, giving the initial value $2^0=1$.
-\end{OutlineDetails}
+\warn $\forall x\,\exists y$ allows $y$ to depend on $x$;
+$\exists y\,\forall x$ requires one common witness. In general they are not interchangeable.
 
-\OutlinePoint{Selecting \(k\) distinct objects: does order matter?}
-\begin{OutlineDetails}
-\OutlineDetail{Order matters.} For \(0\le k\le n\), there are
-\(n(n-1)\cdots(n-k+1)\) ordered choices.
-\OutlineDetail{Order does not matter.} Divide by \(k!\), the number of
-orders of each subset:
+\topic{Natural numbers and the Peano axioms}{8--9}
+$\N=\{1,2,\ldots\}$; write $\N_0=\N\cup\{0\}$.
+The successor map $s(n)=n+1$ is injective, $1$ is not a successor,
+and any subset containing $1$ and closed under successors is all of $\N$.
+Addition is defined recursively by $a+1=s(a)$,
+$a+s(b)=s(a+b)$; multiplication by $a\cdot1=a$,
+$a\,s(b)=ab+a$. Associativity, commutativity and distributivity follow by induction.
+Define $a<b$ by $b=a+c$ for some $c\in\N$.
+Order is transitive and irreflexive and is preserved by adding a common
+number or multiplying by a positive number.
+
+\topic{Induction and well-ordering}{9--10}
+\begin{lookup}{p{.29\linewidth}Y}
+\textbf{Principle}&\textbf{What must be proved}\\\midrule
+Ordinary induction & $P(1)$; for every $n\ge1$, $P(n)\Rightarrow P(n+1)$.\\
+Strong induction & $P(1)$; for every $n\ge1$, $P(1),\ldots,P(n)\Rightarrow P(n+1)$.\\
+Well-ordering & Every nonempty subset of $\N$ has a least element.\\
+\end{lookup}
+The three principles are equivalent.
+\proofidea Ordinary induction implies strong induction by applying it to
+$Q(n):=\forall k\le n,\ P(k)$. Well-ordering implies strong induction:
+if there is a counterexample, the least one contradicts the induction step.
+Strong induction implies well-ordering: if a nonempty $S\subseteq\N$ had
+no least element, induction would show $n\notin S$ for every $n$.
+\use Use strong induction when a construction reduces to several smaller
+arguments (prime factorisation). Use well-ordering for a minimal counterexample
+or minimal positive integer satisfying an arithmetic condition.
+Induction may start at any fixed integer, but check that the base cases
+cover every index needed by the step.
+
+\section{Number systems and elementary number theory}
+\topic{Integers and rational numbers}{10}
+$\Z=\N\cup\{0\}\cup(-\N)$ extends arithmetic to additive inverses.
+$\Q=\{a/b:a\in\Z,\ b\in\N\}$, where
 \[
- \boxed{\binom nk=\frac{n!}{k!(n-k)!}},\qquad 0!=1.
+ a/b=c/d\iff ad=bc,\qquad
+ \frac ab+\frac cd=\frac{ad+bc}{bd},\qquad
+ \frac ab\frac cd=\frac{ac}{bd}.
 \]
-Choosing the omitted entries gives symmetry; splitting on whether the
-last element belongs gives Pascal's rule:
+With positive denominators $a/b<c/d\iff ad<bc$.
+The nonzero rationals have multiplicative inverses. Thus
+$\N\subset\Z\subset\Q$, with subtraction available in $\Z$ and division
+by nonzero elements in $\Q$.
+
+\topic{Divisibility and existence of prime factors}{11}
+For $a,b\in\Z$, $a\mid b$ iff $b=ak$ for some $k\in\Z$.
+Divisibility is transitive; if $a\mid b,c$ then $a\mid ub+vc$ for
+all $u,v\in\Z$. A prime is an integer $p>1$ with positive divisors only $1,p$.
+Every integer $n>1$ is a product of primes: by strong induction, either
+$n$ is prime or $n=ab$ with $1<a,b<n$, to which induction applies.
+\term{Euclid's infinitude of primes} If $p_1,\ldots,p_k$ were all
+the primes, any prime divisor of $p_1\cdots p_k+1$ would be new.
+
+\topic{Highest common factors and Euclid's algorithm}{12--13}
+For integers $a,b$ not both zero, $d=(a,b)=\gcd(a,b)>0$ means
 \[
- \Action{\begin{gathered}
- \binom n0=\binom nn=1,\qquad \binom n1=n\ (n\ge1),\qquad
- \sum_{k=0}^n\binom nk=2^n,\qquad \binom nk=\binom n{n-k},\\
- \binom nk=\binom{n-1}{k-1}+\binom{n-1}{k}
- \quad(1\le k<n).
- \end{gathered}}
+ d\mid a,\ d\mid b,\qquad
+ (c\mid a,\ c\mid b)\Rightarrow c\mid d.
 \]
-These are the boundary entries and addition rule of Pascal's triangle.
-In particular
-$\binom n2=n(n-1)/2\sim n^2/2$ and
-$\binom n3=n(n-1)(n-2)/6\sim n^3/6$ as $n\to\infty$.
-\end{OutlineDetails}
-
-\OutlinePoint{Coefficient of \(a^{n-k}b^k\): choose the \(k\) factors contributing \(b\).}
-\begin{OutlineDetails}
-\OutlineSub For real $a,b$ and $n\in\mathbb N$, the term $a^{n-k}b^k$ is produced by
-choosing $b$ in exactly $k$ of the $n$ factors:
+This determines $d$ uniquely. In particular, $a,b$ are coprime iff $d=1$.
+\term{Division algorithm} For $a\in\Z$, $b\in\N$ there exist unique
+$q,r\in\Z$ with $a=bq+r$, $0\le r<b$.
+For $a\ge0$ use induction on $a$, increasing the remainder by $1$ or
+resetting it to $0$ and increasing the quotient. Negative $a$ follows by
+adding a sufficiently large multiple of $b$. For uniqueness,
+$b(q-q')=r'-r$ forces both sides to be zero.
+\term{Euclidean algorithm} The key invariant is
 \[
- \boxed{(a+b)^n=\sum_{k=0}^n\binom nk a^{n-k}b^k}.
+ \boxed{\gcd(a,b)=\gcd(b,r),\qquad a=bq+r.}
 \]
-At fixed $n$, $(1+x)^n=1+nx+\binom n2x^2+O(x^3)$ as $x\to0$.
-For instance the first correction to $1.00008$ for $(1.00001)^8$ is
-$28(10^{-5})^2$.
-\end{OutlineDetails}
-\end{OutlinePoints}
+A common divisor of either pair divides the other pair. Repeat division
+on nonnegative remainders; they strictly decrease until zero, so the
+last nonzero remainder is the hcf.
+\eg $372=2(162)+48$, $162=3(48)+18$, $48=2(18)+12$,
+$18=12+6$, $12=2(6)$. Hence $(372,162)=6$.
 
-\Unit{inclusion-exclusion}{Inclusion--exclusion for finite unions}{47--48}
-\begin{OutlinePoints}
-\OutlinePoint{Size of a union: add set sizes, subtract pairwise intersections, then alternate.}
-\begin{OutlineDetails}
-\OutlineSub For finite $S_1,\ldots,S_n$, set $S_J=\bigcap_{j\in J}S_j$ for
-$\varnothing\ne J\subseteq\{1,\ldots,n\}$. Then
+\topic{B\'ezout's identity and integer linear equations}{13--14}
 \[
- \boxed{\left|\bigcup_{j=1}^nS_j\right|
-   =\sum_{\varnothing\ne J\subseteq\{1,\ldots,n\}}
-       (-1)^{|J|+1}|S_J|}.
+\boxed{\begin{aligned}
+d=(a,b)&=au+bv\quad\text{for some }u,v\in\Z,\\
+ax+by=c\text{ is soluble in }\Z&\iff d\mid c.
+\end{aligned}}
 \]
-Thus add single-set sizes, subtract pairwise intersections, add triple
-intersections, and continue. In the two-set case this is
-$|A|+|B|-|A\cap B|$; in the three-set case the final triple intersection
-is added back. To verify the general formula, fix an element lying in
-exactly $k\ge1$ of the sets. It contributes to $\binom kr$ intersections
-with $r$ indices. Its total weight is
-$\sum_{r=1}^k(-1)^{r+1}\binom kr=1-(1-1)^k=1$.
-An element outside the union contributes nothing.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{functions}{Functions, image and finite versus infinite size}{48--51}
-\begin{OutlinePoints}
-\OutlinePoint{A function has exactly one output for each input.}
-\begin{OutlineDetails}
-\OutlineSub For $f:A\to B$, $A$ is the domain and $B$ the codomain (called range in
-Naylor's terminology). Formally the graph is a subset of $A\times B$ with
-exactly one $(a,b)$ for each $a\in A$. The power rule $x\mapsto x^2$
-defines $\mathbb R\to\mathbb R$; $x\mapsto1/x$ does not on that domain,
-and $x\mapsto\pm\sqrt{|x|}$ does not because nonzero inputs have two
-proposed values. A piecewise rule is fine when every input lands in
-exactly one case, as for the indicator of the rationals.
-\end{OutlineDetails}
-
-\OutlinePoint{Testing a map: check equal outputs for injectivity, all targets for surjectivity.}
-\begin{OutlineDetails}
-\OutlineDetail{Injective.} \(f(a)=f(a')\Rightarrow a=a'\).
-\OutlineDetail{Surjective.} \(\forall b\in B,\ \exists a\in A\) with \(f(a)=b\).
-\OutlineDetail{Bijective.} \(\forall b\in B,\ \exists!\,a\in A\) with \(f(a)=b\).
-The image $f(A)=\{f(a):a\in A\}\subseteq B$ equals $B$ exactly for
-surjections. A permutation is a bijection $A\to A$. The image of squaring
-on $\mathbb R$ is $[0,\infty)$; squaring is injective on $\mathbb N$
-but not on $\mathbb Z$. Specify both domain and codomain before stating
-these properties.
-\end{OutlineDetails}
-
-\OutlinePoint{Finite sets: compare sizes before testing injectivity or surjectivity.}
-\begin{OutlineDetails}
-\OutlineSub For finite $A,B$, an injection $A\to B$ requires $|A|\le|B|$ and a
-surjection requires $|A|\ge|B|$. In particular a self-map of a finite set
-is injective iff it is surjective, and a finite set cannot biject with a
-proper subset. These conclusions about self-maps and proper subsets
-need not hold for infinite sets. On $\mathbb N$, $f(n)=n+1$ is injective
-but misses $1$, whereas $g(1)=1$ and $g(n)=n-1$ for $n>1$ is surjective
-but repeats the value $1$. The same rule $n\mapsto n+1$ is a bijection
-$\mathbb N\to\mathbb N\setminus\{1\}$ with the smaller codomain.
-
-\OutlineSub Other useful functions in the source are $\mathrm{id}_X:x\mapsto x$,
-the indicator $\mathbf1_E:X\to\{0,1\}$ of $E\subseteq X$, a real sequence
-$n\mapsto x_n$ from $\mathbb N$ to $\mathbb R$, and addition
-$(a,b)\mapsto a+b$ from $\mathbb N^2$ to $\mathbb N$.
-The statement $|X|=n$ is equivalent to a bijection
-$\{1,\ldots,n\}\to X$, sending each index to its listed element.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{composition-inverses}{Composition, inverse functions and preimages}{51--53}
-\begin{OutlinePoints}
-\OutlinePoint{Composition: check that the first outputs are valid second inputs.}
-\begin{OutlineDetails}
-\OutlineSub For $f:A\to B$ and $g:B\to C$, $(g\circ f)(a)=g(f(a))$.
-Associativity holds since either bracketing of three maps sends $a$
-to $h(g(f(a)))$. Composition is generally not commutative:
-$f(x)=2x$, $g(x)=x+1$ give $g\circ f(x)=2x+1$ and
-$f\circ g(x)=2x+2$.
-\end{OutlineDetails}
-
-\OutlinePoint{Inverse test: check which composition is the identity.}
-\begin{OutlineDetails}
-\OutlineDetail{Left inverse: \(g\circ f=\mathrm{id}_A\).}
-Injective: apply $g$ to equal outputs of $f$.
-Conversely, if $A\ne\varnothing$ and $f$ is injective,
-send each point in $f(A)$ to its unique preimage and all other points
-to one chosen element of $A$. This is a left inverse.
-The empty-to-nonempty injection has no left inverse.
-
-\OutlineDetail{Right inverse: \(f\circ g=\mathrm{id}_B\).}
-Surjective: $g(b)$ is a preimage of $b$. Conversely, choose one
-preimage $g(b)$ for every $b$; in the general setting this uses choice.
-\OutlineDetail{Both identities.} A two-sided inverse exists iff $f$ is bijective:
-every output then has a unique input, so these choices are forced, giving
-the unique inverse $f^{-1}$. For $f(x)=2x+1$ on $\mathbb R$ the inverse
-is $(x-1)/2$. In the shift example above $g\circ f=\mathrm{id}_{\mathbb N}$
-but $f\circ g(1)=2\ne1$.
-
-\OutlineSub For any $U\subseteq B$, the preimage
-\(\boxed{f^{-1}(U)=\{a\in A:f(a)\in U\}}\) exists whether or not
-$f^{-1}:B\to A$ exists as a function.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{relations}{Relations, equivalence classes and quotients}{53--54}
-\begin{OutlinePoints}
-\OutlinePoint{Equivalence relation: check self-pairs, reversal, and chaining.}
-\begin{OutlineDetails}
-\OutlineDetail{Relation.} \(R\subseteq X\times X\), with \(xRy\) meaning
-\((x,y)\in R\). An equivalence relation satisfies all three tests:
-\OutlineDetail{Reflexive.} \(xRx\) for every \(x\).
-\OutlineDetail{Symmetric.} \(xRy\Rightarrow yRx\).
-\OutlineDetail{Transitive.} \((xRy\text{ and }yRz)\Rightarrow xRz\).
-\OutlineDetail{Compare.} For the listed relations on \(\mathbb N\):
+\proofidea Back-substitute the Euclidean divisions from the last
+nonzero remainder. Alternatively, let $d$ be the least positive
+integer of the form $au+bv$. Dividing $a$ by $d$ gives a remainder
+of the same form, so minimality forces that remainder to vanish.
+Likewise $d\mid b$. Every common divisor divides $d$.
+\use To solve $ax+by=c$:
+\begin{enumerate}
+\item Compute $d$ by Euclid. If $d\nmid c$, stop.
+\item Back-substitute to find $au+bv=d$; scale to
+$(x_0,y_0)=(cu/d,cv/d)$.
+\item All solutions are
 \[
-\begin{array}{lccc}
- \text{Definition of }aRb &\text{Reflexive}&\text{Symmetric}&\text{Transitive}\\ \hline
- \text{same final digit} &\text{yes}&\text{yes}&\text{yes}\\
- a\mid b &\text{yes}&\text{no}&\text{yes}\\
- a\ne b &\text{no}&\text{yes}&\text{no}\\
- a=b=1 &\text{no}&\text{yes}&\text{yes}\\
- |a-b|\le3 &\text{yes}&\text{yes}&\text{no}\\
- \text{both }\le4\text{ or both }\ge5 &\text{yes}&\text{yes}&\text{yes}
+\boxed{x=x_0+(b/d)t,\qquad y=y_0-(a/d)t,\qquad t\in\Z.}
+\]
+Indeed, subtract the particular solution and use coprimality of $a/d,b/d$
+(or B\'ezout); the formula also covers one coefficient zero.
+\end{enumerate}
+\eg $87=52+35$, $52=35+17$, $35=2(17)+1$ gives
+$1=3(87)-5(52)$. Thus $87x+52y=33$ has particular solution
+$(99,-165)$ and all solutions $(99+52t,-165-87t)$.
+
+\topic{Euclid's lemma and unique prime factorisation}{15--16}
+\[
+\boxed{(a,b)=1,\ a\mid bc\ \Rightarrow\ a\mid c.}
+\]
+Multiply $au+bv=1$ by $c$. In particular, for prime $p$,
+$p\mid ab\Rightarrow p\mid a$ or $p\mid b$.
+\term{Fundamental Theorem of Arithmetic} Every $n\in\N$ has
+a unique prime factorisation up to order, with the empty product for $1$.
+Existence is by strong induction. For uniqueness, a prime on one side
+of an equality of products divides some prime on the other side by
+Euclid's lemma, so they are equal; cancel and repeat.
+\term{Why the lemma matters} Unique factorisation is not automatic
+in other number systems. In $\Z[\sqrt{-3}]$,
+$4=2\cdot2=(1+\sqrt{-3})(1-\sqrt{-3})$.
+The norm $N(a+b\sqrt{-3})=a^2+3b^2$ is multiplicative; norm $1$
+means unit, and norm $2$ is impossible. Thus the three norm-$4$
+elements are irreducible, but $2$ is not prime in this ring.
+The displayed factorisations are genuinely different up to units and order.
+
+\topic{Using prime exponents}{16}
+Write $m=\prod_p p^{a_p}$, $n=\prod_p p^{b_p}$, allowing zero
+exponents (positive $m,n$).
+\begin{lookup}{p{.29\linewidth}Y}
+\textbf{Question}&\textbf{Answer}\\\midrule
+$m\mid n$ & $a_p\le b_p$ for every prime $p$.\\
+All positive divisors of $n$ & $\prod_p p^{c_p}$ with $0\le c_p\le b_p$; their number is $\prod_p(b_p+1)$.\\
+Hcf and lcm & $\gcd(m,n)=\prod_p p^{\min(a_p,b_p)}$, $\lcm(m,n)=\prod_p p^{\max(a_p,b_p)}$.\\
+Perfect $k$th powers & All prime exponents are multiples of $k$.\\
+\end{lookup}
+\[
+ \boxed{\gcd(m,n)\lcm(m,n)=mn.}
+\]
+\term{Erd\H{o}s's counting proof of infinitely many primes}
+If all primes were $p_1,\ldots,p_k$, every positive integer would
+be $u^2\prod_i p_i^{e_i}$ with $e_i=0$ or $1$.
+At most $2^k\lfloor\sqrt M\rfloor$ such numbers are $\le M$.
+For $M>4^k$ this is less than $M$, a contradiction.
+Applying this to the first $k-1$ primes gives $p_k<4^k$ (take $M=4^{k-1}+1$), improving the elementary Euclid bound $p_k<2^{2^k}$.
+Naylor notes that $p_k\sim k\log k$ (Prime Number Theorem).
+
+\clearpage
+\section{Congruences and modular arithmetic}
+\topic{Residue classes and arithmetic}{16--18}
+For $n\ge2$,
+\[
+ \boxed{a\equiv b\pmod n\iff n\mid a-b\iff a=b+kn,\quad k\in\Z.}
+\]
+$\Z_n=\Z/n\Z$ consists of $n$ residue classes represented by
+$0,\ldots,n-1$. Addition, subtraction, multiplication and nonnegative
+integer powers respect congruence; reduce intermediates freely.
+For multiplication use $ab-a'b'=(a-a')b+a'(b-b')$.
+\use To disprove an integer equation, reduce modulo a convenient integer
+and examine the possible residues. E.g. $2a^2+3b^3=1$ is impossible:
+modulo $3$, squares are $0,1$, so $2a^2$ is $0$ or $2$, never $1$.
+
+\topic{Units, cancellation and linear congruences}{18--20}
+A unit $a$ modulo $n$ has an inverse $a^{-1}$, unique modulo $n$.
+\[
+ \boxed{a\text{ is a unit modulo }n\iff (a,n)=1.}
+\]
+This is B\'ezout: $ax+ny=1\iff ax\equiv1\pmod n$.
+All nonzero classes modulo a prime are units. Units can be cancelled
+from both sides of a congruence; nonunits cannot in general be cancelled
+at the same modulus (e.g. $4\cdot3\equiv4\cdot8\pmod{10}$).
+\term{General linear congruence} Set $d=(a,n)$.
+\[
+ \boxed{ax\equiv b\pmod n\text{ soluble}\iff d\mid b.}
+\]
+If soluble, reduce to
+\[
+ (a/d)x\equiv b/d\pmod{n/d}.
+\]
+If $n/d>1$, the reduced coefficient is invertible; find its inverse
+by Euclid, then multiply both sides. If $n/d=1$ every integer works.
+If $x_0$ solves the reduced congruence, all integer solutions are
+$x=x_0+(n/d)t$; modulo $n$ there are exactly $d$ distinct solutions.
+\eg $7x\equiv4\pmod{30}$: $13\cdot7-3\cdot30=1$, hence
+$x\equiv22\pmod{30}$. For $10x\equiv12\pmod{34}$,
+reduce to $5x\equiv6\pmod{17}$; $x\equiv8\pmod{17}$
+gives $8,25$ modulo $34$.
+\warn Dividing a congruence by a common nonunit factor requires
+dividing the modulus too.
+
+\topic{Simultaneous congruences: Chinese Remainder Theorem}{20--21}
+If $(m,n)=1$, the system
+$x\equiv a\pmod m$, $x\equiv b\pmod n$ has a unique solution modulo $mn$.
+Find $sm+tn=1$ by B\'ezout. Then
+\[
+ \boxed{x\equiv a\,tn+b\,sm\pmod{mn}.}
+\]
+Indeed $tn$ is $1$ mod $m$ and $0$ mod $n$; $sm$ does the reverse.
+Any two solutions differ by a multiple of both $m,n$, hence of $mn$.
+\term{Several moduli} For pairwise coprime $m_i$, put
+$M=\prod_i m_i$, $M_i=M/m_i$ and choose $u_iM_i\equiv1\pmod{m_i}$.
+Then $x\equiv\sum_i a_i u_iM_i\pmod M$.
+Alternatively combine equations two at a time.
+\term{Noncoprime moduli (consequence)} Set $d=(m,n)$.
+Solubility requires and is equivalent to $d\mid b-a$:
+substitute $x=a+mt$ and solve $mt\equiv b-a\pmod n$.
+Solutions are unique modulo $\lcm(m,n)$, not necessarily modulo $mn$.
+\eg $x\equiv1\pmod4$, $x\equiv2\pmod3$ gives $x\equiv5\pmod{12}$;
+replacing modulus $3$ by $6$ gives an inconsistent parity condition.
+
+\topic{Euler's totient and modular powers}{21--22}
+$\phi(n)=|\{a:1\le a\le n,\ (a,n)=1\}|$; $\phi(1)=1$.
+For primes $p,q$ with $p\ne q$,
+\[
+ \phi(p^k)=p^k-p^{k-1},\qquad \phi(pq)=(p-1)(q-1).
+\]
+More generally CRT identifies units modulo coprime $m,n$ with pairs
+of units, so $\phi(mn)=\phi(m)\phi(n)$ and
+$\phi(n)=n\prod_{p\mid n}(1-1/p)$ (use distinct prime divisors).
+\term{Fermat--Euler theorem}
+\[
+ \boxed{(a,n)=1\ \Rightarrow\ a^{\phi(n)}\equiv1\pmod n.}
+\]
+\proofidea Multiplication by a unit $a$ permutes the $\phi(n)$ units.
+Multiply all congruences together and cancel their product, also a unit.
+\term{Fermat's little theorem} For prime $p$,
+\[
+ \boxed{a^p\equiv a\pmod p\quad(\forall a\in\Z),\qquad
+ p\nmid a\Rightarrow a^{p-1}\equiv1\pmod p.}
+\]
+The second is the totient theorem; for the first, treat $p\mid a$ separately.
+\use For large powers, reduce the base; for a unit, reduce the exponent
+modulo $\phi(n)$ (or any known positive exponent giving $1$).
+Compute the remaining power by repeated squaring and binary decomposition.
+\warn Fermat--Euler exponent reduction is not valid for arbitrary nonunits.
+A congruence passing a Fermat test does not prove primality.
+
+\topic{Wilson's theorem and polynomial roots modulo primes}{22--24}
+For prime $p$, $ab\equiv0\pmod p$ iff $a\equiv0$ or $b\equiv0$.
+Thus $x^2\equiv1\pmod p\iff x\equiv\pm1\pmod p$.
+More generally a nonzero polynomial of degree $k$ over $\Z_p$ has at
+most $k$ distinct roots, by factoring out roots and induction.
+Neither statement extends directly to composite moduli.
+\term{Wilson's theorem} For prime $p$,
+\[
+ \boxed{(p-1)!\equiv-1\pmod p.}
+\]
+Pair each unit with its inverse; the self-inverse elements are precisely
+$\pm1$ (for $p=2$, check directly), so the product is $-1$.
+Conversely, if $n>1$ is composite, a proper factor of $n$ divides
+both $n$ and $(n-1)!$, ruling out $(n-1)!\equiv-1\pmod n$.
+\term{When is $-1$ a square?} For odd prime $p$,
+\[
+ \boxed{\exists x:\ x^2\equiv-1\pmod p\iff p\equiv1\pmod4.}
+\]
+If $p=4k+1$, pairing opposite residues in Wilson gives
+$-1\equiv(-1)^{(p-1)/2}(((p-1)/2)!)^2$, so $x=(2k)!$ works.
+If $p=4k+3$ and $x^2\equiv-1$, Fermat gives
+$1\equiv x^{p-1}=(x^2)^{2k+1}\equiv-1$, contradiction.
+For $p=2$, $-1\equiv1$ is a square.
+
+\topic{RSA: mathematical mechanism}{24}
+Take distinct primes $p,q$, $n=pq$, $\phi(n)=(p-1)(q-1)$.
+Select $e$ coprime to $\phi(n)$ and find positive $d$ with
+$ed\equiv1\pmod{\phi(n)}$. Public key $(n,e)$; private exponent $d$.
+For a message block $0\le M<n$,
+\[
+ C\equiv M^e\pmod n,\qquad M'\equiv C^d\pmod n.
+\]
+\proofidea If $(M,n)=1$, Fermat--Euler gives $M^{ed}\equiv M$.
+For arbitrary $M$, work modulo $p$ and $q$ separately. If $p\mid M$
+the equality mod $p$ is immediate; otherwise use Fermat since $p-1\mid ed-1$.
+Likewise mod $q$, then CRT proves $M'\equiv M\pmod n$.
+Factoring $n$ reveals $\phi(n)$ and hence $d$; conversely,
+knowing $\phi(n)$ gives $p+q=n+1-\phi(n)$, allowing recovery of
+$p,q$ as quadratic roots. This is the number-theoretic scheme,
+not a claim that practical RSA security is equivalent to factoring.
+
+\clearpage
+\section{Real numbers and completeness}
+\topic{The gap in the rationals}{26}
+There is no $x\in\Q$ with $x^2=2$. If $x=a/b$ with
+$a,b\in\N$, then $a^2=2b^2$, impossible because the exponent of $2$
+is even on the left and odd on the right. In general, if $x^k=n$
+for $x\in\Q$, $n\in\N$, $k\in\N$, then $n$ is an integer $k$th power.
+\term{Alternative argument} If $x^2=2$ and $x=a/b>0$, then
+$(x-1)^j$ has the form $cx+d$ with integer $c,d$ by the binomial theorem.
+As $1<x<2$, for large $j$ we have $0<(x-1)^j<1/b$,
+impossible since every positive $cx+d$ is at least $1/b$.
+The set $\{x\in\Q:x^2<2\}$ is bounded above but has no rational least
+upper bound (the perturbation argument below also works over $\Q$).
+
+\topic{Ordered field and least upper bound axiom}{27--29}
+$\R$ is a complete ordered field:
+\begin{itemize}
+\item Addition and multiplication are associative and commutative, with
+identities $0\ne1$ and additive inverses; nonzero elements have multiplicative inverses.
+Multiplication distributes over addition.
+\item Order obeys trichotomy and transitivity, is invariant under addition,
+and is preserved under multiplication by positive elements.
+\item Every nonempty subset of $\R$ bounded above has a least upper bound.
+\end{itemize}
+The final axiom distinguishes $\R$ from $\Q$; $\Q$ embeds in $\R$.
+An upper bound $u$ of $S$ satisfies $s\le u$ for every $s\in S$;
+a lower bound satisfies $u\le s$ for every $s\in S$.
+\term{Characterisation of the supremum}
+For nonempty $S\subseteq\R$ bounded above,
+\[
+ \boxed{c=\sup S\iff
+ \begin{cases}
+ s\le c &(\forall s\in S),\\
+ \forall\eps>0\ \exists s\in S:\ s>c-\eps.
+ \end{cases}}
+\]
+The second condition says that no smaller number is an upper bound.
+Likewise $\inf S=-\sup(-S)$ for a nonempty set bounded below.
+\use To find a supremum, first guess a candidate, prove it is an upper
+bound, then show that members of the set approach it arbitrarily closely.
+If $c\in S$, it suffices to prove the bound: $c=\max S=\sup S$.
+\eg $\sup(0,1)=1$: for any candidate smaller upper bound $0<c<1$,
+$(1+c)/2\in(0,1)$ exceeds it. The maximum does not exist.
+$\inf\{1/n:n\in\N\}=0$, $\sup\{1-1/n:n\in\N\}=1$ by Archimedes.
+\warn An empty set has every real as an upper bound but no least one;
+an unbounded set has no upper bound. A supremum need not be in the set.
+
+\topic{Archimedean property}{29}
+\[
+ \boxed{\forall x\in\R\ \exists n\in\N:\ n>x;\qquad
+ \forall\eps>0\ \exists n\in\N:\ 0<1/n<\eps.}
+\]
+\proofidea If $\N$ were bounded above with supremum $c$,
+then $c-1$ would fail to be an upper bound: some $n>c-1$,
+so $n+1>c$, contradiction. Apply this to $1/\eps$ for the corollary.
+\use Whenever an integer must exceed a real threshold, or a term such as
+$1/n$ must be made arbitrarily small, invoke Archimedes rather than
+assuming an infinite or infinitesimal real exists.
+
+\topic{Existence of roots and density}{29--30}
+\term{Existence of $\sqrt 2$} Let $S=\{x\in\R:x^2<2\}$.
+It is nonempty and bounded above (e.g. by $2$), so $c=\sup S$ exists,
+with $1\le c\le2$. Show $c^2=2$ by ruling out both strict inequalities:
+\begin{itemize}
+\item If $c^2<2$, choose $0<t<\min(1,(2-c^2)/5)$.
+Then $(c+t)^2=c^2+2ct+t^2< c^2+5t<2$, contradicting the upper bound.
+\item If $c^2>2$, choose $0<t<\min(1,(c^2-2)/4)$.
+Then $c-t>0$ and $(c-t)^2\ge c^2-4t>2$.
+Every member of $S$ is $\le c-t$, contradicting leastness.
+\end{itemize}
+This argument extends to positive $k$th roots using the binomial
+expansion and a small positive perturbation; the positive root is unique
+since $x^k$ is strictly increasing for $x>0$.
+\term{Density of $\Q$} For all $a<b$ in $\R$ there is
+$q\in\Q$ with $a<q<b$.
+Choose $n$ with $1/n<b-a$; by translating by an integer suppose $a\ge0$.
+Let $m$ be the least positive integer with $m/n>a$ (Archimedes and
+well-ordering). Then $(m-1)/n\le a<m/n\le a+1/n<b$.
+\term{Density of irrationals} Choose $q\in\Q$ with
+$a-\sqrt2<q<b-\sqrt2$. Then $q+\sqrt2$ is irrational and lies in $(a,b)$.
+\warn Density does not imply that a set fills the line; both $\Q$
+and $\R\setminus\Q$ are dense but disjoint.
+
+\Needspace{8\baselineskip}
+\section{Sequences, series and decimal expansions}
+\topic{Limits of sequences}{31--32}
+A sequence $(a_n)_{n\ge1}$ is an ordered list, allowing repetition.
+\[
+ \boxed{a_n\to\ell \iff
+ \forall\eps>0\ \exists N\in\N\ \forall n\ge N:\ |a_n-\ell|<\eps.}
+\]
+The absolute value satisfies $|x+y|\le|x|+|y|$,
+hence $|a-b|\le|a-c|+|c-b|$.
+A sequence diverges if it does not converge to a real number.
+\use For an $\eps$-proof, start with arbitrary $\eps>0$.
+Estimate $|a_n-\ell|$ by a quantity tending to zero, solve the resulting
+inequality for $N$, and check the estimate for every $n\ge N$.
+E.g. $a_n=1-1/n$ tends to $1$: take $N>1/\eps$ by Archimedes.
+The same estimate proves convergence for $a_n=1/n$ when $n$ is even,
+$0$ otherwise. For $a_n=1-2^{-n}$ use $2^n\ge n$.
+\term{Negation} To show $a_n\not\to\ell$, exhibit $\eps>0$ such that
+for every $N$ there is $n\ge N$ with $|a_n-\ell|\ge\eps$.
+For $(-1)^n$, at least one of the two values $\pm1$ is at distance
+$\ge1$ from any proposed limit, so it diverges.
+\term{Uniqueness} If $a_n\to\ell,k$ with $\ell\ne k$,
+use $\eps=|\ell-k|/2$ and a common threshold. The triangle inequality
+gives $|\ell-k|<2\eps=|\ell-k|$.
+\term{Boundedness} Convergence implies boundedness. With $\eps=1$,
+the tail satisfies $|a_n|<|\ell|+1$; include the finitely many initial
+terms in the maximum bound. The converse is false.
+
+\topic{Monotone convergence and limit rules}{32--33}
+Increasing means $a_{n+1}\ge a_n$; decreasing means $a_{n+1}\le a_n$.
+\[
+\boxed{\begin{array}{l}
+(a_n)\text{ increasing, bounded above}\ \Rightarrow\
+ a_n\to\sup\{a_n:n\in\N\};\\
+(a_n)\text{ decreasing, bounded below}\ \Rightarrow\
+ a_n\to\inf\{a_n:n\in\N\}.
+\end{array}}
+\]
+\proofidea In the increasing case let $\ell=\sup\{a_n\}$.
+Given $\eps>0$, some $a_N>\ell-\eps$. Monotonicity yields
+$\ell-\eps<a_N\le a_n\le\ell$ for all $n\ge N$.
+The decreasing case follows by negation.
+This theorem is equivalent to completeness (least upper bound axiom).
+Every sequence has a monotone subsequence (Naylor remarks this without proof).
+\term{Order and sums} If $a_n\to a$, $b_n\to b$, then
+$a_n+b_n\to a+b$, and if $a_n\le b_n$ for all sufficiently large $n$,
+then $a\le b$. In particular if $a_n\le d$ eventually, $a\le d$.
+For sums use the triangle inequality and allocate $\eps/2$ to each term;
+for order, if $a>b$ choose $\eps=(a-b)/2$ and obtain $a_n>b_n$.
+\warn Strict inequalities can become equalities at the limit:
+$1-1/n<1$ but the limit is $1$. Divergence need not mean unboundedness.
+
+\topic{Infinite series and comparison}{34--35}
+The series $\sum_{n=1}^\infty a_n$ converges to $s$ iff its partial
+sums $s_k=\sum_{n=1}^k a_n$ converge to $s$.
+For nonnegative terms, $s_k$ is increasing; convergence is equivalent to
+boundedness of the partial sums.
+\begin{lookup}{p{.29\linewidth}Y}
+\textbf{Series}&\textbf{Result and argument}\\\midrule
+Geometric, $|r|<1$ & $\sum_{n=1}^k r^n=r(1-r^k)/(1-r)$;
+$\sum_{n=1}^\infty r^n=r/(1-r)$, since $r^k\to0$. Starting at $n=0$ gives $1/(1-r)$.\\
+Harmonic & $\sum 1/n$ diverges. Each block $2^j+1$ through $2^{j+1}$ contributes at least $1/2$; $s_{2^k}\ge1+k/2$.\\
+Reciprocal squares & $\sum 1/n^2$ converges. Each block $2^j$ through $2^{j+1}-1$ contributes at most $2^{-j}$; partial sums bounded by $2$. (Value $\pi^2/6$ stated, not proved.)\\
+\end{lookup}
+For the geometric limit when $0<|r|<1$, write $1/|r|=1+c$,
+$c>0$. Then $(1+c)^k\ge1+kc$, so $|r|^k\to0$.
+\use For a nonnegative series, seek an upper bound using a known convergent
+series or a grouping of terms. To prove divergence, seek partial sums
+arbitrarily large. Termwise comparison follows immediately from comparing
+finite partial sums. Convergence requires $a_n\to0$ (as $a_n=s_n-s_{n-1}$),
+but the harmonic series shows this is insufficient.
+Naylor also mentions $\sum_{n\ge1}(-1)^{n+1}/n=\log2$ without proof.
+
+\topic{Decimal expansions}{35--36}
+If $d_j\in\{0,\ldots,9\}$, then
+\[
+ 0.d_1d_2\cdots=\sum_{j=1}^\infty d_j10^{-j}\in[0,1].
+\]
+The partial sums increase and are bounded by $\sum9/10^j=1$.
+Equality $1$ occurs for all $9$s. Every $x\in[0,1)$ has an expansion:
+given $s_{n-1}=\sum_{j<n}d_j10^{-j}$, choose $d_n$ maximal with
+$d_n10^{-n}\le x-s_{n-1}$. Then
+\[
+ \boxed{0\le x-s_n<10^{-n},\quad s_n=\sum_{j=1}^n d_j10^{-j}.}
+\]
+Hence $s_n\to x$. For any real number, handle its integer part and sign separately.
+\term{Uniqueness exception} If two expansions first differ at index $k$
+with $a_k<b_k$, equality of values forces the initial gap
+$(b_k-a_k)10^{-k}$ to be covered by the later digits, whose total possible
+difference is $\sum_{j>k}9/10^j=10^{-k}$.
+Thus $b_k=a_k+1$, and equality requires $a_j=9$, $b_j=0$ for every $j>k$.
+E.g. $0.47999\ldots=0.48000\ldots$. Excluding tails of all $9$s gives
+a canonical choice.
+\term{Rationality criterion}
+\[
+ \boxed{x\in\Q\iff x\text{ has an eventually periodic decimal}.}
+\]
+Terminating decimals count as periodic with a zero tail.
+For an $l$-digit prefix $A$ and repeating $k$-digit block $B$,
+\[
+ 0.\underbrace{a_1\cdots a_l}_{A}\overline{b_1\cdots b_k}
+ =\frac A{10^l}+\frac{B}{10^l(10^k-1)}.
+\]
+This follows from the geometric sum. For the converse, write the positive
+denominator as $2^a5^bq$ with $(q,10)=1$. Multiplying by $10^{\max(a,b)}$
+leaves a fractional part $c/q$ ($0\le c<q$). If $q=1$ it terminates;
+otherwise $10^{\phi(q)}\equiv1\pmod q$, so $q\mid10^{\phi(q)}-1$.
+Thus $c/q=B/(10^{\phi(q)}-1)$ for an integer $B$ represented by a
+$\phi(q)$-digit block (allow leading zeros).
+\use In practice long division gives the same result: each remainder
+lies in a finite set, so it eventually vanishes or repeats; the repeat
+determines the cycle. The period divides $\phi(q)$ after removing factors
+$2,5$ from the reduced denominator.
+
+\Needspace{8\baselineskip}
+\section{Algebraic, transcendental and complex numbers}
+\topic{Euler's number and its irrationality}{36--37}
+Define $0!=1$ and
+\[
+ \boxed{e=\sum_{j=0}^\infty\frac1{j!},\qquad 2<e<3.}
+\]
+For $j\ge2$, $j!\ge2^{j-1}$, strictly for $j\ge3$.
+The partial sums increase and are bounded by a geometric series,
+so the defining series converges and the stated bounds follow.
+\term{Irrationality of $e$} If $e=p/q$ with $q\ge2$, then $q!e$ is an
+integer. Its finite initial sum through $j=q$ is an integer, but its
+remaining tail satisfies
+\[
+ 0< \sum_{j=1}^\infty\frac{q!}{(q+j)!}
+ \le\sum_{j=1}^\infty\frac1{(q+1)^j}
+ =\frac1q<1,
+\]
+contradicting integrality.
+\term{General proof pattern} Multiply by a denominator chosen to make
+a finite truncation integral; bound the nonzero remainder by a number
+strictly between $0$ and $1$.
+
+\topic{Algebraic numbers and polynomial estimates}{37--38}
+A real is algebraic if it is a root of a nonzero polynomial with integer
+coefficients (equivalently rational, by clearing denominators).
+A real which is not algebraic is transcendental.
+Rationals and $\sqrt2$ are algebraic, but irrationality alone says nothing
+about transcendence.
+\term{Polynomial root bound} A nonzero polynomial of degree $d$ over a
+field has at most $d$ distinct roots. If it has root $a$, use polynomial
+division $p(X)=(X-a)q(X)$ and induction on degree.
+\term{Polynomial difference bound} If $p(X)=\sum_{j=0}^d a_jX^j$, then
+\[
+ |p(x)-p(y)|\le K|x-y|\quad(0\le x,y\le1),\qquad
+ K=\sum_{j=1}^d j|a_j|.
+\]
+Factor $x^j-y^j=(x-y)\sum_{i=0}^{j-1}x^{j-1-i}y^i$;
+every summand has absolute value $\le1$.
+
+\topic{Liouville's explicit transcendental number}{37--39}
+\[
+ \boxed{L=\sum_{n=1}^\infty 10^{-n!}\ \text{is transcendental}.}
+\]
+Let $L_n=\sum_{k=1}^n10^{-k!}=s_n/10^{n!}$ with $s_n\in\N$.
+The tail is positive and
+\[
+ 0<L-L_n\le 2\cdot10^{-(n+1)!}.
+\]
+Indeed the later factorial exponents increase by at least $1$ each time,
+so comparison with a geometric tail gives the estimate.
+Suppose a nonzero integer polynomial $p$ of degree $d$ has $p(L)=0$.
+For all sufficiently large $n$, $p(L_n)\ne0$ (the $L_n$ are distinct
+and there are at most $d$ roots).
+\begin{itemize}
+\item Integrality gives $p(L_n)=t_n/10^{dn!}$ with nonzero
+$t_n\in\Z$, so $|p(L_n)|\ge10^{-dn!}$.
+\item The polynomial difference bound gives
+$|p(L_n)|=|p(L_n)-p(L)|\le K|L_n-L|\le2K10^{-(n+1)!}$.
+\end{itemize}
+Consequently $10^{(n+1-d)n!}\le2K$, impossible for large $n$.
+\term{Underlying idea} For an algebraic irrational root of degree $d$,
+integer coefficients impose a lower bound of order $q^{-d}$ on the error
+of nearby rational approximations $p/q$: the nonzero polynomial value
+is at least $q^{-d}$, and its change is at most a fixed constant times
+the approximation error, on a bounded interval about the root.
+Thus a real admitting $0<|x-p/q|<q^{-n}$ with $q\ge2$
+for every positive integer $n$ is transcendental (a Liouville number).
+For sufficiently large $n$, these approximations lie in the bounded
+interval and avoid the other finitely many roots; the bound then contradicts
+$q^{n-d}\ge2^{n-d}$.
+\warn This proof does not prove transcendence of $e$; it is nevertheless
+transcendental. A separate counting argument below proves existence of
+uncountably many transcendental reals.
+
+\topic{Construction of complex numbers}{39--40}
+Define $\C=\R^2$ with
+\[
+ (a,b)+(c,d)=(a+c,b+d),\qquad
+ (a,b)(c,d)=(ac-bd,ad+bc).
+\]
+Identify $a\in\R$ with $(a,0)$; put $i=(0,1)$ so $i^2=-1$.
+Every element has the form $z=a+bi$.
+For $z\ne0$,
+\[
+ \boxed{z^{-1}=\frac{a-bi}{a^2+b^2}.}
+\]
+$\C$ is a field, as are $\R,\Q,\Z_p$ for prime $p$; $\Z$ is not a field.
+$\C$ cannot be an ordered field extending the usual real order since
+the square of a nonzero element would be positive but $i^2=-1$.
+\term{Fundamental Theorem of Algebra (statement)}
+Every nonconstant polynomial over $\C$ has a complex root; iterating
+the factor theorem gives exactly its degree many roots counted with multiplicity.
+
+\Needspace{8\baselineskip}
+\section{Sets and finite counting}
+\topic{Sets, operations and identities}{42--44}
+A set is determined by its elements, independently of order and repetition.
+$A\subseteq B$ means $\forall x\in A,\ x\in B$;
+$A\subsetneq B$ also requires $A\ne B$.
+\[
+ \boxed{A=B\iff A\subseteq B\text{ and }B\subseteq A.}
+\]
+Given a property $P$, subset selection forms $\{x\in A:P(x)\}$.
+\begin{lookup}{p{.29\linewidth}Y}
+\textbf{Set}&\textbf{Membership criterion}\\\midrule
+$A\cup B$ & $x\in A$ or $x\in B$.\\
+$A\cap B$ & $x\in A$ and $x\in B$.\\
+$A\setminus B$ & $x\in A$ and $x\notin B$.\\
+$\bigcup_{i\in I} A_i$ & $x\in A_i$ for some $i\in I$.\\
+$\bigcap_{i\in I} A_i$ & $x\in A_i$ for every $i\in I$.\\
+$A\times B$ & Ordered pairs $(a,b)$ with $a\in A$, $b\in B$.\\
+$\powset(A)$ & All subsets of $A$: $S\in\powset(A)\iff S\subseteq A$.\\
+\end{lookup}
+Sets are disjoint iff $A\cap B=\varnothing$; $(a,b)=(c,d)$ iff $a=c$, $b=d$.
+Union and intersection are associative, commutative and distributive
+over one another. Relative to an ambient set $X$, let $A^c=X\setminus A$.
+\[
+\begin{aligned}
+ A\cap(B\cup C)&=(A\cap B)\cup(A\cap C),\\
+ A\cup(B\cap C)&=(A\cup B)\cap(A\cup C),\\
+ (\bigcup_i A_i)^c&=\bigcap_i A_i^c,\qquad
+ (\bigcap_i A_i)^c=\bigcup_i A_i^c.
+\end{aligned}
+\]
+\use To prove identities, take an arbitrary element and translate
+membership into logical connectives; prove both inclusions or a chain of
+equivalences. E.g. $x\in A\cap(B\cup C)$ iff
+$(x\in A\land x\in B)\lor(x\in A\land x\in C)$.
+Alternatively use indicators in a fixed universe:
+$1_{A\cap B}=1_A1_B$, $1_{A\cup B}=1_A+1_B-1_A1_B$,
+$1_{A^c}=1-1_A$; equality of indicators gives equality of sets.
+\warn An infinite union need not be a limit. For an empty index set,
+interpret the intersection relative to a specified ambient universe.
+
+\topic{Russell's paradox}{44}
+Unrestricted set formation is not allowed. If there were a set
+$R=\{x:x\text{ is a set and }x\notin x\}$, then
+$R\in R\iff R\notin R$, contradiction.
+Likewise no universal set of all sets can exist, since subset selection
+from it would form $R$. Construct sets from given sets by valid
+operations, rather than arbitrary self-referential conditions.
+
+\topic{Finite sets and binomial coefficients}{44--46}
+A set has size $n\in\N_0$, denoted $|A|=n$, if it can be written
+$\{a_1,\ldots,a_n\}$ with distinct elements. It is finite if such $n$
+exists and infinite otherwise.
+Multiplication principle: sequential counts with fixed numbers of options multiply;
+disjoint alternatives add. For finite sets,
+\[
+\begin{array}{c|c}
+\text{Object counted}&\text{Number}\\\hline
+\text{Subsets of an }n\text{-element set} &2^n\\
+\text{Ordered selection of }k\text{ distinct elements} & n!/(n-k)!\\
+\text{Unordered selection of }k\text{ distinct elements}
+ &\binom nk=n!/[k!(n-k)!]\\
+A\times B &|A||B|
 \end{array}
+\quad(0\le k\le n).
 \]
-For example, $1R4$ and $4R7$ do not give $1R7$ for the distance test.
-\end{OutlineDetails}
-
-\OutlinePoint{Compare two classes: one common element forces equality.}
-\begin{OutlineDetails}
-\OutlineSub For an equivalence relation $\sim$, write \(\boxed{[x]=\{y\in X:y\sim x\}}\).
-Reflexivity puts $x$ in $[x]$, so the classes cover $X$. If $z$ belongs to
-both $[x],[y]$, symmetry and transitivity give $x\sim y$; transitivity
-then gives both inclusions between the two classes. Thus two classes
-are either equal or disjoint. A partition of $X$ is a collection of
-nonempty, pairwise disjoint parts with union $X$; defining equivalence
-by belonging to the same part recovers exactly those classes.
-
-\OutlineSub The quotient $X/R=\{[x]:x\in X\}$ has classes as its elements, and the
-projection is $q:X\to X/R$, $x\mapsto[x]$. Congruence modulo $5$ gives five
-classes in $\mathbb Z$ (e.g. $[12]=[2]$), hence the notation
-$\mathbb Z/5\mathbb Z$. Equality of final digits on $\mathbb N$ gives ten
-classes. On $\mathbb Z\times\mathbb N$, $(a,b)R(c,d)$ iff $ad=bc$ gives
-the rational numbers as a quotient, via $[(a,b)]\mapsto a/b$.
-For example $[(1,2)]=\{(m,2m):m\in\mathbb N\}$.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\PartBookmark{countability-part}{Countability and cardinality}
-\Unit{countability}{Countable sets and countable constructions}{55--58}
-\begin{OutlinePoints}
-\OutlinePoint{Listing a set.}
-\begin{OutlineDetails}
-\OutlineSub A set \(X\) is countable if it is finite or bijects with \(\mathbb N\). Equivalently its elements can be listed, with the list allowed to terminate. Thus finite sets, \(\mathbb N\), and \(\mathbb Z\) are countable; for the last list use \(0,1,-1,2,-2,\ldots\), whose \(n\)-th term is \(n/2\) for even \(n\), \(-(n-1)/2\) for odd \(n\).
-
-\OutlineSub Every subset \(S\subseteq\mathbb N\) is countable. Repeatedly take the least element not yet listed, using well-ordering. If the process does not terminate, it lists every \(k\in S\): fewer than \(k\) candidates can precede \(k\). An increasing list need not work for a countable subset of \(\mathbb R\): the increasing sequence \(1/2,2/3,\ldots\) never reaches \(1\), although the set can be listed starting with \(1\).
-\end{OutlineDetails}
-
-\OutlinePoint{Prove countability: list the elements or inject them into \(\mathbb N\).}
-\begin{OutlineDetails}
-\item[]
+Each subset corresponds to $n$ independent binary choices (or use
+induction by including/excluding the last element).
+For unordered selections divide the ordered count by the $k!$ orderings
+of each subset. In particular, $n!$ counts permutations of $n$ elements.
 \[
-\boxed{X\text{ countable}\iff X\hookrightarrow\mathbb N
- \iff \bigl(X=\varnothing\ \text{or}\ \mathbb N\twoheadrightarrow X\bigr)}.
+\boxed{\begin{aligned}
+ \binom nk&=\binom n{n-k},&
+ \sum_{k=0}^n\binom nk&=2^n,\\
+ \binom nk&=\binom{n-1}{k-1}+\binom{n-1}{k},&
+ \binom n0=\binom nn&=1.
+\end{aligned}}
 \]
-An injection identifies \(X\) with a subset of \(\mathbb N\). Conversely an enumeration gives an injection; for a nonempty finite set, repeat entries to obtain a surjection from \(\mathbb N\). From a surjection \(f\), send \(x\) to \(\min f^{-1}(\{x\})\), giving an injection. In particular every subset of a countable set is countable, by restricting its injection.
-\end{OutlineDetails}
+Pascal's identity ($1\le k\le n-1$) counts $k$-subsets according as
+they include the last element or not. Symmetry counts the complements.
+For fixed $k$, $\binom nk\sim n^k/k!$ as $n\to\infty$ (ratio tends to $1$).
 
-\OutlinePoint{Countable constructions: index coordinates, then combine the indices.}
-\begin{OutlineDetails}
-\OutlineDetail{Product.} For \(\mathbb N^2\), list diagonals by \(p+q\), beginning at \((1,1)\); from \((p,q)\) move to \((p-1,q+1)\) if \(p>1\), and to \((1,p+q)\) otherwise. Each finite diagonal is covered. Alternatively \((p,q)\mapsto 2^p3^q\) is injective by unique factorisation. Applying the coordinatewise injections \(\mathbb Z\hookrightarrow\mathbb N\) and iterating gives countability of \(\mathbb Z^k\).
-
-\OutlineDetail{Union.} Enumerate each \(A_i\) in the countable family; send \(x\) to \(2^i3^j\), where \(i\) is the first set containing \(x\) and \(j\) its place in that list. More generally, if \(f:I\hookrightarrow\mathbb N\) and \(g_i:A_i\hookrightarrow\mathbb N\), take the unique index \(i_x\) with least \(f(i_x)\) among sets containing \(x\); then \(x\mapsto(f(i_x),g_{i_x}(x))\) is injective. The least-index rule handles overlaps.
-\OutlineDetail{Applications.} Use \(\mathbb Q=\bigcup_{n\ge1}n^{-1}\mathbb Z\).
-Degree-\(d\) integer polynomials inject into \(\mathbb Z^{d+1}\) by their coefficients. Take the union over degrees, and then the union of the finite root sets of the nonzero polynomials. The algebraic numbers are countable.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{diagonal-arguments}{Uncountability and diagonal arguments}{58--60}
-\begin{OutlinePoints}
-\OutlinePoint{Any decimal list: change digit \(n\) of entry \(n\).}
-\begin{OutlineDetails}
-\OutlineSub Uncountable means not countable. If all reals are listed as \(r_n\), choose a decimal expansion for each and let \(d_{nn}\) be its \(n\)-th fractional digit. Set \(r=0.d_1d_2\cdots\), choosing \(d_n=1\) when \(d_{nn}\ne1\) and \(d_n=2\) otherwise. Its expansion is unique and differs from \(r_n\) at digit \(n\), so even \((0,1)\) is uncountable. The transcendental reals are uncountable: their union with the countable algebraic reals is \(\mathbb R\).
-\end{OutlineDetails}
-
-\OutlinePoint{List of subsets? Reverse membership of \(n\) in entry \(n\).}
-\begin{OutlineDetails}
-\OutlineSub Given a proposed list \(S_1,S_2,\ldots\) of subsets of \(\mathbb N\), define \(S=\{n:n\notin S_n\}\). Membership of \(n\) gives \(S\ne S_n\) for every \(n\). Alternatively, map \(0.x_1x_2\cdots\in(0,1)\) in binary to \(\{n:x_n=1\}\), taking the expansion not eventually all \(1\)s; e.g. \(0.11101000\cdots\mapsto\{1,2,3,5\}\). The digit code is injective, so \(\mathcal P(\mathbb N)\) is uncountable.
-\end{OutlineDetails}
-
-\OutlinePoint{Cantor's theorem: test \(x\) against its assigned subset \(f(x)\).}
-\begin{OutlineDetails}
-\OutlineSub For \(f:X\to\mathcal P(X)\), set \(\boxed{S=\{x\in X:x\notin f(x)\}}\). For each \(x\), the two sets \(S\) and \(f(x)\) differ on the element \(x\). Thus \(f\) is not surjective, so no bijection exists. The argument echoes Russell's paradox: a universal set \(V\) would have \(\mathcal P(V)\subseteq V\), allowing a surjection \(V\to\mathcal P(V)\) by fixing members of \(\mathcal P(V)\) and sending all other points to \(\varnothing\).
-\end{OutlineDetails}
-
-\OutlinePoint{Disjoint open intervals: assign distinct rational witnesses.}
-\begin{OutlineDetails}
-\OutlineSub Every pairwise disjoint family of nonempty open intervals in \(\mathbb R\) is countable: assign each its first rational in a fixed enumeration of \(\mathbb Q\). An alternative is to group intervals of length at least \(1/n\). Each such open interval contains a point of the finer grid \(\frac1{n+1}\mathbb Z\); choose the first in an enumeration of the grid. Each group is countable, and their union contains all the intervals. The finer mesh avoids an open interval missing both endpoints of an exactly matching grid cell.
-
-\OutlineDetail{To show countability.} List the set, inject into
-\(\mathbb N\), or use a countable union; in \(\mathbb R\), look for rational witnesses.
-\OutlineDetail{To show uncountability.} Diagonalise or inject a known
-uncountable set into the candidate.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{cardinality}{Comparing cardinalities}{60--62}
-\begin{OutlinePoints}
-\OutlinePoint{Compare sizes: a reverse surjection can witness an injection.}
-\begin{OutlineDetails}
-\OutlineSub For nonempty \(A,B\), \(A\hookrightarrow B\) iff \(B\twoheadrightarrow A\). From an injection, invert it on its image and send the remaining points of \(B\) to a fixed \(a_0\in A\). From a surjection, pick one point from each nonempty fibre; distinct fibres give an injection. The second construction uses choice for arbitrary sets.
-\end{OutlineDetails}
-
-\OutlinePoint{Schröder--Bernstein: two injections give a bijection.}
-\begin{OutlineDetails}
-\OutlineDetail{Trace predecessors.} Given \(f:A\hookrightarrow B\),
-\(g:B\hookrightarrow A\), use disjoint copies. At any point follow its
-unique predecessor when available, using \(g^{-1}\) on \(A\) and
-\(f^{-1}\) on \(B\).
-\OutlineDetail{Partition each side.} Subscript \(0\): stops on the same side;
-\(1\): stops on the other side; \(\infty\): never stops.
-\OutlineDetail{Build the bijection.} We have \(f:A_0\to B_1\),
-\(g:B_0\to A_1\), and \(f:A_\infty\to B_\infty\) as bijections.
-Use \(f\) on \(A_0\cup A_\infty\) and \(g^{-1}\) on \(A_1\).
-\OutlineDetail{Example.} For \([0,1]\) and \([0,1]\cup[2,3]\), use
-inclusion one way and \(x\mapsto x/3\) the other. The general
-comparability-by-injection proof is deferred to Part II Logic \& Set Theory.
-\end{OutlineDetails}
-
-\OutlinePoint{Iterating power sets does not exhaust sizes.}
-\begin{OutlineDetails}
-\OutlineSub Starting with any \(X_0\), form \(X_{j+1}=\mathcal P(X_j)\) and \(U(X_0)=\bigcup_{j\ge0}X_j\). No \(X_j\) can receive an injection from \(U(X_0)\), since it would restrict to \(\mathcal P(X_j)\hookrightarrow X_j\), contradicting Cantor and Schröder--Bernstein (singletons inject the other way). For \(X=U(\mathbb N)\), repeat to get \(X'=U(X)\), \(X''=U(X')\), and so on. The union \(Y=X\cup X'\cup X''\cup\cdots\) exceeds every one of \(X,X',X'',\ldots\) by the same next-stage argument. Naylor's closing course connections are IA Analysis, IB Groups, Rings and Modules, II Number Theory and II Logic \& Set Theory.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\PartBookmark{more-primes}{More about primes (non-examinable)}
-\Unit{bertrand-bounds}{Bertrand's postulate: four bounds (non-examinable)}{63--65}
-\begin{OutlinePoints}
-\OutlinePoint{Compare lower and upper bounds for \(B_n=\binom{2n}{n}\).}
-\begin{OutlineDetails}
-\OutlineSub Naylor follows Erd\H{o}s to find a prime in $[n,2n)$ for every
-integer $n\ge2$; $n=1$ must be excluded.
-\end{OutlineDetails}
-
-\OutlinePoint{Lower-bound the central coefficient by the mean of its row.}
-\begin{OutlineDetails}
-\OutlineSub The ratio
-$\binom m{k+1}/\binom mk=(m-k)/(k+1)$ shows that $B_n$ is largest in
-row $2n$ of Pascal's triangle. Its row sum is $2^{2n}$, so
-$\Action{B_n\ge 4^n/(2n+1)}$.
-\end{OutlineDetails}
-
-\OutlinePoint{Primes between \(2n/3\) and \(n\) cancel.}
-\begin{OutlineDetails}
-\OutlineSub For $n\ge5$ and prime $2n/3<p\le n$, we have $p^2>2n$ and
-$p\le n<2p\le2n<3p$. Thus $2p$ contributes the sole $p$ above
-and $p$ the sole one below:
+\topic{Binomial theorem}{46--47}
+For $n\in\N_0$,
 \[
-B_n=\frac{(n+1)(n+2)\cdots(2n)}{1\cdot2\cdots n},
-\qquad v_p(B_n)=0.
+ \boxed{(a+b)^n=\sum_{k=0}^n\binom nk a^{n-k}b^k.}
 \]
-Check small $n$ separately, where $p^2$ can occur.
-\end{OutlineDetails}
+The coefficient counts choices of $k$ brackets contributing $b$;
+all other factors contribute $a$. Setting $a=b=1$ gives the sum
+identity; setting $a=1,b=-1$ gives $\sum_k(-1)^k\binom nk=0$ for $n>0$.
+\use Expand to the required order: for fixed $n$ and small $x$,
+$(1+x)^n=1+nx+\binom n2x^2+\cdots$.
+The first omitted nonzero term determines the leading error.
 
-\OutlinePoint{Each prime power in \(B_n\) is at most \(2n\).}
-\begin{OutlineDetails}
-\OutlineSub For a prime $p$, counting one copy of $p$ per multiple of $p$, another
-per multiple of $p^2$, and so on gives
+\topic{Inclusion--exclusion principle}{47--48}
+For finite sets $S_1,\ldots,S_n$, put $S_J=\bigcap_{j\in J}S_j$.
 \[
-\Action{v_p(n!)=\sum_{j\ge1}\left\lfloor\frac n{p^j}\right\rfloor,\qquad
+ \boxed{\left|\bigcup_{i=1}^n S_i\right|=
+ \sum_{\varnothing\ne J\subseteq\{1,\ldots,n\}}
+ (-1)^{|J|+1}|S_J|.}
+\]
+For two sets this is $|A|+|B|-|A\cap B|$; for three,
+sum the individual sizes, subtract all three pair intersections,
+and add the triple intersection.
+\proofidea A point contained in exactly $k\ge1$ of the sets is counted
+with weight
+$\sum_{r=1}^k(-1)^{r+1}\binom kr=1-(1-1)^k=1$.
+Points in none are counted zero times.
+\use Count objects satisfying at least one condition by this formula;
+to count objects satisfying none subtract the union size from the finite
+universe size. For a finite set of forbidden prime divisors, the number
+of multiples of a product of distinct primes up to $N$ is
+$\lfloor N/\prod p\rfloor$. For example, counting numbers up to $n$
+divisible by no prime factor of $n$ gives the totient product formula.
+\warn Intersections at each order must include every distinct index subset
+of that size, even if two underlying sets are equal.
+
+\Needspace{8\baselineskip}
+\section{Functions and relations}
+\topic{Functions, image and preimage}{48--53}
+A function $f:A\to B$ assigns exactly one element $f(a)\in B$ to
+each $a\in A$; equivalently its graph is a subset of $A\times B$
+with exactly one pair for each first coordinate.
+$A$ is the domain, $B$ the codomain (Naylor calls it the range).
+For $U\subseteq A$, $V\subseteq B$ write
+\[
+ f(U)=\{f(u):u\in U\},\qquad
+ f^{-1}(V)=\{a\in A:f(a)\in V\}.
+\]
+$\im f=f(A)\subseteq B$. A preimage exists whether or not $f$ is invertible.
+\begin{lookup}{p{.29\linewidth}Y}
+\textbf{Property}&\textbf{Test}\\\midrule
+Injective & $f(a)=f(a')\Rightarrow a=a'$ (at most one antecedent).\\
+Surjective & $\forall b\in B\ \exists a\in A:\ f(a)=b$, i.e. $\im f=B$.\\
+Bijective & Both: each $b\in B$ has exactly one antecedent.\\
+\end{lookup}
+An identity map is $\mathrm{id}_A:a\mapsto a$.
+A permutation is a bijection $A\to A$. The indicator $1_U:A\to\{0,1\}$
+takes value $1$ on $U$ and $0$ otherwise. A sequence in $A$ is a
+function $\N\to A$; a binary operation on $A$ is a function $A\times A\to A$.
+\use To show injectivity, start from equality of outputs and derive
+equality of inputs; to show surjectivity, start from an arbitrary
+codomain element and construct a preimage satisfying the domain constraint.
+\eg $x\mapsto x^2$ is injective on $\N$ but not $\Z$ or $\R$;
+as a function $\R\to\R$ it is not surjective, whereas
+$[0,\infty)\to[0,\infty)$ is bijective.
+\term{Useful image/preimage rules}
+Preimages preserve unions, intersections and complements (relative to
+domain and codomain). Images preserve unions; in general
+$f(U\cap W)\subseteq f(U)\cap f(W)$, with equality if $f$ is injective.
+These follow by unpacking membership; for the reverse inclusion under
+injectivity, equal outputs must have the same input.
+
+\topic{Finite sets and the pigeonhole principle}{49--51}
+For finite $A,B$, injectivity requires $|A|\le|B|$, surjectivity
+requires $|A|\ge|B|$, and a bijection requires equality.
+If $|A|=|B|<\infty$, injectivity, surjectivity and bijectivity coincide.
+A finite set cannot biject with a proper subset.
+\use If more than $k$ objects are assigned to $k$ boxes, two share a box
+(the pigeonhole principle). More generally for $k>0$ and $n$ objects,
+some box contains at least $\lceil n/k\rceil$.
+\warn The equivalence of injectivity and surjectivity for a self-map
+is special to finite sets. On $\N$, $f(n)=n+1$ is injective but not
+surjective; $g(n)=\max(1,n-1)$ is surjective but not injective.
+Also $n\mapsto n+1$ bijects $\N$ with $\N\setminus\{1\}$.
+
+\topic{Composition and inverse functions}{51--53}
+For $f:A\to B$, $g:B\to C$, the composite
+$g\circ f:A\to C$ has $(g\circ f)(a)=g(f(a))$.
+Composition is associative but generally not commutative.
+\[
+ \boxed{f\text{ invertible}\iff f\text{ bijective}.}
+\]
+An inverse $g:B\to A$ satisfies both $g\circ f=\mathrm{id}_A$ and
+$f\circ g=\mathrm{id}_B$; it is unique and denoted $f^{-1}$.
+\begin{lookup}{p{.29\linewidth}Y}
+\textbf{Identity}&\textbf{Consequence and converse}\\\midrule
+$g\circ f=\mathrm{id}_A$ & $f$ injective. Conversely define $g$ on $\im f$ by the unique antecedent; extend arbitrarily on $B\setminus f(A)$ if $A\ne\varnothing$.\\
+$f\circ g=\mathrm{id}_B$ & $f$ surjective. Conversely choose one antecedent for each $b$ (uses choice in general).\\
+Both & $f$ bijective; each antecedent is unique, giving the unique inverse.\\
+\end{lookup}
+For bijections $f,g$, $(g\circ f)^{-1}=f^{-1}\circ g^{-1}$.
+A composite of injections is injective, of surjections is surjective,
+and of bijections is bijective.
+\use To construct an inverse, solve $f(a)=b$ uniquely for $a$ and verify
+the domain/codomain and both compositions.
+\eg $f:\R\to\R$, $f(x)=2x+1$ has $f^{-1}(y)=(y-1)/2$.
+\warn One composition being the identity need not make the other one
+the identity. The shift maps $f,g$ above have $g\circ f=\mathrm{id}_\N$,
+but $f\circ g(1)=2$.
+
+\topic{Relations, equivalence classes and quotients}{53--54}
+A relation $R$ on $X$ is a subset of $X\times X$; $xRy$ means $(x,y)\in R$.
+An equivalence relation $\sim$ satisfies all three:
+\begin{lookup}{p{.29\linewidth}Y}
+Reflexive & $\forall x,\ x\sim x$.\\
+Symmetric & $x\sim y\Rightarrow y\sim x$.\\
+Transitive & $x\sim y,\ y\sim z\Rightarrow x\sim z$.\\
+\end{lookup}
+\eg Congruence modulo $n$ is an equivalence relation; divisibility
+on $\N$ is reflexive and transitive but not symmetric.
+$|x-y|\le3$ on $\N$ is reflexive and symmetric but fails transitivity.
+\term{Equivalence class} $[x]=\{y\in X:y\sim x\}$.
+By reflexivity $x\in[x]$. Symmetry and transitivity give
+\[
+ \boxed{[x]=[y]\iff x\sim y\iff[x]\cap[y]\ne\varnothing.}
+\]
+For the nontrivial direction, a common $z$ gives $x\sim z\sim y$.
+Then an arbitrary member of either class belongs to the other.
+\term{Equivalence relations and partitions}
+A partition is a family of nonempty pairwise disjoint subsets whose
+union is $X$. Equivalence classes form a partition by the preceding
+argument; conversely, a partition defines an equivalence relation
+by membership in the same part, recovering the partition as its classes.
+\term{Quotient} $X/{\sim}=\{[x]:x\in X\}$, with surjective quotient
+map $q:X\to X/{\sim}$, $q(x)=[x]$.
+\eg $\Z/n\Z$ is the quotient by congruence modulo $n$.
+$\Q$ may be constructed as $(\Z\times\N)/{\sim}$ with
+$(a,b)\sim(c,d)$ iff $ad=bc$; the class represents $a/b$.
+\use To define a rule on classes by $[x]\mapsto F(x)$, check
+well-definedness: if $x\sim y$, then $F(x)=F(y)$ (or their outputs
+represent the same target class). To construct a relation with specified
+class sizes, partition the set first.
+
+\Needspace{8\baselineskip}
+\section{Countability and cardinality}
+\topic{Countability criteria}{55--56}
+$X$ is countable if it is finite or bijects with $\N$; countably infinite
+means the latter. Uncountable means not countable.
+\[
+\boxed{\begin{aligned}
+X\text{ countable}
+&\iff \exists\text{ injection }X\to\N\\
+&\iff X=\varnothing\text{ or }\exists\text{ surjection }\N\to X.
+\end{aligned}}
+\]
+\proofidea Any subset $S$ of $\N$ is countable: enumerate by
+repeatedly removing the least remaining element (well-ordering).
+Every $s\in S$ is eventually reached since fewer than $s$ positive
+integers precede it. Given an injection $X\to\N$, biject with its image.
+Given a surjection $f:\N\to X$, assign to $x$ its least preimage index
+$\min f^{-1}(\{x\})$; this is injective.
+\term{Consequences} Every subset of a countable set is countable;
+so is every image of a countable set (list outputs, possibly repeated).
+In particular any enumeration which hits every member suffices,
+even with repeated terms, as long as it contains no unrelated objects.
+\eg $\Z$ is countably infinite: $0,1,-1,2,-2,\ldots$ with
+$a_{2k}=k$, $a_{2k+1}=-k$ for nonnegative $k$ (even indices start at $k=1$).
+\warn An infinite real set need not be enumerable in increasing order;
+for instance $\{1-1/n:n\ge2\}\cup\{1\}$ would never reach $1$ by that rule.
+
+\topic{Products and countable unions}{56--58}
+\term{Product of two countable sets is countable}
+$\N\times\N$ injects into $\N$ by $(i,j)\mapsto2^i3^j$,
+using unique prime factorisation. Alternatively list pairs in
+successive finite diagonals $i+j=2,3,\ldots$ (each point is reached).
+For countable $A,B$, compose their injections into $\N$ with this encoding.
+By induction every finite product of countable sets is countable.
+\term{Countable union of countable sets is countable}
+Let $A_1,A_2,\ldots$ be countable; choose injections $f_i:A_i\to\N$.
+For each $x$ in the union choose its first index
+$i(x)=\min\{i:x\in A_i\}$. The map
+\[
+ x\longmapsto (i(x),f_{i(x)}(x))\in\N\times\N
+\]
+is injective. The same works for a finite or countable index set
+by injecting the indices into $\N$. Equivalently list each row and
+enumerate the array along diagonals, omitting missing entries.
+\term{Applications}
+\begin{itemize}
+\item $\Q=\bigcup_{n\ge1}\{m/n:m\in\Z\}$ is countable.
+Equivalently it is the image of the countable set $\Z\times\N$.
+\item Integer polynomials of fixed degree $d$ inject into $\Z^{d+1}$
+by coefficient vectors. Their union over all degrees is countable.
+Exclude the zero polynomial; each remaining polynomial has finitely
+many roots. Thus the set of algebraic real numbers is countable.
+\item Finite strings of letters in a countable alphabet form a countable
+set: countable union over string length of finite Cartesian powers.
+\end{itemize}
+\warn Countably many finite Cartesian products or countably many
+countable sets in a \emph{union} cause no difficulty, but an infinite
+Cartesian product may be uncountable: $\{0,1\}^{\N}$ corresponds to
+$\powset(\N)$.
+
+\topic{Diagonal arguments and uncountability}{58--59}
+\term{The reals are uncountable} Suppose $(0,1)$ were listed as
+$r_1,r_2,\ldots$ using canonical decimal expansions $r_i=0.d_{i1}d_{i2}\cdots$.
+Construct $r=0.e_1e_2\cdots$ by taking $e_i=1$ if $d_{ii}\ne1$
+and $e_i=2$ otherwise. It is in $(0,1)$, has no ambiguous tail, and
+differs from every $r_i$ in its $i$th digit. Contradiction.
+Hence $(0,1)$, and thus $\R$, are uncountable.
+\term{Uncountably many transcendental numbers}
+If $\R\setminus\mathcal A$ were countable, where $\mathcal A$ denotes
+the algebraic reals, then $\R=\mathcal A\cup(\R\setminus\mathcal A)$
+would be countable, contradiction.
+\term{The power set of $\N$ is uncountable}
+Given any list $S_1,S_2,\ldots$ of subsets, define
+$S=\{n\in\N:n\notin S_n\}$. For each $i$, $S$ differs from $S_i$
+on membership of $i$, so cannot have been listed.
+Alternatively inject $(0,1)$ into $\powset(\N)$ via its canonical
+binary expansion, mapping to the positions of digit $1$.
+\term{Cantor's theorem} For every set $X$,
+\[
+ \boxed{\text{No surjection }f:X\to\powset(X)\text{ exists}.}
+\]
+For any such proposed function, $D=\{x\in X:x\notin f(x)\}$
+is a subset of $X$ and satisfies $D\ne f(x)$ for every $x\in X$,
+since membership of $x$ is reversed. But $X$ injects into $\powset(X)$
+by $x\mapsto\{x\}$. Thus every power set is strictly larger in cardinality.
+\warn Unlike Russell's paradox, the diagonal subset is made by
+selection from a given set, so it exists legitimately: the contradiction
+refutes surjectivity, not the existence of the subset.
+A universal set of all sets would contain its power set, giving an
+injection in the reverse direction and contradicting Cantor's theorem
+by Schr\"oder--Bernstein (below).
+
+\topic{Choosing a countability argument}{59--60}
+\begin{lookup}{p{.29\linewidth}Y}
+\textbf{Goal}&\textbf{Reusable strategies}\\\midrule
+Countable & Inject into $\N$ or another known countable set; give a list
+hitting every element; express as countable union of countable pieces;
+encode by finite tuples of integers.\\
+Uncountable & Diagonalise against any proposed enumeration; inject a known
+uncountable set into the target; show that countability would imply
+countability of $\R$ or $\powset(\N)$.\\
+Same cardinality & Construct a bijection, or construct an injection in each
+direction and apply Schr\"oder--Bernstein.\\
+\end{lookup}
+\eg Any family of pairwise disjoint nonempty open intervals in $\R$
+is countable. Fix an enumeration $(q_n)$ of $\Q$; assign to each interval
+the first $q_n$ it contains by density. Disjointness makes the resulting
+map into $\N$ injective.
+Alternatively, for each $n$ the intervals of length $>1/n$ inject into
+the grid $\frac1n\Z$ by choosing a grid point in each. All positive-length
+intervals occur in the countable union of these families.
+\warn Do not attempt to enumerate these intervals from left to right;
+there may be no next interval.
+
+\topic{Comparing cardinalities by maps}{60--61}
+For nonempty sets $A,B$, an injection $A\to B$ exists iff a
+surjection $B\to A$ exists. From an injection, invert on its image and
+assign every remaining element to a fixed $a_0\in A$.
+From a surjection, choose one preimage for each $a$ to obtain an injection
+(using choice in general).
+Cardinal equality means existence of a bijection; cardinal inequality
+$|A|\le|B|$ means existence of an injection $A\to B$.
+\term{Schr\"oder--Bernstein theorem}
+\[
+\boxed{A\hookrightarrow B,\ B\hookrightarrow A
+        \ \Longrightarrow\ \exists\text{ bijection }A\to B.}
+\]
+\proofidea Let $f:A\hookrightarrow B$, $g:B\hookrightarrow A$.
+Trace ancestors by reversing the arrows alternately (at most one predecessor
+exists at each step). For a point in either set, the backward chain
+ends in $A$, ends in $B$, or never ends (including cycles).
+Points on the same chain have the same type. Pair every $a\in A$ with
+\[
+ h(a)=\begin{cases}
+ f(a), & \text{chain begins in }A\text{ or has no beginning},\\
+ g^{-1}(a), & \text{chain begins in }B.
+ \end{cases}
+\]
+On each type this is a bijection onto the corresponding part of $B$:
+when the chain starts in $A$ every $B$-point has an $f$-predecessor,
+when it starts in $B$ every $A$-point has a $g$-predecessor, and
+for never-ending chains both apply. Thus $h$ is a bijection on all of $A$.
+\eg $[0,1]\hookrightarrow[0,1]\cup[2,3]$ by inclusion, and
+$[0,1]\cup[2,3]\hookrightarrow[0,1]$ by $x\mapsto x/3$;
+therefore they have equal cardinality.
+\term{No largest cardinal} Repeated power sets form a strictly
+increasing sequence of cardinalities. Even all stages of the sequence
+$X_0=\N$, $X_{k+1}=\powset(X_k)$ are strictly smaller than
+$Y=\bigcup_{k\ge0}X_k$ in cardinality: if $Y$ injected into $X_k$,
+then so would $X_{k+1}\subseteq Y$, contradicting Cantor and
+Schr\"oder--Bernstein. One can restart with $Y$ and repeat.
+The comparability theorem (any two sets admit an injection in at least
+one direction) is stated, not proved, in Naylor.
+
+\Needspace{8\baselineskip}
+\section{Further results on primes (non-examinable)}
+\topic{Bertrand's postulate}{63--66}
+\scope{Naylor explicitly labels this final chapter non-examinable.}
+For every integer $n\ge2$, there is a prime with $n<p<2n$.
+Naylor gives the slightly weaker lower bound $n\le p$; the assertion
+requires $n\ge2$ (it is false for $n=1$).
+The proof controls the central binomial coefficient $B_n=\binom{2n}n$
+from both sides using prime factorisation.
+\term{Four estimates}
+\begin{enumerate}
+\item $B_n\ge4^n/(2n+1)$: the central coefficient is the largest
+of the $2n+1$ coefficients (compare consecutive ratios), and their sum is $4^n$.
+\item For $n\ge5$, primes with $2n/3<p\le n$ do not divide $B_n$:
+$p\le n<2p\le2n<3p$ and $p^2>2n$.
+The factors of $p$ in $(2n)!$ cancel those in $(n!)^2$.
+\item For a prime $p$, let $v_p(N)$ be its exponent in $N$. Counting
+multiples of $p,p^2,\ldots$ gives
+\[
+ v_p(n!)=\sum_{j\ge1}\left\lfloor n/p^j\right\rfloor,\qquad
  v_p(B_n)=\sum_{j\ge1}
- \left(\left\lfloor\frac{2n}{p^j}\right\rfloor
-       -2\left\lfloor\frac n{p^j}\right\rfloor\right).}
+  \left(\left\lfloor2n/p^j\right\rfloor-2\left\lfloor n/p^j\right\rfloor\right).
 \]
-Each summand for $B_n$ is $0$ or $1$, vanishing for $p^j>2n$.
-Thus $p^{v_p(B_n)}\le2n$, and $p>\sqrt{2n}$ gives $v_p(B_n)\le1$.
-\end{OutlineDetails}
-
-\OutlinePoint{A product bound for all small primes.}
-\begin{OutlineDetails}
-\OutlineSub For $P(m)=\prod_{p\le m,\ p\text{ prime}}p$, induct on $m$ to show
-$P(m)\le4^m$. Check $m=1,2$; for even $m>2$, $P(m)=P(m-1)$.
-For $m=2k+1$, the primes in $[k+2,2k+1]$ occur in the numerator
-of $\binom{2k+1}{k}$ but not in $k!$. This coefficient and its equal
-middle neighbour share the row sum $2^{2k+1}$ with the other entries,
-so each is at most $4^k$. Hence
+Every summand is $0$ or $1$, and vanishes for $p^j>2n$. Thus
+$p^{v_p(B_n)}\le2n$ and if $p>\sqrt{2n}$ its exponent is at most $1$.
+\item $\prod_{p\le m}p\le4^m$ (product over primes). Induct on $m$.
+For even $m>2$ there is no new prime. For odd $m=2k+1$,
+all primes $k+2\le p\le2k+1$ divide $\binom{2k+1}k\le4^k$
+(the two central coefficients are equal and their sum is at most
+$2^{2k+1}$). Multiply this bound by the induction estimate $4^{k+1}$.
+Initial $m=1,2$ are immediate.
+\end{enumerate}
+\term{Combine the estimates}
+If no prime lies strictly between $n$ and $2n$, for $n\ge5$ every prime
+factor of $B_n$ is at most $2n/3$ (estimate 2; $2n$ is composite).
+Separate small primes $p\le\sqrt{2n}$ from larger ones. There are at most
+$\sqrt{2n}$ small primes; each contributes at most $2n$.
+The larger primes contribute at most their product. Consequently
 \[
- \Action{P(2k+1)\le P(k+1)\binom{2k+1}{k}
-          \le4^{k+1}4^k=4^{2k+1}.}
+ \frac{4^n}{2n+1}\le B_n
+ \le (2n)^{\sqrt{2n}} \prod_{p\le2n/3}p
+ \le (2n)^{\sqrt{2n}}4^{2n/3}.
 \]
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{bertrand-proof}{Bertrand's postulate: combine the bounds (non-examinable)}{65--66}
-\begin{OutlinePoints}
-\OutlinePoint{Assume the prime interval is empty, then combine the coefficient bounds.}
-\begin{OutlineDetails}
-\OutlineSub If there is no prime in $[n,2n)$, all prime factors of $B_n$ are less
-than $n$: they divide $(2n)!$, and $2n$ itself is composite for $n\ge2$.
-For $n\ge5$ the cancellation bound removes those above $2n/3$.
-Primes at most $\sqrt{2n}$ each contribute at most $2n$, and there
-are at most $\sqrt{2n}$ of them. Greater primes contribute at most
-one copy each, so the product bound gives
-\[
- \Action{\frac{4^n}{2n+1}\le B_n
- \le (2n)^{\sqrt{2n}}\prod_{p\le 2n/3,\ p\text{ prime}}p
- \le (2n)^{\sqrt{2n}}4^{2n/3}.}
-\]
-For $n\ge18$, $2n+1\le(2n)^2\le(2n)^{\sqrt{2n}/3}$.
-Rearrangement gives $4^n\le(2n)^{4\sqrt{2n}}$, or $4^r\le r^{16}$
-with $r=\sqrt{2n}$. This fails for $r\ge64$:
-if $2^j\le r<2^{j+1}$ with $j\ge6$, then
-$\log_2(4^r)=2r\ge 2^{j+1}>16(j+1)>16\log_2 r$.
-Thus a prime exists for $n\ge2^{11}$.
-\end{OutlineDetails}
-
-\OutlinePoint{Small integers: cover consecutive ranges with the given prime chain.}
-\begin{OutlineDetails}
-\OutlineSub Use the source's list
-\[
-2,\ 5,\ 11,\ 23,\ 47,\ 89,\ 179,\ 359,\ 719,\ 1439,\ 2879.
-\]
-A prime $q$ covers $\lfloor q/2\rfloor+1\le n\le q$. Each successor
-is at most $2q+1$, so the intervals cover $2\le n<2^{11}$ without gaps.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
+Equivalently $4^{n/3}\le(2n+1)(2n)^{\sqrt{2n}}$, impossible
+for $n\ge2048$: for such $n$, $2n+1\le(2n)^{\sqrt{2n}/3}$,
+so the inequality implies $4^n\le(2n)^{4\sqrt{2n}}$.
+With $r=\sqrt{2n}\ge64$ this gives $4^r\le r^{16}$,
+which is false for $r\ge64$: if $2^j\le r<2^{j+1}$, $j\ge6$, then $2r\ge2^{j+1}>16(j+1)>16\log_2 r$.
+The smaller $2\le n<2048$ are covered by the prime chain
+$2,3,5,7,13,23,43,83,163,317,631,1259,2503$,
+whose successive terms are strictly less than twice their predecessors.
+For each $n$, use the first prime in the chain strictly greater than $n$.
 \end{document}
