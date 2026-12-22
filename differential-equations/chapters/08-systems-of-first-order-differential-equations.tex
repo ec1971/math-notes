@@ -18,8 +18,10 @@ can be expressed as
   Y=\begin{pmatrix}y_1\\y_2\end{pmatrix},\quad
   F=\begin{pmatrix}f_1\\f_2\end{pmatrix}.
 \]
-Eliminate $y_2$ to obtain a scalar equation, or solve the system
-directly using eigenvectors of $M$.
+There are two methods: eliminate a component to obtain a higher-order
+scalar ODE, or solve the system directly by matrix methods.
+
+\subsubsection{Reduction to a scalar equation}
 
 \begin{prop}[Eliminating the second component]
 Assume $b\ne0$ and $f_1$ is differentiable. Then the system
@@ -41,7 +43,11 @@ $(\Rightarrow)$ Differentiate the first equation and use the second:
  &=a\dot y_1+bcy_1+d(\dot y_1-ay_1-f_1)+bf_2+\dot f_1.
 \end{aligned}
 \]
-The coefficients are $a+d$ for $\dot y_1$ and $bc-ad$ for $y_1$.
+Rearranging gives
+\[
+ \ddot y_1-(\operatorname{tr}M)\dot y_1+(\det M)y_1
+    =bf_2-df_1+\dot f_1.
+\]
 
 \noindent$(\Leftarrow)$ Define $y_2$ by the reconstruction formula,
 so the first system equation holds. Differentiating and substituting
@@ -75,11 +81,23 @@ second row recovers the scalar equation.
 
 \subsubsection{Matrix methods}
 
-Subtracting the equation for one particular solution $Y_p$ from
-$\dot Y=MY+F$ gives
+As for scalar linear ODEs, the general solution is of the form
 \[
-  Y=Y_c+Y_p,\qquad \dot Y_c=MY_c.
+  Y=Y_c+Y_p,\qquad
+  \begin{cases}
+    \dot Y_c=MY_c,\\
+    \dot Y_p=MY_p+F(t).
+  \end{cases}
 \]
+To find complementary solutions, try $Y_c=ve^{\lambda t}$,
+where $v\ne0$ is constant. Then
+\[
+ \dot Y_c=MY_c
+ \iff \lambda ve^{\lambda t}=Mve^{\lambda t}
+ \iff Mv=\lambda v.
+\]
+Thus the exponential solutions arise from the eigenvalues and
+eigenvectors of $M$.
 
 \begin{prop}[Complementary functions from an eigenbasis]
 If an $n\times n$ matrix $M$ has $n$ distinct eigenvalues
@@ -94,17 +112,16 @@ coefficients for real modes and conjugate coefficients for
 conjugate pairs of modes.
 \end{prop}
 \begin{proof}
-The trial $Y_c=ve^{\lambda t}$ gives
-$\lambda ve^{\lambda t}=Mve^{\lambda t}$, or $Mv=\lambda v$.
-Distinct eigenvalues give a basis $(v_j)$. Thus, for
-$Y_c=\sum_j z_jv_j$,
+Since the eigenvalues are distinct, $(v_1,\ldots,v_n)$ is a basis.
+Write $Y_c(t)=\sum_j z_j(t)v_j$. Then
 \[
  \dot Y_c=MY_c
  \iff \sum_j(\dot z_j-\lambda_j z_j)v_j=0
  \iff \dot z_j=\lambda_j z_j\quad\text{for each }j.
 \]
-Hence $z_j=C_je^{\lambda_j t}$. If $M$ is real, conjugation
-takes each mode to the corresponding conjugate mode.
+Hence $z_j=C_je^{\lambda_jt}$, giving the general complementary
+solution. For real $M$, conjugation takes an eigenmode to its
+conjugate eigenmode.
 \end{proof}
 
 \begin{eg}[Exponential forcing]
@@ -113,24 +130,29 @@ Consider
   \dot Y=\begin{pmatrix}-4&24\\1&-2\end{pmatrix}Y
                   +\begin{pmatrix}4\\1\end{pmatrix}e^t.
 \]
-For the displayed matrix $M$,
+\textit{Complementary solution.} The characteristic equation is
 \[
   \det(M-\lambda I)=(\lambda+4)(\lambda+2)-24
-                  =(\lambda-2)(\lambda+8).
+                  =(\lambda-2)(\lambda+8)=0.
 \]
-The second row of $(M-\lambda I)v=0$ gives
-$v_1=(\lambda+2)v_2$, so we may take
-$v_+=(4,1)^\top$ for $\lambda=2$ and $v_-=(-6,1)^\top$
-for $\lambda=-8$. The forcing is along $v_+$, so take
+For each root, the second row of $(M-\lambda I)v=0$ gives
+$v_1=(\lambda+2)v_2$. Hence
 \[
- \begin{aligned}
- Y_p&=k v_+ e^t,\\
- \dot Y_p-MY_p&=k(1-2)v_+e^t=v_+e^t
-             &&\Longrightarrow\quad k=-1.
- \end{aligned}
+  \lambda_+=2,\quad v_+=\binom{4}{1};\qquad
+  \lambda_-=-8,\quad v_-=\binom{-6}{1}.
 \]
-Equivalently the coefficient solves $(I-M)u=v_+$; the
-matrix is invertible because $1$ is not an eigenvalue. Thus
+The general complementary solution is
+\[
+  Y_c=A v_+e^{2t}+B v_-e^{-8t}.
+\]
+
+\textit{Particular solution.} Try $Y_p=ue^t$. Substitution gives
+\[
+ (I-M)u=\binom{4}{1}=v_+.
+\]
+Since $1$ is not an eigenvalue of $M$, $I-M$ is invertible.
+Here the forcing vector is an eigenvector: $(I-M)v_+=-v_+$,
+so $u=-v_+$. Thus the general solution is
 \[
   Y(t)=A\begin{pmatrix}4\\1\end{pmatrix}e^{2t}
        +B\begin{pmatrix}-6\\1\end{pmatrix}e^{-8t}
@@ -160,11 +182,15 @@ Only the resonant component needs the factor $t$.
 \subsection{Non-degenerate phase portraits}
 \label{sec:de-linear-phase-portraits}
 
-The \emph{phase space} has coordinates $Y=(y_1,\ldots,y_n)^\top$.
-A \emph{phase portrait} gives the solution curves, with arrows for
-increasing time. In an autonomous system with uniqueness, two
-orbits that meet coincide: resetting the clock at the common state
-gives the same initial-value problem. An equilibrium is a point orbit.
+\begin{defi}
+The \emph{phase space} of a system of $n$ first-order ODEs has
+coordinates $Y=(y_1,\ldots,y_n)^\top$. A \emph{phase portrait}
+consists of the solution trajectories, oriented by increasing time.
+An equilibrium corresponds to a constant trajectory.
+\end{defi}
+For an autonomous system with uniqueness, two trajectories cannot
+cross: resetting the clock at a common state gives the same
+initial-value problem.
 
 For $\dot Y=MY$ in the plane with two distinct, nonzero eigenvalues,
 the origin is the only equilibrium. If the eigenvalues are real,
@@ -186,8 +212,8 @@ For distinct nonzero real eigenvalues the origin is classified as follows.
 \end{enumerate}
 \end{prop}
 \begin{proof}
-If $\lambda_2<0<\lambda_1$, the $v_2$-line attracts along itself
-and the $v_1$-line repels. For $C_1C_2\ne0$,
+\textup{(i)} $\lambda_2<0<\lambda_1$. The $v_2$-line attracts along
+itself and the $v_1$-line repels. For $C_1C_2\ne0$,
 \[
   \begin{array}{c|cc}
       & t\to-\infty & t\to+\infty\\ \hline
@@ -197,19 +223,23 @@ and the $v_1$-line repels. For $C_1C_2\ne0$,
 so the two ends of a trajectory approach those respective axes.
 Neither component changes sign.
 
-If both eigenvalues have the same sign, order them so that
-$|\lambda_1|>|\lambda_2|$. Each nonzero trajectory tends to
-infinity in forward time for positive eigenvalues, and to the
-origin for negative ones. Away from the axes,
+\textup{(ii)} $\lambda_1>\lambda_2>0$. Every nonzero trajectory
+approaches the origin as $t\to-\infty$ and escapes to infinity as
+$t\to+\infty$. For $C_1C_2\ne0$,
 \[
   \frac{z_1(t)}{z_2(t)}
    =\frac{C_1}{C_2}\,e^{(\lambda_1-\lambda_2)t}.
 \]
-This tends to zero at the end approaching the origin, and its
-modulus tends to infinity at the other end. Thus the trajectory
-is tangent to the slow $v_2$-line at the origin and approaches
-the fast $v_1$ direction at large distance. Replacing $M$ by
-$-M$ reverses the arrows without changing the curves.
+Thus
+\[
+  \frac{z_1}{z_2}\to0\quad(t\to-\infty),\qquad
+  \left|\frac{z_1}{z_2}\right|\to\infty\quad(t\to+\infty).
+\]
+The trajectory is tangent to the slow $v_2$-line at the origin
+and approaches the fast $v_1$ direction at large distance.
+
+\textup{(iii)} Both eigenvalues negative. Replacing $M$ by $-M$
+reverses time, hence the arrows, without changing the curves.
 \end{proof}
 
 \subsubsection{Complex conjugate eigenvalues}
@@ -230,20 +260,24 @@ $\alpha-i\beta$. The general real solution is therefore
      =2e^{\alpha t}\operatorname{Re}(Cve^{i\beta t}).
 \]
 The real vectors $p,q$ are independent: otherwise $v$ would
-be a complex multiple of a real nonzero vector, which cannot
-have a nonreal eigenvalue for a real matrix. Write
-$2C=\rho e^{i\delta}$; then
+be a complex multiple of a real eigenvector with nonreal
+eigenvalue, impossible for real $M$. Put $2C=\rho e^{i\delta}$.
+Taking the real part,
 \[
  Y(t)=\rho e^{\alpha t}
       \bigl(p\cos(\beta t+\delta)-q\sin(\beta t+\delta)\bigr).
 \]
-In the real basis $(p,-q)$ the phase angle advances at rate
-$\beta$, and the radius scales by $e^{\alpha t}$.
-An invertible linear change of coordinates preserves convergence
-to the origin and takes circles to ellipses. Thus the sign of
-$\alpha$ determines whether the trajectories spiral inward,
-spiral outward, or close; in the centre case the period of each
-nonzero trajectory is $2\pi/\beta$.
+In the real basis $(p,-q)$, the coordinates are therefore
+\[
+  \binom{z_1}{z_2}
+   =\rho e^{\alpha t}\binom{\cos(\beta t+\delta)}
+                                  {\sin(\beta t+\delta)}.
+\]
+The angle increases at rate $\beta$; the radius $\rho e^{\alpha t}$
+decreases if $\alpha<0$, increases if $\alpha>0$, and is constant
+if $\alpha=0$. In the last case the period is $2\pi/\beta$.
+Returning to the original coordinates takes circles to ellipses
+and preserves convergence to the origin.
 \end{proof}
 
 To find the sense of rotation in the original $(y_1,y_2)$
@@ -321,9 +355,12 @@ Consider the autonomous planar system
 \[
   \dot x=f(x,y),\qquad \dot y=g(x,y),
 \]
-with $f,g$ independent of $t$. An \emph{equilibrium} is a point
-$\mathbf z_0=(x_0,y_0)^\top$ at which $f(x_0,y_0)=g(x_0,y_0)=0$;
-it gives the constant solution $\mathbf z(t)=\mathbf z_0$.
+with $f,g$ independent of $t$. An \emph{equilibrium} (fixed point) is a point
+$\mathbf z_0=(x_0,y_0)^\top$ satisfying
+\[
+ f(x_0,y_0)=0,\qquad g(x_0,y_0)=0.
+\]
+It gives the constant solution $\mathbf z(t)=\mathbf z_0$.
 
 \begin{prop}[Linearisation at an equilibrium]
 Suppose the vector field $\mathbf F=(f,g)^\top$ is continuously
@@ -349,18 +386,27 @@ The corresponding linearised solution is defined by
 \]
 \end{prop}
 \begin{proof}
-For $\boldsymbol\varepsilon=(\varepsilon_1,\varepsilon_2)^\top$,
-the first component is
+Write $\boldsymbol\varepsilon=(\varepsilon_1,\varepsilon_2)^\top$.
+Since $\mathbf z_0$ is constant, the perturbation satisfies
 \[
-  \dot\varepsilon_1
-  =f(x_0+\varepsilon_1,y_0+\varepsilon_2)
-  =f(x_0,y_0)+f_x(x_0,y_0)\varepsilon_1
-    +f_y(x_0,y_0)\varepsilon_2+r_1(\boldsymbol\varepsilon).
+ \begin{aligned}
+  \dot\varepsilon_1&=f(x_0+\varepsilon_1,y_0+\varepsilon_2),\\
+  \dot\varepsilon_2&=g(x_0+\varepsilon_1,y_0+\varepsilon_2).
+ \end{aligned}
 \]
-The constant term vanishes at the equilibrium. The second component
-is obtained in the same way using $g$. Discarding the remainder
-gives the stated linear system. If $\mathbf F$ is $C^2$ locally,
-the remainder is $O(\|\boldsymbol\varepsilon\|^2)$.
+Taylor expansion at $\mathbf z_0$ gives
+\[
+ \begin{aligned}
+  \dot\varepsilon_1&=\underbrace{f(x_0,y_0)}_{=0}
+          +f_x\varepsilon_1+f_y\varepsilon_2+r_1(\boldsymbol\varepsilon),\\
+  \dot\varepsilon_2&=\underbrace{g(x_0,y_0)}_{=0}
+          +g_x\varepsilon_1+g_y\varepsilon_2+r_2(\boldsymbol\varepsilon),
+ \end{aligned}
+\]
+where the derivatives are evaluated at $(x_0,y_0)$.
+Discarding the remainders gives the linearised system. If
+$\mathbf F$ is $C^2$ locally, the remainder is
+$O(\|\boldsymbol\varepsilon\|^2)$.
 \end{proof}
 
 The linearised system is classified by the eigenvalues of $M$.
@@ -394,32 +440,51 @@ For the specific system
   \dot x=8x-2x^2-2xy=2x(4-x-y),\qquad
   \dot y=xy-y=y(x-1),
 \]
-the nullclines and Jacobian are
+first locate the equilibria by solving
 \[
-  \begin{gathered}
-    \dot x=0\iff x=0\ \text{or}\ x+y=4,\qquad
-    \dot y=0\iff y=0\ \text{or}\ x=1,\\[2pt]
-    D\mathbf F(x,y)=\begin{pmatrix}8-4x-2y&-2x\\ y&x-1\end{pmatrix}.
-  \end{gathered}
+  \begin{aligned}
+    \dot x=0&\iff x=0\ \text{or}\ x+y=4,\\
+    \dot y=0&\iff y=0\ \text{or}\ x=1.
+  \end{aligned}
 \]
-Intersecting the nullclines and evaluating $M=D\mathbf F$ gives
+Intersecting these nullclines gives three equilibria:
 \[
-  \begin{array}{c|c|c|l}
-    (x_0,y_0)&M&\text{eigenvalues}&\text{type}\\ \hline
-    (0,0)&\operatorname{diag}(8,-1)&8,\ -1&\text{saddle}\\[2pt]
-    (4,0)&\begin{pmatrix}-8&-8\\0&3\end{pmatrix}&-8,\ 3&\text{saddle}\\[2pt]
-    (1,3)&\begin{pmatrix}-2&-2\\3&0\end{pmatrix}
-         &-1\pm i\sqrt5&\text{stable spiral}
-  \end{array}
+ (0,0),\qquad (4,0),\qquad (1,3).
 \]
-At the origin the axes are the eigendirections, unstable along
-$x$ and stable along $y$. At $(4,0)$ the stable direction is horizontal.
-For the unstable direction, $(M-3I)\mathbf v=0$ gives
-$-11v_1-8v_2=0$, so $\mathbf v=(8,-11)^\top$ is an eigenvector.
+The Jacobian is
+\[
+ D\mathbf F(x,y)=
+  \begin{pmatrix}8-4x-2y&-2x\\y&x-1\end{pmatrix}.
+\]
 
-At $(1,3)$ the characteristic polynomial is $\lambda^2+2\lambda+6$.
-To determine the sense of rotation, take a point immediately to
-the right, with displacement $(s,0)^\top$, $s>0$. Then
+\textup{(i)} At $(0,0)$,
+\[
+ M=\begin{pmatrix}8&0\\0&-1\end{pmatrix},\qquad
+ \lambda_1=8,\quad \mathbf v_1=\binom{1}{0};\quad
+ \lambda_2=-1,\quad \mathbf v_2=\binom{0}{1}.
+\]
+This is a saddle, unstable along the $x$-axis and stable along
+the $y$-axis.
+
+\textup{(ii)} At $(4,0)$,
+\[
+ M=\begin{pmatrix}-8&-8\\0&3\end{pmatrix},\qquad
+ \lambda_1=-8,\quad \mathbf v_1=\binom{1}{0};\quad
+ \lambda_2=3,\quad \mathbf v_2=\binom{8}{-11}.
+\]
+Again a saddle; the stable direction is horizontal and the
+unstable direction has slope $-11/8$.
+
+\textup{(iii)} At $(1,3)$,
+\[
+ \begin{aligned}
+ M&=\begin{pmatrix}-2&-2\\3&0\end{pmatrix},\\
+ \det(M-\lambda I)&=\lambda^2+2\lambda+6=0
+ \implies \lambda=-1\pm i\sqrt5.
+ \end{aligned}
+\]
+This is a stable spiral. To find the rotation sense, take a
+displacement $(s,0)^\top$ with $s>0$. Then
 \[
   M\binom{s}{0}=\binom{-2s}{3s},
   \qquad
@@ -428,22 +493,32 @@ the right, with displacement $(s,0)^\top$, $s>0$. Then
 Both velocities have positive vertical component, so the spiral
 rotates anticlockwise locally.
 
-For the overall portrait, in the interior of the population quadrant
-$\dot x$ has the sign of $4-x-y$ and $\dot y$ the sign of $x-1$.
-The line $x+y=4$ therefore has vertical arrows, and $x=1$ has
-horizontal arrows. At either line the arrow changes the sign of one
-component, not necessarily the direction of the whole trajectory.
-Both coordinate axes are invariant: on $x=0$, $\dot y=-y$, and on
-$y=0$, $\dot x=2x(4-x)$, so positive prey-only data tend to $(4,0)$.
-These exact signs and the three local classifications give the
-following portrait; the drawn interior trajectories are illustrative,
-not a proof of global convergence.
+\textit{Phase portrait.} In the interior of the positive quadrant,
+\[
+ \operatorname{sgn}\dot x=\operatorname{sgn}(4-x-y),\qquad
+ \operatorname{sgn}\dot y=\operatorname{sgn}(x-1).
+\]
+Thus arrows are vertical on $x+y=4$ and horizontal on $x=1$
+(away from their intersection). The coordinate axes are invariant:
+\[
+ \begin{array}{c|cc}
+ &\dot x&\dot y\\ \hline
+ x=0&0&-y\\
+ y=0&2x(4-x)&0
+ \end{array}
+\]
+In particular, positive prey-only data tend to $(4,0)$.
+Together with the local classifications, these signs give the
+following qualitative portrait.
 
 \begin{center}
 \input{figures/predator-prey-portrait}
 \end{center}
+The interior trajectories illustrate the local classifications and
+the direction field; global convergence is not established by the
+sketch.
 
-In the positive-parameter model, use $\eta x_0=\delta$ and
+\textit{General coexistence equilibrium.} In the positive-parameter model, use $\eta x_0=\delta$ and
 $\gamma y_0=\alpha-\beta x_0$ at any positive coexistence point.
 In particular $f_x=(\alpha-\beta x_0-\gamma y_0)-\beta x_0=-\beta x_0$.
 The Jacobian and its two invariants are
