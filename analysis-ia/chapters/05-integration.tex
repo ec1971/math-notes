@@ -4,52 +4,158 @@
 
 \subsection{Upper and lower sums}
 
-Let \(f:[a,b]\to\mathbb R\) be bounded, with \(a<b\). A
-\emph{dissection} is a finite set \(D=\{a=x_0<\cdots<x_n=b\}\).
-For \(J_j=[x_{j-1},x_j]\) write \(\Delta x_j=x_j-x_{j-1}\).
-The upper and lower sums are
-\[
- S(f,D)=\sum_j\Delta x_j\sup_{J_j} f,\qquad
- s(f,D)=\sum_j\Delta x_j\inf_{J_j} f.
-\]
-If \(D'\supseteq D\), then
-\(S(f,D)\ge S(f,D')\ge s(f,D')\ge s(f,D)\).
-Indeed splitting a subinterval cannot increase either new supremum
-above the old one, nor decrease either new infimum below the old one.
-Multiplying by lengths and adding proves the assertion for one
-new point, and repetition proves it for a refinement.
-Taking \(D'=D_1\cup D_2\) shows \(S(f,D_1)\ge s(f,D_2)\) even when
-the dissections are unrelated.
+Let \(f:[a,b]\to\mathbb R\) be bounded, with \(a<b\).
+To define its integral, approximate the signed area by
+rectangles constructed from the infimum and supremum of \(f\)
+on each subinterval.
 
-\begin{defi}
-The upper and lower integrals are \(I^*(f)=\inf_D S(f,D)\) and
-\(I_*(f)=\sup_D s(f,D)\). Boundedness makes both finite, and the
-common-refinement argument gives \(I^*(f)\ge I_*(f)\).
-The function is \emph{Riemann integrable} if they agree; their common
-value is denoted by \(\int_a^b f\).
+\begin{defi}[Dissection]
+A dissection (partition) of \([a,b]\) is a finite subset
+\(D=\{x_0,\ldots,x_n\}\) with
+\[
+ a=x_0<x_1<\cdots<x_n=b.
+\]
+Write \(J_j=[x_{j-1},x_j]\) and \(\Delta x_j=x_j-x_{j-1}\).
+A refinement of \(D\) is a dissection \(D'\supseteq D\).
 \end{defi}
-\begin{eg}
-For the indicator of \(\mathbb Q\cap[0,1]\), every nondegenerate
-subinterval has supremum \(1\) and infimum \(0\); hence the upper
-integral is \(1\) and the lower integral is \(0\).
-\end{eg}
-\begin{prop}[Integrability criterion]
-A bounded \(f\) is integrable if and only if for every \(\varepsilon>0\)
-some dissection \(D\) satisfies \(S(f,D)-s(f,D)<\varepsilon\).
-\end{prop}
+
+\begin{defi}[Upper and lower sums]
+For each \(j\), let \(M_j=\sup_{J_j}f\) and \(m_j=\inf_{J_j}f\).
+The upper and lower sums of \(f\) with respect to \(D\) are
+\[
+ \boxed{\begin{aligned}
+ S(f,D)&=\sum_{j=1}^n M_j\Delta x_j,\\
+ s(f,D)&=\sum_{j=1}^n m_j\Delta x_j.
+ \end{aligned}}
+\]
+Clearly \(s(f,D)\le S(f,D)\). Their difference is
+\[
+ S(f,D)-s(f,D)=\sum_{j=1}^n(M_j-m_j)\Delta x_j.
+\]
+\end{defi}
+
+\begin{center}
+\begin{tikzpicture}[x=1.06cm,y=.78cm,>=stealth]
+ \foreach \l/\r in {0/1,1/2.5,2.5/4,4/5}{
+  \pgfmathsetmacro{\lo}{.7+.08*\l*\l}
+  \pgfmathsetmacro{\hi}{.7+.08*\r*\r}
+  \fill[black!18] (\l,0) rectangle (\r,\lo);
+  \draw[densely dashed] (\l,0) rectangle (\r,\hi);
+ }
+ \draw[thick,domain=0:5,samples=50] plot (\x,{.7+.08*\x*\x})
+       node[right] {$f$};
+ \draw[->] (-.18,0)--(5.75,0) node[right] {$x$};
+ \draw[->] (0,0)--(0,3.35);
+ \foreach \x/\lab in {0/x_0,1/x_1,2.5/x_2,4/x_3,5/x_4}{
+  \node[below] at (\x,0) {$\lab$};
+ }
+ \draw[<->] (2.56,1.2)--(2.56,1.98);
+ \node[right,font=\small] at (2.56,1.59) {$M_3-m_3$};
+\end{tikzpicture}
+\par\smallskip{\small The shaded rectangles give the lower sum;
+the dashed rectangles give the upper sum.}
+\end{center}
+
+\begin{lemma}[Effect of refinement]
+If \(D'\supseteq D\), then
+\[
+ S(f,D)\ge S(f,D')\ge s(f,D')\ge s(f,D).
+\]
+\end{lemma}
 \begin{proof}
-Every gap bounds \(I^*(f)-I_*(f)\) above. Conversely, if \(f\)
-has integral \(I\), choose \(D_1,D_2\) with
-\(s(f,D_1)>I-\varepsilon/2\) and \(S(f,D_2)<I+\varepsilon/2\).
-Their union improves both bounds and has gap less than \(\varepsilon\).
+It suffices to add a single point \(y\in(x_{r-1},x_r)\).
+The two new cells are subsets of the original cell \(J_r\).
+Consequently,
+\[
+\begin{aligned}
+ &(y-x_{r-1})\sup_{[x_{r-1},y]}f
+ +(x_r-y)\sup_{[y,x_r]}f\\
+ &\qquad\le(y-x_{r-1})M_r+(x_r-y)M_r
+   =(x_r-x_{r-1})M_r.
+\end{aligned}
+\]
+Only the \(r\)th summand changes, so \(S(f,D')\le S(f,D)\).
+With infima the inequalities reverse, giving \(s(f,D')\ge s(f,D)\).
+Repeat for each new point of \(D'\).
 \end{proof}
 
-Equivalently, it suffices to find dissections \(D_n\) with
-\(S(f,D_n)-s(f,D_n)\to0\). Given the criterion, take the gap less
-than \(1/n\); conversely, a sequence tending to zero supplies a
-partition for each prescribed tolerance. For integrable \(f\),
-both sums along any such sequence converge to the integral because
-they enclose it.
+\begin{cor}[Common refinement]
+For any dissections \(D_1,D_2\) of \([a,b]\),
+\[
+ S(f,D_1)\ge S(f,D_1\cup D_2)
+ \ge s(f,D_1\cup D_2)\ge s(f,D_2).
+\]
+In particular \(S(f,D_1)\ge s(f,D_2)\), whether or not the
+dissections are related.
+\end{cor}
+
+\begin{defi}[Riemann integral]
+The upper and lower integrals are the best upper and lower
+approximations obtainable by dissections:
+\[
+ I^*(f)=\inf_D S(f,D),\qquad I_*(f)=\sup_D s(f,D).
+\]
+The function \(f\) is Riemann integrable if \(I^*(f)=I_*(f)\).
+Their common value is denoted by
+\[
+ \boxed{\int_a^b f(x)\,dx=I^*(f)=I_*(f).}
+\]
+\end{defi}
+
+Both integrals are finite since, if \(|f|\le K\), all sums
+lie in \([-K(b-a),K(b-a)]\).
+By the common-refinement inequality, for every \(D_1,D_2\),
+\(S(f,D_1)\ge s(f,D_2)\). Taking the infimum over \(D_1\)
+and then the supremum over \(D_2\), we get
+\[
+ I^*(f)\ge s(f,D_2)\quad\Longrightarrow\quad I^*(f)\ge I_*(f).
+\]
+
+\begin{eg}[A bounded nonintegrable function]
+For \(f=\mathbf1_{\mathbb Q\cap[0,1]}\), every nondegenerate
+subinterval contains both rationals and irrationals. Hence on
+every cell \(M_j=1\) and \(m_j=0\), so for every dissection
+\[
+ S(f,D)=\sum_{j=1}^n\Delta x_j=1,\qquad s(f,D)=0.
+\]
+Thus \(I^*(f)=1\ne0=I_*(f)\), and \(f\) is not integrable.
+\end{eg}
+
+\begin{thm}[Integrability criterion]
+A bounded function \(f:[a,b]\to\mathbb R\) is Riemann integrable
+if and only if
+\[
+ \boxed{\forall\varepsilon>0\ \exists D:
+          \quad S(f,D)-s(f,D)<\varepsilon.}
+\]
+\end{thm}
+\begin{proof}
+For every dissection \(D\),
+\[
+ s(f,D)\le I_*(f)\le I^*(f)\le S(f,D).
+\]
+(i) Suppose the criterion holds. For every \(\varepsilon>0\),
+choose the specified dissection. Then
+\[
+ 0\le I^*(f)-I_*(f)\le S(f,D)-s(f,D)<\varepsilon.
+\]
+Hence the two integrals agree.
+
+(ii) Conversely, suppose \(I^*(f)=I_*(f)=I\). Choose
+dissections \(D_1,D_2\) using the definitions of supremum and infimum:
+\[
+ s(f,D_1)>I-\varepsilon/2,\qquad S(f,D_2)<I+\varepsilon/2.
+\]
+Let \(D=D_1\cup D_2\). Refinement gives
+\[
+ S(f,D)-s(f,D)
+ \le S(f,D_2)-s(f,D_1)<\varepsilon.
+\]
+\end{proof}
+
+Equivalently, it suffices to exhibit dissections \(D_n\) for which
+\(S(f,D_n)-s(f,D_n)\to0\). In this case, both sums converge to
+the integral by the squeeze theorem.
 
 \begin{eg}[Two upper--lower approximations]
 Take \(D_n=\{j/n:0\le j\le n\}\) on \([0,1]\). For \(f(x)=x\),
@@ -88,409 +194,898 @@ integral is \(1/2\).
 \par\smallskip{\small For \(n=4\), the point \(x=1/2\) makes the first cell to its right exceptional.}
 \end{center}
 \end{eg}
-% Zhang pp.44--45: the even mesh case has 1/2 as a partition point,
-% not in the interior of a cell; its assigned function value decides which cell.
 \subsection{Monotone and continuous functions}
 
-\begin{prop}
-A monotone function on \([a,b]\) is Riemann integrable.
-\end{prop}
+\begin{thm}[Integrability of monotone functions]
+A monotone function \(f:[a,b]\to\mathbb R\) is Riemann integrable.
+\end{thm}
 \begin{proof}
-For increasing \(f\) the oscillation on \(J_j\) is
-\(f(x_j)-f(x_{j-1})\). On an equal-width dissection the gap is
-\((b-a)(f(b)-f(a))/n\) by telescoping. This tends to zero.
-For decreasing \(f\), reverse the difference.
+Suppose \(f\) is increasing; it is bounded between \(f(a)\)
+and \(f(b)\). On each cell \(J_j\),
+\[
+ M_j=f(x_j),\qquad m_j=f(x_{j-1}).
+\]
+Choose equally spaced points \(x_j=a+j(b-a)/n\). The equal
+widths allow the sum of oscillations to telescope:
+\[
+\begin{aligned}
+ S(f,D_n)-s(f,D_n)
+ &=\frac{b-a}{n}\sum_{j=1}^n(f(x_j)-f(x_{j-1}))\\
+ &=\frac{b-a}{n}(f(b)-f(a))\longrightarrow0.
+\end{aligned}
+\]
+The integrability criterion applies. For decreasing \(f\), the
+cell oscillations are \(f(x_{j-1})-f(x_j)\), giving the same
+conclusion.
 \end{proof}
 
+\begin{defi}[Uniform continuity]
+The function \(f\) is uniformly continuous on \([a,b]\) if
+\[
+ \forall\varepsilon>0\ \exists\delta>0\ \forall x,y\in[a,b]:
+ \quad |x-y|<\delta\implies |f(x)-f(y)|<\varepsilon.
+\]
+Unlike continuity at each point, the same \(\delta\) works
+for every pair of points in the interval.
+\end{defi}
+
 \begin{lemma}
-A continuous function on \([a,b]\) is uniformly continuous:
-for each \(\varepsilon>0\) one \(\delta>0\) works for all
-\(x,y\in[a,b]\) with \(|x-y|<\delta\).
+Every continuous function on a closed bounded interval is
+uniformly continuous.
 \end{lemma}
 \begin{proof}
-Otherwise some \(\varepsilon>0\) admits pairs \(x_n,y_n\) with
-\(|x_n-y_n|<1/n\) but \(|f(x_n)-f(y_n)|\ge\varepsilon\).
-A subsequence \(x_{n_k}\to c\in[a,b]\) exists by
-Bolzano--Weierstrass, and then \(y_{n_k}\to c\) as well.
-Continuity makes the difference tend to zero, a contradiction.
+Suppose the assertion fails. Then for some \(\varepsilon_0>0\),
+every \(\delta>0\) admits \(x,y\in[a,b]\) with
+\[
+ |x-y|<\delta,\qquad |f(x)-f(y)|\ge\varepsilon_0.
+\]
+Take \(\delta=1/n\) to obtain \(x_n,y_n\) satisfying these inequalities.
+By Bolzano--Weierstrass, there is a subsequence \(x_{n_k}\to c\)
+with \(c\in[a,b]\). Since
+\[
+ |y_{n_k}-c|\le|y_{n_k}-x_{n_k}|+|x_{n_k}-c|
+             <\frac1{n_k}+|x_{n_k}-c|\longrightarrow0,
+\]
+we also have \(y_{n_k}\to c\). By continuity of \(f\),
+\[
+ f(x_{n_k})\to f(c),\qquad f(y_{n_k})\to f(c).
+\]
+Thus \(|f(x_{n_k})-f(y_{n_k})|\to0\), contradicting the lower
+bound \(\varepsilon_0\).
 \end{proof}
-\begin{prop}
-A continuous function on \([a,b]\) is Riemann integrable.
-\end{prop}
+
+\begin{thm}[Integrability of continuous functions]
+A continuous function \(f:[a,b]\to\mathbb R\) is Riemann integrable.
+\end{thm}
 \begin{proof}
-By continuity on \([a,b]\), \(f\) is bounded.
+The extreme value theorem ensures boundedness on \([a,b]\).
 Given \(\varepsilon>0\), choose \(\delta>0\) by uniform continuity
-so that
+such that \(|x-y|<\delta\) implies
+\(|f(x)-f(y)|<\varepsilon/(b-a)\).
+
+Take an equal-width dissection with \((b-a)/n<\delta\).
+On each cell \(J_j\), the maximum and minimum are attained
+at points \(p_j,q_j\in J_j\), respectively. Therefore
 \[
- |x-y|<\delta\implies |f(x)-f(y)|<\frac{\varepsilon}{b-a}.
+ M_j-m_j=f(p_j)-f(q_j)<\frac{\varepsilon}{b-a}.
 \]
-Take a dissection \(D\) with each cell shorter than \(\delta\).
-Writing \(M_j,m_j\) for its attained maximum and minimum,
+Summing over the cells,
 \[
- S(f,D)-s(f,D)
- =\sum_j(M_j-m_j)(x_j-x_{j-1})
- <\frac{\varepsilon}{b-a}(b-a)=\varepsilon.
+ S(f,D_n)-s(f,D_n)
+ =\sum_{j=1}^n(M_j-m_j)\Delta x_j
+ <\frac{\varepsilon}{b-a}\sum_{j=1}^n\Delta x_j
+ =\varepsilon.
 \]
-The integrability criterion applies.
+Hence \(f\) is integrable.
 \end{proof}
-\begin{eg}
-On \([0,1]\), set \(f(p/q)=1/q\) for \(p/q\in(0,1]\) in lowest terms,
-and \(f=0\) otherwise. Every lower sum is zero. Choose \(N\)
-with \(1/N<\varepsilon/2\). There are only finitely many points where
-\(f\ge1/N\), since their denominators are at most \(N\).
-Place them in subintervals of total length less than
-\(\varepsilon/2\), taking \(1\) at the right endpoint of the
-last subinterval and the other exceptional points in interiors.
-On these subintervals \(f\le1\); on the rest the supremum is at most
-\(1/N\). Hence some upper sum is less than \(\varepsilon\), and
-\(\int_0^1 f=0\).
+
+\begin{eg}[A function neither monotone nor continuous everywhere]
+On \([0,1]\) define
+\[
+ f(x)=\begin{cases}
+  1/q,&x=p/q\in(0,1]\text{ in lowest terms},\\
+  0,&\text{otherwise}.
+ \end{cases}
+\]
+This function is often called Thomae's function (with the value at
+\(0\) chosen to be zero). Every cell of a dissection contains
+irrational points, hence every lower sum is zero.
+
+Given \(\varepsilon>0\), choose \(N\) such that \(1/N<\varepsilon/2\).
+The set
+\[
+ E_N=\{x:f(x)\ge1/N\}
+ =\{p/q\in(0,1]:1\le q\le N,\ \gcd(p,q)=1\}
+\]
+is finite. Choose dissection cells
+containing these exceptional points, of total length less than
+\(\varepsilon/2\); this is possible by choosing a short interval
+around each point, with the last interval ending at \(1\).
+All interior exceptional points can be chosen strictly inside
+their cells. Complete these cells to a dissection \(D\).
+
+On the exceptional cells \(f\le1\), and on all other cells
+\(f\le1/N\). Thus
+\[
+ S(f,D)\le
+ \underbrace{1\cdot\frac{\varepsilon}{2}}_{\text{exceptional cells}}
+ +\underbrace{\frac1N\cdot1}_{\text{remaining cells}}
+ <\varepsilon.
+\]
+Since \(s(f,D)=0\), the criterion gives
+\(\int_0^1 f(x)\,dx=0\).
 \end{eg}
 
 \subsection{Elementary properties of the integral}
 
-\begin{prop}
-The integrable functions on \([a,b]\) are closed under sums, scalar
-multiples, products, and absolute values. Their integral is linear
-and monotone, and \(\bigl|\int_a^b f\bigr|\le\int_a^b|f|\).
+\begin{prop}[Elementary properties]
+Let \(f,g\) be Riemann integrable on \([a,b]\).
+\begin{enumerate}[label=(\roman*)]
+ \item If \(f\le g\), then \(\int_a^b f\le\int_a^b g\).
+ \item \(f+g\) is integrable and
+       \(\int_a^b(f+g)=\int_a^b f+\int_a^b g\).
+ \item For \(\lambda\in\mathbb R\), \(\lambda f\) is integrable and
+       \(\int_a^b\lambda f=\lambda\int_a^b f\).
+ \item \(|f|\) is integrable and
+       \(\displaystyle\left|\int_a^b f\right|\le\int_a^b|f|\).
+ \item \(fg\) is integrable.
+\end{enumerate}
 \end{prop}
 \begin{proof}
-If \(f\le g\), compare upper sums and take infima. For addition,
-\[
- S(f+g,D)\le S(f,D)+S(g,D),\qquad
- s(f+g,D)\ge s(f,D)+s(g,D).
-\]
-Refine partitions approximating the individual integrals from above
-to get \(I^*(f+g)\le\int f+\int g\). The corresponding lower-sum
-argument gives \(I_*(f+g)\ge\int f+\int g\). This forces equality.
-For a positive scalar, multiply each sum by the scalar; for a negative
-scalar, the upper and lower sums exchange roles. Zero gives the zero function.
+\begin{enumerate}[label=(\roman*)]
+ \item Monotonicity. For every dissection \(D\),
+       \(S(f,D)\le S(g,D)\). Taking infima gives
+       \(I^*(f)\le I^*(g)\), which is the result by integrability.
 
-For \(f_+=\max(f,0)\), the oscillation on each subinterval is no
-greater than that of \(f\). The criterion gives integrability of
-\(f_+\), so \(|f|=2f_+-f\) is integrable. The integral inequality
-follows by integrating \(-|f|\le f\le |f|\).
-If \(0\le f\le K\), with upper and lower values \(M_j,m_j\) on \(J_j\),
-then \(M_j^2-m_j^2\le 2K(M_j-m_j)\). Applying the criterion shows
-that \(f^2\) is integrable. Apply the same result to \(|f|\) for
-arbitrary \(f\), then use \(4fg=(f+g)^2-(f-g)^2\).
+ \item Addition. On any cell \(J\),
+       \[
+        \sup_J(f+g)\le\sup_J f+\sup_J g,\qquad
+        \inf_J(f+g)\ge\inf_J f+\inf_J g.
+       \]
+       Thus \(S(f+g,D)\le S(f,D)+S(g,D)\), with the reverse
+       inequality for lower sums. For any dissections \(D_1,D_2\),
+       put \(D=D_1\cup D_2\). Then
+       \[
+       \begin{aligned}
+        I^*(f+g)&\le S(f+g,D)\\
+                &\le S(f,D)+S(g,D)\\
+                &\le S(f,D_1)+S(g,D_2).
+       \end{aligned}
+       \]
+       Taking infima over \(D_1,D_2\) gives
+       \(I^*(f+g)\le\int_a^b f+\int_a^b g\).
+       The lower-sum argument gives
+       \(I_*(f+g)\ge\int_a^b f+\int_a^b g\).
+       Therefore
+       \[
+        I^*(f+g)\le\int_a^b f+\int_a^b g
+         \le I_*(f+g)\le I^*(f+g).
+       \]
+       All three quantities are equal.
+
+ \item Scalar multiplication. If \(\lambda\ge0\), the sums
+       for \(\lambda f\) are \(\lambda S(f,D)\) and
+       \(\lambda s(f,D)\) respectively. If \(\lambda<0\),
+       multiplication reverses order:
+       \[
+        S(\lambda f,D)=\lambda s(f,D),\qquad
+        s(\lambda f,D)=\lambda S(f,D).
+       \]
+       Taking the corresponding infima and suprema proves
+       integrability and the formula.
+
+ \item Absolute value. Define \(f_+(x)=\max\{f(x),0\}\).
+       The oscillation of \(f_+\) on any cell \(J\) is at most that
+       of \(f\):
+       \[
+        \sup_J f_+-\inf_J f_+\le\sup_J f-\inf_J f.
+       \]
+       Hence \(S(f_+,D)-s(f_+,D)\le S(f,D)-s(f,D)\);
+       the integrability criterion implies that \(f_+\) is integrable.
+       Since \(|f|=2f_+-f\), (ii) and (iii) give integrability
+       of \(|f|\). By (i),
+       \[
+        -|f|\le f\le|f|
+        \quad\Longrightarrow\quad
+        -\int_a^b|f|\le\int_a^b f\le\int_a^b|f|.
+       \]
+
+ \item Products. First suppose \(0\le f\le K\). On cell \(J_j\)
+       the square function is increasing on the range of \(f\), so
+       \(\sup_{J_j} f^2=M_j^2\), \(\inf_{J_j} f^2=m_j^2\).
+       Thus
+       \[
+       \begin{aligned}
+        S(f^2,D)-s(f^2,D)
+        &=\sum_j \Delta x_j(M_j^2-m_j^2)\\
+        &=\sum_j \Delta x_j(M_j+m_j)(M_j-m_j)\\
+        &\le2K\bigl(S(f,D)-s(f,D)\bigr).
+       \end{aligned}
+       \]
+       The criterion gives integrability of \(f^2\).
+       For arbitrary \(f\), apply the result to \(|f|\), since
+       \(f^2=|f|^2\). Finally,
+       \[
+        4fg=(f+g)^2-(f-g)^2
+       \]
+       is integrable by (ii) and (iii) and the square result.
+\end{enumerate}
 \end{proof}
 
-\paragraph{Direct oscillation bounds.}
-For \(|f|\le K\),
+\paragraph{Alternative oscillation estimates.}
+Directly, for \(|f|\le K\),
 \[
- \begin{aligned}
- \bigl||f(x)|-|f(y)|\bigr| &\le |f(x)-f(y)|,\\
- |f(x)^2-f(y)^2| &\le 2K|f(x)-f(y)|.
- \end{aligned}
+ \bigl||f(x)|-|f(y)|\bigr|\le |f(x)-f(y)|,\qquad
+ |f(x)^2-f(y)^2|\le 2K|f(x)-f(y)|.
 \]
-Taking the supremum over pairs in each subinterval bounds the
-Darboux gaps of \(|f|\) and \(f^2\) by that of \(f\) and \(2K\)
-times that of \(f\), respectively.
-
-The product identity gives integrability, not multiplicativity:
-for \(f=g=x\) on \([0,1]\), \(\int fg=1/3\ne1/4=(\int f)(\int g)\).
+Taking the supremum over pairs of points in a cell yields
+the same Darboux-gap bounds for \(|f|\) and \(f^2\).
+The integral is linear but not multiplicative: for \(f=g=x\) on
+\([0,1]\), \(\int fg=1/3\ne1/4=(\int f)(\int g)\).
 
 \begin{prop}[Additivity over intervals]
-For \(a<c<b\), a bounded \(f\) is integrable on \([a,b]\) if and
-only if it is integrable on \([a,c]\) and \([c,b]\), in which case
-\(\int_a^b f=\int_a^c f+\int_c^b f\).
+Let \(a<c<b\) and \(f\) be bounded on \([a,b]\). Then \(f\)
+is integrable on \([a,b]\) if and only if it is integrable on
+both \([a,c]\) and \([c,b]\), in which case
+\[
+ \boxed{\int_a^b f=\int_a^c f+\int_c^b f.}
+\]
 \end{prop}
 \begin{proof}
-Adding \(c\) to a partition decreases its upper sum and increases
-its lower sum. Thus restricting to partitions containing \(c\)
-changes neither the infimum of the upper sums nor the supremum
-of the lower sums. Such a partition consists of independently
-chosen partitions of \([a,c]\) and \([c,b]\). The upper sum
-splits into their two upper sums, and taking the infimum gives
-the sum of their upper integrals. The same reasoning with
-suprema gives additivity of lower integrals.
+Write \(f_1=f|_{[a,c]}\) and \(f_2=f|_{[c,b]}\).
+If \(D_1,D_2\) dissect the two pieces, then
+\[
+ S(f,D_1\cup D_2)=S(f_1,D_1)+S(f_2,D_2).
+\]
+Taking infima over the two dissections gives
+\(I^*(f)\le I^*(f_1)+I^*(f_2)\).
 
-\textit{(\(\Rightarrow\))} If the full interval has zero gap
-between its upper and lower integrals, then both nonnegative
-gaps on the two pieces are zero.
-
-\textit{(\(\Leftarrow\))} If the gaps on the pieces are both zero,
-their sum is zero, and additivity of the upper integrals gives the
-stated integral formula.
+Conversely, if \(D\) dissects \([a,b]\), add \(c\) if necessary.
+The resulting dissection restricts to \(D_1,D_2\) on the two
+pieces. By refinement and the preceding equality,
+\[
+ S(f,D)\ge S(f,D\cup\{c\})
+ =S(f_1,D_1)+S(f_2,D_2)\ge I^*(f_1)+I^*(f_2).
+\]
+Taking the infimum over \(D\) gives the reverse inequality.
+The same argument with lower sums gives
+\[
+ I^*(f)=I^*(f_1)+I^*(f_2),\qquad
+ I_*(f)=I_*(f_1)+I_*(f_2).
+\]
+Subtracting,
+\[
+ I^*(f)-I_*(f)
+ =\bigl(I^*(f_1)-I_*(f_1)\bigr)+
+  \bigl(I^*(f_2)-I_*(f_2)\bigr).
+\]
+Both terms on the right are nonnegative; their sum is zero
+if and only if both vanish. In that case the equality for
+upper integrals gives additivity of the integral.
 \end{proof}
-Set \(\int_a^a f=0\) and \(\int_a^b f=-\int_b^a f\) when \(a>b\).
-If \(|f|\le K\), these conventions give
-\(\bigl|\int_a^b f\bigr|\le K|b-a|\).
+
+\begin{defi}[Oriented integrals]
+Set \(\int_a^a f=0\) and, for \(a>b\),
+\[
+ \int_a^b f=-\int_b^a f.
+\]
+Thus interval additivity holds also when the endpoints
+are not ordered.
+\end{defi}
+If \(|f|\le K\) on the segment from \(a\) to \(b\),
+monotonicity and the absolute value inequality give
+\[
+ \boxed{\left|\int_a^b f\right|\le K|b-a|.}
+\]
 
 \subsection{The fundamental theorem of calculus}\label{ana:ia-ftc}
+Let \(f:[a,b]\to\mathbb R\) be bounded and integrable, and define
+\[
+ F(x)=\int_a^x f(t)\,dt,\qquad x\in[a,b].
+\]
+By interval additivity, for \(x,x+h\in[a,b]\),
+\[
+ F(x+h)-F(x)=\int_x^{x+h}f(t)\,dt.
+\]
+The properties of \(F\) follow from those of this short integral.
+
 \begin{thm}
-For bounded integrable \(f:[a,b]\to\mathbb R\), let
-\(F(x)=\int_a^x f(t)\,dt\). Then \(F\) is continuous; at every
-point where \(f\) is continuous, \(F'(x)=f(x)\), with a one-sided
-derivative at an endpoint.
+The function \(F\) is continuous on \([a,b]\).
 \end{thm}
 \begin{proof}
-Interval additivity and \(|f|\le K\) give
-\(|F(x+h)-F(x)|\le K|h|\). For the derivative,
+Let \(|f|\le K\) on \([a,b]\). Then the integral bound gives
 \[
- \frac{F(x+h)-F(x)}h-f(x)
- =\frac1h\int_x^{x+h}\!\bigl(f(t)-f(x)\bigr)\,dt .
+ |F(x+h)-F(x)|=\left|\int_x^{x+h}f(t)\,dt\right|
+ \le K|h|\longrightarrow0.
 \]
-When \(f\) is continuous at \(x\), the absolute value on the right
-is at most \(\varepsilon\) for sufficiently small \(|h|\),
-since the entire interval lies within the continuity neighbourhood.
+In fact \(F\) is Lipschitz continuous, with constant \(K\).
 \end{proof}
+
+\begin{thm}[Fundamental theorem of calculus]
+If \(f\) is continuous at \(x\), then the function
+\(F(x)=\int_a^x f(t)\,dt\) is differentiable at \(x\) and
+\[
+ \boxed{F'(x)=f(x).}
+\]
+At an endpoint the derivative is taken one-sided.
+\end{thm}
+\begin{proof}
+For \(h\ne0\) with \(x+h\in[a,b]\),
+\[
+\begin{aligned}
+ \frac{F(x+h)-F(x)}h-f(x)
+ &=\frac1h\left(\int_x^{x+h}f(t)\,dt-hf(x)\right)\\
+ &=\frac1h\int_x^{x+h}(f(t)-f(x))\,dt.
+\end{aligned}
+\]
+Given \(\varepsilon>0\), continuity at \(x\) gives \(\delta>0\)
+such that \(|t-x|<\delta\) implies \(|f(t)-f(x)|<\varepsilon\).
+If \(0<|h|<\delta\), this estimate holds throughout the segment
+from \(x\) to \(x+h\). Consequently,
+\[
+ \left|\frac{F(x+h)-F(x)}h-f(x)\right|
+ \le\frac1{|h|}\varepsilon|h|=\varepsilon.
+\]
+Taking \(h\to0\) proves the theorem. The factor \(1/h\)
+averages \(f(t)\) over a shrinking interval about \(x\).
+\end{proof}
+
 \begin{eg}
-On \([-1,1]\), take \(f=-1\) on \([-1,0]\) and \(f=1\) on \((0,1]\).
-It is monotone and thus integrable. Its integral from \(-1\) to \(x\)
-is \(F(x)=|x|-1\), continuous but not differentiable at the jump.
+Let \(f:[-1,1]\to\mathbb R\) be given by
+\[
+ f(x)=\begin{cases}
+ -1,&-1\le x\le0,\\
+ 1,&0<x\le1.
+ \end{cases}
+\]
+It is monotone and hence integrable. For \(x\le0\),
+\[
+ F(x)=\int_{-1}^x(-1)\,dt=-x-1.
+\]
+For \(x>0\), split at \(0\). On \([0,x]\), the upper sum
+is \(x\) and the lower sum differs from it by twice the width
+of the first cell, which can be made arbitrarily small. Hence
+\[
+ F(x)=\int_{-1}^0(-1)\,dt+\int_0^x1\,dt=x-1.
+\]
+Therefore \(F(x)=|x|-1\), which is continuous everywhere but
+not differentiable at \(0\).
+\begin{center}
+\begin{tikzpicture}[x=1.45cm,y=.85cm,>=stealth]
+ \draw[->] (-1.35,0)--(1.5,0) node[right] {$x$};
+ \draw[->] (0,-1.4)--(0,1.65);
+ \draw[thick] (-1,-1)--(0,-1) (0,1)--(1,1);
+ \fill (0,-1) circle[radius=1.25pt];
+ \draw[fill=white] (0,1) circle[radius=1.25pt];
+ \node[left] at (0,1) {$1$};
+ \node[right] at (0,-1) {$-1$};
+ \node[below] at (-1,0) {$-1$};
+ \node[below] at (1,0) {$1$};
+ \node[above right] at (.7,1) {$f(x)$};
+ \begin{scope}[xshift=5.25cm]
+  \draw[->] (-1.35,0)--(1.5,0) node[right] {$x$};
+  \draw[->] (0,-1.45)--(0,1.15);
+  \draw[thick] (-1,0)--(0,-1)--(1,0);
+  \fill (0,-1) circle[radius=1.1pt];
+  \node[left] at (0,-1) {$-1$};
+  \node[above] at (-1,0) {$-1$};
+  \node[above] at (1,0) {$1$};
+  \node[above] at (.5,.37) {$F(x)$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+The discontinuity of \(f\) at \(0\) is compatible with continuity
+of its integral; the derivative conclusion of the FTC need not
+hold there.
 \end{eg}
 
-If \(g'=f\) is continuous, then \(F-g\) has derivative zero
-on the interior and is constant by the mean value theorem. Since
-\(F(a)=0\),
+\begin{cor}[Integration as inverse differentiation]
+If \(g\) is continuous on \([a,b]\), differentiable on \((a,b)\),
+and \(g'=f\) for continuous \(f:[a,b]\to\mathbb R\), then
 \[
- \int_a^x f(t)\,dt=g(x)-g(a).
+ \boxed{\int_a^x f(t)\,dt=g(x)-g(a),\qquad x\in[a,b].}
 \]
-Every continuous function therefore has an antiderivative, unique
-up to an additive constant. In particular
-\(y(x)=y_0+\int_a^x f(t)\,dt\) is the unique solution to
-\(y'=f,\ y(a)=y_0\).
+\end{cor}
+\begin{proof}
+By the FTC, \((F-g)'=f-f=0\) on \((a,b)\).
+The mean value theorem makes \(F-g\) constant. Since
+\(F(a)=0\), its value is \(-g(a)\), so \(F(x)=g(x)-g(a)\).
+\end{proof}
+
+Every continuous function has an antiderivative, unique up to
+an additive constant, denoted by \(\int f(x)\,dx\). For example,
+the initial-value problem
+\[
+ y'(x)=f(x),\qquad y(a)=y_0
+\]
+has the unique solution \(y(x)=y_0+\int_a^x f(t)\,dt\).
 
 \begin{thm}[Fundamental theorem for an integrable derivative]
-If \(G\) is continuous on \([a,b]\), differentiable on \((a,b)\),
-and its derivative \(f=G'\) extends to an integrable function on
-\([a,b]\), then
+Suppose \(G\) is continuous on \([a,b]\), differentiable on \((a,b)\),
+and \(G'\) extends to an integrable function \(f\) on \([a,b]\).
+Then
 \[
  \int_a^b f=G(b)-G(a).
 \]
 Continuity of \(f\) is not required.
 \end{thm}
 \begin{proof}
-For a dissection \(D\), the mean value theorem gives
+On any dissection \(D\), the mean value theorem supplies points
+\(\xi_j\in(x_{j-1},x_j)\) with
 \[
- G(x_j)-G(x_{j-1})=f(\xi_j)(x_j-x_{j-1}),
- \qquad x_{j-1}<\xi_j<x_j.
+ G(x_j)-G(x_{j-1})=f(\xi_j)\Delta x_j.
 \]
-Sum over \(j\). Since \(m_j\le f(\xi_j)\le M_j\),
+Summing gives \(G(b)-G(a)=\sum_j f(\xi_j)\Delta x_j\).
+Since \(m_j\le f(\xi_j)\le M_j\),
 \[
  s(f,D)\le G(b)-G(a)\le S(f,D).
 \]
-Taking dissections whose upper and lower sums approach the
-integral proves the result.
+Take the supremum over lower sums and infimum over upper sums.
+By integrability the resulting bounds agree.
 \end{proof}
-The same product-rule proof of integration by parts now works
-if the functions are continuous on \([a,b]\), differentiable
-on \((a,b)\), and their derivatives are Riemann integrable:
-the derivative of their product is then integrable by the
-elementary properties above.
-\begin{prop}[Integration by parts and substitution]
-If \(f,g\) have continuous derivatives on \([a,b]\), then
+
+\subsubsection{Integration by parts and substitution}
+
+\begin{cor}[Integration by parts]
+Suppose \(f\) and \(g\) have continuous derivatives on \([a,b]\).
+Then
 \[
- \int_a^b f'g=[fg]_a^b-\int_a^b fg'.
+ \boxed{\int_a^b f'g=[fg]_a^b-\int_a^b fg'.}
 \]
-If \(g:[\alpha,\beta]\to[a,b]\) has continuous derivative,
-\(g(\alpha)=a,\ g(\beta)=b\), and \(f\) is continuous on \([a,b]\), then
-\[
- \int_a^b f(x)\,dx=\int_\alpha^\beta f(g(t))g'(t)\,dt.
-\]
-\end{prop}
+\end{cor}
 \begin{proof}
-Apply the fundamental theorem to \((fg)'=f'g+fg'\) for
-the first identity. For the second use
-\(F(x)=\int_a^x f\): the chain rule gives
-\((F\circ g)'=(f\circ g)g'\), and the endpoint difference
-is \(F(b)-F(a)\). Monotonicity of \(g\) is not needed.
+Integrate the product rule \((fg)'=f'g+fg'\).
+By the FTC and linearity,
+\[
+ f(b)g(b)-f(a)g(a)
+ =\int_a^b(fg)'=\int_a^b f'g+\int_a^b fg'.
+\]
+Rearranging gives the formula.
 \end{proof}
+The same proof works if \(f,g\) are continuous, differentiable
+in the interior, and their derivatives extend to integrable
+functions, by the result for an integrable derivative.
+
+\begin{cor}[Integration by substitution]
+Let \(f:[a,b]\to\mathbb R\) be continuous, and
+\(g:[\alpha,\beta]\to[a,b]\) have continuous derivative with
+\(g(\alpha)=a\), \(g(\beta)=b\). Then
+\[
+ \boxed{\int_a^b f(x)\,dx=\int_\alpha^\beta f(g(t))g'(t)\,dt.}
+\]
+\end{cor}
+\begin{proof}
+Define \(F(x)=\int_a^x f(u)\,du\). By the FTC, \(F'=f\).
+Set \(H(t)=F(g(t))\); the chain rule gives
+\(H'(t)=F'(g(t))g'(t)=f(g(t))g'(t)\). Therefore
+\[
+\begin{aligned}
+ \int_\alpha^\beta f(g(t))g'(t)\,dt
+ &=H(\beta)-H(\alpha)\\
+ &=F(g(\beta))-F(g(\alpha))\\
+ &=F(b)-F(a)=\int_a^b f(x)\,dx.
+\end{aligned}
+\]
+The argument also allows an endpoint of \([a,b]\) to be reached
+at an interior value of \(t\), using the relative derivative of \(F\).
+\end{proof}
+No monotonicity of \(g\) is required here; the formula expresses
+the chain rule under integration.
 
 \subsection{Taylor's integral remainder}
 
-\begin{thm}
+\begin{thm}[Taylor's theorem with integral remainder]
 Let \(n\ge1\), \(h>0\), and \(f\in C^n([0,h])\). Then
 \[
- f(h)=\sum_{j=0}^{n-1}\frac{h^j f^{(j)}(0)}{j!}+R_n,\qquad
- R_n=\frac{h^n}{(n-1)!}\int_0^1(1-t)^{n-1}f^{(n)}(th)\,dt .
+ f(h)=\sum_{j=0}^{n-1}\frac{h^j f^{(j)}(0)}{j!}+R_n,
+ \qquad
+ \boxed{R_n=\frac{h^n}{(n-1)!}\int_0^1(1-t)^{n-1}f^{(n)}(th)\,dt.}
 \]
 \end{thm}
 \begin{proof}
-Substitute \(u=th\). For \(n\ge2\) integration by parts then gives
+For \(1\le k\le n\), set
 \[
- \begin{aligned}
- R_n
- &=\frac1{(n-1)!}\int_0^h(h-u)^{n-1}f^{(n)}(u)\,du\\
- &=-\frac{h^{n-1}f^{(n-1)}(0)}{(n-1)!}
-     +\frac1{(n-2)!}\int_0^h(h-u)^{n-2}f^{(n-1)}(u)\,du .
- \end{aligned}
+ J_k=\frac1{(k-1)!}\int_0^h(h-u)^{k-1}f^{(k)}(u)\,du.
 \]
-Repeat until the final integral is \(\int_0^h f'=f(h)-f(0)\).
-This also handles \(n=1\) directly.
+The integral proposed for \(R_n\) equals \(J_n\) by substitution
+\(u=th\). Integrating by parts for \(k\ge2\),
+\[
+\begin{aligned}
+ J_k
+ &=\left[\frac{(h-u)^{k-1}}{(k-1)!}f^{(k-1)}(u)\right]_0^h
+   +\frac1{(k-2)!}\int_0^h(h-u)^{k-2}f^{(k-1)}(u)\,du\\
+ &=-\frac{h^{k-1}}{(k-1)!}f^{(k-1)}(0)+J_{k-1}.
+\end{aligned}
+\]
+Iterating from \(k=n\) down to \(2\) yields
+\[
+ J_n=-\sum_{j=1}^{n-1}\frac{h^j}{j!}f^{(j)}(0)+J_1.
+\]
+By the FTC,
+\[
+ J_1=\int_0^h f'(u)\,du=f(h)-f(0).
+\]
+Thus \(J_n=f(h)-\sum_{j=0}^{n-1}h^j f^{(j)}(0)/j!\),
+the required remainder. This covers \(n=1\) directly as well.
 \end{proof}
-Replace \(f(u)\) by \(f(a+u)\) to centre the formula at \(a\).
-If \(|f^{(n)}|\le M_n\) on this segment, the integral expression gives
+
+For a Taylor expansion about \(a\), apply the theorem to
+\(u\mapsto f(a+u)\). If \(|f^{(n)}|\le M_n\) on the segment,
 \[
- |R_n|\le \frac{M_n h^n}{(n-1)!}\int_0^1(1-t)^{n-1}\,dt
-        = \frac{M_n h^n}{n!}.
+ |R_n|\le\frac{M_n h^n}{(n-1)!}\int_0^1(1-t)^{n-1}\,dt
+        =\frac{M_n h^n}{n!}.
 \]
-For fixed \(n\) the remainder tends to zero as \(h\to0\), with
-\(M_n\) bounded locally by continuity. For fixed \(h\), convergence
-as \(n\to\infty\) needs control uniform in \(n\); for example,
-if \(\sup_n M_n<\infty\) on a fixed interval then the remainder
-tends to zero there by the factorial bound.
-\begin{prop}[Weighted mean value theorem for integrals]
-If \(f,g\) are continuous on \([a,b]\) and \(g(c)\ne0\) for all
-\(c\in(a,b)\), then for some \(c\in(a,b)\)
-\(\int_a^b fg=f(c)\int_a^b g\).
-\end{prop}
+For fixed \(h\), the Taylor series converges to \(f(h)\) if
+\(M_n h^n/n!\to0\) as \(n\to\infty\); for example, a
+uniform bound on \(M_n\) is sufficient.
+
+\begin{thm}[Weighted mean value theorem for integrals]
+Let \(a<b\) and \(f,g:[a,b]\to\mathbb R\) be continuous.
+If \(g(x)\ne0\) for all \(x\in(a,b)\), then there exists
+\(c\in(a,b)\) with
+\[
+ \boxed{\int_a^b fg=f(c)\int_a^b g.}
+\]
+\end{thm}
 \begin{proof}
-Apply Cauchy's mean value theorem to
-\(F(x)=\int_a^x fg\) and \(G(x)=\int_a^x g\).
-It gives \((\int_a^b fg)g(c)=f(c)g(c)\int_a^b g\); cancel \(g(c)\).
-For \(g=1\), this gives \(\int_a^b f=f(c)(b-a)\).
-\end{proof}
-For the Cauchy form, apply this result to the entire integrand of
-\(R_n\) with weight \(1\); for the Lagrange form take weight
-\((1-t)^{n-1}\), whose integral on \([0,1]\) is \(1/n\).
-Thus, with \(\theta\in(0,1)\) in each formula (not necessarily the
-same value),
+Define
 \[
- R_n=\frac{h^n}{(n-1)!}(1-\theta)^{n-1}f^{(n)}(\theta h),
- \qquad
- R_n=\frac{h^n}{n!}f^{(n)}(\theta h),
+ F(x)=\int_a^x f(t)g(t)\,dt,\qquad
+ G(x)=\int_a^x g(t)\,dt.
 \]
-respectively. This route assumes continuity of \(f^{(n)}\), unlike
-the earlier proof by repeated use of the mean value theorem.
+The FTC gives \(F'=fg\) and \(G'=g\). Apply Cauchy's mean
+value theorem to \(F,G\) on \([a,b]\). It gives some \(c\)
+such that
+\[
+ (F(b)-F(a))G'(c)=F'(c)(G(b)-G(a)).
+\]
+Substituting,
+\[
+ \left(\int_a^b fg\right)g(c)
+ =f(c)g(c)\left(\int_a^b g\right).
+\]
+As \(g(c)\ne0\), cancel this factor to obtain the result.
+\end{proof}
+In particular, taking \(g=1\) gives
+\[
+ \int_a^b f(x)\,dx=f(c)(b-a)
+\]
+for some \(c\in(a,b)\).
+
+\paragraph{Recovering the earlier remainder formulas.}
+Starting from the integral remainder,
+\[
+ R_n=\frac{h^n}{(n-1)!}\int_0^1(1-t)^{n-1}f^{(n)}(th)\,dt,
+\]
+there are two natural applications of the weighted mean value
+theorem.
+
+(i) Take weight \(g(t)=1\) and apply the theorem to the entire
+integrand. For some \(\theta\in(0,1)\),
+\[
+ R_n=\frac{h^n(1-\theta)^{n-1}}{(n-1)!}f^{(n)}(\theta h),
+\]
+the Cauchy remainder.
+
+(ii) Take weight \(g(t)=(1-t)^{n-1}>0\) on \((0,1)\) and
+function \(t\mapsto f^{(n)}(th)\). Then
+\[
+\begin{aligned}
+ R_n
+ &=\frac{h^n}{(n-1)!}f^{(n)}(\theta h)
+        \int_0^1(1-t)^{n-1}\,dt\\
+ &=\frac{h^n}{(n-1)!}f^{(n)}(\theta h)\cdot\frac1n
+ =\frac{h^n}{n!}f^{(n)}(\theta h),
+\end{aligned}
+\]
+the Lagrange remainder. The points \(\theta\) in the two
+formulas may differ. These proofs assume continuity of
+\(f^{(n)}\), unlike the proofs in the Differentiability chapter,
+which assumed only its existence in the interior.
 
 \subsection{Improper integrals}
 
-If \(f:[a,\infty)\to\mathbb R\) is Riemann integrable on each
-\([a,R]\), define
+\begin{defi}[Infinite intervals]
+Suppose \(f:[a,\infty)\to\mathbb R\) is integrable on every
+finite interval \([a,R]\). The improper integral
 \[
- \int_a^\infty f=\lim_{R\to\infty}\int_a^R f
+ \boxed{\int_a^\infty f(x)\,dx=\lim_{R\to\infty}\int_a^R f(x)\,dx}
 \]
-when the limit is finite; otherwise the improper integral diverges.
-The left-infinite integral is defined similarly. The integral over
-the full line is the sum of two separately convergent one-sided
-integrals, and additivity makes the sum independent of the split
-point. This is stronger than existence of the symmetric limit:
-\(\int_{-R}^R x\,dx=0\) for all \(R\), but the one-sided integrals
-diverge.
+converges if this limit exists and is finite; otherwise it diverges.
+Define \(\int_{-\infty}^b f\) analogously.
+\end{defi}
 
-\begin{eg}
-For \(k\ne1\), \(\int_1^R x^{-k}\,dx=(R^{1-k}-1)/(1-k)\),
-which has a finite limit exactly when \(k>1\). At \(k=1\) it is
-\(\log R\), which diverges.
+For \(f\) integrable on every bounded interval of the real line,
+define
+\[
+ \int_{-\infty}^\infty f
+ =\int_{-\infty}^c f+\int_c^\infty f
+\]
+provided both one-sided improper integrals converge separately.
+This definition is independent of \(c\), since for \(c<d\)
+\[
+ \int_{-\infty}^d f=\int_{-\infty}^c f+\int_c^d f,\qquad
+ \int_d^\infty f=\int_c^\infty f-\int_c^d f.
+\]
+
+\begin{eg}[Why separate limits are required]
+For \(f(x)=x\),
+\[
+ \int_{-R}^R x\,dx=0\quad\text{for every }R>0,
+\]
+but
+\[
+ \int_0^R x\,dx=R^2/2\to+\infty,\qquad
+ \int_{-R}^0 x\,dx=-R^2/2\to-\infty.
+\]
+Thus the integral over the real line diverges. Existence of
+a symmetric limit (a Cauchy principal value) is not sufficient.
 \end{eg}
 
-A finite endpoint can also be improper: if \(f\) is integrable on
-\([a+\delta,b]\) for every \(0<\delta<b-a\), define
-\(\int_a^b f=\lim_{\delta\downarrow0}\int_{a+\delta}^b f\) when
-finite. Use the analogous limit at the right endpoint; for an
-interior singularity require both one-sided limits separately.
-For example,
+\begin{eg}[\(p\)-integral at infinity]
+For \(p\ne1\),
 \[
- \int_\delta^1 x^{-1/2}\,dx=2-2\sqrt\delta\longrightarrow2,
- \qquad
- \int_\delta^1 x^{-1}\,dx=-\log\delta\longrightarrow\infty.
+ \int_1^R x^{-p}\,dx
+ =\left[\frac{x^{1-p}}{1-p}\right]_1^R
+ =\frac{R^{1-p}-1}{1-p}.
 \]
+As \(R\to\infty\), this tends to \(1/(p-1)\) if \(p>1\)
+and diverges for \(p<1\). For \(p=1\),
+\(\int_1^R dx/x=\log R\to\infty\). Hence
+\[
+ \boxed{\int_1^\infty\frac{dx}{x^p}\text{ converges iff }p>1.}
+\]
+\end{eg}
 
-\begin{prop}[Comparison for nonnegative improper integrals]
-Suppose \(0\le f\le Kg\) on \([a,\infty)\), where \(g\ge0\),
-\(K\ge0\), and both functions are integrable on every finite
-truncation. If \(\int_a^\infty g\) converges, so does \(\int_a^\infty f\),
-and \(\int_a^\infty f\le K\int_a^\infty g\).
+\begin{defi}[Finite singular endpoints]
+If \(f:(a,b]\to\mathbb R\) is integrable on \([a+\delta,b]\)
+for each \(\delta\in(0,b-a)\), then
+\[
+ \int_a^b f=\lim_{\delta\downarrow0}\int_{a+\delta}^b f
+\]
+provided the limit exists and is finite. A singular right
+endpoint is treated analogously. If a singularity lies at
+an interior point \(c\), split the integral at \(c\) and require
+the two improper integrals to converge separately.
+\end{defi}
+
+\begin{eg}
+(i) Although \(1/\sqrt{x}\) is unbounded on \((0,1]\),
+\[
+ \int_\delta^1\frac{dx}{\sqrt{x}}
+ =[2\sqrt{x}]_\delta^1=2-2\sqrt\delta\longrightarrow2.
+\]
+Thus its improper integral over \([0,1]\) converges.
+
+(ii) For \(1/x\),
+\[
+ \int_\delta^1\frac{dx}{x}
+ =-\log\delta\longrightarrow\infty,
+\]
+so the corresponding integral diverges.
+
+(iii) More generally, if \(p\ne1\),
+\[
+ \int_\delta^1 x^{-p}\,dx
+ =\frac{1-\delta^{1-p}}{1-p}.
+\]
+This has a finite limit as \(\delta\downarrow0\) exactly when \(p<1\).
+Hence
+\[
+ \boxed{\int_0^1\frac{dx}{x^p}\text{ converges iff }p<1,
+       \qquad \int_0^1\frac{dx}{x^p}=\frac1{1-p}\ (p<1).}
+\]
+The threshold is reversed compared with convergence at infinity.
+
+(iv) For the interior singularity \(f(x)=1/x\) on \([-1,1]\),
+\[
+ \int_{-1}^{-\delta}\frac{dx}{x}+\int_{\delta}^1\frac{dx}{x}=0
+\]
+for every \(\delta>0\). But the two one-sided integrals diverge,
+so the improper integral does not converge.
+\end{eg}
+
+\begin{center}
+\begin{tikzpicture}[x=1.8cm,y=.8cm,>=stealth]
+ \fill[black!15] (.12,0)--(.12,{1/sqrt(.12)})
+    --plot[domain=.12:1,samples=60] (\x,{1/sqrt(\x)})--(1,0)--cycle;
+ \draw[->] (-.12,0)--(1.55,0) node[right] {$x$};
+ \draw[->] (0,0)--(0,4.1);
+ \draw[thick,domain=.065:1.2,samples=70] plot (\x,{1/sqrt(\x)});
+ \draw[densely dashed] (.12,0)--(.12,{1/sqrt(.12)});
+ \node[below] at (.12,0) {$\delta$};
+ \node[below] at (1,0) {$1$};
+ \node[right] at (.46,2.65) {$x^{-1/2}$};
+ \begin{scope}[xshift=4.25cm]
+ \fill[black!15] (.25,0)--(.25,4)
+    --plot[domain=.25:1,samples=60] (\x,{1/\x})--(1,0)--cycle;
+ \draw[->] (-.12,0)--(1.55,0) node[right] {$x$};
+ \draw[->] (0,0)--(0,4.25);
+ \draw[thick,domain=.25:1.2,samples=70] plot (\x,{1/\x});
+ \draw[densely dashed] (.25,0)--(.25,4);
+ \node[below] at (.25,0) {$\delta$};
+ \node[below] at (1,0) {$1$};
+ \node[right] at (.46,2.65) {$x^{-1}$};
+ \end{scope}
+\end{tikzpicture}
+\par\smallskip{\small Moving the cutoff \(\delta\) towards zero
+gives finite area in the first case, but infinite area in the second.}
+\end{center}
+
+\begin{thm}[Comparison test for improper integrals]
+Suppose \(0\le f(x)\le Kg(x)\) for \(x\ge a\), where \(K>0\),
+and \(f,g\) are integrable on every finite truncation. If
+\(\int_a^\infty g\) converges, then \(\int_a^\infty f\) converges and
+\[
+ \int_a^\infty f\le K\int_a^\infty g.
+\]
+\end{thm}
+\begin{proof}
+Set \(F(R)=\int_a^R f\). Since \(f\ge0\), \(F\) is increasing in \(R\);
+by monotonicity of the integral,
+\[
+ 0\le F(R)\le K\int_a^R g\le K\int_a^\infty g.
+\]
+Thus \(L=\sup_{R\ge a}F(R)\) exists and is finite.
+Given \(\varepsilon>0\), choose \(R_0\) with \(F(R_0)>L-\varepsilon\).
+For \(R\ge R_0\),
+\[
+ L-\varepsilon<F(R_0)\le F(R)\le L.
+\]
+Hence \(F(R)\to L\), proving convergence and the bound.
+\end{proof}
+The contrapositive gives a divergence test: a nonnegative
+lower bound with divergent integral forces divergence.
+The same argument works near a finite singular endpoint,
+with the direction of monotonicity chosen to match the cutoff.
+
+\begin{eg}[Gaussian integral]
+For \(x\ge1\), \(x^2\ge x\), so
+\(0\le e^{-x^2/2}\le e^{-x/2}\). The majorant is integrable:
+\[
+ \int_1^R e^{-x/2}\,dx
+ =2(e^{-1/2}-e^{-R/2})\longrightarrow2e^{-1/2}.
+\]
+By comparison the Gaussian tail converges. The function is
+continuous on \([0,1]\), so \(\int_0^\infty e^{-x^2/2}\,dx\)
+converges. No exact evaluation is needed.
+\end{eg}
+
+\begin{eg}[Convergence without decay]
+For series, convergence implies \(a_n\to0\). The analogous
+claim for improper integrals is false, even for nonnegative
+continuous functions.
+
+Construct a triangular spike of height \(1\) at each integer
+\(n\ge1\), with half-width \(w_n=2/(n+1)^2\).
+Set \(f=0\) outside these disjoint triangles.
+Each spike has area \(\frac12(2w_n)\cdot1=w_n\), so
+\[
+ \int_0^R f(x)\,dx\le\sum_{n=1}^\infty\frac{2}{(n+1)^2}<\infty.
+\]
+The truncated integral is increasing and bounded, so converges.
+Yet \(f(n)=1\) for every \(n\); in particular \(f(x)\not\to0\)
+as \(x\to\infty\).
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=1.15cm,>=stealth]
+ \draw[->] (-.2,0)--(5.8,0) node[right] {$x$};
+ \draw[->] (0,0)--(0,1.35);
+ \draw[densely dashed] (0,1) node[left] {$1$}--(5.45,1);
+ \foreach \n in {1,2,3,4,5}{
+  \pgfmathsetmacro{\w}{2/((\n+1)*(\n+1))}
+  \fill[black!15] ({\n-\w},0)--(\n,1)--({\n+\w},0)--cycle;
+  \draw[thick] ({\n-\w},0)--(\n,1)--({\n+\w},0);
+  \node[below] at (\n,0) {$\n$};
+ }
+\end{tikzpicture}
+\end{center}
+\end{eg}
+
+\begin{prop}[Limit comparison]
+Let \(f,g\ge0\) be integrable on finite truncations with \(g>0\)
+eventually. If \(f(x)/g(x)\to L\) as \(x\to\infty\), where
+\(0<L<\infty\), their improper integrals converge or diverge together.
 \end{prop}
 \begin{proof}
-The truncated integrals of \(f\) are increasing in \(R\) and bounded
-above by \(K\int_a^\infty g\). Let their supremum be \(L\);
-once \(R_0\) has integral greater than \(L-\varepsilon\), the same is
-true for all \(R\ge R_0\). Thus they converge to \(L\).
+Eventually \((L/2)g\le f\le2Lg\). Apply the comparison test
+to each inequality on that tail.
 \end{proof}
-\begin{eg}
-For \(x\ge1\), \(e^{-x^2/2}\le e^{-x/2}\), and
-\(\int_1^R e^{-x/2}\,dx=2(e^{-1/2}-e^{-R/2})\) has a finite limit.
-The remaining interval \([0,1]\) is proper, so
-\(\int_0^\infty e^{-x^2/2}\,dx\) converges.
-\end{eg}
-\begin{eg}
-Convergence does not require \(f(x)\to0\) as \(x\to\infty\).
-Put a triangular spike of height \(1\) centred at each positive
-integer \(n\), with half-width \(2/(n+1)^2\), and set \(f=0\)
-elsewhere. The bases do not overlap, and only finitely many occur
-on any compact interval. The total area is
-\(\sum_{n\ge1}2/(n+1)^2<\infty\), yet \(f(n)=1\) for all \(n\).
-\end{eg}
-% Naylor p.65: the antiderivative of exp(-x/2) is -2 exp(-x/2).
-
-The comparison principle also proves divergence when a
-nonnegative lower bound has divergent integral. Under the same
-local integrability assumptions, if \(g>0\) eventually and
-\(\lim_{x\to\infty}f(x)/g(x)=L\in(0,\infty)\), the two integrals
-converge or diverge together: beyond some point
-\((L/2)g\le f\le 2Lg\). If the ratio tends to zero, convergence
-of \(g\) implies convergence of \(f\); if it tends to \(+\infty\),
+Likewise, if the ratio tends to zero, convergence of \(g\)
+implies convergence of \(f\); if the ratio tends to \(+\infty\),
 divergence of \(g\) implies divergence of \(f\).
-For example,
+
+\begin{eg}
+For \(x\ge1\),
 \[
- \frac{x/(x^4+1)}{x^{-3}}=\frac{x^4}{x^4+1}\longrightarrow1;
- \qquad
- \int_1^\infty \frac{x}{x^4+1}\,dx<\infty .
+ \frac{x/(x^4+1)}{x^{-3}}=\frac{x^4}{x^4+1}\to1.
 \]
-Also \(e^{-x^2}/e^{-x}\to0\); comparison on the positive tail
-and evenness prove convergence of \(\int_{-\infty}^{\infty}e^{-x^2}\,dx\).
+Since \(\int_1^\infty x^{-3}\,dx\) converges, so does
+\(\int_1^\infty x/(x^4+1)\,dx\).
+\end{eg}
 
-Near zero, \(\int_0^1 x^{-p}\,dx\) converges exactly for \(p<1\),
-when its value is \(1/(1-p)\): use
-\((1-\delta^{1-p})/(1-p)\) for \(p\ne1\) and
-\(-\log\delta\) for \(p=1\). Near an interior singularity,
-a symmetric cancellation does not establish convergence:
-\(\int_{-1}^{-\delta}dx/x+\int_\delta^1dx/x=0\), but
-each one-sided improper integral diverges.
-
-An isolated endpoint can be moved to infinity. Let
-\(\varphi:[c,\infty)\to(a,b]\) be a strictly decreasing \(C^1\)
-bijection with \(\varphi(c)=b\) and \(\varphi(t)\to a\).
-Then on finite truncations substitution gives
+\begin{prop}[Moving a finite endpoint to infinity]
+Let \(\varphi:[c,\infty)\to(a,b]\) be a strictly decreasing
+\(C^1\) bijection, with \(\varphi(c)=b\) and \(\varphi(R)\to a\).
+Suppose \(f\) is continuous on \((a,b]\). Then
+\[
+ \int_a^b f(x)\,dx
+ =\int_c^\infty f(\varphi(t))(-\varphi'(t))\,dt
+\]
+in the sense that the two improper integrals converge together
+and have equal values when convergent.
+\end{prop}
+\begin{proof}
+On the finite truncation, substitution gives
 \[
  \int_{\varphi(R)}^b f(x)\,dx
- =\int_c^R f(\varphi(t))(-\varphi'(t))\,dt .
+ =-\int_c^R f(\varphi(t))\varphi'(t)\,dt.
 \]
-For continuous \(f\) on the truncated interval this is the
-substitution formula above. The same equality holds for
-Riemann integrable \(f\) there: pull back a partition of the
-\(x\)-interval and bound \(f\circ\varphi\) between its cell infimum
-and supremum, weighting by \(-\varphi'\ge0\).
-Each weight integral equals the length of the corresponding
-\(x\)-cell. To see integrability of the product, refine on
-the \(t\)-side to make the continuous weight's oscillation small;
-on a cell of length \(\Delta t\), the product oscillation times
-\(\Delta t\) is bounded by the oscillation of \(f\circ\varphi\)
-times the weight integral, plus \(2\sup|f|\,\Delta t\) times
-the weight oscillation. Both Darboux errors can thus be made
-arbitrarily small. Passing to \(R\to\infty\) proves equivalence of
-the two improper integrals and equality when they converge.
+As \(R\to\infty\), \(\varphi(R)\downarrow a\); because
+\(\varphi\) is a bijection onto \((a,b]\), this runs through
+all possible lower cutoffs as \(R\) varies. Thus the limits
+are equivalent.
+\end{proof}
 
-For example \(u=\log(1/x)\) gives
+The same conclusion holds for \(f\) merely Riemann integrable
+on each finite truncation. For completeness, pull a dissection
+of \([\varphi(R),b]\) back under the monotone inverse.
+Writing \(w(t)=-\varphi'(t)\ge0\), the integral of \(w\) on
+each pulled-back cell equals the length of the original cell.
+Write \(\omega_h(J)=\sup_J h-\inf_J h\). For a cell \(J\) on the
+\(t\)-side and \(|f|\le K\) on the truncation, the product
+oscillation satisfies
 \[
- \int_0^{1/2}\frac{dx}{x|\log x|^p}
-   =\int_{\log 2}^\infty\frac{du}{u^p},
+ \omega_{(f\circ\varphi)w}(J)
+ \le(\sup_J w)\,\omega_{f\circ\varphi}(J)+K\omega_w(J).
 \]
-so the threshold is \(p>1\). The absolute value makes the original
-expression real for arbitrary real exponents.
+Since \((\sup_J w)|J|\le\int_Jw+\omega_w(J)|J|\), summing
+the product gaps over a common refinement bounds them by
+the Darboux gap for \(f\) plus \(3K\sum_J\omega_w(J)|J|\).
+Both can be made arbitrarily small, by integrability of \(f\)
+and continuity of \(w\). The original lower and upper cell
+rectangles, weighted by \(w\), then enclose the integral of
+\((f\circ\varphi)w\); their weighted integrals are the lower and
+upper sums of \(f\). This proves the finite substitution identity
+in the Riemann-integrable case as well.
+
+\begin{eg}
+Substitute \(u=\log(1/x)\) to investigate
+\(\int_0^{1/2}dx/(x|\log x|^p)\). Since \(du=-dx/x\),
+\[
+ \int_\delta^{1/2}\frac{dx}{x|\log x|^p}
+ =\int_{\log2}^{\log(1/\delta)}\frac{du}{u^p}.
+\]
+Taking \(\delta\downarrow0\) moves the singular endpoint to
+infinity. By the \(p\)-integral test, convergence holds exactly
+when \(p>1\).
+\end{eg}
 
 \subsection{The integral test}\label{ana:ia-integral-test}
 
 \begin{thm}[Integral test]
 Let \(f:[1,\infty)\to\mathbb R\) be positive and decreasing.
-Then \(\sum_{n\ge1} f(n)\) and \(\int_1^\infty f\) converge or
-diverge together. Moreover,
+Then \(\sum_{n\ge1} f(n)\) and \(\int_1^\infty f(x)\,dx\)
+converge or diverge together. Moreover,
 \[
- \sum_{r=1}^n f(r)-\int_1^n f(x)\,dx\longrightarrow \ell
- \quad\text{for some }0\le\ell\le f(1).
+ \sum_{r=1}^n f(r)-\int_1^n f(x)\,dx\longrightarrow \ell,
+ \qquad 0\le\ell\le f(1).
 \]
 \end{thm}
 \begin{proof}
-Monotonicity ensures integrability on compact intervals. On
-\([r-1,r]\), bound \(f\) between \(f(r)\) and \(f(r-1)\). Summing gives
+Since \(f\) is decreasing,
 \[
- \sum_{r=2}^n f(r)\le\int_1^n f(x)\,dx\le\sum_{r=1}^{n-1}f(r).
+ f(r)\le f(x)\le f(r-1) \qquad (r-1\le x\le r).
+\]
+By monotonicity of the integral,
+\[
+ f(r)\le\int_{r-1}^r f(x)\,dx\le f(r-1).
+\]
+Summing over \(r=2,\ldots,n\),
+\[
+ \sum_{r=2}^n f(r)\le\int_1^n f(x)\,dx
+ \le\sum_{r=1}^{n-1} f(r).
 \]
 
-% Original adaptation of the rectangle comparison in Zhang, p. 14.
 \begin{center}
 \begin{tikzpicture}[x=1.05cm,y=.73cm]
   \foreach \k in {1,2,3,4} {
@@ -509,120 +1104,216 @@ Monotonicity ensures integrability on compact intervals. On
 use left endpoints.}
 \end{center}
 
-This gives the first claim by boundedness of the increasing
-truncations. For the second, call the difference \(\phi(n)\).
-The same bounds give \(0\le\phi(n)\le f(1)\), and
-\(\phi(n)-\phi(n-1)=f(n)-\int_{n-1}^n f\le0\), so it converges.
-\end{proof}
-For \(k>0\), applying the test to \(x^{-k}\) shows
-\(\sum n^{-k}\) converges exactly when \(k>1\); for \(k\le0\)
-the terms do not tend to zero.
-For \(x\ge2\) take \(f(x)=1/(x\log x)\). Since
+Thus the partial sums are bounded if and only if the integrals
+\(\int_1^n f(x)\,dx\) are bounded. As both are increasing and
+\(f\ge0\), the first claim follows.
+
+For the second claim, put
 \[
- \int_2^R \frac{dx}{x\log x}=\log\log R-\log\log2\longrightarrow\infty,
+ \phi(n)=\sum_{r=1}^n f(r)-\int_1^n f(x)\,dx.
 \]
-the series \(\sum_{n\ge2} 1/(n\log n)\) diverges.
-For \(f(x)=1/x\), the second conclusion gives Euler's constant
+The inequalities above give \(0\le\phi(n)\le f(1)\). Also,
 \[
- \gamma=\lim_{n\to\infty}\left(\sum_{r=1}^n\frac1r-\log n\right),
+ \phi(n)-\phi(n-1)
+ =f(n)-\int_{n-1}^n f(x)\,dx\le0.
+\]
+Hence \((\phi(n))\) is decreasing and bounded below, so converges.
+\end{proof}
+
+\begin{eg}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item For \(k>0\), apply the integral test to \(f(x)=x^{-k}\):
+\[
+ \sum_{n=1}^\infty\frac1{n^k}\text{ converges}
+ \iff \int_1^\infty x^{-k}\,dx\text{ converges}
+ \iff k>1.
+\]
+For \(k\le0\), the terms do not tend to zero.
+
+\item For \(x\ge2\), \(1/(x\log x)\) is positive and decreasing.
+Since
+\[
+ \int_2^R\frac{dx}{x\log x}
+ =\log\log R-\log\log 2\longrightarrow\infty,
+\]
+the series \(\sum_{n\ge2}1/(n\log n)\) diverges.
+
+More generally, substituting \(u=\log x\),
+\[
+ \int_2^\infty\frac{dx}{x(\log x)^p}
+ =\int_{\log 2}^\infty\frac{du}{u^p}.
+\]
+Thus \(\sum_{n\ge2}1/[n(\log n)^p]\) converges exactly when
+\(p>1\), since the integrand is eventually decreasing.
+
+\item Taking \(f(x)=1/x\), the second part of the theorem gives
+\[
+ \gamma=\lim_{n\to\infty}
+ \left(\sum_{r=1}^n\frac1r-\log n\right),
  \qquad 0\le\gamma\le1.
 \]
-It is approximately \(0.577\); whether it is irrational is unknown.
-
-For the companion logarithmic example,
-\[
- \int_2^\infty\frac{dx}{x(\log x)^2}=\frac1{\log 2},
- \qquad \sum_{n\ge2}\frac1{n(\log n)^2}<\infty .
-\]
-More generally substitute \(u=\log x\) in
-\(\int_2^\infty dx/[x(\log x)^p]\); convergence requires \(p>1\).
-The series has the same threshold by the integral test since the
-integrand is eventually decreasing for every fixed \(p\).
+This is Euler's constant, approximately \(0.577\).
+Whether it is irrational remains unknown.
+\end{enumerate}
+\end{eg}
 
 \subsection{Piecewise continuity}
-A function on \([a,b]\) is piecewise continuous if some dissection
-makes it continuous on each \((x_{j-1},x_j)\), with finite one-sided
-limits as \(x\downarrow x_{j-1}\) and \(x\uparrow x_j\).
-Fill in the two endpoints of each piece with the corresponding
-limits to obtain a continuous extension on that closed piece.
-Changing finitely many point values preserves integrability and
-the integral: the difference is supported on finitely many points,
-which can be confined to partition intervals of arbitrarily small
-total length. Apply interval additivity to the pieces.
+
+\begin{defi}
+A function \(f:[a,b]\to\mathbb R\) is \emph{piecewise continuous}
+if there is a dissection \(a=x_0<\cdots<x_n=b\) such that, for
+each \(j\), \(f\) is continuous on \((x_{j-1},x_j)\) and has finite
+one-sided limits at \(x_{j-1}\) and \(x_j\) from within that interval.
+\end{defi}
+
+\begin{lemma}
+Changing the values of a Riemann-integrable function at finitely
+many points preserves both integrability and the integral.
+\end{lemma}
+\begin{proof}
+It suffices, by linearity, to show that a function \(h\) vanishing
+outside a finite set \(E\) is integrable with integral zero.
+Let \(|h|\le M\). Given \(\varepsilon>0\), choose a dissection
+\(D\) such that the intervals meeting \(E\) have total length less
+than \(\varepsilon\). On all other intervals \(h=0\). Hence
+\[
+ -M\varepsilon\le s(h,D)\le 0\le S(h,D)\le M\varepsilon.
+\]
+Letting \(\varepsilon\to0\) gives the result.
+\end{proof}
+
+\begin{thm}
+Every piecewise continuous function on \([a,b]\) is Riemann
+integrable.
+\end{thm}
+\begin{proof}
+On each \((x_{j-1},x_j)\), extend \(f\) continuously to
+\([x_{j-1},x_j]\) using the one-sided limits.
+The extension is integrable by continuity. By the lemma,
+restoring the original endpoint values preserves integrability.
+Now apply interval additivity to the finitely many pieces.
+\end{proof}
 
 \subsection{Lebesgue's criterion (non-examinable)}\label{ana:ia-lebesgue-criterion}
 
 \begin{defi}
-A subset \(E\subseteq\mathbb R\) has \emph{measure zero} if,
-for every \(\varepsilon>0\), it can be covered by countably many
-intervals of total length less than \(\varepsilon\).
+A set \(E\subseteq\mathbb R\) has \emph{measure zero} if for every
+\(\varepsilon>0\) there is a countable collection of open intervals
+\(I_j\) such that
+\[
+ E\subseteq\bigcup_{j=1}^\infty I_j,
+ \qquad \sum_{j=1}^\infty |I_j|<\varepsilon.
+\]
 \end{defi}
-Every countable set has measure zero by putting its \(j\)-th point
-in an interval of length less than \(\varepsilon 2^{-j}\).
-The property passes to subsets. It is closed under countable
-unions, by assigning the \(j\)-th set a cover of total length
-less than \(\varepsilon 2^{-j}\).
+The following properties follow directly from the definition.
+\begin{enumerate}[label=(\roman*)]
+\item A countable set has measure zero: cover its \(j\)-th point
+by an interval of length less than \(\varepsilon 2^{-j}\).
+\item Every subset of a set of measure zero has measure zero.
+\item A countable union of sets of measure zero has measure zero:
+cover the \(j\)-th set by intervals of total length less than
+\(\varepsilon 2^{-j}\).
+\end{enumerate}
 
-Write \(\omega_f(J)=\sup_J f-\inf_J f\) for the oscillation on an
-interval \(J\) in the domain, and
+Let \(f:[a,b]\to\mathbb R\) be bounded. Its oscillation on an
+interval \(J\subseteq[a,b]\) is
+\[
+ \omega_f(J)=\sup_J f-\inf_J f.
+\]
+Define its oscillation at \(x\) by
 \[
  \omega_f(x)=\lim_{\delta\downarrow0}
  \omega_f\bigl((x-\delta,x+\delta)\cap[a,b]\bigr).
 \]
-The limit exists by monotonicity as the neighbourhood shrinks.
-Continuity at \(x\) is equivalent to \(\omega_f(x)=0\):
-continuity makes both extremal values tend to \(f(x)\), and
-conversely the oscillation bounds \(|f(y)-f(x)|\) for nearby \(y\).
-For \(\alpha>0\), put \(N_\alpha=\{x:\omega_f(x)\ge\alpha\}\).
-It is relatively closed: if a relative neighbourhood of \(x\)
-has oscillation less than \(\alpha\), the same bound applies to
-small neighbourhoods of its other points. The discontinuity set is
-\(\bigcup_{k\ge1}N_{1/k}\).
+This limit exists because the oscillation decreases as the
+neighbourhood shrinks. Moreover,
+\[
+ f\text{ is continuous at }x\iff\omega_f(x)=0.
+\]
+Indeed, continuity makes the oscillation arbitrarily small;
+conversely, \(|f(y)-f(x)|\) is bounded by the oscillation of
+any neighbourhood containing \(x\) and \(y\).
+
+For \(\alpha>0\), put
+\[
+ N_\alpha=\{x\in[a,b]:\omega_f(x)\ge\alpha\}.
+\]
+Then \(N_\alpha\) is closed in \([a,b]\). For if
+\(\omega_f(x)<\alpha\), some relative neighbourhood of \(x\) has
+oscillation less than \(\alpha\), and the same is true of
+sufficiently small neighbourhoods of each point in it.
+The set of discontinuities of \(f\) is therefore
+\[
+ \bigcup_{k=1}^\infty N_{1/k}.
+\]
 
 \begin{thm}[Lebesgue criterion]
 A bounded function on \([a,b]\) is Riemann integrable if and only
-if its discontinuity set has measure zero.
+if its set of discontinuities has measure zero.
 \end{thm}
-\begin{proof}[Proof sketch]
-If \(f\) is integrable, fix \(\alpha,\varepsilon>0\) and choose \(D\)
-with gap less than \(\alpha\varepsilon/2\). A partition interval
-whose interior meets \(N_\alpha\) has oscillation at least \(\alpha\).
-Hence the sum of their lengths is at most
-\((S(f,D)-s(f,D))/\alpha<\varepsilon/2\).
-They cover \(N_\alpha\) except possibly the partition points;
-cover these by intervals of total length less than \(\varepsilon/2\).
-Thus each \(N_{1/k}\), and consequently the discontinuity set,
-has measure zero.
+\begin{proof}
+\(\Rightarrow\) Suppose \(f\) is integrable. Fix
+\(\alpha,\varepsilon>0\) and choose \(D\) such that
+\[
+ S(f,D)-s(f,D)<\frac{\alpha\varepsilon}{2}.
+\]
+If the interior of a partition interval \(J\) meets \(N_\alpha\),
+then \(\omega_f(J)\ge\alpha\). Hence the sum of the lengths
+of all such intervals satisfies
+\[
+ \sum_J |J|
+ \le\frac1\alpha\sum_J\omega_f(J)|J|
+ <\frac{\varepsilon}{2}.
+\]
+Their interiors cover \(N_\alpha\) except possibly at the
+partition points, which can be covered by open intervals of
+total length less than \(\varepsilon/2\). Thus \(N_\alpha\) has
+measure zero, and so does \(\bigcup_{k\ge1}N_{1/k}\).
 
-Conversely let \(|f|\le M\) and suppose the discontinuity set has
-measure zero. For \(\eta>0\), the compact set \(N_\eta\) has a finite
-open interval cover of total length less than \(\eta\): enlarge
-a countable cover by intervals with arbitrarily small extra total
-length and take a finite subcover. Let \(U\) be its union. The compact
-complement \([a,b]\setminus U\) is covered by finitely many relative
-open intervals on each of which the oscillation is less than \(\eta\).
-These intervals and \(U\) cover \([a,b]\). For sufficiently small
-mesh every closed partition interval lies in at least one member
-of this cover; otherwise arbitrarily short counterexample intervals
-would accumulate at a point in an open member and eventually lie
-inside it. Assign intervals with a good covering member to that
-member, and the others to \(U\). The former contribute at most
-\(\eta(b-a)\) to the Darboux gap; the latter have total length
-less than \(\eta\) and contribute at most \(2M\eta\).
-Letting \(\eta\downarrow0\) proves integrability.
+\(\Leftarrow\) Suppose \(|f|\le M\) and its discontinuity set has
+measure zero. Fix \(\eta>0\). Since \(N_\eta\) is closed and
+bounded, its countable open interval cover of total length less
+than \(\eta\) has a finite subcover. Let \(U\) denote the union
+of these finitely many intervals.
+
+At every \(x\notin U\), we have \(\omega_f(x)<\eta\). Thus
+there is a relative open neighbourhood of \(x\) on which the
+oscillation is less than \(\eta\). These neighbourhoods,
+together with \(U\), cover \([a,b]\).
+
+For a sufficiently fine dissection each partition interval
+lies entirely in one member of this cover.
+(Otherwise there would be intervals of lengths tending to zero
+with no such member. By Bolzano--Weierstrass a subsequence
+would accumulate at a point of \([a,b]\), and eventually its
+intervals would lie inside an open member containing that point.)
+
+The intervals contained in a neighbourhood of oscillation less
+than \(\eta\) contribute at most \(\eta(b-a)\) to the Darboux gap.
+All remaining intervals lie in \(U\); their total length is
+less than \(\eta\), and their oscillation is at most \(2M\).
+Consequently,
+\[
+ S(f,D)-s(f,D)\le\eta(b-a)+2M\eta.
+\]
+As \(\eta\) is arbitrary, \(f\) is integrable.
 \end{proof}
-
 
 \begin{cor}
 A bounded function with at most countably many discontinuities
-is Riemann integrable. In particular, finitely many
-discontinuities are allowed even when one-sided limits do not exist:
-for example set \(f(x)=\sin(1/x)\) for \(x>0\), \(f(0)=0\), on
-\([0,1]\).
+is Riemann integrable.
 \end{cor}
-This follows because countable sets have measure zero.
-The boundedness assumption is essential. Conversely, a
-Riemann-integrable function need not have only countably many
-discontinuities: the indicator of the usual Cantor set has its
-discontinuities exactly on that closed set of empty interior,
-which is uncountable but has measure zero.
+\begin{proof}
+Every countable set has measure zero.
+\end{proof}
+
+In particular, finitely many discontinuities are allowed even
+without one-sided limits: for example,
+\[
+ f(x)=\begin{cases}\sin(1/x),&0<x\le1,\\0,&x=0.\end{cases}
+\]
+Conversely, a Riemann-integrable function may have uncountably
+many discontinuities. The indicator of the Cantor set is an
+example: the Cantor set is closed, has empty interior and has
+measure zero.
