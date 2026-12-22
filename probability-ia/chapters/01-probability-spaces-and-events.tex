@@ -4,73 +4,172 @@
 
 \subsection{Outcomes, events and probability measures}
 
-On a fair die, the event of a multiple of three has probability
-$2/6$, and the event of a prime has probability $3/6$. These events
-overlap at $3$, so the probability of either is $(2+3-1)/6=2/3$,
-not $5/6$. The probability of not rolling a multiple of three is
-$1-2/6=2/3$. The distinction between individual outcomes and sets of
-outcomes is built into the formal definition.
-
-\begin{defi}[Probability space]
-A \emph{sample space} $\Omega$ is a set of outcomes. A
-\emph{$\sigma$-algebra} $\mathcal F$ on $\Omega$ is a collection of
-subsets, the events, containing $\Omega$ and closed under complements
-in $\Omega$ and countable unions. A probability measure is a map
-$\mathbb P:\mathcal F\to[0,1]$ with $\mathbb P(\Omega)=1$ and
+Consider a fair die. The outcomes are \(1,\ldots,6\), but we are
+usually interested in sets of outcomes. For example, let
+\(A=\{2,3,5\}\) and \(B=\{3,6\}\). Then
 \[
-  \mathbb P\left(\bigcup_{j\ge1}A_j\right)
-      =\sum_{j\ge1}\mathbb P(A_j)
-  \quad\text{for pairwise disjoint }A_j\in\mathcal F.
+ \mathbb P(A)=\frac36,\qquad \mathbb P(B)=\frac26,\qquad
+ \mathbb P(A\cup B)=\frac{3+2-1}{6}.
 \]
-The triple $(\Omega,\mathcal F,\mathbb P)$ is a probability space.
+The intersection \(A\cap B=\{3\}\) must not be counted twice.
+
+\begin{defi}[$\sigma$-algebra]
+Let \(\Omega\) be a set of outcomes (the \emph{sample space}).
+A collection \(\mathcal F\subseteq\mathcal P(\Omega)\) is a
+\(\sigma\)-algebra if
+\begin{enumerate}
+ \item \(\Omega\in\mathcal F\);
+ \item \(A\in\mathcal F\implies A^c=\Omega\setminus A\in\mathcal F\);
+ \item \(A_1,A_2,\ldots\in\mathcal F\implies
+            \bigcup_{n\ge1}A_n\in\mathcal F\).
+\end{enumerate}
+The elements of \(\mathcal F\) are called \emph{events}.
+\end{defi}
+In particular, \(\varnothing=\Omega^c\in\mathcal F\).
+By De Morgan's laws,
+\[
+ \bigcap_{n\ge1}A_n=\left(\bigcup_{n\ge1}A_n^c\right)^c
+ \in\mathcal F,\qquad A\setminus B=A\cap B^c\in\mathcal F.
+\]
+Finite unions and intersections follow by padding with
+\(\varnothing\) and \(\Omega\), respectively.
+
+\begin{defi}[Probability measure]
+A probability measure is a map \(\mathbb P:\mathcal F\to[0,1]\)
+satisfying
+\begin{enumerate}
+ \item \(\mathbb P(\Omega)=1\);
+ \item For pairwise disjoint events \(A_1,A_2,\ldots\),
+ \[
+ \boxed{\mathbb P\left(\bigcup_{n\ge1}A_n\right)
+            =\sum_{n\ge1}\mathbb P(A_n).}
+ \]
+\end{enumerate}
+The latter property is \emph{countable additivity}.
+The triple \((\Omega,\mathcal F,\mathbb P)\) is a probability space.
 \end{defi}
 
-The complement axiom gives $\varnothing=\Omega^c\in\mathcal F$;
-De Morgan's laws give closure under countable intersections, and
-$A\setminus B=A\cap B^c$ is therefore an event. Probabilities are
-assigned to events, so $\mathbb P(2)$ for the die abbreviates
-$\mathbb P(\{2\})$. For finite or countable $\Omega$ one can take
-$\mathcal F=\mathcal P(\Omega)$; the probabilities of singletons then
-determine the whole measure by countable additivity.
-
-On an uncountable space these individual probabilities need not
-determine the measure. For a uniform choice on $[0,1]$, all measurable
-singletons must have the same mass $\alpha$. For each $n$, the
-$n+1$ distinct points $0,1,1/2,\ldots,1/n$ would have total mass
-$(n+1)\alpha$, so $\alpha=0$. This does not imply
-$\mathbb P([0,1/3])=0$: the interval is an \emph{uncountable} union
-of singletons. The uniform measure assigns probabilities through
-length, not a sum of masses over individual points. Likewise, if
-$\Omega$ is the set of continuous functions $f:[0,1]\to\mathbb R$
-with $f(0)=1$, asking for the probability of differentiability
-requires specifying a measure and a measurable event; the sample
-space alone does not answer it.
-
-\begin{prop}[Elementary probability identities]
-For events $A,B$,
-\[
- \begin{gathered}
- \mathbb P(\varnothing)=0,\qquad
- \mathbb P(A^c)=1-\mathbb P(A),\qquad
- A\subseteq B\ \Longrightarrow\ \mathbb P(A)\le\mathbb P(B),\\
- \mathbb P(A\cup B)=\mathbb P(A)+\mathbb P(B)-\mathbb P(A\cap B).
- \end{gathered}
-\]
+\begin{prop}[Consequences of the axioms]
+For events \(A,B\),
+\begin{enumerate}
+ \item \(\mathbb P(\varnothing)=0\).
+ \item \(\mathbb P(A^c)=1-\mathbb P(A)\).
+ \item If \(A\subseteq B\), then \(\mathbb P(A)\le\mathbb P(B)\).
+ \item \(\mathbb P(A\cup B)=\mathbb P(A)+\mathbb P(B)
+                            -\mathbb P(A\cap B)\).
+\end{enumerate}
 \end{prop}
 \begin{proof}
-Use countable additivity on $\Omega,\varnothing,\varnothing,\ldots$
-to obtain $\mathbb P(\varnothing)=0$ and hence finite additivity on
-disjoint events. Partition $\Omega$ into $A,A^c$ for the complement,
-$B$ into $A,B\setminus A$ for monotonicity, and $A\cup B$ into
-$A,B\setminus A$ for the last formula; subtract the overlap from
-$\mathbb P(B)$.
+\begin{enumerate}
+ \item Apply countable additivity to
+ \(\Omega,\varnothing,\varnothing,\ldots\):
+ \[
+  1=1+\sum_{n\ge2}\mathbb P(\varnothing).
+ \]
+ Thus \(\mathbb P(\varnothing)=0\), and finite additivity follows
+ by appending empty events.
+ \item The disjoint union \(\Omega=A\sqcup A^c\) gives
+ \(1=\mathbb P(A)+\mathbb P(A^c)\).
+ \item Similarly, \(B=A\sqcup(B\setminus A)\), so
+ \(\mathbb P(B)=\mathbb P(A)+\mathbb P(B\setminus A)\ge\mathbb P(A)\).
+ \item Using the two disjoint decompositions
+ \[
+ A\cup B=A\sqcup(B\setminus A),\qquad
+ B=(A\cap B)\sqcup(B\setminus A),
+ \]
+ we eliminate \(\mathbb P(B\setminus A)\) to obtain the formula.
+\end{enumerate}
 \end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+ \fill[black!12] (-.7,0) circle (1.15);
+ \fill[black!12] (.7,0) circle (1.15);
+ \begin{scope}
+  \clip (-.7,0) circle (1.15);
+  \fill[black!35] (.7,0) circle (1.15);
+ \end{scope}
+ \draw (-.7,0) circle (1.15) (.7,0) circle (1.15);
+ \node at (-1.15,0) {\(A\setminus B\)};
+ \node at (0,0) {\(A\cap B\)};
+ \node at (1.15,0) {\(B\setminus A\)};
+ \draw (-2.18,-1.42) rectangle (2.18,1.42);
+ \node[below left] at (2.18,1.42) {\(\Omega\)};
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Countable and uncountable sample spaces}
+
+For finite or countable \(\Omega\), one usually takes
+\(\mathcal F=\mathcal P(\Omega)\). Given nonnegative numbers
+\(p_\omega\) with \(\sum_{\omega\in\Omega}p_\omega=1\), the measure
+is determined by
+\[
+ \boxed{\mathbb P(A)=\sum_{\omega\in A}p_\omega,\qquad
+        p_\omega=\mathbb P(\{\omega\}).}
+\]
+Indeed, every event is a countable disjoint union of singletons.
+Conversely, the formula defines a probability measure by
+normalisation and rearrangement of nonnegative sums.
+
+\begin{prop}
+There is no uniform probability measure on a countably infinite
+set with measurable singletons.
+\end{prop}
+\begin{proof}
+If every singleton has the same probability \(\alpha\), countable
+additivity gives
+\[
+ 1=\mathbb P(\Omega)=\sum_{\omega\in\Omega}\alpha
+ =\begin{cases}0,&\alpha=0,\\+\infty,&\alpha>0.\end{cases}
+\]
+Both cases are impossible.
+\end{proof}
+This applies to \(\mathbb N\) and \(\mathbb Q\cap[0,1]\), but
+nonuniform measures are possible (e.g.\ \(p_n=2^{-n}\), \(n\ge1\)).
+
+For uniform sampling on \([0,1]\), every singleton again has the
+same probability \(\alpha\). For the \(n+1\) distinct points
+\(0,1,1/2,\ldots,1/n\),
+\[
+ (n+1)\alpha=\mathbb P(\{0,1,1/2,\ldots,1/n\})\le1
+ \quad\text{for every }n.
+\]
+Thus \(\alpha=0\). Nevertheless, for a uniform measure on the
+interval \(\mathbb P([0,1/3])=1/3\). There is no contradiction:
+countable additivity says nothing about an \emph{uncountable}
+union of null singletons.
+
+In general the sample space alone does not specify a probability
+model. For instance, on the space of continuous functions
+\(f:[0,1]\to\mathbb R\) with \(f(0)=1\), asking for the probability
+of differentiability requires both a measure and a measurable event.
 
 \subsection{Uniform finite models and counting}
 
-For a finite nonempty sample space with all outcomes equally likely,
-$\mathbb P(A)=|A|/|\Omega|$. Choose the outcomes before counting, so
-that equiprobability is justified.
+For a finite nonempty sample space with equally likely outcomes,
+normalisation gives \(p_\omega=1/|\Omega|\), hence
+\[
+ \boxed{\mathbb P(A)=\frac{|A|}{|\Omega|}.}
+\]
+Choose the sample space before counting. For instance, two independent
+die scores have \(36\) equally likely ordered pairs, not \(11\)
+equally likely totals.
+
+For \(k\) selections from \(n\ge1\) distinct objects, the appropriate
+count depends on whether order matters and repetition is allowed
+(assume \(k\le n\) without replacement):
+\[
+ \begin{array}{c|cc}
+ &\text{with replacement}&\text{without replacement}\\\hline
+ \text{ordered}&n^k&n!/(n-k)!\\
+ \text{unordered}&\binom{n+k-1}{k}&\binom nk
+ \end{array}
+\]
+The unordered count with replacement follows from stars and bars
+below. However, unordered samples with replacement need not be
+equally likely: a pair of distinct objects can arise in two orders,
+whereas a repeated object has only one order.
 
 \begin{eg}
 Choosing $k$ distinct marbles without replacement from $n$ labelled
@@ -108,24 +207,29 @@ digit. Subtracting $\{M\le k-1\}$ gives
 The event subtracted at $k=0$ is empty.
 \end{eg}
 
-A uniform measure on a countably infinite set, with all singleton
-events measurable, is impossible. Countable additivity of common
-singleton mass $\alpha$ gives total mass zero if $\alpha=0$ and an
-infinite sum if $\alpha>0$, neither equal to one. This applies to
-$\mathbb N$ and $\mathbb Q\cap[0,1]$, but does not prevent nonuniform
-probability measures on those sets.
-
 \subsubsection{Multinomial counting and the random walk}
 
-To partition $n$ distinct objects into labelled parts of sizes
-$n_1,\ldots,n_k$, $\sum_i n_i=n$, choose the first part, then the next
-from the remaining objects, and continue. Multiplying the binomial
-counts cancels the intermediate factorials, giving
+\begin{prop}[Multinomial coefficient]
+The number of allocations of \(n\) distinct objects to \(k\)
+labelled parts of sizes \(n_1,\ldots,n_k\), where
+\(\sum_i n_i=n\), is
 \[
-  \binom{n}{n_1,\ldots,n_k}=\frac{n!}{n_1!\cdots n_k!}.
+ \boxed{\binom{n}{n_1,\ldots,n_k}=\frac{n!}{n_1!\cdots n_k!}.}
 \]
-Swapping two labelled parts changes the allocation, even if their
-sizes agree.
+\end{prop}
+\begin{proof}
+Choose the first part, then the second from the remaining objects,
+and so on. Writing \(s_j=n_1+\cdots+n_j\), \(s_0=0\),
+the number of allocations is
+\[
+ \prod_{j=1}^k\binom{n-s_{j-1}}{n_j}
+ =\prod_{j=1}^k\frac{(n-s_{j-1})!}{n_j!(n-s_j)!}
+ =\frac{n!}{n_1!\cdots n_k!}.
+\]
+The factorials telescope because \(s_k=n\).
+\end{proof}
+Swapping two labelled parts changes the allocation even when
+their sizes agree.
 
 A strictly increasing map $f:\{1,\ldots,k\}\to\{1,\ldots,n\}$
 is determined by its range, giving $\binom nk$ choices.
@@ -135,55 +239,109 @@ entry of such a list lies between $i$ and $n+i-1$, so
 subtracting $i-1$ gives a weakly increasing map into the
 original range. This bijection gives $\binom{n+k-1}k$ choices.
 
-For the simple symmetric walk $X_0=0$, $|X_j-X_{j-1}|=1$,
-the $2^n$ sign sequences are equally likely. Only the all-positive
-sequence ends at $n$, so $\mathbb P(X_n=n)=2^{-n}$. Return to zero
-is impossible for odd $n$; for even $n$ choose the $n/2$ positive
-steps:
+\begin{eg}[Simple symmetric random walk]
+Let \(X_0=0\) and suppose that each step is independently
+\(+1\) or \(-1\), each with probability \(1/2\).
+There are \(2^n\) equiprobable paths of length \(n\).
+If \(k\) of the steps are positive, the endpoint is \(2k-n\).
+Hence
 \[
-  \mathbb P(X_n=0)=2^{-n}\binom n{n/2}
-     =\frac{n!}{2^n((n/2)!)^2}.
+ \mathbb P(X_n=2k-n)=2^{-n}\binom nk,\qquad 0\le k\le n.
 \]
-For sequences $a_n,b_n$ with $b_n\ne0$ eventually, $a_n\sim b_n$
-means $a_n/b_n\to1$. For example $n^2+5n+6/n\sim n^2$,
-but exponentiation does not preserve the equivalence: the ratio of
-their exponentials is $e^{5n+6/n}$.
+In particular, \(\mathbb P(X_n=n)=2^{-n}\), and
+\[
+ \mathbb P(X_n=0)=
+ \begin{cases}
+  2^{-n}\binom{n}{n/2},&n\text{ even},\\
+  0,&n\text{ odd}.
+ \end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.45cm,>=stealth]
+ \draw[->] (0,0)--(5,0) node[right] {\(j\)};
+ \draw[->] (0,-2.5)--(0,3) node[above] {\(X_j\)};
+ \draw[black!35,dashed] (0,0)--(1,-1)--(2,0)--(3,-1)--(4,-2);
+ \draw[thick] (0,0)--(1,1)--(2,2)--(3,1)--(4,0);
+ \foreach \x/\y in {0/0,1/1,2/2,3/1,4/0}
+  \fill (\x,\y) circle (1.6pt);
+ \foreach \j in {1,2,3,4} \node[below] at (\j,0) {\small\(\j\)};
+ \node[above right] at (2,2) {\small return path};
+\end{tikzpicture}
+\end{center}
+\end{eg}
+
+\subsubsection{Stirling's formula}
+
+Write \(a_n\sim b_n\) if \(a_n/b_n\to1\), with \(b_n\ne0\)
+eventually. For example, \(n^2+5n+6/n\sim n^2\), but their
+exponentials are not asymptotically equivalent: their ratio is
+\(e^{5n+6/n}\to\infty\).
 
 \begin{thm}[Stirling's formula]
-As $n\to\infty$,
+As \(n\to\infty\),
 \[
- n!\sim\sqrt{2\pi n}(n/e)^n.
+ \boxed{n!\sim\sqrt{2\pi n}(n/e)^n.}
 \]
 \end{thm}
-The weaker statement $\log(n!)\sim n\log n$ follows directly by
-comparison of the sum of $\log j$ with integrals of the increasing
-function $\log x$:
+
+\begin{prop}[Logarithmic estimate]
+\(\log(n!)\sim n\log n\).
+\end{prop}
+\begin{proof}
+Since \(\log x\) is increasing, for integers \(j\ge1\),
 \[
- n\log n-n+1
- =\int_1^n\log x\,dx
- \le\log(n!)
- \le\int_1^{n+1}\log x\,dx
- =(n+1)\log(n+1)-n.
+ \log j\le\int_j^{j+1}\log x\,dx\le\log(j+1).
 \]
-Both bounds are asymptotic to $n\log n$. The logarithmic estimate
-cannot simply be exponentiated. Applying the full formula above,
-for even $n$,
+Summing the corresponding lower and upper bounds gives
 \[
-  2^{-n}\binom n{n/2}
-  \sim
-  \frac{\sqrt{2\pi n}(n/e)^n}
-       {2^n\,\pi n\,(n/(2e))^n}
-  =\sqrt{\frac{2}{\pi n}}.
+ \int_1^n\log x\,dx\le \sum_{j=1}^n\log j
+ \le\int_1^{n+1}\log x\,dx.
 \]
+Evaluating the integrals,
+\[
+ n\log n-n+1\le\log(n!)\le (n+1)\log(n+1)-n.
+\]
+Dividing by \(n\log n\) and using the squeeze theorem proves
+the result.
+\end{proof}
+The logarithmic estimate does not imply the full Stirling formula
+by exponentiation.
+
+\begin{eg}[Return probability for large \(n\)]
+For even \(n\), applying Stirling's formula to the factorials gives
+\begin{align*}
+ \mathbb P(X_n=0)
+ &=\frac{n!}{2^n((n/2)!)^2}\\
+ &\sim\frac{\sqrt{2\pi n}(n/e)^n}
+              {2^n\pi n(n/(2e))^n}
+ =\boxed{\sqrt{\frac{2}{\pi n}}.}
+\end{align*}
+The return probability decreases at order \(n^{-1/2}\) along even times.
+\end{eg}
 
 \subsubsection{Ordered compositions}
 
-An ordered composition here is a tuple of \emph{nonnegative}
-integers $(m_1,\ldots,m_k)$ with sum $m$, e.g.\ $(3,0,1,2)$ for
-$m=6$, $k=4$. Place $k-1$ bars among $m$ stars, with adjacent bars
-allowed; the number of stars in each compartment is the
-corresponding part. This bijection gives $\binom{m+k-1}{m}$
-compositions for $k\ge1$.
+\begin{prop}[Stars and bars]
+For \(m\ge0\) and \(k\ge1\), the number of ordered tuples of
+nonnegative integers satisfying \(m_1+\cdots+m_k=m\) is
+\[
+ \boxed{\binom{m+k-1}{k-1}.}
+\]
+\end{prop}
+\begin{proof}
+Represent the tuple by \(m\) stars separated into \(k\) groups
+by \(k-1\) bars. Empty groups are permitted.
+\[
+ \underbrace{***}_{3}\;\big|\;
+ \underbrace{\phantom{*}}_{0}\;\big|\;
+ \underbrace{*}_{1}\;\big|\;\underbrace{**}_{2}
+ \quad\longleftrightarrow\quad(3,0,1,2).
+\]
+The tuple determines the string uniquely and vice versa.
+Among its \(m+k-1\) positions, choose those occupied by the bars.
+\end{proof}
+If each part must be positive, subtract \(1\) from every part:
+for \(m\ge k\) the count becomes \(\binom{m-1}{k-1}\).
 
 \subsection{Unions of events}
 
@@ -234,7 +392,15 @@ For events $A_1,\ldots,A_n$,
 \]
 \end{thm}
 \begin{proof}
-For one event the formula has one term. For the induction step
+For one event the formula has one term. For two events this is
+the elementary union identity. For three events the terms are
+\begin{align*}
+ \mathbb P(A\cup B\cup C)
+ &=\mathbb P(A)+\mathbb P(B)+\mathbb P(C)\\
+ &\quad-\mathbb P(A\cap B)-\mathbb P(B\cap C)-\mathbb P(C\cap A)\\
+ &\quad+\mathbb P(A\cap B\cap C).
+\end{align*}
+For the general induction step
 let $U=\bigcup_{i<n}A_i$ and use
 \[
  \mathbb P(U\cup A_n)=\mathbb P(U)+\mathbb P(A_n)-\mathbb P(U\cap A_n).
@@ -248,35 +414,58 @@ changes its coefficient to
 $-(-1)^{|J|+1}=(-1)^{|I|+1}$, as required.
 \end{proof}
 
-Write $S_r(A_1,\ldots,A_n)$ for the inclusion--exclusion sum
-truncated after intersections of $r$ events. The \emph{Bonferroni
-inequalities} bound $\mathbb P(\bigcup_i A_i)$ from above for
-odd $r$ and from below for even $r$.
-
-Induct on $n$, using equality for $n=1$ and the union bound for
-$r=1$. Put $U=\bigcup_{i<n}A_i$ and $D=U\cap A_n$. For $r\ge2$,
-the terms containing $n$ give the last two terms in
+\begin{prop}[Bonferroni inequalities]
+For \(1\le r\le n\), let
 \[
- \begin{aligned}
- S_r(A_1,\ldots,A_n)
-  &=S_r(A_1,\ldots,A_{n-1})+\mathbb P(A_n)\\
-  &\quad-S_{r-1}(A_1\cap A_n,\ldots,A_{n-1}\cap A_n).
- \end{aligned}
+ S_r=\sum_{k=1}^r(-1)^{k+1}
+       \sum_{1\le i_1<\cdots<i_k\le n}
+            \mathbb P(A_{i_1}\cap\cdots\cap A_{i_k}).
 \]
-For odd $r$, the first truncation bounds $\mathbb P(U)$ from
-above and the second bounds $\mathbb P(D)$ from below. Thus
+Then
+\[
+ \boxed{\begin{array}{ll}
+ \mathbb P(\bigcup_i A_i)\le S_r,&r\text{ odd},\\
+ \mathbb P(\bigcup_i A_i)\ge S_r,&r\text{ even}.
+ \end{array}}
+\]
+In particular, \(S_2\le\mathbb P(\bigcup_i A_i)\le S_1\).
+\end{prop}
+\begin{proof}
+Induct on the number \(n\) of events, allowing \(S_r=S_n\)
+when \(r\ge n\). The case \(n=1\) is immediate; the case \(r=1\)
+is the union bound. For \(r\ge2\), separate the terms involving
+\(A_n\):
+\begin{align*}
+ S_r(A_1,\ldots,A_n)
+ &=S_r(A_1,\ldots,A_{n-1})+\mathbb P(A_n)\\
+ &\quad-S_{r-1}(A_1\cap A_n,\ldots,A_{n-1}\cap A_n).
+\end{align*}
+Put \(U=\bigcup_{i<n}A_i\), \(D=U\cap A_n\). If \(r\) is odd,
+the induction hypothesis gives
+\[
+ \mathbb P(U)\le S_r(A_1,\ldots,A_{n-1}),\qquad
+ \mathbb P(D)\ge S_{r-1}(A_1\cap A_n,\ldots,A_{n-1}\cap A_n).
+\]
+Consequently
 \[
  \mathbb P(U\cup A_n)=\mathbb P(U)+\mathbb P(A_n)-\mathbb P(D)
-                   \le S_r(A_1,\ldots,A_n).
+ \le S_r(A_1,\ldots,A_n).
 \]
-For even $r$ the two bounds, and hence the conclusion, reverse.
+For even \(r\), both inequalities, and hence the conclusion, reverse.
+\end{proof}
 
-Alternatively, an outcome lying in exactly $k\ge1$ of the events
-is counted with weight
-$\sum_{j=1}^{r}(-1)^{j+1}\binom{k}{j}=1-(-1)^r\binom{k-1}{r}$
-by Pascal's identity. Comparing with its correct weight $1$
-and integrating gives the same parity bounds; outcomes outside
-the union contribute zero.
+\paragraph{Alternative proof by counting multiplicities.}
+An outcome belonging to exactly \(k\ge1\) events is counted
+with weight
+\[
+ \sum_{j=1}^r(-1)^{j+1}\binom kj
+ =1-(-1)^r\binom{k-1}{r},
+\]
+using Pascal's identity (with binomial coefficients zero outside
+their range). Its correct weight in the union is \(1\); the error
+is nonnegative for odd \(r\) and nonpositive for even \(r\).
+Summing over the finitely many event-membership classes proves
+the bounds.
 
 On a finite uniform space, multiplication by $|\Omega|$ gives
 the counting versions.
@@ -308,14 +497,21 @@ $(1-1/n)^n$, with the same limit but a different counting argument.
 
 \subsection{Independence}
 
-Events $A,B$ are independent, written $A\perp\!\!\!\perp B$, if
-$\mathbb P(A\cap B)=\mathbb P(A)\mathbb P(B)$. A family is independent
-if for every finite choice of distinct indices $i_1,\ldots,i_k$,
+\begin{defi}[Independence]
+Events \(A,B\) are independent if
 \[
-  \mathbb P(A_{i_1}\cap\cdots\cap A_{i_k})
-      =\prod_{j=1}^k\mathbb P(A_{i_j}).
+ \boxed{\mathbb P(A\cap B)=\mathbb P(A)\mathbb P(B).}
 \]
-Pairwise independence checks only the cases $k=2$.
+A family \((A_i)_{i\in I}\) is independent if for every finite
+set of distinct indices \(i_1,\ldots,i_k\),
+\[
+ \mathbb P(A_{i_1}\cap\cdots\cap A_{i_k})
+ =\prod_{j=1}^k\mathbb P(A_{i_j}).
+\]
+\end{defi}
+Pairwise independence checks only the cases \(k=2\).
+Even for a finite family, checking the intersection of the
+whole family alone is not sufficient.
 
 \begin{eg}
 For two fair tosses use the four equiprobable strings. Let $A$ be
@@ -326,11 +522,27 @@ $\{HH\}$, of probability $1/4$ rather than $1/8$. Thus the events
 are pairwise independent but not independent.
 \end{eg}
 
-For a uniform arbitrary function $f:\{1,\ldots,n\}\to\{1,\ldots,n\}$,
-the events $f(i)=i$ are independent: $k$ specified fixed values
-restrict the count to $n^{n-k}$ out of $n^n$. For permutations,
-two distinct fixed positions have probability $(n-2)!/n!
-=1/[n(n-1)]$, not $1/n^2$ when $n\ge2$.
+\begin{eg}[Independent choices versus a permutation]
+Let \(f\) be uniform among all functions
+\(\{1,\ldots,n\}\to\{1,\ldots,n\}\) and \(A_i=\{f(i)=i\}\).
+For distinct \(i_1,\ldots,i_k\), fixing these \(k\) values leaves
+\(n^{n-k}\) functions, so
+\[
+ \mathbb P(A_{i_1}\cap\cdots\cap A_{i_k})
+ =\frac{n^{n-k}}{n^n}
+ =\left(\frac1n\right)^k
+ =\prod_{j=1}^k\mathbb P(A_{i_j}).
+\]
+Thus the events are mutually independent.
+
+For a uniform permutation, each single fixed-point probability
+is still \(1/n\), but for \(i\ne j\), \(n\ge2\),
+\[
+ \mathbb P(A_i\cap A_j)=\frac{(n-2)!}{n!}=\frac1{n(n-1)}
+ \ne\frac1{n^2}.
+\]
+The permutation constraint creates dependence.
+\end{eg}
 
 If $A,B$ are independent,
 \[
@@ -344,20 +556,41 @@ one use the complement identity.
 
 \subsection{Conditional probability}
 
-For an event $B$ with $\mathbb P(B)>0$, define
+\begin{defi}[Conditional probability]
+For an event \(B\) with \(\mathbb P(B)>0\),
 \[
-  \boxed{\mathbb P(A\mid B)=\frac{\mathbb P(A\cap B)}{\mathbb P(B)}.}
+ \boxed{\mathbb P(A\mid B)=\frac{\mathbb P(A\cap B)}{\mathbb P(B)}.}
 \]
-With $\mathbb P(B)>0$, independence is equivalent to equality with $\mathbb P(A)$. For fixed $B$,
-nonnegativity and $\mathbb P(\Omega\mid B)=1$ are immediate. If
-the $A_j$ are pairwise disjoint, so are $A_j\cap B$, so
-intersecting with $B$ and dividing the original countable-additivity
-identity by $\mathbb P(B)$ proves countable additivity of
-$\mathbb P(\,\cdot\mid B)$. One may therefore work either on
-$(\Omega,\mathcal F)$ with this new measure or on $B$ with its
-trace $\sigma$-algebra $\{A\cap B:A\in\mathcal F\}$.
+\end{defi}
+We restrict attention to the outcomes in \(B\) and renormalise
+their total probability to \(1\).
+In particular, when \(\mathbb P(B)>0\),
+\[
+ A,B\text{ independent}\iff\mathbb P(A\mid B)=\mathbb P(A).
+\]
 
-Rearranging the definition and iterating gives the product rule
+\begin{prop}
+For fixed \(B\) of positive probability, \(\mathbb P(\,\cdot\mid B)\)
+is a probability measure on \((\Omega,\mathcal F)\).
+\end{prop}
+\begin{proof}
+Nonnegativity is immediate and
+\(\mathbb P(\Omega\mid B)=\mathbb P(B\mid B)=1\).
+If the \(A_j\) are pairwise disjoint, so are the \(A_j\cap B\).
+Therefore
+\begin{align*}
+ \mathbb P\left(\bigcup_j A_j\mid B\right)
+ &=\frac{\mathbb P\left(\bigcup_j(A_j\cap B)\right)}{\mathbb P(B)}\\
+ &=\sum_j\frac{\mathbb P(A_j\cap B)}{\mathbb P(B)}
+ =\sum_j\mathbb P(A_j\mid B).
+\end{align*}
+\end{proof}
+Equivalently, the new sample space can be taken as \(B\), with
+the trace \(\sigma\)-algebra \(\{A\cap B:A\in\mathcal F\}\).
+
+\paragraph{Product rule.}
+Rearranging the definition gives $\mathbb P(A\cap B)=\mathbb P(A)\mathbb P(B\mid A)$.
+Iterating gives the general product rule
 \[
   \mathbb P\left(\bigcap_{i=1}^n A_i\right)
     =\mathbb P(A_1)\prod_{k=2}^n
@@ -393,27 +626,49 @@ to reveal.
 
 \subsection{Total probability and Bayes' formula}
 
-\begin{prop}
-If $(B_j)$ is a finite or countable partition of $\Omega$ into events
-with $\mathbb P(B_j)>0$, then
+\begin{defi}[Partition]
+A finite or countable family \((B_j)\) of events is a partition
+of \(\Omega\) if its members are pairwise disjoint and
+\(\bigcup_j B_j=\Omega\).
+\end{defi}
+
+\begin{thm}[Law of total probability]
+For a partition \((B_j)\) with all \(\mathbb P(B_j)>0\),
 \[
-  \mathbb P(A)=\sum_j\mathbb P(A\mid B_j)\mathbb P(B_j).
+ \boxed{\mathbb P(A)=\sum_j\mathbb P(A\mid B_j)\mathbb P(B_j).}
 \]
-If also $\mathbb P(A)>0$, then
-\[
-  \mathbb P(B_j\mid A)=
-     \frac{\mathbb P(A\mid B_j)\mathbb P(B_j)}
-          {\sum_i\mathbb P(A\mid B_i)\mathbb P(B_i)} .
-\]
-\end{prop}
+\end{thm}
 \begin{proof}
-The $A\cap B_j$ are disjoint and their union is $A$, giving the
-first formula by additivity and the product rule. The second divides
-$\mathbb P(A\cap B_j)=\mathbb P(A\mid B_j)\mathbb P(B_j)$ by
-$\mathbb P(A)$. In particular
-$\mathbb P(B\mid A)\mathbb P(A)=\mathbb P(A\mid B)\mathbb P(B)$
-when both conditionals are defined.
+Intersect the partition with \(A\):
+\(A=\bigsqcup_j(A\cap B_j)\). By countable additivity and the
+product rule,
+\[
+ \mathbb P(A)=\sum_j\mathbb P(A\cap B_j)
+             =\sum_j\mathbb P(A\mid B_j)\mathbb P(B_j).
+\]
 \end{proof}
+Null parts may be omitted from the sum.
+
+\begin{thm}[Bayes' formula]
+Under the same hypotheses, if \(\mathbb P(A)>0\), then
+\[
+ \boxed{\mathbb P(B_j\mid A)=
+ \frac{\mathbb P(A\mid B_j)\mathbb P(B_j)}
+      {\sum_i\mathbb P(A\mid B_i)\mathbb P(B_i)}.}
+\]
+\end{thm}
+\begin{proof}
+The same joint probability can be decomposed in two ways:
+\[
+ \mathbb P(B_j\mid A)\mathbb P(A)
+ =\mathbb P(A\cap B_j)
+ =\mathbb P(A\mid B_j)\mathbb P(B_j).
+\]
+Divide by \(\mathbb P(A)\) and use total probability for the denominator.
+\end{proof}
+Bayes' formula reverses the direction of conditioning. The
+denominator normalises the joint probabilities over all possible
+\(B_j\).
 
 \begin{eg}
 A lecture falls on a weekday with probability $2/3$ or a weekend

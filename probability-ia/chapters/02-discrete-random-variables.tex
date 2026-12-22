@@ -5,95 +5,202 @@
 
 \subsection{Random variables and their mass functions}
 
-When two dice are rolled, the outcome is a pair \((i,j)\).
-The first score \(i\), the sum \(i+j\), and the maximum of the
-scores are different measurements of the same outcome. For example,
-the event that the sum is \(8\) consists of all pairs with \(i+j=8\).
+When two dice are rolled, an outcome is a pair \((i,j)\).
+The first score \(i\), the total \(i+j\), and the maximum
+\(\max(i,j)\) are different real-valued functions of the same outcome.
 
-\begin{defi}
-A \emph{discrete random variable} on \((\Omega,\mathcal F,\mathbb P)\)
-is a function \(X:\Omega\to\mathbb R\) with finite or countable
-image and measurable fibres \(\{\omega:X(\omega)=x\}\).
-Its \emph{probability mass function} is \(p_X(x)=\mathbb P(X=x)\).
+\begin{defi}[Discrete random variable]
+A discrete random variable on \((\Omega,\mathcal F,\mathbb P)\)
+is a function \(X:\Omega\to\mathbb R\) such that
+\begin{enumerate}
+ \item \(\operatorname{Im}X\) is finite or countable;
+ \item \(\{\omega\in\Omega:X(\omega)=x\}\in\mathcal F\)
+ for every \(x\in\mathbb R\).
+\end{enumerate}
+Write \(\{X=x\}\) for the second set.
 \end{defi}
-
 If \(\Omega\) is countable and \(\mathcal F=\mathcal P(\Omega)\),
-both conditions on \(X\) are automatic. The fibres partition
-\(\Omega\), so the masses sum to \(1\). Conversely nonnegative
-masses on a countable set summing to \(1\) define a probability
-space: use that set as \(\Omega\), assign subset probabilities by
-summation, and set \(X(x)=x\). The image of a pre-existing \(X\)
-can contain values occurring only on null events, so need not
-coincide with \(\{x:p_X(x)>0\}\).
+both conditions are automatic. The domain of \(X\) need not be
+countable: a measurable count of arrivals by time \(t\) takes
+integer values even when the arrival times are continuous
+(assuming finitely many arrivals in every bounded time interval).
 
-For a discrete variable the distribution can also be encoded by
-\(F_X(t)=\mathbb P(X\le t)=\sum_{x\le t}p_X(x)\).
-Its lower-tail events are countable unions of fibres; conversely,
-\(\{X=x\}=\{X\le x\}\setminus\bigcup_{j\ge1}\{X\le x-1/j\}\).
-Joint fibres of a discrete random vector are intersections of
-coordinate fibres.
+\begin{defi}[Probability mass function]
+The probability mass function (pmf) of \(X\) is
+\[
+ \boxed{p_X(x)=\mathbb P(X=x),\qquad x\in\mathbb R.}
+\]
+\end{defi}
+The fibres \(\{X=x\}\) partition \(\Omega\), so
+\[
+ \sum_{x\in\operatorname{Im}X}p_X(x)
+ =\mathbb P\left(\bigsqcup_{x\in\operatorname{Im}X}\{X=x\}\right)
+ =1.
+\]
+Conversely, given nonnegative masses \(p(x)\) on a finite or
+countable set \(S\) summing to \(1\), take
+\[
+ \Omega=S,\qquad\mathcal F=\mathcal P(S),\qquad
+ \mathbb P(A)=\sum_{x\in A}p(x),\qquad X(x)=x.
+\]
+Then \(X\) has pmf \(p\). In general \(\operatorname{Im}X\) may
+contain values attained only on null events; the positive-mass
+values are the discrete support of the distribution.
 
-\begin{eg}
-A random arrival configuration may be an element of an uncountable
-sample space. If only finitely many arrivals occur by each finite
-time \(t\), the measurable count \(N_t=\#\{i:a_i\le t\}\)
-nevertheless takes values in \(\{0,1,2,\ldots\}\).
+\begin{eg}[Sum of two fair dice]
+Take \(\Omega=\{1,\ldots,6\}^2\) with uniform measure and
+\(X(i,j)=i+j\). Counting the pairs with \(i+j=s\) gives
+\[
+ p_X(s)=\begin{cases}
+ (s-1)/36,&2\le s\le7,\\
+ (13-s)/36,&8\le s\le12,\\
+ 0,&\text{otherwise},
+ \end{cases}
+ \quad s\in\mathbb Z,
+\]
+and zero mass at nonintegers. For \(s\le7\), \(i\) ranges from
+\(1\) to \(s-1\); for \(s\ge8\), it ranges from \(s-6\) to \(6\).
+
+\begin{center}
+\begin{tikzpicture}[x=.65cm,y=.32cm,>=stealth,font=\small]
+ \draw[->] (1.4,0)--(13,0) node[right] {\(s\)};
+ \draw[->] (1.5,0)--(1.5,7.1) node[above] {\(36p_X(s)\)};
+ \foreach \s/\h in {2/1,3/2,4/3,5/4,6/5,7/6,8/5,9/4,10/3,11/2,12/1}{
+  \draw[fill=black!18] ({\s-.31},0) rectangle ({\s+.31},\h);
+  \node[below] at (\s,0) {\(\s\)};
+ }
+ \node[left] at (1.5,6) {\(6\)};
+\end{tikzpicture}
+\end{center}
 \end{eg}
 
-For an event \(A\), the \emph{indicator} \(1_A\) is \(1\) on \(A\)
-and \(0\) elsewhere. Its masses at \(1,0\) are \(\mathbb P(A)\)
-and \(1-\mathbb P(A)\), respectively.
+The cumulative distribution function (cdf) encodes the same law:
+\[
+ F_X(t)=\mathbb P(X\le t)=\sum_{x\le t}p_X(x).
+\]
+The lower-tail events are countable unions of fibres; conversely,
+\(\{X=x\}=\{X\le x\}\setminus\bigcup_{j\ge1}\{X\le x-1/j\}\).
+Thus for a discrete variable either family suffices for measurability.
+
+\begin{defi}[Indicator variable]
+For an event \(A\), define
+\[
+ 1_A(\omega)=\begin{cases}1,&\omega\in A,\\0,&\omega\notin A.\end{cases}
+\]
+Then \(\mathbb P(1_A=1)=\mathbb P(A)\) and
+\(\mathbb P(1_A=0)=1-\mathbb P(A)\).
+\end{defi}
+Indicators encode events numerically:
+\(1_{A\cap B}=1_A1_B\) and \(1_{A^c}=1-1_A\).
 
 \subsection{Discrete distributions and independence}
 
-A Bernoulli variable \(\operatorname{Bern}(p)\) has masses \(p\) at
-\(1\) and \(1-p\) at \(0\), where \(0\le p\le1\); an indicator
-has this law with \(p=\mathbb P(A)\). The binomial distribution
-\(\operatorname{Bin}(n,p)\) has masses
-\(\binom nk p^k(1-p)^{n-k}\) for \(0\le k\le n\).
-They sum to \((p+1-p)^n=1\).
-
-The \emph{joint mass function} records the masses of simultaneous
-values. Partitioning \(\{X=x\}\) into the joint fibres gives
-\[
-  \mathbb P(X=x)=\sum_y\mathbb P(X=x,Y=y).
-\]
-These marginal probabilities do not determine the joint law. On a fair die,
-set \(A=\{1,2\}\), \(B=\{1,2,3\}\), \(C=\{1,3,5\}\).
-The variables \(1_B,1_C\) are both \(\operatorname{Bern}(1/2)\),
-but \(1_A\le1_B\) always, whereas \(1_A\le1_C\) fails at \(2\).
+\subsubsection{Bernoulli and binomial distributions}
 
 \begin{defi}
-Discrete variables \(X_1,\ldots,X_n\) are \emph{independent} if
+A Bernoulli variable \(X\sim\operatorname{Bern}(p)\), \(0\le p\le1\),
+has masses
 \[
-  \mathbb P(X_1=x_1,\ldots,X_n=x_n)=\prod_i\mathbb P(X_i=x_i)
+ \mathbb P(X=1)=p,\qquad \mathbb P(X=0)=1-p.
 \]
-for every choice of the \(x_i\).
+It represents a single success/failure trial. In particular,
+\(1_A\sim\operatorname{Bern}(\mathbb P(A))\).
 \end{defi}
-It suffices to check values in their respective images.
-For subsets \(A_i\) of \(\mathbb R\), summing the identity over
-the countable sets \(A_i\cap\operatorname{Im}X_i\) gives
-\(\mathbb P(X_i\in A_i\text{ for all }i)=\prod_i\mathbb P(X_i\in A_i)\):
-the joint sum factors because its terms are nonnegative.
+\begin{defi}
+A binomial variable \(X\sim\operatorname{Bin}(n,p)\), \(n\ge0\),
+has mass function
+\[
+ \boxed{p_X(k)=\binom nk p^k(1-p)^{n-k},\qquad 0\le k\le n.}
+\]
+The masses sum to \((p+1-p)^n=1\) by the binomial theorem.
+\end{defi}
 
-Every subfamily of an independent family is independent: take
-the sets for omitted coordinates to be all of \(\mathbb R\).
-Functions of separate independent variables preserve independence,
-since their events pull back to events about the original variables.
+\subsubsection{Joint distributions and independence}
+
+\begin{defi}[Joint mass function]
+For discrete variables \(X,Y\) on a common probability space,
+\[
+ p_{X,Y}(x,y)=\mathbb P(X=x,Y=y).
+\]
+\end{defi}
+The events \(\{X=x,Y=y\}\) partition \(\{X=x\}\) as \(y\) varies.
+Consequently the marginal distributions are obtained by summation:
+\[
+ \boxed{p_X(x)=\sum_y p_{X,Y}(x,y),\qquad
+        p_Y(y)=\sum_x p_{X,Y}(x,y).}
+\]
+The converse is not generally possible.
 
 \begin{eg}
-For independent \(X_i\sim\operatorname{Bern}(p)\), a binary vector
-with exactly \(k\) ones has mass \(p^k(1-p)^{n-k}\). There are
-\(\binom nk\) such vectors, so the sum of the \(X_i\) is
-\(\operatorname{Bin}(n,p)\).
-\end{eg}
-\begin{eg}
-For a uniform permutation \(\sigma\) of \(n\ge2\) points,
-each \(\sigma(i)\) is uniform but
-\(\mathbb P(\sigma(1)=\sigma(2)=1)=0\), whereas the two marginal
-probabilities have product \(1/n^2\). Thus the entries are not independent.
+On a fair die set \(A=\{1,2\}\), \(B=\{1,2,3\}\), \(C=\{1,3,5\}\).
+Although \(1_B\) and \(1_C\) both have law \(\operatorname{Bern}(1/2)\),
+\(1_A\le1_B\) always, while \(1_A\le1_C\) fails at outcome \(2\).
+Their individual laws do not describe their joint dependence on \(1_A\).
 \end{eg}
 
+\begin{defi}[Independence of random variables]
+Discrete variables \(X_1,\ldots,X_n\) are independent if
+\[
+ \boxed{\mathbb P(X_1=x_1,\ldots,X_n=x_n)
+   =\prod_i\mathbb P(X_i=x_i)}
+\]
+for every choice of \(x_1,\ldots,x_n\).
+For an infinite family require independence of every finite subfamily.
+\end{defi}
+
+\begin{prop}
+If \(X_1,\ldots,X_n\) are independent, then for arbitrary subsets
+\(A_1,\ldots,A_n\) of \(\mathbb R\),
+\[
+ \mathbb P(X_1\in A_1,\ldots,X_n\in A_n)
+ =\prod_{i=1}^n\mathbb P(X_i\in A_i).
+\]
+\end{prop}
+\begin{proof}
+Restrict each \(A_i\) to \(\operatorname{Im}X_i\); the resulting
+sets are countable. By countable additivity and independence,
+\begin{align*}
+ \mathbb P(X_i\in A_i\text{ for all }i)
+ &=\sum_{x_1\in A_1}\cdots\sum_{x_n\in A_n}
+    \mathbb P(X_1=x_1,\ldots,X_n=x_n)\\
+ &=\prod_{i=1}^n\left(\sum_{x_i\in A_i}\mathbb P(X_i=x_i)\right).
+\end{align*}
+The rearrangement is valid since all terms are nonnegative.
+\end{proof}
+Taking \(A_i=\mathbb R\) for omitted variables proves independence
+of subfamilies. Functions \(f_i(X_i)\) of separate independent
+variables are also independent, by taking inverse images of sets.
+
+\begin{prop}[Binomial count]
+If \(X_1,\ldots,X_n\) are independent
+\(\operatorname{Bern}(p)\) variables, then
+\[
+ \boxed{S_n=\sum_{i=1}^n X_i\sim\operatorname{Bin}(n,p).}
+\]
+\end{prop}
+\begin{proof}
+The event \(S_n=k\) is the disjoint union of the binary
+configurations \((x_1,\ldots,x_n)\) with \(\sum x_i=k\).
+Each has probability
+\[
+ \prod_{i=1}^n\mathbb P(X_i=x_i)=p^k(1-p)^{n-k}.
+\]
+There are \(\binom nk\) choices of the successful positions, giving
+\(\mathbb P(S_n=k)=\binom nk p^k(1-p)^{n-k}\).
+\end{proof}
+
+\begin{eg}[Sampling without replacement]
+For a uniform permutation \(\sigma\) of \(n\ge2\) points, each
+\(\sigma(i)\) is uniform, but
+\[
+ \mathbb P(\sigma(1)=1,\sigma(2)=1)=0
+ \ne\frac1{n^2}
+ =\mathbb P(\sigma(1)=1)\mathbb P(\sigma(2)=1).
+\]
+Thus the entries are not independent despite their identical laws.
+\end{eg}
+
+\subsubsection{Multinomial distribution}
 For \(n\) independent trials each assigning one label \(j\) with
 probability \(p_j\), where \(\sum_jp_j=1\), the counts \(K_j\)
 have the \emph{multinomial law}. For nonnegative \(k_j\) summing
@@ -106,16 +213,47 @@ The factorial ratio counts the assignments of labels; independence
 gives the same product of probabilities for each assignment. The
 individual counts are binomial but their sum is fixed.
 
-For \(0<p\le1\), the geometric law used here counts the number
-of independent Bernoulli trials up to and including the first
-success. Its masses are \(p(1-p)^{k-1}\) for \(k\ge1\), since
-\(k-1\) failures precede the success. Their sum is
-\(p/[1-(1-p)]=1\). Counting failures instead gives masses
-\(p(1-p)^k\) for \(k\ge0\).
+\subsubsection{Geometric distribution}
 
-For \(\lambda>0\), a \(\operatorname{Po}(\lambda)\) variable has
-masses \(e^{-\lambda}\lambda^k/k!\) for \(k\ge0\), which
-sum to \(1\) by the exponential series.
+\begin{defi}
+The geometric variable \(X\sim\operatorname{Geom}(p)\),
+\(0<p\le1\), counts the trials up to and including the first
+success in independent Bernoulli trials:
+\[
+ \boxed{\mathbb P(X=k)=(1-p)^{k-1}p,\qquad k=1,2,\ldots.}
+\]
+\end{defi}
+Writing \(q=1-p\), independence gives the probability of
+\(k-1\) failures followed by one success as \(q^{k-1}p\).
+The masses sum to \(p\sum_{j\ge0}q^j=p/(1-q)=1\).
+Thus the first success occurs almost surely.
+Counting failures instead gives \(Y=X-1\), with
+\(\mathbb P(Y=k)=q^kp\), \(k\ge0\).
+
+The tail probability has a particularly simple form:
+\[
+ \mathbb P(X>k)=q^k,\qquad k\ge0,
+\]
+since the first \(k\) trials must all fail. For nonnegative integers
+\(m,n\) with \(\mathbb P(X>m)>0\),
+\[
+ \mathbb P(X>m+n\mid X>m)=q^n=\mathbb P(X>n).
+\]
+This is the memoryless property: after \(m\) failures the waiting
+time for success has its original distribution.
+
+\subsubsection{Poisson distribution}
+
+\begin{defi}
+A Poisson variable \(X\sim\operatorname{Po}(\lambda)\), \(\lambda>0\),
+has mass function
+\[
+ \boxed{\mathbb P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!},
+                   \qquad k=0,1,\ldots.}
+\]
+\end{defi}
+Normalisation follows from the exponential series:
+\(e^{-\lambda}\sum_{k\ge0}\lambda^k/k!=1\).
 
 Think of \(n\) independent intervals, each with arrival probability
 \(\lambda/n\).
@@ -142,61 +280,110 @@ imply convergence of means.
 
 \subsection{Expectation}
 
-For a nonnegative discrete variable set
-\(\mathbb E[X]=\sum_x x\,\mathbb P(X=x)\) in \([0,\infty]\),
-summing over its image. When \(\Omega\) is countable with measurable
-singletons, grouping outcomes by \(X\) also gives
-\(\sum_{\omega\in\Omega}X(\omega)\mathbb P(\{\omega\})\).
-
-\begin{eg}
-The mean of a fair die is \((1+\cdots+6)/6=7/2\), not a possible
-score. For \(X\sim\operatorname{Bin}(n,p)\), use
-\(k\binom nk=n\binom{n-1}{k-1}\). With \(j=k-1\),
+\begin{defi}[Expectation]
+For a nonnegative discrete random variable \(X\), define
 \[
- \mathbb E[X]=np\sum_{j=0}^{n-1}
-    \binom{n-1}{j}p^j(1-p)^{n-1-j}=np .
+ \boxed{\mathbb E[X]=\sum_{x\in\operatorname{Im}X}x\,p_X(x)
+        \in[0,\infty].}
 \]
-For \(X\sim\operatorname{Po}(\lambda)\), cancel
-\(k/k!=1/(k-1)!\) in the terms with \(k\ge1\), giving
-\(\mathbb E[X]=\lambda e^{-\lambda}\sum_{j\ge0}\lambda^j/j!=\lambda\).
+For a general \(X\), put \(X^+=\max(X,0)\), \(X^-=\max(-X,0)\)
+and write \(X=X^+-X^-\). Define
+\(\mathbb E[X]=\mathbb E[X^+]-\mathbb E[X^-]\) provided the
+two terms are not both infinite.
+\end{defi}
+In particular, \(X\) is integrable if and only if both parts
+have finite expectation, equivalently
+\[
+ \boxed{\mathbb E[|X|]=\sum_x |x|p_X(x)<\infty.}
+\]
+For integrable \(X\), the series \(\sum_x xp_X(x)\) converges
+absolutely and may be rearranged. If just one part is infinite,
+the expectation is \(+\infty\) or \(-\infty\).
+
+When \(\Omega\) is countable with measurable singletons, grouping
+outcomes by their values gives
+\[
+ \mathbb E[X]=\sum_x x\sum_{\omega:X(\omega)=x}\mathbb P(\{\omega\})
+ =\sum_{\omega\in\Omega}X(\omega)\mathbb P(\{\omega\}),
+\]
+whenever the expectation is defined.
+
+\begin{eg}[Means of standard distributions]
+\begin{enumerate}
+ \item For a fair die,
+ \(\mathbb E[X]=(1+\cdots+6)/6=7/2\).
+ The mean need not be a possible value.
+ \item For \(X\sim\operatorname{Bin}(n,p)\) with \(n\ge1\),
+ \begin{align*}
+ \mathbb E[X]&=\sum_{k=1}^n k\binom nk p^k(1-p)^{n-k}\\
+ &=np\sum_{k=1}^n\binom{n-1}{k-1}
+                 p^{k-1}(1-p)^{n-k}\\
+ &=np.
+ \end{align*}
+ We used \(k\binom nk=n\binom{n-1}{k-1}\), so the remaining
+ sum is the total mass of a binomial law with \(n-1\) trials.
+ \item For \(X\sim\operatorname{Po}(\lambda)\),
+ \begin{align*}
+ \mathbb E[X]&=e^{-\lambda}\sum_{k\ge1}\frac{k\lambda^k}{k!}\\
+ &=\lambda e^{-\lambda}\sum_{k\ge1}\frac{\lambda^{k-1}}{(k-1)!}
+ =\lambda.
+ \end{align*}
+\end{enumerate}
 \end{eg}
 
-For general \(X\), write \(X=X^+-X^-\), where the positive and
-negative parts are nonnegative. Define its expectation by
-\(\mathbb E[X^+]-\mathbb E[X^-]\) except when both terms
-are infinite. If exactly one is infinite the expectation is
-\(+\infty\) or \(-\infty\) as appropriate. If both are finite,
-\(X\) is \emph{integrable}, equivalently
-\(\sum_x |x|\mathbb P(X=x)<\infty\).
-
-\begin{eg}
-The law \(6/(\pi^2k^2)\) on \(k\ge1\) is normalised by the
-sum of \(k^{-2}\), but its mean is \(+\infty\) by the harmonic
-series. The symmetric law \(3/(\pi^2k^2)\) on the nonzero integers
-has two infinite expectation parts; its expectation is undefined,
-not zero by symmetric cancellation.
+\begin{eg}[Infinite and undefined expectations]
+\begin{enumerate}
+ \item Let \(\mathbb P(X=k)=6/(\pi^2 k^2)\) for \(k\ge1\).
+ This is normalised since \(\sum_{k\ge1}k^{-2}=\pi^2/6\), but
+ \[
+ \mathbb E[X]=\frac6{\pi^2}\sum_{k\ge1}\frac1k=+\infty.
+ \]
+ \item For the symmetric law \(\mathbb P(Y=k)=3/(\pi^2 k^2)\)
+ on \(\mathbb Z\setminus\{0\}\),
+ \[
+ \mathbb E[Y^+]=\mathbb E[Y^-]
+ =\frac3{\pi^2}\sum_{k\ge1}\frac1k=+\infty.
+ \]
+ Hence \(\mathbb E[Y]\) is undefined, not zero. Symmetric
+ cancellation would amount to subtracting two divergent sums.
+\end{enumerate}
 \end{eg}
 
 \subsubsection{Linearity and indicator arguments}
 
-If \(X\ge0\), its expectation is nonnegative and equals zero
-precisely when \(X=0\) almost surely: every strictly positive value
-must have zero mass. In particular \(\mathbb E[1_A]=\mathbb P(A)\).
-
-\begin{prop}
-Expectation is linear for integrable variables on the same space,
-without an independence assumption. It is monotone:
-if \(X\ge Y\) pointwise, then \(\mathbb E[X]\ge\mathbb E[Y]\).
+\begin{prop}[Properties of expectation]
+\begin{enumerate}
+ \item For \(X\ge0\), \(\mathbb E[X]\ge0\), with equality if and
+ only if \(X=0\) almost surely.
+ \item For integrable \(X,Y\) and constants \(a,b\),
+ \[
+ \boxed{\mathbb E[aX+bY]=a\mathbb E[X]+b\mathbb E[Y].}
+ \]
+ \item If \(X,Y\) are integrable and \(X\ge Y\) almost surely,
+ then \(\mathbb E[X]\ge\mathbb E[Y]\).
+\end{enumerate}
 \end{prop}
 \begin{proof}
-Using the joint mass and absolute convergence,
-\[
- \mathbb E[aX+bY]=\sum_{x,y}(ax+by)\mathbb P(X=x,Y=y)
-                =a\mathbb E[X]+b\mathbb E[Y].
-\]
-The equality follows by splitting and taking the two marginals.
-If \(X\ge Y\), apply nonnegativity to \(X-Y\).
+\begin{enumerate}
+ \item All terms \(xp_X(x)\) are nonnegative; their sum vanishes
+ precisely when \(p_X(x)=0\) for all \(x>0\).
+ \item The joint mass function gives
+ \begin{align*}
+ \mathbb E[aX+bY]
+ &=\sum_{x,y}(ax+by)p_{X,Y}(x,y)\\
+ &=a\sum_x x\sum_y p_{X,Y}(x,y)
+   +b\sum_y y\sum_x p_{X,Y}(x,y)\\
+ &=a\mathbb E[X]+b\mathbb E[Y].
+ \end{align*}
+ Absolute convergence follows from
+ \(\mathbb E[|aX+bY|]\le |a|\mathbb E[|X|]+|b|\mathbb E[|Y|]\),
+ obtained by bounding the joint sum term by term.
+ \item Apply (i) and (ii) to \(X-Y\ge0\) almost surely.
+\end{enumerate}
 \end{proof}
+Linearity does not require independence. In particular,
+\(\mathbb E[1_A]=\mathbb P(A)\), so counting occurrences of
+events can be reduced to computing their individual probabilities.
 
 \begin{eg}[Fixed points]
 For a uniform permutation, let \(A_i=\{\sigma(i)=i\}\).
@@ -210,18 +397,36 @@ The events need not be independent: this is only a mean calculation.
 For a binomial count the same indicator argument gives \(np\).
 \end{eg}
 
-\begin{prop}[Tail sum]
-For a nonnegative integer-valued \(X\),
+\begin{prop}[Tail sum formula]
+If \(X\) is a nonnegative integer-valued random variable, then
 \[
-  \mathbb E[X]=\sum_{k\ge1}\mathbb P(X\ge k).
+ \boxed{\mathbb E[X]=\sum_{k\ge1}\mathbb P(X\ge k).}
 \]
+The formula also holds when the expectation is infinite.
 \end{prop}
 \begin{proof}
-Pointwise \(X=\sum_{k\ge1}1_{\{X\ge k\}}\): if \(X=7\),
-exactly the first seven terms equal \(1\). Taking expectations
-and interchanging nonnegative sums proves the identity,
-including infinite values.
+Pointwise,
+\[
+ X=\sum_{k\ge1}1_{\{X\ge k\}},
+\]
+since for \(X=m\) exactly the first \(m\) indicators equal \(1\).
+Equivalently, arrange the terms of the expectation as follows:
+\begin{align*}
+ \mathbb E[X]
+ &=\sum_{m\ge1}\underbrace{(1+\cdots+1)}_{m}p_X(m)\\
+ &=\sum_{k\ge1}\sum_{m\ge k}p_X(m)
+ =\sum_{k\ge1}\mathbb P(X\ge k).
+\end{align*}
+The interchange is valid because all terms are nonnegative.
 \end{proof}
+
+\begin{eg}[Mean waiting time]
+For \(X\sim\operatorname{Geom}(p)\),
+\(\mathbb P(X\ge k)=(1-p)^{k-1}\), so
+\[
+ \mathbb E[X]=\sum_{k\ge1}(1-p)^{k-1}=\boxed{\frac1p}.
+\]
+\end{eg}
 
 \begin{thm}[Markov's inequality]
 For \(X\ge0\) and \(a>0\), \(\mathbb P(X\ge a)\le\mathbb E[X]/a\).
@@ -235,121 +440,240 @@ is not specific to discrete variables.
 
 \subsubsection{Expectation of a function}
 
-For discrete \(X\), \(f(X)\) is discrete because its fibres
-are countable unions of fibres of \(X\). Whenever the
-expectation is defined,
+\begin{prop}
+If \(X\) is discrete and \(f:\mathbb R\to\mathbb R\), then
+\(f(X)\) is discrete. Whenever the expectation is defined,
 \[
-  \mathbb E[f(X)]=\sum_x f(x)\mathbb P(X=x).
+ \boxed{\mathbb E[f(X)]=\sum_x f(x)p_X(x).}
 \]
-To see this, group terms with \(f(x)=y\); their combined
-mass is \(\mathbb P(f(X)=y)\). With a signed function,
-group its positive and negative contributions separately.
+\end{prop}
+\begin{proof}
+The image of \(f(X)\) is countable, and its fibres
+\(\{f(X)=y\}=\bigcup_{x:f(x)=y}\{X=x\}\) are measurable.
+For \(f(X)\ge0\),
+\begin{align*}
+ \mathbb E[f(X)]
+ &=\sum_y y\,\mathbb P(f(X)=y)\\
+ &=\sum_y y\sum_{x:f(x)=y}p_X(x)
+ =\sum_x f(x)p_X(x).
+\end{align*}
+For signed \(f\), apply the same argument separately to its
+positive and negative parts.
+\end{proof}
+There is no need to find the distribution of \(f(X)\) first.
 
 \subsection{Variance and covariance}
 
-A point mass at zero, the uniform law on \(\{-n,\ldots,n\}\),
-an equal mixture at \(-n,n\), and the symmetric walk endpoint
-\(n-2B\) for \(B\sim\operatorname{Bin}(n,1/2)\) all have mean
-zero. The mean alone does not describe their spread.
+The mean does not describe the spread of a distribution.
+For instance, the constant zero, a uniform variable on
+\(\{-n,\ldots,n\}\), and a variable taking \(\pm n\) with equal
+probabilities all have mean zero, but very different dispersion.
 
-The \(j\)th raw moment is \(\mathbb E[X^j]\), when it exists.
-Variance is the second moment about the mean rather than about zero.
+\subsubsection{Variance and moment calculations}
 
 \begin{defi}
-If \(X\) has finite mean \(\mu\), its variance is
-\(\operatorname{Var}(X)=\mathbb E[(X-\mu)^2]\).
+The \(j\)th raw moment of \(X\) is \(\mathbb E[X^j]\), when
+defined. If \(X\) has finite mean \(\mu\), its variance is
+\[
+ \boxed{\operatorname{Var}(X)=\mathbb E[(X-\mu)^2].}
+\]
+The standard deviation is
+\(\sigma=\sqrt{\operatorname{Var}(X)}\).
 \end{defi}
-It is nonnegative, vanishing exactly if \(X=\mu\) almost surely.
-For finite second moment, expansion gives
-\[
-  \operatorname{Var}(X)=\mathbb E[X^2]-\mu^2 .
-\]
-The centred variable for \(aX+b\) is \(a(X-\mu)\), so
-translation does not change variance and scaling multiplies
-it by \(a^2\).
 
-For square-integrable \(X\) and any constant \(c\),
-\[
- \mathbb E[(X-c)^2]=\operatorname{Var}(X)+(c-\mu)^2.
-\]
-The cross term is \(2(\mu-c)\mathbb E[X-\mu]=0\).
-Thus the mean uniquely minimises mean squared distance to a constant.
-
-\begin{eg}
-For \(X\sim\operatorname{Po}(\lambda)\), cancel
-\(k(k-1)/k!=1/(k-2)!\) in the terms \(k\ge2\).
-This gives \(\mathbb E[X(X-1)]=\lambda^2\), hence
-\(\mathbb E[X^2]=\lambda^2+\lambda\) and
-\(\operatorname{Var}(X)=\lambda\). For the source's
-trials-counting \(Y\sim\operatorname{Geom}(p)\), the quoted
-mean and variance are \(1/p\) and \((1-p)/p^2\); the source
-leaves their calculations as exercises. For small \(p\) that
-variance is close to the square of the mean, whereas for
-Poisson the variance equals the mean. For a Bernoulli \(U\),
-\(U^2=U\), giving variance \(p(1-p)\).
-\end{eg}
-
-For comparison, the binomial mass function itself gives the second
-factorial moment. For \(n\ge2\),
-\[
- \begin{aligned}
- \mathbb E[X(X-1)]
-   &=\sum_{k=2}^{n}k(k-1)\binom nk p^k(1-p)^{n-k}\\
-   &=n(n-1)p^2
-       \sum_{j=0}^{n-2}\binom{n-2}{j}p^j(1-p)^{n-2-j}
-     =n(n-1)p^2.
- \end{aligned}
-\]
-Together with \(\mathbb E[X]=np\), this also yields
-\(\operatorname{Var}(X)=np(1-p)\); for \(n=0,1\) the result
-follows from the constant and Bernoulli laws.
-
-\begin{prop}
-If \(X,Y\) are independent and \(f(X),g(Y)\) are integrable,
-then \(\mathbb E[f(X)g(Y)]=\mathbb E[f(X)]\mathbb E[g(Y)]\).
+\begin{prop}[Properties of variance]
+For \(X\) with finite second moment,
+\begin{enumerate}
+ \item \(\operatorname{Var}(X)\ge0\), with equality precisely
+ when \(X=\mu\) almost surely.
+ \item \(\boxed{\operatorname{Var}(X)=\mathbb E[X^2]-\mathbb E[X]^2.}\)
+ \item \(\boxed{\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X).}\)
+\end{enumerate}
 \end{prop}
 \begin{proof}
-Write the left as a joint-mass sum and replace the joint mass
-by the product of marginals. The corresponding absolute sum
-is the product of the two finite absolute moments, so the
-signed sum factors. Examples include \(f(x)=x,\ g(y)=y\), or
-powers or exponentials when the moments exist.
+The first follows from nonnegativity of the squared deviation.
+For the second,
+\[
+ \mathbb E[(X-\mu)^2]=\mathbb E[X^2]-2\mu\mathbb E[X]+\mu^2
+                    =\mathbb E[X^2]-\mu^2.
+\]
+For the third, the mean of \(aX+b\) is \(a\mu+b\), so its
+centred variable is \(a(X-\mu)\). Squaring and taking expectations
+gives the result.
 \end{proof}
 
-For independent variables with finite second moments,
-variances add: the cross term in the centred square of the sum
-vanishes by the product formula, since each centred mean is zero.
-Thus \(\operatorname{Var}(\operatorname{Bin}(n,p))=np(1-p)\)
-from the sum of Bernoulli trials.
+More generally, for any constant \(c\), write
+\(X-c=(X-\mu)+(\mu-c)\). The cross term has mean zero:
+\[
+ \boxed{\mathbb E[(X-c)^2]=\operatorname{Var}(X)+(\mu-c)^2.}
+\]
+Thus the mean uniquely minimises mean squared distance to a constant.
 
-\begin{defi}
+\begin{eg}[Variance of standard distributions]
+\begin{enumerate}
+ \item \(X\sim\operatorname{Bern}(p)\). Since \(X^2=X\),
+ \[
+ \operatorname{Var}(X)=p-p^2=p(1-p).
+ \]
+
+ \item \(X\sim\operatorname{Po}(\lambda)\). Rather than calculate
+ the second moment directly, use the factorial moment:
+ \begin{align*}
+ \mathbb E[X(X-1)]
+ &=e^{-\lambda}\sum_{k\ge2}k(k-1)\frac{\lambda^k}{k!}\\
+ &=\lambda^2 e^{-\lambda}\sum_{j\ge0}\frac{\lambda^j}{j!}
+ =\lambda^2.
+ \end{align*}
+ Since \(X^2=X(X-1)+X\), we have
+ \[
+ \mathbb E[X^2]=\lambda^2+\lambda,\qquad
+ \boxed{\operatorname{Var}(X)=\lambda.}
+ \]
+
+ \item \(X\sim\operatorname{Geom}(p)\). Put \(q=1-p\).
+ Differentiating the geometric series twice for \(|q|<1\),
+ \[
+ \sum_{k\ge1} kq^{k-1}=\frac1{(1-q)^2},\qquad
+ \sum_{k\ge2}k(k-1)q^{k-2}=\frac2{(1-q)^3}.
+ \]
+ Thus \(\mathbb E[X]=1/p\) and
+ \[
+ \mathbb E[X(X-1)]=pq\frac2{(1-q)^3}=\frac{2q}{p^2}.
+ \]
+ Therefore
+ \[
+ \operatorname{Var}(X)=\frac{2q}{p^2}+\frac1p-\frac1{p^2}
+                     =\boxed{\frac{1-p}{p^2}}.
+ \]
+ For small \(p\) this variance is approximately the square of the mean.
+
+ \item \(X\sim\operatorname{Bin}(n,p)\). For \(n\ge2\), use
+ \(k(k-1)\binom nk=n(n-1)\binom{n-2}{k-2}\):
+ \begin{align*}
+ \mathbb E[X(X-1)]
+ &=\sum_{k=2}^n k(k-1)\binom nk p^k(1-p)^{n-k}\\
+ &=n(n-1)p^2
+    \sum_{j=0}^{n-2}\binom{n-2}{j}p^j(1-p)^{n-2-j}\\
+ &=n(n-1)p^2.
+ \end{align*}
+ Hence
+ \[
+ \operatorname{Var}(X)=n(n-1)p^2+np-(np)^2
+ =\boxed{np(1-p)}.
+ \]
+ The cases \(n=0,1\) follow from the constant and Bernoulli laws.
+ A second derivation using independence follows below.
+\end{enumerate}
+\end{eg}
+
+\subsubsection{Products and sums of independent variables}
+
+\begin{prop}[Expectation of a product]
+If \(X,Y\) are independent and \(f(X),g(Y)\) are integrable, then
+\[
+ \boxed{\mathbb E[f(X)g(Y)]=\mathbb E[f(X)]\mathbb E[g(Y)].}
+\]
+\end{prop}
+\begin{proof}
+By independence,
+\begin{align*}
+ \mathbb E[f(X)g(Y)]
+ &=\sum_{x,y}f(x)g(y)\mathbb P(X=x,Y=y)\\
+ &=\sum_{x,y}f(x)g(y)p_X(x)p_Y(y)\\
+ &=\left(\sum_x f(x)p_X(x)\right)
+   \left(\sum_y g(y)p_Y(y)\right).
+\end{align*}
+The corresponding absolute sum is
+\(\mathbb E[|f(X)|]\mathbb E[|g(Y)|]<\infty\), justifying the
+factorisation.
+\end{proof}
+
+\begin{prop}[Variance of independent sums]
+If \(X_1,\ldots,X_n\) are independent with finite second moments, then
+\[
+ \boxed{\operatorname{Var}\left(\sum_i X_i\right)
+        =\sum_i\operatorname{Var}(X_i).}
+\]
+\end{prop}
+\begin{proof}
+For two variables with means \(\mu,\nu\),
+\begin{align*}
+ \operatorname{Var}(X+Y)
+ &=\mathbb E[((X-\mu)+(Y-\nu))^2]\\
+ &=\operatorname{Var}(X)+\operatorname{Var}(Y)
+   +2\mathbb E[(X-\mu)(Y-\nu)].
+\end{align*}
+Independence gives
+\(\mathbb E[(X-\mu)(Y-\nu)]
+=\mathbb E[X-\mu]\mathbb E[Y-\nu]=0\).
+For \(n\) variables, expanding the centred sum squared gives
+the same cancellation for every pair.
+\end{proof}
+
+\begin{eg}[Binomial variance by independence]
+Write \(X=\sum_{i=1}^n X_i\), where the \(X_i\) are independent
+\(\operatorname{Bern}(p)\) variables. Then
+\[
+ \mathbb E[X]=np,\qquad
+ \operatorname{Var}(X)=\sum_{i=1}^n p(1-p)=np(1-p).
+\]
+This avoids calculating the second factorial moment directly.
+\end{eg}
+
+\subsubsection{Covariance}
+
+\begin{defi}[Covariance]
 For \(X,Y\) with finite second moments,
 \[
- \operatorname{Cov}(X,Y)
-   =\mathbb E[(X-\mathbb E[X])(Y-\mathbb E[Y])].
+ \boxed{\operatorname{Cov}(X,Y)=
+   \mathbb E[(X-\mathbb E[X])(Y-\mathbb E[Y])].}
 \]
 \end{defi}
 The product is integrable by \(2|uv|\le u^2+v^2\).
-Expanding gives \(\operatorname{Cov}(X,Y)
-=\mathbb E[XY]-\mathbb E[X]\mathbb E[Y]\).
-Covariance is symmetric and bilinear, zero for a constant
-argument, unaffected by adding constants, and equal to variance
-when its arguments agree. Its sign describes an average
-association, not a pointwise monotone relation. In particular
-\(\operatorname{Cov}(aX,aY)=a^2\operatorname{Cov}(X,Y)\) and
+By expansion and linearity,
 \[
-\begin{aligned}
- \operatorname{Cov}\left(\sum_i a_iX_i,\sum_j b_jY_j\right)
-     &=\sum_{i,j}a_ib_j\operatorname{Cov}(X_i,Y_j),\\
- \operatorname{Var}\left(\sum_i X_i\right)
-     &=\sum_i\operatorname{Var}(X_i)
-        +2\sum_{i<j}\operatorname{Cov}(X_i,X_j).
-\end{aligned}
+ \operatorname{Cov}(X,Y)=\mathbb E[XY]-\mathbb E[X]\mathbb E[Y].
 \]
-Independence implies zero covariance. The reverse fails, for
-example for \(X\) uniform on \(\{-1,0,1\}\), \(Y=X^2\), by symmetry.
-In general variance need not add: taking \(Y=-X\) for nonconstant
-\(X\) makes the variance of the sum zero, not \(2\operatorname{Var}(X)\).
+Covariance is symmetric, bilinear, invariant under addition
+of constants, and \(\operatorname{Cov}(X,X)=\operatorname{Var}(X)\).
+In particular,
+\[
+ \operatorname{Cov}\left(\sum_i a_iX_i,\sum_j b_jY_j\right)
+ =\sum_{i,j}a_ib_j\operatorname{Cov}(X_i,Y_j).
+\]
+
+\begin{prop}[Variance of a general sum]
+For variables with finite second moments (not necessarily independent),
+\[
+ \boxed{\operatorname{Var}\left(\sum_i X_i\right)
+       =\sum_i\operatorname{Var}(X_i)
+         +2\sum_{i<j}\operatorname{Cov}(X_i,X_j).}
+\]
+\end{prop}
+\begin{proof}
+By bilinearity,
+\begin{align*}
+ \operatorname{Var}\left(\sum_i X_i\right)
+ &=\operatorname{Cov}\left(\sum_i X_i,\sum_j X_j\right)\\
+ &=\sum_{i,j}\operatorname{Cov}(X_i,X_j)\\
+ &=\sum_i\operatorname{Var}(X_i)
+   +2\sum_{i<j}\operatorname{Cov}(X_i,X_j).
+\end{align*}
+\end{proof}
+Independence implies zero covariance, by the expectation product
+formula. The converse fails: take \(X\) uniform on \(\{-1,0,1\}\),
+and \(Y=X^2\). Then
+\[
+ \mathbb E[X]=\mathbb E[X^3]=0,\qquad
+ \operatorname{Cov}(X,Y)=0,
+\]
+but \(Y\) is determined by \(X\) and the two are not independent.
+More concretely, \(\mathbb P(X=0,Y=0)=1/3\ne1/9\).
+A zero covariance rules out linear association, not general dependence.
+
+Variance does not in general add: for a nonconstant \(X\) with
+finite variance and \(Y=-X\), the two variances are equal but
+\(\operatorname{Var}(X+Y)=0\).
 
 \begin{eg}[A shared random factor]
 Let \(B_1,B_2,B_3\) be independent fair
@@ -436,45 +760,89 @@ inequality discussed in Section~\ref{pia:jensen}.
 
 \subsubsection{The distribution of a sum}
 
-The events \(\{X=n-k,Y=k\}\) partition \(\{X+Y=n\}\).
-For independent integer-valued \(X,Y\), this gives the convolution
+\begin{prop}[Convolution]
+If \(X,Y\) are independent integer-valued variables, then
 \[
- \mathbb P(X+Y=n)=\sum_k p_X(n-k)p_Y(k).
+ \boxed{p_{X+Y}(n)=\sum_k p_X(n-k)p_Y(k).}
 \]
-For independent Poisson variables of means \(\lambda,\mu\), the
-sum runs over \(0\le k\le n\). Factoring out
-\(e^{-(\lambda+\mu)}/n!\) leaves
-\(\sum_{k=0}^n\binom nk\lambda^{n-k}\mu^k=(\lambda+\mu)^n\).
-Thus their sum is Poisson with mean \(\lambda+\mu\); a second
-proof below uses generating functions.
+\end{prop}
+\begin{proof}
+The events \(\{X=n-k,Y=k\}\) partition \(\{X+Y=n\}\).
+By countable additivity,
+\[
+ \mathbb P(X+Y=n)=\sum_k\mathbb P(X=n-k,Y=k)
+                =\sum_k p_X(n-k)p_Y(k).
+\]
+\end{proof}
+
+\begin{eg}[Sum of independent Poisson variables]
+If \(X\sim\operatorname{Po}(\lambda)\) and
+\(Y\sim\operatorname{Po}(\mu)\) are independent, then
+\begin{align*}
+ \mathbb P(X+Y=n)
+ &=\sum_{k=0}^n e^{-\lambda}\frac{\lambda^{n-k}}{(n-k)!}
+                  e^{-\mu}\frac{\mu^k}{k!}\\
+ &=\frac{e^{-(\lambda+\mu)}}{n!}
+          \sum_{k=0}^n\binom nk\lambda^{n-k}\mu^k\\
+ &=e^{-(\lambda+\mu)}\frac{(\lambda+\mu)^n}{n!}.
+\end{align*}
+Hence \(X+Y\sim\operatorname{Po}(\lambda+\mu)\).
+A second proof uses generating functions in the next chapter.
+\end{eg}
 
 \subsection{Conditional expectation}
 
-\begin{defi}
-If \(\mathbb P(B)>0\) and \(X\) is integrable or nonnegative,
+\subsubsection{Conditioning on an event}
+
+Recall that \(\mathbb P(\,\cdot\mid B)\) is a probability measure
+whenever \(\mathbb P(B)>0\). Conditional expectation is the
+expectation with respect to this new measure.
+
+\begin{defi}[Conditional expectation given an event]
+For \(\mathbb P(B)>0\) and \(X\) integrable or nonnegative,
 \[
- \mathbb E[X\mid B]=\frac{\mathbb E[X1_B]}{\mathbb P(B)}
-                  =\sum_x x\,\mathbb P(X=x\mid B).
+ \boxed{\mathbb E[X\mid B]=\sum_x x\,\mathbb P(X=x\mid B)
+                   =\frac{\mathbb E[X1_B]}{\mathbb P(B)}.}
 \]
 \end{defi}
-Indeed, for \(x\ne0\), \(X1_B=x\) is precisely the event
-\(\{X=x\}\cap B\); the zero value contributes nothing.
-For a fair die, conditional on the score being prime, the
-three scores \(2,3,5\) each have mass \(1/3\), giving mean \(10/3\).
+For the second equality, note that when \(x\ne0\),
+\(\{X1_B=x\}=\{X=x\}\cap B\). Thus
+\begin{align*}
+ \sum_x x\,\mathbb P(X=x\mid B)
+ &=\frac1{\mathbb P(B)}\sum_{x\ne0}x\,\mathbb P(X=x,B)\\
+ &=\frac1{\mathbb P(B)}\sum_{x\ne0}x\,\mathbb P(X1_B=x)
+ =\frac{\mathbb E[X1_B]}{\mathbb P(B)}.
+\end{align*}
+
+\begin{eg}
+For a fair die \(X\), given that the score is prime, the
+possible scores \(2,3,5\) each have conditional probability \(1/3\).
+Thus \(\mathbb E[X\mid X\text{ prime}]=(2+3+5)/3=10/3\).
+\end{eg}
 
 \begin{thm}[Law of total expectation]
 For a finite or countable measurable partition \((B_i)\) with
 positive probabilities, and \(X\) integrable or nonnegative,
 \[
-  \mathbb E[X]=\sum_i\mathbb E[X\mid B_i]\mathbb P(B_i).
+ \boxed{\mathbb E[X]=\sum_i\mathbb E[X\mid B_i]\mathbb P(B_i).}
 \]
 \end{thm}
 \begin{proof}
-The summands are \(\mathbb E[X1_{B_i}]\).
-Use \(\sum_i1_{B_i}=1\) and interchange nonnegative sums,
-or apply that argument to the two parts of an integrable \(X\).
-For \(X=1_A\) this is the law of total probability.
+Since the \(B_i\) partition \(\Omega\),
+\(\sum_i1_{B_i}=1\) pointwise. Hence
+\begin{align*}
+ \sum_i\mathbb E[X\mid B_i]\mathbb P(B_i)
+ &=\sum_i\mathbb E[X1_{B_i}]\\
+ &=\mathbb E\left[X\sum_i1_{B_i}\right]=\mathbb E[X].
+\end{align*}
+For a countable partition, the interchange is justified by
+nonnegative sums for \(X\ge0\), and by applying that argument to
+\(X^+\) and \(X^-\) for integrable \(X\).
 \end{proof}
+With \(X=1_A\), this recovers the law of total probability.
+The general formula is useful when randomness occurs in stages.
+
+\subsubsection{Conditioning on a random variable}
 
 \begin{defi}[Conditioning on a discrete variable]
 For \(\mathbb P(Y=y)>0\), put
@@ -560,94 +928,219 @@ calculation; independence of \(N\) from the sequence is used.
 
 \subsection{Random walks and gambler's ruin}
 
-A discrete-time stochastic process is a sequence of random variables
-on a common probability space.
-For independent identically distributed increments \(X_i\),
-the \emph{random walk} starting at \(x\) is \(S_0=x\) and
-\(S_n=x+X_1+\cdots+X_n\). In the simple walk on \(\mathbb Z\),
-a step is \(+1\) with probability \(p\) and \(-1\) with probability
-\(q=1-p\). The symmetric case is \(p=q=1/2\).
-For example the probability of returning to \(x\) after two
-steps is \(pq+qp=2pq\).
+A discrete-time stochastic process is a sequence of random
+variables on a common probability space.
 
-\subsubsection{Which boundary is reached first?}
-
-Let \(\mathbb P_x,\mathbb E_x\) denote probability and expectation
-for a start at \(x\), and take \(0\le x\le a\) for a positive
-integer \(a\), with \(0<p,q<1\). Write
-\(T=\min\{n\ge0:S_n\in\{0,a\}\}\). Absorption is almost sure
-and \(\mathbb E_x[T]<\infty\): if a block has \(a\) successive
-positive steps it forces absorption by its end. Hence
-\(\mathbb P_x(T>ka)\le(1-p^a)^k\), summable in blocks.
-
-Put \(h_x=\mathbb P_x(S_T=a)\). Given the first step to \(z\),
-the subsequent increments are independent of that step and have the
-original law, so the remaining walk starts afresh at \(z\).
-The law of total probability gives
+\begin{defi}[Random walk]
+Let \(X_1,X_2,\ldots\) be independent identically distributed
+increments. A random walk starting from \(x\) is
 \[
- h_x=ph_{x+1}+qh_{x-1}\quad(0<x<a),\qquad h_0=0,\quad h_a=1.
+ S_0=x,\qquad S_n=x+X_1+\cdots+X_n.
 \]
-Assume \(0<p,q<1\). The trial \(h_x=\lambda^x\) gives
+In the simple random walk on \(\mathbb Z\),
+\(\mathbb P(X_i=1)=p\), \(\mathbb P(X_i=-1)=q=1-p\).
+For \(p=q=1/2\) the walk is symmetric.
+\end{defi}
+For example, returning to the starting point after two steps
+requires the increments \((+1,-1)\) or \((-1,+1)\), so
+\(\mathbb P(S_2=x)=pq+qp=2pq\).
+
+\subsubsection{Gambler's ruin: first-step analysis}
+
+A gambler has initial fortune \(x\), and wins or loses one unit
+per independent trial. Stop at fortune \(0\) (ruin) or \(a\)
+(target), where \(a\) is a positive integer. Let
+\(\mathbb P_x,\mathbb E_x\) denote probability and expectation
+for a walk started at \(x\). Define
+\[
+ T=\min\{n\ge0:S_n\in\{0,a\}\},\qquad 0\le x\le a.
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=.74cm,y=.50cm,>=stealth,font=\small]
+ \draw[->] (0,-.2)--(7.8,-.2) node[right] {time};
+ \draw[->] (0,-.4)--(0,5.6) node[above] {fortune};
+ \draw[dashed] (0,0)--(7.5,0);
+ \draw[dashed] (0,5)--(7.5,5);
+ \node[left] at (0,0) {\(0\)};
+ \node[left] at (0,5) {\(a\)};
+ \node[left] at (0,2) {\(x\)};
+ \draw[thick] (0,2)--(1,3)--(2,2)--(3,3)--(4,4)--(5,3)--(6,4)--(7,5);
+ \draw[black!55] (0,2)--(1,1)--(2,2)--(3,1)--(4,0);
+ \fill (7,5) circle(2pt) node[above left] {target};
+ \fill (4,0) circle(2pt) node[above right] {ruin};
+\end{tikzpicture}
+\end{center}
+
+Assume \(0<p,q<1\). Absorption occurs almost surely and \(T\)
+has finite mean. Indeed a block of \(a\) consecutive positive
+steps forces absorption if it has not occurred already.
+Independence across blocks gives
+\[
+ \mathbb P_x(T>ka)\le(1-p^a)^k.
+\]
+By the tail sum formula,
+\(\mathbb E_x[T]\le a\sum_{k\ge0}(1-p^a)^k<\infty\).
+
+\paragraph{The key idea.}
+Conditional on \(S_1=z\), the future increments retain the original
+law and are independent of the first step. The remaining path
+therefore has the law of a new random walk starting at \(z\):
+\[
+ \begin{array}{ccccc}
+ &&x&&\\[-2pt]
+ &\swarrow\,q&&p\,\searrow&\\
+ x-1&&&&x+1
+ \end{array}
+\]
+Use total probability for a hitting probability, and total
+expectation for an expected hitting time.
+
+\begin{prop}[Probability of reaching the target before ruin]
+Let \(h_x=\mathbb P_x(S_T=a)\). Then
+\[
+ \boxed{
+ h_x=\begin{cases}
+ \dfrac{(q/p)^x-1}{(q/p)^a-1},&p\ne q,\\[6pt]
+ x/a,&p=q.
+ \end{cases}}
+\]
+\end{prop}
+\begin{proof}
+\textit{(i) Derive the recurrence.} For \(0<x<a\),
+\begin{align*}
+ h_x&=\mathbb P_x(S_T=a\mid S_1=x+1)p
+      +\mathbb P_x(S_T=a\mid S_1=x-1)q\\
+ &=ph_{x+1}+qh_{x-1}.
+\end{align*}
+At the boundaries we have already stopped: \(h_0=0\), \(h_a=1\).
+Thus the boundary-value problem is
+\[
+ \boxed{ph_{x+1}-h_x+qh_{x-1}=0,\quad h_0=0,\ h_a=1.}
+\]
+
+\textit{(ii) Solve the homogeneous difference equation.}
+Trying \(h_x=\lambda^x\) gives the characteristic equation
 \[
  p\lambda^2-\lambda+q=(\lambda-1)(p\lambda-q)=0.
 \]
-Two successive values determine any solution of the recurrence.
-Thus its general solution is
+As \(p,q>0\), two successive values determine the solution.
+For \(p\ne q\) the two distinct roots give
+\(h_x=A+B(q/p)^x\).
+The endpoint equations are
 \[
- h_x=\begin{cases}
- A+B(q/p)^x,&p\ne q,\\
- A+Bx,&p=q.
- \end{cases}
+ A+B=0,\qquad A+B(q/p)^a=1,
 \]
-In the second case, the root \(1\) is repeated. The boundary conditions give
-\[
- h_x=\begin{cases}
-   \dfrac{(q/p)^x-1}{(q/p)^a-1},&p\ne q,\\[4pt]
-   x/a,&p=q.
- \end{cases}
-\]
-In the symmetric game this yields \(\mathbb E_x[S_T]=a(x/a)=x\),
-as expected in a fair game. If \(p=0\) or \(q=0\), an interior
-start simply runs deterministically to the corresponding boundary.
+giving the first formula. For \(p=q\), the repeated root is \(1\).
+The independent solutions \(1,x\) give \(h_x=A+Bx\).
+The conditions \(h_0=0,h_a=1\) give \(A=0,B=1/a\).
+\end{proof}
+In the symmetric case \(\mathbb E_x[S_T]=a h_x=x\), consistent
+with a fair game. If \(p=0\) or \(q=0\), an interior start runs
+deterministically to \(0\) or \(a\).
 
 \subsubsection{Expected time to absorption}
 
-With \(\tau_x=\mathbb E_x[T]\), the same first-step argument
-must count the initial step:
+\begin{prop}
+Let \(\tau_x=\mathbb E_x[T]\) for the same walk. Then
 \[
- \tau_x=1+p\tau_{x+1}+q\tau_{x-1}\quad(0<x<a),\qquad
- \tau_0=\tau_a=0.
+ \boxed{\tau_x=\begin{cases}
+ \dfrac{x-a h_x}{q-p},&p\ne q,\\[5pt]
+ x(a-x),&p=q.
+ \end{cases}}
 \]
-For \(p\ne q\), the operator \(p\tau_{x+1}-\tau_x+q\tau_{x-1}\)
-applied to \(x/(q-p)\) gives \(-1\).
-Adding a homogeneous solution to match the endpoints yields
-\(\tau_x=(x-a h_x)/(q-p)\), since \(h\) is homogeneous and
-satisfies \(h_0=0,h_a=1\). For \(p=q=1/2\), the average of
-\((x+1)^2,(x-1)^2\) minus \(x^2\) is \(1\); hence
-\(-x^2\) is a particular solution. The general solution is
-\(A+Bx-x^2\), and the endpoints give \(A=0,\ B=a\). Thus
-\(\boxed{\tau_x=x(a-x)}\) for the symmetric walk.
+\end{prop}
+\begin{proof}
+\textit{(i) Derive the recurrence.}
+Conditional on the first step, the remaining time has the
+distribution of the absorption time from the new position.
+Counting the initial step as well,
+\begin{align*}
+ \tau_x&=p(1+\mathbb E_{x+1}[T])
+          +q(1+\mathbb E_{x-1}[T])\\
+ &=1+p\tau_{x+1}+q\tau_{x-1}.
+\end{align*}
+Hence
+\[
+ \boxed{p\tau_{x+1}-\tau_x+q\tau_{x-1}=-1,\quad
+        \tau_0=\tau_a=0.}
+\]
+
+\textit{(ii) Solve the inhomogeneous difference equation.}
+Write \(L[f]_x=pf_{x+1}-f_x+qf_{x-1}\).
+The homogeneous solutions were determined above.
+For \(p\ne q\),
+\[
+ L[x]_x=p(x+1)-x+q(x-1)=p-q,
+\]
+so \(x/(q-p)\) is a particular solution. Since \(L[h]=0\),
+subtracting \(a h_x/(q-p)\) preserves the equation and gives
+zero at both boundaries. Thus \(\tau_x=(x-a h_x)/(q-p)\).
+
+For \(p=q=1/2\), \(L[x]=0\), so try a quadratic:
+\[
+ L[x^2]_x=\tfrac12(x+1)^2-x^2+\tfrac12(x-1)^2=1.
+\]
+The general solution is therefore \(\tau_x=A+Bx-x^2\).
+The boundary conditions give \(A=0,B=a\), hence
+\(\tau_x=x(a-x)\).
+\end{proof}
+The extra \(1\) in the time recurrence is the contribution of
+the first step; no such term appears in the probability recurrence.
 
 \subsubsection{The unbounded walk}
 
-Start at \(x>0\) with no upper boundary, and let \(T_0\) be
-the first visit to zero, with \(T_0=\infty\) if it never occurs.
-The events of hitting \(0\) before \(a\) increase with \(a>x\).
-Their union is \(\{T_0<\infty\}\), because any finite path to
-zero has a largest visited level. Thus
+\begin{prop}[Probability of eventual ruin]
+Start at \(x>0\) with no upper boundary, and let
+\(T_0=\inf\{n\ge0:S_n=0\}\), with \(\inf\varnothing=\infty\).
+Then
 \[
- \mathbb P_x(T_0<\infty)=\lim_{a\to\infty}(1-h_x)
-     =\begin{cases}
-         (q/p)^x,&p>q,\\
-         1,&p\le q.
-       \end{cases}
+ \boxed{\mathbb P_x(T_0<\infty)=
+ \begin{cases}
+ (q/p)^x,&p>q,\\
+ 1,&p\le q.
+ \end{cases}}
 \]
-Here \(1-(q/p)^x\) when \(p>q\) is the probability of avoiding
-zero, not of hitting it. The formulas also agree with the
-deterministic cases \(p=0,1\). In the symmetric walk \(T_0\)
-is finite almost surely, but its mean is infinite: it dominates
-the time to hit \(0\) or \(a\), whose mean \(x(a-x)\) diverges
-as \(a\to\infty\).
+\end{prop}
+\begin{proof}
+For each integer \(a>x\), let \(A_a\) be the event of reaching
+\(0\) before \(a\). Since the steps are of size one,
+\(A_a\subseteq A_{a+1}\), and
+\[
+ \bigcup_{a>x}A_a=\{T_0<\infty\}.
+\]
+Indeed, any finite path to \(0\) has a finite maximum, and so
+belongs to \(A_a\) for sufficiently large \(a\).
+By continuity of probability from below,
+\[
+ \mathbb P_x(T_0<\infty)=\lim_{a\to\infty}(1-h_x).
+\]
+Put \(r=q/p\) for \(0<p<1\).
+\begin{itemize}
+ \item \(p>q\): \(r<1\), and \(h_x=(r^x-1)/(r^a-1)
+ \to1-r^x\).
+ \item \(p<q\): \(r>1\), and \(h_x\to0\).
+ \item \(p=q\): \(h_x=x/a\to0\).
+\end{itemize}
+Substitution gives the result; \(p=0,1\) are deterministic.
+\end{proof}
+Note that for \(p>q\), the probability of avoiding ruin is
+\(1-(q/p)^x\), rather than the probability of ruin.
+
+\begin{cor}[Almost sure absorption with infinite mean]
+In the symmetric unbounded walk, \(T_0\) is finite almost surely,
+but \(\mathbb E_x[T_0]=\infty\) for \(x>0\).
+\end{cor}
+\begin{proof}
+Let \(T_{0,a}\) be the first hitting time of either \(0\) or \(a\).
+Then \(T_{0,a}\le T_0\) pointwise, so for all \(a>x\),
+\[
+ \mathbb E_x[T_0]\ge\mathbb E_x[T_{0,a}]=x(a-x).
+\]
+Let \(a\to\infty\).
+\end{proof}
+Almost sure finiteness of a random variable does not imply
+integrability.
 
 \begin{remark}[An alternative argument for the infinite mean]
 In the symmetric walk, let \(m=\mathbb E_1[T_0]\). To hit zero
