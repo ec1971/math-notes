@@ -17,186 +17,418 @@ $d\mathbf S=\mathbf n\,dS$ directed outwards,
 \]
 \end{thm}
 
-For regions shrinking to a point $\mathbf x$, continuity makes the
-average of $\nabla\cdot\mathbf F$ tend to its value there. Thus
+\paragraph{Local interpretation.}
+Let $V_\varepsilon$ be a family of volumes shrinking to a point
+$\mathbf x$ (for instance balls centred at $\mathbf x$).
+Write $g=\nabla\cdot\mathbf F$. By Gauss' theorem,
 \[
- \nabla\cdot\mathbf F(\mathbf x)
-   =\lim_{V\to\{\mathbf x\}}\frac1{\operatorname{vol}(V)}
-                    \int_{\partial V}\mathbf F\cdot d\mathbf S.
+ \frac1{\operatorname{vol}(V_\varepsilon)}
+ \int_{\partial V_\varepsilon}\mathbf F\cdot d\mathbf S
+ =\frac1{\operatorname{vol}(V_\varepsilon)}
+ \int_{V_\varepsilon}g(\mathbf y)\,dV.
 \]
-Positive divergence is net outward flux per unit volume, negative
-divergence net inward flux. In Maxwell's equations
-$\nabla\cdot\mathbf B=0$, so magnetic flux has no local sources or
-sinks. For the electric field,
-$\nabla\cdot\mathbf E=\rho/\varepsilon_0$, so charge density gives a
-source or sink and there is none where $\rho=0$. Zero divergence
-does not imply that an individual field line must be a closed loop.
+The right side is an average of a continuous function. Its
+difference from $g(\mathbf x)$ is bounded by
+$\sup_{\mathbf y\in V_\varepsilon}|g(\mathbf y)-g(\mathbf x)|$,
+which tends to zero. Thus
+\[
+ \boxed{\nabla\cdot\mathbf F(\mathbf x)
+   =\lim_{\varepsilon\to0}
+   \frac{\displaystyle\int_{\partial V_\varepsilon}
+              \mathbf F\cdot d\mathbf S}
+        {\operatorname{vol}(V_\varepsilon)}.}
+\]
+Divergence measures the net outward flux per unit volume.
+Positive divergence means more flow out than in; negative divergence
+means more flow in than out.
+
+For example, Maxwell's equations give
+$\nabla\cdot\mathbf B=0$ and $\nabla\cdot\mathbf E=\rho/\varepsilon_0$.
+Magnetic flux has no local sources or sinks, whereas electric charge
+is a source or sink of electric flux according to its sign. The field
+is source-free in a region without charge. Zero divergence does not
+imply that individual field lines must be closed loops.
 
 \begin{eg}[Flux through a solid hemisphere]
-Take $V=\{x^2+y^2+z^2\le R^2,\ z\ge0\}$ and
-$\mathbf F=(0,0,z+R)$. Since $\nabla\cdot\mathbf F=1$, the flux
-through the full boundary is $\frac23\pi R^3$. On the curved
-hemisphere $S_1$, $\mathbf n=(x,y,z)/R$, so
-$\mathbf F\cdot\mathbf n=R\cos\theta(\cos\theta+1)$ and
+Let
 \[
- \int_{S_1}\mathbf F\cdot d\mathbf S
- =2\pi R^3\int_0^{\pi/2}\cos\theta(\cos\theta+1)\sin\theta\,d\theta
- =\frac53\pi R^3.
+ V=\{x^2+y^2+z^2\le R^2,\ z\ge0\},\qquad
+ \mathbf F=(0,0,z+R).
 \]
-On the base disk $S_2$, outward means down, so
-$\mathbf F\cdot(-\mathbf e_z)=-R$. Adding the curved and flat
-contributions gives
+Since $\nabla\cdot\mathbf F=1$, the volume integral is
+\[
+ \int_V\nabla\cdot\mathbf F\,dV
+ =\operatorname{vol}(V)=\frac23\pi R^3.
+\]
+We verify the equality by computing the flux directly.
+The boundary consists of the curved hemisphere $S_1$
+and the base disk $S_2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.91,>=stealth]
+ \fill[black!9] (-2,0) arc[start angle=180,end angle=0,radius=2]
+  arc[start angle=0,end angle=-180,x radius=2,y radius=.47]--cycle;
+ \draw (-2,0) arc[start angle=180,end angle=0,radius=2];
+ \draw (-2,0) arc[start angle=180,end angle=360,x radius=2,y radius=.47];
+ \draw[densely dashed] (2,0) arc[start angle=0,end angle=180,x radius=2,y radius=.47];
+ \draw[->,gray] (0,0)--(0,2.57) node[above] {$z$};
+ \draw[->] (1.414,1.414)--(2.07,2.07) node[right] {$\mathbf n$};
+ \draw[->] (0,-.25)--(0,-1.0) node[below] {$-\mathbf e_z$};
+ \node at (-.84,1.06) {$S_1$};
+ \node at (1.15,-.19) {$S_2$};
+\end{tikzpicture}
+\end{center}
+
+On $S_1$ the outward unit normal is
+$\mathbf n=(x,y,z)/R=\mathbf e_r$. In spherical coordinates,
+$z=R\cos\theta$ and
+\[
+ \mathbf F\cdot\mathbf n=\frac{z(z+R)}R
+ =R\cos\theta(\cos\theta+1).
+\]
+Using the spherical surface element,
+\[
+\begin{aligned}
+ \int_{S_1}\mathbf F\cdot d\mathbf S
+ &=2\pi R^3\int_0^{\pi/2}
+      \cos\theta(\cos\theta+1)\sin\theta\,d\theta\\
+ &=2\pi R^3\left(\frac13+\frac12\right)=\frac53\pi R^3.
+\end{aligned}
+\]
+On $S_2$, $z=0$ and $\mathbf n=-\mathbf e_z$, so
+\[
+ \mathbf F\cdot\mathbf n=-R,\qquad
+ \int_{S_2}\mathbf F\cdot d\mathbf S=-R(\pi R^2).
+\]
+Thus the flux through the \emph{whole} boundary is
 \[
  \int_{\partial V}\mathbf F\cdot d\mathbf S
- =\frac53\pi R^3-R(\pi R^2)=\frac23\pi R^3,
+ =\frac53\pi R^3-\pi R^3=\frac23\pi R^3,
 \]
-as required by the divergence theorem.
+in agreement with Gauss' theorem. Omitting the base would give
+a different answer.
 \end{eg}
 
-On a small rectangular box the flux across the two faces
-perpendicular to $\mathbf e_x$ is the difference of the two
-integrals of $F_x$; to first order it is
-$\partial_xF_x\,\delta x\,\delta y\,\delta z$. The other two pairs
-give the other terms in $\nabla\cdot\mathbf F$. Adjacent boxes
-have opposite outward normals on their common face, so their
-shared fluxes cancel. A staircase approximation by boxes suggests
-the result, but the convergence of the boundary flux should not
-be inferred from convergence of volumes alone. The following
-proof uses projected areas instead. The componentwise idea also works in
-higher dimensions by projecting onto coordinate hyperplanes.
+\subsubsection{Proof of the divergence theorem}
+
+First consider a rectangular box with side lengths
+$\Delta x,\Delta y,\Delta z$. On the two faces normal to
+$\mathbf e_x$, the outward normals are $+\mathbf e_x$ and
+$-\mathbf e_x$ respectively.
+
+\begin{center}
+\begin{tikzpicture}[scale=.9,>=stealth]
+ \coordinate (O) at (0,0);
+ \coordinate (X) at (3,0);
+ \coordinate (Y) at (.85,.95);
+ \coordinate (Z) at (0,2);
+ \coordinate (XY) at (3.85,.95);
+ \coordinate (XZ) at (3,2);
+ \coordinate (YZ) at (.85,2.95);
+ \coordinate (XYZ) at (3.85,2.95);
+ \fill[black!12] (O)--(Y)--(YZ)--(Z)--cycle;
+ \fill[black!20] (X)--(XY)--(XYZ)--(XZ)--cycle;
+ \draw (O)--(X)--(XZ)--(Z)--cycle
+       (X)--(XY)--(XYZ)--(XZ) (Z)--(YZ)--(XYZ);
+ \draw[densely dashed] (O)--(Y)--(XY) (Y)--(YZ);
+ \draw[->,thick] (0,.95)--(-1.05,.95) node[left] {$-\mathbf e_x$};
+ \draw[->,thick] (3.43,1.48)--(4.48,1.48) node[right] {$+\mathbf e_x$};
+ \node[below] at (1.5,0) {$\Delta x$};
+ \node[below right] at (3.43,.48) {$\Delta y$};
+ \node[left] at (0,1.8) {$\Delta z$};
+\end{tikzpicture}
+\end{center}
+
+Their combined flux is
+\[
+ \int_y^{y+\Delta y}\int_z^{z+\Delta z}
+ [F_x(x+\Delta x,v,w)-F_x(x,v,w)]\,dw\,dv.
+\]
+By the fundamental theorem of calculus, this is exactly
+$\int_{\mathrm{box}}\partial_xF_x\,dV$, and to first order
+equals $(\partial_xF_x)\Delta x\,\Delta y\,\Delta z$.
+The other two pairs of faces give the integrals of
+$\partial_yF_y$ and $\partial_zF_z$. Thus the theorem holds
+for the box, and for any union of finitely many boxes:
+on their common faces, outward normals are opposite, so
+internal fluxes cancel.
+
+This argument suggests the theorem for a general region by
+approximating it with small boxes. However, convergence of volumes
+alone does not justify convergence of boundary fluxes.
+We instead use projected areas, beginning with the planar case.
 
 \begin{lemma}[Planar divergence theorem]
-For a bounded planar region $D$ with piecewise smooth boundary
-$C=\partial D$ and $\mathbf F$ continuously differentiable near
-$\overline D$,
+Let $D\subset\mathbb R^2$ be a bounded region with piecewise
+smooth boundary $C=\partial D$, and let $\mathbf F$ be continuously
+differentiable near $\overline D$. With $\mathbf n$ the outward
+planar unit normal,
 \[
-  \int_D\nabla\cdot\mathbf F\,dA
-     =\int_C\mathbf F\cdot\mathbf n\,ds
+ \boxed{\int_D\nabla\cdot\mathbf F\,dA
+              =\int_C\mathbf F\cdot\mathbf n\,ds.}
 \]
-where $\mathbf n$ is the outward planar unit normal.
 \end{lemma}
 \begin{proof}
-First take $\mathbf F=F(x,y)\mathbf e_y$. For a region between
-graphs $y_-(x)$ and $y_+(x)$, the fundamental theorem of calculus
-gives
+By linearity, first take $\mathbf F=F(x,y)\mathbf e_y$.
+Suppose $D$ is described by
 \[
-  \int_D\partial_y F\,dA
-     =\int\bigl[F(x,y_+(x))-F(x,y_-(x))\bigr]\,dx.
+ a\le x\le b,\qquad y_-(x)\le y\le y_+(x).
 \]
-On the upper graph $n_y\,ds=|dx|$; on the lower graph
-$n_y\,ds=-|dx|$. Indeed $|dx|$ is the projection of the arc length
-onto the horizontal axis, and the sign records whether the outward
-normal has positive or negative $y$-component. Any vertical side
-has $n_y=0$. Thus the right side is the outward flux.
+Then
+\[
+\begin{aligned}
+ \int_D\nabla\cdot\mathbf F\,dA
+ &=\int_a^b\int_{y_-(x)}^{y_+(x)}
+                     \partial_yF(x,y)\,dy\,dx\\
+ &=\int_a^b[F(x,y_+(x))-F(x,y_-(x))]\,dx.
+\end{aligned}
+\]
 
 \begin{center}
   \input{figures/vc-divergence-projection}
-  \par\smallskip{\small The same strip of width $dx$ meets both graphs; their outward normals
-  give opposite projection signs.}
+  \par\smallskip{\small The same strip of width $dx$ meets both graphs;
+  the outward normals give opposite projection signs.}
 \end{center}
 
-Where a vertical line meets several intervals, apply the argument to each
-interval or subdivide into graph pieces; fluxes on internal cuts
-cancel. Interchanging $x$ and $y$ proves the result for the
-other coordinate component, and linearity gives the lemma.
+To identify the two terms as boundary fluxes, parametrise
+the upper graph $C_+$ by $(x,y_+(x))$ with $x$ increasing.
+Its outward unit normal and length element satisfy
+\[
+ \mathbf n_+=\frac{(-y_+'(x),1)}{\sqrt{1+(y_+'(x))^2}},
+ \qquad ds=\sqrt{1+(y_+'(x))^2}\,dx.
+\]
+Hence $n_y\,ds=dx$. On the lower graph $C_-$, the outward
+normal points down:
+\[
+ \mathbf n_-=\frac{(y_-'(x),-1)}{\sqrt{1+(y_-'(x))^2}},
+ \qquad n_y\,ds=-dx.
+\]
+Geometrically $|n_y|\,ds$ is the length of the projection
+of the boundary element onto the $x$-axis. Therefore
+\[
+\begin{aligned}
+ \int_{C_+}\mathbf F\cdot\mathbf n\,ds
+ &=\int_a^b F(x,y_+(x))\,dx,\\
+ \int_{C_-}\mathbf F\cdot\mathbf n\,ds
+ &=-\int_a^b F(x,y_-(x))\,dx.
+\end{aligned}
+\]
+Any vertical boundary segment has $n_y=0$ and contributes
+nothing. Adding gives the result for $\mathbf F=F\mathbf e_y$.
+
+For more general regions, the vertical sections can be split into
+their component intervals. Equivalently, on subdividing into
+graph regions, fluxes across internal cuts cancel by opposite
+outward normals. Interchanging $x,y$ proves the result for
+fields of the form $G\mathbf e_x$, and linearity proves it
+for $\mathbf F=G\mathbf e_x+F\mathbf e_y$.
 \end{proof}
 
 \begin{proof}[Proof of Gauss' theorem]
-By linearity it suffices to consider $\mathbf F=F(x,y,z)\mathbf e_z$
-and then cycle the coordinates. Between lower and upper surface
-graphs $z_-(x,y)$ and $z_+(x,y)$ above the planar region $D$,
+Again use linearity. First consider $\mathbf F=F(x,y,z)\mathbf e_z$
+on a solid bounded by the graphs $z=z_-(x,y)$ and $z=z_+(x,y)$
+above a planar region $D$. Integrating first in $z$ gives
 \[
- \int_V\partial_zF\,dV
-   =\int_D\int_{z_-}^{z_+}\partial_zF\,dz\,dA
-   =\int_D\bigl[F(x,y,z_+)-F(x,y,z_-)\bigr]\,dA.
+\begin{aligned}
+ \int_V\nabla\cdot\mathbf F\,dV
+ &=\int_D\int_{z_-(x,y)}^{z_+(x,y)}
+                 \partial_z F(x,y,z)\,dz\,dA\\
+ &=\int_D[F(x,y,z_+)-F(x,y,z_-)]\,dA.
+\end{aligned}
 \]
-A boundary surface element projects onto the horizontal plane with
-area $|n_z|\,dS$. The outward normal is upward on the top graph and
-downward on the bottom graph; vertical parts have $n_z=0$. Thus
+
+\begin{center}
+\begin{tikzpicture}[scale=.84,>=stealth]
+ \fill[black!9] (0,0)--(3.4,0)--(4.35,1.05)--(.95,1.05)--cycle;
+ \draw (0,0)--(3.4,0)--(4.35,1.05)--(.95,1.05)--cycle;
+ \node at (3.3,.52) {$D$};
+ \coordinate (P) at (2,.42);
+ \coordinate (L) at (2,1.55);
+ \coordinate (U) at (2,3.12);
+ \draw[thick] (-.2,1.25) .. controls (1.4,1.9) and (2.8,1.04) .. (4.45,1.75);
+ \draw[thick] (-.2,2.87) .. controls (1.3,3.7) and (2.7,2.75) .. (4.45,3.46);
+ \draw[densely dashed] (P)--(L);
+ \draw[thick] (L)--(U);
+ \draw[->,thick] (U)--(2.18,3.93) node[above] {$\mathbf n_+$};
+ \draw[->,thick] (L)--(2.18,.86) node[right] {$\mathbf n_-$};
+ \fill (P) circle(1.3pt) node[below] {$(x,y)$};
+ \fill (L) circle(1.3pt) node[left] {$z_-(x,y)$};
+ \fill (U) circle(1.3pt) node[left] {$z_+(x,y)$};
+ \node[right] at (4.45,3.46) {$S_+$};
+ \node[right] at (4.45,1.75) {$S_-$};
+\end{tikzpicture}
+\par\smallskip{\small A vertical section joins the lower and upper surfaces;
+their outward $z$-components have opposite signs.}
+\end{center}
+
+Parametrise each graph by
+$\mathbf x_\pm(x,y)=(x,y,z_\pm(x,y))$. Its coordinate tangents
+have cross product
 \[
- \int_{\partial V}F n_z\,dS
-   =\int_D F(x,y,z_+)\,dA-\int_D F(x,y,z_-)\,dA ,
+ (\mathbf x_\pm)_x\times(\mathbf x_\pm)_y
+ =(-\partial_x z_\pm,-\partial_y z_\pm,1).
 \]
-which is exactly the difference obtained by integrating
-$\partial_z F$ over the vertical segments. For piecewise smooth boundaries
-the same calculation applies on the graph pieces, summing over
-the component intervals of the vertical sections; opposite
-normals cancel the flux introduced by subdivision. The argument
-for the other components is identical.
+This points upwards. Thus the outward-oriented vector area
+elements on the upper and lower graphs are, respectively,
+\[
+ d\mathbf S_+=(-\partial_xz_+,-\partial_yz_+,1)\,dA,\qquad
+ d\mathbf S_-=(\partial_xz_-,\partial_yz_-,-1)\,dA.
+\]
+In particular $\mathbf e_z\cdot d\mathbf S_\pm=\pm dA$,
+the signed projected area onto the $xy$-plane.
+The upper and lower fluxes are therefore
+\[
+ \int_{S_+}\mathbf F\cdot d\mathbf S=\int_D F(x,y,z_+)\,dA,
+ \qquad
+ \int_{S_-}\mathbf F\cdot d\mathbf S=-\int_D F(x,y,z_-)\,dA.
+\]
+Vertical sides have $n_z=0$. Adding gives exactly the difference
+from the volume integral.
+
+The same calculation applies to multiple component intervals
+of the vertical sections, summing the contributions from the
+upper and lower graph pieces. Any internal surfaces introduced
+by subdivision cancel with opposite normals. This is the
+usual piecewise smooth graph-decomposition argument.
+Cycling the coordinates establishes the identity for fields
+$F_x\mathbf e_x$ and $F_y\mathbf e_y$. Finally add the three
+component identities:
+\[
+ \int_V(\partial_xF_x+\partial_yF_y+\partial_zF_z)\,dV
+ =\int_{\partial V}\mathbf F\cdot d\mathbf S.
+\]
+The same projected-area argument extends to $\mathbb R^n$.
 \end{proof}
 
 \begin{cor}[Integrated gradient]
 For a continuously differentiable scalar field $\phi$ on the
 same domain,
 \[
-   \int_V\nabla\phi\,dV=\int_{\partial V}\phi\,d\mathbf S .
+ \boxed{\int_V\nabla\phi\,dV=\int_{\partial V}\phi\,d\mathbf S.}
 \]
 \end{cor}
 \begin{proof}
-To turn the vector identity into a scalar flux calculation, fix a
-constant vector $\mathbf a$ and apply Gauss' theorem to
-$\mathbf F=\phi\mathbf a$. Then
+Fix a constant vector $\mathbf a$. By the divergence product rule,
 \[
- \mathbf a\cdot\int_V\nabla\phi\,dV
-     =\int_V\nabla\cdot(\phi\mathbf a)\,dV
-     =\int_{\partial V}\phi\mathbf a\cdot d\mathbf S
-     =\mathbf a\cdot\int_{\partial V}\phi\,d\mathbf S .
+ \nabla\cdot(\phi\mathbf a)
+ =\nabla\phi\cdot\mathbf a+\phi\,\underbrace{\nabla\cdot\mathbf a}_{0}.
 \]
-Equality for every $\mathbf a$ gives equality of the vectors.
+Applying Gauss' theorem to $\phi\mathbf a$ gives
+\[
+\begin{aligned}
+ \mathbf a\cdot\int_V\nabla\phi\,dV
+ &=\int_V\nabla\cdot(\phi\mathbf a)\,dV\\
+ &=\int_{\partial V}\phi\mathbf a\cdot d\mathbf S\\
+ &=\mathbf a\cdot\int_{\partial V}\phi\,d\mathbf S.
+\end{aligned}
+\]
+Since this equality holds for every $\mathbf a$, the two
+vectors inside the dot products are equal.
 \end{proof}
 
 \subsection{An application: conservation laws}
 \label{vc-conservation-laws}
 
-Let $\rho(\mathbf x,t)$ be the density of a locally conserved
-quantity and $\mathbf J(\mathbf x,t)$ its current density. Local
-conservation means that for each fixed region $V$ the rate of
-change of its content is minus the outward flux:
+Many physical quantities (mass, charge, energy) are conserved
+locally: the amount in a fixed region can change only by
+transport across the boundary. Let $\rho(\mathbf x,t)$ be
+the density of such a quantity and $\mathbf J(\mathbf x,t)$
+its current density, so $\mathbf J\cdot d\mathbf S$ represents
+the rate of transport out through the oriented surface element.
+The total quantity in a fixed region $V$ is
 \[
-  Q_V(t)=\int_V\rho\,dV,\qquad
-  \frac{dQ_V}{dt}
-     =-\int_{\partial V}\mathbf J\cdot d\mathbf S.
+ Q_V(t)=\int_V\rho(\mathbf x,t)\,dV.
 \]
-For smooth fields the region is fixed, so differentiating its
-content and applying Gauss' theorem to the flux gives
-\[
- \int_V\partial_t\rho\,dV
-   =\frac{dQ_V}{dt}
-   =-\int_{\partial V}\mathbf J\cdot d\mathbf S
-   =-\int_V\nabla\cdot\mathbf J\,dV .
-\]
-The continuous integrand \(\partial_t\rho+\nabla\cdot\mathbf J\)
-must vanish: otherwise it has one strict sign on some small ball,
-contrary to its zero integral there. We obtain the
-\emph{continuity equation}
-\[
-   \boxed{\partial_t\rho+\nabla\cdot\mathbf J=0.}
-\]
-Conversely, integrating this pointwise equation and applying Gauss'
-theorem recovers the regional balance. No normal current through
-$\partial V$ implies constant $Q_V$. For all of $\mathbb R^3$ the
-same conclusion follows by taking large spheres if the total
-quantity is integrable and the outward flux tends to zero (with
-enough regularity to pass to the limit in the balance). Decay
-of $\mathbf J$ must compensate for the increasing surface area.
 
-\begin{eg}[Mass conservation in a fluid]
-For velocity $\mathbf u$, mass current is $\mathbf J=\rho\mathbf u$,
-so $\partial_t\rho+\nabla\cdot(\rho\mathbf u)=0$. In the
-constant positive density case this reduces to
-$\nabla\cdot\mathbf u=0$.
-\end{eg}
-
-\begin{eg}[Thermal diffusion]
-Let $\epsilon=c_v T$ be the energy density of a gas, with constant
-heat capacity per unit volume $c_v>0$. The heat current is
-$\mathbf J=-\kappa\nabla T$, where $\kappa>0$ is constant thermal
-conductivity. The minus sign makes heat flow towards lower
-temperature. Substitution in the energy balance gives
+\begin{prop}[Continuity equation]
+For smooth density and current fields, the local balance law
 \[
-  c_v\partial_t T-\kappa\nabla^2T=0,
-  \qquad \partial_t T=D\nabla^2T,\qquad D=\kappa/c_v.
+ \boxed{\frac{dQ_V}{dt}=-\int_{\partial V}\mathbf J\cdot d\mathbf S
+       \quad\text{for every fixed region }V}
 \]
+is equivalent to the pointwise equation
+\[
+ \boxed{\frac{\partial\rho}{\partial t}+\nabla\cdot\mathbf J=0.}
+\]
+\end{prop}
+\begin{proof}
+Since the region of integration is fixed, differentiate under
+the integral sign, then apply Gauss' theorem to the outward flux:
+\[
+\begin{aligned}
+ \frac{dQ_V}{dt}
+ &=\int_V\partial_t\rho\,dV\\
+ &=-\int_{\partial V}\mathbf J\cdot d\mathbf S\\
+ &=-\int_V\nabla\cdot\mathbf J\,dV.
+\end{aligned}
+\]
+Thus
+\[
+ \int_V(\partial_t\rho+\nabla\cdot\mathbf J)\,dV=0
+ \quad\text{for every }V.
+\]
+The integrand is continuous. If it were nonzero at some point,
+it would have a strict sign and magnitude bounded away from zero
+on a sufficiently small ball about that point, contradicting
+the zero integral. Hence it vanishes everywhere.
+
+Conversely, integrate the pointwise continuity equation over $V$
+and apply Gauss' theorem to recover the regional balance law.
+\end{proof}
+
+If there is no normal current across $\partial V$, then $Q_V$
+is constant. For the total quantity over $\mathbb R^3$, take
+$V=B_R$ and let $R\to\infty$. Under suitable integrability and
+regularity conditions the total is constant provided
+\[
+ \lim_{R\to\infty}\int_{\partial B_R}\mathbf J\cdot d\mathbf S=0.
+\]
+For example, $|\mathbf J|=o(R^{-2})$ uniformly on spheres
+and on the time interval considered suffices, because the area
+of $\partial B_R$ is $4\pi R^2$.
+
+\begin{eg}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Mass conservation in a fluid.}
+Let $\mathbf u(\mathbf x,t)$ be fluid velocity and $\rho$
+mass density. The mass crossing an area element in a short time
+$dt$ is $\rho\mathbf u\cdot d\mathbf S\,dt$. Thus
+$\mathbf J=\rho\mathbf u$, and mass conservation gives
+\[
+ \partial_t\rho+\nabla\cdot(\rho\mathbf u)=0.
+\]
+Expanding the product,
+\[
+ \partial_t\rho+\mathbf u\cdot\nabla\rho
+                      +\rho\,\nabla\cdot\mathbf u=0.
+\]
+If the density is a positive constant, this reduces to
+$\boxed{\nabla\cdot\mathbf u=0}$.
+
+\item \emph{Thermal diffusion.}
+Let $\epsilon(\mathbf x,t)$ be the energy density of a gas and
+$T(\mathbf x,t)$ its temperature. Suppose
+\[
+ \epsilon=c_vT,\qquad
+ \mathbf J=-\kappa\nabla T,
+\]
+where $c_v>0$ is constant heat capacity per unit volume and
+$\kappa>0$ is constant thermal conductivity. The first relation
+converts temperature to energy density; the second says that
+heat flows towards lower temperature.
+Energy conservation then gives
+\[
+ \partial_t\epsilon+\nabla\cdot\mathbf J=0
+ \quad\Longrightarrow\quad
+ c_v\partial_t T-\kappa\nabla^2T=0.
+\]
+Hence
+\[
+ \boxed{\partial_t T=D\nabla^2T,\qquad D=\kappa/c_v,}
+\]
+the heat equation.
+\end{enumerate}
 \end{eg}
 
 \subsection{Green's theorem in the plane}
@@ -204,38 +436,106 @@ temperature. Substitution in the energy balance gives
 
 \begin{thm}[Green's theorem]
 Let $A$ be a bounded planar region with piecewise smooth boundary
-$C=\partial A$, and let $P,Q$ be continuously differentiable on
-a neighbourhood of $\overline A$. If $C$ is oriented with the
-region on the left, then
+$C=\partial A$, and let $P,Q$ be continuously differentiable
+on a neighbourhood of $\overline A$. Orient $C$ so that the
+region lies on its left. Then
 \[
-  \boxed{\int_A(\partial_xQ-\partial_yP)\,dA
-        =\oint_C P\,dx+Q\,dy.}
+ \boxed{\int_A(\partial_xQ-\partial_yP)\,dA
+            =\oint_C P\,dx+Q\,dy.}
 \]
 \end{thm}
 \begin{proof}
-The clockwise quarter-turn of the positively oriented unit tangent
-$\mathbf t=(x'(s),y'(s))$ is the outward normal
-$\mathbf n=(y'(s),-x'(s))$. For $\mathbf F=(Q,-P)$,
+The left side is the planar divergence of the rotated field
+$\mathbf F=(Q,-P)$. By the planar divergence theorem,
 \[
-  \mathbf F\cdot\mathbf n\,ds=P\,dx+Q\,dy,\qquad
-  \nabla\cdot\mathbf F=\partial_xQ-\partial_yP.
+ \int_A(\partial_xQ-\partial_yP)\,dA
+ =\int_A\nabla\cdot\mathbf F\,dA
+ =\int_C\mathbf F\cdot\mathbf n\,ds.
 \]
-Apply the planar divergence theorem to $\mathbf F$.
+To convert this flux into a circulation, parametrise the positive
+boundary by arc length $\mathbf x(s)=(x(s),y(s))$. Its unit
+tangent and outward unit normal are
+\[
+ \mathbf t=(x'(s),y'(s)),\qquad
+ \mathbf n=(y'(s),-x'(s)).
+\]
+The normal is a clockwise quarter-turn of the tangent.
+
+\begin{center}
+\begin{tikzpicture}[scale=.91,>=stealth]
+ \fill[black!9] (0,0) ellipse[x radius=2,y radius=1.25];
+ \draw (0,0) ellipse[x radius=2,y radius=1.25];
+ \coordinate (P) at (2,0);
+ \draw[->,thick] (P)--(2,1.04) node[above] {$\mathbf t$};
+ \draw[->,thick] (P)--(3.10,0) node[right] {$\mathbf n$};
+ \draw[->] (0,-1.25) arc[start angle=270,end angle=320,x radius=2,y radius=1.25];
+ \node at (0,0) {$A$};
+ \node[above left] at (P) {$C$};
+\end{tikzpicture}
+\end{center}
+It follows that
+\[
+ \mathbf F\cdot\mathbf n\,ds
+ =(Qy'(s)+Px'(s))\,ds=P\,dx+Q\,dy.
+\]
+Substituting this in the flux integral proves Green's theorem.
 \end{proof}
 
-An outer boundary is anticlockwise; a boundary component around
-a hole is clockwise. One can introduce a cut joining a hole to
-the outer boundary: the two copies of the cut are traversed in
-opposite directions, so their integrals cancel. Thus the
-formula includes multiply connected regions with the indicated
-orientations, and no field values in the holes are required.
-For the field $P=x^2y$, $Q=xy^2$ used in the notes,
-the area integrand is $y^2-x^2$. The pictured region lies between
-the parabola $y^2=4ax$ and the line $x=a$, where $a>0$:
+For a multiply connected region the outer boundary is oriented
+anticlockwise, and each inner boundary around a hole clockwise.
+
+\begin{center}
+\begin{tikzpicture}[scale=.88,>=stealth]
+ \fill[black!10] (0,0) circle(1.85);
+ \fill[white] (0,0) circle(.78);
+ \draw (0,0) circle(1.85) (0,0) circle(.78);
+ \draw[->,thick] (1.85,0) arc[start angle=0,end angle=53,radius=1.85];
+ \draw[->,thick] (-.78,0) arc[start angle=180,end angle=125,radius=.78];
+ \draw[densely dashed] (.78,0)--(1.85,0);
+ \draw[->] (.80,.07)--(1.65,.07);
+ \draw[<-] (.96,-.07)--(1.82,-.07);
+ \node at (0,0) {hole};
+ \node at (-.07,1.31) {$A$};
+ \node[right] at (1.87,.25) {cut};
+\end{tikzpicture}
+\end{center}
+A cut joining the inner and outer boundaries is traversed in
+opposite directions on its two sides. The contributions on
+the cut cancel, leaving the two original boundary components.
+The theorem therefore requires the field to be smooth on the
+region and its boundary, but not inside the holes.
+
+\begin{eg}
+Take $P=x^2y$ and $Q=xy^2$, so
+$\partial_x Q-\partial_y P=y^2-x^2$. Let $A$ be the region
+bounded by the parabola $y^2=4ax$ and the line $x=a$, $a>0$.
+Its Cartesian description is
 \[
-   A=\{(x,y):0\le x\le a,\ -2\sqrt{ax}\le y\le2\sqrt{ax}\}.
+ 0\le x\le a,\qquad -2\sqrt{ax}\le y\le2\sqrt{ax}.
 \]
-The evaluation is left to Example Sheet~1, Question~9.
+
+\begin{center}
+\begin{tikzpicture}[scale=.82,>=stealth]
+ \fill[black!10] plot[domain=-2.5:2.5,samples=60,variable=\yy] ({.32*\yy*\yy},\yy)--cycle;
+ \draw[thick] plot[domain=-2.5:2.5,samples=60,variable=\yy] ({.32*\yy*\yy},\yy);
+ \draw[thick,->] (2,-2.5)--(2,1.0);
+ \draw[thick] (2,1.0)--(2,2.5);
+ \draw[->] (-.4,0)--(2.9,0) node[right] {$x$};
+ \draw[->] (0,-2.8)--(0,2.86) node[above] {$y$};
+ \node[below right] at (2,0) {$a$};
+ \node[right] at (2,2.45) {$2a$};
+ \node[right] at (2,-2.45) {$-2a$};
+ \node at (1.4,-.85) {$A$};
+\end{tikzpicture}
+\end{center}
+Green's theorem gives
+\[
+ \int_0^a\int_{-2\sqrt{ax}}^{2\sqrt{ax}}(y^2-x^2)\,dy\,dx
+ =\oint_{\partial A}x^2y\,dx+xy^2\,dy.
+\]
+Both sides evaluate to $104a^4/105$ (Example Sheet 1,
+Question 9).
+\end{eg}
 
 \subsection{Stokes' theorem}
 \label{vc-stokes-theorem}
@@ -251,207 +551,419 @@ $C$ its induced orientation. Then
 \]
 \end{thm}
 
-If $\mathbf n$ is the chosen unit normal to $S$ and $\mathbf t$
-the positively oriented tangent to $C$, then
-$\mathbf t\times\mathbf n$ points out across the boundary in the
-surface's tangent plane. In a planar patch viewed from the tip
-of the normal the positive traversal is anticlockwise. Reversing
-the surface normal reverses the boundary orientation as well.
-
-For a family of small planar patches $S$ normal to $\mathbf n$
-and shrinking to $\mathbf x$, Stokes' theorem gives
+\paragraph{Orientation.}
+The orientation of $S$ determines that of its boundary.
+If $\mathbf n$ is the normal to $S$ and $\mathbf t$ the positive
+unit tangent to $C$, the vector
 \[
-  \mathbf n\cdot(\nabla\times\mathbf F)(\mathbf x)
-   =\lim_{S\to\{\mathbf x\}}\frac1{\operatorname{area}(S)}
-                      \oint_{\partial S}\mathbf F\cdot d\mathbf x.
+ \boxed{\mathbf t\times\mathbf n}
 \]
-Thus the normal component is circulation per unit area. On
-adjoining surface pieces the circulation around each is counted
-with opposite directions on the shared edge, leaving only $\partial S$.
+points out across the boundary in the tangent plane to $S$.
+For a flat patch in the $xy$-plane with $\mathbf n=\mathbf e_z$,
+the positive boundary runs anticlockwise when viewed from above.
+Reversing the surface normal reverses the boundary orientation,
+so both sides of Stokes' theorem change sign.
+
+\begin{center}
+\begin{tikzpicture}[scale=.91,>=stealth]
+ \fill[black!10] (0,0) ellipse[x radius=2,y radius=.95];
+ \draw (0,0) ellipse[x radius=2,y radius=.95];
+ \draw[->,thick] (0,0)--(0,2.1) node[above] {$\mathbf n$};
+ \draw[->] (0,-.95) arc[start angle=270,end angle=320,x radius=2,y radius=.95];
+ \draw[->,thick] (2,0)--(2,1.0) node[right] {$\mathbf t$};
+ \draw[->,thick] (2,0)--(3.18,0) node[right] {$\mathbf t\times\mathbf n$};
+ \node at (-.9,.25) {$S$};
+ \node[below] at (-1.5,-.65) {$C$};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Local interpretation.}
+Let $S_\varepsilon$ be a family of small planar patches normal
+to a fixed unit vector $\mathbf n$, containing $\mathbf x$ and
+shrinking to that point. Stokes' theorem gives
+\[
+ \frac1{\operatorname{area}(S_\varepsilon)}
+ \oint_{\partial S_\varepsilon}\mathbf F\cdot d\mathbf x
+ =\frac1{\operatorname{area}(S_\varepsilon)}
+   \int_{S_\varepsilon}\mathbf n\cdot(\nabla\times\mathbf F)\,dS.
+\]
+As $\mathbf F$ is $C^1$, the normal component of the curl is
+continuous; its average tends to its value at $\mathbf x$.
+Consequently
+\[
+ \boxed{\mathbf n\cdot(\nabla\times\mathbf F)(\mathbf x)
+ =\lim_{\varepsilon\to0}
+ \frac{\displaystyle\oint_{\partial S_\varepsilon}\mathbf F\cdot d\mathbf x}
+      {\operatorname{area}(S_\varepsilon)}.}
+\]
+The normal component of curl is the local circulation per unit
+area in a plane perpendicular to $\mathbf n$. In particular, for
+$\nabla\times\mathbf F\ne\mathbf0$, the direction of curl is the
+normal for which this signed circulation is maximal.
+
+The same cancellation principle as in Gauss' theorem applies:
+when an oriented surface is subdivided into patches, the common
+edges are traversed with opposite orientations.
 
 \begin{center}
   \input{figures/vc-stokes-shared-edge}
   \par\smallskip{\small Consistent normals give opposite traversals of the shared edge.}
 \end{center}
 
+Adding the circulations of the patches therefore leaves only
+the circulation on the boundary of the original surface.
+
 \begin{cor}[Irrotational fields]
-If $\nabla\times\mathbf F=0$ on an open region and every closed
-curve under consideration bounds an oriented piecewise smooth
-surface in the region, its circulation is zero. If this holds
-for all closed curves in a path-connected region, $\mathbf F$
-is conservative there.
+Let $\mathbf F$ be continuously differentiable on a path-connected
+open domain $U\subseteq\mathbb R^3$. Suppose
+$\nabla\times\mathbf F=\mathbf0$ and every closed piecewise smooth
+curve in $U$ admits an oriented piecewise smooth spanning surface
+in $U$ (or can be decomposed into such boundaries). Then
+$\mathbf F$ is conservative on $U$.
 \end{cor}
 \begin{proof}
-For a spanning surface within the domain, Stokes' theorem gives
-zero circulation. The line integral from a fixed base point is
-then independent of the path, and defines a scalar potential
-whose gradient is $\mathbf F$. In particular the implication
-applies to a continuously differentiable irrotational field on
-all of $\mathbb R^3$. A curl condition on a domain with holes
-does not by itself justify using a spanning surface that passes
-outside the domain.
+For any such curve $C=\partial S$, Stokes' theorem gives
+\[
+ \oint_C\mathbf F\cdot d\mathbf x
+ =\int_S(\nabla\times\mathbf F)\cdot d\mathbf S=0.
+\]
+The same holds for sums of boundaries by additivity.
+By the path-independence theorem of Chapter 1, fixing a base
+point $\mathbf a\in U$ defines a potential by
+\[
+ \phi(\mathbf x)=\int_{\mathbf a}^{\mathbf x}\mathbf F\cdot d\mathbf y,
+ \qquad \nabla\phi=\mathbf F.
+\]
 \end{proof}
+In particular the implication holds on all of $\mathbb R^3$.
+To see how a spanning surface arises, let $\mathbf c(t)$,
+$0\le t\le1$, be a closed curve. Fix a point $\mathbf a$ and
+consider
+\[
+ \mathbf X(s,t)=\mathbf a+s(\mathbf c(t)-\mathbf a),
+ \qquad 0\le s,t\le1.
+\]
+The edge $s=1$ traces the curve, the edge $s=0$ collapses to
+$\mathbf a$, and the edges $t=0,1$ trace the same segment
+with opposite orientations. The pullback computation in the
+proof below applies even where this parametrisation degenerates.
+If the curl vanishes, its integral on the parameter rectangle
+vanishes, leaving zero circulation along $\mathbf c$.
+On a general domain the spanning surface must remain inside
+the domain of $\mathbf F$; a hole may obstruct this, as in
+the example of the punctured plane in Chapter 1.
 
 \begin{eg}[A spherical cap]
-Take the outward-oriented sphere of radius $R$ restricted to
-$0\le\theta\le\alpha$, with $0<\alpha<\pi$, and $\mathbf F=(0,xz,0)$.
+Take the sphere of radius $R$ restricted to $0\le\theta\le\alpha$,
+where $0<\alpha<\pi$, with outward orientation, and
+$\mathbf F=(0,xz,0)$.
 
 \begin{center}
   \input{figures/vc-stokes-cap}
-  \par\smallskip{\small The radial normal points out of the sphere; its induced rim direction is increasing $\varphi$.}
+  \par\smallskip{\small The radial normal points out of the sphere;
+  its induced rim direction is increasing $\varphi$.}
 \end{center}
-Its curl is $(-x,0,z)$. On the sphere
-$\mathbf n=(x,y,z)/R$. Integrating first in $\varphi$,
+
+The curl is
 \[
- \begin{aligned}
+ \nabla\times\mathbf F
+ =(-\partial_z(xz),0,\partial_x(xz))=(-x,0,z).
+\]
+The normal is $\mathbf e_r$, and the vector area element is
+$R^2\sin\theta\,\mathbf e_r\,d\theta\,d\varphi$.
+Hence
+\[
+\begin{aligned}
  \int_S(\nabla\times\mathbf F)\cdot d\mathbf S
-  &= R^3\int_0^\alpha\!\int_0^{2\pi}
-        (\cos^2\theta-\sin^2\theta\cos^2\varphi)
-        \sin\theta\,d\varphi\,d\theta\\
-  &=\pi R^3\int_0^\alpha(3\cos^2\theta-1)\sin\theta\,d\theta
-    =\pi R^3\sin^2\alpha\cos\alpha.
- \end{aligned}
+ &=R^3\int_0^\alpha\int_0^{2\pi}
+   (\cos^2\theta-\sin^2\theta\cos^2\varphi)\sin\theta
+   \,d\varphi\,d\theta\\
+ &=\pi R^3\int_0^\alpha(3\cos^2\theta-1)\sin\theta\,d\theta\\
+ &=\pi R^3\sin^2\alpha\cos\alpha,
+\end{aligned}
 \]
-For the boundary circle, increasing $\varphi$ in
-$\mathbf x(\varphi)=R(\sin\alpha\cos\varphi,\sin\alpha\sin\varphi,
-\cos\alpha)$ gives the induced orientation: on the rim,
-$\mathbf e_\varphi\times\mathbf e_r=\mathbf e_\theta$, which
-points towards larger $\theta$, out of the cap. Since
-$dy=R\sin\alpha\cos\varphi\,d\varphi$, the circulation is
+as calculated in Chapter 2.
+
+Now compute the boundary integral. Parametrise the rim by
 \[
-   \oint_C xz\,dy
-   =R^3\sin^2\alpha\cos\alpha\int_0^{2\pi}\cos^2\varphi\,d\varphi
-   =\pi R^3\sin^2\alpha\cos\alpha.
+ \mathbf x(\varphi)=R(\sin\alpha\cos\varphi,
+                      \sin\alpha\sin\varphi,\cos\alpha),
+ \qquad 0\le\varphi\le2\pi.
 \]
+The unit tangent for increasing $\varphi$ is $\mathbf e_\varphi$.
+Since $\mathbf e_\varphi\times\mathbf e_r=\mathbf e_\theta$
+points towards increasing $\theta$, out of the cap, this is
+the induced orientation. The differential is
+\[
+ d\mathbf x=R(-\sin\alpha\sin\varphi,
+                    \sin\alpha\cos\varphi,0)\,d\varphi.
+\]
+Thus
+\[
+\begin{aligned}
+ \oint_C\mathbf F\cdot d\mathbf x
+ &=\oint_C xz\,dy\\
+ &=R^3\sin^2\alpha\cos\alpha\int_0^{2\pi}\cos^2\varphi\,d\varphi\\
+ &=\pi R^3\sin^2\alpha\cos\alpha,
+\end{aligned}
+\]
+agreeing with the surface integral.
 \end{eg}
 
 \begin{eg}[The lateral surface of a truncated cone]
-For $0<a<b$, parametrise $z^2=x^2+y^2$, $a\le z\le b$, by
-$\mathbf x(\rho,\varphi)=(\rho\cos\varphi,\rho\sin\varphi,\rho)$,
-where $a\le\rho\le b$ and $0\le\varphi<2\pi$. The coordinate
-tangents are $\mathbf x_\rho=\mathbf e_\rho+\mathbf e_z$ and
-$\mathbf x_\varphi=\rho\mathbf e_\varphi$, with
-$\mathbf e_\rho=(\cos\varphi,\sin\varphi,0)$. Take the
-orientation given by
+Consider the surface $z^2=x^2+y^2$, $a\le z\le b$,
+with $0<a<b$. Parametrise by
 \[
-   \mathbf x_\rho\times\mathbf x_\varphi
-      =\rho(-\cos\varphi,-\sin\varphi,1),
+ \mathbf x(\rho,\varphi)=(\rho\cos\varphi,\rho\sin\varphi,\rho),
+ \qquad a\le\rho\le b,\quad0\le\varphi<2\pi.
 \]
-whose radial component points inward and whose vertical component
-points up.
+The coordinate tangent vectors are
+\[
+ \mathbf x_\rho=\mathbf e_\rho+\mathbf e_z,\qquad
+ \mathbf x_\varphi=\rho\mathbf e_\varphi.
+\]
+Taking their cross product,
+\[
+\begin{aligned}
+ \mathbf x_\rho\times\mathbf x_\varphi
+ &=\rho(\mathbf e_\rho\times\mathbf e_\varphi+
+          \mathbf e_z\times\mathbf e_\varphi)\\
+ &=\rho(\mathbf e_z-\mathbf e_\rho)
+ =\rho(-\cos\varphi,-\sin\varphi,1).
+\end{aligned}
+\]
+Choose this orientation, which points inward radially and
+upward. It gives $d\mathbf S=\rho(\mathbf e_z-\mathbf e_\rho)
+\,d\rho\,d\varphi$.
 
 \begin{center}
   \input{figures/vc-stokes-cone}
   \par\smallskip{\small The normal points inward and up; the upper and lower rims have opposite senses.}
 \end{center}
 
-For the same field
-$\mathbf F=(0,xz,0)$,
+For the same field $\mathbf F=(0,xz,0)$,
 \[
-  (\nabla\times\mathbf F)\cdot d\mathbf S
-     =\rho^2(1+\cos^2\varphi)\,d\rho\,d\varphi,
-  \qquad
-  \int_S(\nabla\times\mathbf F)\cdot d\mathbf S
-     =\pi(b^3-a^3).
+\begin{aligned}
+ (\nabla\times\mathbf F)\cdot d\mathbf S
+ &=\rho(x\cos\varphi+z)\,d\rho\,d\varphi\\
+ &=\rho^2(1+\cos^2\varphi)\,d\rho\,d\varphi.
+\end{aligned}
 \]
-The induced boundary is $C_b-C_a$, where each $C_r$ is
-parametrised with increasing $\varphi$. Indeed
-$\mathbf e_\varphi\times(-\mathbf e_\rho+\mathbf e_z)
-=\mathbf e_\rho+\mathbf e_z$ goes up the cone, out at $z=b$;
-the opposite tangent is needed at $z=a$. On $C_r$, $xz\,dy
-=r^3\cos^2\varphi\,d\varphi$, so the two circle contributions
-give $\pi b^3-\pi a^3$. Reversing the chosen normal reverses
-both sides.
+Thus
+\[
+\begin{aligned}
+ \int_S(\nabla\times\mathbf F)\cdot d\mathbf S
+ &=\int_a^b\rho^2\,d\rho
+     \int_0^{2\pi}(1+\cos^2\varphi)\,d\varphi\\
+ &=3\pi\left[\frac{\rho^3}{3}\right]_a^b
+ =\pi(b^3-a^3).
+\end{aligned}
+\]
+The boundary has two components, the circles $C_b,C_a$.
+To determine their induced orientations, note that
+\[
+ \mathbf e_\varphi\times\mathbf n
+ =\frac1{\sqrt2}\mathbf e_\varphi\times
+          (\mathbf e_z-\mathbf e_\rho)
+ =\frac{\mathbf e_\rho+\mathbf e_z}{\sqrt2}.
+\]
+This points up the cone, out of the surface at the upper rim,
+but into the surface at the lower rim. Hence the induced
+boundary is $C_b-C_a$, if each $C_r$ is parametrised with
+increasing $\varphi$:
+\[
+ \mathbf x_r(\varphi)=(r\cos\varphi,r\sin\varphi,r).
+\]
+On each rim,
+\[
+ xz\,dy=(r\cos\varphi)r(r\cos\varphi\,d\varphi)
+        =r^3\cos^2\varphi\,d\varphi.
+\]
+Consequently
+\[
+ \oint_{C_b-C_a}\mathbf F\cdot d\mathbf x
+ =\pi b^3-\pi a^3=\pi(b^3-a^3).
+\]
+Reversing the chosen surface normal would reverse both sides.
 \end{eg}
 
 \subsubsection{Reduction to Green's theorem}
 
-Stokes' theorem on a flat surface in $z=0$, with
-$\mathbf F=(P,Q,0)$ and $\mathbf n=\mathbf e_z$, reduces to
-Green's theorem: the normal curl is $\partial_xQ-\partial_yP$
-and the line integrand is $P\,dx+Q\,dy$. Conversely, Green's
-theorem proves Stokes' theorem in surface coordinates.
+Stokes' theorem contains Green's theorem as a special case.
+Indeed, take a flat surface $S$ in the plane $z=0$ with
+$\mathbf n=\mathbf e_z$ and let $\mathbf F=(P(x,y),Q(x,y),0)$.
+Then
+\[
+ (\nabla\times\mathbf F)\cdot\mathbf n=\partial_xQ-\partial_yP,\qquad
+ \mathbf F\cdot d\mathbf x=P\,dx+Q\,dy.
+\]
+Stokes' theorem reduces immediately to Green's theorem. Conversely,
+Green's theorem proves Stokes' theorem by pulling the surface
+back to its parameter domain.
 
 \begin{proof}[Proof of Stokes' theorem]
-On a regular parametrised patch $\mathbf x(u,v)$ with parameter
-domain $A$ choose the normal given by
-$\mathbf x_u\times\mathbf x_v$. The positive boundary of $A$
-maps to the induced boundary of the patch. Define
-$F_u=\mathbf F(\mathbf x)\cdot\mathbf x_u$ and
-$F_v=\mathbf F(\mathbf x)\cdot\mathbf x_v$. The line integral
-pulls back to
+First suppose $S$ is a single regular $C^2$ parametrised patch
+$\mathbf x(u,v)$ with parameter domain $A$. Choose the
+orientation given by $\mathbf x_u\times\mathbf x_v$.
+The positively oriented boundary $\partial A$ maps to the
+induced boundary $C=\partial S$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.87,>=stealth]
+ \fill[black!10] (.2,.15) .. controls (2.4,-.25) and (3.1,.8) .. (2.72,1.68)
+   .. controls (1.9,2.4) and (.5,1.95) .. (.2,.15)--cycle;
+ \draw[thick] (.2,.15) .. controls (2.4,-.25) and (3.1,.8) .. (2.72,1.68)
+   .. controls (1.9,2.4) and (.5,1.95) .. (.2,.15);
+ \draw[->] (0,0)--(3.2,0) node[right] {$u$};
+ \draw[->] (0,0)--(0,2.35) node[above] {$v$};
+ \draw[->,thick] (.65,.08).. controls (1.17,.01) and (1.8,.06)..(2.08,.22);
+ \node at (1.4,1.1) {$A$};
+ \node[above] at (1.89,2.04) {$\partial A$};
+ \draw[->] (3.6,1.1)--(4.8,1.1) node[midway,above] {$\mathbf x$};
+ \begin{scope}[xshift=5.4cm]
+  \fill[black!10] (0,.38) .. controls (.62,-.1) and (2.65,.7) .. (2.92,1.4)
+   .. controls (2.95,2.23) and (1.35,2.6) .. (0,.38)--cycle;
+  \draw[thick] (0,.38) .. controls (.62,-.1) and (2.65,.7) ..(2.92,1.4)
+   .. controls (2.95,2.23) and (1.35,2.6) .. (0,.38);
+  \draw[->,thick] (.45,.21).. controls (1.05,.2) and (1.73,.45)..(2.14,.74);
+  \node at (1.6,1.35) {$S$};
+  \node[right] at (2.92,1.4) {$C$};
+  \draw[->] (1.43,1.15)--(1.22,2.54) node[above] {$\mathbf n$};
+ \end{scope}
+\end{tikzpicture}
+\par\smallskip{\small The coordinate map carries the parameter boundary to the surface boundary.}
+\end{center}
+
+Along $C$,
 \[
-  \oint_C\mathbf F\cdot d\mathbf x
-    =\oint_{\partial A}F_u\,du+F_v\,dv
-    =\int_A(\partial_u F_v-\partial_v F_u)\,du\,dv.
+ d\mathbf x=\mathbf x_u\,du+\mathbf x_v\,dv.
 \]
-Compute the integrand using the chain rule:
+Define the two scalar functions on $A$ by
+\[
+ P(u,v)=\mathbf F(\mathbf x(u,v))\cdot\mathbf x_u,\qquad
+ Q(u,v)=\mathbf F(\mathbf x(u,v))\cdot\mathbf x_v.
+\]
+These are often denoted $F_u,F_v$ in this proof; they use the
+coordinate tangents, not necessarily unit vectors. Then by
+Green's theorem in the $(u,v)$ plane,
 \[
 \begin{aligned}
- \partial_u F_v&=(\partial_j F_i)(x_u)_j(x_v)_i
-                 +F_i\partial_u\partial_v x_i,\\
- \partial_v F_u&=(\partial_j F_i)(x_v)_j(x_u)_i
-                 +F_i\partial_v\partial_u x_i .
+ \oint_C\mathbf F\cdot d\mathbf x
+ &=\oint_{\partial A}P\,du+Q\,dv\\
+ &=\int_A(\partial_u Q-\partial_v P)\,du\,dv.
 \end{aligned}
 \]
-The mixed derivatives cancel, leaving
+It remains to identify the scalar integrand with the normal
+component of the curl times the surface area factor.
+
+Write $P=F_i(\mathbf x)\partial_u x_i$ and
+$Q=F_i(\mathbf x)\partial_v x_i$. By the product and chain rules,
 \[
 \begin{aligned}
- \partial_u F_v-\partial_v F_u
- &=\partial_jF_i\bigl((x_u)_j(x_v)_i-(x_v)_j(x_u)_i\bigr)\\
- &=\partial_jF_i\,\varepsilon_{pji}\varepsilon_{pkl}
-                      (x_u)_k(x_v)_l\\
+ \partial_u Q
+ &=\frac{\partial F_i}{\partial x_j}
+       \frac{\partial x_j}{\partial u}
+       \frac{\partial x_i}{\partial v}
+   +F_i\frac{\partial^2 x_i}{\partial u\partial v},\\
+ \partial_v P
+ &=\frac{\partial F_i}{\partial x_j}
+       \frac{\partial x_j}{\partial v}
+       \frac{\partial x_i}{\partial u}
+   +F_i\frac{\partial^2 x_i}{\partial v\partial u}.
+\end{aligned}
+\]
+The mixed derivatives of $x_i$ cancel on subtraction:
+\[
+\begin{aligned}
+ \partial_uQ-\partial_vP
+ &=\partial_j F_i
+       \bigl[(x_u)_j(x_v)_i-(x_u)_i(x_v)_j\bigr]\\
+ &=\partial_jF_i\,
+       (\delta_{jk}\delta_{il}-\delta_{jl}\delta_{ik})
+       (x_u)_k(x_v)_l\\
+ &=\underbrace{\varepsilon_{pji}\partial_jF_i}
+              _{(\nabla\times\mathbf F)_p}
+   \underbrace{\varepsilon_{pkl}(x_u)_k(x_v)_l}
+              _{(\mathbf x_u\times\mathbf x_v)_p}\\
  &=(\nabla\times\mathbf F)\cdot(\mathbf x_u\times\mathbf x_v).
 \end{aligned}
 \]
-Here $\varepsilon_{pji}\varepsilon_{pkl}
-=\delta_{jk}\delta_{il}-\delta_{jl}\delta_{ik}$.
-Substituting gives
+The third line uses the alternating-symbol contraction.
+Since $d\mathbf S=(\mathbf x_u\times\mathbf x_v)\,du\,dv$,
+substitution gives
 \[
+\begin{aligned}
  \oint_C\mathbf F\cdot d\mathbf x
- =\int_A(\nabla\times\mathbf F)\cdot
-        (\mathbf x_u\times\mathbf x_v)\,du\,dv
- =\int_S(\nabla\times\mathbf F)\cdot d\mathbf S.
+ &=\int_A(\nabla\times\mathbf F)\cdot
+         (\mathbf x_u\times\mathbf x_v)\,du\,dv\\
+ &=\int_S(\nabla\times\mathbf F)\cdot d\mathbf S.
+\end{aligned}
 \]
-For a surface assembled from such patches, compatible normals
-induce opposite orientations along each common edge.
-The contributions on internal edges cancel, leaving $\partial S$.
+
+For a surface assembled from such patches, use compatible
+normals. The circulation along each common edge occurs twice
+with opposite signs and cancels. Summing the patch identities
+therefore gives the identity for the whole surface and its
+boundary.
 \end{proof}
 
 \subsubsection{An application: a current-carrying wire}
 
-In magnetostatics Amp\`ere's law is
-$\nabla\times\mathbf B=\mu_0\mathbf J$. Stokes' theorem gives
+In magnetostatics Amp\`ere's law reads
 \[
-   \oint_{\partial S}\mathbf B\cdot d\mathbf x
-       =\mu_0\int_S\mathbf J\cdot d\mathbf S
-       =\mu_0 I,
+ \nabla\times\mathbf B=\mu_0\mathbf J,
 \]
-where $I$ is the signed current through $S$. For an ideal
-infinitely long straight wire along the $z$-axis, take $S$ to
-be a transverse disk of radius $\rho$ whose rim is outside the
-wire, with upward normal. Its positive boundary direction is
-increasing $\varphi$.
+where $\mathbf J$ is electric current density. Integrating over
+an oriented surface $S$ and using Stokes' theorem,
+\[
+\begin{aligned}
+ \oint_{\partial S}\mathbf B\cdot d\mathbf x
+ &=\int_S(\nabla\times\mathbf B)\cdot d\mathbf S\\
+ &=\mu_0\int_S\mathbf J\cdot d\mathbf S
+ =\mu_0 I.
+\end{aligned}
+\]
+Here $I$ denotes the signed current through $S$.
+
+Consider an infinitely long straight wire along the $z$-axis
+carrying current $I$ in the positive $z$-direction. In the
+cylindrically symmetric wire solution (without an imposed
+external magnetic field), the magnetic field is azimuthal:
+\[
+ \mathbf B=b(\rho)\mathbf e_\varphi
+ =b(\rho)(-\sin\varphi,\cos\varphi,0).
+\]
+Take $S$ to be a disk of radius $\rho$ perpendicular to the wire
+and containing its cross-section, with upward normal.
 
 \begin{center}
   \input{figures/vc-stokes-wire}
-  \par\smallskip{\small The current is drawn along $+z$; the chosen normal fixes the positive circulation on the rim.}
+  \par\smallskip{\small The current is drawn along $+z$; the chosen normal
+  fixes the positive circulation on the rim.}
 \end{center}
 
-The azimuthal field form for
-the straight wire is
-$\mathbf B=b(\rho)(-\sin\varphi,\cos\varphi,0)$. On the circular
-rim,
+The positive boundary of the disk is parametrised by
+$\mathbf x(\varphi)=\rho(\cos\varphi,\sin\varphi,0)$,
+$0\le\varphi\le2\pi$. Thus
 \[
-  \mathbf x(\varphi)=\rho(\cos\varphi,\sin\varphi,0),\qquad
-  \mathbf B\cdot\mathbf x_\varphi=\rho b(\rho).
+ \mathbf x_\varphi=\rho(-\sin\varphi,\cos\varphi,0)
+ =\rho\mathbf e_\varphi,
+ \qquad\mathbf B\cdot\mathbf x_\varphi=\rho b(\rho).
 \]
-Since the circulation is $2\pi\rho b(\rho)$ and the enclosed
-current is $I$, the exterior field is
+Stokes' theorem now gives
 \[
-  \boxed{\mathbf B=\frac{\mu_0 I}{2\pi\rho}
-                   (-\sin\varphi,\cos\varphi,0).}
+ \mu_0 I=\int_0^{2\pi}\rho b(\rho)\,d\varphi
+ =2\pi\rho b(\rho).
 \]
-Here one can take a wire of finite cross-section with a regular
-current density before idealising it as a line; the disk then
-legitimately crosses the current-bearing region.
+Therefore outside the wire,
+\[
+ \boxed{\mathbf B=\frac{\mu_0 I}{2\pi\rho}\,\mathbf e_\varphi
+        =\frac{\mu_0 I}{2\pi\rho}(-\sin\varphi,\cos\varphi,0).}
+\]
+The exterior magnetic field has zero curl at points outside
+the wire, but the circulation around the wire is nonzero.
+There is no contradiction: a spanning disk passes through
+the current-bearing region. One can first take the wire to
+have a finite cross-section with smooth current density, then
+take the idealised line-current limit.
+
