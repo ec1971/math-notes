@@ -12,21 +12,40 @@ strict monotonicity requires strict inequalities. An increasing
 sequence bounded above converges by the fundamental axiom of the
 real numbers. Negating the terms gives the decreasing version.
 
-Equivalently every nonempty real set bounded above has a supremum.
-The identity $K=\sup S$ means that $K$ is an upper bound and for
-each $\varepsilon>0$ there is $x\in S$ with $K-\varepsilon<x$.
-These conditions express that $K$ is the least upper bound, so
-determine it uniquely. Define $\inf S=-\sup(-S)$ when $S$ is
-nonempty and bounded below. To pass from least upper bounds to
-monotone convergence, use $K=\sup\{a_n:n\ge1\}$: once a term
-exceeds $K-\varepsilon$, all later terms do. Conversely, given
-a nonempty $S$ bounded above, start with a bracket whose lower
-endpoint is not an upper bound and whose upper endpoint is one.
-Bisect, preserving these two properties. The bracket endpoints
-converge by monotone convergence to the same point; that point
-is the least upper bound. Indeed, a point strictly above the
-common limit is eventually above an upper endpoint, and a point
-strictly below is eventually below a lower endpoint.
+An equivalent formulation of completeness is that every nonempty
+set $S\subseteq\mathbb R$ bounded above has a supremum. In fact,
+\[
+ K=\sup S\iff
+ \begin{cases}
+ x\le K & (x\in S),\\
+ \forall\varepsilon>0\ \exists x\in S:\ K-\varepsilon<x.
+ \end{cases}
+\]
+For a nonempty set bounded below, define $\inf S=-\sup(-S)$.
+
+\begin{proof}[Equivalence]
+(i) Suppose the least upper bound property holds and $(a_n)$
+is increasing and bounded above. Let $K=\sup\{a_n:n\ge1\}$.
+Given $\varepsilon>0$, choose $N$ with $a_N>K-\varepsilon$.
+Then
+\[
+ K-\varepsilon<a_N\le a_n\le K\qquad(n\ge N),
+\]
+so $a_n\to K$. The decreasing case follows by negation.
+
+(ii) Conversely, choose $a_0$ which is not an upper bound of $S$
+and an upper bound $b_0$. Bisect $[a_n,b_n]$, retaining a half
+whose left endpoint is not an upper bound and whose right endpoint
+is an upper bound. Then
+\[
+ a_n\uparrow K,\qquad b_n\downarrow K,\qquad
+ b_n-a_n=2^{-n}(b_0-a_0),
+\]
+by monotone convergence. Since each $b_n$ is an upper bound,
+$x\le K$ for every $x\in S$. Given $\varepsilon>0$, take $n$
+with $a_n>K-\varepsilon$. As $a_n$ is not an upper bound,
+some $x\in S$ satisfies $x>a_n>K-\varepsilon$. Hence $K=\sup S$.
+\end{proof}
 
 A sequence in a set $X$ is an indexed list, equivalently a map
 $\mathbb N\to X$; a subsequence has the form $(a_{n_j})$ with
@@ -53,19 +72,35 @@ $1/a_n\to1/a$. For real sequences, if $a_n\le A$ for all $n$,
 then $a\le A$.
 \end{prop}
 \begin{proof}
-If two putative limits are $a,b$, eventually
-$|a-b|\le|a-a_n|+|a_n-b|<2\varepsilon$ for every tolerance;
-hence $a=b$. For a subsequence with strictly increasing indices,
-$n_j\ge j$, so its tail meets the same estimate. For products,
+(i) If $a_n\to a$ and $a_n\to b$, then for every $\varepsilon>0$
+and all sufficiently large $n$,
 \[
- |a_nb_n-ab|\le |a_n|\,|b_n-b|+|b|\,|a_n-a|.
+ |a-b|\le|a-a_n|+|a_n-b|<2\varepsilon.
 \]
-Eventually $|a_n|\le |a|+1$; choosing the two errors sufficiently
-small proves the product law. The sum follows from the triangle
-inequality, the constant case is immediate, and the reciprocal
-follows from $|1/a_n-1/a|=|a_n-a|/(|a_n||a|)$ and the eventual
-bound $|a_n|\ge |a|/2$. If $a>A$, the choice
-$\varepsilon=(a-A)/2$ contradicts $a_n\le A$ on the tail.
+Hence $a=b$. Constant sequences converge immediately.
+If $n_j$ is strictly increasing, then $n_j\ge j$, so the
+limit estimate for $(a_n)$ also holds for $(a_{n_j})$.
+
+(ii) The sum and product laws follow from
+\[
+\begin{aligned}
+ |(a_n+b_n)-(a+b)|&\le|a_n-a|+|b_n-b|,\\
+ |a_nb_n-ab|&\le|a_n|\,|b_n-b|+|b|\,|a_n-a|.
+\end{aligned}
+\]
+For the product, note that eventually $|a_n|\le |a|+1$;
+both right-hand sides therefore tend to zero.
+
+(iii) If $a\ne0$, eventually $|a_n|\ge |a|/2$, whence
+\[
+ \left|\frac1{a_n}-\frac1a\right|
+ =\frac{|a_n-a|}{|a_n||a|}
+ \le\frac{2}{|a|^2}|a_n-a|\longrightarrow0.
+\]
+
+(iv) If $a_n\le A$ but $a>A$, taking $\varepsilon=(a-A)/2$
+gives $a_n>a-\varepsilon>A$ for sufficiently large $n$,
+a contradiction.
 \end{proof}
 
 The decreasing sequence $1/n$ has some limit $a\ge0$. Its
@@ -151,12 +186,16 @@ limit, so two tail terms differ by less than $\varepsilon$.
 Conversely, take $N$ from the Cauchy condition with tolerance one.
 For $n\ge N$, $|a_n|\le |a_N|+1$; the finite initial segment is
 bounded too. Bolzano--Weierstrass gives a subsequence $a_{n_j}\to a$.
-Use one sufficiently late subsequence term to compare the entire
-tail with its limit $a$. First take $N$ from the Cauchy condition
-with tolerance $\varepsilon/2$. Then fix one $j$ for which
-$n_j\ge N$ and $|a_{n_j}-a|<\varepsilon/2$.
+Given $\varepsilon>0$, choose $N$ such that
+\[
+ |a_n-a_m|<\varepsilon/2\qquad(m,n\ge N).
+\]
+Fix $j$ with $n_j\ge N$ and $|a_{n_j}-a|<\varepsilon/2$.
 Then for every $n\ge N$,
-$|a_n-a|\le |a_n-a_{n_j}|+|a_{n_j}-a|<\varepsilon$.
+\[
+ |a_n-a|\le|a_n-a_{n_j}|+|a_{n_j}-a|<\varepsilon.
+\]
+Thus $a_n\to a$.
 \end{proof}
 The criterion detects convergence without first identifying a limit.
 
