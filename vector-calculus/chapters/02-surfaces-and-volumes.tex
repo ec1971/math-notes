@@ -4,68 +4,192 @@
 
 \subsection{Area integrals and changes of coordinates}
 
-For a scalar field $\phi$ on a planar region $D$, the area integral
-$\int_D\phi\,dA$ is the limit of the sums
-$\sum_j\phi(\mathbf x_j)\Delta A_j$ as the partition is refined. Here
-$dA=dx\,dy$. In particular $\int_D dA$ is the area of $D$.
-If horizontal slices are $x_1(y)\le x\le x_2(y)$ for $a\le y\le b$,
-whereas vertical slices are $y_1(x)\le y\le y_2(x)$ for $c\le x\le d$,
-then
+\begin{defi}[Area integral]
+For a continuous scalar field $\phi$ on a bounded planar region
+$D$ with piecewise smooth boundary, subdivide $D$ into small
+regions $D_j$ of area $\Delta A_j$ and choose $\mathbf x_j\in D_j$.
+The area integral is the limit
 \[
-  \int_D\phi\,dA
-   =\int_a^b\!\left(\int_{x_1(y)}^{x_2(y)}\phi(x,y)\,dx\right)dy
-   =\int_c^d\!\left(\int_{y_1(x)}^{y_2(x)}\phi(x,y)\,dy\right)dx.
+ \int_D\phi\,dA=\lim_{\text{mesh}\to0}
+       \sum_j\phi(\mathbf x_j)\Delta A_j.
 \]
-Under the usual integrability hypotheses these agree by Fubini's
-theorem. The inner integration is taken with the outer variable held
-fixed; if slices have more than one component, split the region.
+In Cartesian coordinates the area element is $dA=dx\,dy$.
+\end{defi}
+Taking $\phi=1$ gives $\operatorname{area}(D)=\int_D dA$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.83,>=stealth]
+ \begin{scope}
+  \fill[black!7] (0,0)--(3.6,0)--(0,2.5)--cycle;
+  \draw (0,0)--(3.6,0)--(0,2.5)--cycle;
+  \fill[black!25] (0,.65)--(2.664,.65)--(2.376,.85)--(0,.85)--cycle;
+  \draw (0,.65)--(2.664,.65) (0,.85)--(2.376,.85);
+  \draw[->] (0,0)--(4,0) node[right] {$x$};
+  \draw[->] (0,0)--(0,2.85) node[above] {$y$};
+  \node[left] at (0,.75) {$y$};
+  \node at (1.25,.75) {\scriptsize $dx$ first};
+  \node[below] at (1.65,-.25) {Horizontal slice};
+ \end{scope}
+ \begin{scope}[xshift=5.4cm]
+  \fill[black!7] (0,0)--(3.6,0)--(0,2.5)--cycle;
+  \draw (0,0)--(3.6,0)--(0,2.5)--cycle;
+  \fill[black!25] (1,0)--(1.24,0)--(1.24,1.6389)--(1,1.8056)--cycle;
+  \draw (1,0)--(1,1.8056) (1.24,0)--(1.24,1.6389);
+  \draw[->] (0,0)--(4,0) node[right] {$x$};
+  \draw[->] (0,0)--(0,2.85) node[above] {$y$};
+  \node[below] at (1.12,0) {$x$};
+  \node[rotate=90] at (1.12,.77) {\scriptsize $dy$ first};
+  \node[below] at (1.65,-.25) {Vertical slice};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{thm}[Iterated integration]
+Suppose the horizontal slices of $D$ have the form
+\[
+ a\le y\le b,\qquad x_1(y)\le x\le x_2(y),
+\]
+and its vertical slices have the form
+\[
+ c\le x\le d,\qquad y_1(x)\le y\le y_2(x).
+\]
+Then for a continuous $\phi$, under the above regularity assumptions,
+\[
+ \boxed{\begin{aligned}
+ \int_D\phi\,dA
+ &=\int_a^b\!\left(\int_{x_1(y)}^{x_2(y)}\phi(x,y)\,dx\right)dy\\
+ &=\int_c^d\!\left(\int_{y_1(x)}^{y_2(x)}\phi(x,y)\,dy\right)dx.
+ \end{aligned}}
+\]
+\end{thm}
+We use Fubini's theorem here. In the inner integral the outer
+variable is held fixed. If a slice consists of several intervals,
+split the region or integrate over each interval separately.
 
 \begin{eg}
-For $\phi=x^2y$ on the triangle with vertices $(0,0),(2,0),(0,1)$,
-the sloping edge gives $x=2-2y$ or $y=1-x/2$. Hence
+Integrate $\phi(x,y)=x^2y$ over the triangle with vertices
+$(0,0),(2,0),(0,1)$. Its sloping edge has equation $x+2y=2$.
+
+Integrating first with respect to $x$ gives
 \[
-  \begin{aligned}
-    \int_0^1\int_0^{2-2y}x^2y\,dx\,dy
-      &=\tfrac83\int_0^1 y(1-y)^3\,dy=\tfrac2{15},\\
-    \int_0^2\int_0^{1-x/2}x^2y\,dy\,dx
-      &=\tfrac12\int_0^2 x^2(1-x/2)^2\,dx=\tfrac2{15}.
-  \end{aligned}
+ D=\{0\le y\le1,\ 0\le x\le2-2y\}
 \]
+and
+\[
+\begin{aligned}
+ \int_D\phi\,dA
+ &=\int_0^1 y\left[\frac{x^3}{3}\right]_0^{2-2y}\,dy\\
+ &=\frac83\int_0^1 y(1-y)^3\,dy=\frac2{15}.
+\end{aligned}
+\]
+Alternatively, integrating first with respect to $y$,
+\[
+ D=\{0\le x\le2,\ 0\le y\le1-x/2\},
+\]
+so
+\[
+\begin{aligned}
+ \int_D\phi\,dA
+ &=\int_0^2 x^2\left[\frac{y^2}{2}\right]_0^{1-x/2}\,dx\\
+ &=\frac12\int_0^2 x^2(1-x/2)^2\,dx=\frac2{15}.
+\end{aligned}
+\]
+The two descriptions give the same region and hence the same
+integral.
 \end{eg}
 
-Let $\mathbf x(u,v)=(x(u,v),y(u,v))$ be a smooth invertible change of
-coordinates, with nonsingular derivative on the interior of the
-parameter region $D'$. Write
+\subsubsection{Change of coordinates}
+
+Let $\mathbf x(u,v)=(x(u,v),y(u,v))$ be a smooth invertible
+change of coordinates with nonsingular derivative in the interior
+of the parameter region $D'$. Write
 \[
-  J=\frac{\partial(x,y)}{\partial(u,v)}
-    =\begin{pmatrix}x_u&x_v\\y_u&y_v\end{pmatrix}.
+ J=\frac{\partial(x,y)}{\partial(u,v)}
+   =\begin{pmatrix}
+     \partial x/\partial u&\partial x/\partial v\\
+     \partial y/\partial u&\partial y/\partial v
+    \end{pmatrix}.
 \]
-Writing $\mathbf h=(\Delta u,\Delta v)^{\mathsf T}$, the local
-displacement is $J\mathbf h+o(|\mathbf h|)$. A small parameter
-rectangle therefore maps, to first order, to the parallelogram with
-sides $\mathbf x_u\,\Delta u$ and $\mathbf x_v\,\Delta v$. Their
-cross product (embedding the plane in $\mathbb R^3$) is normal to the
-plane with magnitude
+The columns of $J$ are the displacements per unit change in
+each parameter with the other fixed. In particular,
 \[
-   |x_u y_v-y_u x_v|\,\Delta u\,\Delta v
-       =|\det J|\,\Delta u\,\Delta v.
+ \begin{pmatrix}\delta x\\\delta y\end{pmatrix}
+ =J\begin{pmatrix}\delta u\\\delta v\end{pmatrix}
+  +o\left(\sqrt{(\delta u)^2+(\delta v)^2}\right).
 \]
-The determinant's sign records orientation; area uses its absolute
-value. This gives the local area factor needed in the following rule.
 
 \begin{prop}[Planar change of variables]
-Under the change of coordinates above, with $D$ the image of $D'$,
+Suppose $\mathbf x:D'\to D$ is a smooth invertible coordinate change
+as above, and $\phi$ is integrable (in particular continuous on a
+compact region with piecewise smooth boundary). Then
 \[
-  \boxed{\int_D\phi(x,y)\,dA
-    =\iint_{D'}\phi(x(u,v),y(u,v))\,|\det J|\,du\,dv.}
+ \boxed{\int_D\phi(x,y)\,dA
+ =\iint_{D'}\phi(x(u,v),y(u,v))\,|\det J|\,du\,dv.}
 \]
 \end{prop}
-\begin{proof}
-Use the parameter rectangles in the area sums. Their images contribute
-the field value at $\mathbf x(u,v)$ and the area factor $|\det J|$
-computed above. In particular, both the integrand's argument and
-the domain are converted to the new coordinates.
+\begin{proof}[Geometric derivation]
+A small rectangle in the parameter plane with side lengths
+$\delta u,\delta v$ maps, to first order, to a parallelogram
+whose sides are
+\[
+ \mathbf a=\mathbf x_u\,\delta u
+   =\begin{pmatrix}x_u\\y_u\end{pmatrix}\delta u,\qquad
+ \mathbf b=\mathbf x_v\,\delta v
+   =\begin{pmatrix}x_v\\y_v\end{pmatrix}\delta v.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=.94,>=stealth]
+ \draw[->] (-.15,0)--(2.95,0) node[right] {$u$};
+ \draw[->] (0,-.15)--(0,2.5) node[above] {$v$};
+ \coordinate (P) at (.55,.44);
+ \fill[black!16] (P) rectangle (1.95,1.66);
+ \draw (P) rectangle (1.95,1.66);
+ \draw[->,thick] (P)--(1.95,.44) node[midway,below] {$\delta u$};
+ \draw[->,thick] (P)--(.55,1.66) node[midway,left] {$\delta v$};
+ \node[below left] at (P) {$(u,v)$};
+ \draw[->] (3.2,1.25)--(4.4,1.25) node[midway,above] {$\mathbf x$};
+ \begin{scope}[xshift=5cm]
+  \draw[->] (-.15,0)--(3.65,0) node[right] {$x$};
+  \draw[->] (0,-.15)--(0,2.85) node[above] {$y$};
+  \coordinate (A) at (.55,.52);
+  \coordinate (B) at (2.15,1.02);
+  \coordinate (C) at (1.12,1.71);
+  \coordinate (E) at (2.72,2.21);
+  \fill[black!16] (A)--(B)--(E)--(C)--cycle;
+  \draw (A)--(B)--(E)--(C)--cycle;
+  \draw[->,thick] (A)--(B) node[midway,below] {$\mathbf x_u\,\delta u$};
+  \draw[->,thick] (A)--(C) node[midway,left] {$\mathbf x_v\,\delta v$};
+  \node[below left] at (A) {$\mathbf x(u,v)$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Regarding $\mathbf a,\mathbf b$ as vectors in $\mathbb R^3$ with
+zero $z$-component, the cross product is
+\[
+ \mathbf a\times\mathbf b
+ =(x_u y_v-x_v y_u)\,\delta u\,\delta v\,\widehat{\mathbf z}.
+\]
+Hence the area of the parallelogram is
+\[
+ |\mathbf a\times\mathbf b|
+ =|\det J|\,\delta u\,\delta v.
+\]
+The signed determinant records the orientation of the coordinate
+change; the area itself is positive.
+
+As the parameter mesh shrinks, the area integral is obtained from
+the sums
+\[
+ \sum_{i,j}\phi(\mathbf x(u_i,v_j))
+       |\det J(u_i,v_j)|\,\Delta u_i\,\Delta v_j.
+\]
+Their limit is the asserted integral over $D'$.
 \end{proof}
+Thus a change of variables involves three replacements: the
+argument of $\phi$, the domain of integration, and the area
+element $dA=|\det J|\,du\,dv$.
 
 \begin{eg}[Plane polar coordinates]
 For $x=\rho\cos\varphi$, $y=\rho\sin\varphi$ with $\rho\ge0$ and
@@ -75,8 +199,17 @@ $0\le\varphi<2\pi$,
     =\begin{vmatrix}\cos\varphi&-\rho\sin\varphi\\
                     \sin\varphi&\rho\cos\varphi\end{vmatrix}=\rho.
 \]
-Thus $dA=\rho\,d\rho\,d\varphi$. The origin and any chosen angular
-cut do not affect the integral, since they have area zero.
+Thus $dA=\rho\,d\rho\,d\varphi$. Geometrically the radial edge is $d\rho$ and the angular
+edge is $\rho\,d\varphi$ to first order. Equivalently, the exact
+area of the sector between radii $\rho,\rho+\Delta\rho$ and
+angles $\varphi,\varphi+\Delta\varphi$ is
+\[
+ \frac12\bigl((\rho+\Delta\rho)^2-\rho^2\bigr)\Delta\varphi
+ =\rho\,\Delta\rho\,\Delta\varphi
+   +\frac12(\Delta\rho)^2\Delta\varphi.
+\]
+The origin and any chosen angular cut do not affect the integral,
+since they have area zero.
 
 On the first-quadrant disk of radius $R$, the parameter region is
 $[0,R]\times[0,\pi/2]$. The edge $\rho=0$ collapses to the origin;
@@ -113,50 +246,126 @@ an annular sector, not a Cartesian rectangle.
   \end{scope}
 \end{tikzpicture}
 \end{center}
-Hence
+Let $D_R$ denote this quarter-disk. Then
 \[
-  \int_D e^{-(x^2+y^2)/2}\,dA
-    =\int_0^{\pi/2}\int_0^R e^{-\rho^2/2}\rho\,d\rho\,d\varphi
-    =\tfrac{\pi}{2}(1-e^{-R^2/2}).
+\begin{aligned}
+ \int_{D_R}e^{-(x^2+y^2)/2}\,dA
+ &=\int_0^{\pi/2}\int_0^R e^{-\rho^2/2}\rho\,d\rho\,d\varphi\\
+ &=\frac{\pi}{2}\left[-e^{-\rho^2/2}\right]_0^R
+ =\frac{\pi}{2}(1-e^{-R^2/2}).
+\end{aligned}
 \]
-As $R\to\infty$, the nonnegative integrand gives the integral on
-the whole quadrant. In Cartesian coordinates it factors as
-$\bigl(\int_0^\infty e^{-x^2/2}\,dx\bigr)^2$, so
-$\int_0^\infty e^{-x^2/2}\,dx=\sqrt{\pi/2}$.
+As $R\to\infty$, the quarter-disks exhaust the first quadrant.
+Since the integrand is nonnegative, the resulting limit also agrees
+with that over expanding squares (a square of side $R$ lies between
+quarter-disks of radii $R$ and $\sqrt2R$). In Cartesian coordinates,
+\[
+\begin{aligned}
+ \frac{\pi}{2}
+ &=\int_0^\infty\int_0^\infty e^{-(x^2+y^2)/2}\,dx\,dy\\
+ &=\left(\int_0^\infty e^{-x^2/2}\,dx\right)^2.
+\end{aligned}
+\]
+The integral is positive, so
+\[
+ \boxed{\int_0^\infty e^{-x^2/2}\,dx=\sqrt{\frac{\pi}{2}}.}
+\]
 \end{eg}
 
 \subsection{Volume integrals}
 
-For a region $V\subseteq\mathbb R^3$, the Cartesian volume element
-is $dV=dx\,dy\,dz$. The integral $\int_V\phi\,dV$ is the limit of analogous sums
-$\sum_j\phi(\mathbf x_j)\Delta V_j$. One can integrate between the
-lower and upper surfaces $z_1(x,y)$ and $z_2(x,y)$ over the
-projection $D$, or integrate first over the horizontal cross-section
-$D(z)$:
+\begin{defi}
+For a continuous scalar field $\phi$ on a bounded region
+$V\subseteq\mathbb R^3$ with piecewise smooth boundary,
+the volume integral is
 \[
-  \int_V\phi\,dV
-   =\int_D\left(\int_{z_1(x,y)}^{z_2(x,y)}
-          \phi(x,y,z)\,dz\right)dA
-   =\int_{z_{\min}}^{z_{\max}}
-      \left(\int_{D(z)}\phi(x,y,z)\,dA\right)dz.
+ \int_V\phi\,dV
+ =\lim_{\text{mesh}\to0}\sum_j\phi(\mathbf x_j)\Delta V_j,
+ \qquad dV=dx\,dy\,dz
 \]
-Here $[z_{\min},z_{\max}]$ is the range of heights for a bounded
-region (use the corresponding improper limits when appropriate).
-In particular $\int_V dV$ is its volume. Under a smooth invertible
-change $\mathbf x=\mathbf x(u,v,w)$ with nonsingular derivative in the
-interior, the three first-order edge vectors form a parallelepiped. Its volume is the absolute scalar triple product
-of the edges. Consequently
+in Cartesian coordinates. Its value for $\phi=1$ is the volume of $V$.
+\end{defi}
+Two common ways to perform the integral are:
 \[
-  dV=\left|\det\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|
-        du\,dv\,dw .
+\begin{aligned}
+ \int_V\phi\,dV
+ &=\int_D\left(\int_{z_1(x,y)}^{z_2(x,y)}
+             \phi(x,y,z)\,dz\right)dA,\\
+ &=\int_{z_{\min}}^{z_{\max}}
+     \left(\int_{D(z)}\phi(x,y,z)\,dA\right)dz.
+\end{aligned}
 \]
+In the first expression $D$ is the projection onto the $xy$-plane
+and $z_1,z_2$ are the lower and upper surfaces. In the second,
+$D(z)$ is the horizontal cross-section at height $z$.
+As before, split the region when necessary to describe the limits.
 
-In spherical polars,
+\begin{prop}[Change of variables in three dimensions]
+Let $\mathbf x(u,v,w)=(x,y,z)$ be an invertible smooth coordinate
+change with nonsingular derivative on the interior of $V'$, where
+$\mathbf x(V')=V$. Then
 \[
-  (x,y,z)=r(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta).
+ \boxed{\int_V\phi\,dV=\iiint_{V'}\phi(\mathbf x(u,v,w))
+             |\det J|\,du\,dv\,dw,}
 \]
-The ranges are $r\ge0$, $0\le\theta\le\pi$ and $0\le\varphi<2\pi$.
-Differentiating the parametrisation,
+where
+\[
+ J=\frac{\partial(x,y,z)}{\partial(u,v,w)}
+   =\begin{pmatrix}
+       x_u&x_v&x_w\\y_u&y_v&y_w\\z_u&z_v&z_w
+     \end{pmatrix}.
+\]
+\end{prop}
+\begin{proof}[Geometric derivation]
+The first-order image of a small box is the parallelepiped with
+edge vectors $\mathbf a=\mathbf x_u\,\delta u$,
+$\mathbf b=\mathbf x_v\,\delta v$ and $\mathbf c=\mathbf x_w\,\delta w$.
+Its volume is
+\[
+\begin{aligned}
+ |\mathbf a\cdot(\mathbf b\times\mathbf c)|
+ &=|\mathbf x_u\cdot(\mathbf x_v\times\mathbf x_w)|
+                    \,\delta u\,\delta v\,\delta w\\
+ &=|\det J|\,\delta u\,\delta v\,\delta w.
+\end{aligned}
+\]
+Using this volume element in the Riemann sums, as for the planar
+change of variables, gives the formula.
+\end{proof}
+
+\subsubsection{Spherical and cylindrical polars}
+
+Spherical polar coordinates are
+\[
+ (x,y,z)=r(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta),
+ \qquad r\ge0,\quad 0\le\theta\le\pi,\quad 0\le\varphi<2\pi.
+\]
+Here $\theta$ is the angle from the positive $z$-axis, and $\varphi$
+is the azimuthal angle of the projection onto the $xy$-plane.
+
+\begin{center}
+\begin{tikzpicture}[scale=.95,>=stealth]
+ \coordinate (O) at (0,0);
+ \coordinate (Q) at (2.1,-.43);
+ \coordinate (P) at (2.1,1.95);
+ \draw[->] (O)--(-1.8,-1.0) node[below] {$x$};
+ \draw[->] (O)--(2.9,-.18) node[right] {$y$};
+ \draw[->] (O)--(0,3.1) node[above] {$z$};
+ \draw[->,thick] (O)--(P) node[midway,above left] {$r$};
+ \draw[densely dashed] (P)--(Q);
+ \draw[densely dashed] (O)--(Q) node[midway,below] {$r\sin\theta$};
+ \draw[densely dashed] (0,2.38)--(P);
+ \node[left] at (0,2.38) {$r\cos\theta$};
+ \draw (.0,.65) arc[start angle=90,end angle=42.88,radius=.65];
+ \node at (.35,.84) {$\theta$};
+ \draw (-.63,-.35) .. controls (-.2,-.88) and (.55,-.69) .. (.72,-.15);
+ \node at (.02,-.67) {$\varphi$};
+ \fill (P) circle(1.4pt) node[right] {$(x,y,z)$};
+ \node[above left] at (O) {$O$};
+\end{tikzpicture}
+\end{center}
+
+Differentiation with respect to each coordinate gives
 \[
 \begin{aligned}
  \mathbf x_r&=\mathbf e_r
@@ -167,128 +376,267 @@ Differentiating the parametrisation,
   =r\sin\theta(-\sin\varphi,\cos\varphi,0).
 \end{aligned}
 \]
-The spherical frame is orthonormal and right-handed off the axis:
+The vectors $\mathbf e_r,\mathbf e_\theta,\mathbf e_\varphi$ form a
+right-handed orthonormal basis, with
 $\mathbf e_\theta\times\mathbf e_\varphi=\mathbf e_r$.
-Hence the signed Jacobian is
+Thus
 \[
- \mathbf x_r\cdot(\mathbf x_\theta\times\mathbf x_\varphi)
- =r^2\sin\theta\,\mathbf e_r\cdot\mathbf e_r=r^2\sin\theta
- \ge0.
-\] Thus
-\[
- dV=r^2\sin\theta\,dr\,d\theta\,d\varphi.
+\begin{aligned}
+ \det J
+ &=\mathbf x_r\cdot(\mathbf x_\theta\times\mathbf x_\varphi)\\
+ &=r^2\sin\theta\,\mathbf e_r\cdot
+              (\mathbf e_\theta\times\mathbf e_\varphi)\\
+ &=r^2\sin\theta\ge0,
+\end{aligned}
 \]
-Cylindrical polars use $(x,y,z)=(\rho\cos\varphi,\rho\sin\varphi,z)$ and give
-$dV=\rho\,d\rho\,d\varphi\,dz$ by the planar calculation with $z$
-unchanged. As with planar polar coordinates, the axis and angular
-seam can be omitted when applying the coordinate change and do
-not affect volume.
+and
+\[
+ \boxed{dV=r^2\sin\theta\,dr\,d\theta\,d\varphi.}
+\]
+Equivalently, the orthogonal first-order edges have lengths $dr$,
+$r\,d\theta$ and $r\sin\theta\,d\varphi$ for positive increments.
+Their product gives the same volume element.
 
-\begin{eg}[Radial integration over a ball]
-On the ball of radius $R$, a spherically symmetric integrand $f(r)$
-gives
+In cylindrical polars,
 \[
- \int_V f\,dV
-   =\left(\int_0^{2\pi}d\varphi\right)
-      \left(\int_0^\pi\sin\theta\,d\theta\right)
-      \int_0^R r^2f(r)\,dr
-   =4\pi\int_0^R r^2 f(r)\,dr .
+ (x,y,z)=(\rho\cos\varphi,\rho\sin\varphi,z),
+ \qquad \rho\ge0,\quad 0\le\varphi<2\pi.
 \]
-In particular its volume is $4\pi R^3/3$.
+Here the planar polar coordinates are used with $z$ unchanged:
+\[
+ \det J=\begin{vmatrix}
+ \cos\varphi&-\rho\sin\varphi&0\\
+ \sin\varphi&\rho\cos\varphi&0\\
+ 0&0&1
+ \end{vmatrix}=\rho,
+ \qquad \boxed{dV=\rho\,d\rho\,d\varphi\,dz.}
+\]
+The polar axis and chosen angular seam can be omitted when
+applying the change of variables: they have zero volume.
+The coordinate map fails to be regular on the axis, but space
+itself is not singular there.
+
+\begin{eg}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Radial integration over a ball.}
+For the ball of radius $R$ and a spherically symmetric integrand
+$f(r)$, the domain is
+\[
+ 0\le r\le R,\quad 0\le\theta\le\pi,\quad 0\le\varphi<2\pi.
+\]
+Hence
+\[
+\begin{aligned}
+ \int_V f(r)\,dV
+ &=\left(\int_0^{2\pi}d\varphi\right)
+   \left(\int_0^\pi\sin\theta\,d\theta\right)\int_0^R r^2f(r)\,dr\\
+ &=4\pi\int_0^R r^2f(r)\,dr .
+\end{aligned}
+\]
+In particular $f=1$ gives the volume $4\pi R^3/3$.
+
+\item \emph{A ball drilled along its axis.}
+Remove the cylinder $\rho<s$, $0<s<R$, from the ball
+$x^2+y^2+z^2\le R^2$. In cylindrical coordinates the retained
+region is
+\[
+ s\le\rho\le R,\qquad
+ -\sqrt{R^2-\rho^2}\le z\le\sqrt{R^2-\rho^2},
+ \qquad 0\le\varphi<2\pi.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=.92,>=stealth]
+ \fill[black!15] (.72,-2.075) arc[start angle=-70.9,end angle=70.9,radius=2.2]--cycle;
+ \fill[black!15] (-.72,2.075) arc[start angle=109.1,end angle=250.9,radius=2.2]--cycle;
+ \draw (0,0) circle(2.2);
+ \draw[densely dashed] (.72,-2.075)--(.72,2.075) (-.72,-2.075)--(-.72,2.075);
+ \draw[->] (-2.5,0)--(2.66,0) node[right] {$x$};
+ \draw[->] (0,-2.44)--(0,2.63) node[above] {$z$};
+ \draw[thick] (1.46,-1.646)--(1.46,1.646);
+ \draw[dotted] (0,1.646)--(1.46,1.646);
+ \node[left] at (0,1.646) {$\sqrt{R^2-\rho^2}$};
+ \node[below] at (.72,0) {$s$};
+ \node[below] at (1.46,0) {$\rho$};
+ \node[below] at (2.2,0) {$R$};
+\end{tikzpicture}
+\par\smallskip{\small Axial cross-section $y=0$, with $\rho=|x|$.}
+\end{center}
+
+Thus with volume element $\rho\,dz\,d\rho\,d\varphi$,
+\[
+\begin{aligned}
+ \operatorname{Vol}(V)
+ &=\int_0^{2\pi}\int_s^R
+     \int_{-\sqrt{R^2-\rho^2}}^{\sqrt{R^2-\rho^2}}
+                         \rho\,dz\,d\rho\,d\varphi\\
+ &=4\pi\int_s^R\rho\sqrt{R^2-\rho^2}\,d\rho\\
+ &=2\pi\int_0^{R^2-s^2}u^{1/2}\,du
+ =\frac{4\pi}{3}(R^2-s^2)^{3/2},
+\end{aligned}
+\]
+where $u=R^2-\rho^2$.
+
+\item \emph{Charge in the upper hemisphere.}
+For $H=\{r\le R,z\ge0\}$, take the charge density $f=f_0 z/R$,
+where $f_0$ is constant. Since $z=r\cos\theta$ and
+$0\le\theta\le\pi/2$, the total charge is
+\[
+\begin{aligned}
+ Q&=\int_H f\,dV\\
+ &=\frac{f_0}{R}\int_0^{2\pi}\int_0^{\pi/2}\int_0^R
+          r^3\sin\theta\cos\theta\,dr\,d\theta\,d\varphi\\
+ &=\frac{2\pi f_0}{R}
+      \left[\frac{r^4}{4}\right]_0^R
+      \left[\frac{\sin^2\theta}{2}\right]_0^{\pi/2}\\
+ &=\frac{\pi f_0R^3}{4}.
+\end{aligned}
+\]
+If instead the density is $f=f_0 z/r=f_0\cos\theta$,
+replace $r^3/R$ by $r^2$ in the integrand; the charge is then
+$\pi f_0R^3/3$. The distinction is between the fixed radius $R$
+and the variable radial coordinate $r$.
+\end{enumerate}
 \end{eg}
 
-\begin{eg}[A ball drilled along its axis]
-Remove the cylinder $\rho<s$, where $0<s<R$, from the ball.
-A cylindrical shell at radius $\rho$ has height
-$2\sqrt{R^2-\rho^2}$ and circumference $2\pi\rho$. Use
-$u=R^2-\rho^2$ to integrate the shell volumes:
+\begin{defi}[Mass and centre of mass]
+For a body $V$ with mass density $\rho(\mathbf x)$, its total mass
+and centre of mass are
 \[
- \begin{aligned}
- V&=4\pi\int_s^R \rho\sqrt{R^2-\rho^2}\,d\rho\\
-  &=2\pi\int_0^{R^2-s^2}u^{1/2}\,du
-   =\frac{4\pi}{3}(R^2-s^2)^{3/2}.
- \end{aligned}
+ \boxed{M=\int_V\rho(\mathbf x)\,dV,\qquad
+ \mathbf X=\frac1M\int_V\rho(\mathbf x)\mathbf x\,dV,\quad M>0.}
 \]
-\end{eg}
+The second integral is vector-valued: integrate its Cartesian
+components separately.
+\end{defi}
 
-\begin{eg}[Charge in the upper hemisphere]
-For $H=\{r\le R,z\ge0\}$ the polar angle ranges over
-$0\le\theta\le\pi/2$. Naylor's worked answer uses the fixed-radius
-density $f=f_0 z/R=f_0 r\cos\theta/R$. Then
+\begin{eg}[Centre of mass of a solid hemisphere]
+Let the upper hemisphere $H$ have constant density $\rho$.
+Its mass is $M=2\pi\rho R^3/3$. By reflection symmetry the horizontal
+components of $\mathbf X$ vanish. Equivalently the $x$ and $y$
+integrals contain the factors
 \[
- \begin{aligned}
- \int_H f\,dV
-   &=\frac{2\pi f_0}{R}\int_0^R r^3\,dr
-                 \int_0^{\pi/2}\sin\theta\cos\theta\,d\theta\\
-   &=\frac{2\pi f_0}{R}\frac{R^4}{4}\frac12
-    =\frac{\pi f_0R^3}{4}.
- \end{aligned}
+ \int_0^{2\pi}\cos\varphi\,d\varphi=
+ \int_0^{2\pi}\sin\varphi\,d\varphi=0.
 \]
-With the radial coordinate $r$ in the stated density instead,
-$f=f_0\cos\theta$ for $r>0$; replacing $r^3/R$ by $r^2$ gives
-$\pi f_0R^3/3$.
+The vertical component is
+\[
+\begin{aligned}
+ Z&=\frac{\rho}{M}\int_H z\,dV\\
+ &=\frac{\rho}{M}\int_0^{2\pi}\int_0^{\pi/2}\int_0^R
+         r^3\sin\theta\cos\theta\,dr\,d\theta\,d\varphi\\
+ &=\frac{2\pi\rho}{M}\cdot\frac{R^4}{4}\cdot\frac12
+ =\frac{3R}{8}.
+\end{aligned}
+\]
+Hence $\mathbf X=(0,0,3R/8)$.
 \end{eg}
-
-For mass density $\rho(\mathbf x)$, integration componentwise gives
-the total mass and centre of mass:
-\[
- M=\int_V\rho\,dV,\qquad
- \mathbf X=\frac1M\int_V\rho(\mathbf x)\mathbf x\,dV \quad(M>0).
-\]
-For the solid upper hemisphere of constant density $\rho$,
-$M=2\pi\rho R^3/3$. The horizontal components vanish by reflection
-symmetry; equivalently, the $x$ and $y$ integrals contain respectively
-$\int_0^{2\pi}\cos\varphi\,d\varphi=0$ and
-$\int_0^{2\pi}\sin\varphi\,d\varphi=0$. The vertical component is
-\[
-  \frac{\rho}{M}\int_H z\,dV
-   =\frac{2\pi\rho}{M}\int_0^R r^3\,dr
-                   \int_0^{\pi/2}\sin\theta\cos\theta\,d\theta
-   =\frac{3R}{8}.
-\]
 
 \subsection{Surfaces, normals and orientation}
 
-A surface can be specified implicitly by $F(\mathbf x)=0$, or
-parametrically by $\mathbf x(u,v)$. At a regular point of a level
-surface, $\nabla F\ne\mathbf0$. If $\mathbf c(t)$ is a curve in
-the surface through such a point, then
+A surface in $\mathbb R^3$ can be described in two ways:
 \[
- 0=\frac{d}{dt}F(\mathbf c(t))
-   =\nabla F(\mathbf c(t))\cdot\dot{\mathbf c}(t).
+ F(x,y,z)=0\quad\text{or}\quad
+ \mathbf x(u,v)=(x(u,v),y(u,v),z(u,v)).
 \]
-This holds for every tangent velocity, so a unit normal is
-$\pm\nabla F/|\nabla F|$. For a parametrised surface, hold $v$ fixed
-to obtain the tangent $\mathbf x_u$, and hold $u$ fixed to obtain
-$\mathbf x_v$. The parametrisation is regular when these two tangents
-are independent, exactly when their cross product is nonzero;
-the cross product then supplies the normal.
+An implicit equation specifies the surface as a level set.
+A parametrisation specifies how points of a two-dimensional
+parameter domain map to the surface.
+
+\begin{prop}[Normal to a level surface]
+Let $F$ be continuously differentiable and $S=\{\mathbf x:F(\mathbf x)=0\}$.
+At a point where $\nabla F\ne\mathbf0$, the tangent plane has
+normal $\nabla F$. Thus a unit normal is
+\[
+ \boxed{\mathbf n=\pm\frac{\nabla F}{|\nabla F|}.}
+\]
+\end{prop}
+\begin{proof}
+Let $\mathbf c(t)$ describe any smooth curve lying in $S$.
+Differentiating the identity $F(\mathbf c(t))=0$ gives
+\[
+ 0=\frac{d}{dt}F(\mathbf c(t))=\nabla F(\mathbf c(t))\cdot\dot{\mathbf c}(t).
+\]
+Thus $\nabla F$ is orthogonal to every tangent vector at the point.
+Since the gradient is nonzero, the implicit function theorem
+ensures that the level set is locally a regular surface; its tangent
+plane is the two-dimensional space orthogonal to $\nabla F$.
+\end{proof}
+
+\begin{defi}[Regular parametrisation of a surface]
+A continuously differentiable map $\mathbf x(u,v)$ is regular
+if $\mathbf x_u,\mathbf x_v$ are linearly independent everywhere
+in its parameter domain, equivalently
+\[
+ \mathbf x_u\times\mathbf x_v\ne\mathbf0.
+\]
+\end{defi}
+For a regular local surface patch, the curves obtained by holding
+$v$ or $u$ fixed have tangent vectors $\mathbf x_u$ and $\mathbf x_v$,
+respectively. These span the tangent plane. Consequently,
+\[
+ \boxed{\mathbf n=\pm
+  \frac{\mathbf x_u\times\mathbf x_v}{|\mathbf x_u\times\mathbf x_v|}.}
+\]
+If the surface also satisfies $F(\mathbf x(u,v))=0$, the relation
+between these two expressions follows by the chain rule:
+\[
+ \nabla F\cdot\mathbf x_u=\nabla F\cdot\mathbf x_v=0
+ \quad\Longrightarrow\quad
+ \nabla F\parallel\mathbf x_u\times\mathbf x_v
+\]
+where both descriptions are regular.
 
 \begin{eg}
-For the sphere $F=x^2+y^2+z^2-R^2=0$ with $R>0$,
-$\nabla F=2(x,y,z)$ points outwards. For the hyperboloid
-$F=x^2+y^2-z^2-R^2=0$, the normal direction is $(x,y,-z)$.
-For $R>0$ this is nonzero on the level set. At $R=0$ the level
-set is a double cone, singular at its vertex.
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item The sphere $x^2+y^2+z^2=R^2$, $R>0$,
+is the level set of $F=x^2+y^2+z^2-R^2$. Since
+$\nabla F=2(x,y,z)$, the outward unit normal is
+\[
+ \mathbf n=\frac1R(x,y,z).
+\]
+
+\item The hyperboloid $x^2+y^2-z^2=R^2$ has normal direction
+\[
+ \nabla F=2(x,y,-z),\qquad F=x^2+y^2-z^2-R^2.
+\]
+For $R>0$ this never vanishes on the level set.
+When $R=0$, the surface becomes a double cone, and $\nabla F=\mathbf0$
+at the vertex, where there is no unique tangent plane.
+\end{enumerate}
 \end{eg}
 
-The boundary $\partial S$ of a smooth surface with boundary
-consists of curves with no endpoints, expressed formally as
-$\partial(\partial S)=0$. A surface is \emph{bounded} if it lies
-inside a ball of finite radius, and \emph{unbounded} otherwise.
-In the course, a \emph{closed} surface is a bounded surface without
-boundary (the regular closed surfaces used below are compact). The two signs of a unit normal
-give two local choices. A surface is \emph{orientable} if its unit
-normal can be chosen continuously everywhere. The sphere is
-orientable; the M\"obius band is not, although its boundary is a
-single closed curve. The surface integrals requiring a choice of normal
-below are taken on orientable surfaces.
+\begin{defi}[Boundary and orientation]
+For a smooth surface with boundary, $\partial S$ is its boundary,
+consisting of curves without endpoints. Symbolically,
+\[
+ \partial^2 S=\partial(\partial S)=0.
+\]
+A surface is bounded if it lies inside a ball of finite radius.
+We use \emph{closed surface} for the compact surfaces without
+boundary considered in this course.
+
+A surface is \emph{orientable} if a continuous choice of unit normal
+can be made throughout the surface. An orientation is such a choice.
+\end{defi}
+For a connected orientable surface there are two orientations,
+corresponding to $\mathbf n$ and $-\mathbf n$. The sphere is orientable;
+the M\"obius band is not, although its boundary is a single closed
+curve. We restrict oriented surface integration to orientable surfaces.
 
 \subsection{Scalar surface integrals}
 
-Near a regular parameter point, the coordinate increments determine
-a tangent parallelogram with area
-$|\mathbf x_u\times\mathbf x_v|\,du\,dv$.
+Let $S$ be a regular surface patch parametrised by $\mathbf x(u,v)$
+for $(u,v)\in D$. The linear approximation at $(u,v)$ is
+\[
+ \delta\mathbf x=\mathbf x_u\,\delta u+\mathbf x_v\,\delta v
+       +o\left(\sqrt{(\delta u)^2+(\delta v)^2}\right).
+\]
+Unlike a planar change of variables, the derivative of this map
+is a $3\times2$ matrix. Its columns determine the tangent
+parallelogram of the image of a small parameter rectangle.
 
 \begin{center}
 \begin{tikzpicture}[scale=.94]
@@ -312,66 +660,203 @@ $|\mathbf x_u\times\mathbf x_v|\,du\,dv$.
   \fill (P) circle (1.3pt) node[below left] {$\mathbf x(u,v)$};
 \end{tikzpicture}
 \end{center}
-The solid arrows are the first-order displacements, so the shaded
-parallelogram lies in the tangent plane rather than on the curved
-surface. Thus
-\[
-  \boxed{\int_S\phi\,dS
-   =\iint_D\phi(\mathbf x(u,v))|\mathbf x_u\times\mathbf x_v|\,du\,dv.}
-\]
-The value does not depend on orientation, and $\int_S dS$ is the
-surface area. To check invariance, let $(\widetilde u,\widetilde v)$
-be another regular parametrisation of the same patch. Write
-$a=\widetilde u$ and $b=\widetilde v$ for the two new parameters.
-The chain rule gives $\mathbf x_u=a_u\mathbf x_a+b_u\mathbf x_b$
-and $\mathbf x_v=a_v\mathbf x_a+b_v\mathbf x_b$. In their cross
-product the terms with two copies of the same tangent vanish:
-\[
- \mathbf x_u\times\mathbf x_v
-   =(a_u b_v-b_u a_v)(\mathbf x_a\times\mathbf x_b)
-   =\det\frac{\partial(a,b)}{\partial(u,v)}
-          (\mathbf x_a\times\mathbf x_b).
-\]
-The minus sign comes from $\mathbf x_b\times\mathbf x_a
-=-\mathbf x_a\times\mathbf x_b$. On taking magnitudes the factor
-is exactly the area Jacobian for the parameter change. This calculation applies on
-overlapping regular patches, and one may split a surface into
-patches to compute the integral without counting overlaps twice.
 
-\begin{eg}[Spherical cap]
-On the sphere of radius $R$, use
-$\mathbf x(\theta,\varphi)=R\mathbf e_r$ with
-$0\le\theta\le\alpha$ and $0\le\varphi<2\pi$. Differentiating gives
-$\mathbf x_\theta=R\mathbf e_\theta$ and
-$\mathbf x_\varphi=R\sin\theta\,\mathbf e_\varphi$. Hence
+The solid arrows represent the two first-order displacements
+$\mathbf x_u\,\delta u$ and $\mathbf x_v\,\delta v$.
+The shaded parallelogram lies in the tangent plane, rather than on
+the curved surface. Its area determines the surface area element:
+\[
+ \boxed{dS=|\mathbf x_u\times\mathbf x_v|\,du\,dv.}
+\]
+
+\begin{defi}[Scalar surface integral]
+For a continuous scalar field $\phi$ on $S$,
+\[
+ \boxed{\int_S\phi\,dS
+ =\iint_D\phi(\mathbf x(u,v))|\mathbf x_u\times\mathbf x_v|\,du\,dv.}
+\]
+\end{defi}
+This formula is the limit of the surface sums
+$\sum_j\phi(\mathbf x_j)\Delta S_j$. In particular
+$\int_S dS$ is the surface area. It does not depend on the orientation.
+
+\begin{prop}[Invariance under reparametrisation]
+The scalar surface integral is unchanged under a smooth invertible
+change of parameters on a regular patch.
+\end{prop}
+\begin{proof}
+Let $(\widetilde u,\widetilde v)$ be new parameters, with nonsingular
+Jacobian. Write $\mathbf x=\widetilde{\mathbf x}(\widetilde u,\widetilde v)$.
+By the chain rule,
+\[
+\begin{aligned}
+ \mathbf x_u
+ &=\widetilde{\mathbf x}_{\widetilde u}
+       \frac{\partial\widetilde u}{\partial u}
+   +\widetilde{\mathbf x}_{\widetilde v}
+       \frac{\partial\widetilde v}{\partial u},\\
+ \mathbf x_v
+ &=\widetilde{\mathbf x}_{\widetilde u}
+       \frac{\partial\widetilde u}{\partial v}
+   +\widetilde{\mathbf x}_{\widetilde v}
+       \frac{\partial\widetilde v}{\partial v}.
+\end{aligned}
+\]
+Expand the cross product. The terms containing the same tangent
+twice vanish, while
+$\widetilde{\mathbf x}_{\widetilde v}\times
+ \widetilde{\mathbf x}_{\widetilde u}
+ =-\widetilde{\mathbf x}_{\widetilde u}\times
+ \widetilde{\mathbf x}_{\widetilde v}$. Hence
+\[
+\begin{aligned}
+ \mathbf x_u\times\mathbf x_v
+ &=\left(
+ \frac{\partial\widetilde u}{\partial u}
+ \frac{\partial\widetilde v}{\partial v}
+ -\frac{\partial\widetilde v}{\partial u}
+ \frac{\partial\widetilde u}{\partial v}
+ \right)
+ \widetilde{\mathbf x}_{\widetilde u}
+       \times\widetilde{\mathbf x}_{\widetilde v}\\
+ &=\det\frac{\partial(\widetilde u,\widetilde v)}{\partial(u,v)}
+       \left(\widetilde{\mathbf x}_{\widetilde u}
+        \times\widetilde{\mathbf x}_{\widetilde v}\right).
+\end{aligned}
+\]
+Taking magnitudes, the extra factor is precisely the planar
+area Jacobian. Since
+\[
+ d\widetilde u\,d\widetilde v
+ =\left|\det\frac{\partial(\widetilde u,\widetilde v)}
+                         {\partial(u,v)}\right|\,du\,dv,
+\]
+we obtain
+\[
+ |\mathbf x_u\times\mathbf x_v|\,du\,dv
+ =|\widetilde{\mathbf x}_{\widetilde u}
+       \times\widetilde{\mathbf x}_{\widetilde v}|\,
+       d\widetilde u\,d\widetilde v.
+\]
+The surface point and hence the value of $\phi$ at it are unchanged.
+The area change-of-variables theorem therefore gives the same
+integral in either parametrisation.
+\end{proof}
+A surface requiring more than one parametrisation can be split
+into patches, adding the integrals without counting overlaps twice.
+
+\begin{eg}[Area of a spherical cap]
+The spherical cap of radius $R$ subtended by angle $\alpha$,
+$0\le\alpha\le\pi$, is parametrised by
+\[
+ \mathbf x(\theta,\varphi)=R\mathbf e_r,
+ \qquad 0\le\theta\le\alpha,\quad 0\le\varphi<2\pi.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=.86,>=stealth]
+ \fill[black!16] (-1.55,1.265) arc[start angle=140.8,end angle=39.2,radius=2] 
+   arc[start angle=0,end angle=-180,x radius=1.55,y radius=.35]--cycle;
+ \draw (0,0) circle(2);
+ \draw (-1.55,1.265) arc[start angle=180,end angle=360,x radius=1.55,y radius=.35];
+ \draw[densely dashed] (1.55,1.265) arc[start angle=0,end angle=180,x radius=1.55,y radius=.35];
+ \draw[->] (0,-2.2)--(0,2.4) node[above] {$z$};
+ \draw[->] (0,0)--(1.55,1.265) node[midway,below right] {$R$};
+ \draw (0,.65) arc[start angle=90,end angle=39.2,radius=.65];
+ \node at (.4,.72) {$\alpha$};
+ \node[right] at (1.55,1.65) {$S$};
+\end{tikzpicture}
+\end{center}
+The diagram shows $0<\alpha<\pi/2$; the parametrisation also
+covers larger caps.
+
+From the spherical polar derivatives,
+\[
+ \mathbf x_\theta=R\mathbf e_\theta,\qquad
+ \mathbf x_\varphi=R\sin\theta\,\mathbf e_\varphi,
+\]
+so
 \[
  \mathbf x_\theta\times\mathbf x_\varphi
-     =R^2\sin\theta\,\mathbf e_r,\qquad
- \operatorname{area}(S)=2\pi R^2(1-\cos\alpha).
+ =R^2\sin\theta\,\mathbf e_r,\qquad
+ dS=R^2\sin\theta\,d\theta\,d\varphi.
 \]
-The degeneracy of this parametrisation at a pole is not a
-singularity of the sphere.
+Thus
+\[
+\begin{aligned}
+ \operatorname{area}(S)
+ &=\int_0^{2\pi}\int_0^\alpha R^2\sin\theta\,d\theta\,d\varphi\\
+ &=2\pi R^2[-\cos\theta]_0^\alpha
+ =2\pi R^2(1-\cos\alpha).
+\end{aligned}
+\]
+For $\alpha=\pi$ this recovers the sphere's area $4\pi R^2$.
+The loss of regularity of spherical coordinates at a pole does not
+affect the integral, and is not a singularity of the sphere.
 \end{eg}
 
 \subsection{Flux of a vector field}
 
-Choose a unit normal $\mathbf n$. The vector area element is
-$d\mathbf S=\mathbf n\,dS$, of magnitude $dS$. On a regular patch
-ordered so that $\mathbf x_u\times\mathbf x_v$ points along
-$\mathbf n$,
+\begin{defi}[Vector area element and flux]
+For an oriented surface $S$ with unit normal $\mathbf n$,
+the vector area element is
 \[
-  \boxed{\int_S\mathbf F\cdot d\mathbf S
-   =\iint_D\mathbf F(\mathbf x(u,v))\cdot
-            (\mathbf x_u\times\mathbf x_v)\,du\,dv.}
+ \boxed{d\mathbf S=\mathbf n\,dS.}
 \]
-If the coordinate order gives the opposite normal, put a minus
-sign in the parametrised formula. For a fixed geometric normal,
-this compensates for the negative Jacobian in the cross-product
-transformation above. Changing the geometric normal itself from
-$\mathbf n$ to $-\mathbf n$, by contrast, reverses the flux. If $\mathbf F$ is a fluid velocity, the signed
-volume crossing a small patch during $\Delta t$ is approximately
-$\mathbf F\cdot\mathbf n\,\Delta S\,\Delta t$, so flux is the signed
-volume-flow rate through the surface.
+For a continuous vector field $\mathbf F$ on $S$, the flux is
+\[
+ \int_S\mathbf F\cdot d\mathbf S
+ =\int_S(\mathbf F\cdot\mathbf n)\,dS.
+\]
+\end{defi}
+Thus the normal component of the field is integrated over
+the surface, in contrast to a line integral which integrates the
+tangential component.
+
+\begin{prop}[Flux in a parametrisation]
+If $\mathbf x(u,v)$ is a regular parametrisation ordered so that
+$\mathbf x_u\times\mathbf x_v$ points along the chosen normal, then
+\[
+ \boxed{\int_S\mathbf F\cdot d\mathbf S
+ =\iint_D\mathbf F(\mathbf x(u,v))\cdot
+       (\mathbf x_u\times\mathbf x_v)\,du\,dv.}
+\]
+\end{prop}
+\begin{proof}
+Since $\mathbf n=(\mathbf x_u\times\mathbf x_v)/
+|\mathbf x_u\times\mathbf x_v|$, we have
+\[
+ d\mathbf S
+ =\frac{\mathbf x_u\times\mathbf x_v}
+        {|\mathbf x_u\times\mathbf x_v|}
+       |\mathbf x_u\times\mathbf x_v|\,du\,dv
+ =(\mathbf x_u\times\mathbf x_v)\,du\,dv.
+\]
+Substitute into the definition.
+\end{proof}
+If the parameter order gives the opposite normal, a minus sign is
+necessary. In particular, swapping $u$ and $v$ reverses the
+cross product.
+
+\begin{prop}[Orientation and reparametrisation]
+Flux is unchanged by reparametrisation provided the geometric
+orientation is unchanged. It changes sign under reversal of the
+orientation of the surface itself.
+\end{prop}
+\begin{proof}
+For a fixed normal $\mathbf n$, flux is the scalar integral of
+$\mathbf F\cdot\mathbf n$, so its invariance follows from the
+previous result. In the parametrised formula, an orientation-reversing
+coordinate change reverses the cross product, and the sign required
+to recover the prescribed normal reverses as well.
+If $\mathbf n$ itself is replaced by $-\mathbf n$, the integrand
+changes sign everywhere and hence so does the flux.
+\end{proof}
+
+\paragraph{Application: fluid flow.}
+Let $\mathbf F$ denote a fluid velocity field. During a small time
+interval $\Delta t$, the fluid passing through a small patch of area
+$\Delta S$ sweeps a prism with displacement $\mathbf F\,\Delta t$.
 
 \begin{center}
 \begin{tikzpicture}[scale=.94]
@@ -393,53 +878,102 @@ volume-flow rate through the surface.
   \draw[->,thick] (P)--(T);
 \end{tikzpicture}
 \end{center}
-In this schematic the solid patch and its dashed translate bound a
-swept prism. Its signed normal height is
-$\mathbf F\cdot\mathbf n\,\Delta t$; the part of the displacement
-parallel to the patch does not contribute to the volume.
 
-\begin{eg}
-Take $\mathbf F=(-x,0,z)$ on the outward-oriented spherical cap above.
-Since $\mathbf e_r=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,
-\cos\theta)$,
+The signed normal height is $\mathbf F\cdot\mathbf n\,\Delta t$.
+The tangential part of the displacement does not contribute to the
+volume crossing the patch. Thus
 \[
-  \mathbf F\cdot\mathbf e_r
-     =R(-\sin^2\theta\cos^2\varphi+\cos^2\theta).
+ \Delta V\simeq\mathbf F\cdot\mathbf n\,\Delta S\,\Delta t.
 \]
-The two azimuthal integrals are $\int_0^{2\pi}\cos^2\varphi\,d\varphi
-=\pi$ and $\int_0^{2\pi}d\varphi=2\pi$. Therefore
+Summing over the surface and dividing by $\Delta t$ gives the
+signed volume flow rate
 \[
-  \int_S\mathbf F\cdot d\mathbf S
-   =\pi R^3\int_0^\alpha(3\cos^2\theta-1)\sin\theta\,d\theta
-   =\pi R^3\cos\alpha\,\sin^2\alpha.
+ \frac{dV_{\mathrm{cross}}}{dt}=\int_S\mathbf F\cdot d\mathbf S.
+\]
+A negative flux corresponds to net flow against the chosen normal.
+
+\begin{eg}[Flux through a spherical cap]
+Let $\mathbf F=(-x,0,z)$, and $S$ the outward-oriented spherical cap
+$r=R$, $0\le\theta\le\alpha$, $0\le\varphi<2\pi$.
+From the preceding example,
+\[
+ d\mathbf S=R^2\sin\theta\,\mathbf e_r\,d\theta\,d\varphi.
+\]
+On the cap,
+\[
+\begin{aligned}
+ \mathbf F(\mathbf x(\theta,\varphi))
+ &=R(-\sin\theta\cos\varphi,0,\cos\theta),\\
+ \mathbf F\cdot\mathbf e_r
+ &=R(-\sin^2\theta\cos^2\varphi+\cos^2\theta).
+\end{aligned}
+\]
+Therefore
+\[
+ \int_S\mathbf F\cdot d\mathbf S
+ =R^3\int_0^\alpha\int_0^{2\pi}
+    (-\sin^2\theta\cos^2\varphi+\cos^2\theta)\sin\theta
+                          \,d\varphi\,d\theta.
+\]
+Using $\int_0^{2\pi}\cos^2\varphi\,d\varphi=\pi$,
+\[
+\begin{aligned}
+ \int_S\mathbf F\cdot d\mathbf S
+ &=\pi R^3\int_0^\alpha(2\cos^2\theta-\sin^2\theta)\sin\theta\,d\theta\\
+ &=\pi R^3\int_0^\alpha(3\cos^2\theta-1)\sin\theta\,d\theta\\
+ &=\pi R^3[-\cos^3\theta+\cos\theta]_0^\alpha\\
+ &=\boxed{\pi R^3\cos\alpha\sin^2\alpha.}
+\end{aligned}
 \]
 \end{eg}
 
-\subsection{Gaussian curvature and Gauss--Bonnet}
+\subsection{Gaussian curvature and Gauss--Bonnet (non-examinable)}
 
-This material is non-examinable. A plane containing the surface
-normal cuts out a normal section. As the plane rotates around the
-normal, its signed curvature at the point varies between the
-principal curvatures $\kappa_{\min}$ and $\kappa_{\max}$. Their product
-$K=\kappa_{\min}\kappa_{\max}$ is the \emph{Gaussian curvature};
-reversing the normal leaves the product unchanged.
+\begin{defi}[Gaussian curvature]
+Fix a point of a smooth oriented surface with unit normal
+$\mathbf n$. A plane through the point containing $\mathbf n$
+cuts the surface along a normal section. Its signed curvature
+at the point varies as we rotate the plane about $\mathbf n$.
+
+Let $\kappa_{\min},\kappa_{\max}$ be the smallest and largest
+normal curvatures, the \emph{principal curvatures}. The Gaussian
+curvature is
+\[
+ \boxed{K=\kappa_{\min}\kappa_{\max}.}
+\]
+\end{defi}
+Changing the sign of $\mathbf n$ reverses the signs of both
+principal curvatures, so their product is unchanged.
+For example a sphere of radius $R$ has $K=1/R^2$, since all its
+normal sections are great circles.
 
 \begin{thm}[Gauss--Bonnet for closed surfaces]
 For a smooth connected closed orientable surface $S$ of genus $g$,
 \[
-  \int_S K\,dS=4\pi(1-g).
+ \boxed{\int_S K\,dS=4\pi(1-g).}
 \]
 \end{thm}
-The genus is the number of handles: a sphere has genus zero, a torus
-has genus one, and a double torus has genus two.
+The genus counts the handles of a surface: $g=0$ for a sphere,
+$g=1$ for a torus, $g=2$ for a double torus. The theorem says the
+total Gaussian curvature depends only on the topology of the surface.
 
-A geodesic is locally length-minimising on sufficiently short segments.
-Along a geodesic side the geodesic curvature is zero.
-
-\begin{thm}[Gauss--Bonnet for a geodesic triangle]
-If a geodesic triangle bounds a disk and has interior angles
-$\theta_1,\theta_2,\theta_3$, then
+For a sphere,
 \[
-  \theta_1+\theta_2+\theta_3=\pi+\int_{\triangle}K\,dS.
+ \int_{S^2_R}K\,dS=\frac1{R^2}\cdot4\pi R^2=4\pi,
+\]
+independent of the radius, in agreement with $g=0$.
+
+A geodesic is locally length-minimising on sufficiently short
+segments. For example the great circles are geodesics on a sphere.
+
+\begin{thm}[Gauss--Bonnet for geodesic triangles]
+If a geodesic triangle bounds a disk $\Delta$ and has interior
+angles $\theta_1,\theta_2,\theta_3$, then
+\[
+ \boxed{\theta_1+\theta_2+\theta_3=\pi+\int_\Delta K\,dS.}
 \]
 \end{thm}
+In the plane $K=0$, recovering the angle sum $\pi$.
+On the sphere $K=1/R^2$, so the angle excess of a geodesic triangle
+is its area divided by $R^2$.
+

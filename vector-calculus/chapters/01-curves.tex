@@ -2,112 +2,214 @@
 % Primary reference: Daniel Naylor, Vector Calculus, printed pp. 3--16.
 \section{Curves}
 
-A parametrised curve is a map $\mathbf x:I\to\mathbb R^n$, where $I$
-is an interval; its image need not retain the information about when or
-in which direction its points are traversed. In an orthonormal
-Cartesian basis, $\mathbf x=x_i\mathbf e_i$ and
-$\mathbf e_i\cdot\mathbf e_j=\delta_{ij}$, with repeated indices summed.
-In three dimensions the basis may also be written
-$(\widehat{\mathbf x},\widehat{\mathbf y},\widehat{\mathbf z})$.
+\begin{defi}[Parametrised curve]
+A parametrised curve in $\mathbb R^n$ is a map
+$\mathbf x:I\to\mathbb R^n$, where $I\subseteq\mathbb R$ is an interval.
+In Cartesian coordinates,
+\[
+  \mathbf x(t)=x_i(t)\mathbf e_i,\qquad
+  \mathbf e_i\cdot\mathbf e_j=\delta_{ij}.
+\]
+\end{defi}
+The image of $\mathbf x$ describes the geometric curve $C$;
+the parametrisation also specifies the order and rate at which
+its points are traversed.
 
-For $a,b\ne0$, $\mathbf x(t)=(at,bt^2,0)$ traces the parabola
-$a^2y=bx^2$ in the plane $z=0$. The parametrisation
-$(\cos t,\sin t,t)$ traces a helix. Replacing $t$ by $\lambda t$,
-$\lambda\ne0$, gives the same image for $t\in\mathbb R$, but changes
-the velocity at corresponding points by the factor $\lambda$.
+\begin{eg}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item For $a,b\ne0$, $\mathbf x(t)=(at,bt^2,0)$.
+Eliminating $t=x/a$ gives
+\[
+ a^2y=bx^2,\qquad z=0,
+\]
+a parabola in the $xy$-plane.
+
+\item The map $\mathbf x(t)=(\cos t,\sin t,t)$ traces a helix
+of unit radius about the $z$-axis. The map
+\[
+ \widetilde{\mathbf x}(t)=(\cos\lambda t,\sin\lambda t,\lambda t)
+\]
+has the same image for every $\lambda\ne0$ when $t\in\mathbb R$.
+At corresponding points its velocity is $\lambda\dot{\mathbf x}$;
+in particular $\lambda<0$ reverses the direction of traversal.
+\end{enumerate}
+\end{eg}
 
 \subsection{Tangents and arc length}
 
-The derivative is
+\begin{defi}
+The derivative of a vector-valued function is
 \[
-  \dot{\mathbf x}(t)=\lim_{\delta t\to0}
-     \frac{\mathbf x(t+\delta t)-\mathbf x(t)}{\delta t}
-     =\dot x_i(t)\mathbf e_i.
+ \dot{\mathbf x}(t)=\lim_{\delta t\to0}
+ \frac{\mathbf x(t+\delta t)-\mathbf x(t)}{\delta t}.
 \]
-Equivalently $\delta\mathbf x=\dot{\mathbf x}\,\delta t+o(|\delta t|)$;
-the error is $O(\delta t^2)$ when the second derivative is locally
-bounded. We also write $d\mathbf x=\dot{\mathbf x}\,dt$ for the
-differential. By bilinearity of scalar multiplication, the dot product
-and the cross product, componentwise differentiation gives
+In particular, if $\dot{\mathbf x}$ exists,
 \[
-  (f\mathbf g)^{\boldsymbol{\cdot}}=\dot f\mathbf g+f\dot{\mathbf g},
-  \quad
-  (\mathbf g\cdot\mathbf h)^{\boldsymbol{\cdot}}
-     =\dot{\mathbf g}\cdot\mathbf h+\mathbf g\cdot\dot{\mathbf h},
-  \quad
-  (\mathbf g\times\mathbf h)^{\boldsymbol{\cdot}}
-     =\dot{\mathbf g}\times\mathbf h+\mathbf g\times\dot{\mathbf h}.
+ \delta\mathbf x:=\mathbf x(t+\delta t)-\mathbf x(t)
+ =\dot{\mathbf x}(t)\,\delta t+o(|\delta t|).
 \]
+\end{defi}
+If $\mathbf x$ is twice continuously differentiable, the remainder
+is $O((\delta t)^2)$. We write $d\mathbf x=\dot{\mathbf x}\,dt$
+for the differential (the linear part of the increment).
 
-A nonzero derivative gives a tangent direction. Its scale and
-sign can depend on the parameter, even when the curve itself does not.
+Since the Cartesian basis vectors are constant,
+\[
+ \frac{d}{dt}(x_i(t)\mathbf e_i)=\dot x_i(t)\mathbf e_i.
+\]
+The usual product rules extend by bilinearity:
+\[
+\begin{aligned}
+ \frac{d}{dt}(f\mathbf g)&=\dot f\mathbf g+f\dot{\mathbf g},\\
+ \frac{d}{dt}(\mathbf g\cdot\mathbf h)
+ &=\dot{\mathbf g}\cdot\mathbf h+\mathbf g\cdot\dot{\mathbf h},\\
+ \frac{d}{dt}(\mathbf g\times\mathbf h)
+ &=\dot{\mathbf g}\times\mathbf h+\mathbf g\times\dot{\mathbf h}.
+\end{aligned}
+\]
+The last rule is for vectors in $\mathbb R^3$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.85,>=stealth]
+ \draw[thick,domain=.25:4.65,samples=50]
+   plot(\x,{.12*(\x-1)^2+.28*(\x-1)+.63});
+ \coordinate (P) at (2,1.03);
+ \coordinate (Q) at (3.45,2.0363);
+ \draw[->] (0,0)--(P) node[midway,left] {$\mathbf x(t)$};
+ \draw[->] (0,0)--(Q) node[midway,below right] {$\mathbf x(t+\delta t)$};
+ \draw[->,thick] (P)--(Q) node[midway,above left] {$\delta\mathbf x$};
+ \draw[->,densely dashed] (P)--(3.8,1.966) node[right] {$\dot{\mathbf x}(t)$};
+ \fill (P) circle(1.5pt) (Q) circle(1.5pt);
+ \node[below left] at (0,0) {$O$};
+ \node[right] at (4.65,3.25) {$C$};
+\end{tikzpicture}
+\end{center}
+When $\dot{\mathbf x}(t)\ne\mathbf0$, the secant direction tends to
+the tangent line as $\delta t\to0$.
 
 \begin{defi}[Regular parametrisation]
-A parametrisation $\mathbf x(t)$ is \emph{regular} if
-$\dot{\mathbf x}(t)\ne\mathbf0$ throughout its interval.
+A continuously differentiable parametrisation $\mathbf x(t)$ is
+\emph{regular} if $\dot{\mathbf x}(t)\ne\mathbf0$ throughout its interval.
 \end{defi}
-Under a regular change of parameter $\tau=\tau(t)$, the chain rule
-gives
+
+Let $\mathbf x(t)=\widetilde{\mathbf x}(\tau(t))$, where $\tau$
+is a differentiable change of parameter with $\tau'(t)\ne0$.
+By the chain rule,
 \[
  \frac{d\mathbf x}{dt}
-   =\frac{d\mathbf x}{d\tau}\frac{d\tau}{dt},
- \qquad
- \left|\frac{d\mathbf x}{dt}\right|
-   =\left|\frac{d\mathbf x}{d\tau}\right|\left|\frac{d\tau}{dt}\right|.
+ =\frac{d\widetilde{\mathbf x}}{d\tau}\frac{d\tau}{dt}.
 \]
-The tangent line is unchanged; its direction reverses exactly
-when $d\tau/dt<0$. The two maps
-$(t,t)$ and $(t^3,t^3)$ trace the same line, yet the latter derivative
-$3t^2(1,1)$ vanishes at $0$: this is a defect of the parameter.
+The tangent line is independent of a regular parametrisation,
+but its direction reverses if $d\tau/dt<0$ and its magnitude scales
+by $|d\tau/dt|$.
 
-Fix $t_0$. Signed arc length increasing with $t$ is
+\begin{eg}
+The maps $\mathbf x(t)=(t,t)$ and
+$\widetilde{\mathbf x}(t)=(t^3,t^3)$ both trace the line $y=x$.
+Their derivatives are
 \[
-  s(t)=\int_{t_0}^t|\dot{\mathbf x}(u)|\,du,\qquad
-  \frac{ds}{dt}=|\dot{\mathbf x}(t)|.
+ \dot{\mathbf x}=(1,1),\qquad
+ \dot{\widetilde{\mathbf x}}=3t^2(1,1).
 \]
-For a positive increment of $t$, the length increment is
-$|\dot{\mathbf x}(t)|\delta t+o(\delta t)$, which is the first-order
-length of the chord. An increasing parameter change satisfies
-$|\dot{\mathbf x}(t)|dt=|d\mathbf x/d\tau|d\tau$, so the signed
-length is unchanged with the same base point and orientation.
-Decreasing parameter changes reverse the increasing-parameter
-choice of sign, not the unsigned length. For a regular curve,
-$ds/dt>0$, so $s$ can be used as a parameter. The chain rule gives
+The second parametrisation is not regular at $t=0$,
+although the line itself is smooth.
+\end{eg}
+
+\begin{defi}[Arc length]
+Fix $t_0$. The signed arc length measured from $\mathbf x(t_0)$,
+increasing with $t$, is
 \[
- \frac{d\mathbf x}{ds}=\frac{\dot{\mathbf x}}{|\dot{\mathbf x}|},
- \qquad \left|\frac{d\mathbf x}{ds}\right|=1.
+ \boxed{s(t)=\int_{t_0}^t|\dot{\mathbf x}(u)|\,du.}
 \]
+Thus $s(t)<0$ for $t<t_0$ on a regular curve, and
+$ds/dt=|\dot{\mathbf x}(t)|$.
+\end{defi}
+The length over a small positive parameter increment $\delta t$
+is to first order the chord length
+\[
+ |\delta\mathbf x|=|\dot{\mathbf x}(t)|\,\delta t+o(\delta t).
+\]
+Summing over a partition and taking its mesh to zero gives the length
+integral. More precisely, on a compact parameter interval $[a,b]$, uniform
+continuity of $\dot{\mathbf x}$ gives, for any $\varepsilon>0$ and
+all sufficiently short subintervals $[t,t+h]$, $h>0$,
+\[
+ \left|\delta\mathbf x-\dot{\mathbf x}(t)h\right|
+ =\left|\int_t^{t+h}(\dot{\mathbf x}(u)-\dot{\mathbf x}(t))\,du\right|
+ \le\varepsilon h.
+\]
+By the reverse triangle inequality the chord length differs from
+$|\dot{\mathbf x}(t)|h$ by at most $\varepsilon h$.
+The total error is at most $\varepsilon(b-a)$, so the chord sums
+converge to the integral of the speed.
+
+\begin{prop}[Invariance of arc length]
+Arc length is independent of the choice of increasing regular
+parameter (with the same base point).
+\end{prop}
+\begin{proof}
+Under $\tau=\tau(t)$ with $\tau'(t)>0$,
+\[
+\begin{aligned}
+ s(t)&=\int_{t_0}^t
+  \left|\frac{d\widetilde{\mathbf x}}{d\tau}(\tau(u))\right|
+             \tau'(u)\,du\\
+ &=\int_{\tau(t_0)}^{\tau(t)}
+  \left|\frac{d\widetilde{\mathbf x}}{d\tau}(v)\right|\,dv.
+\end{aligned}
+\]
+For a decreasing change of parameter the absolute value
+$|\tau'|=-\tau'$ reverses the sign of the signed arc length, while
+the length between the corresponding points is unchanged.
+\end{proof}
+
+Since $ds/dt>0$ for a regular curve, we may use $s$ itself as the
+parameter. The corresponding tangent is
+\[
+ \boxed{\mathbf t=\frac{d\mathbf x}{ds}
+ =\frac{\dot{\mathbf x}}{|\dot{\mathbf x}|},\qquad |\mathbf t|=1.}
+\]
+In this parametrisation, the speed is always one.
 
 \subsection{Curvature and torsion}
 
-Measuring the change of the unit tangent per unit arc length
-describes bending without referring to the original speed.
+Arc length removes the dependence of the speed on the parameter.
+Bending is therefore measured by the rate of change of the unit
+tangent per unit arc length.
 
 \begin{defi}[Curvature and principal normal]
-With arc length $s$ as parameter, the unit tangent is
-$\mathbf t=d\mathbf x/ds$. The curvature and, when $\kappa>0$,
-the principal normal are
+Let $\mathbf x(s)$ be a $C^2$ curve parametrised by arc length.
+Its curvature is
 \[
- \kappa=\left|\frac{d\mathbf t}{ds}\right|,\qquad
- \mathbf n=\frac{1}{\kappa}\frac{d\mathbf t}{ds}.
+ \boxed{\kappa(s)=\left|\frac{d\mathbf t}{ds}\right|
+ =\left|\frac{d^2\mathbf x}{ds^2}\right|.}
+\]
+Where $\kappa>0$, its principal normal is
+\[
+ \mathbf n=\frac1\kappa\frac{d\mathbf t}{ds}.
 \]
 \end{defi}
-Since $|\mathbf t|^2=1$,
+Since $\mathbf t\cdot\mathbf t=1$,
 \[
  0=\frac{d}{ds}(\mathbf t\cdot\mathbf t)
- =2\mathbf t\cdot\frac{d\mathbf t}{ds}.
+   =2\mathbf t\cdot\frac{d\mathbf t}{ds}.
 \]
-Thus $\mathbf t,\mathbf n$ are orthonormal wherever $\kappa>0$;
-in $\mathbb R^3$, $\kappa=|\mathbf t\times\mathbf t'|$.
-The local expansion is
+Thus $\mathbf t,\mathbf n$ are orthonormal, and in $\mathbb R^3$,
+\[
+ \left|\mathbf t\times\frac{d\mathbf t}{ds}\right|
+ =\left|\frac{d\mathbf t}{ds}\right|=\kappa.
+\]
+
+The plane through $\mathbf x(s)$ spanned by $\mathbf t$ and
+$\mathbf n$ is the \emph{osculating plane}. Taylor expansion gives
 \[
  \mathbf x(s+h)=\mathbf x(s)+h\mathbf t(s)
- +\frac{h^2}{2}\kappa(s)\mathbf n(s)+o(h^2).
+   +\frac{h^2}{2}\kappa(s)\mathbf n(s)+o(h^2).
 \]
-The \emph{osculating plane} is the plane through $\mathbf x(s)$
-parallel to $\operatorname{span}\{\mathbf t,\mathbf n\}$.
-The osculating circle matches the tangent and curvature vector,
-with radius $1/\kappa$ and centre $\mathbf x(s)+\mathbf n/\kappa$.
+The osculating circle has the same tangent and second derivative
+with respect to arc length. Its radius is $1/\kappa$ and its centre is
+$\mathbf x(s)+\mathbf n/\kappa$.
 
 % Source geometry: Naylor p. 7, redrawn in the osculating plane.
 \begin{center}
@@ -127,223 +229,492 @@ with radius $1/\kappa$ and centre $\mathbf x(s)+\mathbf n/\kappa$.
 \end{center}
 
 \begin{eg}
-For a circle $(R\cos t,R\sin t)$ of radius $R>0$, $s=Rt$ with
-base point $t=0$. Writing $u=s/R$, the unit tangent is
-$(-\sin u,\cos u)$ and its $s$-derivative is
-$-(\cos u,\sin u)/R$. Hence the curvature is $1/R$ and the
-principal normal points toward the centre.
-
-For the helix $\mathbf x(t)=(\cos t,\sin t,t)$, the speed is $\sqrt2$,
-so $s=\sqrt2t$ and one turn has length $2\pi\sqrt2$. Put $u=s/\sqrt2$.
-Then
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item For $\mathbf x(t)=(R\cos t,R\sin t)$, $R>0$,
+the speed is $R$, so $s=Rt$ with base point $t=0$. Hence
 \[
-  \mathbf t=\tfrac1{\sqrt2}(-\sin u,\cos u,1),\qquad
-  \frac{d\mathbf t}{ds}
-      =\tfrac12(-\cos u,-\sin u,0).
+\begin{aligned}
+ \mathbf x(s)&=R(\cos(s/R),\sin(s/R)),\\
+ \mathbf t(s)&=(-\sin(s/R),\cos(s/R)),\\
+ \mathbf t'(s)&=-\frac1R(\cos(s/R),\sin(s/R)).
+\end{aligned}
 \]
-Thus $\kappa=1/2$ and $\mathbf n=(-\cos u,-\sin u,0)$. The
-curvature is constant although the principal normal rotates.
+Thus $\kappa=1/R$ and $\mathbf n$ points towards the centre.
+A smaller radius corresponds to a greater curvature.
+
+\item For the helix $\mathbf x(t)=(\cos t,\sin t,t)$,
+\[
+ \dot{\mathbf x}=(-\sin t,\cos t,1),\qquad
+ |\dot{\mathbf x}|=\sqrt2,\qquad s=\sqrt2\,t.
+\]
+One turn has length $2\pi\sqrt2$. Putting $u=s/\sqrt2$, we obtain
+\[
+ \mathbf t=\frac1{\sqrt2}(-\sin u,\cos u,1),\qquad
+ \mathbf t'=\frac12(-\cos u,-\sin u,0).
+\]
+Therefore $\kappa=1/2$ and $\mathbf n=(-\cos u,-\sin u,0)$.
+\end{enumerate}
 \end{eg}
 
-For a sufficiently smooth space curve with $\kappa>0$, define the
-binormal $\mathbf b=\mathbf t\times\mathbf n$. The frame
-$(\mathbf t,\mathbf n,\mathbf b)$ is orthonormal and right-handed.
-Since $\mathbf b\cdot\mathbf b=1$ and $\mathbf t\cdot\mathbf b=0$,
+For a $C^3$ space curve with $\kappa>0$, define the binormal by
 \[
-  \mathbf b\cdot\mathbf b'=0,\qquad
-  \mathbf t\cdot\mathbf b'=-\mathbf t'\cdot\mathbf b
-      =-\kappa\mathbf n\cdot\mathbf b=0.
+ \mathbf b=\mathbf t\times\mathbf n.
 \]
-Thus $\mathbf b'$ is parallel to $\mathbf n$, the one frame
-direction perpendicular to both $\mathbf b$ and $\mathbf t$.
+The ordered frame $(\mathbf t,\mathbf n,\mathbf b)$ is orthonormal
+and right-handed.
 
 \begin{defi}[Torsion]
-The signed torsion $\tau$ of the space curve is defined by
-$\mathbf b'=-\tau\mathbf n$ wherever $\kappa>0$.
+The signed torsion $\tau(s)$ is defined by
+\[
+ \frac{d\mathbf b}{ds}=-\tau\mathbf n.
+\]
 \end{defi}
-It measures the twisting of the osculating plane. On a planar curve
-the binormal is locally constant, so $\tau=0$.
+To see why the derivative has this form, differentiate
+$\mathbf b\cdot\mathbf b=1$ and $\mathbf t\cdot\mathbf b=0$:
+\[
+\begin{aligned}
+ \mathbf b\cdot\mathbf b'&=0,\\
+ \mathbf t\cdot\mathbf b'
+ &=-\mathbf t'\cdot\mathbf b=-\kappa\mathbf n\cdot\mathbf b=0.
+\end{aligned}
+\]
+Hence $\mathbf b'$ is orthogonal to both $\mathbf b$ and $\mathbf t$,
+so is a multiple of $\mathbf n$. Torsion measures how the normal
+to the osculating plane changes. For a planar curve with $\kappa>0$,
+$\mathbf b$ is locally constant, so $\tau=0$.
+
+Since $\mathbf n=\mathbf b\times\mathbf t$,
+\[
+\begin{aligned}
+ \mathbf n'
+ &=\mathbf b'\times\mathbf t+\mathbf b\times\mathbf t'\\
+ &=(-\tau\mathbf n)\times\mathbf t
+   +\mathbf b\times(\kappa\mathbf n)\\
+ &=\tau\mathbf b-\kappa\mathbf t.
+\end{aligned}
+\]
+Combining the three frame derivatives gives the Frenet--Serret equations:
+\[
+ \boxed{\begin{aligned}
+ \mathbf t'&=\kappa\mathbf n,\\
+ \mathbf n'&=-\kappa\mathbf t+\tau\mathbf b,\\
+ \mathbf b'&=-\tau\mathbf n.
+ \end{aligned}}
+\]
+
+\begin{eg}
+For the helix above,
+\[
+ \mathbf b=\mathbf t\times\mathbf n
+   =\frac1{\sqrt2}(\sin u,-\cos u,1),\qquad
+ \mathbf b'=\frac12(\cos u,\sin u,0)=-\frac12\mathbf n.
+\]
+Thus $\tau=1/2$, as well as $\kappa=1/2$.
+\end{eg}
 
 \begin{prop}[Curvature and torsion determine a space curve]
-Let two regular $C^3$ space curves be parametrised by arc length on
-the same interval. If they have the same curvature $\kappa>0$ and
-torsion $\tau$, they agree up to translation and rotation.
+Let two $C^3$ space curves parametrised by arc length have the
+same curvature $\kappa(s)>0$ and torsion $\tau(s)$ on an interval.
+Then they agree up to a rotation and a translation.
 \end{prop}
 \begin{proof}
-Since $\mathbf n=\mathbf b\times\mathbf t$, the equations
-$\mathbf t'=\kappa\mathbf n$ and $\mathbf b'=-\tau\mathbf n$ become
+The equations for $\mathbf t,\mathbf b$ can be written without
+$\mathbf n$ as
 \[
-  \mathbf t'=\kappa(\mathbf b\times\mathbf t),
-  \qquad
-  \mathbf b'=\tau(\mathbf t\times\mathbf b).
+ \mathbf t'=\kappa(s)(\mathbf b\times\mathbf t),\qquad
+ \mathbf b'=\tau(s)(\mathbf t\times\mathbf b).
 \]
-Rotate one initial right-handed frame to the other. With the same
-initial frame, uniqueness for this first-order system gives the
-same $\mathbf t$ and $\mathbf b$. Integrating $\mathbf x'=\mathbf t$
-then leaves only a translation.
+These are six first-order scalar ODEs in the six components of
+$\mathbf t,\mathbf b$. Rotate the initial right-handed frame of
+one curve to the initial frame of the other, so their initial data
+$\mathbf t(s_0),\mathbf b(s_0)$ agree.
+By uniqueness for the system the frames coincide for every $s$.
+Since
+\[
+ \mathbf x(s)=\mathbf x(s_0)+\int_{s_0}^{s}\mathbf t(u)\,du,
+\]
+the remaining difference is the constant initial displacement.
 \end{proof}
 
 \subsection{Line integrals}
 
-For a scalar field $\phi$ and regular parametrisation of $C$ on
-$[t_a,t_b]$ with $t_a<t_b$, define
-\[
-  \int_C\phi\,ds=\int_{t_a}^{t_b}
-      \phi(\mathbf x(t))|\dot{\mathbf x}(t)|\,dt.
-\]
-This uses the unsigned arc length element, so it is invariant under
-reparametrisation and orientation reversal. In particular
-$\int_C ds$ is the length of the traversed curve.
+Let $C$ be a regular curve parametrised by $\mathbf x(t)$,
+$t_a\le t\le t_b$, with $t_a<t_b$.
 
-For a vector field $\mathbf F$ with values in the ambient space,
-the integral along the \emph{oriented} curve is
+\begin{defi}[Line integral of a scalar field]
+For a continuous scalar field $\phi$ on $C$,
 \[
-  \int_C\mathbf F\cdot d\mathbf x
-    =\int_{t_a}^{t_b}\mathbf F(\mathbf x(t))
-                     \cdot\dot{\mathbf x}(t)\,dt
-    =\int_C(\mathbf F\cdot\mathbf t)\,ds.
+ \boxed{\int_C\phi\,ds
+ =\int_{s_a}^{s_b}\phi(\mathbf x(s))\,ds
+ =\int_{t_a}^{t_b}\phi(\mathbf x(t))|\dot{\mathbf x}(t)|\,dt,}
 \]
-The chain rule proves invariance under increasing changes of parameter;
-reversing orientation negates the integral. Integrals over concatenated
-piecewise smooth curves add. For a closed curve the integral is
-called circulation and is denoted by $\oint_C\mathbf F\cdot d\mathbf x$.
+where $s$ increases with $t$.
+\end{defi}
+The factor $|\dot{\mathbf x}(t)|$ converts parameter increments
+to arc length increments. By the arc length substitution, the
+integral is unchanged by reparametrisation, including reversal
+of orientation. For $\phi=1$, it gives the length of $C$
+(counting repeated traversals).
 
-\begin{eg}
-Take $\mathbf F=(xe^y,z^2,xy)$ and paths from $(0,0,0)$ to $(1,1,1)$
-given by $C_1:(t,t,t)$ and $C_2:(t,t^2,t^3)$, $0\le t\le1$.
-For $C_1$ the tangent with respect to $t$ is $(1,1,1)$.
-For $C_2$ both the field and the tangent change:
+\begin{defi}[Line integral of a vector field]
+Let $\mathbf F$ be a continuous vector field on $C$. Its line integral
+along the oriented curve is
+\[
+ \boxed{\int_C\mathbf F\cdot d\mathbf x
+ =\int_{t_a}^{t_b}\mathbf F(\mathbf x(t))\cdot\dot{\mathbf x}(t)\,dt.}
+\]
+\end{defi}
+Using $d\mathbf x=\mathbf t\,ds$,
+\[
+ \int_C\mathbf F\cdot d\mathbf x
+ =\int_C(\mathbf F\cdot\mathbf t)\,ds.
+\]
+Thus the vector line integral measures only the tangential
+component of the field.
+
+\begin{prop}[Reparametrisation and orientation]
+A vector line integral is invariant under an increasing regular
+change of parameter. Reversing the orientation of $C$ negates
+the integral:
+\[
+ \int_{-C}\mathbf F\cdot d\mathbf x=-\int_C\mathbf F\cdot d\mathbf x.
+\]
+\end{prop}
+\begin{proof}
+Let $\mathbf x(t)=\widetilde{\mathbf x}(\tau(t))$. Then by the
+chain rule and substitution,
+\[
+\begin{aligned}
+ \int_{t_a}^{t_b}\mathbf F(\mathbf x(t))\cdot\dot{\mathbf x}(t)\,dt
+ &=\int_{t_a}^{t_b}
+   \mathbf F(\widetilde{\mathbf x}(\tau(t)))
+   \cdot\widetilde{\mathbf x}'(\tau(t))\,\tau'(t)\,dt\\
+ &=\int_{\tau(t_a)}^{\tau(t_b)}
+   \mathbf F(\widetilde{\mathbf x}(u))
+         \cdot\widetilde{\mathbf x}'(u)\,du.
+\end{aligned}
+\]
+For $\tau$ increasing the bounds agree with the direction of
+traversal; for $\tau$ decreasing the bounds are reversed.
+Unlike the scalar line integral, the derivative of the parameter
+enters without an absolute value.
+\end{proof}
+
+For a piecewise smooth curve $C=C_1+C_2$, where the endpoint of
+$C_1$ is the starting point of $C_2$, define
+\[
+ \int_C\mathbf F\cdot d\mathbf x
+ =\int_{C_1}\mathbf F\cdot d\mathbf x+
+   \int_{C_2}\mathbf F\cdot d\mathbf x.
+\]
+For closed $C$, the integral is called the \emph{circulation} and is
+denoted by $\oint_C\mathbf F\cdot d\mathbf x$.
+
+\begin{eg}[Dependence on the path]
+Let $\mathbf F=(xe^y,z^2,xy)$ and consider the paths
+\[
+ C_1:\mathbf x_1(t)=(t,t,t),\qquad
+ C_2:\mathbf x_2(t)=(t,t^2,t^3),\qquad 0\le t\le1.
+\]
+Both paths join $(0,0,0)$ to $(1,1,1)$.
+
+For $C_1$,
+\[
+ \mathbf F(\mathbf x_1(t))=(te^t,t^2,t^2),\qquad
+ \dot{\mathbf x}_1(t)=(1,1,1).
+\]
+Consequently
+\[
+\begin{aligned}
+ \int_{C_1}\mathbf F\cdot d\mathbf x
+ &=\int_0^1(te^t+2t^2)\,dt\\
+ &=\left[(t-1)e^t+\frac23t^3\right]_0^1=\frac53.
+\end{aligned}
+\]
+
+For $C_2$,
 \[
  \mathbf F(\mathbf x_2(t))=(te^{t^2},t^6,t^3),\qquad
- \dot{\mathbf x}_2(t)=(1,2t,3t^2).
+ \dot{\mathbf x}_2(t)=(1,2t,3t^2),
 \]
-Taking the field--tangent dot products gives
+so
 \[
-  \begin{aligned}
-  \int_{C_1}\mathbf F\cdot d\mathbf x
-    &=\int_0^1(te^t+2t^2)\,dt=\tfrac53,\\
-  \int_{C_2}\mathbf F\cdot d\mathbf x
-    &=\int_0^1(te^{t^2}+2t^7+3t^5)\,dt=\tfrac{1+2e}{4}.
-  \end{aligned}
+\begin{aligned}
+ \int_{C_2}\mathbf F\cdot d\mathbf x
+ &=\int_0^1(te^{t^2}+2t^7+3t^5)\,dt\\
+ &=\left[\frac12e^{t^2}+\frac14t^8+\frac12t^6\right]_0^1
+ =\frac{1+2e}{4}.
+\end{aligned}
 \]
-Thus the endpoints alone do not determine this integral.
-The circulation on $C_1-C_2$ is $\tfrac53-\tfrac{1+2e}{4}$.
+The integrals are unequal despite having the same endpoints.
+For the closed path $C_1-C_2$, the circulation is
+\[
+ \oint_{C_1-C_2}\mathbf F\cdot d\mathbf x
+ =\frac53-\frac{1+2e}{4}\ne0.
+\]
 \end{eg}
 
 \subsection{Conservative fields}
 
-The partial derivative $\partial_i\phi$ is obtained by varying only
-$x_i$:
-\[
-  \partial_i\phi(\mathbf x)
-     =\lim_{\varepsilon\to0}\frac{
-        \phi(\mathbf x+\varepsilon\mathbf e_i)-\phi(\mathbf x)}
-        {\varepsilon},\qquad
-  \nabla\phi=(\partial_i\phi)\mathbf e_i.
-\]
-Existence of all partial derivatives alone does not imply
-differentiability; continuous partial derivatives suffice.
+For which vector fields is the line integral independent of the path
+between two fixed endpoints?
 
-For differentiable $\phi$ and a unit vector $\widehat{\mathbf n}$,
+\subsubsection{The gradient}
+
+Let $\phi:U\to\mathbb R$ be a scalar field on an open set
+$U\subseteq\mathbb R^n$. Its partial derivative is
 \[
- \phi(\mathbf x+\varepsilon\widehat{\mathbf n})-\phi(\mathbf x)
- =\varepsilon\,\widehat{\mathbf n}\cdot\nabla\phi(\mathbf x)
-   +o(|\varepsilon|).
+ \partial_i\phi(\mathbf x)=\frac{\partial\phi}{\partial x_i}(\mathbf x)
+ =\lim_{h\to0}\frac{\phi(\mathbf x+h\mathbf e_i)-\phi(\mathbf x)}h.
 \]
-Dividing by $\varepsilon$ and taking the limit gives the
-directional derivative
+All coordinates except $x_i$ are held fixed. We sometimes emphasize
+this by writing $(\partial\phi/\partial x_i)_{x_j,\, j\ne i}$.
+
+\begin{defi}[Gradient]
+The gradient of $\phi$ is the vector field
 \[
- \frac{\partial\phi}{\partial n}
- =\widehat{\mathbf n}\cdot\nabla\phi.
+ \boxed{\nabla\phi=(\partial_i\phi)\mathbf e_i.}
 \]
+\end{defi}
+Differentiability at $\mathbf x$ means that the increment has the
+linear approximation
+\[
+ \phi(\mathbf x+\mathbf h)-\phi(\mathbf x)
+ =\nabla\phi(\mathbf x)\cdot\mathbf h+o(|\mathbf h|).
+\]
+Existence of all partial derivatives alone does not imply this
+approximation; continuous partial derivatives suffice.
+
+\begin{prop}[Directional derivative]
+If $\phi$ is differentiable at $\mathbf x$ and $|\widehat{\mathbf n}|=1$,
+its rate of change in direction $\widehat{\mathbf n}$ is
+\[
+ \boxed{\frac{\partial\phi}{\partial n}
+ =\widehat{\mathbf n}\cdot\nabla\phi.}
+\]
+\end{prop}
+\begin{proof}
+Put $\mathbf h=\varepsilon\widehat{\mathbf n}$ in the linear
+approximation, divide by $\varepsilon$ and take the limit:
+\[
+ \lim_{\varepsilon\to0}
+ \frac{\phi(\mathbf x+\varepsilon\widehat{\mathbf n})-\phi(\mathbf x)}
+      {\varepsilon}
+ =\widehat{\mathbf n}\cdot\nabla\phi(\mathbf x).
+\]
+\end{proof}
 By Cauchy--Schwarz,
 \[
  \widehat{\mathbf n}\cdot\nabla\phi\le|\nabla\phi|,
 \]
-with equality for $\widehat{\mathbf n}=\nabla\phi/|\nabla\phi|$
-when $\nabla\phi\ne\mathbf0$. At a zero of $\nabla\phi$ every
-directional derivative vanishes.
+with equality for $\widehat{\mathbf n}=\nabla\phi/|\nabla\phi|$ when
+$\nabla\phi\ne\mathbf0$. Thus the gradient points in the direction
+of greatest increase, and its magnitude is the maximum directional
+derivative. At a zero of $\nabla\phi$ every directional derivative
+vanishes.
+
+\subsubsection{Potentials and path independence}
 
 \begin{defi}
-A vector field is \emph{conservative} on its domain if
-$\mathbf F=\nabla\phi$ for a single-valued differentiable function
-$\phi$ there, called a potential.
+A vector field $\mathbf F$ is \emph{conservative} on its domain
+if there is a single-valued differentiable function $\phi$ such that
+\[
+ \mathbf F=\nabla\phi.
+\]
+The function $\phi$ is a potential for $\mathbf F$.
 \end{defi}
 
-\begin{prop}[Conservative fields and path independence]
-For a continuous vector field on a path-connected open domain, the
-following are equivalent:
-\begin{enumerate}
- \item $\mathbf F$ is conservative.
- \item Its line integral depends only on the endpoints.
- \item Its circulation vanishes on every closed piecewise smooth path.
+\begin{thm}[Conservative fields and path independence]
+Let $\mathbf F$ be continuous on a path-connected open set
+$U\subseteq\mathbb R^n$. The following are equivalent.
+\begin{enumerate}[label=(\roman*)]
+ \item $\mathbf F$ is conservative on $U$.
+ \item $\int_C\mathbf F\cdot d\mathbf x$ depends only on the endpoints.
+ \item $\oint_C\mathbf F\cdot d\mathbf x=0$ for every closed
+       piecewise smooth path in $U$.
 \end{enumerate}
-\end{prop}
+\end{thm}
 \begin{proof}
-\textit{(1) $\Rightarrow$ (2).} If $\mathbf F=\nabla\phi$, the chain rule gives
+(i) $\Rightarrow$ (ii). If $\mathbf F=\nabla\phi$, then for a
+path $C$ from $\mathbf a$ to $\mathbf b$,
 \[
-  \int_C\mathbf F\cdot d\mathbf x
-   =\int_{t_a}^{t_b}\frac{d}{dt}\phi(\mathbf x(t))\,dt
-   =\phi(\mathbf b)-\phi(\mathbf a).
+\begin{aligned}
+ \int_C\mathbf F\cdot d\mathbf x
+ &=\int_{t_a}^{t_b}\frac{\partial\phi}{\partial x_i}
+       (\mathbf x(t))\,\frac{dx_i}{dt}\,dt\\
+ &=\int_{t_a}^{t_b}\frac{d}{dt}\phi(\mathbf x(t))\,dt\\
+ &=\boxed{\phi(\mathbf b)-\phi(\mathbf a).}
+\end{aligned}
 \]
-\textit{(2) $\Rightarrow$ (3).} Compare a closed path with the
-constant path at its endpoint; the latter has integral zero.
+The second equality is the chain rule. For a piecewise smooth path
+the endpoint differences telescope.
 
-\textit{(3) $\Rightarrow$ (1).} Following one path and returning
-along another gives a closed path. Its integral is the difference of
-the two path integrals, so they agree. Fix a base point and define
-$\phi(\mathbf y)$ by integrating from it to $\mathbf y$ along any path.
-To compute $\partial_i\phi$, append a short segment in direction
-$\mathbf e_i$:
+(ii) $\Rightarrow$ (iii). A closed path has equal initial and final
+points. Its integral is therefore equal to the integral of the
+constant path at that point, which is zero.
+
+(iii) $\Rightarrow$ (i). First, if $C_1,C_2$ have the same endpoints,
 \[
- \frac{\phi(\mathbf y+h\mathbf e_i)-\phi(\mathbf y)}{h}
-    =\frac1h\int_0^h F_i(\mathbf y+t\mathbf e_i)\,dt
-    \longrightarrow F_i(\mathbf y).
+ 0=\oint_{C_1-C_2}\mathbf F\cdot d\mathbf x
+ =\int_{C_1}\mathbf F\cdot d\mathbf x
+  -\int_{C_2}\mathbf F\cdot d\mathbf x.
 \]
-The partial derivatives are continuous because $\mathbf F$ is
-continuous. Thus $\phi$ is differentiable and $\nabla\phi=\mathbf F$.
+Fix a base point $\mathbf a\in U$. Define
+\[
+ \phi(\mathbf y)=\int_{\mathbf a}^{\mathbf y}\mathbf F\cdot d\mathbf x,
+ \qquad \phi(\mathbf a)=0.
+\]
+By the preceding equality this is well-defined, independently of
+the piecewise smooth path chosen. (An open connected subset of
+$\mathbb R^n$ is polygonally path-connected.)
+
+\begin{center}
+\begin{tikzpicture}[scale=.9,>=stealth]
+ \coordinate (A) at (0,0);
+ \coordinate (Y) at (3.7,1.4);
+ \coordinate (Z) at (5,1.4);
+ \draw[->,thick] (A) .. controls (.7,2.4) and (2.6,2.6) .. (Y);
+ \draw[->,densely dashed] (A) .. controls (1.4,-.4) and (2.8,.0) .. (Y);
+ \draw[->,thick] (Y)--(Z) node[midway,below] {$h\mathbf e_i$};
+ \fill (A) circle(1.4pt) node[below left] {$\mathbf a$};
+ \fill (Y) circle(1.4pt) node[above] {$\mathbf y$};
+ \fill (Z) circle(1.4pt) node[right] {$\mathbf y+h\mathbf e_i$};
+ \node at (1.65,1.98) {$C_1$};
+ \node at (1.8,.0) {$C_2$};
+\end{tikzpicture}
+\end{center}
+
+For small $h$, the segment from $\mathbf y$ to $\mathbf y+h\mathbf e_i$
+lies in $U$. Appending this segment to a path from $\mathbf a$ to
+$\mathbf y$ gives
+\[
+\begin{aligned}
+ \phi(\mathbf y+h\mathbf e_i)-\phi(\mathbf y)
+ &=\int_{\mathbf y}^{\mathbf y+h\mathbf e_i}\mathbf F\cdot d\mathbf x\\
+ &=\int_0^h F_i(\mathbf y+t\mathbf e_i)\,dt.
+\end{aligned}
+\]
+Divide by $h$ and let $h\to0$. By continuity of $F_i$ (or the
+fundamental theorem of calculus),
+\[
+ \partial_i\phi(\mathbf y)=F_i(\mathbf y).
+\]
+As these partial derivatives are continuous, $\phi$ is differentiable
+and $\nabla\phi=\mathbf F$.
 \end{proof}
 
-For a $C^1$ conservative field the mixed-partial test
-$\partial_i F_j=\partial_j F_i$ is necessary. On all of $\mathbb R^3$, the converse follows from Stokes' theorem
-(Section~\ref{vc-stokes-theorem}); on a general domain the geometry
-of the domain matters.
+\begin{prop}[Mixed-partial test]
+If $\mathbf F$ is a $C^1$ conservative vector field, then
+\[
+ \boxed{\partial_iF_j=\partial_jF_i\qquad\text{for all }i,j.}
+\]
+\end{prop}
+\begin{proof}
+Since $F_j=\partial_j\phi$ and $\mathbf F$ is $C^1$, the second
+partial derivatives of $\phi$ are continuous. Equality of mixed
+partials gives
+\[
+ \partial_iF_j=\partial_i\partial_j\phi
+ =\partial_j\partial_i\phi=\partial_jF_i.
+\]
+\end{proof}
+This is a necessary condition. On all of $\mathbb R^3$ it is
+also sufficient, as follows later from Stokes' theorem
+(Section~\ref{vc-stokes-theorem}). On more general domains, the
+topology of the domain matters.
 
 \begin{eg}
-For $\mathbf F=(3x^2y\sin z,x^3\sin z,x^3y\cos z)$ the three cross
-derivative pairs agree, with values $3x^2\sin z$, $3x^2y\cos z$,
-and $x^3\cos z$. Indeed $\phi=x^3y\sin z$ is a global potential.
+For $\mathbf F=(3x^2y\sin z,x^3\sin z,x^3y\cos z)$,
+\[
+\begin{aligned}
+ \partial_x F_2&=3x^2\sin z=\partial_yF_1,\\
+ \partial_x F_3&=3x^2y\cos z=\partial_zF_1,\\
+ \partial_y F_3&=x^3\cos z=\partial_zF_2.
+\end{aligned}
+\]
+To find a potential, integrate $\partial_x\phi=F_1$:
+\[
+ \phi=x^3y\sin z+g(y,z).
+\]
+Comparing $\partial_y\phi$ and $\partial_z\phi$ with $F_2,F_3$
+shows $g_y=g_z=0$, so $\phi=x^3y\sin z$ up to an additive
+constant. In particular the line integral is path-independent.
 \end{eg}
 
-The differential $d\phi=(\partial_i\phi)\,dx_i$ is
-$\nabla\phi\cdot d\mathbf x$. A differential expression
-$\mathbf F\cdot d\mathbf x$ is \emph{exact} if it equals $d\phi$.
+\begin{defi}[Exact differential]
+The differential of a scalar field is
+\[
+ d\phi=\frac{\partial\phi}{\partial x_i}\,dx_i
+      =\nabla\phi\cdot d\mathbf x.
+\]
+A differential expression $\mathbf F\cdot d\mathbf x$ is
+\emph{exact} if it equals $d\phi$ for some potential $\phi$ on
+the domain.
+\end{defi}
 
 \begin{eg}[Work and energy]
-If $m\ddot{\mathbf x}=\mathbf F(\mathbf x)$, then the kinetic energy
-$K=\tfrac12m|\dot{\mathbf x}|^2$ satisfies
+Let a particle of mass $m$ move under a force
+$m\ddot{\mathbf x}=\mathbf F(\mathbf x)$.
+Its kinetic energy $K=\tfrac12m|\dot{\mathbf x}|^2$ satisfies
 \[
-  K(t_2)-K(t_1)=\int_{t_1}^{t_2}
-    m\ddot{\mathbf x}\cdot\dot{\mathbf x}\,dt
-    =\int_C\mathbf F\cdot d\mathbf x.
+ \frac{dK}{dt}=m\dot{\mathbf x}\cdot\ddot{\mathbf x}
+ =\mathbf F(\mathbf x)\cdot\dot{\mathbf x}.
 \]
-This integral is the work done. When $\mathbf F=-\nabla V$,
-it equals $V(\mathbf x(t_1))-V(\mathbf x(t_2))$, so $K+V$ is constant
-along the trajectory.
+Integrating from $t_1$ to $t_2$,
+\[
+ K(t_2)-K(t_1)=\int_C\mathbf F\cdot d\mathbf x,
+\]
+the work done by the force along the trajectory $C$.
+If $\mathbf F=-\nabla V$, then
+\[
+ K(t_2)-K(t_1)=V(\mathbf x(t_1))-V(\mathbf x(t_2)).
+\]
+Hence $K+V$ is constant along the trajectory.
 \end{eg}
 
 \begin{eg}[A local potential need not be global]
-On $\mathbb R^2\setminus\{\mathbf0\}$ take
+In the punctured plane $U=\mathbb R^2\setminus\{\mathbf0\}$, take
 \[
-  \mathbf F=\left(-\frac{y}{x^2+y^2},\frac{x}{x^2+y^2}\right),
-  \qquad
-  \partial_yF_1=\partial_xF_2=\frac{y^2-x^2}{(x^2+y^2)^2}.
+ \mathbf F=\left(-\frac{y}{x^2+y^2},\frac{x}{x^2+y^2}\right).
 \]
-On either half-plane $x\ne0$ with fixed sign of $x$,
-$\arctan(y/x)$ is a potential. But on the positively oriented circle
-$\mathbf x(t)=(R\cos t,R\sin t)$ one has
-$\mathbf F(\mathbf x(t))\cdot\dot{\mathbf x}(t)=1$, so the
-circulation is $2\pi$. No single-valued differentiable potential exists
-on the punctured plane: choosing a local angle does not make it a
-globally defined potential.
+The mixed-partial condition holds:
+\[
+ \partial_yF_1=\partial_xF_2=\frac{y^2-x^2}{(x^2+y^2)^2}.
+\]
+Indeed, on each half-plane $x>0$ or $x<0$, direct differentiation gives
+\[
+ \nabla\arctan(y/x)=\left(-\frac{y}{x^2+y^2},\frac{x}{x^2+y^2}\right).
+\]
+However, consider the circle $\mathbf x(t)=(R\cos t,R\sin t)$,
+$0\le t\le2\pi$, $R>0$.
+\[
+ \mathbf F(\mathbf x(t))=\frac1R(-\sin t,\cos t),\qquad
+ \dot{\mathbf x}(t)=R(-\sin t,\cos t).
+\]
+Thus
+\[
+ \oint_C\mathbf F\cdot d\mathbf x
+ =\int_0^{2\pi}(\sin^2t+\cos^2t)\,dt=2\pi.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=.9,>=stealth]
+ \draw[->,gray] (-2.12,0)--(2.12,0) node[right] {$x$};
+ \draw[->,gray] (0,-2.12)--(0,2.12) node[above] {$y$};
+ \draw[thick] (0,0) circle(1.48);
+ \draw[->,thick] (1.48,0) arc[start angle=0,end angle=45,radius=1.48];
+ \draw[->,thick] (-1.48,0) arc[start angle=180,end angle=225,radius=1.48];
+ \draw[fill=white] (0,0) circle(2pt);
+ \draw[->] (45:1.48)--++(135:.77) node[above] {$\mathbf F$};
+ \node[below right] at (0,0) {$0$};
+ \node[right] at (1.48,-.38) {$C$};
+\end{tikzpicture}
+\end{center}
+
+By the preceding theorem, no single-valued differentiable potential
+exists on $U$. Locally the potential is the polar angle, but following
+the angle around the origin once increases it by $2\pi$.
+The mixed-partial condition does not detect this global obstruction.
 \end{eg}
+
