@@ -7,9 +7,11 @@
 \subsection{Directional derivatives}
 
 Let $f$ be differentiable on an open subset of $\mathbb R^2$, with
-$\mathbf x=(x,y)$. The gradient is the vector
-$\nabla f=(f_x,f_y)$, also written $\operatorname{grad}f$. The differential in a displacement
-$d\mathbf s=(dx,dy)$ is
+$\mathbf x=(x,y)$. The \emph{gradient} of $f$ is
+\[
+  \nabla f=(f_x,f_y).
+\]
+For a displacement $d\mathbf s=(dx,dy)$, the differential is
 \[
   df=f_x\,dx+f_y\,dy=d\mathbf s\cdot\nabla f.
 \]
@@ -24,25 +26,32 @@ the \emph{directional derivative} at $s=0$ is
       =\widehat{\mathbf s}\cdot\nabla f(\mathbf x_0).}
 \]
 Taking the coordinate directions shows that $\nabla f$ is the
-unique vector giving all these dot products.
+unique vector giving these dot products.
 
-For $\nabla f(\mathbf x_0)\ne\mathbf0$, let $\theta$ be the angle between
-the direction and the gradient. Then
+\begin{prop}[Properties of the gradient]
+At a point where $\nabla f\ne\mathbf0$,
+\begin{enumerate}
+  \item $\nabla f$ points in the direction of most rapid increase, with
+    maximum directional derivative $|\nabla f|$.
+  \item $\nabla f$ is normal to any regular contour through the point.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+For (i), let $\theta$ be the angle between $\widehat{\mathbf s}$
+and $\nabla f$. Then
 \[
-  D_{\widehat{\mathbf s}}f(\mathbf x_0)
-    =|\nabla f(\mathbf x_0)|\cos\theta.
+  D_{\widehat{\mathbf s}}f=|\nabla f|\cos\theta,
 \]
-The gradient direction gives the maximum rate of increase; the opposite
-direction gives the maximum rate of decrease.
+which is maximal at $\theta=0$ and minimal at $\theta=\pi$.
 
-Along a differentiable contour $f(\mathbf x(s))=c$,
+For (ii), along a regular contour $\mathbf x(s)$,
 \[
-  0=\frac{d}{ds}f(\mathbf x(s))
-     =\mathbf x'(s)\cdot\nabla f(\mathbf x(s)).
+ f(\mathbf x(s))=c
+ \implies 0=\frac{d}{ds}f(\mathbf x(s))
+           =\mathbf x'(s)\cdot\nabla f.
 \]
-Thus the nonzero gradient is normal to the contour at a point with
-nonzero tangent. At a zero of the gradient all directional derivatives
-vanish, and this calculation does not determine the contour normal.
+Thus the gradient is perpendicular to the tangent $\mathbf x'(s)$.
+\end{proof}
 
 \subsection{Stationary points}
 
@@ -51,11 +60,10 @@ A point $\mathbf x_0$ is \emph{stationary} if every directional
 derivative vanishes there, equivalently $\nabla f(\mathbf x_0)=\mathbf0$.
 \end{defi}
 
-At a nonstationary point, perpendicular directions still give
-zero derivative. At an interior extremum, the one-variable test
-along each coordinate line gives $\nabla f=\mathbf0$. A stationary
-point may instead be a saddle: larger and smaller values occur
-arbitrarily close to it.
+At an interior local extremum, applying the one-variable necessary
+condition along each coordinate line gives $\nabla f=\mathbf0$.
+The converse fails: a stationary point may be a \emph{saddle}, with
+both larger and smaller values arbitrarily close to it.
 
 \subsection{Classification by the Hessian}
 
@@ -69,16 +77,22 @@ Since $\widehat{\mathbf s}$ is constant along the line,
     g''(s)&=(\widehat{\mathbf s}\cdot\nabla)^2 f(\mathbf x(s)).
   \end{aligned}
 \]
-At $\mathbf x_0$, the first two Taylor terms are determined by
+By the one-variable Taylor formula,
+\[
+  g(s)=g(0)+sg'(0)+\tfrac12s^2g''(0)+o(s^2).
+\]
+Writing the first two derivatives in terms of $\delta\mathbf x$,
 \[
   \begin{aligned}
-    sg'(0)&=\delta x f_x+\delta y f_y,\\
-    s^2g''(0)&=(\delta x)^2 f_{xx}
-             +\delta x\delta y(f_{xy}+f_{yx})
-             +(\delta y)^2f_{yy}.
+    sg'(0)&=\delta\mathbf x\cdot\nabla f,\\
+    s^2g''(0)&=(\delta\mathbf x\cdot\nabla)^2 f\\
+       &=(\delta x)^2 f_{xx}
+         +\delta x\delta y(f_{xy}+f_{yx})
+         +(\delta y)^2f_{yy},
   \end{aligned}
 \]
-The mixed derivatives are equal because $f$ is $C^2$.
+with all derivatives evaluated at $\mathbf x_0$. The second
+expression is a quadratic form.
 
 \begin{defi}[Hessian]
 The Hessian is the matrix of second partial derivatives,
@@ -98,8 +112,9 @@ we obtain
      +\tfrac12\delta\mathbf x H(\mathbf x_0)\delta\mathbf x^\top
      +o(|\delta\mathbf x|^2).}
 \]
-In Taylor's integral remainder the error after freezing the Hessian
-at $\mathbf x_0$ is bounded by
+The remainder is uniform in the direction of $\delta\mathbf x$:
+by Taylor's integral remainder and continuity of $H$, its absolute
+value is bounded by
 \[
  \tfrac12|\delta\mathbf x|^2
  \sup_{0\le t\le1}\|H(\mathbf x_0+t\delta\mathbf x)-H(\mathbf x_0)\|
@@ -115,14 +130,28 @@ It is \emph{indefinite} if the quadratic form takes both signs.
 Replacing the strict inequalities by weak ones gives positive and
 negative \emph{semidefiniteness}.
 
-In principal-axis coordinates the quadratic form is
+\begin{prop}
+For a real symmetric matrix $H$ with eigenvalues $\lambda_i$,
 \[
-  \mathbf uH\mathbf u^\top=\sum_i\lambda_i u_i^2.
+  \begin{aligned}
+    H\text{ positive definite}&\iff \lambda_i>0\quad\forall i,\\
+    H\text{ negative definite}&\iff \lambda_i<0\quad\forall i,\\
+    H\text{ indefinite}&\iff \text{eigenvalues of both signs occur}.
+  \end{aligned}
 \]
-Testing the coordinate axes shows that it is positive definite exactly
-when every $\lambda_i>0$, negative definite exactly when every
-$\lambda_i<0$, and indefinite exactly when eigenvalues of both signs
-occur. Zero eigenvalues do not affect the last criterion.
+\end{prop}
+\begin{proof}
+By orthogonal diagonalisation, in principal-axis coordinates
+\[
+  \mathbf u H\mathbf u^\top
+  =\begin{pmatrix}u_1&\cdots&u_n\end{pmatrix}
+    \begin{pmatrix}\lambda_1&&0\\&\ddots&\\0&&\lambda_n\end{pmatrix}
+    \begin{pmatrix}u_1\\\vdots\\u_n\end{pmatrix}
+  =\sum_{i=1}^n\lambda_i u_i^2.
+\]
+The criteria follow by inspecting the sum and testing the coordinate
+directions.
+\end{proof}
 
 \begin{prop}[Second derivative test]
 At a stationary point $\mathbf x_0$ of a $C^2$ function, a positive
@@ -138,13 +167,17 @@ At the stationary point write the Taylor increment as
       =\tfrac12\delta\mathbf x H(\mathbf x_0)\delta\mathbf x^\top
          +o(|\delta\mathbf x|^2).
 \]
-If the Hessian is positive definite, its quadratic form is bounded
-below by $(\min_i\lambda_i)|\delta\mathbf x|^2$. The positive bound
-dominates the error, so the increment is positive for all sufficiently
-small nonzero displacements. The negative definite case follows by
-applying this to $-f$.
+\textup{(i)} If $H$ is positive definite, let $m=\min_i\lambda_i>0$.
+Then
+\[
+ f(\mathbf x_0+\delta\mathbf x)-f(\mathbf x_0)
+ \ge \tfrac12 m|\delta\mathbf x|^2+o(|\delta\mathbf x|^2)>0
+\]
+for all sufficiently small nonzero $\delta\mathbf x$. The negative
+definite case follows by applying this to $-f$.
 
-For a unit eigenvector $\mathbf v_i$, the increment at
+\textup{(ii)} If $H$ is indefinite, take unit eigenvectors for
+eigenvalues of opposite signs. For a unit eigenvector $\mathbf v_i$, the increment at
 $\delta\mathbf x=s\mathbf v_i$ is
 \[
   f(\mathbf x_0+s\mathbf v_i)-f(\mathbf x_0)
@@ -170,12 +203,15 @@ decides the sign in the null direction.
 \subsubsection{Leading principal minors}
 
 Let $H_k$ be the upper-left $k\times k$ block of $H$ and
-$\Delta_k=\det H_k$. Here the \emph{signature} means the ordered signs of the $\Delta_k$.
+$\Delta_k=\det H_k$. The ordered signs of the $\Delta_k$ are called the
+\emph{signature} in these notes.
 
 \begin{prop}[Sylvester's criterion]
 \[
-  H>0\ \Longleftrightarrow\ \Delta_k>0\ \text{for every }k,\qquad
-  H<0\ \Longleftrightarrow\ (-1)^k\Delta_k>0\ \text{for every }k,
+  \begin{aligned}
+    H>0&\iff \Delta_k>0\quad(k=1,\ldots,n),\\
+    H<0&\iff (-1)^k\Delta_k>0\quad(k=1,\ldots,n),
+  \end{aligned}
 \]
 where $H>0$ and $H<0$ mean positive and negative definite.
 \end{prop}
@@ -233,17 +269,23 @@ $\Delta<0$ their product is negative, giving opposite signs.
 \subsection{Contours near stationary points}
 
 In principal-axis coordinates $(\xi,\zeta)$ centred on a planar stationary
-point, the quadratic approximation gives
+point,
 \[
-  f-f(\mathbf x_0)\simeq\tfrac12(\lambda_1\xi^2+\lambda_2\zeta^2).
+ f-f(\mathbf x_0)\simeq\tfrac12(\lambda_1\xi^2+\lambda_2\zeta^2).
 \]
-For nonzero eigenvalues of the same sign the nearby model contours
-are ellipses on the allowed side of the stationary value. With opposite
-signs the nonzero model levels are hyperbolas. At the stationary level
-the quadratic equation factors into two crossing lines, giving the
-tangent directions of the local saddle level. This describes the
-nondegenerate quadratic geometry, not a classification of degenerate
-stationary points by contour pictures alone.
+Thus the quadratic model for the nearby contours is
+\[
+  \lambda_1\xi^2+\lambda_2\zeta^2=c.
+\]
+\begin{itemize}
+ \item $\lambda_1,\lambda_2$ of the same nonzero sign: ellipses
+       (for $c$ of that sign).
+ \item $\lambda_1,\lambda_2$ of opposite signs: hyperbolas for $c\ne0$.
+       At $c=0$ the equation gives the two crossing tangent directions
+       of the saddle level.
+\end{itemize}
+If an eigenvalue vanishes, this quadratic model need not classify
+the contours.
 
 \begin{eg}
 For
