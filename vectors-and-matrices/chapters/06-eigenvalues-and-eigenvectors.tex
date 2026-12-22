@@ -264,35 +264,108 @@ Hence $m_{-2}=2<3=M_{-2}$.
 \end{enumerate}
 \end{eg}
 
-\begin{prop}[Independence across distinct eigenspaces]
-Eigenvectors $\mathbf v_1,\ldots,\mathbf v_r$ with pairwise distinct
-eigenvalues $\lambda_1,\ldots,\lambda_r$ are linearly independent.
-More generally, the union of bases chosen for the corresponding
-eigenspaces is linearly independent.
+\begin{prop}[Linear independence of eigenvectors]
+Let $\lambda_1,\ldots,\lambda_r$ be distinct eigenvalues of $A$.
+\begin{enumerate}
+ \item If $\mathbf v_i$ is an eigenvector with eigenvalue
+       $\lambda_i$ for each $i$, then
+       $\mathbf v_1,\ldots,\mathbf v_r$ are linearly independent.
+ \item If $B_{\lambda_i}$ is a basis of $E_{\lambda_i}$ for each $i$,
+       then
+       \[
+         B_{\lambda_1}\cup\cdots\cup B_{\lambda_r}
+       \]
+       is linearly independent.
+\end{enumerate}
 \end{prop}
-\begin{proof}
-Choose a nontrivial relation $\sum_j a_j\mathbf v_j=\mathbf0$
-with as few nonzero coefficients as possible, and relabel so
-$a_1\ne0$. Applying $A-\lambda_1I$ removes the first term:
-\[
- \mathbf0=(A-\lambda_1I)\sum_j a_j\mathbf v_j
-     =\sum_j a_j(\lambda_j-\lambda_1)\mathbf v_j
-     =\sum_{j>1}a_j(\lambda_j-\lambda_1)\mathbf v_j.
-\]
-There were at least two nonzero coefficients, because no $\mathbf v_j$
-is zero. For $j>1$ the factor $\lambda_j-\lambda_1$ is nonzero, so we
-have removed exactly one coefficient, contradicting minimality.
 
-Alternatively, for a relation grouped as
-$\sum_j\mathbf w_j=\mathbf0$, with $\mathbf w_j\in E_{\lambda_j}$,
-apply $\prod_{j\ne k}(A-\lambda_jI)$. Every term except the
-$k$th has a zero factor, leaving
+\begin{proof}[Proof of (i): minimal nontrivial relation]
+Suppose the eigenvectors are linearly dependent. Choose a
+nontrivial relation
 \[
- \mathbf0=\left(\prod_{j\ne k}(\lambda_k-\lambda_j)\right)\mathbf w_k .
+  \mathbf w=\sum_{j=1}^r\alpha_j\mathbf v_j=\mathbf0
 \]
-Thus $\mathbf w_k=\mathbf0$ for every $k$. This proves the first
-assertion by taking $\mathbf w_k=a_k\mathbf v_k$, and the second by
-using independence of the basis within each eigenspace.
+with the least possible number $p$ of nonzero coefficients.
+Since every $\mathbf v_j\ne\mathbf0$, we have $p\ge2$.
+Relabel the vectors if necessary so that $\alpha_1\ne0$.
+
+Applying $A-\lambda_1 I$ to the relation gives
+\[
+  \begin{aligned}
+    \mathbf0
+      &=(A-\lambda_1 I)\mathbf w\\
+      &=\sum_{j=1}^r\alpha_j(\lambda_j-\lambda_1)\mathbf v_j\\
+      &=\sum_{j=2}^r\alpha_j(\lambda_j-\lambda_1)\mathbf v_j.
+  \end{aligned}
+\]
+The coefficient of $\mathbf v_1$ vanishes, while for $j>1$,
+$\lambda_j-\lambda_1\ne0$. Thus the new relation has exactly
+$p-1$ nonzero coefficients. As $p-1\ge1$, this contradicts
+the minimality of $p$.
+\end{proof}
+
+\begin{proof}[Alternative proof of (i): isolating one eigenvector]
+Suppose
+\[
+  \mathbf w=\sum_{j=1}^r\alpha_j\mathbf v_j=\mathbf0.
+\]
+Fix $k\in\{1,\ldots,r\}$ and define
+\[
+  P_k(A)=\prod_{\substack{j=1\\j\ne k}}^r(A-\lambda_j I).
+\]
+Since $(A-\lambda_j I)\mathbf v_i
+=(\lambda_i-\lambda_j)\mathbf v_i$, successive application
+of the factors gives
+\[
+  P_k(A)\mathbf v_i
+  =\left(\prod_{j\ne k}(\lambda_i-\lambda_j)\right)\mathbf v_i.
+\]
+For $i\ne k$, the product contains the zero factor
+$\lambda_i-\lambda_i$. Consequently,
+\[
+  \begin{aligned}
+    \mathbf0
+      &=P_k(A)\mathbf w\\
+      &=\alpha_k
+        \left(\prod_{j\ne k}(\lambda_k-\lambda_j)\right)\mathbf v_k.
+  \end{aligned}
+\]
+The eigenvalues are distinct and $\mathbf v_k\ne\mathbf0$,
+so $\alpha_k=0$. Since $k$ was arbitrary, all coefficients vanish.
+\end{proof}
+
+\begin{proof}[Proof of (ii)]
+Write the basis of each eigenspace as
+\[
+  B_{\lambda_i}=\{\mathbf v_{i1},\ldots,\mathbf v_{im_i}\},
+  \qquad m_i=\dim E_{\lambda_i}.
+\]
+Consider a linear relation among the vectors in the union:
+\[
+  \sum_{i=1}^r\sum_{j=1}^{m_i}
+       \alpha_{ij}\mathbf v_{ij}=\mathbf0.
+\]
+Group the terms belonging to the same eigenspace by putting
+\[
+  \mathbf w_i=\sum_{j=1}^{m_i}\alpha_{ij}\mathbf v_{ij}
+       \in E_{\lambda_i}.
+\]
+The relation becomes
+\[
+  \mathbf w_1+\cdots+\mathbf w_r=\mathbf0.
+\]
+Each nonzero $\mathbf w_i$ is an eigenvector with eigenvalue
+$\lambda_i$. If any $\mathbf w_i$ were nonzero, omitting the
+zero terms would give a nontrivial linear relation between
+eigenvectors with distinct eigenvalues, contradicting (i).
+Hence
+\[
+  \mathbf w_i=\mathbf0\qquad(1\le i\le r).
+\]
+Since $B_{\lambda_i}$ is linearly independent, the relation
+$\sum_j\alpha_{ij}\mathbf v_{ij}=\mathbf0$ forces
+$\alpha_{ij}=0$ for every $j$. Thus every coefficient in the
+original relation is zero, proving (ii).
 \end{proof}
 
 \subsection{Diagonalisability and similarity}
