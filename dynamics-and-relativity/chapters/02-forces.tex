@@ -4,410 +4,1134 @@
 
 \subsection{Potentials in one dimension}
 
-If $F$ depends on position alone, define a potential energy by
+Consider a particle of constant mass \(m>0\) moving along
+a line, subject to a force \(F=F(x)\) depending only on its position.
+
+\begin{defi}[Potential energy]
+A potential energy for this force is a function \(V\) satisfying
 \[
- V(x)=-\int_{x_*}^{x} F(\xi)\,d\xi,\qquad F(x)=-V'(x).
+ \boxed{F(x)=-V'(x),\qquad
+        V(x)=-\int_{x_*}^{x}F(\xi)\,d\xi.}
 \]
-The reference point changes only the additive constant. Newton's
-law becomes $m\ddot x=-V'(x)$.
+\end{defi}
+Changing the reference point \(x_*\) adds a constant to \(V\)
+but does not change the force. The minus sign means that the
+force points in the direction of decreasing potential energy.
+Newton's equation becomes
+\[
+ m\ddot x=-V'(x).
+\]
+
+\begin{prop}[Conservation of energy]
+Along any solution of \(m\ddot x=-V'(x)\), the total mechanical
+energy
+\[
+ \boxed{E=T+V,\qquad T=\tfrac12m\dot x^2,\qquad
+        E=\tfrac12m\dot x^2+V(x)}
+\]
+is constant.
+\end{prop}
+\begin{proof}
+By the chain rule and Newton's equation,
+\[
+ \dot E=m\dot x\ddot x+V'(x)\dot x
+       =\dot x(m\ddot x+V'(x))=0.
+\]
+\end{proof}
+The second-order equation thus has a first integral: a relation
+between position and velocity, valid throughout the motion.
+A velocity-dependent force need not conserve this energy; the
+magnetic force below is an important exception.
+
+\begin{eg}[Simple harmonic motion]
+For \(V(x)=\tfrac12kx^2\), \(k>0\), the restoring force is
+\(F=-kx\). Newton's equation is
+\[
+ \ddot x+\omega^2x=0,\qquad \omega=\sqrt{k/m}.
+\]
+By the theory of second-order linear equations,
+\[
+ \boxed{x=A\cos\omega t+B\sin\omega t.}
+\]
+Here \(\omega\) is the angular frequency, and the period
+of nonconstant motion is \(2\pi/\omega\).
+
+Substituting \(x\) and \(\dot x\) into the energy gives
+\[
+ \begin{aligned}
+ E&=\frac k2\bigl[(-A\sin\omega t+B\cos\omega t)^2
+                   +(A\cos\omega t+B\sin\omega t)^2\bigr]\\
+  &=\frac k2(A^2+B^2).
+ \end{aligned}
+\]
+Equivalently write \(x=a\cos(\omega t-\delta)\), where
+\(a=\sqrt{A^2+B^2}\) is the amplitude. At the turning points
+\(x=\pm a\), the kinetic energy vanishes; at \(x=0\), the
+potential energy vanishes and the speed is maximal.
+\begin{center}
+\begin{tikzpicture}[scale=.95,font=\small,>=stealth]
+ \draw[->] (-2.05,0)--(2.15,0) node[right] {\(x\)};
+ \draw[->] (0,0)--(0,2.25) node[above] {\(V\)};
+ \draw[thick,domain=-1.85:1.85,samples=60] plot(\x,{.55*\x*\x});
+ \draw[dashed] (-1.9,1.2375)--(1.95,1.2375) node[right] {\(E\)};
+ \draw[dotted] (-1.5,0)--(-1.5,1.2375) (1.5,0)--(1.5,1.2375);
+ \draw[very thick] (-1.5,0)--(1.5,0);
+ \fill (-1.5,1.2375) circle (1.5pt) (1.5,1.2375) circle (1.5pt);
+ \node[below] at (-1.5,0) {\(-a\)};
+ \node[below] at (1.5,0) {\(a\)};
+ \node[below] at (0,0) {\(0\)};
+ \draw[<->] (.65,{.55*.65*.65})--(.65,1.2375)
+    node[midway,right] {\(T=E-V\)};
+\end{tikzpicture}
+\end{center}
+\end{eg}
+
+\subsubsection{General solution by energy}
+
+Fix initial data \(x(t_0)=x_0,\ \dot x(t_0)=v_0\), hence
+\(E=\tfrac12mv_0^2+V(x_0)\). Rearranging the first integral gives
+\[
+ \dot x=\pm\sqrt{\frac2m(E-V(x))}.
+\]
+On an interval where the velocity has fixed nonzero sign,
+separation of variables yields
+\[
+ \boxed{t-t_0=\pm\int_{x_0}^{x}
+        \frac{d\xi}{\sqrt{\frac2m(E-V(\xi))}}.}
+\]
+Use the positive sign for rightward motion and the negative sign
+for leftward motion. This reduces the general one-dimensional
+problem to quadrature, though the integral may not be elementary.
+
+\paragraph{Qualitative motion in a potential.}
+Even without evaluating the integral, the graph of \(V\) gives
+much of the motion:
+\begin{itemize}
+ \item Allowed positions satisfy \(V(x)\le E\); positions with
+ \(V(x)>E\) are inaccessible at energy \(E\).
+ \item The speed at \(x\) is \(\sqrt{2(E-V(x))/m}\).
+ The vertical gap between the energy level and the potential
+ graph represents kinetic energy.
+ \item At a simple root \(V(x_*)=E\), \(V'(x_*)\ne0\):
+ the particle reaches the endpoint in finite time and reverses
+ direction. Indeed \(E-V(x)\) is proportional to \(|x-x_*|\)
+ to leading order, so the integral has an integrable
+ inverse-square-root singularity.
+ \item At a root with \(V'(x_*)=0\), the force also vanishes.
+ Such a point may be approached only asymptotically rather
+ than reached and crossed; examine the time integral.
+\end{itemize}
+In particular, a bounded allowed interval with two simple
+turning points gives periodic oscillation.
+
+\begin{eg}[Motion in a cubic potential]
+Let
+\[
+ V(x)=m(x^3-3x),\qquad
+ V'(x)=3m(x^2-1),\qquad V''(x)=6mx.
+\]
+The local maximum is at \(x=-1\), with \(V=2m\), and the
+local minimum is at \(x=1\), with \(V=-2m\).
+
+Release the particle from rest at \(x_0\), so \(E=V(x_0)\).
+
+\begin{center}
+\begin{tikzpicture}[x=1.27cm,y=.76cm,font=\small,>=stealth]
+ \draw[->] (-2.18,0)--(2.60,0) node[right] {\(x\)};
+ \draw[->] (0,-3.20)--(0,3.12) node[above] {\(V/m\)};
+ \draw[dashed] (-2.12,2)--(2.40,2) node[right] {\(E/m=2\)};
+ \draw[densely dotted] (-2.05,0)--(2.32,0) node[right] {\(E/m=0\)};
+ \draw[thick,domain=-2.13:2.11,samples=100] plot(\x,{\x*\x*\x-3*\x});
+ \fill (-1,2) circle (1.8pt) node[above left] {\((-1,2)\)};
+ \fill (1,-2) circle (1.8pt) node[below right] {\((1,-2)\)};
+ \fill (2,2) circle (1.8pt) node[above right] {\((2,2)\)};
+ \draw[dotted] (-1,0)--(-1,2) (1,0)--(1,-2) (2,0)--(2,2);
+ \draw[<->,thick] (.07,-.48)--(1.68,-.48);
+ \node[below] at (.85,-.48) {\scriptsize well};
+\end{tikzpicture}
+\end{center}
+
+The initial position determines the qualitative motion:
+\[
+ \begin{array}{c|p{6.6cm}}
+ x_0=\pm1 & Equilibrium; remains at rest.\\
+ -1<x_0<2,\ x_0\ne1 & Oscillates between two turning points in the well.\\
+ x_0<-1 & Accelerates towards \(-\infty\).\\
+ x_0>2 & Moves left, passes over the maximum and continues towards \(-\infty\).\\
+ x_0=2 & Moves left towards \(x=-1\).
+ \end{array}
+\]
+The last case is the limiting trajectory separating the bounded
+oscillations from unbounded motion. Does it reach the maximum
+in finite time?
+
+Here \(E=2m\), and factorisation gives
+\[
+ E-V(x)=m(2-x)(x+1)^2.
+\]
+Put \(x=-1+\varepsilon\), so for the leftward trajectory
+\[
+ \dot\varepsilon=-\varepsilon\sqrt{6-2\varepsilon}.
+\]
+Fix a time \(t_0\) at which \(0<\varepsilon_0<3\). Separating,
+\[
+ t-t_0=\int_\varepsilon^{\varepsilon_0}
+       \frac{du}{u\sqrt{6-2u}}.
+\]
+As \(u\to0\), the integrand is \(1/(\sqrt6\,u)+O(1)\).
+Consequently
+\[
+ t-t_0=\frac1{\sqrt6}\log\frac{\varepsilon_0}{\varepsilon}+O(1)
+       \longrightarrow\infty
+ \qquad(\varepsilon\downarrow0).
+\]
+The particle approaches the unstable equilibrium but never
+reaches it in finite time. The crucial feature is the
+\emph{double} zero of \(E-V\) at \(x=-1\), in contrast to a
+simple turning point.
+\end{eg}
+
+\subsubsection{Equilibria and small oscillations}
+
+\begin{defi}
+An equilibrium position \(x_0\) is one at which a particle
+initially at rest remains at rest. Equivalently,
+\[
+ \boxed{V'(x_0)=0.}
+\]
+\end{defi}
+Equilibrium does not by itself imply stability. To investigate
+nearby motion, put \(x=x_0+\varepsilon\), where the displacement
+\(\varepsilon\) is small. Suppose \(V\) is twice continuously
+differentiable near \(x_0\). Since \(V'(x_0)=0\),
+\[
+ m\ddot\varepsilon=-V'(x_0+\varepsilon)
+                   =-V''(x_0)\varepsilon+o(\varepsilon).
+\]
+The corresponding linearised equation, with matching initial
+data, is \(m\ddot{\tilde\varepsilon}=-V''(x_0)\tilde\varepsilon\).
+
+\begin{prop}[Nondegenerate equilibria]
+\begin{enumerate}
+ \item If \(V''(x_0)>0\), the equilibrium is a strict local
+ minimum of \(V\) and is stable. The linearised motion is
+ harmonic with angular frequency
+ \[
+ \boxed{\omega=\sqrt{V''(x_0)/m}.}
+ \]
+ \item If \(V''(x_0)<0\), the equilibrium is a strict local
+ maximum and is unstable. The linearised motion is
+ \[
+ \tilde\varepsilon=Ae^{\alpha t}+Be^{-\alpha t},\qquad
+ \alpha=\sqrt{-V''(x_0)/m}.
+ \]
+\end{enumerate}
+If \(V''(x_0)=0\), higher-order terms are needed.
+\end{prop}
+\begin{proof}
+The linearised equations follow directly from the sign of
+\(V''(x_0)\). For stability of the exact equation at a strict
+minimum, choose a small interval around \(x_0\) on whose
+boundary \(V>V(x_0)\). Sufficiently small initial displacements
+and velocities give energy below both boundary values, so
+the motion cannot escape the interval. As the interval can
+be chosen arbitrarily small, this proves stability.
+For a nondegenerate maximum, the force points away from \(x_0\)
+on either side in a sufficiently small neighbourhood.
+Arbitrarily small displacements from rest therefore move away
+and leave a fixed such neighbourhood, proving instability.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=.92,font=\small,>=stealth]
+ \begin{scope}
+  \draw[->] (-1.65,0)--(1.85,0) node[right] {\(x\)};
+  \draw[->] (0,0)--(0,2.0) node[above] {\(V\)};
+  \draw[thick,domain=-1.5:1.5] plot(\x,{.6+.50*\x*\x});
+  \draw[->,thick] (-1.14,.18)--(-.28,.18);
+  \draw[->,thick] (1.14,.18)--(.28,.18);
+  \node[below] at (0,0) {\(x_0\)};
+  \node[below] at (0,-.40) {Stable: local minimum};
+ \end{scope}
+ \begin{scope}[xshift=5.25cm]
+  \draw[->] (-1.65,0)--(1.85,0) node[right] {\(x\)};
+  \draw[->] (0,0)--(0,2.0) node[above] {\(V\)};
+  \draw[thick,domain=-1.5:1.5] plot(\x,{1.75-.50*\x*\x});
+  \draw[->,thick] (-.28,.18)--(-1.14,.18);
+  \draw[->,thick] (.28,.18)--(1.14,.18);
+  \node[below] at (0,0) {\(x_0\)};
+  \node[below] at (0,-.40) {Unstable: local maximum};
+ \end{scope}
+\end{tikzpicture}
+\par\smallskip{\small The arrows indicate the direction of
+the force \(F=-V'\).}
+\end{center}
+
+\subsubsection{The pendulum}
+
+A particle of mass \(m\) is attached to a light rigid rod of
+length \(\ell\), pivoted at a fixed point. Let \(\theta\) be the
+angle from the downward vertical. The tangential displacement
+is \(\ell\,d\theta\); tension acts radially and has no tangential
+component. Gravity has tangential component \(-mg\sin\theta\).
+Hence
+\[
+ m\ell\ddot\theta=-mg\sin\theta,\qquad
+ \boxed{\ddot\theta=-\frac g\ell\sin\theta.}
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.03,font=\small,>=stealth]
+ \coordinate (O) at (0,0);
+ \coordinate (P) at (1.50,-1.95);
+ \draw[dashed] (O)--(0,-2.7);
+ \draw[thick] (O)--(P) node[midway,above right] {\(\ell\)};
+ \draw (0,-.73) arc[start angle=-90,end angle=-52.43,radius=.73];
+ \node at (.29,-.92) {\(\theta\)};
+ \fill (O) circle(1.8pt) (P) circle(3pt);
+ \draw[->,thick] (P)--++(0,-1.12) node[below] {\(mg\)};
+ \draw[->,thick] (P)--++(.80,.61) node[right] {\(\widehat{\boldsymbol\theta}\)};
+ \draw[->,thick] (P)--++(-.67,.87) node[above left] {\(R\)};
+
+\end{tikzpicture}
+\end{center}
+Since the speed is \(\ell|\dot\theta|\) and the height relative
+to the pivot is \(-\ell\cos\theta\), the conserved energy is
+\[
+ \boxed{E=\tfrac12m\ell^2\dot\theta^2-mg\ell\cos\theta.}
+\]
+Alternatively multiply the equation by \(m\ell^2\dot\theta\)
+and integrate.
+
+\paragraph{Classification by energy.}
+Write \(V(\theta)=-mg\ell\cos\theta\).
+\[
+ \begin{array}{c|p{7.0cm}}
+ E=-mg\ell & Stable downward equilibrium.\\
+ -mg\ell<E<mg\ell & Oscillates between \(-\theta_0\) and \(\theta_0\) (modulo \(2\pi\)).\\
+ E=mg\ell & Upright equilibrium, or a separating trajectory
+  approaching the upright position asymptotically.\\
+ E>mg\ell & The velocity never vanishes; continuous rotation.
+ \end{array}
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=.76cm,y=1.02cm,font=\small,>=stealth]
+ \draw[->] (-3.65,0)--(3.87,0) node[right] {\(\theta\)};
+ \draw[->] (0,-1.22)--(0,1.75) node[above] {\(V/(mg\ell)\)};
+ \draw[thick,domain=-3.5:3.5,samples=80] plot(\x,{-cos(deg(\x))});
+ \draw[dashed] (-3.5,1)--(3.5,1) node[right] {\(1\)};
+ \draw[dashed] (-2.75,.25)--(2.75,.25) node[right] {\(E/(mg\ell)\)};
+ \pgfmathsetmacro{\ang}{acos(-.25)*pi/180}
+ \draw[dotted] (-\ang,0)--(-\ang,.25) (\ang,0)--(\ang,.25);
+ \fill (-\ang,.25) circle(1.5pt) (\ang,.25) circle(1.5pt);
+ \node[below] at (-\ang,0) {\(-\theta_0\)};
+ \node[below] at (\ang,0) {\(\theta_0\)};
+ \node[below] at (3.14159,0) {\(\pi\)};
+ \node[below] at (-3.14159,0) {\(-\pi\)};
+ \node[below left] at (0,-1) {\(-1\)};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Period of oscillation.}
+At a turning point \(\theta=\theta_0\in(0,\pi)\),
+\(\dot\theta=0\), so \(E=-mg\ell\cos\theta_0\).
+Substitution in the energy gives
+\[
+ \dot\theta^2=\frac{2g}{\ell}
+              (\cos\theta-\cos\theta_0).
+\]
+During the quarter-cycle from \(0\) to \(\theta_0\), choose
+the positive square root and separate variables. By symmetry,
+\[
+ \boxed{T=4\sqrt{\frac\ell g}\int_0^{\theta_0}
+                 \frac{d\theta}{\sqrt{2(\cos\theta-\cos\theta_0)}}.}
+\]
+In general this is an elliptic integral; the period depends
+on the amplitude.
+
+For small amplitude, use \(\sin u=u(1+O(\theta_0^2))\)
+uniformly for \(0\le u\le\theta_0\):
+\[
+ 2(\cos\theta-\cos\theta_0)
+ =2\int_{\theta}^{\theta_0}\sin u\,du
+ =(\theta_0^2-\theta^2)(1+O(\theta_0^2)).
+\]
+This relative approximation remains valid near the turning point,
+where both sides vanish. The leading integral is
+\[
+ \int_0^{\theta_0}\frac{d\theta}{\sqrt{\theta_0^2-\theta^2}}
+ =\left[\arcsin(\theta/\theta_0)\right]_0^{\theta_0}
+ =\frac\pi2.
+\]
+Therefore
+\[
+ \boxed{T\sim2\pi\sqrt{\ell/g}\qquad(\theta_0\to0).}
+\]
+The same result follows directly by linearising
+\(\sin\theta\approx\theta\) near the downward equilibrium:
+\(\ddot{\tilde\theta}+(g/\ell)\tilde\theta=0\).
+The amplitude independence holds only in the small-angle limit.
+
+\subsection{Potentials and work in three dimensions}
+
+In three dimensions the force is a vector field. Unlike in one
+dimension, a position-dependent force need not admit a scalar
+potential.
+
+\begin{defi}[Conservative force]
+A position-dependent force \(\mathbf F\) is conservative on a
+domain \(D\) if there exists \(V:D\to\mathbb R\) such that
+\[
+ \boxed{\mathbf F=-\nabla V,\qquad F_i=-\partial_i V.}
+\]
+\end{defi}
 
 \begin{prop}[Energy conservation]
-For a particle of constant mass $m$ in a position-dependent force
-$-V'$, the energy $E=\tfrac12m\dot x^2+V(x)$ is constant along
-solutions.
+For a particle of constant mass satisfying
+\(m\ddot{\mathbf x}=\mathbf F(\mathbf x)\), the quantity
+\[
+ E=\tfrac12m\dot{\mathbf x}\cdot\dot{\mathbf x}+V(\mathbf x)
+\]
+is conserved along every trajectory if and only if
+\(\mathbf F=-\nabla V\).
+\end{prop}
+\begin{proof}
+By the vector product rule and chain rule,
+\begin{align*}
+ \dot E&=m\ddot{\mathbf x}\cdot\dot{\mathbf x}+
+                     \partial_iV\,\dot x_i\\
+       &=\dot{\mathbf x}\cdot(m\ddot{\mathbf x}+\nabla V)\\
+       &=\dot{\mathbf x}\cdot(\mathbf F+\nabla V).
+\end{align*}
+If \(\mathbf F=-\nabla V\), this vanishes.
+Conversely, if \(\dot E=0\) for every solution, choose an
+arbitrary initial velocity \(\mathbf v\) at any point of \(D\).
+Then \(\mathbf v\cdot(\mathbf F+\nabla V)=0\) for every
+\(\mathbf v\), so \(\mathbf F+\nabla V=\mathbf0\).
+\end{proof}
+Conservation along just one trajectory is not enough to infer
+that a force is conservative.
+
+\subsubsection{Work and kinetic energy}
+
+\begin{defi}
+The work done by a force \(\mathbf F\) along a trajectory
+\(C\), parametrised by \(\mathbf x(t)\), \(t_1\le t\le t_2\), is
+\[
+ \boxed{W=\int_C\mathbf F\cdot d\mathbf x
+         =\int_{t_1}^{t_2}\mathbf F\cdot\dot{\mathbf x}\,dt.}
+\]
+\end{defi}
+The integrand \(\mathbf F\cdot\dot{\mathbf x}\) is the instantaneous
+power. Only the component of force parallel to the velocity does work.
+
+\begin{prop}[Work--energy theorem]
+For a particle of constant mass, work done by the net force equals
+the change in kinetic energy:
+\[
+ \boxed{W=T(t_2)-T(t_1),\qquad T=\tfrac12m|\dot{\mathbf x}|^2.}
+\]
 \end{prop}
 \begin{proof}
 By Newton's equation,
 \[
- \dot E=m\dot x\ddot x+V'(x)\dot x
-      =\dot x\bigl(m\ddot x+V'(x)\bigr)=0.
+ W=\int_{t_1}^{t_2}m\ddot{\mathbf x}\cdot\dot{\mathbf x}\,dt
+  =\int_{t_1}^{t_2}\frac d{dt}
+       \left(\tfrac12m\dot{\mathbf x}\cdot\dot{\mathbf x}\right)dt
+  =T(t_2)-T(t_1).
 \]
 \end{proof}
-Velocity dependence alone does not rule out conservation, but in
-general it invalidates this particular derivation.
-
-\begin{eg}
-For $V(x)=kx^2/2$ with $k>0$, Newton's law is
-$\ddot x+\omega^2x=0$, $\omega=\sqrt{k/m}$. Thus
-$x=A\cos\omega t+B\sin\omega t$ with period $2\pi/\omega$ for
-nonconstant motion; its energy is
-$\tfrac12m\dot x^2+\tfrac12kx^2=\tfrac12k(A^2+B^2)$.
-\end{eg}
-
-On any segment on which the motion is monotone, the energy gives
+This theorem requires no assumption of conservativity.
+If \(\mathbf F=-\nabla V\), the fundamental theorem for line
+integrals gives
 \[
-  \dot x=\pm\sqrt{\frac2m(E-V(x))},\qquad
-  t-t_0=\pm\int_{x_0}^x
-        \frac{d\xi}{\sqrt{(2/m)(E-V(\xi))}}.
+ \boxed{\int_C\mathbf F\cdot d\mathbf x
+       =V(\mathbf x(t_1))-V(\mathbf x(t_2)).}
 \]
-Choose the sign of the velocity on the segment. Motion is restricted
-to $V(x)\le E$; a simple root of $V(x)=E$ is a turning point if
-the force there is nonzero. The time integral decides whether a
-limiting endpoint is reached in finite time.
-
-\begin{eg}
-Release a particle from rest at $x_0$ in the potential
-$V(x)=m(x^3-3x)$. Then $E=V(x_0)$. The local maximum at $-1$
-and minimum at $1$ are equilibria. For $-1<x_0<2$ the particle
-oscillates in the well unless $x_0=1$; for $x_0<-1$ or $x_0>2$
-it moves towards $-\infty$.
-
-The transition occurs at $x_0=2$, where $E=2m$. In fact
-\[
- V(x)-2m=m(x+1)^2(x-2),
-\]
-so the energy level is tangent at $-1$ and intersects the graph
-transversally at $2$. For the particle moving left from $2$, set
-$x=-1+\varepsilon$; the energy equation becomes
-\[
- \dot\varepsilon=-\sqrt{2(E-V(-1+\varepsilon))/m}
-                 =-\varepsilon\sqrt{6-2\varepsilon}.
-\]
-Take $t_0$ at a fixed small $\varepsilon_0>0$. Since
-$(6-2u)^{-1/2}=6^{-1/2}+O(u)$ as $u\to0$,
-\[
- t-t_0=\int_\varepsilon^{\varepsilon_0}\frac{du}{u\sqrt{6-2u}}
-     =\frac1{\sqrt6}\log\frac{\varepsilon_0}{\varepsilon}+O(1).
-\]
-Thus the particle takes infinite time to reach $-1$.
-\end{eg}
+Thus the increase in kinetic energy equals the decrease in
+potential energy, giving another derivation of energy conservation.
 
 \begin{center}
-\begin{tikzpicture}[x=1.04cm,y=.64cm]
-  \draw[->] (-2.12,0)--(2.63,0) node[right] {$x$};
-  \draw[->] (0,-3.0)--(0,3.10) node[above] {$V/m$};
-  \draw[densely dashed] (-2.02,2)--(2.36,2) node[right] {$E/m=2$};
-  \draw[thick,domain=-2.05:2.11,samples=90] plot (\x,{\x*\x*\x-3*\x});
-  \fill (-1,2) circle (2pt) node[above left] {$(-1,2)$};
-  \fill (2,2) circle (2pt) node[below right] {$(2,2)$};
-  \fill (1,-2) circle (2pt) node[below] {$(1,-2)$};
+\begin{tikzpicture}[scale=.94,font=\small,>=stealth]
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (4.2,1.0);
+ \draw[thick,->] (A) .. controls (1.0,2.75) and (3.15,2.82) .. (B)
+     node[pos=.54,above] {\(C_1\)};
+ \draw[thick,->] (A) .. controls (1.6,-1.36) and (3.65,-1.04) .. (B)
+     node[pos=.53,below] {\(C_2\)};
+ \fill (A) circle(2pt) node[left] {\(A\)};
+ \fill (B) circle(2pt) node[right] {\(B\)};
+ \node at (2.05,.62) {\(V(A)-V(B)\)};
 \end{tikzpicture}
+\par\smallskip{\small The work of a conservative force is the same
+along either path.}
 \end{center}
 
-\subsubsection{Equilibria and the pendulum}
-
-A particle at rest at $x_0$ is at equilibrium exactly when
-$V'(x_0)=0$. For $V\in C^2$, Newton's equation at
-$x=x_0+\xi$ gives
+\begin{prop}[Characterisation of conservative forces]
+For a continuous vector field \(\mathbf F\) on a connected
+open domain, the following are equivalent:
+\begin{enumerate}
+ \item \(\mathbf F=-\nabla V\) for some scalar potential \(V\).
+ \item The work is independent of the path between given endpoints.
+ \item \(\oint_C\mathbf F\cdot d\mathbf x=0\) for every closed
+ piecewise smooth curve \(C\).
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(i) implies (ii) by the fundamental theorem for line integrals;
+(ii) implies (iii) by taking equal endpoints.
+For (iii) implies (i), any two paths from a fixed point
+\(\mathbf x_*\) to \(\mathbf x\) form a closed curve when one
+is reversed. Hence
 \[
- m\ddot\xi=-V'(x_0+\xi)=-V''(x_0)\xi+o(\xi).
+ V(\mathbf x)=-\int_{\mathbf x_*}^{\mathbf x}\mathbf F\cdot d\mathbf r
 \]
-If $V''(x_0)>0$, the linearized equation is a harmonic oscillator
-of frequency $\sqrt{V''(x_0)/m}$. The strict local minimum of $V$
-also traps sufficiently small perturbations by energy conservation.
-If $V''(x_0)<0$, the linearized modes are $e^{\pm\alpha t}$ with
-$\alpha=\sqrt{-V''(x_0)/m}$, and the equilibrium is unstable.
-If $V''(x_0)=0$, the quadratic approximation does not decide.
-
-For a pendulum of length $\ell$ with angle $\theta$ from the downward
-vertical, the tangential component of gravity gives
+is well-defined. Extending the path by a short coordinate segment,
 \[
-  \ddot\theta=-\frac g\ell\sin\theta,\qquad
-  E=\tfrac12m\ell^2\dot\theta^2-mg\ell\cos\theta.
+ V(\mathbf x+h\mathbf e_i)-V(\mathbf x)
+ =-\int_0^h F_i(\mathbf x+s\mathbf e_i)\,ds.
 \]
-The energy determines the qualitative motion.
-\begin{itemize}
- \item $E>mg\ell$: $\dot\theta$ never vanishes, so the pendulum rotates.
- \item $-mg\ell<E<mg\ell$: oscillations between $\pm\theta_0$,
-       where $E=-mg\ell\cos\theta_0$.
- \item $E=mg\ell$: the upright equilibrium or a separating
-       trajectory approaching an upright angle asymptotically.
-\end{itemize}
-For oscillations, substitute the turning-point energy:
-\[
- \tfrac12m\ell^2\dot\theta^2
- =mg\ell(\cos\theta-\cos\theta_0).
-\]
-On the increasing quarter-cycle,
-\[
- dt=\sqrt{\frac{\ell}{g}}\,
-       \frac{d\theta}{\sqrt{2(\cos\theta-\cos\theta_0)}}.
-\]
-By symmetry, the period is four times the time from $0$ to $\theta_0$:
-\[
-  T=4\sqrt{\frac\ell g}\int_0^{\theta_0}
-                     \frac{d\theta}{\sqrt{2(\cos\theta-\cos\theta_0)}}.
-\]
-For the small-angle limit, expand before taking the square root:
-\[
- 2(\cos\theta-\cos\theta_0)
-   =2\int_\theta^{\theta_0}\sin u\,du
-   =(\theta_0^2-\theta^2)\bigl(1+O(\theta_0^2)\bigr).
-\]
-The error is uniform for $0\le\theta<\theta_0$ because
-$\sin u/u=1+O(\theta_0^2)$ on this whole interval. In particular,
-the approximation remains relative even near the turning point.
-The leading integral is
-\[
- \int_0^{\theta_0}\frac{d\theta}{\sqrt{\theta_0^2-\theta^2}}
-   =\left[\arcsin\frac{\theta}{\theta_0}\right]_0^{\theta_0}
-   =\frac{\pi}{2}.
-\]
-Hence $T\sim2\pi\sqrt{\ell/g}$ as $\theta_0\to0$.
-
-\subsection{Potentials and work in three dimensions}
-
-For a particle of constant mass set
-$T=\tfrac12m\dot{\mathbf x}\cdot\dot{\mathbf x}$ and $E=T+V(\mathbf x)$.
-The chain rule gives
-\[
- \dot E=\dot{\mathbf x}\cdot(m\ddot{\mathbf x}+\nabla V)
-       =\dot{\mathbf x}\cdot(\mathbf F+\nabla V),
-\]
-so $E$ is conserved if $\mathbf F=-\nabla V$.
-
-For a trajectory $C$ from $t_1$ to $t_2$, Newton's law gives
-\[
- W=\int_C\mathbf F\cdot d\mathbf x
-   =\int_{t_1}^{t_2}m\ddot{\mathbf x}\cdot\dot{\mathbf x}\,dt
-   =T(t_2)-T(t_1).
-\]
-When $E$ is conserved this is $V(\mathbf x(t_1))-V(\mathbf x(t_2))$.
-Conversely, if a position-dependent force conserves $T+V$ for
-every solution, the formula for $\dot E$ must hold with $\dot E=0$
-for all initial velocities at each point. Thus
-$\mathbf F=-\nabla V$.
-
-Such a force is called \emph{conservative}. Its line integral
-depends only on the endpoints, or equivalently its circulation
-vanishes on every closed path. A $C^1$ conservative force has zero
-curl; the converse holds on a simply connected open domain, but
-not on arbitrary domains.
+Dividing by \(h\) and taking the limit gives
+\(\partial_i V=-F_i\), by continuity.
+\end{proof}
+A \(C^1\) conservative force is curl-free since
+\(\nabla\times\nabla V=\mathbf0\). The converse holds on
+simply connected open domains (see Vector Calculus), but not
+on arbitrary domains. Zero curl alone is a local condition.
 
 \subsubsection{Central forces and angular momentum}
 
-Let $r=|\mathbf x|$ and $\widehat{\mathbf r}=\mathbf x/r$ away from
-the origin. For $V=V(r)$ the chain rule gives
-$\mathbf F=-V'(r)\widehat{\mathbf r}$, directed radially.
-More generally, with a fixed centre $\mathbf x_0$, put
-$\mathbf r=\mathbf x-\mathbf x_0$ and $r=|\mathbf r|$.
-In Cartesian components, $\partial_i(r^2)=\partial_i(r_jr_j)=2r_i$
-(with repeated $j$ summed), hence $2r\,\partial_i r=2r_i$ and
-$\nabla r=\widehat{\mathbf r}$ for $r>0$.
-With angular momentum about the chosen origin
-$\mathbf L=m\mathbf x\times\dot{\mathbf x}$, differentiation gives
+\begin{prop}
+For \(r=|\mathbf x|>0\), a spherically symmetric potential
+\(V=V(r)\) produces the central force
 \[
-  \dot{\mathbf L}=m\mathbf x\times\ddot{\mathbf x}
-     =\mathbf x\times\mathbf F=\boldsymbol{\tau},
+ \boxed{\mathbf F=-V'(r)\widehat{\mathbf r},\qquad
+        \widehat{\mathbf r}=\mathbf x/r.}
 \]
-since $\dot{\mathbf x}\times\dot{\mathbf x}=\mathbf0$. The torque
-$\boldsymbol{\tau}$ vanishes for a central force, so $\mathbf L$
-is constant.
+\end{prop}
+\begin{proof}
+Since \(r^2=x_jx_j\), differentiation gives
+\(2r\partial_i r=2x_i\), hence \(\nabla r=\mathbf x/r\).
+The chain rule then gives \(\nabla V=V'(r)\nabla r\).
+\end{proof}
+For a centre at \(\mathbf x_0\), use \(\mathbf r=\mathbf x-\mathbf x_0\)
+in place of \(\mathbf x\).
+
+\begin{defi}
+Angular momentum and torque about the origin are respectively
+\[
+ \boxed{\mathbf L=m\mathbf x\times\dot{\mathbf x},\qquad
+        \boldsymbol\tau=\mathbf x\times\mathbf F.}
+\]
+\end{defi}
+Both depend on the choice of origin.
+
+\begin{prop}[Angular momentum balance]
+For a particle of constant mass,
+\[
+ \boxed{\dot{\mathbf L}=\boldsymbol\tau.}
+\]
+In particular, angular momentum about the centre of a central
+force is conserved.
+\end{prop}
+\begin{proof}
+By the vector product rule,
+\[
+ \dot{\mathbf L}
+ =m\underbrace{\dot{\mathbf x}\times\dot{\mathbf x}}_{\mathbf0}
+   +m\mathbf x\times\ddot{\mathbf x}
+ =\mathbf x\times\mathbf F.
+\]
+For a central force \(\mathbf F\) is parallel to \(\mathbf x\),
+so this vanishes.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=1,font=\small,>=stealth]
+ \coordinate (O) at (0,0);
+ \coordinate (P) at (2.45,1.15);
+ \draw[->,thick] (O)--(P) node[midway,below right] {\(\mathbf x\)};
+ \draw[->,thick] (P)--(1.30,.61) node[above left] {\(\mathbf F\)};
+ \draw[->,thick] (P)--++(.65,1.10) node[above] {\(\dot{\mathbf x}\)};
+ \draw[black!55] (.6,1.7) .. controls (1.3,.25) and (2.09,.54) .. (P)
+        .. controls (2.8,1.74) and (3.03,2.05) .. (3.4,2.22);
+ \fill (O) circle(2pt) node[below left] {\(O\)};
+ \fill (P) circle(2pt);
+\end{tikzpicture}
+\par\smallskip{\small A central force has zero moment about its centre
+even when the velocity is not radial.}
+\end{center}
+This additional conservation law, together with energy, will
+be used to solve central-force problems in Chapter 4.
 
 \subsection{Gravity}
 
-A fixed point mass $M$ at the origin gives
+\subsubsection{Newton's gravitational law}
+
+A fixed point mass \(M\) at the origin gives a particle of mass \(m\)
+potential energy
 \[
- V(r)=-\frac{GMm}{r},\quad
- \mathbf F=-\frac{GMm}{r^2}\widehat{\mathbf r},\quad
- \phi(r)=\frac{V(r)}m=-\frac{GM}{r}.
+ V(r)=-\frac{GMm}{r},\qquad
+ G\simeq6.67\times10^{-11}\,\mathrm{m^3\,kg^{-1}\,s^{-2}}.
 \]
-Here $G$ is Newton's constant, approximately
-$6.67\times10^{-11}\,\mathrm{m^3\,kg^{-1}\,s^{-2}}$.
-The scalar $\phi$ is the gravitational potential; the gravitational
-field is $-\nabla\phi$. By superposition, fixed masses $M_i$ at
-$\mathbf r_i$ give
-$\phi(\mathbf r)=-G\sum_i M_i/|\mathbf r-\mathbf r_i|$.
-
-Outside a spherical mass distribution the potential is the same as
-for a point mass $M$ at the centre. Indeed, spherical symmetry makes
-the exterior field radial and Gauss's law for gravity gives
-$4\pi r^2(-\phi'(r))=-4\pi GM$ on any enclosing sphere. Integrating
-and using $\phi(\infty)=0$ gives $\phi=-GM/r$.
-
-Near the surface of a spherical planet of radius $R$, with outward
-height $z\ll R$, expansion yields
+By the central-force formula,
 \[
- \begin{aligned}
- V(R+z)&=-\frac{GMm}{R}+\frac{GMm}{R^2}z
-             +O\left(\frac{GMm\,z^2}{R^3}\right)\\
-       &=\text{constant}+mgz+O(z^2),\qquad g=\frac{GM}{R^2}.
- \end{aligned}
+ \boxed{\mathbf F=-\frac{GMm}{r^2}\widehat{\mathbf r}.}
 \]
-For an ordinary vertical drop close to the surface, this
-approximation gives $\ddot z=-g$. Released from rest at height
-$z_0$, the particle satisfies $\dot z=-gt$ and $z=z_0-gt^2/2$
-until impact, neglecting air resistance. The gravitational
-acceleration is downward because the potential increases with $z$.
+The force is attractive and inversely proportional to the
+square of the separation; the potential is normalised to zero
+at infinity.
 
-For radial upward motion from the surface, the limiting escape case
-has zero energy, since the gravitational potential vanishes at
-infinity and the speed tends to zero. Thus
-$\tfrac12mv_{\rm esc}^2=GMm/R$, or $v_{\rm esc}=\sqrt{2GM/R}$.
+\begin{defi}
+The gravitational potential \(\phi\) is potential energy per
+unit test mass; the gravitational field \(\mathbf g\) is force
+per unit test mass:
+\[
+ \boxed{\phi=V/m,\qquad \mathbf g=-\nabla\phi.}
+\]
+\end{defi}
+For one point mass \(\phi(r)=-GM/r\). The potential is a scalar
+and the field a vector, both independent of the test mass.
 
-Inertial mass $m_I$ appears in $\mathbf F=m_I\ddot{\mathbf x}$,
-whereas gravitational mass $m_G$ appears in the force law
-$\mathbf F=-GM_Gm_G\widehat{\mathbf r}/r^2$. They have distinct
-roles. Their equality expresses the universality of free fall
-and is an experimental fact underlying the equivalence principle.
+By superposition, fixed masses \(M_i\) at \(\mathbf r_i\) give
+\[
+ \boxed{\phi(\mathbf r)=-G\sum_i\frac{M_i}{|\mathbf r-\mathbf r_i|},
+ \qquad
+ \mathbf g(\mathbf r)=-G\sum_i M_i
+        \frac{\mathbf r-\mathbf r_i}{|\mathbf r-\mathbf r_i|^3}.}
+\]
+
+\begin{prop}[Spherically symmetric mass]
+Outside a spherical mass distribution of total mass \(M\),
+the gravitational potential is \(-GM/r\), as if all its mass
+were concentrated at the centre.
+\end{prop}
+\begin{proof}
+By spherical symmetry, the field is radial and has constant
+radial component \(g_r(r)\) on every sphere about the centre.
+For an enclosing sphere, Gauss's law for gravitation (Vector
+Calculus) gives
+\[
+ 4\pi r^2g_r(r)=\int_{S_r}\mathbf g\cdot d\mathbf S=-4\pi GM.
+\]
+Thus \(g_r=-GM/r^2\). Integrating \(\phi'(r)=GM/r^2\)
+with \(\phi(\infty)=0\) gives \(\phi=-GM/r\).
+\end{proof}
+The field inside generally depends on the mass enclosed by
+the sphere of radius \(r\).
+
+\subsubsection{Near-surface approximation}
+
+For a spherical planet of mass \(M\) and radius \(R\), let \(z\)
+be the outward height above the surface. For \(0\le z\ll R\),
+\begin{align*}
+ V(R+z)&=-\frac{GMm}{R}\left(1+\frac zR\right)^{-1}\\
+ &=-\frac{GMm}{R}+\frac{GMm}{R^2}z+
+       O\left(\frac{GMm z^2}{R^3}\right).
+\end{align*}
+Discarding the additive constant and higher-order terms gives
+\[
+ \boxed{V\simeq mgz,\qquad g=GM/R^2.}
+\]
+This is the origin of the constant-gravity potential used in
+elementary mechanics. The force is approximately \(-mg\).
+
+\begin{eg}[Vertical fall]
+For a particle released from rest at height \(z_0\ll R\),
+neglecting air resistance, the constant-field approximation gives
+\[
+ \ddot z=-g,\qquad \dot z=-gt,\qquad z=z_0-\tfrac12gt^2
+\]
+until impact.
+\end{eg}
+
+\subsubsection{Escape velocity}
+
+\begin{eg}
+A particle is projected radially outwards from a planet of
+radius \(R\) with initial speed \(u\). Its energy is
+\[
+ E=\tfrac12mu^2-\frac{GMm}{R}.
+\]
+At radius \(r\ge R\),
+\[
+ \tfrac12m\dot r^2=E+\frac{GMm}{r}.
+\]
+If \(E<0\), the kinetic energy vanishes at finite radius
+\(r=-GMm/E\); the particle turns back. If \(E\ge0\), there
+is no finite turning point, and the particle escapes to
+arbitrarily large radius. The limiting case \(E=0\) gives
+\[
+ \boxed{u_{\rm esc}=\sqrt{2GM/R}=\sqrt{2gR}.}
+\]
+At this speed the particle approaches zero speed at infinity.
+\end{eg}
+
+\begin{center}
+\begin{tikzpicture}[x=1.18cm,y=1.15cm,font=\small,>=stealth]
+ \draw[->] (.55,0)--(5.1,0) node[right] {\(r/R\)};
+ \draw[->] (.55,-1.23)--(.55,.76) node[above] {\(V/(GMm/R)\)};
+ \draw[thick,domain=1:4.9,samples=70] plot(\x,{-1/\x});
+ \draw[dotted] (1,-1)--(1,0);
+ \draw[dashed] (1,-.4)--(4.85,-.4) node[right] {\(E<0\)};
+ \draw[dashed] (1,.48)--(4.85,.48) node[right] {\(E>0\)};
+ \fill (2.5,-.4) circle(1.6pt) node[below left] {\(r_{\rm max}\)};
+ \node[above] at (1,0) {\(1\)};
+ \node at (4.1,.13) {\(E=0\)};
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Inertial and gravitational mass}
+
+The two occurrences of mass arise from distinct physical laws:
+\[
+ \mathbf F=m_I\ddot{\mathbf x},\qquad
+ \mathbf F=-\frac{GM_Gm_G}{r^2}\widehat{\mathbf r}.
+\]
+Here \(m_I\) measures resistance to acceleration whereas
+\(m_G\) measures coupling to the gravitational field.
+Combining,
+\[
+ \ddot{\mathbf x}=-\frac{GM_G}{r^2}\frac{m_G}{m_I}
+                         \widehat{\mathbf r}.
+\]
+Experimentally the ratio \(m_G/m_I\) is universal; with an
+appropriate normalisation \(m_G=m_I\). Hence all test particles
+in the same gravitational field have the same acceleration,
+independent of their mass. This universality of free fall
+underlies the equivalence principle.
 
 \subsection{Electromagnetism}
 
-For a particle of charge $q$, the Lorentz force is
-$\mathbf F=q(\mathbf E+\dot{\mathbf x}\times\mathbf B)$.
-An electron has charge approximately
-$-1.6\times10^{-19}\,\mathrm C$. In the time-independent setting
-considered here, suppose $\mathbf E=-\nabla\phi$. Then
-\[
-  \frac{d}{dt}(T+q\phi)
-     =q\,\dot{\mathbf x}\cdot(\dot{\mathbf x}\times\mathbf B)=0.
-\]
-The magnetic part does no work because it is perpendicular to velocity.
+\subsubsection{The Lorentz force}
 
-A fixed point charge $Q$ produces
-$\phi=Q/(4\pi\varepsilon_0r)$ and
-$\mathbf E=Q\widehat{\mathbf r}/(4\pi\varepsilon_0r^2)$.
-The Coulomb force $q\mathbf E$ is repulsive for $qQ>0$ and
-attractive for $qQ<0$. The free-space permittivity is approximately
-$\varepsilon_0=8.85\times10^{-12}\,\mathrm{C^2\,s^2\,kg^{-1}\,m^{-3}}$.
+For a particle of charge \(q\) moving in electric and magnetic
+fields \(\mathbf E,\mathbf B\), the Lorentz force is
+\[
+ \boxed{\mathbf F=q(\mathbf E+\dot{\mathbf x}\times\mathbf B).}
+\]
+For example, an electron has charge approximately
+\(-1.6\times10^{-19}\,\mathrm C\).
+We consider static fields, and suppose that
+\(\mathbf E=-\nabla\phi\), where \(\phi\) is the electric potential.
 
-\begin{eg}[Motion in a uniform magnetic field]
-Set $\mathbf E=\mathbf0$ and $\mathbf B=B\widehat{\mathbf z}$.
-Then $m\ddot x=qB\dot y$, $m\ddot y=-qB\dot x$ and $\ddot z=0$.
-For $\xi=x+iy$ and signed $\omega=qB/m\ne0$, these give
-$\ddot\xi=-i\omega\dot\xi$. With $\mathbf x(0)=\mathbf0$ and
-$\dot{\mathbf x}(0)=(0,-v,0)$,
+\begin{prop}
+The energy
 \[
-  \xi(t)=\frac v\omega(e^{-i\omega t}-1),
-  \qquad
-  (x+v/\omega)^2+y^2=(v/\omega)^2 .
+ \boxed{E=\tfrac12m|\dot{\mathbf x}|^2+q\phi(\mathbf x)}
 \]
-Thus the radius is $v/|\omega|$ and the period $2\pi/|\omega|$,
-independent of $v$. Alternatively, eliminate $y$ from the component equations:
+is conserved under the above assumptions.
+\end{prop}
+\begin{proof}
+By the chain rule and Newton's equation,
+\begin{align*}
+ \dot E
+ &=\dot{\mathbf x}\cdot(m\ddot{\mathbf x}+q\nabla\phi)\\
+ &=q\dot{\mathbf x}\cdot
+       (\mathbf E+\dot{\mathbf x}\times\mathbf B+\nabla\phi)\\
+ &=q\dot{\mathbf x}\cdot(\dot{\mathbf x}\times\mathbf B)=0.
+\end{align*}
+\end{proof}
+The electric force is conservative, while the magnetic force
+is perpendicular to velocity and does no work. A velocity-dependent
+force can therefore conserve mechanical energy without being
+the gradient of a potential.
+
+\subsubsection{Point charges}
+
+A fixed charge \(Q\) at the origin produces electric potential
+and electric field
 \[
- \dddot x=\omega\ddot y=-\omega^2\dot x.
+ \phi(r)=\frac{Q}{4\pi\varepsilon_0r},\qquad
+ \mathbf E=-\nabla\phi=\frac{Q}{4\pi\varepsilon_0r^2}
+                         \widehat{\mathbf r},
 \]
-Integrating and substituting back into $\dot y=\ddot x/\omega$
-gives the general planar solution
+where the permittivity of free space is
+\(\varepsilon_0\simeq8.85\times10^{-12}\,
+ \mathrm{C^2\,s^2\,kg^{-1}\,m^{-3}}\).
+The resulting Coulomb force on a charge \(q\) is
+\[
+ \boxed{\mathbf F=\frac{qQ}{4\pi\varepsilon_0r^2}
+                  \widehat{\mathbf r}.}
+\]
+Like charges repel (\(qQ>0\)); opposite charges attract
+(\(qQ<0\)). In contrast to gravity, the direction depends
+on the signs of the charges.
+
+\subsubsection{Motion in a uniform magnetic field}
+
+Set \(\mathbf E=\mathbf0\), and choose axes so that
+\(\mathbf B=B\widehat{\mathbf z}\) with \(B>0\).
+The force is purely magnetic. In components Newton's equation is
+\[
+ m\begin{pmatrix}\ddot x\\\ddot y\\\ddot z\end{pmatrix}
+ =qB\begin{pmatrix}\dot y\\-\dot x\\0\end{pmatrix}.
+\]
+Define the signed cyclotron frequency \(\omega=qB/m\)
+and assume \(\omega\ne0\). Then
+\[
+ \boxed{\ddot x=\omega\dot y,\quad
+        \ddot y=-\omega\dot x,\quad \ddot z=0.}
+\]
+The component of velocity parallel to the field is constant;
+the two perpendicular components are coupled.
+
+\paragraph{Complex-variable method.}
+Combine the perpendicular equations by putting \(\xi=x+iy\):
+\[
+ \ddot\xi=\omega(\dot y-i\dot x)=-i\omega\dot\xi.
+\]
+Thus \(\dot\xi=Ce^{-i\omega t}\), and
+\(\xi=\alpha e^{-i\omega t}+\beta\) for complex constants
+\(\alpha,\beta\). For the initial data
+\(\mathbf x(0)=\mathbf0,\ \dot{\mathbf x}(0)=(0,-v,0)\),
+where \(v>0\), the conditions \(\xi(0)=0,\ \dot\xi(0)=-iv\)
+give \(\alpha=v/\omega,\ \beta=-v/\omega\). Therefore
+\[
+ \xi=\frac v\omega(e^{-i\omega t}-1),
+ \qquad
+ \begin{cases}
+ x=(v/\omega)(\cos\omega t-1),\\
+ y=-(v/\omega)\sin\omega t.
+ \end{cases}
+\]
+Eliminating \(t\),
+\[
+ \boxed{(x+v/\omega)^2+y^2=(v/\omega)^2.}
+\]
+The trajectory is a circle with centre \((-v/\omega,0)\).
+More generally the radius and period of the perpendicular
+motion are
+\[
+ \boxed{r=\frac{v_\perp}{|\omega|}=\frac{mv_\perp}{|q|B},
+        \qquad T=\frac{2\pi}{|\omega|}=\frac{2\pi m}{|q|B}.}
+\]
+The period does not depend on the speed, but the radius is
+proportional to it. Reversing the sign of the charge reverses
+the sense of rotation.
+% Naylor p.14: the complex exponential is e^{-i omega t}
+% for omega=qB/m, consistent with the component equations.
+
+\begin{center}
+\begin{tikzpicture}[scale=.96,font=\small,>=stealth]
+ \draw[->] (-3.4,0)--(1.15,0) node[right] {\(x\)};
+ \draw[->] (0,-1.8)--(0,1.8) node[above] {\(y\)};
+ \coordinate (C) at (-1.45,0);
+ \coordinate (P) at (0,0);
+ \draw[thick] (C) circle(1.45);
+ \fill (C) circle(1.6pt) node[above left] {\(C\)};
+ \draw[->,thick] (P)--(0,-1.08) node[right] {\(\mathbf v\)};
+ \draw[->,thick] (P)--(-1.02,0) node[above] {\(\mathbf F\)};
+ \fill (P) circle(1.8pt);
+ \draw[->,thick] (-1.45,-1.45) arc[start angle=-90,end angle=-126,radius=1.45];
+ \node at (-2.58,1.54) {\(\odot\,\mathbf B\)};
+\end{tikzpicture}
+\par\smallskip{\small For \(q>0\), the force is directed towards
+the centre and the orbit is clockwise viewed along the negative
+\(z\)-direction.}
+\end{center}
+
+\paragraph{Real-component method.}
+Alternatively, differentiate the first component equation
+and use the second:
+\[
+ \dddot x=\omega\ddot y=-\omega^2\dot x
+ \quad\Longrightarrow\quad \ddot x+\omega^2 x=C_0.
+\]
+This is harmonic motion about \(x_c=C_0/\omega^2\).
+Substituting \(x=x_c+A\cos(\omega t+\varphi)\)
+into \(\dot y=\ddot x/\omega\) and integrating gives
 \[
  x=x_c+A\cos(\omega t+\varphi),\qquad
  y=y_c-A\sin(\omega t+\varphi).
 \]
-A nonzero velocity parallel to the field adds
-uniform motion along the axis, forming a helix if the perpendicular
-speed is nonzero.
+Together with \(z=z_0+v_z t\), these describe a helix when both
+\(v_\perp\) and \(v_z\) are nonzero, a circle when \(v_z=0\),
+and straight-line motion along the field when \(v_\perp=0\).
 
-In vector form, dotting the equation with $\mathbf B$ gives constant
-parallel velocity immediately. Integrating once for constant
-$\mathbf B$, one finds
-$m\dot{\mathbf x}=q\,\mathbf x\times\mathbf B+\mathbf C$.
-Cross this with $\mathbf B$ and substitute into the original equation:
+\paragraph{Vector method.}
+The same structure can be obtained without choosing axes.
+Dotting \(m\ddot{\mathbf x}=q\dot{\mathbf x}\times\mathbf B\)
+with the constant vector \(\mathbf B\) immediately shows
+\(\dot{\mathbf x}\cdot\mathbf B\) is constant.
+To obtain the perpendicular motion, integrate Newton's equation once:
 \[
-  m^2\ddot{\mathbf x}
-    =q^2\{(\mathbf x\cdot\mathbf B)\mathbf B-|\mathbf B|^2\mathbf x\}
-       +q\,\mathbf C\times\mathbf B .
+ m\dot{\mathbf x}=q\mathbf x\times\mathbf B+\mathbf C.
 \]
-The perpendicular equation is therefore a harmonic oscillator
-about a fixed perpendicular centre.
-\end{eg}
+Cross with \(\mathbf B\), substitute back into Newton's law
+and use the vector triple-product identity:
+\begin{align*}
+ m^2\ddot{\mathbf x}
+ &=q^2(\mathbf x\times\mathbf B)\times\mathbf B
+       +q\mathbf C\times\mathbf B\\
+ &=q^2\bigl((\mathbf x\cdot\mathbf B)\mathbf B
+               -|\mathbf B|^2\mathbf x\bigr)
+       +q\mathbf C\times\mathbf B.
+\end{align*}
+Define \(\mathbf x_\perp=\mathbf x-
+(\mathbf x\cdot\widehat{\mathbf B})\widehat{\mathbf B}\);
+then \(\ddot{\mathbf x}\) has no parallel component, and
+\[
+ \boxed{\ddot{\mathbf x}_\perp=-\omega^2(\mathbf x_\perp-
+       \mathbf x_c),\qquad
+ \mathbf x_c=\frac{\mathbf C\times\mathbf B}{q|\mathbf B|^2}.}
+\]
+This is a harmonic equation in the plane perpendicular to
+the field. The original first-order relation between velocity
+and displacement fixes the circular (rather than an arbitrary
+elliptical) motion.
 
 \subsection{Friction and drag}
 
-In the simple sliding-friction model the force has magnitude $\mu R$,
-with $R$ the normal reaction magnitude and $\mu$ a dimensionless,
-empirical coefficient; it opposes relative sliding. For aluminium
-on aluminium a representative value in the notes is about $0.3$,
-not a universal constant. Static friction instead adjusts up to a
-limiting magnitude.
+Mechanical energy may be transferred to internal energy of
+the body or its surroundings. Friction models this transfer
+at the level of the equations of motion; the total energy
+of the full system is not destroyed.
 
-Let $\mathbf v$ be velocity relative to the fluid. At sufficiently
-small Reynolds number the drag is often modeled as
-$\mathbf F=-\gamma\mathbf v$. For a sphere of radius $L$ in
-Stokes flow, $\gamma=6\pi\zeta L$ with dynamic viscosity $\zeta$.
-At higher Reynolds number a common model is
-$\mathbf F=-\gamma_2|\mathbf v|\mathbf v$, with coefficient
-proportional to cross-sectional area when other factors are fixed.
-Their powers in the rest frame of the fluid are
-$-\gamma|\mathbf v|^2$ and $-\gamma_2|\mathbf v|^3$, respectively:
-mechanical energy is dissipated into other forms. This is loss
-from the mechanical subsystem; it does not mean that total energy
-of the body and its environment is destroyed.
+\subsubsection{Dry friction}
 
-For the quadratic law, a momentum-transfer model gives one factor
-of speed from the encounter rate and another from the momentum
-change per encounter. Dimensionally,
-$[\gamma_2]=ML^{-1}=[\rho A]$, where $\rho$ is the fluid density
-and $A$ the cross-sectional area. For a body of size $L$ with
-$A$ of order $L^2$, the ratio of the quadratic to linear drag
-scales as $\rho|\mathbf v| L/\zeta$, the Reynolds number up to
-geometric or convention-dependent factors. This compares the
-regimes; it is not a universal formula for the drag.
-
-\begin{eg}[A ball moving in treacle]
-For a ball in a fluid at rest with constant gravitational acceleration
-$\mathbf g$, take linear drag, $m\dot{\mathbf v}=m\mathbf g-\gamma
-\mathbf v$, $\gamma>0$. Let $\tau=m/\gamma$, $\mathbf v(0)=\mathbf u$
-and $\mathbf x(0)=\mathbf0$. Multiplying by $e^{t/\tau}$ gives
+When two solid surfaces slide relative to one another, a
+simple empirical model gives
 \[
-  \frac{d}{dt}(e^{t/\tau}\mathbf v)=e^{t/\tau}\mathbf g.
+ \boxed{|\mathbf F_{\rm friction}|=\mu R,}
 \]
-Integrate first for velocity and then for position:
-\[
-  \mathbf v=\tau\mathbf g+(\mathbf u-\tau\mathbf g)e^{-t/\tau},
-  \qquad
-  \mathbf x=\tau\mathbf g\,t
-             +\tau(\mathbf u-\tau\mathbf g)(1-e^{-t/\tau}).
-\]
-The terminal velocity is $\tau\mathbf g$. With $z$ vertically
-upwards and $\mathbf u=(u\cos\theta,0,u\sin\theta)$,
-\[
- x=\tau u\cos\theta(1-e^{-t/\tau}),\quad y=0,\quad
- z=-\tau gt+\tau(u\sin\theta+\tau g)(1-e^{-t/\tau}).
-\]
-The horizontal displacement approaches $\tau u\cos\theta$ as
-$t\to\infty$ in the idealized unbounded fluid. The drag coefficient
-has units of mass per time.
-\end{eg}
-
-\begin{eg}[Terminal speed with quadratic drag]
-Take an ordinary vertical fall from rest, with the downward
-speed $u\ge0$ and the quadratic coefficient $k>0$. Then
-$m\dot u=mg-ku^2$. The equilibrium speed is
-\[
- u_\infty=\sqrt{\frac{mg}{k}},\qquad
- t_*=\frac{u_\infty}{g}=\sqrt{\frac{m}{kg}}.
-\]
-The speed increases below $u_\infty$: the sign of $\dot u$
-and uniqueness prevent crossing the equilibrium in finite time,
-and a smaller limiting speed would keep $\dot u$ bounded away
-from zero. Rescale by $u=u_\infty U$ and $t=t_*\tau$; then
-$U'=1-U^2$. With $U(0)=0$, separation gives
-$\operatorname{artanh}U=\tau$, or $u(t)=u_\infty\tanh(t/t_*)$.
-Thus $t_*$ measures approach, not the time of attaining
-terminal speed. Dimensional analysis independently singles out
-$t_*\propto m^{1/2}k^{-1/2}g^{-1/2}$ because $[k]=ML^{-1}$.
+where \(R\) is the magnitude of the normal reaction and
+\(\mu\) the dimensionless coefficient of sliding friction.
+The force acts tangentially, opposite to the relative sliding.
+The coefficient depends on the materials and surface conditions
+(e.g. about \(0.3\) for the aluminium example in the lecture).
+Static friction instead adjusts to balance the tangential force
+up to a limiting magnitude.
 
 \begin{center}
-\begin{tikzpicture}[x=1.07cm,y=1.65cm]
- \draw[->] (0,0)--(3.54,0) node[right] {$t/t_*$};
- \draw[->] (0,0)--(0,1.30) node[above] {$u/u_\infty$};
- \draw[densely dashed] (0,1)--(3.44,1) node[right] {$1$};
- \draw[thick,domain=0:3.26,samples=60]
-   plot (\x,{(exp(2*\x)-1)/(exp(2*\x)+1)});
- \node[below left] at (0,0) {$0$};
+\begin{tikzpicture}[scale=.95,font=\small,>=stealth]
+ \draw[thick] (-2.25,0)--(2.4,0);
+ \foreach \x in {-2.2,-1.95,...,2.3}
+    \draw (\x,0)--++(-.16,-.16);
+ \draw[thick,fill=black!5] (-.72,0) rectangle (.72,.85);
+ \draw[->,thick] (0,.85)--(0,1.73) node[above] {\(R\)};
+ \draw[->,thick] (0,.42)--(0,-.79) node[below] {\(mg\)};
+ \draw[->,thick] (-.72,.42)--(-2.0,.42) node[left] {\(\mu R\)};
+ \draw[->,thick] (.75,.95)--(1.85,.95) node[right] {\(\mathbf v\)};
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Fluid drag}
+
+Let \(\mathbf v\) be the velocity relative to the fluid.
+Two common idealised laws are
+\[
+ \begin{array}{c|c|p{4.8cm}}
+ &\text{Drag force}&\text{Typical regime}\\ \hline
+ \text{Linear}&-\gamma\mathbf v&
+  Slow motion in a viscous fluid, low Reynolds number.\\
+ \text{Quadratic}&-k|\mathbf v|\mathbf v&
+  Inertial effects important (e.g. common model for motion in air).
+ \end{array}
+\]
+For a sphere of radius \(L\) in Stokes flow,
+\(\gamma=6\pi\zeta L\), where \(\zeta\) is the dynamic viscosity.
+For quadratic drag, a momentum-transfer model explains the
+two factors of speed:
+\begin{itemize}
+ \item the mass of fluid encountered per unit time scales as
+ \(\rho A|\mathbf v|\), where \(A\) is the cross-sectional area;
+ \item the momentum transferred per unit mass scales as
+ \(|\mathbf v|\).
+\end{itemize}
+Thus \(k\) scales as \(\rho A\) if other dimensionless parameters
+are held fixed. The dimensions are
+\[
+ [\gamma]=MT^{-1},\qquad [k]=ML^{-1}.
+\]
+For a geometrically similar body of size \(L\), the ratio
+of the quadratic to linear force scales as
+\(\rho |\mathbf v|L/\zeta\), the Reynolds number (up to factors
+depending on geometry). The two laws are models appropriate
+to different flow regimes, not a universal interpolation formula.
+
+In the rest frame of the fluid, the instantaneous power of
+each drag law is nonpositive:
+\[
+ \mathbf F\cdot\mathbf v=
+ \begin{cases}
+ -\gamma|\mathbf v|^2 & \text{linear},\\
+ -k|\mathbf v|^3 & \text{quadratic}.
+ \end{cases}
+\]
+If the other forces are conservative, the mechanical energy
+of the particle decreases at this rate.
+
+\subsubsection{Projectile under linear drag}
+
+\begin{eg}[Ball moving in treacle]
+A particle of constant mass \(m\) is projected from the
+origin with velocity \(\mathbf u\) into a stationary fluid.
+Take constant gravitational acceleration \(\mathbf g\) and
+linear drag with \(\gamma>0\). Newton's equation is
+\[
+ m\ddot{\mathbf x}=m\mathbf g-\gamma\dot{\mathbf x}.
+\]
+Rather than solve the second-order equation in one step,
+first put \(\mathbf v=\dot{\mathbf x}\) and define
+\(\tau=m/\gamma\). Then
+\[
+ \dot{\mathbf v}+\frac1\tau\mathbf v=\mathbf g.
+\]
+Multiply by the integrating factor \(e^{t/\tau}\):
+\[
+ \frac{d}{dt}(e^{t/\tau}\mathbf v)=e^{t/\tau}\mathbf g.
+\]
+Integrate using \(\mathbf v(0)=\mathbf u\):
+\[
+ e^{t/\tau}\mathbf v-\mathbf u=\tau\mathbf g(e^{t/\tau}-1).
+\]
+Hence
+\[
+ \boxed{\mathbf v(t)=\tau\mathbf g+
+       (\mathbf u-\tau\mathbf g)e^{-t/\tau}.}
+\]
+The first term is the terminal velocity: gravity balances drag.
+The difference from terminal velocity decays exponentially
+on the time scale \(\tau\).
+
+Integrate again with \(\mathbf x(0)=\mathbf0\):
+\[
+ \boxed{\mathbf x(t)=\tau\mathbf g\,t+
+       \tau(\mathbf u-\tau\mathbf g)(1-e^{-t/\tau}).}
+\]
+With \(z\) vertically upwards and
+\(\mathbf u=(u\cos\theta,0,u\sin\theta)\),
+\(\mathbf g=(0,0,-g)\), so
+\[
+ \begin{aligned}
+ x(t)&=\tau u\cos\theta(1-e^{-t/\tau}),\\
+ y(t)&=0,\\
+ z(t)&=-\tau gt+\tau(u\sin\theta+\tau g)(1-e^{-t/\tau}).
+ \end{aligned}
+\]
+In an unbounded fluid, the horizontal displacement approaches
+\(\tau u\cos\theta\) while the vertical velocity approaches
+\(-\tau g\). If \(u\cos\theta>0\), the particle remains to
+the left of this limiting vertical line.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.9cm,font=\small,>=stealth]
+ \draw[->] (-.12,0)--(3.18,0) node[right] {\(x\)};
+ \draw[->] (0,-2.85)--(0,1.6) node[above] {\(z\)};
+ \draw[dashed] (2.5,-2.8)--(2.5,1.15)
+     node[above] {\(\tau u\cos\theta\)};
+ \draw[thick,domain=0:4.7,samples=100]
+     plot({2.5*(1-exp(-\x))},{2.5*(1-exp(-\x))-.98*\x});
+ \draw[->,thick] (0,0)--(.87,.53) node[above left] {\(\mathbf u\)};
+ \fill (0,0) circle(1.6pt);
+ \node at (1.52,-2.0) {\scriptsize with drag};
+\end{tikzpicture}
+\par\smallskip{\small Horizontal motion slows exponentially;
+vertical falling motion approaches uniform descent.}
+\end{center}
+\end{eg}
+
+\subsubsection{Terminal speed under quadratic drag}
+
+\begin{eg}
+For vertical fall from rest, use downward speed \(u\ge0\).
+Newton's equation under quadratic drag reads
+\[
+ m\dot u=mg-ku^2,\qquad u(0)=0.
+\]
+The speed at which the net force is zero is
+\[
+ \boxed{u_\infty=\sqrt{mg/k}.}
+\]
+For \(0\le u<u_\infty\), \(\dot u>0\), and uniqueness
+prevents the solution from crossing the equilibrium.
+To obtain the exact approach, define
+\[
+ u=u_\infty U,\qquad t=t_*\sigma,\qquad
+ t_*=\frac{u_\infty}{g}=\sqrt{\frac m{kg}}.
+\]
+Then
+\[
+ \frac{dU}{d\sigma}=1-U^2,\qquad U(0)=0.
+\]
+Separating variables gives
+\[
+ \int_0^U\frac{dw}{1-w^2}
+ =\frac12\log\frac{1+U}{1-U}=\sigma,
+ \qquad
+ \boxed{u(t)=u_\infty\tanh(t/t_*).}
+\]
+The terminal speed is approached only as \(t\to\infty\).
+The time \(t_*\) is a characteristic approach time, not an
+arrival time. Its dependence on \(m,k,g\) can also be
+found by dimensional analysis (Chapter 3).
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=1.8cm,font=\small,>=stealth]
+ \draw[->] (0,0)--(3.94,0) node[right] {\(t/t_*\)};
+ \draw[->] (0,0)--(0,1.25) node[above] {\(u/u_\infty\)};
+ \draw[dashed] (0,1)--(3.85,1) node[right] {\(1\)};
+ \draw[thick,domain=0:3.7,samples=70]
+     plot(\x,{(exp(2*\x)-1)/(exp(2*\x)+1)});
+ \draw[dotted] (1,0)--(1,.76159);
+ \node[below] at (1,0) {\(1\)};
+ \node[below left] at (0,0) {\(0\)};
 \end{tikzpicture}
 \end{center}
 \end{eg}
 
 \subsubsection{Damped small oscillations}
 
-A displacement $x$ from a stable equilibrium with linearized
-restoring force $-m\omega_0^2x$ and linear drag $-2m\alpha\dot x$
-satisfies $\ddot x+2\alpha\dot x+\omega_0^2x=0$,
-where $\omega_0,\alpha>0$. Its characteristic exponents are
-$-\alpha\pm\sqrt{\alpha^2-\omega_0^2}$.
-\begin{itemize}
-\item If $\alpha<\omega_0$, the motion is underdamped:
-$x=e^{-\alpha t}(A\cos\Omega t+B\sin\Omega t)$,
-where $\Omega=\sqrt{\omega_0^2-\alpha^2}$.
-\item If $\alpha=\omega_0$, the double root gives critical damping:
-$x=(A+Bt)e^{-\alpha t}$.
-\item If $\alpha>\omega_0$, both distinct roots are real and
-negative; the motion is overdamped and is a sum of two decaying
-exponentials.
-\end{itemize}
-The quadratic mechanical energy satisfies
-$\dot E=-2m\alpha\dot x^2\le0$. Reversing $t$ changes the sign of
-$\dot x$ but not that of $\ddot x$ or $x$; the reversed motion
-obeys the equation with negative damping, not the same passive
-drag law.
+Near a stable nondegenerate equilibrium, the restoring force
+is approximately \(-m\omega_0^2 x\), where \(x\) denotes the
+displacement from equilibrium. Add a linear drag force
+\(-2m\alpha\dot x\), with \(\alpha>0\). The linearised motion satisfies
+\[
+ \boxed{\ddot x+2\alpha\dot x+\omega_0^2x=0.}
+\]
+From Differential Equations, the characteristic roots are
+\[
+ \lambda_\pm=-\alpha\pm\sqrt{\alpha^2-\omega_0^2}.
+\]
+The sign of the discriminant gives the three regimes:
+\[
+ \begin{array}{c|c|l}
+ &\text{Condition}&\text{General solution}\\ \hline
+ \text{Underdamped}&\alpha<\omega_0&
+  e^{-\alpha t}(A\cos\Omega t+B\sin\Omega t)\\
+ \text{Critical}&\alpha=\omega_0&(A+Bt)e^{-\alpha t}\\
+ \text{Overdamped}&\alpha>\omega_0&Ae^{\lambda_+t}+Be^{\lambda_-t}
+ \end{array}
+\]
+where \(\Omega=\sqrt{\omega_0^2-\alpha^2}\) in the first case.
+For overdamping, both real roots are negative. In all cases
+the displacement tends to zero.
+
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=1.45cm,font=\small,>=stealth]
+ \draw[->] (0,0)--(6.25,0) node[right] {\(t\)};
+ \draw[->] (0,-.45)--(0,1.25) node[above] {\(x\)};
+ \draw[thick,domain=0:6,samples=90]
+     plot(\x,{exp(-.32*\x)*(cos(deg(.9474*\x))+.33776*sin(deg(.9474*\x)))});
+ \draw[thick,dashed,domain=0:6,samples=70] plot(\x,{(1+\x)*exp(-\x)});
+ \draw[black!55,thick,domain=0:6,samples=70]
+     plot(\x,{1.17082*exp(-.381966*\x)-.17082*exp(-2.618034*\x)});
+ \node[right] at (6,.14) {\scriptsize overdamped};
+ \node[above] at (2.65,.33) {\scriptsize critical};
+ \node[below] at (3.2,-.34) {\scriptsize underdamped};
+\end{tikzpicture}
+\par\smallskip{\small Example solutions with \(\omega_0=1\),
+\(x(0)=1,\dot x(0)=0\), and different damping coefficients.}
+\end{center}
+
+The energy of the linear oscillator satisfies
+\[
+ E=\tfrac12m\dot x^2+\tfrac12m\omega_0^2x^2,\qquad
+ \boxed{\dot E=-2m\alpha\dot x^2\le0.}
+\]
+Unlike a position-dependent conservative force, passive drag
+breaks time-reversal invariance: for \(y(t)=x(-t)\), the equation
+becomes \(\ddot y-2\alpha\dot y+\omega_0^2y=0\), with negative
+damping. The time reverse is not a solution of the same
+passively damped equation in general.
