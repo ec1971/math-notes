@@ -8,129 +8,274 @@ Let $f:E\to\mathbb C$ with $E\subseteq\mathbb C$ and $a\in E$.
 The real case is included by taking $E\subseteq\mathbb R$ and real
 values. In each definition, points approaching $a$ are taken in $E$.
 
-\begin{defi}
-The function $f$ is \emph{continuous at $a$} if for every sequence
-$z_n\in E$ with $z_n\to a$ one has $f(z_n)\to f(a)$. Equivalently,
-for every $\varepsilon>0$ there is $\delta>0$ such that
+\begin{defi}[Continuity at a point]
+The function $f$ is continuous at $a$ if every sequence
+$(z_n)$ in $E$ satisfies
 \[
-  z\in E,\quad |z-a|<\delta
-    \quad\Longrightarrow\quad |f(z)-f(a)|<\varepsilon.
+ z_n\to a\quad\Longrightarrow\quad f(z_n)\to f(a).
 \]
-It is continuous on $E$ if it is continuous at every point of $E$.
+It is continuous on $E$ if it is continuous at every $a\in E$.
 \end{defi}
-\begin{proof}[Equivalence of the definitions]
-Given the $\varepsilon$--$\delta$ condition, choose $\delta$ for
-a prescribed tolerance $\varepsilon$. A sequence converging to $a$
-eventually lies within $\delta$, so its images eventually lie
-within $\varepsilon$ of $f(a)$.
 
-Conversely, failure of the $\varepsilon$--$\delta$ condition
-means that some $\varepsilon_0>0$ defeats every $\delta>0$.
-For $\delta=1/n$ choose $z_n\in E$ with $|z_n-a|<1/n$ and
-$|f(z_n)-f(a)|\ge\varepsilon_0$. Then $z_n\to a$ but
-$f(z_n)\not\to f(a)$, contradicting sequential continuity.
-\end{proof}
-
-\begin{prop}[Arithmetic and composition]
-If $f,g:E\to\mathbb C$ are continuous at $a$, so are $f+g$,
-$fg$ and $\lambda f$ for every constant $\lambda$. If $f(a)\ne0$,
-then $1/f$ is continuous at $a$ on its domain; in particular it is
-defined on all of $E$ if $f$ has no zero there. If
-$f:A\to\mathbb C$ and $g:B\to\mathbb C$ with $f(A)\subseteq B$,
-and $f$ is continuous at $a$ and $g$ at $f(a)$, then $g\circ f$ is
-continuous at $a$.
+\begin{prop}[$\varepsilon$--$\delta$ criterion]
+The function $f:E\to\mathbb C$ is continuous at $a\in E$ if and only if
+\[
+ \forall\varepsilon>0\ \exists\delta>0:\quad
+ z\in E,\ |z-a|<\delta\implies |f(z)-f(a)|<\varepsilon.
+\]
 \end{prop}
 \begin{proof}
-For $z_n\to a$, apply the corresponding sequence limit laws to
-$f(z_n)\to f(a)$ and $g(z_n)\to g(a)$. For composition, set
-$w_n=f(z_n)\in B$. Since $w_n\to f(a)$, continuity of $g$
-gives $g(w_n)\to g(f(a))$.
-\end{proof}
-The identity function and constants are continuous, so repeated
-use of the arithmetic laws proves that every polynomial is continuous.
+(i) Suppose the $\varepsilon$--$\delta$ criterion holds and
+$z_n\to a$ with $z_n\in E$. Given $\varepsilon>0$, choose
+the corresponding $\delta>0$. Convergence of $(z_n)$ supplies
+an $N$ such that
+\[
+ n\ge N\implies |z_n-a|<\delta
+ \implies |f(z_n)-f(a)|<\varepsilon.
+\]
+Hence $f(z_n)\to f(a)$.
 
-For an \(\varepsilon\)--\(\delta\) proof of the product rule,
-first use continuity to bound \(|g(z)|\le |g(a)|+1\) near \(a\).
-Then
+(ii) Conversely, suppose $f$ is sequentially continuous at $a$
+but the $\varepsilon$--$\delta$ criterion fails. The negation is
+\[
+ \exists\varepsilon_0>0\ \forall\delta>0\ \exists z\in E:
+ \quad |z-a|<\delta,\quad |f(z)-f(a)|\ge\varepsilon_0.
+\]
+Taking $\delta=1/n$, choose $z_n\in E$ with
+\[
+ |z_n-a|<\frac1n,\qquad
+ |f(z_n)-f(a)|\ge\varepsilon_0.
+\]
+Thus $z_n\to a$ but $f(z_n)\not\to f(a)$, contradicting
+sequential continuity.
+\end{proof}
+
+\begin{prop}[Arithmetic of continuous functions]
+If $f,g:E\to\mathbb C$ are continuous at $a$, so are
+$f+g$, $fg$ and $\lambda f$ for every constant $\lambda$.
+If $f$ is nowhere zero on $E$, then $1/f$ is also continuous
+at $a$.
+\end{prop}
+\begin{proof}
+If $z_n\to a$ in $E$, then $f(z_n)\to f(a)$ and $g(z_n)\to g(a)$.
+The sequence limit laws give
+\[
+\begin{aligned}
+ f(z_n)+g(z_n)&\to f(a)+g(a),\\
+ f(z_n)g(z_n)&\to f(a)g(a),\\
+ \lambda f(z_n)&\to\lambda f(a),\\
+ 1/f(z_n)&\to1/f(a)\qquad(f(a)\ne0).
+\end{aligned}
+\]
+\end{proof}
+It suffices for the reciprocal that $f(a)\ne0$:
+by continuity $|f(z)|>|f(a)|/2$ in a sufficiently small
+neighbourhood of $a$ in $E$, so the reciprocal is defined locally.
+The identity and constant functions are continuous; it follows
+by arithmetic that every polynomial is continuous on $\mathbb C$.
+
+\begin{proof}[Direct $\varepsilon$--$\delta$ proof of the product law]
+The identity
+\[
+ f(z)g(z)-f(a)g(a)
+ =(f(z)-f(a))g(z)+f(a)(g(z)-g(a))
+\]
+reduces the product to two differences. First choose $\delta_0>0$
+such that $|g(z)-g(a)|<1$ when $|z-a|<\delta_0$, so
+$|g(z)|\le|g(a)|+1$ there. Given $\varepsilon>0$, choose
+$\delta_1,\delta_2>0$ such that
+\[
+\begin{aligned}
+ |z-a|<\delta_1&\implies |f(z)-f(a)|<
+                     \frac{\varepsilon}{2(|g(a)|+1)},\\
+ |z-a|<\delta_2&\implies |g(z)-g(a)|<
+                     \frac{\varepsilon}{2(|f(a)|+1)}.
+\end{aligned}
+\]
+Then for $z\in E$ with $|z-a|<\min\{\delta_0,\delta_1,\delta_2\}$,
 \[
  |f(z)g(z)-f(a)g(a)|
- \le (|g(a)|+1)|f(z)-f(a)|+|f(a)|\,|g(z)-g(a)|.
+ \le (|g(a)|+1)|f(z)-f(a)|+|f(a)|\,|g(z)-g(a)|
+ <\varepsilon.
 \]
-Choose the first difference smaller than
-\(\varepsilon/[2(|g(a)|+1)]\) and the second smaller than
-\(\varepsilon/[2(|f(a)|+1)]\), taking the minimum of the
-three radii. The local bound is what lets the two errors be
-controlled independently.
+\end{proof}
+
+\begin{thm}[Composition]
+Let $f:A\to\mathbb C$ and $g:B\to\mathbb C$ satisfy $f(A)\subseteq B$.
+If $f$ is continuous at $a\in A$ and $g$ is continuous at $f(a)$,
+then $g\circ f$ is continuous at $a$.
+\end{thm}
+\begin{proof}
+For any sequence $z_n\in A$ tending to $a$, set $w_n=f(z_n)\in B$.
+Since $f$ is continuous at $a$, $w_n\to f(a)$. By continuity of $g$,
+\[
+ (g\circ f)(z_n)=g(w_n)\to g(f(a))=(g\circ f)(a).
+\]
+\end{proof}
 
 \begin{eg}
-Define $f(x)=\sin(1/x)$ for $x\ne0$ and $f(0)=0$. It is continuous
-away from zero by composition, using continuity of sine. At zero,
-$x_n=(2\pi n+\pi/2)^{-1}\to0$ but $f(x_n)=1$, disproving continuity.
-In contrast, the function $g(x)=x\sin(1/x)$ for $x\ne0$, $g(0)=0$,
-is continuous even at zero because $|g(x)|\le|x|$.
+(i) Put
+\[
+ f(x)=\begin{cases}
+ \sin(1/x),&x\ne0,\\
+ 0,&x=0.
+ \end{cases}
+\]
+It is continuous away from zero by composition, assuming continuity
+of sine (established later). But for $x_n=1/(2\pi n+\pi/2)$,
+\[
+ x_n\to0,\qquad f(x_n)=1\not\to f(0)=0.
+\]
+Thus $f$ is discontinuous at $0$.
 
-The indicator of $\mathbb Q$ on $\mathbb R$ is discontinuous
-everywhere. At a rational point approach along irrationals, and
-at an irrational point approach along rationals; both sets are dense,
-and in each case the constant sequence of function values disagrees
-with the value at the point.
+(ii) Put
+\[
+ g(x)=\begin{cases}
+ x\sin(1/x),&x\ne0,\\
+ 0,&x=0.
+ \end{cases}
+\]
+Since $|g(x)|\le |x|$, the squeeze theorem gives $g(x_n)\to0$
+for every sequence $x_n\to0$. Hence $g$ is continuous also at $0$.
+
+\begin{center}
+\begin{tikzpicture}[x=3.4cm,y=.8cm,>=stealth]
+ \draw[->] (-1.05,0)--(1.08,0) node[right] {$x$};
+ \draw[->] (0,-1.15)--(0,1.24);
+ \draw[thick,domain=-1:-.035,samples=160] plot (\x,{sin(deg(1/\x))});
+ \draw[thick,domain=.035:1,samples=160] plot (\x,{sin(deg(1/\x))});
+ \fill (0,0) circle[radius=1pt];
+ \node[above] at (.54,1.28) {$f(x)$};
+\end{tikzpicture}
+
+\begin{tikzpicture}[x=3.4cm,y=1.1cm,>=stealth]
+ \draw[->] (-1.05,0)--(1.08,0) node[right] {$x$};
+ \draw[->] (0,-1.15)--(0,1.24);
+ \draw[densely dashed] (-1,1)--(0,0)--(1,1)
+                      (-1,-1)--(0,0)--(1,-1);
+ \draw[thick,domain=-1:-.025,samples=160] plot (\x,{\x*sin(deg(1/\x))});
+ \draw[thick,domain=.025:1,samples=160] plot (\x,{\x*sin(deg(1/\x))});
+ \fill (0,0) circle[radius=1pt];
+ \node[above] at (.54,1.15) {$g(x)$};
+ \node[right] at (1,1) {$|x|$};
+ \node[right] at (1,-1) {$-|x|$};
+\end{tikzpicture}
+\end{center}
+
+(iii) The indicator of $\mathbb Q$ on $\mathbb R$,
+\[
+ h(x)=\begin{cases}1,&x\in\mathbb Q,\\0,&x\notin\mathbb Q,\end{cases}
+\]
+is discontinuous at every point. If $x$ is rational, choose
+irrationals $x_n\to x$; then $h(x_n)=0\not\to h(x)=1$.
+If $x$ is irrational, choose rationals $x_n\to x$ and reverse
+the roles of $0$ and $1$. Both choices are possible by density.
 \end{eg}
 
 \subsection{Limits of functions}
 
-A point $a\in\mathbb C$ is a \emph{limit point} of $E$ if every
-$\delta>0$ admits $z\in E$ with $0<|z-a|<\delta$. This is equivalent
-to the existence of a sequence in $E\setminus\{a\}$ tending to $a$:
-take $\delta=1/n$ in one direction and take a sufficiently late
-term in the other. The point $a$ need not itself belong to $E$.
+A function may have a limit at a point outside its domain.
+For example, we wish to discuss $\lim_{z\to0}\sin z/z$ even
+though the function is not defined at $0$.
 
-For example, points on the unit circle are limits of points
-of the open unit disc, by approaching radially from within.
-Every point of the open or closed unit disc is a limit point
-of the corresponding disc.
+\begin{defi}[Limit point]
+A point $a\in\mathbb C$ is a limit point of $E\subseteq\mathbb C$ if
+every $\delta>0$ admits $z\in E$ with $0<|z-a|<\delta$.
+Equivalently, there exists a sequence in $E\setminus\{a\}$
+converging to $a$.
+\end{defi}
+\begin{proof}[Equivalence]
+If $a$ is a limit point, take $\delta=1/n$ to obtain
+$z_n\in E$ with $0<|z_n-a|<1/n$. Then $z_n\to a$ and $z_n\ne a$.
+Conversely, if such a sequence exists, for every $\delta>0$
+some term satisfies $0<|z_n-a|<\delta$.
+\end{proof}
 
-\begin{defi}
-If $a$ is a limit point of $E$, then $\lim_{z\to a}f(z)=L$
-means that for every $\varepsilon>0$ some $\delta>0$ satisfies
+\begin{eg}
+Every point of the closed unit disc is a limit point of the open
+unit disc. In particular, if $|a|=1$, the sequence
+$(1-1/n)a$ approaches $a$ from inside the disc.
+
+For $E=\{0\}\cup[1,2]$, the point $0$ is not a limit point:
+there are no domain points satisfying $0<|z|<1$.
+\end{eg}
+
+\begin{defi}[Limit of a function]
+Let $f:E\to\mathbb C$ and let $a$ be a limit point of $E$.
+We say $\lim_{z\to a} f(z)=L$ if
 \[
-  z\in E,\quad 0<|z-a|<\delta
-    \quad\Longrightarrow\quad |f(z)-L|<\varepsilon.
+ \forall\varepsilon>0\ \exists\delta>0:\quad
+ z\in E,\ 0<|z-a|<\delta\implies |f(z)-L|<\varepsilon.
 \]
 Equivalently, $f(z_n)\to L$ for every sequence
-$z_n\in E\setminus\{a\}$ tending to $a$.
+$z_n\in E\setminus\{a\}$ such that $z_n\to a$.
 \end{defi}
+The proof of equivalence is identical to that for continuity,
+with the extra requirement $z_n\ne a$.
 
-The equivalence follows by the same $\delta=1/n$ argument as for
-continuity, now with $z_n\ne a$. For example, it makes sense to
-ask for $\lim_{z\to0}\sin z/z$ on $\mathbb C\setminus\{0\}$, with
-no value at zero required. If $E=\{0\}\cup[1,2]$, however,
-$0$ is isolated in $E$ and this definition of a punctured limit
-does not apply there. Every function on $E$ is continuous at
-an isolated point: choose $\delta$ so that the only domain point
-within it is $a$ itself. At a limit point in $E$ continuity is
-equivalent to $\lim_{z\to a}f(z)=f(a)$.
+\begin{prop}
+If $a\in E$ is a limit point of $E$, then $f$ is continuous at $a$
+if and only if $\lim_{z\to a}f(z)=f(a)$.
+If $a\in E$ is not a limit point, it is called an isolated point,
+and every function on $E$ is continuous at $a$.
+\end{prop}
+\begin{proof}
+In the first case the $\varepsilon$--$\delta$ conditions for
+continuity and for the limit $f(a)$ differ only by including $z=a$,
+where $|f(z)-f(a)|=0$ automatically.
+In the second case choose $\delta>0$ such that
+$\{z\in E:|z-a|<\delta\}=\{a\}$; the continuity estimate
+then holds for every $\varepsilon>0$.
+\end{proof}
 
-The limit is unique, either by applying sequence uniqueness to
-one sequence approaching the limit point or by bounding
-$|L_1-L_2|\le|L_1-f(z)|+|f(z)-L_2|$ at one sufficiently close
-punctured point. The sum and product limits follow from their
-sequence analogues, as does the quotient law when the limit of the
-denominator is nonzero. In the quotient case the denominator is
-then nonzero throughout a sufficiently small punctured neighbourhood.
+\begin{prop}[Laws of function limits]
+Let $a$ be a limit point of $E$ and suppose $f(z)\to A$ and
+$g(z)\to B$ as $z\to a$ in $E$. Then:
+\begin{enumerate}
+ \item the limits are unique;
+ \item $f(z)+g(z)\to A+B$;
+ \item $f(z)g(z)\to AB$;
+ \item if $B\ne0$, then $f(z)/g(z)\to A/B$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+For uniqueness, if also $f(z)\to A'$, choose a common $\delta$
+for the two limit estimates with tolerance $\varepsilon>0$.
+Since $a$ is a limit point, some $z\in E$ satisfies
+$0<|z-a|<\delta$. Thus
+\[
+ |A-A'|\le|A-f(z)|+|f(z)-A'|<2\varepsilon.
+\]
+Hence $A=A'$. The arithmetic follows by applying the sequence
+limit laws to an arbitrary sequence $z_n\in E\setminus\{a\}$
+tending to $a$; for the quotient, $B\ne0$ ensures $g(z)\ne0$
+throughout a sufficiently small punctured neighbourhood.
+\end{proof}
 
-To disprove a function limit it suffices to give two approaching
-sequences with different limiting function values. It is not
-necessary that the values diverge along every approaching sequence.
-For instance, \(\sin(1/x)\) takes constant values \(1\) on the
-sequence above and \(-1\) on the reciprocals of \(2\pi n+3\pi/2\).
+\begin{eg}
+$\sin(1/x)$ has no limit at $0$: taking
+$x_n=(2\pi n+\pi/2)^{-1}$ and $y_n=(2\pi n+3\pi/2)^{-1}$ gives
+\[
+ x_n,y_n\to0,\qquad
+ \sin(1/x_n)=1,\quad\sin(1/y_n)=-1.
+\]
+Different limits along two approaching sequences suffice to
+disprove the function limit.
+\end{eg}
 
 \begin{eg}[The real sine quotient]
-For \(0<t<\pi/2\), compare the inscribed triangle, the unit
-circle sector, and the triangle formed using the tangent at
-\((1,0)\). Their areas are \(\sin t/2,t/2,\tan t/2\),
-respectively, giving \(\sin t<t<\tan t\). Thus
-\(\cos t<\sin t/t<1\). The quotient is even, so the squeeze
-argument proves \(\lim_{t\to0}\sin t/t=1\).
+For $0<t<\pi/2$, compare the areas of the inscribed triangle,
+unit circle sector and tangent triangle:
+\[
+ \frac12\sin t<\frac12t<\frac12\tan t
+ \quad\Longrightarrow\quad
+ \cos t<\frac{\sin t}{t}<1.
+\]
+As $t\to0^+$ both bounds tend to $1$. Since $\sin t/t$ is even,
+the squeeze theorem gives
+\[
+ \boxed{\lim_{t\to0}\frac{\sin t}{t}=1.}
+\]
 
 % Real sine squeeze: Zhang's area comparison, drawn with three boundaries.
 \begin{center}
@@ -161,143 +306,260 @@ sector \(OAB\), which lies in the tangent triangle \(OAT\).}
 \subsection{Intermediate values and extrema}
 
 \begin{thm}[Intermediate value theorem]
-If $f:[a,b]\to\mathbb R$ is continuous, every value between
-$f(a)$ and $f(b)$ is attained.
+Let $f:[a,b]\to\mathbb R$ be continuous.
+For each $\eta$ between $f(a)$ and $f(b)$, there exists
+$c\in[a,b]$ with $f(c)=\eta$.
 \end{thm}
+
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.85cm,>=stealth]
+ \draw[->] (0,0)--(6.6,0) node[right] {$x$};
+ \draw[->] (0,0)--(0,3.4);
+ \draw[densely dashed] (0,1.6) node[left] {$\eta$}--(6.1,1.6);
+ \draw[thick] plot[smooth] coordinates {(0.8,.65) (1.55,1.84) (2.4,2.2)
+ (3.1,1.28) (3.8,1.15) (4.5,1.6) (5.2,2.3) (6,2.75)};
+ \draw[densely dashed] (.8,0)--(.8,.65) (4.5,0)--(4.5,1.6) (6,0)--(6,2.75);
+ \node[below] at (.8,0) {$a$};
+ \node[below] at (4.5,0) {$c$};
+ \node[below] at (6,0) {$b$};
+ \fill (4.5,1.6) circle[radius=1.1pt];
+ \node[above] at (6,2.75) {$f(b)$};
+ \node[left] at (.8,.65) {$f(a)$};
+\end{tikzpicture}
+\end{center}
+
 \begin{proof}
-Assume $f(a)<\eta<f(b)$, reversing signs if necessary. Put
-$S=\{x\in[a,b]:f(x)<\eta\}$ and $c=\sup S$. The set is nonempty
-since $a\in S$, and bounded above by $b$. Choose $x_n\in S$
-with $c-1/n<x_n\le c$. Then $x_n\to c$ and
-$f(c)=\lim f(x_n)\le\eta$. In particular $c\ne b$. For large
-$n$, $c+1/n\in[a,b]$ lies above $\sup S$, so
-$f(c+1/n)\ge\eta$. Continuity now gives $f(c)\ge\eta$.
-The endpoint values are attained at the endpoints.
+By replacing $f$ with $-f$ if necessary, assume
+$f(a)<\eta<f(b)$ (the endpoint values are immediate).
+Consider the set
+\[
+ S=\{x\in[a,b]:f(x)<\eta\},\qquad c=\sup S.
+\]
+The supremum exists because $a\in S$ and $S$ is bounded above
+by $b$.
+
+(i) Approach $c$ from $S$. By the definition of supremum, for
+each $n$ there is $x_n\in S$ such that
+\[
+ c-\frac1n<x_n\le c,\qquad f(x_n)<\eta.
+\]
+Hence $x_n\to c$, and by continuity and the order law,
+\[
+ f(c)=\lim_{n\to\infty}f(x_n)\le\eta.
+\]
+In particular $c\ne b$, since $f(b)>\eta$.
+
+(ii) Approach $c$ from above. For sufficiently large $n$,
+$c+1/n\in[a,b]$ and $c+1/n>c=\sup S$. Thus
+$c+1/n\notin S$, i.e.
+\[
+ f\left(c+\frac1n\right)\ge\eta.
+\]
+By continuity, $f(c)\ge\eta$. Together with (i), $f(c)=\eta$.
 \end{proof}
 
-Applying the theorem to $f$ gives a zero when endpoint signs
-differ, and applying it to $f(x)-x$ can give a fixed point.
-For a positive real $y$ and integer $n\ge1$, the polynomial $x^n$
-on $[0,1+y]$ takes the endpoint values $0<y<(1+y)^n$. Thus
-there is a positive $n$th root of $y$. It is unique because
-for $0\le u<v$,
-$v^n-u^n=(v-u)(v^{n-1}+v^{n-2}u+\cdots+u^{n-1})>0$.
+\begin{cor}
+If $f:[a,b]\to\mathbb R$ is continuous and $f(a)f(b)<0$,
+then $f(c)=0$ for some $c\in(a,b)$. More generally, every continuous
+map $f:[a,b]\to[a,b]$ has a fixed point.
+\end{cor}
+\begin{proof}
+The first assertion is the intermediate value theorem with $\eta=0$.
+For the second, put $g(x)=f(x)-x$. Then
+\[
+ g(a)=f(a)-a\ge0,\qquad g(b)=f(b)-b\le0.
+\]
+Either endpoint is a zero, or the intermediate value theorem
+gives $g(c)=0$, i.e. $f(c)=c$.
+\end{proof}
+
+\begin{eg}[Existence of positive roots]
+Let $y>0$ and $n\ge1$ be an integer. The function
+$f(x)=x^n$ is continuous on $[0,1+y]$ and
+\[
+ f(0)=0<y<(1+y)^n=f(1+y).
+\]
+By the intermediate value theorem, there exists $c>0$ with
+$c^n=y$. To show uniqueness, note that for $0\le u<v$,
+\[
+ v^n-u^n=(v-u)(v^{n-1}+v^{n-2}u+\cdots+u^{n-1})>0.
+\]
+Thus $f$ is strictly increasing on $[0,\infty)$ and $c$ is unique.
+\end{eg}
 
 \begin{thm}[Boundedness]
-A continuous real function on a closed bounded interval is bounded.
+A continuous real function $f:[a,b]\to\mathbb R$ is bounded.
 \end{thm}
 \begin{proof}
-If $f$ on $[a,b]$ were unbounded, choose $x_n\in[a,b]$ with
-$|f(x_n)|>n$. Bolzano--Weierstrass gives a subsequence
-$x_{n_j}\to x\in[a,b]$; the inequalities $a\le x_{n_j}\le b$
-pass to the limit. Then $f(x_{n_j})\to f(x)$ by continuity,
-contradicting $|f(x_{n_j})|>n_j$.
+Suppose $f$ is unbounded. For each $n\ge1$ choose $x_n\in[a,b]$
+with $|f(x_n)|>n$. By Bolzano--Weierstrass, there is a subsequence
+$x_{n_j}\to x$. Since $a\le x_{n_j}\le b$, we have $x\in[a,b]$.
+Continuity gives
+\[
+ f(x_{n_j})\to f(x),\qquad\text{but}\qquad
+ |f(x_{n_j})|>n_j\longrightarrow\infty,
+\]
+a contradiction.
 \end{proof}
 
 \begin{thm}[Extreme value theorem]
-A continuous real function on a closed bounded interval attains
-its maximum and minimum.
+Let $f:[a,b]\to\mathbb R$ be continuous. Then there exist
+$x_1,x_2\in[a,b]$ such that
+\[
+ f(x_1)\le f(x)\le f(x_2)\qquad(x\in[a,b]).
+\]
 \end{thm}
+
 \begin{proof}
-By boundedness, $M=\sup f([a,b])$ is finite. Choose
-$x_n\in[a,b]$ with
+By boundedness, $A=f([a,b])$ is nonempty and bounded,
+so $M=\sup A$ exists. For each $n$ choose $x_n\in[a,b]$ with
 \[
  M-\frac1n<f(x_n)\le M.
 \]
-By Bolzano--Weierstrass, $x_{n_j}\to x\in[a,b]$ for some
-subsequence. By the squeeze theorem and continuity,
+Thus $f(x_n)\to M$. By Bolzano--Weierstrass, some subsequence
+$x_{n_j}\to x_2\in[a,b]$. By continuity,
 \[
- M=\lim_{j\to\infty}f(x_{n_j})=f(x).
+ f(x_2)=\lim_{j\to\infty}f(x_{n_j})=M.
 \]
-Apply the result to $-f$ to obtain the minimum.
-\end{proof}
-\begin{proof}[Alternative proof of attainment]
-If $M=\sup f([a,b])$ is not attained, then $g=1/(M-f)$ is
-continuous on $[a,b]$, so $0<g\le K$ for some $K>0$. Hence
-$f\le M-1/K$, contradicting the definition of $M$. Apply this to
-$-f$ for the minimum.
+Apply the same argument to $-f$ to obtain $x_1$.
 \end{proof}
 
-The interval hypotheses matter: $f(x)=1/x$ on $(0,1]$ is
-continuous but unbounded. Even a bounded continuous function can
-fail to attain a bound on a nonclosed interval, as $f(x)=x$ on
-$(0,1)$ shows.
+\begin{proof}[Alternative proof]
+Suppose $M=\sup f([a,b])$ is not attained. Then $M-f(x)>0$
+for all $x\in[a,b]$, so
+\[
+ g(x)=\frac1{M-f(x)}
+\]
+is defined and continuous on $[a,b]$. By boundedness, there is
+$K>0$ such that $0<g(x)\le K$ throughout the interval. Hence
+\[
+ M-f(x)\ge\frac1K
+ \quad\Longrightarrow\quad f(x)\le M-\frac1K.
+\]
+This gives an upper bound of $f([a,b])$ strictly smaller than $M$,
+contradicting the definition of supremum. Apply to $-f$ for the
+minimum.
+\end{proof}
 
-A subset \(E\) of \(\mathbb C\) is \emph{closed} if it contains
-the limit of every convergent sequence of its points, and
-\emph{bounded} if \(|z|\le M\) for all \(z\in E\) for some \(M\).
-For example, \([0,1]\) is both, \((0,1]\) is bounded but not
-closed, and \([0,\infty)\) is closed but not bounded.
+\begin{eg}
+The interval hypotheses cannot be omitted.
+\begin{enumerate}
+ \item On $(0,1]$, $f(x)=1/x$ is continuous but unbounded.
+ \item On $(0,1)$, $f(x)=x$ is bounded but attains neither its
+       supremum nor its infimum.
+ \item On $[0,\infty)$, $f(x)=x$ is continuous but unbounded.
+\end{enumerate}
+\end{eg}
+
+\begin{defi}
+A set $E\subseteq\mathbb C$ is closed if it contains the limit
+of every convergent sequence in $E$, and bounded if $|z|\le M$
+for some $M$ and all $z\in E$.
+\end{defi}
 
 \begin{prop}[Continuous images of closed bounded sets]
-If \(E\subseteq\mathbb C\) is closed and bounded and
-\(f:E\to\mathbb C\) is continuous, then \(f(E)\) is closed
-and bounded. If \(E\ne\varnothing\) and \(f\) is real-valued,
-it attains its maximum and minimum.
+If $E\subseteq\mathbb C$ is closed and bounded and $f:E\to\mathbb C$
+is continuous, then $f(E)$ is closed and bounded. If $E$ is also
+nonempty and $f$ is real-valued, it attains its maximum and minimum.
 \end{prop}
 \begin{proof}
-Every sequence in \(E\) has a subsequence converging to a point
-of \(E\), by Bolzano--Weierstrass and closedness.
+By Bolzano--Weierstrass and closedness, every sequence in $E$
+has a subsequence converging to a point of $E$.
 
-(i) Boundedness. If \(f(E)\) were unbounded, choose \(z_n\in E\)
-with \(|f(z_n)|>n\). Passing to a convergent subsequence
-\(z_{n_j}\to z\in E\), continuity gives
+(i) Boundedness. If $f(E)$ were unbounded, we could choose
+$z_n\in E$ such that $|f(z_n)|>n$. Passing to a subsequence
+$z_{n_j}\to z\in E$, we obtain $f(z_{n_j})\to f(z)$, which
+contradicts $|f(z_{n_j})|>n_j$.
+
+(ii) Closedness. Let $w_n=f(z_n)\in f(E)$ converge to $w$.
+Pass to a subsequence $z_{n_j}\to z\in E$. By continuity,
 \[
- f(z_{n_j})\to f(z),\qquad |f(z_{n_j})|>n_j\to\infty,
+ w=\lim_{j\to\infty}w_{n_j}
+   =\lim_{j\to\infty}f(z_{n_j})=f(z)\in f(E).
 \]
-a contradiction.
+Thus $f(E)$ is closed.
 
-(ii) Closedness. If \(f(z_n)\to w\), pass to a subsequence
-\(z_{n_j}\to z\in E\). Then
-\[
- w=\lim_j f(z_{n_j})=f(z)\in f(E).
-\]
-
-(iii) If \(f(E)\) is nonempty and real, its supremum and infimum
-are limits of sequences in \(f(E)\), hence belong to \(f(E)\)
-by (ii).
+(iii) If $f(E)$ is nonempty and real, its finite supremum
+and infimum are limits of sequences in $f(E)$, hence belong to
+$f(E)$ by closedness.
 \end{proof}
 
 \subsection{Inverse functions}
 
-A real function is increasing if $x_1<x_2$ implies
-$f(x_1)\le f(x_2)$, and strictly increasing if the conclusion is
-strict; reverse the inequalities for the decreasing versions.
+\begin{defi}
+A real function on an interval is increasing if
+$x_1<x_2$ implies $f(x_1)\le f(x_2)$, and strictly increasing
+if $x_1<x_2$ implies $f(x_1)<f(x_2)$.
+Reverse the inequalities for decreasing and strictly decreasing
+functions.
+\end{defi}
 
-\begin{thm}[Continuity of the monotone inverse]
+\begin{thm}[Inverse of a continuous strictly monotone function]
 Let $f:[a,b]\to\mathbb R$ be continuous and strictly increasing.
-With $c=f(a)$ and $d=f(b)$, its inverse
-$g=f^{-1}:[c,d]\to[a,b]$ exists and is continuous and strictly
-increasing.
+Then, writing $c=f(a)$ and $d=f(b)$,
+\[
+ f:[a,b]\to[c,d]
+\]
+is bijective, and its inverse $g=f^{-1}:[c,d]\to[a,b]$
+is strictly increasing and continuous.
 \end{thm}
 \begin{proof}
-Strict increase gives injectivity, and the intermediate value
-theorem gives surjectivity onto $[c,d]$. If $y_1<y_2$ and
-$x_i=g(y_i)$, then $x_2\le x_1$ would give $y_2\le y_1$,
-so $g$ is strictly increasing.
+(i) Existence. By strict increase, $f([a,b])\subseteq[c,d]$.
+For each $k\in[c,d]$, the intermediate value theorem gives
+$h\in[a,b]$ with $f(h)=k$. Strict increase gives uniqueness,
+so we may define $g(k)=h$.
 
-For $k\in(c,d)$ put $h=g(k)$. Given $\varepsilon>0$, choose
-$0<\eta<\varepsilon$ also small enough that $h\pm\eta\in[a,b]$.
-Then $f(h-\eta)<k<f(h+\eta)$. Choose
-\[
-  \delta=\min\{k-f(h-\eta),\,f(h+\eta)-k\}>0 .
-\]
-If $|y-k|<\delta$, then
-\[
- f(h-\eta)\le k-\delta<y<k+\delta\le f(h+\eta).
-\]
-Applying the increasing inverse gives $h-\eta<g(y)<h+\eta$,
-so $|g(y)-h|<\varepsilon$.
+(ii) Strict increase of $g$. Let $y_1<y_2$ and let $x_i=g(y_i)$.
+If $x_2\le x_1$, then $y_2=f(x_2)\le f(x_1)=y_1$, a contradiction.
+Thus $g(y_1)<g(y_2)$.
 
-For the endpoints, choose $0<\eta<\min\{\varepsilon,b-a\}$
-when $a<b$. At $k=c$ use $\delta=f(a+\eta)-c$: then
-$c\le y<c+\delta$ gives $a\le g(y)<a+\eta$.
-At $k=d$ use $\delta=d-f(b-\eta)$: then $d-\delta<y\le d$
-gives $b-\eta<g(y)\le b$. If $a=b$, both the map and inverse
-have singleton domains and continuity is immediate.
+(iii) Continuity. Fix $k\in(c,d)$ and put $h=g(k)$.
+Given $\varepsilon>0$, choose $0<\eta<\varepsilon$ small enough that
+$h-\eta,h+\eta\in[a,b]$. By strict increase,
+\[
+ k_1:=f(h-\eta)<k=f(h)<f(h+\eta)=:k_2.
+\]
+Take $\delta=\min\{k-k_1,k_2-k\}>0$.
+If $|y-k|<\delta$ and $y\in[c,d]$, then
+\[
+ k_1<y<k_2
+ \quad\Longrightarrow\quad
+ h-\eta<g(y)<h+\eta
+ \quad\Longrightarrow\quad |g(y)-g(k)|<\varepsilon,
+\]
+where the first implication uses the monotonicity of $g$.
+
+At $k=c$ choose $0<\eta<\min\{\varepsilon,b-a\}$ and
+$\delta=f(a+\eta)-c>0$. For $y\in[c,d]$,
+\[
+ |y-c|<\delta\implies a\le g(y)<a+\eta.
+\]
+At $k=d$ choose $\delta=d-f(b-\eta)>0$; then
+\[
+ |y-d|<\delta\implies b-\eta<g(y)\le b.
+\]
+Thus $g$ is continuous at the endpoints as well. If $a=b$,
+both domains are singletons and continuity is immediate.
 \end{proof}
 
-For a continuous strictly decreasing $f$, the image is
-$[f(b),f(a)]$, and the inverse is continuous and strictly decreasing.
-Apply the increasing case to $-f$ and compose its inverse with
-$y\mapsto-y$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.85cm,>=stealth]
+ \draw[->] (0,0)--(6.3,0) node[right] {$x$};
+ \draw[->] (0,0)--(0,4) node[above] {$y$};
+ \draw[thick,domain=.6:5.8,samples=60] plot (\x,{.4+.1*\x+.075*\x*\x});
+ \foreach \x/\l in {2.2/{h-\eta},3.2/h,4.2/{h+\eta}}{
+ \pgfmathsetmacro{\yval}{.4+.1*\x+.075*\x*\x}
+ \draw[densely dashed] (\x,0)--(\x,\yval)--(0,\yval);
+ \node[below] at (\x,0) {$\l$};
+ }
+ \node[left] at (0,.983) {$k_1$};
+ \node[left] at (0,1.488) {$k$};
+ \node[left] at (0,2.143) {$k_2$};
+ \node[right] at (5.7,3.3) {$y=f(x)$};
+\end{tikzpicture}
+\end{center}
+
+For a continuous strictly decreasing function the image is
+$[f(b),f(a)]$ and the inverse is continuous and strictly decreasing.
+This follows by applying the theorem to $-f$.
+
