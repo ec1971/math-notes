@@ -3,11 +3,15 @@
 \section{Bertrand's Postulate (Non-examinable)}
 \label{sec:ns-bertrand}
 
-Bertrand proposed in 1845 that there is a prime between $n$ and $2n$
-for every integer $n\ge2$. Chebyshev gave the first proof; the
-argument here is Erd{\accent125 o}s's. Bound $B_n=\binom{2n}{n}$
-below by the binomial theorem and, in the absence of such a prime,
-above by bounding its prime-power factors.
+Bertrand conjectured that for every integer $n\ge2$ there is a
+prime $p$ with $n\le p<2n$. The first proof was given by Chebyshev.
+The elementary proof below, due to Erd\H{o}s, uses the central
+binomial coefficient
+\[
+ B_n=\binom{2n}{n}.
+\]
+The idea is to bound $B_n$ below by the binomial theorem and
+above by its prime factorisation, assuming no such prime exists.
 
 \subsection{Four estimates}
 
@@ -15,9 +19,16 @@ above by bounding its prime-power factors.
 For $n\ge1$, $B_n\ge4^n/(2n+1)$.
 \end{lemma}
 \begin{proof}
-The ratio $\binom{2n}{j+1}/\binom{2n}{j}=(2n-j)/(j+1)$
-is greater than one for $j<n$ and less than one for $j\ge n$.
-Thus $B_n$ is the largest coefficient, and the binomial theorem gives
+For $0\le j<2n$,
+\[
+ \frac{\binom{2n}{j+1}}{\binom{2n}{j}}=\frac{2n-j}{j+1},
+ \qquad
+ \begin{cases}
+  >1,&j<n,\\
+  <1,&j\ge n.
+ \end{cases}
+\]
+Thus $B_n$ is the largest coefficient. By the binomial theorem,
 \[
   4^n=\sum_{j=0}^{2n}\binom{2n}{j}\le(2n+1)B_n.
 \]
@@ -27,15 +38,20 @@ Thus $B_n$ is the largest coefficient, and the binomial theorem gives
 For $n\ge4$, if $p$ is prime and $2n/3<p\le n$, then $p\nmid B_n$.
 \end{lemma}
 \begin{proof}
-Since $p\le n<2p\le2n<3p$, the numerator of
+The assumption $2n/3<p\le n$ gives
 \[
- B_n=\frac{(n+1)(n+2)\cdots (2n)}{1\cdot 2\cdots n}
+ p\le n<2p\le2n<3p.
 \]
-has exactly one multiple of $p$, namely $2p$, and the denominator
-has exactly one, namely $p$. Here $p\ge3$, so
-$2n<3p\le p^2$ and neither product contains a multiple of $p^2$.
-The two contributions cancel. The size qualification matters:
-$p=2$ divides $B_2=6$.
+In the expression
+\[
+ B_n=\frac{(n+1)(n+2)\cdots (2n)}{1\cdot 2\cdots n},
+\]
+the only multiple of $p$ in the numerator is $2p$ and the only
+one in the denominator is $p$. As $n\ge4$, we have $p\ge3$ and
+$2n<3p\le p^2$. Neither product contains a multiple of $p^2$,
+so the contributions cancel and $p\nmid B_n$.
+
+The restriction on $n$ matters: $p=2$ divides $B_2=6$.
 \end{proof}
 
 \begin{lemma}[Prime-power contributions]
@@ -44,32 +60,65 @@ $p^{v_p(B_n)}$ is at most $2n$. For $p>\sqrt{2n}$ its exponent
 is at most one.
 \end{lemma}
 \begin{proof}
-Each multiple of $p^j$ contributes one copy of $p$ at the $j$-th
-counting step, so
+Write $v_p(m)$ for the exponent of $p$ in the prime factorisation
+of $m$. Counting multiples of $p,p^2,p^3,\ldots$ in $n!$ gives
 \[
- v_p(n!)=\sum_{j\ge1}\left\lfloor\frac{n}{p^j}\right\rfloor,\qquad
- v_p(B_n)=\sum_{j\ge1}\left(\left\lfloor\frac{2n}{p^j}\right\rfloor
-                        -2\left\lfloor\frac n{p^j}\right\rfloor\right).
+ v_p(n!)=
+ \underbrace{\left\lfloor\frac np\right\rfloor}_{\text{multiples of }p}
+ +\underbrace{\left\lfloor\frac n{p^2}\right\rfloor}_{\text{multiples of }p^2}
+ +\cdots.
 \]
-Writing $x=\lfloor x\rfloor+\{x\}$ shows
-$\lfloor2x\rfloor-2\lfloor x\rfloor=\lfloor2\{x\}\rfloor\in\{0,1\}$.
-Only the first $L$ terms can contribute, where $L$ is the largest
-integer with $p^L\le2n$. Hence $p^{v_p(B_n)}\le p^L\le2n$;
-if $p>\sqrt{2n}$ then $L=1$.
+Hence
+\[
+ v_p(B_n)=v_p((2n)!)-2v_p(n!)
+   =\sum_{j\ge1}\left(
+      \left\lfloor\frac{2n}{p^j}\right\rfloor
+      -2\left\lfloor\frac n{p^j}\right\rfloor\right).
+\]
+For $x=\lfloor x\rfloor+\{x\}$, each summand has the form
+\[
+ \lfloor2x\rfloor-2\lfloor x\rfloor
+   =\lfloor2\{x\}\rfloor\in\{0,1\}.
+\]
+Let $L$ be the largest integer with $p^L\le2n$. All terms for
+$j>L$ vanish, so
+\[
+ v_p(B_n)\le L\implies
+ \boxed{p^{v_p(B_n)}\le p^L\le2n.}
+\]
+If $p>\sqrt{2n}$, then $p^2>2n$ and hence $L=1$.
 \end{proof}
 
 \begin{lemma}[Product of small primes]
 For $m\ge1$, $\prod_{p\le m,\ p\text{ prime}}p\le4^m$.
 \end{lemma}
 \begin{proof}
-Induct on $m$, starting with $m=1,2$. An even $m>2$ adds no
-new prime. If $m=2k+1$, every prime from $k+2$ through $2k+1$
-divides $\binom{2k+1}{k}$, since it occurs in its numerator
-$(k+2)\cdots(2k+1)$ and not in $k!$. Their product therefore
-divides the coefficient. The two equal middle coefficients
-sum to at most $2^{2k+1}$, so $\binom{2k+1}{k}\le4^k$.
-Multiplying with the induction bound $4^{k+1}$ for the product
-up to $k+1$ gives $4^{2k+1}$ as required.
+Let $P(m)=\prod_{p\le m}p$, with the product over primes.
+Use strong induction on $m$; the cases $m=1,2$ are immediate.
+
+If $m>2$ is even, it is not prime, so
+\[
+ P(m)=P(m-1)\le4^{m-1}<4^m.
+\]
+
+If $m=2k+1$ is odd, each prime $k+2\le p\le2k+1$ divides
+\[
+ \binom{2k+1}{k}=\frac{(k+2)\cdots(2k+1)}{k!}.
+\]
+Thus their product divides the coefficient. The two middle
+coefficients are equal, and their sum is at most $2^{2k+1}$.
+Consequently
+\[
+ \prod_{k+2\le p\le2k+1}p
+ \le\binom{2k+1}{k}
+ =\frac12\left[\binom{2k+1}{k}+\binom{2k+1}{k+1}\right]
+ \le4^k.
+\]
+By induction,
+\[
+ P(2k+1)=P(k+1)\prod_{k+2\le p\le2k+1}p
+       \le4^{k+1}4^k=4^{2k+1}.
+\]
 \end{proof}
 
 \subsection{Combining the estimates}
@@ -78,12 +127,14 @@ up to $k+1$ gives $4^{2k+1}$ as required.
 For every integer $n\ge2$, there is a prime $p$ with $n\le p<2n$.
 \end{thm}
 \begin{proof}
-First take $n\ge2^{11}$ and suppose no prime lies in $[n,2n)$.
-Every prime divisor of $B_n$ is at most $2n$ since $B_n$ divides
-$(2n)!$; since $2n$ is composite, the assumption forces $p<n$.
-By the second lemma, \(p\le2n/3\). For
-\(p\le\sqrt{2n}\) use \(p^{v_p(B_n)}\le2n\); for
-\(p>\sqrt{2n}\) use \(v_p(B_n)\le1\). Thus
+\textit{Large $n$.} Let $n\ge2^{11}$ and suppose no prime lies
+in $[n,2n)$. Since $B_n\mid(2n)!$ and $2n$ is composite,
+every prime factor of $B_n$ is less than $n$; by the second
+lemma it is at most $2n/3$.
+
+Split the prime factorisation at $\sqrt{2n}$. For small primes,
+$p^{v_p(B_n)}\le2n$; for the larger ones, $v_p(B_n)\le1$.
+Hence
 \[
  \begin{aligned}
  \frac{4^n}{2n+1}\le B_n
@@ -93,21 +144,29 @@ By the second lemma, \(p\le2n/3\). For
  \le (2n)^{\sqrt{2n}}4^{2n/3}.
  \end{aligned}
 \]
-All the products here run over primes.
-For $n\ge18$, $2n+1\le(2n)^2\le(2n)^{\sqrt{2n}/3}$.
+Here the last inequality uses the small-prime product estimate,
+with the product interpreted up to $\lfloor 2n/3\rfloor$.
+For $n\ge18$,
+\[
+ 2n+1\le(2n)^2\le(2n)^{\sqrt{2n}/3}.
+\]
 Combining the bounds gives
 \[
  4^{n/3}\le (2n+1)(2n)^{\sqrt{2n}}
        \le (2n)^{4\sqrt{2n}/3}.
 \]
-Writing $r=\sqrt{2n}$ turns this into $4^{r^2/6}\le r^{8r/3}$.
-Taking the $(6/r)$-th power gives $4^r\le r^{16}$.
-At $r=64$, however, $4^{64}=2^{128}>2^{96}=64^{16}$.
-The logarithmic difference $r\log4-16\log r$ increases for
-$r\ge64$ because its derivative is $\log4-16/r>0$.
-This contradicts our assumption.
+Put $r=\sqrt{2n}\ge64$. The preceding inequality becomes
+\[
+ 4^{r^2/6}\le r^{8r/3}\implies 4^r\le r^{16}.
+\]
+But $4^{64}=2^{128}>2^{96}=64^{16}$, and
+\[
+ \frac{d}{dr}\bigl(r\log4-16\log r\bigr)
+ =\log4-\frac{16}{r}>0\qquad(r\ge64).
+\]
+Thus $4^r>r^{16}$ for every $r\ge64$, a contradiction.
 
-For $2\le n<2^{11}$ use the prime list
+\textit{Small $n$.} For $2\le n<2^{11}$, use the prime list
 \[
  2,\ 5,\ 11,\ 23,\ 47,\ 89,\ 179,\ 359,\ 719,\ 1439,\ 2879.
 \]
