@@ -1,1817 +1,1348 @@
-% Standalone Part IA course outline. No project inputs are required.
-% Build from the repository root: latexmk -pdf -outdir=outlines/build outlines/differential-equations.tex
-\RequirePackage{fix-cm}
+% Independently reconstructed from Daniel Naylor, Differential Equations (13 Jan 2022).
+% Standalone operational reference. Build: latexmk -pdf -outdir=outlines/build outlines/differential-equations.tex
 \documentclass[10pt,a4paper]{article}
-\usepackage{amsmath,amssymb,mathtools}
-\usepackage[a4paper,left=16mm,right=16mm,top=15mm,bottom=15mm,includeheadfoot,headheight=13.6pt,headsep=7pt,footskip=21pt]{geometry}
-\usepackage{booktabs,tabularx,microtype,enumitem,fancyhdr,xcolor,needspace}
-\usepackage[hidelinks,bookmarksnumbered=false,pdftitle={Differential Equations: Course Outline},pdfauthor={Jingchao Liu},pdfsubject={Cambridge Part IA Mathematics}]{hyperref}
-% Monochrome hierarchy: rule, hanging sub-bullets, deeper exceptions only.
-\newlist{OutlinePoints}{itemize}{1}
-\setlist[OutlinePoints]{label=$\bullet$,leftmargin=1.25em,
-  itemsep=4pt plus 1pt,topsep=2pt,parsep=1pt plus .35pt}
-\newcommand{\OutlinePoint}[1]{\item \textbf{#1}\par\nobreak\ignorespaces}
-\newlist{OutlineDetails}{itemize}{1}
-\setlist[OutlineDetails]{label=\textendash,labelindent=.45em,
-  labelwidth=.65em,labelsep=.45em,leftmargin=1.55em,align=left,
-  topsep=0pt,partopsep=0pt,itemsep=.35pt plus .2pt,parsep=.6pt plus .2pt}
-\newcommand{\OutlineSub}{\item\ignorespaces}
-\newcommand{\OutlineDetail}[1]{\OutlineSub\textbf{#1}\enspace\ignorespaces}
-\newlist{OutlineExceptions}{itemize}{1}
-\setlist[OutlineExceptions]{label=$\triangleright$,labelindent=0pt,
-  labelwidth=.6em,labelsep=.5em,leftmargin=1.1em,align=left,
-  topsep=0pt,partopsep=0pt,itemsep=0pt,parsep=.6pt plus .2pt}
-\newcommand{\OutlineCondition}[1]{\underline{#1}}
-\newcommand{\Action}[1]{#1}
-\newcommand{\Caution}[1]{%
-  \begin{OutlineExceptions}\item \textbf{CAUTION:}\enspace #1%
-  \end{OutlineExceptions}}
-\let\MapAction\Action
-\let\MapCaution\Caution
-\newcommand{\Naylor}{\href{https://danielnaylor.uk/notes/IA/Michaelmas/DEs/lecture1.pdf}{Daniel Naylor, \emph{Differential Equations}}}
-\newcommand{\Zhang}{\href{https://academic.micfong.space/en-US/notes/ia-de/content}{Zixuan Zhang, \emph{IA Differential Equations}}}
-\raggedbottom
-\linespread{1.075}
-\widowpenalty=10000
-\clubpenalty=10000
+\usepackage{amsmath,amssymb,mathtools,booktabs,tabularx,array,needspace,enumitem,fancyhdr,microtype}
+\usepackage[a4paper,left=19mm,right=19mm,top=18mm,bottom=18mm,includeheadfoot,
+ headheight=13pt,headsep=8pt,footskip=19pt]{geometry}
+\usepackage[hidelinks,pdftitle={Differential Equations: Course Reference},pdfauthor={Jingchao Liu}]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\vct}[1]{\mathbf{#1}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\nul}{null}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\adj}{adj}
+\newcommand{\src}[1]{\hfill\textnormal{\footnotesize\itshape Naylor pp.~#1}}
+\newcommand{\topic}[2]{\par\Needspace{5\baselineskip}\subsection{#1}\vspace{-1.5ex}\noindent{\footnotesize\itshape Naylor pp.~#2}\par\nobreak\smallskip}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\teps}{\tilde{\varepsilon}}
+\newcommand{\term}[1]{\par\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\proofidea}{\term{Key argument}}
+\newcommand{\use}{\term{Method}}
+\newcommand{\eg}{\term{Example}}
+\newcommand{\warn}{\term{Caution}}
+\newcommand{\scope}[1]{\par\noindent\textit{Scope in Naylor:} #1\par}
+\newenvironment{lookup}[1]{\par\smallskip\noindent\renewcommand{\arraystretch}{1.18}%
+  \tabularx{\linewidth}{@{}#1@{}}\toprule}{\bottomrule\endtabularx\par\smallskip}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt plus 1pt minus .5pt}
-\setlist[itemize]{leftmargin=1.3em,itemsep=2pt,topsep=3pt,label=--}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\itshape Differential Equations: Course Outline}
-\fancyhead[R]{\small Part IA}
+\setlength{\parskip}{3.5pt plus .8pt minus .5pt}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\setlist[itemize]{leftmargin=1.4em,label=--,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=1pt,topsep=3pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Differential Equations}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
 \fancyfoot[L]{\small\hyperlink{contents}{Contents}}
 \fancyfoot[C]{\small\thepage}
-\newcommand{\PendingPartBookmark}{}
-\newcommand{\PartBookmark}[2]{\gdef\PendingPartBookmark{\pdfbookmark[0]{#2}{chapter:#1}\global\let\PendingPartBookmark\empty}}
-
-\newcommand{\Unit}[3]{%
-  \par\Needspace{6\baselineskip}\addvspace{14pt}%
-  \noindent\begin{minipage}[t]{\linewidth}
-    \PendingPartBookmark
-    \pdfbookmark[1]{#2}{bookmark:#1}%
-    {\Large\bfseries\hypertarget{unit:#1}{#2}\par}%
-    \label{unit-page:#1}%
-    \vspace{.5ex}%
-    {\small\itshape Naylor pp.~#3\par}%
-  \end{minipage}\par\nobreak
-}
-\newcommand{\TOCGroup}[1]{\multicolumn{3}{@{}l}{\textbf{#1}}\\[.4ex]}
-\newcommand{\TOCEntry}[3]{\hspace{1em}\hyperlink{unit:#1}{#2}&
- #3&\hyperlink{unit:#1}{\pageref*{unit-page:#1}}\\}
-\newcommand{\coverrule}{\rule{36mm}{1.1pt}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection. #1}{}}
+\setcounter{tocdepth}{2}
+\makeatletter
+\renewcommand*\l@section[2]{\addvspace{3pt}\@dottedtocline{1}{0em}{1.5em}{\bfseries #1}{\bfseries #2}}
+\makeatother
 \begin{document}
 \thispagestyle{empty}
-\pdfbookmark[0]{Cover}{cover}
-\vspace*{28mm}
-{\large Cambridge Mathematics \enspace\(\cdot\)\enspace Part IA\par}
-\vspace{15mm}
-{\fontsize{34}{38}\selectfont\bfseries Differential Equations\par}
-\vspace{2mm}
-{\LARGE Course Outline\par}
-\vspace{12mm}
-\coverrule\par
-\vspace{8mm}
-{\Large Jingchao Liu\par}
-\vfill
-{\small
-\textbf{Primary source:} \Naylor, 13 January 2022.\par
-\textbf{Cross-check:} \Zhang.\par
-}
-\vspace*{15mm}
+{\small Cambridge Mathematics\enspace$\cdot$\enspace Part IA\par}
+\vspace{4pt}
+{\LARGE\bfseries Differential Equations\par}
+{\large Course Reference\hfill\normalsize Jingchao Liu\par}
+\vspace{4pt}\hrule height .6pt\vspace{4pt}
+{\small Source: Daniel Naylor, \emph{Differential Equations}, 13 January 2022.
+Reconstructed from the complete lecture notes in source order, regrouped by method.
+Page references refer to Naylor, not this document. Definitions and results are stated
+with their hypotheses; arguments retain the decisive steps. Additional short consequences
+and computational aids are included when they follow from the stated theory.
+Explicit examination-scope comments refer to Naylor; algebraic slips and missing hypotheses are corrected.\par}
+\hypertarget{contents}{}{\small\setlength{\parskip}{0pt}\setlength{\baselineskip}{10pt}\tableofcontents}
 
 \clearpage
-\pdfbookmark[0]{Contents}{outline-contents}
-\section*{\hypertarget{contents}{Contents}}
-The PDF column gives the page in this outline. Topic titles and page
-numbers are clickable. Naylor ranges give the printed pages of the primary notes; adjacent ranges can overlap when two topics start on the same page.
-
-
-\medskip
-\noindent
-\begin{tabularx}{\linewidth}{@{}X r r@{}}
-\toprule
-\textbf{Topic} & \textbf{Naylor} & \textbf{PDF}\\
-\midrule
-\TOCGroup{Basic calculus}
-\TOCEntry{de-5--7}{Differentiation and order of smallness}{5--7}
-\TOCEntry{de-8--11}{Higher derivatives, local expansions and limits}{8--11}
-\TOCEntry{de-12--13}{Riemann sums and the fundamental theorem}{12--13}
-\TOCEntry{de-14--16}{Integration: selecting and checking a method}{14--16}
-\TOCEntry{de-16--19}{Partial derivatives and local changes}{16--19}
-\TOCEntry{de-19--23}{Change of variables and parameter integrals}{19--23}
-\addlinespace[.65ex]
-\TOCGroup{First-order linear equations}
-\TOCEntry{de-25--29}{First-order linear equations: exponential, mesh, series}{25--29}
-\TOCEntry{de-30--33}{Forced linear equations: pick a particular solution}{30--33}
-\addlinespace[.65ex]
-\TOCGroup{First-order nonlinear and discrete equations}
-\TOCEntry{de-34--37}{First-order nonlinear equations: separation and exactness}{34--37}
-\TOCEntry{de-37--43}{Reading solution curves and continuous stability}{37--43}
-\TOCEntry{de-44--46}{Discrete dynamics: fixed points and their multipliers}{44--46}
-\addlinespace[.65ex]
-\TOCGroup{Second-order linear equations}
-\TOCEntry{de-47--52}{Second-order linear equations: complementary modes}{47--52}
-\TOCEntry{de-53}{Reduction of order: one homogeneous solution is known}{53}
-\TOCEntry{de-54--57}{Phase space, the Wronskian and Abel's identity}{54--57}
-\TOCEntry{de-58--59}{Equidimensional equations: a logarithmic change of variable}{58--59}
-\TOCEntry{de-60--62}{Undetermined coefficients and resonant forcing}{60--62}
-\TOCEntry{de-62--63}{Variation of parameters: two homogeneous modes are known}{62--63}
-\addlinespace[.65ex]
-\TOCGroup{Oscillators, impulses, recurrences and series}
-\TOCEntry{de-64--67}{Damped and forced oscillation}{64--67}
-\TOCEntry{de-68--72}{Impulses and step forcing}{68--72}
-\TOCEntry{de-73--74}{Second-order difference equations}{73--74}
-\TOCEntry{de-75--76}{Series solutions: choosing the expansion}{75--76}
-\TOCEntry{de-77--79}{Taylor and Frobenius coefficient matching}{77--79}
-\TOCEntry{de-80--81}{Frobenius: finding the second solution}{80--81}
-\addlinespace[.65ex]
-\TOCGroup{Multivariable functions and applications}
-\TOCEntry{de-83--86}{Directional derivatives, gradients and stationary points}{83--86}
-\TOCEntry{de-87--91}{Taylor expansion, Hessian and local contour shapes}{87--91}
-\TOCEntry{de-92--94}{Linear systems: scalar elimination and eigenmodes}{92--94}
-\TOCEntry{de-94--97}{Nondegenerate phase portraits of linear systems}{94--97}
-\TOCEntry{de-98--101}{Nonlinear autonomous systems and the predator--prey model}{98--101}
-\TOCEntry{de-102--104}{First-order wave equations and characteristics}{102--104}
-\TOCEntry{de-104--106}{Second-order wave equation and two initial data}{104--106}
-\addlinespace[.65ex]
-\bottomrule
-\end{tabularx}
-\par\medskip
-{\small
-\textbf{Reading key:} Bold bullets state the main points; dashes give supporting steps or cases. Underlining marks a condition or distinction. \(\triangleright\) \textbf{CAUTION} flags a pitfall.\par}
-
-\clearpage
-\PartBookmark{calculus}{Basic calculus}
-\Unit{de-5--7}{Differentiation and order of smallness}{5--7}
-
-\begin{OutlinePoints}
-\OutlinePoint{Derivative as the coefficient of the linear term.}
-\begin{OutlineDetails}
-\OutlineSub For a real function \(f\), evaluate the derivative at \(x\) by letting the increment \(h\) tend to zero; the base point stays fixed. An equivalent formulation makes clear which part of the increment the derivative measures:
-\[
-\boxed{f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h}
-\quad\Longleftrightarrow\quad
-f(x+h)=f(x)+h f'(x)+o(h).
-\]
-This is a local approximation. The slope of a chord through two different points is a difference quotient, not generally the slope at the base point. At an endpoint distinguish the one-sided derivative from the two-sided definition.
-
-\OutlineSub At \(x=0\), the quotient for \(f(x)=|x|\) is \(-1\) from the left and \(1\) from the right, so no derivative exists there. Write \(f'(x)=df/dx\), and \(f^{(n)}=d^nf/dx^n\) for repeated differentiation (\(f^{(0)}=f\)).
-\end{OutlineDetails}
-
-\OutlinePoint{Comparing remainders: test the ratio or bound its magnitude.}
-\begin{OutlineDetails}
-\OutlineSub The following shorthand is always relative to a limit and a comparison scale \(g\). Assume \(g\ne0\) on the relevant punctured neighbourhood for the ratio form:
-\[
-f=o(g)\ \Longleftrightarrow\ f/g\to0,\qquad
-f=O(g)\ \Longleftrightarrow\
-|f|\le C|g|\ \text{eventually for some }C.
-\]
-Thus \(O(h^2)\) implies \(o(h)\) as \(h\to0\), but \(o(h)\) need not be \(O(h^2)\): \(|h|^{3/2}\) separates the two. To simplify sums, retain the weaker bound: \(O(h^2)+O(h^3)=O(h^2)\). For products, multiply the scales. A big-\(O\) term does not determine a leading coefficient; to cancel two leading terms, identify those coefficients first.
-
-\OutlineSub At \(+\infty\), \(f=O(g)\) means the bound holds for \(x>X\) for some \(X\); e.g. \(x^2+x\le2x^2\) for \(x\ge1\). Near zero \(\sin 2x=O(x)\) but not \(o(x)\), since \(\sin(2x)/x\to2\). These notations describe classes of remainders, not particular functions.
-\end{OutlineDetails}
-
-\OutlinePoint{Composition: multiply by the inner derivative. Product: change one factor at a time.}
-\begin{OutlineDetails}
-\item[]
-\[
-\frac{d}{dx}F(g(x))=F'(g(x))g'(x),\qquad
-(uv)'=u'v+uv'.
-\]
-For the chain rule, if \(g(x+h)-g(x)=\Delta g\), expand \(F(g(x)+\Delta g)\) about \(g(x)\). This avoids dividing by \(\Delta g\), which might vanish along a sequence. For \(uv\), exactly one factor changes in each first-order term; the product of both increments is second order. Applying the product rule to \(v\cdot v^{-1}=1\) gives the quotient rule where \(v\ne0\).
-
-\[
-(\sin(x^2+x-2))'=(2x+1)\cos(x^2+x-2),
-\qquad
-(u/v)'=(u'v-uv')/v^2\quad(v\ne0).
-\]
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-8--11}{Higher derivatives, local expansions and limits}{8--11}
-
-\begin{OutlinePoints}
-\OutlinePoint{Repeated derivative of a product: distribute the derivatives.}
-\begin{OutlineDetails}
-\OutlineSub Each differentiation lands on either factor. The binomial coefficient counts the choices that put \(k\) derivatives on \(u\):
-\[
-(uv)^{(n)}=\sum_{k=0}^n \binom{n}{k}u^{(k)}v^{(n-k)}.
-\]
-Check the extreme terms \(uv^{(n)}\), \(u^{(n)}v\) occur once. For the induction, differentiating each summand yields two neighbouring contributions to an interior coefficient; Pascal's identity combines them.
-\end{OutlineDetails}
-
-\OutlinePoint{Local expansion: set \(h=x-x_0\) and keep the first surviving terms.}
-\begin{OutlineDetails}
-\OutlineSub Set \(h=x-x_0\) before expanding. Matching derivatives at \(x_0\) determines the coefficients:
-\[
-\boxed{f(x_0+h)=\sum_{k=0}^n \frac{h^k}{k!}f^{(k)}(x_0)+E_n(h).}
-\]
-With \(f\) of class \(C^n\) near \(x_0\) one has \(E_n=o(h^n)\); a bounded continuous \((n+1)\)-st derivative near \(x_0\) gives \(E_n=O(h^{n+1})\). For example, repeated integration provides
-\[
-E_n(h)=\frac{1}{n!}\int_0^h (h-t)^n f^{(n+1)}(x_0+t)\,dt.
-\]
-Use the finite polynomial and a controlled error for local calculations. A smooth function need not equal its infinite Taylor series; equality requires the remainders to tend to zero where the series is used.
-\end{OutlineDetails}
-
-\OutlinePoint{\(0/0\) limit: check the first nonzero denominator term.}
-\begin{OutlineDetails}
-\OutlineSub If \(f(x_0)=g(x_0)=0\), both functions are \(C^1\) near \(x_0\), and
-\(g'(x_0)\ne0\), use the first derivatives. Dividing the first-order
-expansions by \(h\) gives
-\[
-\lim_{x\to x_0}\frac{f(x)}{g(x)}
-=\frac{f'(x_0)}{g'(x_0)}
-=\lim_{x\to x_0}\frac{f'(x)}{g'(x)}.
-\]
-\OutlineDetail{Both first derivatives zero?}
-With sufficient differentiability, use the first nonzero Taylor terms: if \(f\sim a h^p\) and \(g\sim b h^q\) with \(ab\ne0\), then \(f/g\sim(a/b)h^{p-q}\). Equal orders give a coefficient ratio; unequal orders distinguish a zero limit from growth, whose sign may differ on the two sides. Differentiate numerator and denominator separately only in a valid indeterminate-limit argument, never as a quotient identity.
-
-\OutlineSub Naylor's displayed numerator \(2\sin x-\sin3x\) has first derivative
-\(-1\) at zero, so as printed the ratio has leading term
-\(-3/(4x^2)\) and no finite limit. The subsequent differentiation in
-the notes uses \(3\sin x-\sin3x\), for which the linear and quadratic
-terms vanish, and the third derivatives of numerator and denominator
-are \(24\) and \(8\). That intended example gives the limit \(3\).
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-12--13}{Riemann sums and the fundamental theorem}{12--13}
-
-\begin{OutlinePoints}
-\OutlinePoint{From areas of rectangles to an integral.}
-\begin{OutlineDetails}
-\OutlineSub Partition \([a,b]\) at \(a=x_0<\cdots<x_n=b\), and choose \(\xi_j\in[x_{j-1},x_j]\). The integral is the common limit of the tagged sums as the largest width goes to zero:
-\[
-\int_a^b f(x)\,dx
-=\lim_{\max \Delta x_j\to0}
-\sum_{j=1}^n f(\xi_j)\Delta x_j,\qquad
-\Delta x_j=x_j-x_{j-1}.
-\]
-For continuous \(f\) on the closed interval the limit exists and does not depend on the tags. The integral counts signed area: negative contributions subtract. To find geometric area, split at sign changes or integrate \(|f|\). Changing orientation reverses the sign; splitting at \(c\) lets adjacent intervals recombine.
-\end{OutlineDetails}
-
-\OutlinePoint{The average-value argument.}
-\begin{OutlineDetails}
-\OutlineSub For continuous \(f\) on \([a,b]\) with \(a<b\), the integral lies between \((b-a)\min f\) and \((b-a)\max f\). By continuity the average is a value of \(f\):
-\[
-\int_a^b f(t)\,dt=(b-a)f(\xi),\qquad \xi\in[a,b].
-\]
-This is a statement of existence, not a way to choose \(\xi\) beforehand. On \([x,x+h]\) it identifies the change of accumulated area as \(h\) times a value of the integrand near \(x\); the oriented version also works for \(h<0\).
-
-\OutlineSub For equal widths \(\Delta x=(b-a)/N\) and bounded \(f'\), the signed strip integral is \(\Delta x f(x_j)+O(\Delta x^2)\) by the mean value theorem and the derivative bound, uniformly in \(j\). The combined error is \(O(N\Delta x^2)=O(1/N)\).
-\end{OutlineDetails}
-
-\OutlinePoint{Moving endpoint or given primitive? Use the corresponding direction.}
-\begin{OutlineDetails}
-\item[]
-\[
-F(x)=\int_a^x f(t)\,dt\ \Longrightarrow\ F'(x)=f(x);
-\qquad
-G'=f\ \Longrightarrow\ \int_a^b f(t)\,dt=G(b)-G(a).
-\]
-For the first direction, the quotient \((F(x+h)-F(x))/h\) is the average of \(f\) on the shrinking interval and tends to \(f(x)\) by continuity. For the second, \(F-G\) has zero derivative and hence is constant. A specified lower limit fixes the antiderivative by \(F(a)=0\); an indefinite integral instead records \(G+C\). Here \(x\) is the moving endpoint and \(t\) is a dummy variable. This distinction becomes important when the integrand itself depends on an external parameter.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-14--16}{Integration: selecting and checking a method}{14--16}
-
-\begin{OutlinePoints}
-\OutlinePoint{Substitution reverses a chain rule.}
-\begin{OutlineDetails}
-\OutlineSub Seek a repeated inner expression \(g(x)\) and a multiple of its derivative in the rest of the integrand. For continuous \(f\) and continuously differentiable \(g\), the composite-antiderivative form is
-\[
-\int_a^b f(g(x))g'(x)\,dx=\int_{g(a)}^{g(b)} f(u)\,du.
-\]
-This identity follows by differentiating a primitive composed with \(g\); it does not require \(g\) to be one-to-one. If instead you solve \(x=\phi(u)\) to rewrite some remaining \(x\)-dependence, choose a valid inverse branch or split the range. Keep reversed limits if the substitution reverses orientation. For indefinite integrals, substitute back before reporting a primitive in \(x\).
-
-\OutlineSub For \(\int(1-2x)/\sqrt{x-x^2}\,dx\), put \(u=x-x^2\); the primitive is
-\(2\sqrt{x-x^2}+C\) on \(0<x<1\).
-\OutlineDetail{Radical with \(1-x^2\).} Try \(x=\sin\theta\) or \(x=\tanh u\).
-\OutlineDetail{Radical with \(1+x^2\).} Try \(x=\tan\theta\) or \(x=\sinh u\).
-\OutlineDetail{Radical with \(x^2-1\).} Try \(x=\sec\theta\) or \(x=\cosh u\).
-\MapCaution{Choose the branch and sign separately; use \(-\cosh u\)
-on the negative branch.}
-\[
-\sin^2\theta+\cos^2\theta=1,\quad 1+\tan^2\theta=\sec^2\theta,\quad
-\cosh^2u-\sinh^2u=1,\quad 1-\tanh^2u=\operatorname{sech}^2u.
-\]
-For \(\sqrt{2x-x^2}=\sqrt{1-(x-1)^2}\), use \(x-1=\sin\theta\) on the branch \(-\pi/2\le\theta\le\pi/2\), where the transformed integrand is \(\cos^2\theta=(1+\cos 2\theta)/2\). Back-substitution gives \(\tfrac12[\arcsin(x-1)+(x-1)\sqrt{1-(x-1)^2}]+C\).
-\end{OutlineDetails}
-
-\OutlinePoint{Integration by parts reverses a product rule.}
-\begin{OutlineDetails}
-\OutlineSub Choose \(u\) to simplify on differentiation and \(v'\) so its primitive \(v\) is available. Preserve the boundary term before inspecting the remaining integral:
-\[
-\boxed{\int_a^b u(x)v'(x)\,dx=[uv]_a^b-\int_a^b u'(x)v(x)\,dx.}
-\]
-For \(\int\log x\,dx\) with \(x>0\), use \(u=\log x,\ v'=1\), giving \(x\log x-x+C\). For \(\int_0^\infty xe^{-x}\,dx\), integrate first on \([0,R]\) and then take \(R\to\infty\): \([-xe^{-x}]_0^R\to0\) and \(\int_0^\infty e^{-x}\,dx=1\). When the same integral reappears, collect it algebraically rather than repeating the method.
-\end{OutlineDetails}
-
-\OutlinePoint{Integration checklist.}
-\begin{OutlineDetails}
-\OutlineDetail{Recognisable derivative?} Simplify before changing variables.
-\OutlineDetail{Inner expression?} Try substitution only if you can rewrite every
-factor, even when its derivative is not visible initially.
-\OutlineDetail{Product?} Try parts if the new integral is easier, lower-order,
-or returns useful information.
-\OutlineDetail{Check the result.} For a definite integral, check limits and
-boundary terms; otherwise differentiate the primitive.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-16--19}{Partial derivatives and local changes}{16--19}
-
-\begin{OutlinePoints}
-\OutlinePoint{A partial derivative fixes the other coordinate.}
-\begin{OutlineDetails}
-\OutlineSub For \(f(x,y)\), a section with \(y\) fixed is an ordinary function of \(x\); the reciprocal section fixes \(x\):
-\[
-f_x(x,y)=\lim_{h\to0}\frac{f(x+h,y)-f(x,y)}h,\qquad
-f_y(x,y)=\lim_{k\to0}\frac{f(x,y+k)-f(x,y)}k.
-\]
-These slopes depend on location. For \(f=x^2y+\sin y\), \(f_x=2xy\) while \(f_y=x^2+\cos y\). A fixed variable is held constant during differentiation, not set to zero. With continuous second partial derivatives in a neighbourhood, the mixed derivatives commute. Existence of isolated mixed derivatives is not the same hypothesis.
-\end{OutlineDetails}
-
-\OutlinePoint{Small displacement: use the differential for the linear change.}
-\begin{OutlineDetails}
-\OutlineSub Under sufficient regularity, the local linear part of the change from \((x,y)\) to \((x+h,y+k)\) is
-\[
-df=f_x\,dx+f_y\,dy,\qquad
-f(x+h,y+k)-f(x,y)=f_xh+f_yk+o\bigl(\sqrt{h^2+k^2}\bigr).
-\]
-All derivatives here are evaluated at the base point. Viewing \(f(x+th,y+tk)\) as a one-variable function explains how Taylor extends along a straight displacement. The next term when \(f\) is \(C^2\) is
-\[
-\tfrac12\left(h^2f_{xx}+2hkf_{xy}+k^2f_{yy}\right).
-\]
-The mixed term is counted twice before multiplication by \(1/2\).
-\end{OutlineDetails}
-
-\OutlinePoint{Along a path: differentiate through both coordinates.}
-\begin{OutlineDetails}
-\OutlineSub When \(x=x(t)\), \(y=y(t)\), there are two sources of change:
-\[
-\frac{d}{dt}f(x(t),y(t))
-=f_x\frac{dx}{dt}+f_y\frac{dy}{dt}.
-\]
-Compare \(f_x\), which holds \(y\) fixed, with a derivative along a curve, which includes \(f_y\,dy/dx\) when parametrized by \(x\). Integrating \(f_xx'+f_yy'\) along a path gives the endpoint difference in \(f\), independent of the path between those endpoints. In repeated chain rules, the coefficients may themselves vary: for example, differentiating \(f_x x'\) yields a term with \(x''\) as well as terms with second partial derivatives.
-
-\OutlineSub Integrating the chain rule along a piecewise smooth path \(\gamma:t\mapsto(x(t),y(t))\) gives
-\[
-\int_\gamma(f_x\,dx+f_y\,dy)=f(\gamma(t_1))-f(\gamma(t_0)).
-\]
-The endpoints alone determine the integral because the integrand is the exact differential \(df\). An arbitrary expression \(P\,dx+Q\,dy\) need not have this property.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-19--23}{Change of variables and parameter integrals}{19--23}
-
-\begin{OutlinePoints}
-\OutlinePoint{New coordinates: apply the chain rule; invert only with nonzero Jacobian.}
-\begin{OutlineDetails}
-\OutlineSub For \(x=x(u,v)\), \(y=y(u,v)\), the \(u\)-derivative at fixed \(v\) collects changes through both old variables:
-\[
-f_u=f_xx_u+f_yy_u,\qquad
-f_v=f_xx_v+f_yy_v.
-\]
-If the desired coefficients belong to the reverse change, solve the two linear differential equations \(dx=x_u\,du+x_v\,dv\), \(dy=y_u\,du+y_v\,dv\). A nonzero Jacobian permits local inversion when the change is \(C^1\). For polar coordinates this determinant is \(r\); the origin is singular and an angle branch is needed for a local coordinate chart.
-
-\OutlineSub For \(x=r\cos\theta,\ y=r\sin\theta\) and \(r>0\),
-\[
-\begin{aligned}
-f_r&=\cos\theta\,f_x+\sin\theta\,f_y,&
-f_\theta&=-r\sin\theta\,f_x+r\cos\theta\,f_y,\\
-f_x&=\cos\theta\,f_r-r^{-1}\sin\theta\,f_\theta,&
-f_y&=\sin\theta\,f_r+r^{-1}\cos\theta\,f_\theta .
-\end{aligned}
-\]
-\end{OutlineDetails}
-
-\OutlinePoint{Fixed level: set \(dF=0\) and divide by the required nonzero partial.}
-\begin{OutlineDetails}
-\OutlineSub For \(F(x,y)=c\), set \(dF=0\); where \(F_y\ne0\), the relation locally defines \(y(x)\):
-\[
-\left.\frac{dy}{dx}\right|_{F=c}=-\frac{F_x}{F_y}.
-\]
-For a reciprocal derivative, keep the same quantities fixed on both sides; e.g. \((\partial x/\partial y)_z=1/(\partial y/\partial x)_z\) wherever the locally inverse derivative exists and the denominator is nonzero. Reversing symbols while changing the held-fixed variable has no such rule.
-On a surface \(F(x,y,z)=c\), implicit differentiation at fixed \(y\)
-gives \((\partial z/\partial x)_y=-F_x/F_z\). Where all three
-partial derivatives in the denominators are nonzero, the cyclic
-product is
-\[
-\left.\frac{\partial x}{\partial y}\right|_z
-\left.\frac{\partial y}{\partial z}\right|_x
-\left.\frac{\partial z}{\partial x}\right|_y=-1 .
-\]
-
-
-\OutlineSub For a surface \(F(x,y,z)=c\) the differential constraint is \(F_x\,dx+F_y\,dy+F_z\,dz=0\). Holding \(y\) fixed gives \((\partial z/\partial x)_y=-F_x/F_z\) wherever \(F_z\ne0\); holding \(x\) fixed instead gives \((\partial z/\partial y)_x=-F_y/F_z\). For \(xy+y^2z+z^5=1\) the first quotient is \(-y/(y^2+5z^4)\). The three coordinates cannot all vary independently while staying on the surface.
-\end{OutlineDetails}
-
-\OutlinePoint{Parameter integral: differentiate inside; add endpoint terms.}
-\begin{OutlineDetails}
-\OutlineSub Let \(I(\lambda)=\int_{a(\lambda)}^{b(\lambda)}f(x,\lambda)\,dx\). For differentiable limits and continuous \(f,\partial_\lambda f\) on a neighbourhood of the finite intervals in question,
-\[
-I'(\lambda)=
-\int_{a(\lambda)}^{b(\lambda)}\partial_\lambda f(x,\lambda)\,dx
-+f(b(\lambda),\lambda)b'(\lambda)
--f(a(\lambda),\lambda)a'(\lambda).
-\]
-The integrand derivative is taken at fixed \(x\). To see the three terms, first differentiate the integrand while holding both endpoints fixed, then add the change of the accumulated integral at each moving endpoint. With constant endpoints the boundary terms vanish; with parameter-independent integrand only those terms remain. For instance, \(\frac d{d\lambda}\int_0^\lambda e^{-\lambda x^2}\,dx=e^{-\lambda^3}-\int_0^\lambda x^2e^{-\lambda x^2}\,dx\). For an improper integral, these finite-interval hypotheses alone do not justify differentiating under the integral sign.
-
-
-\OutlineSub For \(\lambda>0\), \(I(\lambda)=\int_0^\infty e^{-\lambda x}\,dx=1/\lambda\). On a compact neighbourhood of a positive \(\lambda\), the \(n\)-th integrand derivative is bounded in absolute value by \(x^n e^{-\lambda_0x}\) for some \(\lambda_0>0\); this is integrable. Differentiating \(n\) times and setting \(\lambda=1\) gives
-\[
-\int_0^\infty x^n e^{-x}\,dx
-=(-1)^n I^{(n)}(1)=n!,\qquad n=0,1,\ldots.
-\]
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\PartBookmark{first-linear}{First-order linear equations}
-\Unit{de-25--29}{First-order linear equations: exponential, mesh, series}{25--29}
-\begin{OutlinePoints}
-\OutlinePoint{Exponential and logarithm.}
-\begin{OutlineDetails}
-\OutlineSub The exponential series can be differentiated termwise. Differentiation lowers the power and cancels the leading factorial factor, giving the same series again. Thus the exponential is the solution normalised to take the value \(1\) at zero; its addition law turns translations of the input into multiplication. The real logarithm is its inverse on positive inputs.
-\[
-e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!},\qquad
-(e^{\lambda x})'=\lambda e^{\lambda x},\qquad
-e^{u+v}=e^u e^v,\qquad (\ln x)'=\frac1x.
-\]
-
-\OutlineSub The binomial form of the same exponential is
-\[
- e^x=\lim_{k\to\infty}\left(1+\frac{x}{k}\right)^k,
- \qquad e=\lim_{k\to\infty}\left(1+\frac1k\right)^k.
-\]
-For fixed \(r\), the binomial coefficient of \(x^r\) tends to \(1/r!\):
-\(\binom kr/k^r=(1/r!)\prod_{j=0}^{r-1}(1-j/k)\).
-Separating \(f'=f,\ f(0)=1\) gives \(\int_1^{f(x)}du/u=x\).
-For a positive base \(a\), \(a^x=e^{x\ln a}\), so
-\((a^x)'=(\ln a)a^x\).
-A nonzero function is an eigenfunction of \(D=d/dx\) if \(Df=\lambda f\)
-for a scalar \(\lambda\), its eigenvalue. The corresponding functions
-are \(f(x)=A e^{\lambda x}\) with \(A\ne0\).
-\end{OutlineDetails}
-
-\OutlinePoint{Homogeneous constant coefficients.}
-\begin{OutlineDetails}
-\OutlineDetail{Order and linearity.} First order means the highest derivative
-is \(y'\). In a linear ODE, \(y\) and its derivatives are combined linearly
-with coefficients depending only on the independent variable.
-\OutlineDetail{Homogeneous.} The right-hand side is zero, so \(y=0\)
-solves it and linear combinations of solutions also solve it.
-Constant coefficients are independent of \(x\).
-\OutlineDetail{Solution space.} On an interval with continuous normalized
-coefficients and nowhere-zero leading coefficient, its dimension equals
-the order \(n\). Suitable initial data at one point select a solution;
-arbitrary boundary conditions need not.
-
-\OutlineSub For a nonzero exponential trial function in \(ay'+by=0\), division by \(e^{\lambda x}\) leaves \(a\lambda+b=0\). With \(a\ne0\), the single integration constant is the amplitude. For initial data at \(x_0\), choosing the exponent relative to \(x_0\) builds the initial condition into the formula.
-\[
-ay'+by=0,\qquad \lambda=-b/a,\qquad y(x)=y(x_0)e^{\lambda(x-x_0)}.
-\]
-\end{OutlineDetails}
-\OutlinePoint{Approximate an ODE on a grid: replace \(y'\) by the forward quotient.}
-\begin{OutlineDetails}
-\OutlineDetail{Example.} For the notes' equation \(5y'-3y=0\), use \(x_n=nh\) and replace \(y'(x_n)\) by a forward difference. Each update multiplies the previous value by the same factor. The recurrence is solved exactly; the approximation is its use as a model of the differential equation at a nonzero mesh size.
-\[
-\frac{y_{n+1}-y_n}{h}=\frac35 y_n,\qquad
-y_n=y_0(1+3h/5)^n.
-\]
-The continuous solution is \(y=y_0e^{3x/5}\), since the trial gives
-\(5\lambda-3=0\). To compare at fixed \(x\), take \(h=x/n\) and let
-\(n\to\infty\): \(y_n=y_0(1+3x/(5n))^n\to y_0e^{3x/5}\).
-This is not the limit at fixed \(h\).
-\end{OutlineDetails}
-\OutlinePoint{Exact series: match powers to find the next coefficient.}
-\begin{OutlineDetails}
-\OutlineSub Use \(y=\sum_{n\ge0}a_nx^n\). Multiplying the equation by \(x\) puts \(xy'\) and \(xy\) on the same power scale: their coefficients at \(x^n\) are \(na_n\) and \(a_{n-1}\), respectively. Unlike the mesh recurrence, the sequence here consists of coefficients, not values of \(y\) at grid points.
-\[
-5na_n-3a_{n-1}=0\quad(n\ge1),\qquad
-a_n=a_0\frac{(3/5)^n}{n!},\qquad y(x)=a_0e^{3x/5}.
-\]
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-30--33}{Forced linear equations: pick a particular solution}{30--33}
-\begin{OutlinePoints}
-\OutlinePoint{Forced linear equation: find \(y_p\), then fit \(y_c\) to the data.}
-\begin{OutlineDetails}
-\OutlineSub Write \(L[y]=f\) with \(L\) linear. Adding a homogeneous solution to one particular solution does not change the forcing; subtracting any two forced solutions cancels it. Find a particular solution without imposing the initial condition, then fix the homogeneous amplitude using that condition.
-\[
-L[y_p]=f,\quad L[y_c]=0,\qquad y=y_c+y_p.
-\]
-\OutlineDetail{Constant forcing \(ay'+by=F\).}
-For \(b\ne0\), try \(y_p=F/b\); for \(b=0\) and \(a\ne0\), take
-\(y_p=(F/a)x\). Check that the trial survives the operator before
-fitting its coefficient.
-
-\OutlineSub For \(5y'-3y=10\), this gives \(y_p=-10/3\) and
-\(y_c=Ae^{3x/5}\), hence \(y=Ae^{3x/5}-10/3\).
-An actually nonzero forcing term means \(y\equiv0\) is not a solution.
-\end{OutlineDetails}
-
-\OutlinePoint{Exponential forcing: compare the forcing rate with the free rate.}
-\begin{OutlineDetails}
-\OutlineDetail{Different rates.} For \(y'+k_b y=C e^{-k_a t}\)
-with \(k_b\ne k_a\), use \(y_p=C e^{-k_a t}/(k_b-k_a)\).
-\OutlineDetail{Matching rates.} At \(k_b=k_a\), use \(y_p=Ct e^{-k_a t}\).
-\OutlineDetail{Example.} For the radioactive chain \(A\xrightarrow{k_a}B\xrightarrow{k_b}C\),
-\(a'=-k_a a\) and \(b'=k_a a-k_b b\). With \(a(0)=a_0\),
-\(a(t)=a_0e^{-k_at}\) drives \(b'+k_b b=k_aa_0e^{-k_at}\).
-When \(k_a\ne k_b\), the exponential is an eigenfunction of the
-left-hand operator with nonzero eigenvalue:
-\[
-(D+k_b)e^{-k_at}=(k_b-k_a)e^{-k_at},\qquad
-b(t)=De^{-k_bt}+\frac{k_a a_0}{k_b-k_a}e^{-k_at}.
-\]
-Thus \(b(0)=0\) gives
-\(b(t)=k_a a_0(e^{-k_at}-e^{-k_bt})/(k_b-k_a)\).
-At equal rates the bare exponential is homogeneous; the integrating
-factor below explains the extra \(t\).
-\end{OutlineDetails}
-\OutlinePoint{Integrating factor: choose it to complete a product.}
-\begin{OutlineDetails}
-\OutlineSub First put the coefficient of \(y'\) equal to \(1\) on an interval where division is valid. Comparing \(\mu y'+\mu p y\) with \((\mu y)'\) gives \(\mu'=p\mu\). A convenient normalisation incorporates the initial data without a second constant.
-\[
- y'+p(x)y=q(x),\qquad
- \boxed{\mu(x)=\exp\!\left(\int_{x_0}^{x}p(s)\,ds\right)},\qquad
- (\mu y)'=\mu q.
-\]
-\[
- y(x)=\mu(x)^{-1}\left[y(x_0)+\int_{x_0}^{x}\mu(s)q(s)\,ds\right].
-\]
-A nonzero constant multiple of \(\mu\) works just as well. Without
-specified initial data, write \(\mu y=\int\mu q\,dx+C\).
-For \(xy'+(1-x)y=1\), divide on \(x>0\) to get \(p=1/x-1\),
-\(q=1/x\). Then \(\mu=xe^{-x}\), so
-\[
- (xe^{-x}y)'=e^{-x},\qquad
- y(x)=\frac{Ce^x-1}{x}.
-\]
-Finiteness as \(x\to0\) forces \(C=1\), with limit \(1\). The same
-formula comes from integrating separately on \(x<0\); the leading
-coefficient vanishes at zero, so standard form does not apply there.
-
-\OutlineSub In the radioactive chain, \(\mu(t)=e^{k_b t}\). For equal rates
-\(k_a=k_b=k\), the transformed forcing becomes constant:
-\[
- (e^{kt}b)'=ka_0,\qquad b(t)=(D+ka_0t)e^{-kt}.
-\]
-The factor \(t\) changes the homogeneous exponential into a forced mode:
-\((D_t+k)(te^{-kt})=e^{-kt}\), where \(D_t=d/dt\).
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\PartBookmark{first-nonlinear}{First-order nonlinear and discrete equations}
-\Unit{de-34--37}{First-order nonlinear equations: separation and exactness}{34--37}
-\begin{OutlinePoints}
-\OutlinePoint{Separable: put all \(y\)-terms with \(dy\) and \(x\)-terms with \(dx\).}
-\begin{OutlineDetails}
-\OutlineSub The general form here is \(Q(x,y)y'+P(x,y)=0\), with nonlinear
-dependence on \(y\) allowed. If rearrangement separates the variables, integrate:
-\[
-q(y)\,dy=p(x)\,dx
-\quad\Longrightarrow\quad
-\int_{y_0}^{y}q(v)\,dv=\int_{x_0}^{x}p(u)\,du.
-\]
-In the common case \(y'=g(x)h(y)\), check the constant solutions \(h(y)=0\) before dividing by \(h\). Work on intervals where the division is valid; similarly retain absolute values from logarithmic antiderivatives until the interval and branch are decided. An implicit relation can be the natural answer, even when solving explicitly for \(y\) is awkward.
-
-\OutlineDetail{Example.} For Naylor's \((x^2y-3y)y'-2xy^2=4x\), regroup as
-\(y(x^2-3)y'=2x(2+y^2)\). On intervals where \(x^2\ne3\),
-\[
- \frac{y\,dy}{2+y^2}=\frac{2x\,dx}{x^2-3},\qquad
- \tfrac12\ln(2+y^2)=\ln|x^2-3|+C.
-\]
-Thus \(\sqrt{2+y^2}=A|x^2-3|\) with \(A>0\); choose a real
-branch of \(y\) as permitted by the initial condition and by the
-original equation.
-\end{OutlineDetails}
-
-\OutlinePoint{Exact equation: test \(P_y=Q_x\), then integrate to find \(F\).}
-\begin{OutlineDetails}
-\OutlineSub Matching cross partials is necessary and, for \(C^1\) coefficients on a
-simply connected open domain, sufficient for \(P\,dx+Q\,dy=dF\).
-The chain rule then gives \(F(x,y(x))=\text{constant}\).
-\[
-F_x=P,\qquad F_y=Q,\qquad \boxed{P_y=Q_x}.
-\]
-To recover \(F\), integrate \(P\) with respect to \(x\), retaining an arbitrary function of \(y\). Differentiate that antiderivative with respect to \(y\) and compare with \(Q\):
-\[
-F(x,y)=\int_{x_*}^{x}P(s,y)\,ds+g(y),\qquad
-g'(y)=Q(x,y)-\partial_y\!\int_{x_*}^{x}P(s,y)\,ds.
-\]
-Use this formula locally where the integration path lies in the domain. Exactness makes the difference depend only on \(y\). The initial condition selects the level \(F(x_0,y_0)\); where \(F_y\ne0\), a level curve locally gives \(y\) as a function of \(x\). A level set may have multiple branches or contain points at which this graph description fails.
-
-
-\OutlineSub Here simply connected means path connected and every loop can be
-contracted to a point within the domain. On domains with a hole the
-cross-partial test alone does not ensure a single-valued potential.
-For \(6y(y-x)y'+2x-3y^2=0\), take \(P=2x-3y^2\) and
-\(Q=6y^2-6xy\), which share cross partial \(-6y\). Integrating \(P\)
-gives \(F=x^2-3xy^2+h(y)\); matching \(F_y=Q\) requires
-\(h'=6y^2\), hence
-\[
- x^2-3xy^2+2y^3=C.
-\]
-The cubic term is needed to produce \(6y^2\) on differentiation.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-37--43}{Reading solution curves and continuous stability}{37--43}
-\begin{OutlinePoints}
-\OutlinePoint{Sketch without solving: plot \(f(t,y)\) as the slope.}
-\begin{OutlineDetails}
-\OutlineDetail{Slope field.} Draw slope \(f(t,y)\) at each sample point;
-follow these directions from the initial point.
-\OutlineDetail{Isoclines and equilibria.} An isocline collects equal slopes.
-The zero-slope isocline need not be an equilibrium: \(y=C\) requires zero
-slope for all relevant \(t\).
-\MapCaution{Tangent directions alone do not imply no crossings. Uniqueness,
-for example from local Lipschitz continuity in \(y\), is also required.}
-\[
-\text{isocline: } f(t,y)=k,\qquad
-\text{equilibrium: } f(t,C)=0\text{ for all }t.
-\]
-
-\OutlineSub For \(y'=t(1-y^2)\), keep \(y\equiv\pm1\) before separating.
-On other branches, partial fractions give
-\[
- \frac12\ln\left|\frac{1+y}{1-y}\right|=\frac12t^2+C,\qquad
- y(t)=\frac{A-e^{-t^2}}{A+e^{-t^2}},\qquad
- A=\frac{1+y_0}{1-y_0}\ \ (y(0)=y_0\ne1).
-\]
-Use the interval containing the initial value on which the denominator
-does not vanish; \(A=0\) also recovers the constant \(-1\).
-For \(t>0\), the slopes are positive for \(|y|<1\) and negative for
-\(|y|>1\), reversing for \(t<0\). The slope-\(d\) isocline is
-\(t(1-y^2)=d\); for \(t\ne0\) this is \(y^2=1-d/t\), with real
-branches only where the right-hand side is nonnegative. The zero
-isocline also contains \(t=0\), but the two horizontal equilibria
-are \(y=\pm1\).
-\end{OutlineDetails}
-
-\OutlinePoint{Time-dependent stability: integrate the linearised rate.}
-\begin{OutlineDetails}
-\OutlineSub Set \(y=C+\varepsilon\), with \(y(t_0)=C+\varepsilon_0\). If \(f\) is \(C^2\) in \(y\) locally, expand at \(C\); the constant term vanishes. Distinguish the exact perturbation from the solution of the linearised equation with the same initial data.
-\[
-\varepsilon'=f_y(t,C)\varepsilon+O(\varepsilon^2),\qquad
-\tilde\varepsilon' = f_y(t,C)\tilde\varepsilon.
-\]
-\[
-\tilde\varepsilon(t)=\varepsilon_0
- \exp\!\left(\int_{t_0}^{t} f_y(s,C)\,ds\right).
-\]
-The integral, not just the instantaneous sign, governs the linearised size in a time-dependent equation. Do not extrapolate an unstable linearisation after the perturbation becomes large.
-
-\OutlineDetail{Example.} For the same example \(f_y(t,\pm1)=\mp2t\). At \(t_0=0\),
-the linearized deviations are
-\(\tilde\varepsilon(t)=\varepsilon_0 e^{-t^2}\) at \(+1\) and
-\(\tilde\varepsilon(t)=\varepsilon_0 e^{t^2}\) at \(-1\). Thus nearby
-solutions are attracted to \(+1\) and repelled from \(-1\) in forward
-time, as the explicit family and the \(t>0\) slopes also show.
-\end{OutlineDetails}
-
-\OutlinePoint{Autonomous stability: find \(f(C)=0\), then check signs.}
-\begin{OutlineDetails}
-\OutlineSub On the phase line for \(y'=f(y)\), point arrows toward higher \(y\)
-where \(f>0\) and toward lower \(y\) where \(f<0\). At an equilibrium \(C\):
-\[
-f'(C)<0:\ \text{local attraction},\qquad
-f'(C)>0:\ \text{local repulsion}.
-\]
-Here \(\tilde\varepsilon(t)=\varepsilon_0e^{f'(C)(t-t_0)}\).
-If \(f'(C)=0\), decide from the signs of \(f\) on either side or
-the first relevant higher-order term, not the linearization.
-The portrait is independent of the time origin: a time translate
-solves the same autonomous equation wherever defined.
-Where \(f(y)\ne0\), separation gives \(\int dy/f(y)=t+\text{constant}\),
-which also exposes the freedom to translate the time origin.
-
-\OutlineSub For \(A+B\to C+D\), use \(a=a_0-c\), \(b=b_0-c\) with \(c(0)=0\)
-and positive rate coefficient \(\lambda\). The mass-action model is
-\[
- c'=\lambda(a_0-c)(b_0-c)=f(c),\qquad
- f'(c)=\lambda(2c-a_0-b_0).
-\]
-If \(a_0<b_0\), the physical interval is \(0\le c\le a_0\).
-Here \(a_0\) is attracting since \(f'(a_0)=\lambda(a_0-b_0)<0\);
-\(b_0\) is repelling mathematically but outside that interval.
-The sign is positive below \(a_0\) and above \(b_0\), negative between
-the roots. If \(a_0=b_0\), the roots coalesce; the physical trajectories
-still approach the root from below by the sign of the quadratic.
-
-\OutlineDetail{Example.} In the population model with births \(\alpha y\) and deaths
-\(\beta y+\gamma y^2\), put \(\lambda=\alpha-\beta\).
-For \(\lambda,\gamma>0\) the carrying capacity is
-\(K=\lambda/\gamma\), so
-\[
- y'=\lambda y-\gamma y^2=\lambda y(1-y/K),\qquad
- f'(0)=\lambda,\quad f'(K)=-\lambda.
-\]
-Thus \(0\) repels and \(K\) attracts; positive populations grow below
-\(K\) and decline above it. The coefficient of the quadratic death term
-is not itself the carrying capacity.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-44--46}{Discrete dynamics: fixed points and their multipliers}{44--46}
-\begin{OutlinePoints}
-\OutlinePoint{Discrete stability: solve \(f(x_f)=x_f\), then test \(m=f'(x_f)\).}
-\begin{OutlineDetails}
-\OutlineSub The first-order map \(x_{n+1}=f(x_n)\) is the model, not a difference
-approximation to an ODE. Each start determines the forward sequence
-by substitution, but different starts can map to the same next point.
-\[
-x_n=x_f+\varepsilon_n,\qquad
-\varepsilon_{n+1}=f'(x_f)\varepsilon_n+O(\varepsilon_n^2)\quad(f\text{ locally }C^2).
-\]
-With \(m=f'(x_f)\), the linearised perturbation is \(\tilde\varepsilon_n=m^n\varepsilon_0\), measured from index zero. The magnitude controls growth or decay; the sign controls whether small deviations alternate sides.
-\[
-|m|<1:\ \text{local attraction},\qquad
-|m|>1:\ \text{local repulsion}.
-\]
-At \(m=\pm1\) the linearised magnitude is constant, so higher-order behaviour must decide. A large negative multiplier is unstable, unlike a negative coefficient in the scalar continuous-time equation.
-\end{OutlineDetails}
-\OutlinePoint{Logistic map: find admissible fixed points, then test their multipliers.}
-\begin{OutlineDetails}
-\OutlineSub For \(f(x)=rx(1-x)\) and \(r>0\), retain the root \(x_f=0\) before dividing the fixed-point equation by \(x_f\). The second root lies strictly inside the population interval only for \(r>1\).
-The continuous logistic law serves as an analogue, not as the same recurrence.
-\[
-x_f=0,\ 1-\frac1r,\qquad
-f'(0)=r,\qquad f'\!\left(1-\frac1r\right)=2-r.
-\]
-Zero attracts for \(0<r<1\) and repels for \(r>1\). The positive fixed point attracts for \(1<r<3\) and repels for \(r>3\); nearby convergence alternates sides for \(2<r<3\). On \([0,1]\) the map takes values between \(0\) and \(r/4\), so the interval is invariant for \(0\le r\le4\). This bound follows from the graph's maximum, not from fixed-point stability. For \(r>4\), the input \(1/2\) maps above \(1\).
-\end{OutlineDetails}
-\OutlinePoint{Cobweb: move vertically to the graph, horizontally to the diagonal.}
-\begin{OutlineDetails}
-\OutlineSub Move vertically to the graph \(y=f(x)\) to obtain the next value, then horizontally to \(y=x\) to reuse that value as the next input. The graph and diagonal intersect at fixed points. For \(0<r<1\),
-\(0\le x_{n+1}\le r x_n\) on the invariant unit interval, so every
-such start converges to zero, as in Naylor's cobweb (diagram details non-examinable).
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\PartBookmark{second-linear}{Second-order linear equations}
-\Unit{de-47--52}{Second-order linear equations: complementary modes}{47--52}
-
-\begin{OutlinePoints}
-\OutlinePoint{Second-order linear: work where \(a\ne0\), then add two free modes and \(y_p\).}
-\begin{OutlineDetails}
-\OutlineSub Write $L[y]=ay''+by'+cy=f$. Work on a connected interval where
-$a\ne0$ and $b/a,c/a,f/a$ are continuous; this is a regular interval.
-A pair $y_1,y_2$ is independent if no nonzero constant pair
-$(C_1,C_2)$ makes $C_1y_1+C_2y_2$ vanish identically.
-\[
-  L[y_1]=L[y_2]=0,\quad L[y_p]=f
-  \quad\Longrightarrow\quad
-  \boxed{y=Ay_1+By_2+y_p}.
-\]
-Only the complementary modes form a vector space. Changing $y_p$
-adds or subtracts a complementary function, not a third degree of
-freedom. Initial data determine $A,B$ after subtracting the value and
-derivative of the particular integral.
-
-\OutlineSub Linearity means \(L[\alpha y+\beta z]=\alpha L[y]+\beta L[z]\).
-For \(n\) functions, independence means \(\sum_j c_jy_j\equiv0\)
-only for \(c_j=0\) for all \(j\).
-\end{OutlineDetails}
-
-\OutlinePoint{Constant coefficients: solve the characteristic quadratic, then choose the basis.}
-\begin{OutlineDetails}
-\OutlineDetail{Characteristic equation.} For real constant
-\(a,b,c\), \(a\ne0\), \(L[e^{\lambda x}]=P(\lambda)e^{\lambda x}\)
-with \(\boxed{P(\lambda)=a\lambda^2+b\lambda+c}\).
-Read the root type from the sign of \(b^2-4ac\).
-\OutlineDetail{Distinct real roots \(\lambda_1,\lambda_2\).}
-Use \(y_c=Ae^{\lambda_1x}+Be^{\lambda_2x}\).
-\OutlineDetail{Conjugate pair \(\alpha\pm i\beta\), \(\beta\ne0\).}
-Take real and imaginary parts: \(y_c=e^{\alpha x}(A\cos\beta x+B\sin\beta x)\).
-The real coefficients \(A,B\) are unrestricted.
-\OutlineDetail{Repeated root \(\lambda\).} Use \(y_c=e^{\lambda x}(A+Bx)\).
-
-\OutlineSub For \(y''-5y'+6y=0\), \(P=(\lambda-2)(\lambda-3)\), giving
-\(Ae^{2x}+Be^{3x}\). For \(y''+4y=0\), Euler's identity gives
-\(Ae^{2ix}+Be^{-2ix}=(A+B)\cos 2x+i(A-B)\sin 2x\).
-\end{OutlineDetails}
-
-\OutlinePoint{Repeated root: why the extra \(x\) works.}
-\begin{OutlineDetails}
-\OutlineSub For a double root, $P(\lambda)=P'(\lambda)=0$; the quick substitution check is
-\[
-  L[xe^{\lambda x}]=e^{\lambda x}\bigl(xP(\lambda)+P'(\lambda)\bigr)=0.
-\]
-The two modes have ratio $x$, so they are not proportional.
-Detuning gives the same second mode by retaining the normalized
-difference rather than taking the two exponentials separately:
-\[
-  \frac{e^{(\lambda+\epsilon)x}-e^{(\lambda-\epsilon)x}}
-       {2\epsilon}\longrightarrow xe^{\lambda x}.
-\]
-In the notes' example, replace \(y''-4y'+4y=0\) by
-\(y''-4y'+(4-\epsilon^2)y=0\); the roots are \(2\pm\epsilon\).
-Each coefficient may grow like \(1/\epsilon\), but the quadratic
-Taylor remainders still vanish as \(O(\epsilon)\) for fixed \(x\).
-
-\OutlineSub With coefficients $A_\epsilon,B_\epsilon$ at the two detuned
-roots, fixed $y(0)=C$, $y'(0)=D$ require
-$A_\epsilon+B_\epsilon=C$ and
-$\epsilon(A_\epsilon-B_\epsilon)=D-\lambda C$. The finite limit
-is $e^{\lambda x}[C+(D-\lambda C)x]$.
-\MapCaution{Setting $\epsilon=0$ on each exponential before imposing
-the initial data loses the second mode.}
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-53}{Reduction of order: one homogeneous solution is known}{53}
-
-\begin{OutlinePoints}
-\OutlinePoint{One known homogeneous solution: set \(y_2=vy_1\).}
-\begin{OutlineDetails}
-\OutlineSub Normalize to $y''+p(x)y'+q(x)y=0$. On an interval where $y_1\ne0$,
-take $v(x_0)=0$ and use
-\[
- \boxed{y_2(x)=y_1(x)\int_{x_0}^{x}
-       \frac{\exp(-\int_{x_0}^{t}p(s)\,ds)}{y_1(t)^2}\,dt.}
-\]
-\OutlineDetail{Where the formula comes from.}
-Differentiate $y_2=vy_1$:
+\section{Calculus and integration}
+\topic{Differentiation and order of magnitude}{5--7}
+\term{Derivative} At a point $x_0$ the derivative $f'(x_0)$ is the
+two-sided limit
 \[
- y_2'=v'y_1+vy_1',\qquad
- y_2''=v''y_1+2v'y_1'+vy_1''.
+ \lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}.
 \]
-The terms in $v$ collect into $v(y_1''+py_1'+qy_1)=0$ by
-the equation for $y_1$. The remaining terms are
+It exists iff both one-sided limits exist and agree. For example,
+$|x|$ has slopes $-1,1$ from the two sides at zero. Equivalently,
 \[
- y_1 v''+(2y_1'+py_1)v'=0,\qquad
- u'+\left(2\frac{y_1'}{y_1}+p\right)u=0,\quad u=v'.
+ \boxed{f(x_0+h)=f(x_0)+hf'(x_0)+o(h).}
 \]
-\OutlineDetail{Solve for \(u\), then integrate for \(v\).}
-The integrating factor for $u$ is $y_1^2 e^{\int p}$, up to a
-constant factor. With $x_0$ in the nonzero interval,
-\[
- v'(x)=\frac{C}{y_1(x)^2}
-         \exp\!\left(-\int_{x_0}^{x}p(s)\,ds\right).
-\]
-
-\OutlineDetail{Why this is a second mode.}
-The displayed formula takes $C=1$. Keeping $C\ne0$ makes $v'$
-nonzero; an integration constant in $v$ only adds a multiple of
-$y_1$. With the displayed choices,
-$y_2(x_0)=0$ and $y_2'(x_0)=1/y_1(x_0)$, so this pair has
-Wronskian $1$ at the base point.
-
-\OutlineSub For \(y''-4y'+4y=0\), \(y_1=e^{2x}\) gives \(2y_1'/y_1+p=4-4=0\).
-Hence \(v=Ax+B\), so \(xe^{2x}\) is a second mode.
-\end{OutlineDetails}
-
-\OutlinePoint{Know which interval the formula uses.}
-\begin{OutlineDetails}
-\item[]
-\MapCaution{Do not run the integral through a zero of \(y_1\).}
-A zero of $y_1$ can break this quotient formula even if the
-original ODE is regular there. For a regular equation, the
-solution obtained on a subinterval can be continued by taking
-its state as initial data, without dividing by $y_1$ at the zero.
-The formula is for the homogeneous equation with one known
-solution; variation of parameters instead uses \emph{two} known
-homogeneous modes to handle a forcing term.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-54--57}{Phase space, the Wronskian and Abel's identity}{54--57}
-
-\begin{OutlinePoints}
-\OutlinePoint{State form: take \(Y=(y,y',\ldots,y^{(n-1)})^{\mathsf T}\).}
-\begin{OutlineDetails}
-\OutlineSub For an \(n\)th-order linear equation with nonzero leading coefficient,
-\(Y=(y,y',\ldots,y^{(n-1)})^{\mathsf T}\) is the state in
-\(n\)-dimensional phase space. The equation determines \(y^{(n)}\)
-from that state; when derivatives exist, differentiating it successively
-determines the higher Taylor coefficients at \(x_0\). Taylor coefficients
-alone do not establish uniqueness for nonanalytic solutions; on regular
-intervals use the first-order system.
-
-\OutlineSub For normalized $y''+py'+qy=g$, the state $Y=(y,y')^{\mathsf T}$ obeys
-\[
- Y'=\begin{pmatrix}0&1\\-q&-p\end{pmatrix}Y
-                +\binom 0g.
-\]
-On a regular interval, $Y(x_0)$ fixes a unique solution.
-For a homogeneous pair, match initial data by solving the
-two-by-two system with columns $Y_1(x_0),Y_2(x_0)$. For a forced
-equation first subtract $Y_p(x_0)$ from the prescribed state.
-\end{OutlineDetails}
-
-\OutlinePoint{Testing independence: evaluate the Wronskian at one point.}
-\begin{OutlineDetails}
-\item[]
-\[
- W=\det(Y_1,Y_2)=
- \begin{vmatrix}y_1&y_2\\ y_1'&y_2'\end{vmatrix}
-  =y_1y_2'-y_1'y_2.
-\]
-For $n$ functions, the determinant has column
-$(y_j,y_j',\ldots,y_j^{(n-1)})^{\mathsf T}$.
-\OutlineDetail{\(W(x_0)\ne0\).} Independent, even for arbitrary functions.
-\OutlineDetail{\(W(x_0)=0\).} Dependent if both are solutions of the same
-homogeneous ODE on a regular interval: choose a nontrivial combination
-with zero initial state, then apply uniqueness.
-\MapCaution{\(W\equiv0\) does not prove dependence for arbitrary functions.}
-
-\OutlineSub For \(y''+4y=0\), the states of \(\cos 2x\) and \(\sin 2x\) are
-\[
- Y_1=\binom{\cos 2x}{-2\sin 2x},\qquad
- Y_2=\binom{\sin 2x}{2\cos 2x},\qquad W=2.
-\]
-Differentiating a constant-coefficient dependence of the functions
-gives the same dependence of the state columns. Independent state
-columns form a fundamental matrix.
-\end{OutlineDetails}
-
-\OutlinePoint{Abel: normalise first, then integrate \(W'=-pW\).}
-\begin{OutlineDetails}
-\OutlineSub Normalize the leading coefficient before identifying $p$.
-Differentiating $W$ and using $y_i''=-p y_i'-q y_i$ gives
-\[
- W'=y_1y_2''-y_1''y_2=-pW,\qquad
- \boxed{W(x)=W(x_0)\exp\!\left(-\int_{x_0}^x p(t)\,dt\right).}
-\]
-If $p=0$, $W$ is constant; otherwise it changes by the exponential
-factor, never crossing zero. For a system $Y'=MY$, the determinant
-of a solution matrix satisfies $W'=(\operatorname{tr}M)W$;
-with the convention $Y'+AY=0$ the sign is instead negative.
-For the scalar second-order equation, the state matrix has trace $-p$.
-
-\OutlineSub The two homogeneous states are thus either collinear everywhere or
-independent everywhere on the regular interval. For Bessel's equation
-\[
- x^2y''+xy'+(x^2-n^2)y=0,\qquad
- p(x)=1/x,\qquad W(x)=W(x_0)x_0/x,
-\]
-with \(x,x_0\) on the same side of zero. Abel gives this dependence
-without solving the equation (some half-integer orders admit elementary forms).
-\end{OutlineDetails}
-
-\OutlinePoint{Recover reduction of order from a given Wronskian.}
-\begin{OutlineDetails}
-\OutlineSub For a known $y_1$,
-\[
- \left(\frac{y_2}{y_1}\right)'=\frac{W}{y_1^2}
- \quad(y_1\ne0).
-\]
-Use Abel to find the right-hand side, then integrate. The quotient
-calculation must stay where $y_1\ne0$; the determinant calculation
-only needs the original regular interval.
-\end{OutlineDetails}
-
-\OutlinePoint{Higher-order Abel: use the trace of the state matrix, with the correct sign.}
-\begin{OutlineDetails}
-\OutlineSub For \(y^{(3)}+p y''+q y'+r y=0\), take \(Y=(y,y',y'')^{\mathsf T}\).
-With the notes' sign convention \(Y'+AY=0\), the state matrix and
-determinant law are
-\[
- A=\begin{pmatrix}0&-1&0\\0&0&-1\\r&q&p\end{pmatrix},\qquad
- W(x)=W(x_0)\exp\!\left(-\int_{x_0}^{x}\operatorname{tr}A(t)\,dt\right).
-\]
-This law applies to the \(n\)-state system for a homogeneous linear
-equation of order \(n\).
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-58--59}{Equidimensional equations: a logarithmic change of variable}{58--59}
-
-\begin{OutlinePoints}
-\OutlinePoint{Euler--Cauchy cue: \(x^2\) multiplies \(y''\) and \(x\) multiplies \(y'\).}
-\begin{OutlineDetails}
-\OutlineSub The equation is $ax^2y''+bxy'+cy=f(x)$ with constant $a,b,c$ and
-$a\ne0$. Under $x\mapsto\mu x$, the factors $x$ and $x^2$ absorb
-the first and second chain-rule factors. The homogeneous equation
-is scale-invariant wherever the scaled function is defined.
-\MapCaution{Work on a connected interval in one side of \(x=0\).}
-Solving separately on both sides does not in itself give a
-solution through $0$.
-\end{OutlineDetails}
-
-\OutlinePoint{Homogeneous: try \(|x|^k\). Forced: change to \(z=\log|x|\).}
-\begin{OutlineDetails}
-\OutlineSub For \(x>0\), \(x^k\) is an eigenfunction of \(x\,d/dx\) with eigenvalue \(k\). On either side separately, trying $|x|^k$ makes $xy'=k|x|^k$ and
-$x^2y''=k(k-1)|x|^k$. Thus
-\[
- P_{\rm eq}(k)=ak(k-1)+bk+c=ak^2+(b-a)k+c.
-\]
-Alternatively put $z=\log|x|$ and $Y(z)=y(x)$ with
-$x=\pm e^z$ on the chosen side. Derivatives with respect to $z$
-encode the weighted $x$-derivatives:
-\[
- Y'=xy',\qquad Y''=xy'+x^2y'',\qquad
- \boxed{aY''+(b-a)Y'+cY=f(\pm e^z).}
-\]
-\OutlineDetail{Finish in \(z\), then substitute back.} Transform the
-forcing as well as the left-hand side and replace \(z\) by \(\log|x|\)
-after solving.
-\end{OutlineDetails}
-
-\OutlinePoint{Read the real homogeneous modes from the root type.}
-\begin{OutlineDetails}
-\OutlineDetail{Distinct real roots \(k_1,k_2\).} Use \(|x|^{k_1},|x|^{k_2}\).
-\OutlineDetail{Conjugate pair \(\alpha\pm i\beta\), \(\beta\ne0\).}
-Use \(|x|^\alpha\cos(\beta\log|x|)\) and \(|x|^\alpha\sin(\beta\log|x|)\).
-\OutlineDetail{Repeated real root \(k\).} Use \(|x|^k\) and
-\(|x|^k\log|x|\): \(ze^{kz}\) gives a factor \(\log|x|\), not \(x\).
-The same distinction applies to resonant particular trials.
-\OutlineDetail{Initial data.} For \(x_0\ne0\), pass the data to \(z\)-coordinates:
-\[
- z_0=\log|x_0|,\qquad Y(z_0)=y(x_0),\qquad
- Y'(z_0)=x_0y'(x_0).
-\]
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-60--62}{Undetermined coefficients and resonant forcing}{60--62}
-
-\begin{OutlinePoints}
-\OutlinePoint{Trig forcing: test \(P(ik)\), then choose the trial.}
-\begin{OutlineDetails}
-\OutlineDetail{Cue.} With real \(L=P(D)=aD^2+bD+c\), the forcing is
-\(C\cos kx\) or \(C\sin kx\), \(k>0\).
-\OutlineDetail{Nonresonant: \(P(ik)\ne0\).}
-Try \(y_p=A\cos kx+B\sin kx\).
-\OutlineDetail{Resonant: \(P(ik)=0\).}\par\nopagebreak
-\noindent\hspace*{.7em}\(\boxed{y_p=x(A\cos kx+B\sin kx)}\).
-\OutlineDetail{Match.} Substitute and match the sine and cosine coefficients.
-\MapCaution{Keep both trig terms even if the forcing has only one;
-the particular solution need not have the same phase.}
-\OutlineDetail{Example.} For \(y''+y=\sin x\), the trial gives
-\(y_p=-\tfrac12x\cos x\).
-\end{OutlineDetails}
-
-\Needspace{3\baselineskip}
-\OutlinePoint{General rule: read the exponent, then its multiplicity.}
-\begin{OutlineDetails}
-\OutlineDetail{Trial.} Split sums by linearity. For
-\(e^{mx}q_n(x)\), with \(q_n\) of degree \(n\), try
-\(\boxed{y_p=x^s e^{mx}(A_nx^n+\cdots+A_0)}\).
-\OutlineDetail{Power \(s\).} Use \(s=0\) if \(P(m)\ne0\);
-otherwise use the multiplicity of \(m\) as a root.
-\OutlineDetail{Special cases.} Polynomial: use \(m=0\) and keep all lower
-powers. For \(Ce^{mx}\) with \(P(m)\ne0\), the coefficient is \(C/P(m)\).
-Trig: use \(m=ik\); a nonreal root of a real quadratic is simple, so the
-resonant multiplier is \(x\).
-
-\OutlineDetail{Why the extra factor?}
-The shift \(P(D)[e^{mx}v]=e^{mx}P(D+m)v\) gives
-\(P(D+m)=D^sQ(D)\) with \(Q(0)\ne0\). If \(s>0\), an unadjusted
-degree-\(n\) trial cannot produce the degree-\(n\) forcing term.
-
-\OutlineSub For \(y''-5y'+6y=2x+e^{4x}\), try \(y_p=Ax+B+Ce^{4x}\).
-Matching gives \(2C=1,\ 6A=2,\ -5A+6B=0\). Hence
-\(y_p=\tfrac12e^{4x}+\tfrac13x+\tfrac5{18}\), with homogeneous
-part \(\alpha e^{3x}+\beta e^{2x}\).
-
-\OutlineDetail{Euler--Cauchy.}
-Apply the rule after changing to \(z=\log|x|\). The extra factor
-is \(z^s=(\log|x|)^s\); for a simple root \(k_i\) with forcing
-proportional to \(x^{k_i}\) on \(x>0\), \(y_p\propto x^{k_i}\log x\).
-\end{OutlineDetails}
-
-\OutlinePoint{Detuning: remove the divergent complementary part.}
-\begin{OutlineDetails}
-\OutlineSub At a simple root $\lambda$, subtract the complementary mode before
-letting the forcing exponent approach $\lambda$:
-\[
- \lim_{m\to\lambda}
- \frac{e^{mx}-e^{\lambda x}}{P(m)}
- =\frac{x e^{\lambda x}}{P'(\lambda)} .
-\]
-For $\ddot y+\omega_0^2y=\sin\omega_0t$, the same step removes
-$\sin\omega_0t/(\omega_0^2-\omega^2)$ from the detuned trial $\sin\omega t/(\omega_0^2-\omega^2)$, whose coefficient comes from applying the operator to $\sin\omega t$. The complementary part is $A\cos\omega_0t+B\sin\omega_0t$.
-Taking the ratio limit gives
-$-t\cos\omega_0t/(2\omega_0)$ for $\omega_0>0$.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-62--63}{Variation of parameters: two homogeneous modes are known}{62--63}
-
-\begin{OutlinePoints}
-\OutlinePoint{Two known complementary modes plus forcing: use variation of parameters.}
-\begin{OutlineDetails}
-\OutlineSub Write $y''+p y'+q y=g$, where $g=f/a$ if the original leading
-coefficient is $a(x)$. Pick independent homogeneous solutions
-$y_1,y_2$ on a regular interval. Abel ensures
-$W=y_1y_2'-y_1'y_2$ is nowhere zero there.
-Try $y_p=u(x)y_1+v(x)y_2$. There are two unknown multiplier
-functions, so impose a condition that removes their derivatives
-from $y_p'$:
-\[
- u'y_1+v'y_2=0,\qquad
- y_p'=u y_1'+v y_2',\qquad
- y_p''=u y_1''+v y_2''+u'y_1'+v'y_2'.
-\]
-The terms multiplying $u,v$ vanish in the normalized ODE, leaving
-$u'y_1'+v'y_2'=g$. This is also the state-basis equation
-$u'Y_1+v'Y_2=(0,g)^{\mathsf T}$.
-\end{OutlineDetails}
-
-\OutlinePoint{Solve the small linear system before integrating.}
-\begin{OutlineDetails}
-\item[]
-\[
- \begin{pmatrix}y_1&y_2\\y_1'&y_2'\end{pmatrix}
- \binom{u'}{v'}=\binom 0g,\qquad
- \binom{u'}{v'}=\frac1W\binom{-y_2g}{y_1g}.
-\]
-Use the same ordering in $W$ and in the two numerators. Interchanging
-the basis vectors changes the sign of $W$ but not the final solution.
-Using a common lower limit $x_0$ gives
-\[
- \boxed{y_p(x)=
- y_2(x)\int_{x_0}^{x}\frac{y_1(t)g(t)}{W(t)}\,dt
- -y_1(x)\int_{x_0}^{x}\frac{y_2(t)g(t)}{W(t)}\,dt.}
-\]
-Changing the lower limit adds homogeneous terms.
-With the displayed limits, $u(x_0)=v(x_0)=0$ and the chosen
-particular integral has both zero value and zero derivative at $x_0$.
-
-\OutlineSub For \(y''+4y=\sin 2x\), order the modes as \((y_1,y_2)=(\sin 2x,\cos 2x)\),
-so \(W=-2\). Variation of parameters gives
-\(u'=\tfrac14\sin4x\), \(v'=-\tfrac14(1-\cos4x)\).
-Taking base point zero,
-\[
- u=\frac{1-\cos4x}{16},\qquad v=-\frac{x}{4}+\frac{\sin4x}{16},
- \qquad y_p=\frac{\sin2x}{8}-\frac{x\cos2x}{4}.
-\]
-The sine coefficient \(1/8\) enforces zero initial derivative for
-this choice of limits. The final line on p.~63 uses a different
-sine coefficient; the difference is homogeneous and does not change
-the forcing. In particular, \(-x\cos 2x/4\) is itself a particular integral.
-\end{OutlineDetails}
-
-\OutlinePoint{Choosing a forced-equation method.}
-\begin{OutlineDetails}
-\OutlineDetail{Constant coefficients and a simple forcing trial.}
-Use undetermined coefficients.
-\OutlineDetail{Two independent modes; variable coefficients or general forcing.}
-Use variation of parameters; no special trial or separate resonance
-adjustment is needed. The integral formula is already a particular
-solution even without an elementary antiderivative. In either method, finish with $Ay_1+By_2+y_p$ and
-then impose the given data.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\PartBookmark{forcing-series}{Oscillators, impulses, recurrences and series}
-\Unit{de-64--67}{Damped and forced oscillation}{64--67}
-\begin{OutlinePoints}
-\OutlinePoint{Free oscillator: scale time by \(\omega_0\), then test \(\kappa\) against \(1\).}
-\begin{OutlineDetails}
-\OutlineSub For $m,k>0$, write the dimensional equation and scale time:
-\[
-m\ddot y+b\dot y+ky=F(t),\quad \omega_0^2=k/m,\quad
-\tau=\omega_0t,\quad \kappa=\frac{b}{2m\omega_0},\qquad
-y''+2\kappa y'+y=\frac{F(\tau/\omega_0)}{k}.
-\]
-The prime now differentiates in $\tau$: $\dot y=\omega_0y'$. The free characteristic polynomial is $\lambda^2+2\kappa\lambda+1$. Its two roots are $-\kappa\pm\sqrt{\kappa^2-1}$.
-\[
-y_c=
-\begin{cases}
-e^{-\kappa\tau}(A\cos\omega_d\tau+B\sin\omega_d\tau),
- &0\le\kappa<1,\ \omega_d=\sqrt{1-\kappa^2},\\
-e^{-\tau}(A+B\tau), &\kappa=1,\\
-Ae^{\lambda_+\tau}+Be^{\lambda_-\tau}, &\kappa>1.
-\end{cases}
-\]
-Underdamping gives oscillations inside a decaying envelope for $0<\kappa<1$; critical and overdamping do not oscillate. In the overdamped case $\lambda_+>\lambda_-$, so the slower mode controls the tail \OutlineCondition{unless its coefficient is zero}. At $b=0$ the free oscillations persist.
-\end{OutlineDetails}
-
-\OutlinePoint{Sinusoidal drive: compute the complex denominator before dividing.}
-\begin{OutlineDetails}
-\OutlineSub Take $F(t)=F_0\sin\omega t$, $\mu=b/m$, and $\Delta=\omega_0^2-\omega^2$.
-If $\Delta+i\mu\omega\ne0$, use the imaginary part of $Ce^{i\omega t}$.
-Each differentiation contributes $i\omega$:
-\[
-(\Delta+i\mu\omega)C=F_0/m,\qquad
-R^2=\Delta^2+(\mu\omega)^2,\qquad
-y_p=\frac{F_0}{mR^2}(\Delta\sin\omega t-\mu\omega\cos\omega t).
-\]
-For $F_0>0$ and $R>0$ the amplitude is $F_0/(mR)$, with lag $\phi$ determined by $\cos\phi=\Delta/R$ and $\sin\phi=\mu\omega/R$. A tangent alone loses the quadrant. For $b>0$ this periodic solution is the asymptotic steady response, but it will not generally meet the initial data without $y_c$.
-
-\OutlineSub Naylor's real trial is \(y_p=(F_0/m)(C\sin\omega t+D\cos\omega t)\).
-Sine and cosine matching give \(\Delta C-\mu\omega D=1\) and
-\(\mu\omega C+\Delta D=0\); in particular the cosine contribution of \(y_p''\)
-is \(-\omega^2D\). In dimensional time the underdamped complementary
-factor is \(e^{-\mu t/2}\), with free frequency
-\(\omega_{\rm free}=\sqrt{\omega_0^2-\mu^2/4}\), not the driving frequency \(\omega\).
-\end{OutlineDetails}
-\OutlinePoint{Zero damping and \(\omega=\omega_0\): multiply the sinusoidal trial by \(t\).}
-\begin{OutlineDetails}
-\OutlineSub When $b=0$ and $\omega=\omega_0>0$, the complex denominator vanishes: the trial is already a homogeneous mode. Differentiating the trial with its added time factor gives the secular response
-\[
-(D^2+\omega_0^2)(t\cos\omega_0t)=-2\omega_0\sin\omega_0t,\qquad
-y_p=-\frac{F_0}{2m\omega_0}t\cos\omega_0t .
-\]
-Large but bounded response at positive damping is not the same phenomenon as unbounded secular growth in the undamped model.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-68--72}{Impulses and step forcing}{68--72}
-\begin{OutlinePoints}
-\OutlinePoint{Short pulse: integrate its area to get the momentum jump.}
-\begin{OutlineDetails}
-\OutlineSub The impulse is $I=\lim_{\epsilon\downarrow0}\int_{T-\epsilon}^{T+\epsilon}F(t)\,dt$. For the oscillator with finite one-sided velocities and bounded displacement, integrating the equation across the pulse leaves
-\[
-m[\dot y]=I,\qquad [y]=0,\qquad [u]:=u(T^+)-u(T^-).
-\]
-There is not time for a finite displacement under bounded velocity. A sudden force changes momentum; its peak height alone does not determine the jump. More generally, a jump of $y$ would generate a $\delta'$ contribution to $y''$ and is excluded here.
-
-\OutlineSub Before taking the limit, the terms on the left of the integrated
-equation are \(m[\dot y]_{T-\epsilon}^{T+\epsilon}
-+b[y]_{T-\epsilon}^{T+\epsilon}+k\int_{T-\epsilon}^{T+\epsilon}y\,dt\).
-The damping contribution vanishes by continuity of \(y\); the spring
-contribution vanishes by boundedness.
-\end{OutlineDetails}
-\OutlinePoint{The delta samples a test function.}
-\begin{OutlineDetails}
-\item[]
-\[
-\int_a^b g(x)\delta(x-x_0)\,dx=
-\begin{cases}
-g(x_0),&a<x_0<b,\\
-0,&x_0\notin[a,b],
-\end{cases}
-\qquad \int_{\mathbb R}\delta(x)\,dx=1.
-\]
-Use $g$ continuous at $x_0$; an endpoint requires a separate convention. The notation $\delta$ is not a pointwise function with a numerical value at zero. A nonnegative unit-area pulse family converges to the delta if its mass outside every fixed neighbourhood of zero tends to zero. The unit mass is what survives when the forcing interval shrinks.
-
-\OutlineSub Naylor's concentrated pulse is
-\[
-D(t;\epsilon)=\frac{e^{-t^2/\epsilon^2}}{\epsilon\sqrt{\pi}},
-\qquad F_\epsilon(t)=I D(t-T;\epsilon).
-\]
-The delta acts as zero on test functions supported away from its centre.
-For the Gaussian, \(t=\epsilon u\) gives unit mass and tails tending to zero;
-the limiting action is \(I g(T)\). The pulse family need not be Gaussian.
-\end{OutlineDetails}
-\OutlinePoint{Impulse: solve off the impulse, then match displacement and velocity jump.}
-\begin{OutlineDetails}
-\OutlineSub For $a(x)y''+b(x)y'+c(x)y=f_{\rm reg}+J\delta(x-x_0)$ with smooth coefficients at $x_0$ and $a(x_0)\ne0$,
-\[
-\boxed{[y]=0,\qquad a(x_0)[y']=J}.
-\]
-Solve each side off the impulse, then join with these two trace conditions and the prescribed initial or boundary data. Do not try to substitute $x_0$ into the pointwise ODE. The sign in the jump is right minus left, independent of which side is computed first.
-
-\OutlineSub For \(y''-y=3\delta(x-\pi/2)\), \(y(0)=y(\pi)=0\),
-the off-centre branches are \(A\sinh x\) and \(C\sinh(\pi-x)\).
-At \(x=\pi/2\), continuity gives \(A=C\), whereas the derivative jump is
-\(- (C+A)\cosh(\pi/2)=3\). Thus \(A=C=-3/[2\cosh(\pi/2)]\).
-\end{OutlineDetails}
-\OutlinePoint{Force step: match displacement and velocity, then read the acceleration jump.}
-\begin{OutlineDetails}
-\OutlineSub The Heaviside function $H$ is zero for negative argument and one for positive argument, with distributional derivative \(H'=\delta\); equivalently
-\(H(x)=\int_{-\infty}^{x}\delta(t)\,dt\) away from \(x=0\). If the right-hand side instead has a finite jump of size $J$ with continuous coefficients and nonzero $a(x_0)$, the matching conditions are
-\[
-[y]=[y']=0,\qquad [y'']=J/a(x_0)
-\]
-when both one-sided second derivatives exist. The last relation follows by subtracting the one-sided ODEs once $y,y'$ are matched. An impulse changes velocity; a force step changes acceleration.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-73--74}{Second-order difference equations}{73--74}
-\begin{OutlinePoints}
-\OutlinePoint{Exact sequence versus a derivative approximation.}
-\begin{OutlineDetails}
-\OutlineSub On a uniform grid the centred second difference gives
-\[
-y''(x_n)\approx\frac{y_{n+1}-2y_n+y_{n-1}}{h^2}.
-\]
-This is a numerical approximation to a derivative, derived by adding the forward and backward Taylor expansions. By contrast, an equation prescribing the same combination of the sequence entries is an exact recurrence. Once posed, it propagates the sequence algebraically from its starting values.
-\end{OutlineDetails}
-
-\OutlinePoint{Homogeneous recurrence: try \(k^n\), then fit \(y_0,y_1\).}
-\begin{OutlineDetails}
-\item[]
-\[
-ay_{n+2}+by_{n+1}+cy_n=f_n,\qquad a\ne0,\qquad P(k)=ak^2+bk+c .
-\]
-For the homogeneous part, insertion of $k^n$ yields the characteristic polynomial. Distinct nonzero roots give $A k_1^n+B k_2^n$; a repeated nonzero root gives $(A+Bn)k^n$. For a complex conjugate pair $k=\rho e^{\pm i\theta}$ and real data use $\rho^n(A\cos n\theta+B\sin n\theta)$. Add a particular sequence and use $y_0,y_1$ to determine the two constants. If a root is zero, use the original recurrence rather than cancelling $k^n$.
-\end{OutlineDetails}
-
-\OutlinePoint{Forced recurrence: test the base in \(P\), then choose the trial.}
-\begin{OutlineDetails}
-\OutlineDetail{Geometric forcing \(Ck^n\).}
-If \(P(k)\ne0\), take \(Ck^n/P(k)\). If \(k\ne0\) is a root of
-multiplicity \(s\), multiply the trial by \(n^s\); for a simple root
-the coefficient of \(nk^n\) is \(C/[kP'(k)]\).
-\OutlineDetail{Polynomial forcing of degree \(d\).}
-Test \(P(1)\). Use a full degree-\(d\) polynomial if \(P(1)\ne0\);
-if \(1\) is a root of multiplicity \(s\), multiply that polynomial
-by \(n^s\). Keep the constant and lower coefficients until substitution.
-
-\OutlineSub With the forward shift $(Ey)_n=y_{n+1}$, the first two geometric
-tests follow from
-\[
-P(E)k^n=P(k)k^n,\qquad P(E)(nk^n)=k^n\bigl(nP(k)+kP'(k)\bigr).
-\]
-\end{OutlineDetails}
-
-\OutlinePoint{Long-run behavior: compare moduli of modes that are actually present.}
-\begin{OutlineDetails}
-\OutlineSub Absolute value, not numerical order, controls geometric growth. A strictly dominant nonzero mode present in the solution determines the successive-term ratio when no forcing term dominates. A negative root alternates signs, and tied moduli can prevent a limit. A repeated root contributes the extra factor $n$ even though the exponential base stays the same.
-
-\OutlineDetail{Example.} For Naylor's Fibonacci recurrence \(y_{n+2}=y_{n+1}+y_n\),
-\(y_0=y_1=1\), the roots are \(\phi_{1,2}=(1\pm\sqrt5)/2\), with
-\(\phi_2=-1/\phi_1\). Matching \(A+B=1,\ A\phi_1+B\phi_2=1\) gives
-\[
-y_n=\frac{\phi_1^{n+1}-\phi_2^{n+1}}{\sqrt5}
-\sim \frac{\phi_1^{n+1}}{\sqrt5},
-\qquad \lim_{n\to\infty}y_{n+1}/y_n=\phi_1 .
-\]
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-75--76}{Series solutions: choosing the expansion}{75--76}
-\begin{OutlinePoints}
-\OutlinePoint{Before choosing a series: normalise and test analyticity.}
-\begin{OutlineDetails}
-\OutlineSub For $p(x)y''+q(x)y'+r(x)y=0$, let $h=x-x_0$ and cancel removable
-factors in $q/p$ and $r/p$. Check at $h=0$:
-\OutlineDetail{Both \(q/p,r/p\) analytic.} Ordinary point: try Taylor.
-\OutlineDetail{Only the weighted pair \(A(h)=h\,q/p,\ B(h)=h^2r/p\) analytic.}
-Regular singular point: try Frobenius.
-\OutlineDetail{Either weighted coefficient not analytic.} Irregular singular.
-\MapCaution{A zero of the displayed \(p\) alone does not classify the point.}
-
-\OutlineSub Equivalently, write the ODE as \(P h^2y''+Qhy'+Ry=0\) with
-\(Q/P\) and \(R/P\) analytic at the singular point. For
-\((1-x^2)y''-2xy'+2y=0\), the only real singular points are \(\pm1\),
-each regular. For instance at \(1\), the weighted quotients are
-\(2x/(x+1)\) and \(-2(x-1)/(x+1)\).
-For \(\sin x\,y''+\cos x\,y'+2y=0\), let \(h=x-n\pi\).
-The weights \(h\cot h\) and \(2(-1)^nh^2/\sin h\) are analytic at \(h=0\),
-so all \(n\pi\) are regular singular.
-For \((1+\sqrt{x})y''-2y'+2y=0\), even the weighted quotient
-\(xq/p=-2x/(1+\sqrt{x})\) is not analytic at \(0\); the point is irregular singular.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-77--79}{Taylor and Frobenius coefficient matching}{77--79}
-\begin{OutlinePoints}
-\OutlinePoint{Ordinary point: try Taylor with \(a_0=y(x_0)\), \(a_1=y'(x_0)\).}
-\begin{OutlineDetails}
-\OutlineSub Take $y=\sum_{n\ge0}a_nh^n$. Substitute differentiated series, shift each summation to match powers of $h$, and solve for the later coefficients. At an ordinary point, two independent convergent Taylor solutions exist locally. Separate even and odd chains if the recurrence steps by two; that separation need not hold in a general equation.
-
-\OutlineSub For the equation \((1-x^2)y''-2xy'+2y=0\), expand at \(0\).
-Multiplying by \(x^2\) makes each term a sum in \(x^n\) or \(x^{n+2}\).
-At \(n\ge2\) the coefficient equation is
-\[
-n(n-1)a_n
- =\bigl((n-2)(n-3)+2(n-2)-2\bigr)a_{n-2}=n(n-3)a_{n-2}.
-\]
-The odd chain terminates at \(a_3=0\); the even chain gives
-\(a_{2j}=-a_0/(2j-1)\) for \(j\ge1\). Thus for \(|x|<1\),
-\(y=a_1x+a_0[1-\tfrac{x}{2}\log((1+x)/(1-x))]\).
-\end{OutlineDetails}
-\OutlinePoint{Regular singular point: try \(h^\sigma\) times a Taylor series.}
-\begin{OutlineDetails}
-\OutlineSub Use $y=h^\sigma\sum_{n\ge0}a_n h^n$, $a_0\ne0$, with $h>0$ and $h^\sigma=\exp(\sigma\log h)$; the exponent may be complex. Rewrite the equation as $h^2y''+Ahy'+By=0$ to keep the first power visible:
-\[
-h^2y''=\sum_{n\ge0}(n+\sigma)(n+\sigma-1)a_nh^{n+\sigma},
-\qquad hy'=\sum_{n\ge0}(n+\sigma)a_nh^{n+\sigma}.
-\]
-With $A(h)=\sum_{j\ge0}A_jh^j$ and $B(h)=\sum_{j\ge0}B_jh^j$, the coefficient of $h^\sigma$ forces the indicial equation:
-\[
-\boxed{I(\sigma)=\sigma(\sigma-1)+A_0\sigma+B_0=0.}
-\]
-For $n\ge1$, the new coefficient and all earlier coefficients separate:
-\[
-I(\sigma+n)a_n
-=-\sum_{j=1}^n\bigl(A_j(\sigma+n-j)+B_j\bigr)a_{n-j}.
-\]
-A regular singular point guarantees at least one Frobenius solution locally. The leading coefficient fixes normalisation; the recurrence does not normally create further free coefficients. If its denominator vanishes, inspect the compatibility condition rather than cancelling it or claiming a second pure series.
-
-\OutlineSub Naylor's worked recurrence corresponds to \(4xy''+2(1-x^2)y'-xy=0\)
-(the leading display and the sign after multiplication are inconsistent
-with that recurrence). Multiply this intended equation by \(x\); the lowest
-coefficient yields \(I(\sigma)=2\sigma(2\sigma-1)\). The first next coefficient
-forces \(a_1=0\) at either root, and
-\[
-2(n+\sigma)(2n+2\sigma-1)a_n
-  =(2n+2\sigma-3)a_{n-2}\quad(n\ge2).
-\]
-The starts are \(1+x^2/12+5x^4/672+\cdots\) and
-\(x^{1/2}(1+x^2/10+x^4/120+\cdots)\). These are independent;
-the second is not a Taylor series. For the equation as first printed
-(without the factor \(2\) before \(1-x^2\)), the indicial roots instead
-are \(0,3/4\).
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-80--81}{Frobenius: finding the second solution}{80--81}
-\begin{OutlinePoints}
-\OutlinePoint{Second Frobenius solution: subtract the smaller root from the larger.}
-\begin{OutlineDetails}
-\OutlineSub For real roots $\sigma_1\le\sigma_2$, test $d=\sigma_2-\sigma_1$.
-At recurrence step $n>0$ the coefficient is $I(\sigma+n)$.
-The larger-root recurrence never meets another zero there; the
-smaller one can meet a zero only at a positive integer gap.
-\end{OutlineDetails}
-
-\OutlinePoint{Noninteger gap: two pure series.}
-\begin{OutlineDetails}
-\OutlineSub If $\sigma_2-\sigma_1\notin\mathbb Z$, neither recurrence encounters a zero coefficient after the leading term. The two solutions are
-\[
-y_1=h^{\sigma_1}S_1(h),\qquad y_2=h^{\sigma_2}S_2(h),\qquad S_1(0)S_2(0)\ne0.
-\]
-They are independent because their leading powers differ. On the chosen side of the singularity the smaller exponent dominates as $h\downarrow0$ if its coefficient in the general solution is nonzero.
-\end{OutlineDetails}
-
-\OutlinePoint{Positive integer gap: first find \(y_1\) from the larger root.}
-\begin{OutlineDetails}
-\OutlineSub At step $n=d$ of the smaller-root recurrence, test the equation
-with coefficient $0$ on $a_n$:
-\OutlineDetail{Compatible.} The smaller-root series works with \(c=0\).
-\OutlineDetail{Incompatible.} Include the log term \(c\,y_1\log h\).
-\[
-y_1=h^{\sigma_2}S_1(h),\qquad
-y_2=h^{\sigma_1}S_2(h)+c\,y_1\log h .
-\]
-The zero coefficient alone does not decide whether the log is needed.
-\end{OutlineDetails}
-
-\OutlinePoint{Repeated root: a logarithm is unavoidable.}
-\begin{OutlineDetails}
-\OutlineSub For $\sigma_1=\sigma_2=\sigma$, there is only one pure Frobenius series up to scale; the second has the form above with both exponents $\sigma$ and $c\ne0$. Substitution produces log-free terms from the derivatives of the logarithm. For $L[y]=h^2y''+Ahy'+By$ and $L[y_1]=0$,
-\[ L[y_1\log h]=2hy_1'+(A-1)y_1.\]
-These terms can cancel the obstructed coefficient. Treat $c$ as fixed by the equation and the chosen normalisations, not as a third arbitrary integration constant.
-\end{OutlineDetails}
-
-\OutlinePoint{Keep series bookkeeping separate from the initial-value problem.}
-\begin{OutlineDetails}
-\OutlineSub First classify the expansion point and determine the exponents. Then pick the recurrence for the correct exponent and match powers before choosing constants. Initial data are imposed at an ordinary point of the interval unless the problem supplies a condition specifically at the singular point. A local Frobenius expansion is not a claim of convergence on the entire domain.
-
-\OutlineSub For the source example \(x^2y''-xy=0\), the indicial roots are \(0,1\).
-Coefficient matching requires
-\((n+\sigma)(n+\sigma-1)a_n=a_{n-1}\) for \(n\ge1\).
-For \(\sigma=1\), \(a_n=a_0/[n!(n+1)!]\). For \(\sigma=0\), the
-\(n=1\) equation reads \(0=a_0\), contradicting \(a_0\ne0\), so this
-positive integer gap really requires the logarithmic term. Its coefficient
-can be found by direct substitution or reduction of order.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\PartBookmark{applications}{Multivariable functions and applications}
-\Unit{de-83--86}{Directional derivatives, gradients and stationary points}{83--86}
-
-\begin{OutlinePoints}
-\OutlinePoint{Gradient and directional derivative.}
-\begin{OutlineDetails}
-\OutlineSub For differentiable $f(x,y)$, displacement $d\mathbf s=(dx,dy)$ gives
-\[
- df=f_x\,dx+f_y\,dy=d\mathbf s\cdot\nabla f,\qquad
- \nabla f=(f_x,f_y).
-\]
-If $d\mathbf s=\widehat{\mathbf s}\,ds$ with $|\widehat{\mathbf s}|=1$,
-the directional derivative at $\mathbf x_0$ is the rate per unit distance,
-\[
- D_{\widehat{\mathbf s}}f(\mathbf x_0)
- =\left.\frac{d}{ds}f(\mathbf x_0+s\widehat{\mathbf s})\right|_{s=0}
- =\widehat{\mathbf s}\cdot\nabla f(\mathbf x_0).
-\]
-With an arbitrary path velocity $\mathbf v$ the rate per unit path parameter
-is $\nabla f\cdot\mathbf v$; divide by $|\mathbf v|$ to obtain the rate per
-unit distance when $\mathbf v\ne0$.
-\end{OutlineDetails}
-
-\OutlinePoint{Gradient direction, magnitude and contours.}
-\begin{OutlineDetails}
-\OutlineDetail{Known direction.} For $\nabla f\ne0$, the rate is
-$|\nabla f|\cos\theta$, with $\theta$ measured from $\nabla f$ to the unit
-direction.
-\OutlineDetail{Steepest direction.} The maximum is $|\nabla f|$ along
-$\nabla f/|\nabla f|$; the opposite direction gives $-|\nabla f|$.
-\OutlineDetail{Along a contour.} Differentiate $f(\mathbf x(s))=c$:
-$\mathbf x'(s)\cdot\nabla f=0$, so the gradient is normal to a regular contour.
-\MapCaution{A vanishing directional derivative in just one direction is
-not stationarity.}
-\end{OutlineDetails}
-
-\OutlinePoint{Find stationary candidates by solving \(f_x=f_y=0\).}
-\begin{OutlineDetails}
-\OutlineDetail{Definition.} Stationary means the directional derivative
-vanishes in every unit direction, equivalently \(\boxed{\nabla f=0}\).
-Solve \(f_x=f_y=0\) simultaneously.
-\OutlineDetail{Nondegenerate pictures.} An interior differentiable extremum
-is stationary; a stationary point can instead be a saddle. Extrema have
-nested, locally elliptical contours; saddles have hyperbolic contours
-with a crossing at the stationary level.
-\MapCaution{Degenerate points require separate analysis.}
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-87--91}{Taylor expansion, Hessian and local contour shapes}{87--91}
-
-\begin{OutlinePoints}
-\OutlinePoint{Reduce the local expansion to one variable.}
-\begin{OutlineDetails}
-\OutlineSub Along $\mathbf x(s)=\mathbf x_0+s\widehat{\mathbf s}$, with the direction
-fixed, differentiate once by $\widehat{\mathbf s}\cdot\nabla$ and twice
-by $(\widehat{\mathbf s}\cdot\nabla)^2$. For
-$\mathbf h=s\widehat{\mathbf s}$ and $f\in C^2$, this gives
-\[
- f(\mathbf x_0+\mathbf h)=f(\mathbf x_0)+\nabla f(\mathbf x_0)\cdot\mathbf h
-    +\tfrac12\mathbf h^{\mathsf T}H(\mathbf x_0)\mathbf h+o(|\mathbf h|^2),
- \qquad H_{ij}=f_{x_ix_j}.
-\]
-Here $H$ is the Hessian. In two variables
-$\mathbf h^{\mathsf T}H\mathbf h=f_{xx}h_x^2+2f_{xy}h_xh_y+f_{yy}h_y^2$:
-expanding $(h_x\partial_x+h_y\partial_y)^2$ gives two mixed terms,
-equal because the second derivatives are continuous. At a stationary
-point the linear term vanishes.
-\end{OutlineDetails}
-
-\OutlinePoint{Classify a stationary point in two variables.}
-\begin{OutlineDetails}
-\OutlineDetail{Test.} Evaluate \(\boxed{D=\det H=f_{xx}f_{yy}-f_{xy}^2}\).
-\OutlineDetail{\(D<0\).} Saddle.
-\OutlineDetail{\(D>0\).} Strict local minimum if \(f_{xx}>0\); strict local
-maximum if \(f_{xx}<0\).
-\MapCaution{\(D=0\): check higher-order terms or compare signs along directions.}
-\OutlineDetail{In any dimension: quadratic form.}
-A real symmetric $H$ is positive definite if $\mathbf h^{\mathsf T}H\mathbf h>0$
-for every $\mathbf h\ne0$, negative definite if it is always negative,
-and indefinite if the form takes both signs. In orthonormal principal
-coordinates the form is $\sum_j\lambda_jh_j^2$.
-\OutlineDetail{Eigenvalue test.} All positive gives a strict minimum, all
-negative a strict maximum, and mixed signs a saddle.
-\MapCaution{A zero eigenvalue in a semidefinite case leaves a flat direction
-for the quadratic test. For example, \(f=x^2+y^4\) has
-\(H(0,0)=\operatorname{diag}(2,0)\) but a strict minimum there because of
-the fourth-order term.}
-
-\OutlineSub The source calls the signs of the leading principal minors
-$\Delta_j=\det H_{1:j,1:j}$ the signature for this test. Sylvester's
-criterion is
-\[
- H\text{ positive definite}\iff \Delta_j>0\ \text{for every }j,\qquad
- H\text{ negative definite}\iff(-1)^j\Delta_j>0\ \text{for every }j.
-\]
-In two dimensions $D=\Delta_2$; $\Delta_1=f_{xx}$ gives the remaining
-sign test when $D>0$.
-\end{OutlineDetails}
-
-\OutlinePoint{Saddle crossing: set the quadratic part to zero to find the two lines.}
-\begin{OutlineDetails}
-\OutlineSub For a nondegenerate point in two dimensions the local quadratic contours
-in principal coordinates are $\lambda_1\xi^2+\lambda_2\zeta^2=\text{constant}$.
-Equal signs yield ellipses; opposite signs yield hyperbolas. At the saddle
-level, setting the quadratic form to zero gives the two tangent/asymptote
-directions. These directions can be found without diagonalizing $H$.
-
-\OutlineDetail{Example.} In Naylor's example $f=4x^3-12xy+y^2+10y-6$,
-$f_x=12x^2-12y$ and $f_y=-12x+2y+10$.
-Stationarity gives $y=x^2$ and $x^2-6x+5=0$, hence $(1,1)$ and $(5,25)$.
-The Hessian has diagonal $24x,2$ and mixed entry $-12$:
-\[
- (\Delta_1,\Delta_2)_{(1,1)}=(24,-96),\qquad
- (\Delta_1,\Delta_2)_{(5,25)}=(120,96).
-\]
-The first is a saddle, the second a minimum. At $(1,1)$ the quadratic
-contour is $12h_x^2-12h_xh_y+h_y^2=\text{constant}$ and the saddle-level
-lines are $h_y=(6\pm2\sqrt6)h_x$. The mixed-entry sign follows from the
-given $f$, as does the sign of the cross term.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-92--94}{Linear systems: scalar elimination and eigenmodes}{92--94}
-
-\begin{OutlinePoints}
-\OutlinePoint{Eliminate \(y_2\) only when the first equation can recover it.}
-\begin{OutlineDetails}
-\OutlineSub For constants $a,b,c,d$, write
-\[
- \dot Y=MY+F(t),\qquad
- Y=\binom{y_1}{y_2},\quad M=\begin{pmatrix}a&b\\c&d\end{pmatrix},
- \quad F=\binom{f_1}{f_2}.
-\]
-If $b\ne0$ and $f_1$ is differentiable, substitute
-$b y_2=\dot y_1-a y_1-f_1$ into the differentiated equation
-$\ddot y_1=a\dot y_1+b(cy_1+dy_2+f_2)+\dot f_1$:
-\[
- \ddot y_1-(a+d)\dot y_1+(ad-bc)y_1
-   =b f_2-d f_1+\dot f_1.
-\]
-Solve the scalar equation and reconstruct $y_2$ from the first equation.
-If $b=0$ the reconstruction divides by zero: solve for $y_1$ directly or
-use the system. Conversely, $\ddot y+\alpha\dot y+\beta y=f$ gives
-$\dot Y=\bigl(\begin{smallmatrix}0&1\\-\beta&-\alpha\end{smallmatrix}\bigr)Y
-+\binom{0}{f}$ for $Y=(y,\dot y)^{\mathsf T}$.
-\end{OutlineDetails}
-
-\OutlinePoint{System with exponential forcing: test whether the forcing rate is an eigenvalue.}
-\begin{OutlineDetails}
-\OutlineSub For $Y_c=e^{\lambda t}v$ with $v\ne0$, substitution gives
-$Mv=\lambda v$ and $\det(M-\lambda I)=0$. With an eigenbasis,
-$Y_c=\sum_j C_j e^{\lambda_j t}v_j$; $n$ distinct eigenvalues suffice for
-$n$ independent modes. If $F(t)=e^{mt}w$, the trial $Y_p=e^{mt}u$ gives
-\[
- (mI-M)u=w.
-\]
-\OutlineDetail{\(m\) not an eigenvalue.} Solve \((mI-M)u=w\) directly.
-\OutlineDetail{\(m\) an eigenvalue with an eigenbasis available.}
-For a resonant component $z'_j-\lambda_j z_j=w_j e^{\lambda_j t}$,
-take $z_{p,j}=w_j t e^{\lambda_j t}$. Do not multiply nonresonant components
-by $t$. Add a particular solution to the complementary one.
-
-\OutlineDetail{Example.} For Naylor's $M=\bigl(\begin{smallmatrix}-4&24\\1&-2\end{smallmatrix}\bigr)$
-and $F=e^t(4,1)^{\mathsf T}$, the eigenpairs are
-$2,(4,1)^{\mathsf T}$ and $-8,(-6,1)^{\mathsf T}$. Since $w=(4,1)^{\mathsf T}$
-has eigenvalue $2$, $(I-M)(-w)=w$. Thus
-$Y=C_1(4,1)^{\mathsf T}e^{2t}+C_2(-6,1)^{\mathsf T}e^{-8t}-w e^t$.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-94--97}{Nondegenerate phase portraits of linear systems}{94--97}
-
-\begin{OutlinePoints}
-\OutlinePoint{Real phase portrait: compare the two eigenvalue signs.}
-\begin{OutlineDetails}
-\OutlineSub For distinct nonzero real eigenvalues, opposite signs give a
-\textbf{saddle}, two negative give a \textbf{stable node}, and
-two positive give an \textbf{unstable node}. For $\dot Y=MY$ the
-state vectors form phase space and the solution trajectories form
-the portrait; here the origin is the unique equilibrium. With two real modes
-\[
- Y(t)=C_1e^{\lambda_1t}v_1+C_2e^{\lambda_2t}v_2.
-\]
-On an eigenline the velocity is $\lambda_jY$, directed towards the origin
-if $\lambda_j<0$ and away if $\lambda_j>0$. At a saddle, mark both
-invariant eigenlines: trajectories can approach along the stable
-direction before leaving along the unstable one. At a stable node,
-use the less negative root for the generic tangent near the origin,
-since the other exponential decays faster. For an unstable
-node reverse time, hence use the smaller positive root for that tangent.
-A coefficient that vanishes leaves a trajectory exactly on the other
-eigenline.
-\end{OutlineDetails}
-
-\OutlinePoint{Conjugate pair: use the real part for type and a velocity for orientation.}
-\begin{OutlineDetails}
-\OutlineSub For a real $M$ and $\lambda=\alpha+i\beta$, $\beta\ne0$, an eigenvector $v$
-has conjugate $\bar v$ for $\bar\lambda$. The real solutions have the form
-\[
- Y(t)=C v e^{(\alpha+i\beta)t}+\overline{C v e^{(\alpha+i\beta)t}},
- \qquad C\in\mathbb C .
-\]
-\OutlineDetail{Type.} $\alpha<0$: stable spiral; $\alpha>0$: unstable
-spiral; $\alpha=0$: centre of period $2\pi/|\beta|$. In the real basis
-from the real and imaginary parts of $v$, the periodic rotation is
-scaled by $e^{\alpha t}$. The change of basis gives the closed ellipses
-of a centre their shape in the original coordinates.
-\OutlineDetail{Orientation.} At a convenient point evaluate
-$\dot Y=MY$; on the positive horizontal axis, a positive vertical
-component gives anticlockwise motion. The real part of a conjugate pair
-is $\operatorname{tr}M/2$; for real eigenvalues $\det M<0$ identifies a
-saddle. Zero or repeated eigenvalues are outside these pictures.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-98--101}{Nonlinear autonomous systems and the predator--prey model}{98--101}
-
-\begin{OutlinePoints}
-\OutlinePoint{Find the equilibria, then linearize at each one.}
-\begin{OutlineDetails}
-\OutlineSub For $\dot x=f(x,y)$ and $\dot y=g(x,y)$ with no explicit $t$, an equilibrium
-$Y_0=(x_0,y_0)^{\mathsf T}$ has $f(x_0,y_0)=g(x_0,y_0)=0$. Put
-$\varepsilon=Y-Y_0$ and $F=(f,g)^{\mathsf T}$. If $F$ is continuously
-differentiable, expand at $Y_0$; the constant term vanishes:
-\[
- \dot\varepsilon=J\varepsilon+o(|\varepsilon|),\qquad
- J=\left.\begin{pmatrix} f_x&f_y\\g_x&g_y\end{pmatrix}\right|_{Y_0},
- \qquad \dot{\tilde\varepsilon}=J\tilde\varepsilon.
-\]
-Give the exact perturbation $\varepsilon$ and linear approximation
-$\tilde\varepsilon$ matching initial values. If all eigenvalues have
-negative real parts the equilibrium attracts locally; any positive real
-part implies instability. Linear saddle/node/spiral types with no
-imaginary-axis eigenvalue describe the local geometry, not global
-trajectories. \MapCaution{A linear centre or zero eigenvalue alone does not
-classify a nonlinear equilibrium.}
-\end{OutlineDetails}
-
-\OutlinePoint{Predator--prey: nullclines, local types and sense of rotation.}
-\begin{OutlineDetails}
-\OutlineSub With positive constants, the source model is
-$\dot x=\alpha x-\beta x^2-\gamma xy$, $\dot y=\epsilon xy-\delta y$.
-The prey growth, competition and capture terms are respectively
-$\alpha x$, $-\beta x^2$ and $-\gamma xy$; predators reproduce through
-$\epsilon xy$ and die naturally at rate $\delta y$. In the specific case,
-\[
- \dot x=2x(4-x-y),\qquad \dot y=y(x-1),\qquad
- J(x,y)=\begin{pmatrix}8-4x-2y&-2x\\y&x-1\end{pmatrix}.
-\]
-The first nullcline is $x=0$ or $x+y=4$; the second is $y=0$ or $x=1$.
-Their intersections are $(0,0),(4,0),(1,3)$. The axes are invariant.
-Along each nullcline the corresponding velocity component is zero;
-inside the regions check the signs of $4-x-y$ and $x-1$ to orient the flow.
-
-\begin{tabularx}{\linewidth}{@{}l l X@{}}
-\toprule
-Equilibrium & Linearization & Local behavior\\
-\midrule
-$(0,0)$ & $\bigl(\begin{smallmatrix}8&0\\0&-1\end{smallmatrix}\bigr)$
- & Saddle: unstable along $(1,0)$, stable along $(0,1)$.\\
-$(4,0)$ & $\bigl(\begin{smallmatrix}-8&-8\\0&3\end{smallmatrix}\bigr)$
- & Saddle: stable along $(1,0)$ for $-8$, unstable along $(8,-11)$ for $3$.\\
-$(1,3)$ & $\bigl(\begin{smallmatrix}-2&-2\\3&0\end{smallmatrix}\bigr)$
- & $\lambda=-1\pm i\sqrt5$: stable spiral.\\
-\bottomrule
-\end{tabularx}
-
-\OutlineSub At the coexistence point the product of its Jacobian and $(1,0)^{\mathsf T}$
-is $(-2,3)^{\mathsf T}$; it points upwards on the positive horizontal ray,
-so the spiral is anticlockwise. The two boundary equilibria have opposite
-eigenvalue signs and are saddles, not saddle--node bifurcations.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-102--104}{First-order wave equations and characteristics}{102--104}
-
-\begin{OutlinePoints}
-\OutlinePoint{Transport: choose \(\dot x\) to cancel the spatial term.}
-\begin{OutlineDetails}
-\OutlineSub A PDE involves partial derivatives with respect to more than one
-independent variable. Here $\psi(x,t)$ depends on position and time;
-for constant $c>0$, $\psi_t-c\psi_x=0$ gives
-$\frac{d}{dt}\psi(x(t),t)=(c+\dot x)\psi_x$. Choose $\dot x=-c$:
-\[
- x=x_0-ct,\quad x_0=x+ct,\quad
- \frac{d\psi}{dt}=0\ \text{along this path},\quad
- \psi(x,t)=f(x+ct).
-\]
-The initial profile translates to the left by $ct$. If
-$\psi(x,0)=x^2-3$, then $f(x_0)=x_0^2-3$ and
-$\psi(x,t)=(x+ct)^2-3$.
-\end{OutlineDetails}
-
-\OutlinePoint{Forced transport: trace back to time zero and integrate along that line.}
-\begin{OutlineDetails}
-\OutlineSub For $\psi_t+v\psi_x=F(x,t)$ use $\dot x=v$ and trace back from $(x,t)$ to
-$x_0=x-vt$. Along the characteristic $d\psi/dt=F(x(t),t)$, so
-\[
- \boxed{\psi(x,t)=\psi(x-vt,0)+\int_0^t F\bigl(x-v(t-s),s\bigr)\,ds}.
-\]
-For Naylor's $\psi_t+5\psi_x=e^{-t}$ and $\psi(x,0)=e^{-x^2}$ the line
-is $x=x_0+5t$. Integration gives $f(x_0)-e^{-t}$, so
-$f(x_0)=1+e^{-x_0^2}$ and
-$\psi(x,t)=1+e^{-(x-5t)^2}-e^{-t}$. Keep the forcing term in the
-general expression before applying the initial condition.
-\end{OutlineDetails}
-\end{OutlinePoints}
-
-\Unit{de-104--106}{Second-order wave equation and two initial data}{104--106}
+Thus the derivative is the coefficient of the first-order change.
+Notation: $f^{(n)}$ denotes the $n$th derivative; dots usually denote
+differentiation with respect to time.
 
-\begin{OutlinePoints}
-\OutlinePoint{Wave equation: use the two travelling coordinates \(x+ct\) and \(x-ct\).}
-\begin{OutlineDetails}
-\OutlineSub For $\psi_{tt}-c^2\psi_{xx}=0$ with constant $c>0$ and commuting mixed
-derivatives, the operator factors as
-$(\partial_t-c\partial_x)(\partial_t+c\partial_x)$.
-The first factor kills $f(x+ct)$, while the second kills $g(x-ct)$.
-For completeness set $\zeta=x+ct$, $\eta=x-ct$. Then
+\term{Asymptotic notation} As $x\to x_0$, for $g$ nonzero in a
+punctured neighbourhood,
 \[
  \begin{aligned}
- \partial_x&=\partial_\zeta+\partial_\eta,&
- \partial_t&=c\partial_\zeta-c\partial_\eta,\\
- \partial_t-c\partial_x&=-2c\partial_\eta,&
- \partial_t+c\partial_x&=2c\partial_\zeta .
+ f=o(g)&\iff f/g\to0,\\
+ f=O(g)&\iff \exists M,\delta>0:\ |f(x)|\le M|g(x)|
+                    \quad(0<|x-x_0|<\delta).
  \end{aligned}
 \]
-The PDE becomes $-4c^2\psi_{\eta\zeta}=0$. Integrating first in $\eta$
-and then in $\zeta$ gives the general solution
+For $x\to\infty$, replace the neighbourhood by $x>X$.
+The equality sign denotes membership in a class, not literal equality
+with a specific function. Little-$o$ implies big-$O$, not conversely.
+For instance $\sin 2x=2x+O(x^3)$ near zero, hence $O(x)$ but not $o(x)$;
+$x^2+x=O(x^2)$ at infinity. Useful algebra:
 \[
- \boxed{\psi(x,t)=f(x+ct)+g(x-ct)}.
+ O(h^a)O(h^b)=O(h^{a+b}),\quad
+ o(h^a)O(h^b)=o(h^{a+b}),\quad O(h^{a+1})=o(h^a)\ (h\to0).
 \]
-\end{OutlineDetails}
+Fixed constant factors can be absorbed into $O$ and $o$.
 
-\OutlinePoint{Two initial profiles: solve for \(f+g\) and \(f'-g'\).}
-\begin{OutlineDetails}
-\OutlineSub For given $\psi(x,0)=u(x)$ and $\psi_t(x,0)=v_0(x)$,
+\term{Derivative rules} For differentiable functions, with $v\ne0$ for
+the quotient,
 \[
- f+g=u,\qquad c(f'-g')=v_0,\qquad
- f'=\tfrac12(u'+v_0/c),\quad g'=\tfrac12(u'-v_0/c).
+ (F\circ g)'=F'(g)g',\quad
+ (uv)'=u'v+uv',\quad (u/v)'=\frac{u'v-uv'}{v^2}.
 \]
-Choose integration constants with the specified sum; opposite additive
-constants cancel from $\psi$. In the source's resting pulse,
-$u(x)=1/(1+x^2)$ and $v_0=0$. Then $f'=g'$ so $f-g$ is constant, and
+Repeated product differentiation gives Leibniz's rule (induct on $n$,
+using Pascal's identity):
 \[
- \psi(x,t)=\frac12\left[
-       \frac{1}{1+(x+ct)^2}+\frac{1}{1+(x-ct)^2}\right].
+ \boxed{(uv)^{(n)}=\sum_{r=0}^n\binom nr u^{(n-r)}v^{(r)}.}
 \]
-Each term is half the original pulse, moving in one of the two
-directions. First-order transport needs one initial profile; the
-second-order wave equation needs both displacement and velocity.
-\end{OutlineDetails}
-\end{OutlinePoints}
+
+\topic{Taylor approximation}{8--11}
+For $f$ $n$ times differentiable near $x_0$,
+\[
+ \boxed{f(x_0+h)=\sum_{r=0}^n\frac{h^r}{r!}f^{(r)}(x_0)+o(h^n).}
+\]
+If $f$ has a continuous $n$th derivative on the intervening segment
+and an $(n+1)$st derivative in its interior, Taylor's theorem with
+Lagrange remainder gives
+$R_n=f^{(n+1)}(\xi)h^{n+1}/(n+1)!$ for some intermediate $\xi$.
+A bounded $(n+1)$st derivative implies $R_n=O(h^{n+1})$.
+The polynomial matches the first $n$ derivatives and value; the infinite
+Taylor series represents $f$ only when the remainder tends to zero.
+\proofidea With sufficient smoothness, integrate by parts repeatedly in
+$f(x)-f(0)=\int_0^x f'(t)\dd t$ to obtain
+$R_n=\frac1{n!}\int_0^x(x-t)^n f^{(n+1)}(t)\dd t$.
+\scope{Naylor marks the sketch proof of Taylor's theorem non-examinable.}
+
+\term{Frequently used expansions} As $h\to0$,
+\[
+\begin{aligned}
+ e^h&=1+h+\tfrac12h^2+\tfrac16h^3+O(h^4),&
+ \sin h&=h-\tfrac16h^3+O(h^5),\\
+ \log(1+h)&=h-\tfrac12h^2+\tfrac13h^3+O(h^4),&
+ \cos h&=1-\tfrac12h^2+O(h^4).
+\end{aligned}
+\]
+Also $(1+h)^\alpha=1+\alpha h+\tfrac12\alpha(\alpha-1)h^2+O(h^3)$.
+
+\clearpage
+\topic{Indeterminate limits}{9--10}
+\term{L'H\^opital's rule (basic form)} If $f(x_0)=g(x_0)=0$,
+both are differentiable at $x_0$ and $g'(x_0)\ne0$, then
+\[
+ \lim_{x\to x_0}\frac{f(x)}{g(x)}=\frac{f'(x_0)}{g'(x_0)}.
+\]
+With continuous first derivatives this is the limit of $f'/g'$ as well.
+Divide the first-order Taylor expansions by $x-x_0$.
+Repeated differentiation applies to a remaining indeterminate form
+under the relevant L'H\^opital hypotheses; alternatively compare the
+first nonzero Taylor coefficients. Do not differentiate a quotient
+whose limit is already determinate.
+\eg $(3\sin x-\sin3x)/(2x-\sin2x)\to3$:
+both numerator and denominator vanish to third order, with third
+derivatives $24$ and $8$ at zero. (The coefficient $3$ makes this the
+example computed on Naylor pp.~9--10.)
+
+\topic{Integration: Riemann sums and the FTC}{11--14}
+For a Riemann-integrable function on $[a,b]$, with $x_n=a+nh$,
+$h=(b-a)/N$,
+\[
+ \int_a^b f(x)\dd x=\lim_{N\to\infty}\sum_{n=0}^{N-1}f(x_n)h.
+\]
+For continuous $f$ the integral over a cell equals $h f(c_n)$ for
+some $c_n$ in that cell (integral mean-value theorem). If $f'$ is bounded,
+this is $h f(x_n)+O(h^2)$; adding $N$ errors gives $O(1/N)$.
+The limit is independent of sample points and sufficiently fine partitions.
+\term{Fundamental theorem of calculus} If $f$ is continuous, then
+$F(x)=\int_a^x f(t)\dd t$ is differentiable, $F'(x)=f(x)$, $F(a)=0$.
+If $G'=f$, then $\int_a^b f=G(b)-G(a)$.
+\proofidea The difference quotient of $F$ is the average of $f$ on
+$[x,x+h]$, tending to $f(x)$ by continuity.
+In particular,
+\[
+ \frac{\mathrm d}{\mathrm dx}\int_{u(x)}^{v(x)} f(t)\dd t
+ =f(v(x))v'(x)-f(u(x))u'(x).
+\]
+An indefinite integral denotes all antiderivatives $G+C$.
+
+\topic{Integration methods}{14--16}
+Substitution is the reverse chain rule; change both the differential
+and (for definite integrals) the endpoints. Integration by parts is the
+reverse product rule:
+\[
+ \int f(g(x))g'(x)\dd x=\int f(u)\dd u,\qquad
+ \int_a^b uv'\dd x=[uv]_a^b-\int_a^b u'v\dd x.
+\]
+\begin{lookup}{p{.23\linewidth}YY}
+\textbf{Radical} & \textbf{Substitution} & \textbf{Identity}\\\midrule
+$1-x^2$ & $x=\sin\theta$ or $\tanh u$ &
+$1-\sin^2\theta=\cos^2\theta$; $1-\tanh^2u=\operatorname{sech}^2u$\\
+$1+x^2$ & $x=\tan\theta$ or $\sinh u$ &
+$1+\tan^2\theta=\sec^2\theta$; $1+\sinh^2u=\cosh^2u$\\
+$x^2-1$ & $x=\sec\theta$ or $\cosh u$ &
+$\sec^2\theta-1=\tan^2\theta$; $\cosh^2u-1=\sinh^2u$\\
+\end{lookup}
+Choose the appropriate branch, especially when taking square roots.
+\eg Complete the square in $\sqrt{2x-x^2}=\sqrt{1-(x-1)^2}$,
+then substitute $x-1=\sin\theta$. The antiderivative is
+$\tfrac12\arcsin(x-1)+\tfrac12(x-1)\sqrt{1-(x-1)^2}+C$.
+Parts gives $\int\log x\dd x=x\log x-x+C$ and
+$\int_0^\infty xe^{-x}\dd x=1$ (take the improper limit).
+
+\clearpage
+\section{Partial differentiation}
+\topic{Partial derivatives, differentials and chain rule}{16--20}
+A multivariate function $f(x,y)$ has partial derivatives with the other
+variable fixed:
+\[
+ f_x(x,y)=\left.\frac{\partial f}{\partial x}\right|_y
+  =\lim_{h\to0}\frac{f(x+h,y)-f(x,y)}h,
+\]
+and similarly $f_y$. Differentiate again to obtain $f_{xx},f_{yy}$
+and the mixed derivatives. Schwarz's theorem gives $f_{xy}=f_{yx}$
+when the mixed second derivatives are continuous near the point.
+\eg $f=x^2+y^2+e^{xy^2}$:
+$f_x=2x+y^2e^{xy^2}$, $f_y=2y+2xye^{xy^2}$, and
+$f_{xy}=f_{yx}=(2y+2xy^3)e^{xy^2}$.
+\term{Total differential} If $f$ is continuously differentiable,
+\[
+ f(x+h,y+k)=f(x,y)+f_xh+f_yk+o(\sqrt{h^2+k^2}),
+ \qquad \boxed{\mathrm df=f_x\mathrm dx+f_y\mathrm dy.}
+\]
+Split the increment into two coordinate increments and estimate them
+by the respective partial derivatives, using continuity to control the
+remaining terms. Along a differentiable path $x=x(t),y=y(t)$,
+\[
+ \boxed{\frac{\mathrm df}{\mathrm dt}=f_x\dot x+f_y\dot y};
+ \qquad \frac{\mathrm d}{\mathrm dx}f(x,y(x))=f_x+f_y y'.
+\]
+Integration along any piecewise smooth path from $A$ to $B$ gives
+$\int_A^B(f_x\dd x+f_y\dd y)=f(B)-f(A)$; the result is path-independent
+for a single-valued differentiable potential.
+\term{Change of variables} Compose $f(x,y)$ with $x(r,\theta),y(r,\theta)$
+and hold the new variables fixed appropriately. For plane polar coordinates
+$x=r\cos\theta, y=r\sin\theta$,
+\[
+ f_r=\cos\theta f_x+\sin\theta f_y,\quad
+ f_\theta=-r\sin\theta f_x+r\cos\theta f_y.
+\]
+For $r>0$, invert these equations to get
+$f_x=\cos\theta f_r-(\sin\theta/r)f_\theta$ and
+$f_y=\sin\theta f_r+(\cos\theta/r)f_\theta$.
+
+\topic{Implicit differentiation and parameter integrals}{20--23}
+If $F(x,y,z)=c$ determines $z=z(x,y)$ locally and $F_z\ne0$, differentiate
+the constraint to obtain
+\[
+ \boxed{\left.\frac{\partial z}{\partial x}\right|_y=-\frac{F_x}{F_z}},
+ \qquad \left.\frac{\partial z}{\partial y}\right|_x=-\frac{F_y}{F_z}.
+\]
+Cyclic permutations yield the cyclic and reciprocal rules, wherever
+the indicated derivatives exist and denominators are nonzero:
+\[
+ \left.\frac{\partial x}{\partial y}\right|_z
+ \left.\frac{\partial y}{\partial z}\right|_x
+ \left.\frac{\partial z}{\partial x}\right|_y=-1,
+ \qquad
+ \left.\frac{\partial z}{\partial x}\right|_y
+ =\frac1{(\partial x/\partial z)_y}.
+\]
+\eg $xy+y^2z+z^5=1$ yields $z_x=-y/(y^2+5z^4)$ at fixed $y$.
+Do not treat the three constrained variables as independently adjustable.
+
+\term{Leibniz integral rule} For differentiable endpoints $a(\alpha),b(\alpha)$
+and sufficiently regular $f$ (e.g. $f$ and $f_\alpha$ continuous on the
+relevant compact region), put $I(\alpha)=\int_{a(\alpha)}^{b(\alpha)} f(x;\alpha)\dd x$.
+\[
+ \boxed{I'=\int_{a(\alpha)}^{b(\alpha)}f_\alpha(x;\alpha)\dd x
+      +f(b;\alpha)b'-f(a;\alpha)a'.}
+\]
+\proofidea Split the change into one at fixed endpoints and the two thin
+endpoint integrals; the latter give the endpoint terms by the FTC.
+\eg $I(\lambda)=\int_0^\lambda e^{-\lambda x^2}\dd x$ gives
+$I'=e^{-\lambda^3}-\int_0^\lambda x^2e^{-\lambda x^2}\dd x$.
+For the improper integral $J(\lambda)=\int_0^\infty e^{-\lambda x}\dd x
+=1/\lambda$, $\lambda>0$, differentiation $n$ times is justified locally
+by exponential domination. Hence
+\[
+ \int_0^\infty x^n e^{-\lambda x}\dd x=\frac{n!}{\lambda^{n+1}},
+ \qquad \int_0^\infty x^n e^{-x}\dd x=n!\quad(n\ge0).
+\]
+
+\clearpage
+\section{First-order linear equations}
+\topic{Exponential solutions, linearity and initial data}{25--27}
+The exponential is given by
+\[
+ e^x=\sum_{n=0}^\infty\frac{x^n}{n!}
+     =\lim_{N\to\infty}(1+x/N)^N,qquad
+ (e^x)'=e^x,\quad e^{x+y}=e^xe^y.
+\]
+The series derivative follows by reindexing; the product identity by
+expanding the absolutely convergent series. The inverse is $\log x$
+for $x>0$; $a^x=e^{x\log a}$ for $a>0$.
+For $D=\mathrm d/\mathrm dx$, $De^{\lambda x}=\lambda e^{\lambda x}$:
+exponentials are eigenfunctions of differentiation.
+\term{Linear ODE} A differential equation is linear if it has the
+form $L[y]=f(x)$ with $L[y]=a_n(x)y^{(n)}+\cdots+a_0(x)y$.
+The order is $n$; it is homogeneous when $f=0$, and has constant
+coefficients when the $a_i$ are constant. On a regular interval with
+continuous coefficients and $a_n\ne0$, the homogeneous solution space
+has dimension $n$; $n$ initial values $y(x_0),\ldots,y^{(n-1)}(x_0)$
+specify a unique solution (standard linear IVP theorem).
+Linearity gives
+\[
+ L[\alpha u+\beta v]=\alpha L[u]+\beta L[v],
+ \qquad \boxed{y=y_c+y_p,quad L[y_c]=0,\quad L[y_p]=f.}
+\]
+The difference of any two forced solutions is homogeneous. Thus the
+general solution is a translate of the homogeneous solution space.
+For $ay'+by=0$, $a\ne0$, use $y=Ae^{-bx/a}$. The initial value $y(x_0)$
+fixes $A$; boundaries at different points may not determine a unique
+solution.
+
+\topic{Mesh approximation and power series}{27--29}
+\term{Forward Euler discretization} For $y'=f(x,y)$ use $x_n=x_0+nh$,
+\[
+ \frac{y_{n+1}-y_n}{h}\approx y'(x_n),\qquad
+ y_{n+1}=y_n+hf(x_n,y_n).
+\]
+This uses the first-order Taylor approximation. For $5y'-3y=0$ with
+$y(0)=y_0$, the recurrence gives $y_n=y_0(1+3h/5)^n$.
+With $h=x/n$, the limit is $y_0e^{3x/5}$.
+\term{Series method} Substitute $y=\sum_{n\ge0}a_nx^n$ and equate
+coefficients of like powers. For the same equation, multiply by $x$,
+giving
+\[
+ \sum_{n\ge1}(5na_n-3a_{n-1})x^n=0
+ \ \,\Longrightarrow\ \,
+ a_n=\frac3{5n}a_{n-1}=\frac{(3/5)^n}{n!}a_0.
+\]
+The power series recovers the exponential; $a_0=y(0)$.
+
+\clearpage\topic{Forcing and integrating factors}{30--33}
+For constant coefficients $L=aD+b$, $L[e^{mx}]=(am+b)e^{mx}$.
+For forcing $Fe^{mx}$ with $am+b\ne0$, try
+$y_p=Fe^{mx}/(am+b)$. When $am+b=0$, try $(F/a)xe^{mx}$.
+Constant forcing is the case $m=0$.
+\eg $5y'-3y=10$ has $y=Ae^{3x/5}-10/3$.
+\term{General first-order linear ODE}
+On an interval where the leading coefficient is nonzero, put in standard form
+\[
+ y'+p(x)y=f(x),\quad
+ \boxed{\mu(x)=\exp\left(\int_{x_0}^x p(s)\dd s\right)}.
+\]
+Then $\mu'=p\mu$ and $(\mu y)'=\mu f$. Hence
+\[
+ \boxed{y(x)=\frac1{\mu(x)}
+    \left(y(x_0)+\int_{x_0}^x\mu(t)f(t)\dd t\right)}.
+\]
+For an indefinite integrating factor use $(C+\int\mu f)/\mu$ instead;
+its multiplicative constant is immaterial.
+\eg $xy'+(1-x)y=1$ on $x>0$: $p=1/x-1$, $\mu=xe^{-x}$,
+so $y=(Ce^x-1)/x$. Boundedness as $x\to0^+$ requires $C=1$;
+the resulting limit is $1$.
+
+\term{Radioactive decay chain} For $A\to B\to C$ with rates
+$k_a,k_b>0$,
+$\dot a=-k_a a$, $\dot b=k_a a-k_b b$. If $a(0)=a_0$, $b(0)=b_0$,
+\[
+ a=a_0e^{-k_at},\qquad
+ b=\begin{cases}
+ b_0e^{-k_bt}+\dfrac{k_a a_0}{k_b-k_a}(e^{-k_at}-e^{-k_bt}),
+                      &k_b\ne k_a,\\[3pt]
+ (b_0+ka_0t)e^{-kt},&k_b=k_a=k.
+ \end{cases}
+\]
+The second formula follows by integrating $(e^{kt}b)'=ka_0$.
+It also illustrates resonance: the forcing exponential coincides with
+the homogeneous mode, so multiplication by $t$ supplies a particular
+integral.
+
+\clearpage
+\section{First-order nonlinear and discrete dynamics}
+\topic{Separable and exact equations}{34--37}
+For an ODE $Q(x,y)y'+P(x,y)=0$, first test separation or exactness.
+\term{Separation} If $y'=a(x)b(y)$, then on a region where $b(y)\ne0$,
+\[
+ \int\frac{\mathrm dy}{b(y)}=\int a(x)\dd x+C.
+\]
+Check the solutions $b(y)=0$ separately: division can lose them.
+Work on intervals where the original equation and the separated
+expressions are defined. An implicit solution is often sufficient.
+\eg $y(x^2-3)y'=2x(2+y^2)$ gives
+$\tfrac12\log(2+y^2)=\log|x^2-3|+C$, hence
+$\sqrt{2+y^2}=C_1|x^2-3|$ with $C_1>0$,
+on intervals where separation is valid.
+
+\term{Exactness} The differential form $P\dd x+Q\dd y$ is exact
+if it equals $\mathrm dF$ for a single-valued potential $F$, so
+$F_x=P$, $F_y=Q$. Necessarily $P_y=Q_x$ if the relevant derivatives
+are continuous. On a simply connected open domain (no holes),
+this condition is also sufficient for $C^1$ coefficients.
+Without simple connectedness, it may only give local exactness.
+\use
+\begin{enumerate}
+ \item Put in the form $P\dd x+Q\dd y=0$; check $P_y=Q_x$.
+ \item Integrate $P$ in $x$: $F=\int P\dd x+h(y)$.
+ \item Differentiate this expression in $y$, set it equal to $Q$, and
+        integrate the resulting equation for $h$.
+ \item State $\boxed{F(x,y)=C}$ and use the given initial data.
+\end{enumerate}
+This works because $\mathrm dF/\mathrm dx=P+Qy'=0$ along a solution.
+At a point where $Q\ne0$, the level set locally defines $y(x)$.
+\eg $(2x-3y^2)\dd x+6y(y-x)\dd y=0$ is exact since
+$P_y=Q_x=-6y$. Integrate $P$ to get $F=x^2-3xy^2+h(y)$;
+$F_y=Q$ gives $h'=6y^2$, so $x^2-3xy^2+2y^3=C$.
+\term{Useful connection} For $y'+p(x)y=f(x)$,
+the form $(py-f)\dd x+\dd y$ becomes exact after multiplication
+by the integrating factor $\mu$: it is
+$\mathrm d(\mu y-\int\mu f\dd x)$.
+
+\topic{Slope fields, isoclines and equilibria}{37--41}
+For $\dot y=f(t,y)$ the slope field gives the tangent slope $f(t,y)$
+at each point in the $(t,y)$ plane; an isocline is a curve $f(t,y)=k$.
+The nullcline ($k=0$) gives horizontal tangents; a fixed point $y=C$
+requires $f(t,C)=0$ for every $t$, not merely at one time.
+Under local uniqueness, distinct trajectories cannot cross.
+\eg $\dot y=t(1-y^2)$: equilibria $y=\pm1$; for $t>0$ the slopes
+are positive between them and negative outside. The isoclines are
+$y^2=1-k/t$ for $t\ne0$, and $t=0$ belongs to the zero isocline.
+For $|y_0|<1$, separation gives
+\[
+ y(t)=\frac{A-e^{-t^2}}{A+e^{-t^2}},\qquad
+ A=\frac{1+y_0}{1-y_0}.
+\]
+The formula extends to other finite $y_0\ne\pm1$ on maximal intervals
+where the denominator is nonzero; constant solutions are handled separately.
+
+\clearpage
+\topic{Continuous stability and autonomous phase lines}{40--43}
+Let $C$ be a fixed point. Write the exact solution as
+$y=C+\eps(t)$. Taylor expand in the perturbation:
+\[
+ \dot\eps=f(t,C+\eps)
+  = f_y(t,C)\eps+O(\eps^2),\qquad
+ \boxed{\dot{\teps}=f_y(t,C)\teps},
+ \quad \teps(t_0)=\eps(t_0).
+\]
+Here $\teps$ is the solution of the linearized equation, not the exact
+perturbation. With sufficiently smooth $f$,
+$\teps(t)=\eps(t_0)\exp(\int_{t_0}^t f_y(s,C)\dd s)$.
+Decay or growth of this approximation describes local linearized stability;
+growth means the approximation eventually ceases to be small.
+For the preceding example $C=1$ gives $\teps=\eps(0)e^{-t^2}$,
+while $C=-1$ gives $\teps=\eps(0)e^{t^2}$: attracting and repelling
+respectively (also confirmed by the exact solution near each).
+
+\term{Autonomous ODE} $\dot y=f(y)$ is unchanged by time translation.
+Near $f(C)=0$, $\teps=\eps(0)e^{f'(C)t}$. For $C^1$ functions,
+\[
+ \boxed{f'(C)<0:\ \text{locally attracting};\qquad
+        f'(C)>0:\ \text{unstable}.}
+\]
+If $f'(C)=0$, linearization is inconclusive; examine higher-order terms
+or the sign of $f$ to either side.
+\use Mark the roots of $f$, then draw arrows to the right where $f>0$
+and left where $f<0$. An attracting equilibrium has both arrows inward;
+a repeller has both outward; a degenerate root may attract on one side
+only. The phase line gives qualitative behavior without solving explicitly.
+
+\eg Chemical kinetics $A+B\to C+D$: $a=a_0-c$, $b=b_0-c$;
+$\dot c=\lambda(a_0-c)(b_0-c)$ with $\lambda>0$. If $0<a_0<b_0$,
+$c=a_0$ is attracting ($f'=\lambda(a_0-b_0)<0$), $c=b_0$ repelling
+and physically inadmissible. The physical interval is $0\le c\le a_0$.
+
+\eg Logistic population model: births $\alpha y$, deaths
+$\beta y+\gamma y^2$ give
+$\dot y=(\alpha-\beta)y-\gamma y^2=\lambda y(1-y/K)$,
+where $\lambda=\alpha-\beta>0$, $K=\lambda/\gamma>0$.
+The equilibria $0,K$ have derivatives $\lambda,-\lambda$.
+For $y_0>0$,
+\[
+ y(t)=\frac{K}{1+(K/y_0-1)e^{-\lambda t}}.
+\]
+The positive population tends to the carrying capacity $K$.
+
+\topic{Discrete fixed points and cobweb construction}{44--46}
+For $x_{n+1}=f(x_n)$, an equilibrium $X$ satisfies $X=f(X)$.
+With exact perturbation $\eps_n=x_n-X$,
+\[
+ \eps_{n+1}=f(X+\eps_n)-f(X)=f'(X)\eps_n+O(\eps_n^2).
+\]
+The linearized sequence with matching data satisfies
+$\teps_{n+1}=f'(X)\teps_n$, hence $\teps_n=(f'(X))^n\eps_0$.
+\[
+ \boxed{|f'(X)|<1:\ \text{attracting};\qquad |f'(X)|>1:\ \text{unstable}.}
+\]
+If $f'$ is negative, the linearized perturbation alternates in sign.
+At $|f'(X)|=1$, higher-order analysis is required.
+\eg Logistic map $x_{n+1}=r x_n(1-x_n)$, $r>0$. For $0<r\le4$,
+$[0,1]$ is invariant, since $0\le f(x)\le r/4\le1$.
+The roots of $f(x)=x$ are $0,1-1/r$ (positive second root iff $r>1$):
+\[
+ \begin{array}{c|c|c|c}
+ X&f'(X)&\text{attracting}&\text{unstable}\\\hline
+ 0&r&0<r<1&r>1\\
+ 1-1/r&2-r&1<r<3&r>3\ (r>1)
+ \end{array}
+\]
+For $0<r<1$, all $x_0\in[0,1]$ tend to zero. Cobweb construction:
+from $x_n$ on the horizontal axis move vertically to $y=f(x)$,
+horizontally to $y=x$, then vertically again.
+\scope{Details of cobweb diagrams are non-examinable.}
+
+\clearpage
+\section{Homogeneous second-order linear equations}
+\topic{Characteristic equation and complementary functions}{48--52}
+For $L[y]=ay''+by'+cy$ with constant real coefficients, $a\ne0$,
+define the characteristic polynomial $P(\lambda)=a\lambda^2+b\lambda+c$.
+The equation $L[e^{\lambda x}]=P(\lambda)e^{\lambda x}$ gives
+\[
+ \boxed{P(\lambda)=0.}
+\]
+Two independent homogeneous solutions span the two-dimensional kernel.
+\begin{lookup}{p{.33\linewidth}Y}
+\textbf{Roots} & \textbf{General complementary function}\\\midrule
+Distinct real $\lambda_1,\lambda_2$ &
+$Ae^{\lambda_1x}+Be^{\lambda_2x}$\\
+Complex pair $\alpha\pm i\beta$, $\beta\ne0$ &
+$e^{\alpha x}(A\cos\beta x+B\sin\beta x)$\\
+Repeated real $\lambda$ & $e^{\lambda x}(A+Bx)$\\
+\end{lookup}
+Constants $A,B$ are real for real solutions. Distinct real exponentials
+cannot be proportional since their ratio is nonconstant. The complex
+pair gives sine and cosine by Euler's formula and linearity; these are
+independent. For the repeated root,
+\[
+ L[xe^{\lambda x}]=\bigl(xP(\lambda)+P'(\lambda)\bigr)e^{\lambda x}=0,
+\]
+as $P(\lambda)=P'(\lambda)=0$. The ratio of this solution to
+$e^{\lambda x}$ is $x$, proving independence.
+
+\term{Detuning the repeated root} For $y''-4y'+4y=0$, replace $4$ by
+$4-h^2$ to obtain roots $2\pm h$. With fixed initial values
+$y(0)=C$, $y'(0)=D$, the coefficients satisfy $A+B=C$,
+$h(A-B)=D-2C$. Thus the detuned solution is
+\[
+ e^{2x}\left(C\cosh(hx)+\frac{D-2C}{h}\sinh(hx)\right)
+ \ \longrightarrow\ e^{2x}\bigl(C+(D-2C)x\bigr).
+\]
+This is the origin of the extra factor $x$; the direct substitution above
+verifies the limit is a solution. More generally, a characteristic root
+of multiplicity $s$ yields $e^{\lambda x},xe^{\lambda x},\ldots,x^{s-1}e^{\lambda x}$.
+\eg $y''-5y'+6y=0$ gives roots $2,3$; $y''+4y=0$ gives
+$\pm2i$ and $A\cos2x+B\sin2x$; $y''-4y'+4y=0$ gives
+$(A+Bx)e^{2x}$.
+
+\topic{Reduction of order}{53}
+For $y''+p(x)y'+q(x)y=0$ with $p,q$ continuous, suppose $y_1$
+is known. On an interval where $y_1\ne0$, set $y_2=vy_1$.
+Substitution yields
+\[
+ \begin{aligned}
+ 0&=v''y_1+v'(2y_1'+py_1)+v\underbrace{(y_1''+py_1'+qy_1)}_{0},\\
+ u&=v',\qquad \boxed{u'+(2y_1'/y_1+p)u=0.}
+ \end{aligned}
+\]
+The term in $v$ cancels precisely because $y_1$ solves the equation.
+The reduced first-order equation can be solved by separation or an
+integrating factor, giving
+\[
+ \boxed{y_2(x)=y_1(x)\int_{x_0}^x
+       \frac{\exp(-\int_{x_0}^t p(s)\dd s)}{y_1(t)^2}\dd t.}
+\]
+The ratio $v$ is nonconstant because its derivative is nonzero.
+An arbitrary factor or addition of $y_1$ merely changes the basis.
+Then $y_c=Ay_1+By_2$. For $y_1=e^{2x}$ in $y''-4y'+4y=0$,
+$2y_1'/y_1+p=0$ so $u'=0$ and one may simply take $v=x$.
+
+\clearpage
+\topic{Phase space, Wronskians and Abel's identity}{54--58}
+For a regular $n$th-order ODE the state vector is
+$\vct Y=(y,y',\ldots,y^{(n-1)})^T$; its initial value fixes the
+initial-value solution. The trajectory is the curve traced out in the
+$n$-dimensional phase space. For $y''+4y=0$ with $y=A\cos2x+B\sin2x$,
+\[
+ y^2+\frac{(y')^2}{4}=A^2+B^2.
+\]
+The phase curves are ellipses (and the origin); at the rightmost point,
+$(y',y'')=(0,-4y)$ points down, so motion is clockwise.
+
+\term{Linear independence} Functions are dependent if constants
+$c_i$, not all zero, satisfy $\sum_i c_i y_i(x)=0$ identically.
+For $n$ functions of class $C^{n-1}$ their Wronskian is
+\[
+ W(x)=\det(\vct Y_1(x),\ldots,\vct Y_n(x))=
+ \begin{vmatrix}y_1&\cdots&y_n\\y'_1&\cdots&y'_n\\
+ \vdots&&\vdots\\ y_1^{(n-1)}&\cdots&y_n^{(n-1)}\end{vmatrix}.
+\]
+Dependence implies $W\equiv0$ (differentiate the relation).
+Nonzero $W$ at any point proves independence. The converse need not
+hold for arbitrary functions, even if $W$ vanishes everywhere.
+
+\term{Abel's theorem} If $y_1,y_2$ both solve $y''+py'+qy=0$ on
+an interval where $p,q$ are continuous, then
+\[
+ \boxed{W=y_1y_2'-y_2y_1',\quad W'=-pW,\quad
+ W(x)=W(x_0)e^{-\int_{x_0}^x p(t)\dd t}.}
+\]
+Derive by differentiating: $W'=y_1y_2''-y_2y_1''=-pW$.
+Hence either $W\equiv0$ or $W$ is nowhere zero.
+For solutions of the same regular homogeneous ODE,
+$W(x_0)=0$ implies dependence: a nontrivial linear combination has
+zero value and derivative at $x_0$, hence is identically zero by uniqueness.
+An independent pair gives a basis of phase space at every $x$.
+\eg $y_1=\cos2x,y_2=\sin2x$ yield $W=2$.
+For Bessel's equation $x^2y''+xy'+(x^2-n^2)y=0$ on $x>0$,
+$p=1/x$ and $W=C/x$ without solving the equation.
+\term{Alternative reduction of order} Divide Abel's identity by
+$y_1^2$:
+$(y_2/y_1)'=W/y_1^2$. With $W(x_0)=1$, integration recovers the
+reduction formula.
+\term{Higher order generalization} For a system $\vct Y'+A(x)\vct Y=0$
+with $n$ columns solving it,
+$W'+\operatorname{tr}(A)W=0$ and
+$W(x)=W(x_0)e^{-\int_{x_0}^x\operatorname{tr}A(t)\dd t}$.
+For example $y'''+p y''+q y'+r y=0$ gives
+\[
+ \vct Y'+\begin{pmatrix}0&-1&0\\0&0&-1\\r&q&p\end{pmatrix}\vct Y=0,
+ \qquad W'=-pW.
+\]
+The identity follows by differentiating the determinant one row at a time;
+off-diagonal terms have repeated rows and only the trace survives.
+
+\topic{Equidimensional (Euler) equations}{58--59}
+For $ax^2y''+bxy'+cy=f(x)$ on $x>0$, the homogeneous equation
+is invariant under $x\mapsto kx$ for $k>0$.
+Trial $y=x^\lambda$ is natural since $xDy=\lambda y$:
+\[
+ \boxed{a\lambda(\lambda-1)+b\lambda+c=0.}
+\]
+Equivalently set $z=\log x$, $Y(z)=y(e^z)$. Then
+$Y_z=xy'$, $Y_{zz}=xy'+x^2y''$, hence
+$aY_{zz}+(b-a)Y_z+cY=f(e^z)$.
+\begin{lookup}{p{.34\linewidth}Y}
+Distinct real roots & $Ax^{\lambda_1}+Bx^{\lambda_2}$\\
+Complex roots $\alpha\pm i\beta$ & $x^\alpha(A\cos(\beta\log x)+B\sin(\beta\log x))$\\
+Repeated root & $x^\lambda(A+B\log x)$\\
+\end{lookup}
+Apply the same transformation for forced equations. On $x<0$,
+use $z=\log|x|$ and $|x|^\lambda$; $x=0$ must be treated separately.
+
+\clearpage
+\section{Forced second-order equations}
+\topic{Undetermined coefficients and resonance}{60--62}
+For $L[y]=ay''+by'+cy=f(x)$, first find the complementary function
+from $P(\lambda)=a\lambda^2+b\lambda+c=0$. Construct a particular integral
+by matching the forcing. Superposition splits a sum of forcing terms.
+\begin{lookup}{p{.31\linewidth}Y}
+\textbf{Forcing} & \textbf{Trial particular integral (nonresonant)}\\\midrule
+$Fe^{mx}$ & $Ae^{mx}$; $A=F/P(m)$\\
+$F\sin kx$ or $F\cos kx$, $k\ne0$ & $A\sin kx+B\cos kx$\\
+Polynomial of degree $n$ & Polynomial of degree $n$ with all lower powers included\\
+$e^{mx}$ times polynomial $p_n(x)$ & $e^{mx}q_n(x)$, $q_n$ of degree $n$\\
+\end{lookup}
+For trigonometric forcing both functions are needed because differentiation
+interchanges sine and cosine; compare coefficients of both. If one
+forcing mode is a homogeneous mode, multiply its trial by $x^s$,
+where $s$ is its multiplicity as a characteristic root. Polynomial
+forcing corresponds to $m=0$. A repeated root can require $x^2$,
+not merely $x$. This rule is justified by
+\[
+ L[e^{mx}u]=e^{mx}\bigl(au''+P'(m)u'+P(m)u\bigr).
+\]
+In particular for forcing $Fe^{mx}$ with $P(m)=0$:
+$y_p=Fxe^{mx}/P'(m)$ if $P'(m)\ne0$; if $P'(m)=0$,
+$y_p=Fx^2e^{mx}/(2a)$.
+\eg $y''-5y'+6y=2x+e^{4x}$: trial $Ax+B+Ce^{4x}$ gives
+$6A=2$, $-5A+6B=0$, $2C=1$. Thus
+$y=\alpha e^{2x}+\beta e^{3x}+x/3+5/18+e^{4x}/2$.
+
+\term{Detuning resonant forcing} For $\ddot y+\omega_0^2y=\sin\omega_0t$,
+temporarily force at $\omega\ne\omega_0$. The particular integral
+$\sin\omega t/(\omega_0^2-\omega^2)$ becomes singular.
+Subtract a homogeneous solution with the same divergent coefficient:
+\[
+ \boxed{\lim_{\omega\to\omega_0}
+ \frac{\sin\omega t-\sin\omega_0t}{\omega_0^2-\omega^2}
+ =-\frac{t\cos\omega_0 t}{2\omega_0}.}
+\]
+L'H\^opital gives the limit; direct substitution verifies it.
+For cosine forcing, the analogous particular integral is
+$t\sin\omega_0t/(2\omega_0)$. Resonant input leads to an oscillatory
+response whose envelope grows linearly; adding bounded homogeneous
+oscillations cannot remove that growth.
+For an equidimensional equation, $z=\log x$ converts a resonant forcing
+$x^m$ to $e^{mz}$, so multiply by $(\log x)^s$ instead.
+
+\topic{Variation of parameters}{62--63}
+For the standard form $y''+py'+qy=f$, let $y_1,y_2$ be independent
+solutions of the corresponding homogeneous equation, and $W$ their
+Wronskian. Expand the state vector in the moving basis:
+\[
+ \binom{y_p}{y_p'}=u(x)\binom{y_1}{y_1'}+v(x)\binom{y_2}{y_2'}.
+\]
+Consistency with differentiation requires $u'y_1+v'y_2=0$.
+Substitution in the ODE then cancels the homogeneous terms, leaving
+$u'y_1'+v'y_2'=f$. Thus
+\[
+ \begin{pmatrix}y_1&y_2\\y_1'&y_2'\end{pmatrix}
+ \binom{u'}{v'}=\binom0f,quad
+ u'=-\frac{y_2f}{W},\qquad v'=\frac{y_1f}{W}.
+\]
+\[
+ \boxed{y_p=y_2(x)\int_{x_0}^x\frac{y_1(t)f(t)}{W(t)}\dd t
+           -y_1(x)\int_{x_0}^x\frac{y_2(t)f(t)}{W(t)}\dd t.}
+\]
+Changing lower limits adds homogeneous terms; using the same $x_0$
+makes $y_p(x_0)=y_p'(x_0)=0$. For a nonmonic equation divide by the
+leading coefficient before using the formula.
+\eg For $y''+4y=\sin2x$, take $y_1=\sin2x,y_2=\cos2x$, $W=-2$.
+The integrals give $y_p=\sin2x/8-x\cos2x/4$ with zero data at $x=0$.
+Discarding the homogeneous term leaves the same resonant integral
+$-x\cos2x/4$ as detuning.
+
+\clearpage
+\section{Oscillators, impulses and step forcing}
+\topic{Free damped oscillator}{64--66}
+Newton's second law for a mass $m>0$, spring stiffness $k>0$, damping
+$b\ge0$ and external force $F(t)$ gives
+\[
+ m\ddot y+b\dot y+ky=F(t),\quad
+ \omega_0=\sqrt{k/m},\quad \mu=b/m,\quad \kappa=\frac{b}{2m\omega_0}.
+\]
+With dimensionless $\tau=\omega_0t$ (primes now mean
+$\mathrm d/\mathrm d\tau$), division by $k$ gives
+$y''+2\kappa y'+y=F(\tau/\omega_0)/k$.
+For free response the characteristic roots are
+$\lambda=-\kappa\pm\sqrt{\kappa^2-1}$ in dimensionless time.
+\begin{lookup}{p{.31\linewidth}Y}
+\textbf{Damping} & \textbf{Free response in $\tau$}\\\midrule
+Undamped $\kappa=0$ & $A\cos\tau+B\sin\tau$\\
+Underdamped $0<\kappa<1$ &
+$e^{-\kappa\tau}[A\cos(\sqrt{1-\kappa^2}\tau)+B\sin(\sqrt{1-\kappa^2}\tau)]$\\
+Critical $\kappa=1$ & $e^{-\tau}(A+B\tau)$\\
+Overdamped $\kappa>1$ & $Ae^{(-\kappa+\sqrt{\kappa^2-1})\tau}+Be^{(-\kappa-\sqrt{\kappa^2-1})\tau}$\\
+\end{lookup}
+The undamped oscillator has constant amplitude. With $b>0$ all
+homogeneous modes decay; in the overdamped case the less negative
+root dominates if present. In physical time the underdamped frequency is
+$\omega_{\rm free}=\sqrt{\omega_0^2-\mu^2/4}$ and the envelope
+$e^{-\mu t/2}$. Critical damping separates oscillatory and
+nonoscillatory free response.
+
+\topic{Forced sinusoidal response and transient}{66--67}
+For $\ddot y+\mu\dot y+\omega_0^2y=(F_0/m)\sin\omega t$ with
+$\omega>0$, let $\Delta=\omega_0^2-\omega^2$.
+Trial $y_p=(F_0/m)(C\sin\omega t+D\cos\omega t)$ gives
+\[
+ \Delta C-\mu\omega D=1,\qquad \mu\omega C+\Delta D=0.
+\]
+If $\Delta^2+\mu^2\omega^2>0$, solve for $C,D$:
+\[
+ \boxed{y_p=\frac{F_0}{m}
+ \frac{\Delta\sin\omega t-\mu\omega\cos\omega t}
+      {\Delta^2+\mu^2\omega^2}.}
+\]
+Amplitude and phase (for $F_0>0$):
+\[
+ \boxed{R(\omega)=\frac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+\mu^2\omega^2}}},
+ \quad y_p=R\sin(\omega t-\varphi),\quad
+ (\cos\varphi,\sin\varphi)=\frac{(\Delta,\mu\omega)}
+                                     {\sqrt{\Delta^2+\mu^2\omega^2}}.
+\]
+Use the correct quadrant for phase. For positive damping the free
+component is transient; the remaining particular integral is steady-state.
+Without damping and at $\omega=\omega_0$ use the resonant solution
+from the preceding section instead of dividing by zero.
+
+\term{Response versus damping} The steady-state amplitude at
+$\omega=\omega_0$ is $F_0/(b\omega_0)$ for $b>0$; larger damping
+reduces this amplitude. At fixed damping the response maximum over
+$\omega\ge0$ occurs at $\omega^2=\omega_0^2-\mu^2/2$ when this is
+positive (differentiate the squared denominator); otherwise the
+amplitude formula is largest as $\omega\to0^+$. This frequency is
+not the free oscillation frequency. This is a consequence of the
+response formula, not a separate solution method.
+
+\clearpage
+\topic{Dirac delta and impulse matching}{68--71}
+A short force centered at $T$ can have finite impulse
+$I=\int F(t)\dd t$ even as its duration tends to zero.
+A nonnegative delta-forming family concentrates unit area at zero:
+$\int D_\eta=1$ and $\int_{|t|>a}D_\eta\dd t\to0$ for each $a>0$.
+For example $D_\eta(t)=e^{-t^2/\eta^2}/(\sqrt\pi\eta)$.
+The limit is understood through integrals, not as an ordinary
+pointwise-valued function. The Dirac delta has the sifting property
+\[
+ \boxed{\int_a^b g(x)\delta(x-X)\dd x=g(X)\quad(a<X<b)}
+\]
+for continuous $g$ (zero if $X$ is outside the integration interval).
+Endpoint conventions depend on the chosen regularization.
+One also has $\int_\R\delta(x)\dd x=1$, and the delta vanishes away
+from its support. Concentration, not merely pointwise convergence away
+from zero, is the decisive hypothesis for the sifting property.
+
+\term{Jump conditions} Use $[u]_T=u(T^+)-u(T^-)$.
+For a piecewise smooth solution with continuous coefficients and
+nonzero leading coefficient at the impulse,
+\[
+ a(x)y''+b(x)y'+c(x)y=I\delta(x-T)+f(x):
+ \qquad \boxed{[y]_T=0,\quad a(T)[y']_T=I.}
+\]
+A jump of $y$ would introduce a delta derivative in $y''$, which is
+absent from the forcing. Once $y$ is continuous, integrating across
+$T$ shows that only the leading derivative contributes a finite jump.
+In the oscillator $m[\dot y]_T=I$. For a first-order equation
+$a(x)y'+b(x)y=I\delta(x-T)+f(x)$ it is $y$ itself that jumps,
+$a(T)[y]_T=I$. In order $n$, if there is only an ordinary delta
+on the right and the coefficients are smooth enough, derivatives
+through order $n-2$ are continuous and $a_n(T)[y^{(n-1)}]_T=I$.
+
+\use Solve the ordinary equation on each side (delta term absent).
+Impose endpoint or initial conditions on the appropriate side, then
+match $y$ and use the slope jump. Equivalently use pre-impulse initial
+data and transfer them to the next interval via the jump conditions.
+\eg $y''-y=3\delta(x-\pi/2)$, $y(0)=y(\pi)=0$:
+write $y=A\sinh x$ on the left, $y=B\sinh(\pi-x)$ on the right.
+Continuity at $\pi/2$ gives $A=B$, and the slope jump yields
+$-(A+B)\cosh(\pi/2)=3$. Thus $A=B=-3/(2\cosh(\pi/2))$.
+
+\topic{Heaviside forcing and piecewise initial data}{71--72}
+The step function $H(x)=\int_{-\infty}^x\delta(t)\dd t$ is zero for
+$x<0$, one for $x>0$; $H'(x)=\delta(x)$ in the distributional sense.
+Its isolated value at zero does not affect these equations.
+\[
+ y''+p(x)y'+q(x)y=H(x-T)
+ \qquad\Longrightarrow\qquad
+ \boxed{[y]_T=[y']_T=0,\quad [y'']_T=1.}
+\]
+Indeed a jump of $y'$ would create a delta, and a jump of $y$ a
+delta derivative; neither is present. With continuous $p,q$ and
+continuous $y,y'$, subtract the two one-sided equations for the
+last identity. A finite jump $J$ on the right of a monic second-order
+equation similarly gives $[y'']=J$.
+\use On each open interval substitute the constant (or prescribed
+smooth function) for the forcing. Solve there and propagate the
+state $(y,y')$ across every step without changing either value.
+\eg A rectangular pulse $H(t-a)-H(t-b)$ is zero before $a$,
+one from $a$ to $b$, zero afterwards. Use the two endpoint states
+successively as initial data. Unlike impulse forcing no velocity jump
+is introduced at the switches.
+\warn Continuity requires agreement with the value at the joining
+point, not just agreement of two one-sided limits. Classical $y''$
+need not exist exactly at a switching time.
+
+\clearpage
+\section{Higher-order difference equations}
+\topic{Characteristic roots and forced recurrences}{73--74}
+The centered approximation
+$y''(x_n)\approx(y_{n+1}-2y_n+y_{n-1})/h^2$
+arises by adding the forward and backward Taylor expansions.
+For the linear recurrence
+\[
+ ay_{n+2}+by_{n+1}+cy_n=f_n,\quad a\ne0,
+\]
+any initial values $y_0,y_1$ determine the entire forward sequence;
+hence the homogeneous solution space has dimension two. The usual
+superposition principle applies: $y_n=y_n^{(c)}+y_n^{(p)}$.
+Trial $y_n=k^n$, $k\ne0$, gives
+\[
+ P(k)=ak^2+bk+c,\qquad
+ a k^{n+2}+b k^{n+1}+c k^n=k^nP(k).
+\]
+\begin{lookup}{p{.35\linewidth}Y}
+Distinct nonzero roots $k_1,k_2$ & $Ak_1^n+Bk_2^n$\\
+Repeated nonzero root $k$ & $(A+Bn)k^n$\\
+Conjugate roots $\rho e^{\pm i\theta}$ & $\rho^n(A\cos n\theta+B\sin n\theta)$\\
+\end{lookup}
+These span because the initial pair is arbitrary and independent
+modes have linearly independent initial pairs. If $c=0$, use the
+recurrence directly: $y_{n+2}=-(b/a)y_{n+1}+f_n/a$, so $y_0$ is free
+and $y_1$ starts a first-order sequence; if $b=0$ as well, all later
+values are prescribed by forcing. This handles zero characteristic
+roots without dividing by zero.
+
+\term{Particular sequences} Substitute the appropriate trial and
+equate coefficients of powers of $n$ or exponential modes.
+\begin{lookup}{p{.35\linewidth}Y}
+Forcing $Fk^n$, $P(k)\ne0$ & $Fk^n/P(k)$\\
+$Fk^n$, simple root $k\ne0$ & $F n k^n/(kP'(k))$\\
+$Fk^n$, double root $k\ne0$ & $F n^2 k^n/(2ak^2)$\\
+Polynomial degree $p$, $P(1)\ne0$ & General polynomial of degree $p$\\
+Polynomial degree $p$, $1$ root of multiplicity $s$ & $n^s$ times a general polynomial of degree $p$\\
+\end{lookup}
+\proofidea Let $L[y]_n=ay_{n+2}+by_{n+1}+cy_n$. Direct substitution gives
+$L[k^n]=P(k)k^n$. Apply $k\,\mathrm d/\mathrm dk$ to this identity,
+noting that $L$ acts only on $n$:
+\[
+ L[nk^n]=k^n\bigl(nP(k)+kP'(k)\bigr).
+\]
+Applying it again gives
+$L[n^2 k^n]=k^n(n^2P(k)+(2n+1)kP'(k)+k^2P''(k))$.
+At a double root the last term alone remains. This explains both
+the additional complementary mode and resonant forcing. For polynomial
+trials, use $(n+1)^p,(n+2)^p$ and compare coefficients; the same
+identity at $k=1$ explains the role of $P(1)$.
+\eg $y_{n+2}-y_{n+1}-y_n=0$, $y_0=y_1=1$.
+The roots $\phi=(1+\sqrt5)/2$, $\psi=(1-\sqrt5)/2=-1/\phi$ give
+\[
+ \boxed{y_n=\frac{\phi^{n+1}-\psi^{n+1}}{\sqrt5}}.
+\]
+Determine the constants from $A+B=1$, $A\phi+B\psi=1$.
+Since $|\psi|<1<\phi$, $y_n\sim\phi^{n+1}/\sqrt5$ and
+$y_{n+1}/y_n\to\phi$.
+
+\clearpage
+\section{Series solutions of linear ODEs}
+\topic{Classification of expansion points}{75--77}
+For $p(x)y''+q(x)y'+r(x)y=0$, let $s=x-x_0$.
+Normalize where $p\ne0$. Analytic means represented by a convergent
+Taylor series in a neighbourhood (not merely infinitely differentiable).
+\begin{lookup}{p{.31\linewidth}Y}
+\textbf{Point $x_0$} & \textbf{Criterion}\\\midrule
+Ordinary & Both $q/p$, $r/p$ analytic at $x_0$ (after cancelling removable singularities)\\
+Regular singular & Not ordinary, but $s q/p$ and $s^2 r/p$ analytic at $x_0$\\
+Irregular singular & Neither of the above\\
+\end{lookup}
+\eg $(1-x^2)y''-2xy'+2y=0$: $x=\pm1$ are regular singular,
+other real points ordinary. At $x=1$, $s q/p=2x/(x+1)$ and
+$s^2r/p=-2(x-1)/(x+1)$ are analytic.
+For $\sin x\,y''+\cos x\,y'+2y=0$, the points $n\pi$ are regular
+singular since $s\cot s$ and $s^2/\sin s$ extend analytically at zero.
+For $(1+\sqrt{x})y''-2y'+2y=0$, the point zero is irregular:
+multiplying $q/p$ by $x$ still leaves noninteger powers in its expansion.
+
+\term{Fuchs' theorem} At an ordinary point, two independent local
+solutions have Taylor series. At a regular singular point at least one
+solution has a convergent Frobenius series (on a suitable one-sided
+neighbourhood or a chosen complex branch):
+\[
+ \boxed{y=s^\sigma\sum_{n=0}^\infty a_n s^n,\quad a_0\ne0.}
+\]
+Here $\sigma$ may be complex in general; real roots are the main cases
+in Naylor. A second independent solution need not be of pure Frobenius
+form. At an irregular singular point the method is not guaranteed to work.
+
+\topic{Taylor series at an ordinary point}{77--78}
+\use Shift the expansion point to $s=0$. Use
+$y=\sum_{n\ge0}a_ns^n$, $y'=\sum_{n\ge1}na_ns^{n-1}$,
+$y''=\sum_{n\ge2}n(n-1)a_ns^{n-2}$.
+Multiply by a convenient power of $s$ if it makes the index shifts
+simpler, then equate each coefficient. Retain the lowest powers separately.
+The coefficients $a_0=y(x_0)$ and $a_1=y'(x_0)$ are the two free initial
+values. Set them to $(1,0)$ and $(0,1)$ to obtain a basis.
+\eg Legendre-type equation $(1-x^2)y''-2xy'+2y=0$ about $x=0$:
+multiply by $x^2$ and collect $x^n$ for $n\ge2$,
+\[
+ n(n-1)a_n=n(n-3)a_{n-2}
+ \qquad\Longrightarrow\qquad a_n=\frac{n-3}{n-1}a_{n-2}.
+\]
+The odd chain terminates at $a_3=0$; $y_1=x$. On the even chain
+$a_{2k}=-a_0/(2k-1)$ for $k\ge1$, giving the independent solution
+\[
+ y_2=1-x^2-\frac{x^4}{3}-\frac{x^6}{5}-\cdots
+    =1-\frac x2\log\frac{1+x}{1-x},\qquad |x|<1.
+\]
+The logarithm follows from the Taylor series of $\log(1\pm x)$.
+Thus the power series reveals both the basis and the singular behavior
+at $x=\pm1$; its radius of convergence here is $1$.
+
+\clearpage
+\topic{Frobenius calculation at a regular singular point}{76--79}
+Normalize into
+\[
+ s^2y''+sA(s)y'+B(s)y=0,quad
+ A(s)=\sum_{j\ge0}A_js^j,\qquad B(s)=\sum_{j\ge0}B_js^j.
+\]
+The indicial polynomial is
+\[
+ \boxed{F(\sigma)=\sigma(\sigma-1)+A_0\sigma+B_0}.
+\]
+\use Substitute $y=s^\sigma\sum a_ns^n$ and its derivatives.
+The lowest power $s^\sigma$ gives $a_0 F(\sigma)=0$; since
+$a_0\ne0$, solve $F(\sigma)=0$. Then equate the higher powers.
+In this normalized notation the general recurrence is
+\[
+ F(n+\sigma)a_n=-\sum_{j=1}^n
+       [A_j(n-j+\sigma)+B_j]a_{n-j},\qquad n\ge1.
+\]
+For polynomial coefficients it is often simpler to derive the few
+terms directly instead of expanding the normalized ratios.
+Treat each indicial root separately. Do not divide by $F(n+\sigma)$
+when it vanishes; the corresponding equation may impose compatibility
+or require a logarithmic second solution.
+
+\eg Naylor's worked recurrence on pp.~78--79 corresponds to
+$4xy''+2(1-x^2)y'-xy=0$ (the stated equation and some signs in
+the source differ; this equation matches the actual indicial calculation).
+Multiply by $x$ and use $y=\sum a_nx^{n+\sigma}$, $x>0$:
+\[
+ 2\sigma(2\sigma-1)a_0=0,\quad
+ 2(\sigma+1)(2\sigma+1)a_1=0.
+\]
+Thus $\sigma=0$ or $1/2$, and $a_1=0$ for either. For $n\ge2$,
+\[
+ 2(n+\sigma)(2n+2\sigma-1)a_n=(2n+2\sigma-3)a_{n-2}.
+\]
+For $\sigma=0$, $a_n=(2n-3)a_{n-2}/[2n(2n-1)]$;
+for $\sigma=1/2$, $a_n=(n-1)a_{n-2}/[n(2n+1)]$.
+Taking each leading coefficient to be one gives
+\[
+ \begin{aligned}
+ y_1&=1+\frac{x^2}{4\cdot3}+\frac{5x^4}{8\cdot7\cdot4\cdot3}+\cdots,\\
+ y_2&=x^{1/2}\left(1+\frac{x^2}{2\cdot5}
+               +\frac{3x^4}{4\cdot9\cdot2\cdot5}+\cdots\right).
+ \end{aligned}
+\]
+The distinct noninteger-separated exponents give independence.
+For the equation actually printed on p.~78 with coefficient $1-x^2$
+instead of $2(1-x^2)$, the same method gives
+$\sigma(4\sigma-3)=0$ and
+$(n+\sigma)(4n+4\sigma-3)a_n=(n+\sigma-1)a_{n-2}$ for $n\ge2$;
+the two noninteger-separated roots are $0,3/4$.
+
+\topic{The second solution and logarithms}{80--81}
+For real roots $\sigma_1\le\sigma_2$, the larger root always supplies
+one Frobenius solution $y_1=s^{\sigma_2}A(s)$, with $A(0)\ne0$.
+\begin{lookup}{p{.32\linewidth}Y}
+\textbf{Root relation} & \textbf{Second independent solution}\\\midrule
+$\sigma_2-\sigma_1\notin\Z$ & $y_2=s^{\sigma_1}B(s)$, $B(0)\ne0$\\
+Positive integer difference & $y_2=s^{\sigma_1}B(s)+c y_1\log s$; $c$ may vanish\\
+Repeated root & $y_2=s^{\sigma_1}B(s)+c y_1\log s$, $c\ne0$\\
+\end{lookup}
+Here $A,B$ are analytic series; $s>0$ is assumed. If roots differ
+by a noninteger, the smaller exponent dominates near zero whenever
+its coefficient in the general solution is nonzero.
+For integer difference, try the larger root first; for the smaller
+root check compatibility at the problematic index. Use reduction of
+order or direct logarithmic substitution when needed.
+
+\eg $x^2y''-xy=0$ gives $\sigma(\sigma-1)=0$ and recurrence
+$(n+\sigma)(n+\sigma-1)a_n=a_{n-1}$. For $\sigma=1$,
+$a_n=a_0/[n!(n+1)!]$, so $y_1=x(1+x/2+x^2/12+\cdots)$.
+For $\sigma=0$, the $n=1$ equation forces $a_0=0$, contradicting the
+ansatz. Therefore a logarithm is required:
+$y_2=\sum b_nx^n+c y_1\log x$.
+To compute it, use $p=0$ in reduction of order:
+$y_2=y_1\int dx/y_1^2$; since $1/y_1^2=x^{-2}-x^{-1}+O(1)$,
+the primitive begins $-1/x-\log x+O(x)$, explaining the log term.
+\scope{Naylor refers the explicit determination of the logarithmic
+second solution in this example to a non-examinable section.}
+
+\clearpage
+\section{Gradients, stationary points and Hessians}
+\topic{Directional derivatives and stationary points}{83--86}
+For differentiable $f:\R^n\to\R$ the gradient is the column vector
+$\nabla f=(f_{x_1},\ldots,f_{x_n})^T$.
+For a unit direction $\hat{\vct s}$,
+\[
+ \mathrm df=\nabla f\cdot\mathrm d\vct x,\qquad
+ \boxed{\frac{\mathrm df}{\mathrm ds}=\hat{\vct s}\cdot\nabla f
+        =|\nabla f|\cos\theta.}
+\]
+The maximum rate equals $|\nabla f|$ and its direction, when the gradient
+is nonzero, is $\nabla f/|\nabla f|$. The negative gradient gives
+steepest descent. Since $f$ is constant along a level curve or surface,
+$\nabla f$ is normal to its tangent directions at regular points.
+For a nonunit vector $v$, the directional derivative along
+$x+tv$ is $v\cdot\nabla f$ per unit parameter, not per unit distance.
+\term{Stationary point} At an interior point all directional derivatives
+vanish iff $\nabla f=0$. Such points include differentiable interior
+local maxima and minima, but may be saddle points or degenerate
+stationary points. Boundary extrema require separate analysis.
+
+\topic{Multivariate Taylor formula and definiteness}{87--90}
+For $f\in C^2$, expand the one-variable function
+$g(s)=f(\vct x_0+s\vct h)$ at zero, using
+$g'=\vct h\cdot\nabla f$ and $g''=\vct h^TH\vct h$.
+The Hessian is $H_{ij}=\partial_i\partial_jf$, real symmetric by
+Schwarz's theorem. Thus
+\[
+ \boxed{f(\vct x_0+\vct h)=f(\vct x_0)+\nabla f(\vct x_0)\cdot\vct h+
+   \tfrac12\vct h^TH(\vct x_0)\vct h+o(|\vct h|^2).}
+\]
+In two variables the quadratic expression before the factor $1/2$
+is $f_{xx}h^2+2f_{xy}hk+f_{yy}k^2$.
+At a stationary point the linear term is zero. Orthogonally diagonalize
+the Hessian to write the quadratic form as $\sum\lambda_i u_i^2$ in
+principal coordinates.
+\begin{lookup}{p{.42\linewidth}Y}
+\textbf{Hessian eigenvalues} & \textbf{Conclusion}\\\midrule
+All strictly positive (positive definite) & Strict local minimum\\
+All strictly negative (negative definite) & Strict local maximum\\
+Both positive and negative (indefinite) & Saddle, even if other eigenvalues vanish\\
+Semidefinite with zero eigenvalues & Test inconclusive; study higher terms / exact expression\\
+\end{lookup}
+For a definite Hessian the quadratic term dominates the $o(|h|^2)$
+remainder uniformly, by the smallest absolute eigenvalue. For mixed
+signs choose displacements along eigenvectors of opposite sign.
+
+\clearpage
+\topic{Hessian tests and local contours}{89--91}
+\term{Sylvester's criterion} For a real symmetric $H$ let
+$D_j$ be the determinant of its leading $j\times j$ block.
+$H$ is positive definite iff $D_1,\ldots,D_n>0$;
+negative definite iff $(-1)^jD_j>0$ for every $j$.
+For two variables put $D=f_{xx}f_{yy}-f_{xy}^2$ at the stationary point:
+\[
+ \begin{array}{c|l}
+ D>0,\ f_{xx}>0&\text{minimum}\\
+ D>0,\ f_{xx}<0&\text{maximum}\\
+ D<0&\text{saddle}\\
+ D=0&\text{inconclusive}
+ \end{array}
+\]
+\eg $f=x^2+y^4$ at the origin has eigenvalues $2,0$; the Hessian
+test alone is inconclusive, but the expression proves a strict minimum.
+
+\term{Local contours}
+Near a nondegenerate stationary point, in principal coordinates,
+$f-f_0\approx(\lambda_1u^2+\lambda_2v^2)/2$.
+Thus local level sets to leading order are ellipses for extrema and
+hyperbolae for saddles. The saddle-level asymptote directions solve
+$\lambda_1u^2+\lambda_2v^2=0$ (a pair of straight lines).
+Degenerate cases need not have these shapes.
+\eg $f(x,y)=4x^3-12xy+y^2+10y-6$. Solve
+$f_x=12x^2-12y=0$, $f_y=-12x+2y+10=0$ to get $(1,1),(5,25)$.
+\[
+ H=\begin{pmatrix}24x&-12\\-12&2\end{pmatrix}.
+\]
+At $(1,1)$, $D_2=-96<0$: saddle; at $(5,25)$,
+$D_1=120$, $D_2=96$: strict local minimum.
+Near the saddle the contour asymptotes in the original coordinates satisfy
+$12h^2-12hk+k^2=0$, hence $k=(6\pm2\sqrt6)h$.
+
+\clearpage
+\section{Linear and nonlinear dynamical systems}
+\topic{Elimination and matrix solution of linear systems}{92--94}
+For $\dot y_1=ay_1+by_2+f_1$, $\dot y_2=cy_1+dy_2+f_2$,
+write $\dot{\vct Y}=M\vct Y+\vct F$,
+where $M=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$.
+Two equivalent methods:
+\begin{itemize}
+ \item If $b\ne0$, eliminate $y_2$ using
+ $by_2=\dot y_1-ay_1-f_1$ and differentiate the first equation:
+ \[
+ \boxed{\ddot y_1-(a+d)\dot y_1+(ad-bc)y_1=bf_2-df_1+\dot f_1.}
+ \]
+ Solve the scalar equation and recover $y_2$ from the original first
+ equation. Use the prescribed initial data consistently. If $b=0$,
+ solve the first equation then the second (or eliminate the other variable).
+ \item Use the matrix method directly, $\vct Y=\vct Y_c+\vct Y_p$.
+\end{itemize}
+Conversely $\ddot y+\alpha\dot y+\beta y=f$ can be written as
+$\dot{\vct Y}=\left(\begin{smallmatrix}0&1\\-\beta&-\alpha\end{smallmatrix}\right)
+\vct Y+(0,f)^T$ with $\vct Y=(y,\dot y)^T$.
+\term{Eigenmodes} Trial $\vct Y_c=\vct v e^{\lambda t}$ gives
+$M\vct v=\lambda\vct v$. If $M$ has an eigenbasis $\vct v_j$,
+\[
+ \boxed{\vct Y_c(t)=\sum_{j=1}^n C_j e^{\lambda_j t}\vct v_j.}
+\]
+For a real system and conjugate pair, take the real and imaginary
+parts of one complex mode as real independent solutions.
+If a repeated eigenvalue has too few eigenvectors, direct elimination
+or a generalized eigenvector can supply the missing mode: for
+$(M-\lambda I)w=v$, $(M-\lambda I)v=0$,
+$e^{\lambda t}(w+tv)$ solves the system.
+\term{Exponential forcing} For $\vct F=\vct b e^{mt}$, try
+$\vct Y_p=\vct u e^{mt}$. Then
+$(mI-M)\vct u=\vct b$. Invert when $m$ is not an eigenvalue.
+For $m$ equal to an eigenvalue, resolve the forcing into eigenbasis
+components when possible; only its resonant component needs the
+extra factor $t$. Indeed for $\vct b$ in the $m$-eigenspace,
+$t e^{mt}\vct b$ gives the desired forcing. In other directions
+solve the nonresonant algebraic equation.
+\eg $M=\left(\begin{smallmatrix}-4&24\\1&-2\end{smallmatrix}\right)$,
+$\vct F=(4,1)^Te^t$:
+\[
+ \lambda_1=2,\ \vct v_1=(4,1)^T;\qquad
+ \lambda_2=-8,\ \vct v_2=(-6,1)^T.
+\]
+The forcing coefficient itself is $\vct v_1$ and
+$(I-M)(-\vct v_1)=\vct v_1$, so
+$\vct Y=A\vct v_1e^{2t}+B\vct v_2e^{-8t}-\vct v_1e^t$.
+
+\topic{Nondegenerate planar phase portraits}{94--97}
+For $\dot{\vct Y}=M\vct Y$, assume $M$ is real $2\times2$ and
+the two eigenvalues are distinct and nonzero, as in Naylor's
+classification. The origin is the unique fixed point.
+\begin{lookup}{p{.35\linewidth}Y}
+\textbf{Eigenvalues} & \textbf{Trajectory and stability}\\\midrule
+Real opposite signs & Saddle; stable and unstable eigendirections\\
+Real both negative & Stable node; generic trajectories approach tangent to the slower-decaying direction\\
+Real both positive & Unstable node; reverse arrows of a stable node\\
+$\alpha\pm i\beta$, $\alpha<0$ & Stable spiral\\
+$\alpha\pm i\beta$, $\alpha>0$ & Unstable spiral\\
+$\pm i\beta$, $\beta\ne0$ & Centre; closed ellipses, stable but not attracting\\
+\end{lookup}
+For distinct real eigenvalues use coordinates $u,w$ along eigenvectors:
+$u=Ae^{\lambda_1t}$, $w=Be^{\lambda_2t}$.
+Eliminating time gives $w=B(|u|/|A|)^{\lambda_2/\lambda_1}$ when $A\ne0$.
+Axes are invariant straight trajectories. For a complex pair the
+exponential envelope $e^{\alpha t}$ determines inward/outward motion;
+to determine rotation in the original coordinates evaluate $M\vct Y$
+at one test point, e.g. on the positive horizontal axis.
+
+\clearpage
+\term{Trace-determinant shortcut} Put $T=\operatorname{tr}M$,
+$D=\det M$, $\Delta=T^2-4D$. The characteristic equation is
+$\lambda^2-T\lambda+D=0$. This gives the following efficient
+classification equivalent to the eigenvalue test:
+\[
+ \begin{array}{c|c|l}
+ D&\text{further conditions}&\text{portrait}\\\hline
+ <0 & \text{any }T&\text{saddle}\\
+ >0 &\Delta>0,\ T<0\ (T>0)&\text{stable (unstable) node}\\
+ >0 &\Delta<0,\ T<0\ (T>0)&\text{stable (unstable) spiral}\\
+ >0 &T=0&\text{centre}
+ \end{array}
+\]
+The boundaries $D=0$ or $\Delta=0$ require separate analysis; a
+repeated nonzero real eigenvalue is not covered by the distinct-mode
+portrait classification. In sketching a node distinguish generic curves
+from eigenvector trajectories, which remain exactly straight.
+For nonlinear systems the trace-determinant test is applied to the
+Jacobian at the particular equilibrium, not to a single matrix for
+the entire phase plane.
+
+\topic{Equilibria and linearization of nonlinear systems}{98--101}
+Consider $\dot{\vct X}=\vct F(\vct X)$, with
+$\vct X=(x,y)^T$, $\vct F=(f,g)^T$. Find every equilibrium
+$\vct X_*$ by solving $f=g=0$. Define exact perturbation
+$\vct\eps=\vct X-\vct X_*$; for sufficiently smooth $\vct F$,
+\[
+ \dot{\vct\eps}=\vct F(\vct X_*+\vct\eps)
+     =J_*\vct\eps+O(|\vct\eps|^2),\qquad
+ J_*=\begin{pmatrix}f_x&f_y\\g_x&g_y\end{pmatrix}_{\vct X_*}.
+\]
+The linearized initial value problem is
+$\boxed{\dot{\vct\teps}=J_*\vct\teps}$,
+with $\vct\teps(0)=\vct\eps(0)$.
+For $C^1$ dynamics, strictly negative real parts of all eigenvalues
+give local asymptotic stability; any positive real part implies instability.
+For a hyperbolic equilibrium (no eigenvalue has zero real part), the
+linearization gives the local qualitative type. If an eigenvalue
+has zero real part, the linearized stability test may be inconclusive;
+in particular a linear centre does not prove a nonlinear centre.
+\use Find equilibria, evaluate $J$ at each one, classify the eigenvalues,
+then compute eigenvectors or rotation direction as appropriate.
+Nullclines $f=0$ and $g=0$ give vertical and horizontal vectors respectively.
+The signs of $f,g$ in each region aid a global sketch, but local linear
+analysis alone does not determine all global trajectories.
+
+\term{Predator--prey model} With $x$ prey, $y$ predators,
+$\dot x=\alpha x-\beta x^2-\gamma xy$, $\dot y=\eta xy-\delta y$,
+all constants positive. The terms represent net prey growth,
+competition, predation, predator growth and death.
+Naylor's example is
+\[
+ \dot x=2x(4-x-y),\qquad \dot y=y(x-1),
+ \quad J=\begin{pmatrix}8-4x-2y&-2x\\y&x-1\end{pmatrix}.
+\]
+The axes are invariant and solving $x(4-x-y)=0$, $y(x-1)=0$
+gives three equilibria.
+\begin{lookup}{p{.18\linewidth}p{.32\linewidth}Y}
+\textbf{Point} & \textbf{Jacobian and eigenvalues} & \textbf{Classification}\\\midrule
+$(0,0)$ & $\left(\begin{smallmatrix}8&0\\0&-1\end{smallmatrix}\right)$; $8,-1$ &
+Saddle, coordinate axes eigendirections\\
+$(4,0)$ & $\left(\begin{smallmatrix}-8&-8\\0&3\end{smallmatrix}\right)$; $-8,3$ &
+Saddle; eigenvectors $(1,0)^T,(-8,11)^T$\\
+$(1,3)$ & $\left(\begin{smallmatrix}-2&-2\\3&0\end{smallmatrix}\right)$; $-1\pm i\sqrt5$ &
+Stable spiral; at perturbation $(1,0)^T$, vector $(-2,3)^T$ points upward, so anticlockwise\\
+\end{lookup}
+
+\clearpage
+\section{Partial differential equations}
+\topic{First-order wave equation and characteristics}{102--104}
+A PDE contains derivatives with respect to multiple independent
+variables. For $\psi_t+a\psi_x=f(x,t)$ with constant $a$,
+look along a path $x(t)$:
+\[
+ \frac{\mathrm d}{\mathrm dt}\psi(x(t),t)
+ =\psi_t+\dot x\psi_x.
+\]
+Choose $\dot x=a$, so $x(t)=x_0+at$ and
+$\frac{\mathrm d}{\mathrm dt}\psi(x_0+at,t)=f(x_0+at,t)$.
+The straight characteristic lines have invariant label $x_0=x-at$.
+With initial data $\psi(x,0)=g(x)$,
+\[
+ \boxed{\psi(x,t)=g(x-at)+\int_0^t f(x-a(t-s),s)\dd s.}
+\]
+For zero forcing the initial profile translates unchanged: $a>0$
+rightwards, $a<0$ leftwards. For Naylor's $\psi_t-c\psi_x=0$,
+$a=-c$, hence $\psi=g(x+ct)$ (left-moving for $c>0$).
+\use Read the sign of the transport coefficient in the equation
+$\psi_t+a\psi_x=f$; solve $\dot x=a$; integrate the scalar
+equation along that path; use initial data to fix the function of the
+characteristic label. Do not integrate $\psi_t$ at fixed $x$ when
+the characteristic is moving.
+\eg $\psi_t-c\psi_x=0$, $\psi(x,0)=x^2-3$ gives
+$\psi=(x+ct)^2-3$.
+For $\psi_t+5\psi_x=e^{-t}$ and $\psi(x,0)=e^{-x^2}$,
+along $x=x_0+5t$ integrate $\mathrm d\psi/\mathrm dt=e^{-t}$,
+so $\psi=e^{-x_0^2}+1-e^{-t}$. Replace $x_0$ by $x-5t$:
+$\psi=e^{-(x-5t)^2}+1-e^{-t}$.
+
+\topic{Second-order wave equation}{104--106}
+For speed $c>0$ and sufficiently smooth $\psi$,
+\[
+ \psi_{tt}-c^2\psi_{xx}=0
+ \iff (\partial_t-c\partial_x)(\partial_t+c\partial_x)\psi=0,
+\]
+because partial derivatives commute. Set $\xi=x+ct$, $\eta=x-ct$.
+The chain rule gives $\partial_x=\partial_\xi+\partial_\eta$,
+$\partial_t=c\partial_\xi-c\partial_\eta$; hence the PDE becomes
+$-4c^2\psi_{\xi\eta}=0$. Integrate first in one new variable then
+the other:
+\[
+ \boxed{\psi(x,t)=F(x+ct)+G(x-ct).}
+\]
+The two arbitrary functions describe left- and right-moving waves.
+For Cauchy data $\psi(x,0)=g(x)$, $\psi_t(x,0)=h(x)$,
+\[
+ F(x)+G(x)=g(x),\qquad c(F'(x)-G'(x))=h(x).
+\]
+Adding and subtracting, integrate once to determine $F,G$; the arbitrary
+opposite additive constants cancel. The resulting formula (a direct
+consequence of Naylor's two initial-data equations) is
+\[
+ \boxed{\psi(x,t)=\tfrac12[g(x+ct)+g(x-ct)]
+              +\frac1{2c}\int_{x-ct}^{x+ct}h(s)\dd s.}
+\]
+On the whole line, this satisfies the initial conditions and the
+PDE for suitably smooth data. On bounded spatial domains additional
+boundary conditions matter.
+
+\eg For $g(x)=1/(1+x^2)$ and $h=0$, $F-G$ is constant, giving
+\[
+ \psi(x,t)=\tfrac12\left[
+      \frac1{1+(x+ct)^2}+\frac1{1+(x-ct)^2}\right].
+\]
+The initial profile splits into two translates of half amplitude
+moving in opposite directions.
 
 \end{document}
