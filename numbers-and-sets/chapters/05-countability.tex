@@ -11,8 +11,9 @@ with $\mathbb N=\{1,2,\ldots\}$. Thus a countable set can be listed
 without repetitions, with a finite list allowed to terminate.
 \end{defi}
 
-Finite sets and $\mathbb N$ are countable by definition. To enumerate
-$\mathbb Z$, alternate positive and negative integers after zero:
+\begin{eg}
+Finite sets and $\mathbb N$ are countable by definition.
+The integers can be listed as
 \[
   0,1,-1,2,-2,3,-3,\ldots,\qquad
   x_n=
@@ -21,17 +22,24 @@ $\mathbb Z$, alternate positive and negative integers after zero:
     -(n-1)/2,&n\ \text{odd}.
   \end{cases}
 \]
+Thus $n\mapsto x_n$ is a bijection $\mathbb N\to\mathbb Z$.
+\end{eg}
 
 \begin{prop}
 Every subset of $\mathbb N$ is countable.
 \end{prop}
 \begin{proof}
 If $S\subseteq\mathbb N$ is finite, there is nothing to prove.
-If $S$ is infinite, repeatedly choose the least element not yet
-listed, using well-ordering. This gives a strictly increasing
-sequence $(s_n)$. If $k\in S$ has not appeared by step $k$, the first
-$k$ terms must all be less than $k$, which is impossible. Thus
-$n\mapsto s_n$ is a bijection onto $S$.
+Otherwise define recursively, by the well-ordering principle,
+\[
+  s_1=\min S,\qquad
+  s_{n+1}=\min\bigl(S\setminus\{s_1,\ldots,s_n\}\bigr).
+\]
+Since $S$ is infinite, the process never terminates. The map
+$\mathbb N\to S$, $n\mapsto s_n$, is injective since
+$s_1<s_2<\cdots$. For surjectivity, take $k\in S$.
+There are at most $k-1$ elements of $S$ less than $k$;
+hence $k=s_n$ for some $n\le k$.
 \end{proof}
 
 \begin{remark}
@@ -52,8 +60,9 @@ For a set $X$, the following are equivalent:
 \noindent$(1)\Rightarrow(2)$. A finite set or a set in bijection with
 $\mathbb N$ admits an injection into $\mathbb N$.
 
-\noindent$(2)\Rightarrow(1)$. An injection identifies $X$ bijectively
-with its image, a countable subset of $\mathbb N$.
+\noindent$(2)\Rightarrow(1)$. If $f:X\to\mathbb N$ is injective,
+then $X$ is in bijection with $f(X)\subseteq\mathbb N$.
+By the preceding proposition, $f(X)$ is countable.
 
 \noindent$(1)\Rightarrow(3)$. If $X$ is countably infinite, the
 enumeration is already a surjection; if it is finite and nonempty,
@@ -61,12 +70,12 @@ repeat the final term after the finite list. The empty set is
 included separately.
 
 \noindent$(3)\Rightarrow(2)$. The empty injection handles $X=\varnothing$.
-For a surjection $f:\mathbb N\to X$, the map
+For a surjection $f:\mathbb N\to X$, define
 \[
-  x\longmapsto \min\{n\in\mathbb N:f(n)=x\}
+ g:X\to\mathbb N,\qquad g(x)=\min f^{-1}(\{x\}).
 \]
-is an injection: least preimages exist by well-ordering, and distinct
-elements have disjoint preimages.
+Surjectivity and well-ordering ensure that $g(x)$ exists.
+Since $f(g(x))=x$ for every $x$, $g$ is injective.
 \end{proof}
 
 In particular, any subset of a countable set is countable: restrict
@@ -78,16 +87,23 @@ an injection into $\mathbb N$.
 The set $\mathbb N\times\mathbb N$ is countable.
 \end{prop}
 \begin{proof}[First proof: diagonal enumeration]
-Start at $(1,1)$ and traverse each diagonal of fixed coordinate sum
-from its largest first coordinate to its smallest:
+List the pairs in order of increasing coordinate sum:
 \[
-  (1,1),\ (2,1),(1,2),\ (3,1),(2,2),(1,3),\ \ldots.
+ \underbrace{(1,1)}_{p+q=2},\
+ \underbrace{(2,1),(1,2)}_{p+q=3},\
+ \underbrace{(3,1),(2,2),(1,3)}_{p+q=4},\ \ldots.
 \]
-From $(p,q)$ the next point is $(p-1,q+1)$ if $p>1$; at the end
-of the diagonal, $(1,q)$ is followed by $(q+1,1)$. The first case
-visits each point of the current diagonal once, and the second
-increases the sum by one and starts at the opposite end of the new
-diagonal. Thus every pair occurs exactly once.
+More precisely, starting from $a_1=(1,1)$, define
+\[
+ a_{n+1}=
+ \begin{cases}
+  (p-1,q+1),&a_n=(p,q),\ p>1,\\
+  (q+1,1),&a_n=(1,q).
+ \end{cases}
+\]
+The first case visits each point of the current diagonal once;
+the second starts the next diagonal. Every pair has a finite
+coordinate sum, so every pair occurs exactly once.
 \end{proof}
 
 \begin{proof}[Second proof: prime factorisation]
@@ -95,22 +111,43 @@ The map $(p,q)\mapsto 2^p3^q$ is an injection into $\mathbb N$,
 by uniqueness of prime factorisation.
 \end{proof}
 
-For two countable sets, coordinatewise injections into
-$\mathbb N$ give an injection of their product into
-$\mathbb N\times\mathbb N$. In particular $\mathbb Z^2$ is
-countable, and induction gives countability of $\mathbb Z^k$
-for each positive integer $k$.
+\begin{cor}
+The product of finitely many countable sets is countable.
+\end{cor}
+\begin{proof}
+For countable $A,B$, choose injections $f:A\to\mathbb N$ and
+$g:B\to\mathbb N$. Then
+\[
+ A\times B\longrightarrow\mathbb N\times\mathbb N,\qquad
+ (a,b)\mapsto(f(a),g(b))
+\]
+is injective. Since $\mathbb N\times\mathbb N$ is countable,
+so is $A\times B$. The general result follows by induction.
+\end{proof}
+In particular, $\mathbb Z^k$ is countable for every $k\ge1$.
 
 \begin{prop}[Countable unions]
 A union of a countable family of countable sets is countable.
 \end{prop}
 \begin{proof}[First proof: encode indices]
-Index the sets by $\mathbb N$, padding a finite family with empty sets
-if necessary. Choose for each $A_i$ an enumeration
-$a^{(i)}_1,a^{(i)}_2,\ldots$, finite when appropriate. For each $x$ in
-the union, take the least $i$ with $x\in A_i$ and the index $j$ of $x$
-in that list. Then $x\mapsto 2^i3^j$ is injective: the two exponents
-recover a single position in a single list.
+Index the sets by $\mathbb N$ (adding empty sets if necessary).
+Choose an enumeration of each $A_i$,
+\[
+ A_i=\{a^{(i)}_1,a^{(i)}_2,\ldots\},
+\]
+with finite lists allowed. For $x\in\bigcup_{i\ge1}A_i$, set
+\[
+ i(x)=\min\{i:x\in A_i\},\qquad
+ x=a^{(i(x))}_{j(x)}.
+\]
+Choosing the least index resolves the possible overlap of the sets.
+The map
+\[
+ \bigcup_{i\ge1}A_i\longrightarrow\mathbb N,\qquad
+ x\mapsto 2^{i(x)}3^{j(x)}
+\]
+is injective by unique prime factorisation: the two exponents
+recover the set and the position of $x$ in its list.
 \end{proof}
 
 \begin{proof}[Second proof: arbitrary countable index set]
@@ -119,10 +156,13 @@ and $g_i:A_i\to\mathbb N$. For $x\in\bigcup_{i\in I}A_i$ set
 \[
   m_x=\min\{f(i):i\in I,\ x\in A_i\},\qquad f(i_x)=m_x .
 \]
-The index $i_x$ is unique since $f$ is injective. The map
-$x\mapsto(m_x,g_{i_x}(x))$ is injective into $\mathbb N^2$:
-the first coordinate determines $i_x$, and the second distinguishes
-elements in that set.
+The index $i_x$ is unique since $f$ is injective. Define
+\[
+ h:\bigcup_{i\in I}A_i\to\mathbb N^2,\qquad
+ h(x)=(m_x,g_{i_x}(x)).
+\]
+If $h(x)=h(y)$, the first coordinate gives $i_x=i_y$, and the
+second gives $x=y$ by injectivity of $g_{i_x}$.
 \end{proof}
 
 \begin{remark}
@@ -149,17 +189,22 @@ the denominator sets overlap.
 The set $\mathcal A$ of real algebraic numbers is countable.
 \end{prop}
 \begin{proof}
+A real number is algebraic if it is a root of a nonzero polynomial
+with integer coefficients. Each such polynomial has finitely many
+roots, so it suffices to establish countability of the polynomials.
+
 Let $\mathcal P_d$ be the set of integer polynomials of degree
-$d\ge1$. For each $d$, the coefficient map
+$d\ge1$. The coefficient map
 \[
-  a_dx^d+\cdots+a_1x+a_0
-     \longmapsto (a_d,\ldots,a_1,a_0),\qquad a_d\ne0 .
+ \mathcal P_d\to\mathbb Z^{d+1},\qquad
+ a_dx^d+\cdots+a_1x+a_0\mapsto(a_d,\ldots,a_0)
 \]
-injects \(\mathcal P_d\) into \(\mathbb Z^{d+1}\). Hence
-\(\mathcal P=\bigcup_{d\ge1}\mathcal P_d\) is countable. Nonzero
-constants have no roots, so
+is injective. Hence each $\mathcal P_d$ is countable, and so is
+$\mathcal P=\bigcup_{d\ge1}\mathcal P_d$ by the countable-union
+theorem. Nonzero constants have no roots. Thus
 \[
-  \mathcal A=\bigcup_{p\in\mathcal P}\{x\in\mathbb R:p(x)=0\}
+ \mathcal A=\bigcup_{p\in\mathcal P}
+              \underbrace{\{x\in\mathbb R:p(x)=0\}}_{\text{finite}}
 \]
 is a countable union of finite sets.
 \end{proof}
@@ -176,9 +221,17 @@ is uncountable.
 \end{thm}
 \begin{proof}
 If $(0,1)$ were countable, it could be listed as $r_1,r_2,\ldots$.
-Write $r_n=0.d_{n1}d_{n2}\cdots$, using for each number the
-decimal expansion not ending in an infinite string of $9$'s.
-Define $r=0.d_1d_2\cdots$ by
+For each number choose the decimal expansion not ending in an
+infinite string of nines:
+\[
+ \begin{array}{rcl}
+ r_1&=&0.\mathbf d_{11}d_{12}d_{13}\cdots\\
+ r_2&=&0.d_{21}\mathbf d_{22}d_{23}\cdots\\
+ r_3&=&0.d_{31}d_{32}\mathbf d_{33}\cdots\\
+ &\vdots&
+ \end{array}
+\]
+Construct $r=0.d_1d_2\cdots$ by changing the diagonal digits, taking
 \[
  d_n=\begin{cases}
        1,&d_{nn}\ne1,\\
@@ -187,9 +240,10 @@ Define $r=0.d_1d_2\cdots$ by
 \]
 All the new digits are $1$ or $2$, so $r\in(0,1)$ and
 its expansion meets the same convention as the listed ones.
-The $n$th digit differs from the $n$th digit of $r_n$, so $r\ne r_n$
-by uniqueness under this decimal convention. Thus the list omits
-$r$; since $(0,1)$ is uncountable, so is $\mathbb R$.
+For each $n$, $d_n\ne d_{nn}$, so $r\ne r_n$ by uniqueness under
+this decimal convention. Thus $r\in(0,1)$ but $r$ is not on the
+list, a contradiction. Since $\mathbb R$ contains $(0,1)$,
+it too is uncountable.
 \end{proof}
 
 \begin{cor}
@@ -261,8 +315,8 @@ contrary to Cantor's theorem.
 \begin{eg}
 Let $(A_i)_{i\in I}$ be a pairwise disjoint family of nonempty
 open intervals in $\mathbb R$. Then $I$ is countable. Ordering
-the intervals left to right does not necessarily give a list:
-there need not be a next interval.
+the intervals from left to right need not give an enumeration:
+there may be no next interval.
 \end{eg}
 
 \begin{proof}[First proof]
@@ -308,15 +362,25 @@ Let $A$ and $B$ be nonempty sets. There is an injection $A\to B$
 if and only if there is a surjection $B\to A$.
 \end{lemma}
 \begin{proof}
-Given an injection $f:A\to B$, fix $a_0\in A$ and define $q:B\to A$
-by sending $f(a)$ to $a$ and sending each point outside $f(A)$
-to $a_0$. Injectivity makes the first rule well-defined, and
-$q(f(a))=a$ gives surjectivity.
+$(\Rightarrow)$ Given an injection $f:A\to B$, fix $a_0\in A$.
+Define
+\[
+ q:B\to A,\qquad q(b)=
+ \begin{cases}
+ f^{-1}(b),&b\in f(A),\\
+ a_0,&b\notin f(A).
+ \end{cases}
+\]
+Injectivity of $f$ makes the first rule well-defined. The identity
+$q(f(a))=a$ proves surjectivity.
 
-Conversely, given a surjection $q:B\to A$, choose one point
-$f(a)\in q^{-1}(\{a\})$ for each $a\in A$. Then $q(f(a))=a$, so
-$f(a)=f(a')$ implies $a=a'$. The simultaneous choice from all
-fibres uses the axiom of choice in general.
+$(\Leftarrow)$ Given a surjection $q:B\to A$, choose
+$f(a)\in q^{-1}(\{a\})$ for each $a\in A$. Then
+\[
+ q\circ f=\operatorname{id}_A,
+\]
+so $f$ is injective. Simultaneously choosing from all the fibres
+uses the axiom of choice in general.
 \end{proof}
 
 \begin{thm}[Schr\"oder--Bernstein]
@@ -324,27 +388,37 @@ If there are injections $f:A\to B$ and $g:B\to A$, then there
 is a bijection $A\to B$.
 \end{thm}
 \begin{proof}
-Use tagged copies of $A$ and $B$, even if the original sets
-overlap. Starting at a tagged point at time $0$, trace its
-ancestors backwards: from $a\in A$ pass to $g^{-1}(a)$ if it
-exists; from $b\in B$ pass to $f^{-1}(b)$ if it exists.
-These predecessors are unique by injectivity. A chain stops
-when there is no predecessor. A chain that can always be
-continued belongs to the nonterminating case, whether it
-repeats points or not.
+Regard $A,B$ as disjoint tagged copies, even if they overlap.
+The injections give unique predecessors whenever they exist.
+Starting at $a\in A$, trace the \emph{ancestor sequence}
+\[
+ a\xmapsto{g^{-1}}g^{-1}(a)
+    \xmapsto{f^{-1}}f^{-1}(g^{-1}(a))\longmapsto\cdots,
+\]
+and similarly for $b\in B$. A sequence stops if at some stage
+there is no predecessor; otherwise it continues indefinitely.
 
-Let $A_0$ consist of the points of $A$ whose chains stop after
-an even number of steps (at a point of $A$), $A_1$ those whose
-chains stop after an odd number (at a point of $B$), and
-$A_\infty$ those whose chains do not stop. Define
-$B_0,B_1,B_\infty$ in the same way by the number of steps;
-a $B_0$ chain ends in $B$ and a $B_1$ chain ends in $A$.
+Partition $A$ according to the length of its ancestor sequence:
+\[
+ \begin{array}{c|l}
+ A_0&\text{stops after an even number of steps, in }A\\
+ A_1&\text{stops after an odd number of steps, in }B\\
+ A_\infty&\text{never stops}.
+ \end{array}
+\]
+Define $B_0,B_1,B_\infty$ analogously, with $A,B$ exchanged.
+Time $0$ is allowed as a stopping time.
 
-The chain from $f(a)$ takes one step to $a$ and then follows
-its chain. Conversely, every point in $B_1$ or $B_\infty$ has
-a predecessor in $A$, and removing the first step recovers a
-chain in $A_0$ or $A_\infty$, respectively. Likewise removing
-the first step of an $A_1$ chain gives a $B_0$ chain. Thus
+The ancestor sequence of $f(a)$ begins with $f^{-1}(f(a))=a$
+and then follows that of $a$. Hence
+\[
+   f(A_0)\subseteq B_1,\qquad f(A_\infty)\subseteq B_\infty.
+\]
+Conversely, every point of $B_1$ or $B_\infty$ has a predecessor
+in $A$; removing the first step gives a point of $A_0$ or
+$A_\infty$, respectively. By injectivity of $f$ these
+restrictions are bijections. The same argument with $A,B$
+interchanged gives $g:B_0\to A_1$ bijective. Thus
 \[
   A_0\xrightarrow[\sim]{f}B_1,\qquad
   A_\infty\xrightarrow[\sim]{f}B_\infty,\qquad
@@ -376,21 +450,29 @@ in both directions. Its proof is left to Logic and Set Theory.
 
 Write $\mathcal P^0(S)=S$ and
 $\mathcal P^{n+1}(S)=\mathcal P(\mathcal P^n(S))$.
-The singleton map injects $S$ into $\mathcal P(S)$, but there
-is no injection $\mathcal P(S)\to S$: together with the singleton
-map, Schr\"oder--Bernstein would give a bijection, contrary to
-Cantor's theorem. Thus each step in the sequence of iterated
-power sets strictly increases cardinality.
+The singleton map $s\mapsto\{s\}$ is an injection
+$S\to\mathcal P(S)$. There is no injection in the reverse
+direction, since together the two injections would give a
+bijection by Schr\"oder--Bernstein, contradicting Cantor's theorem.
+Consequently,
+\[
+ |S|<|\mathcal P(S)|<|\mathcal P^2(S)|<\cdots.
+\]
 
 Now set
 \[
   X=\bigcup_{n\ge0}\mathcal P^n(\mathbb N).
 \]
-There cannot be an injection $X\to\mathcal P^n(\mathbb N)$ for
-any $n$: restriction to the subset
-$\mathcal P^{n+1}(\mathbb N)\subseteq X$ would give an injection
-of the power set into $\mathcal P^n(\mathbb N)$. This argument
-does not require the sets in the union to be disjoint or nested.
+For any $n\ge0$, if an injection
+$X\to\mathcal P^n(\mathbb N)$ existed, its restriction to the
+subset $\mathcal P^{n+1}(\mathbb N)$ would give the injection
+\[
+ \mathcal P^{n+1}(\mathbb N)\longrightarrow X
+       \longrightarrow\mathcal P^n(\mathbb N),
+\]
+contrary to Cantor's theorem and Schr\"oder--Bernstein.
+Thus $X$ is strictly larger than every individual term in the
+union. The sets in that union need not be disjoint or nested.
 
 Repeat the construction with the new starting set:
 \[
@@ -413,7 +495,6 @@ of the usual axioms of set theory with choice, assuming their
 consistency.
 \end{remark}
 
-Naylor's concluding panorama points to Part II Logic and Set Theory
-for further work with infinite sets, IA Analysis for the real numbers,
-IB Groups, Rings and Modules for the algebraic structures, and
-Part II Number Theory for the arithmetic.
+Further development: IA Analysis (real numbers), IB Groups,
+Rings and Modules (algebraic structures), and Part II Logic and
+Set Theory and Number Theory.
