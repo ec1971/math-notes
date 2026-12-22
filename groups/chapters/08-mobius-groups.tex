@@ -16,10 +16,15 @@ For $a,b,c,d\in\mathbb C$ with $\Delta=ad-bc\ne0$, set
 \[
    f(z)=\frac{az+b}{cz+d}.
 \]
-Its domain and codomain are the extended complex plane
-$\mathbb C_\infty=\mathbb C\cup\{\infty\}$. If $c\ne0$, set
-$f(-d/c)=\infty$ and $f(\infty)=a/c$. If $c=0$, the determinant
-condition forces $a,d\ne0$, and $f(\infty)=\infty$.
+It acts on the \emph{extended complex plane}
+$\mathbb C_\infty=\mathbb C\cup\{\infty\}$, with the conventions
+\[
+ \begin{array}{c|ll}
+ c\ne0 & f(-d/c)=\infty & f(\infty)=a/c\\
+ c=0 & f(z)=(az+b)/d & f(\infty)=\infty .
+ \end{array}
+\]
+In the second case, $a,d\ne0$ by the determinant condition.
 \end{defi}
 
 For finite $z,w$ away from the pole,
@@ -42,13 +47,20 @@ multiples of one another.
 Write
 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ and
 $B=\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix}$.
-On cross-multiplying, the polynomial
+Cross-multiplying gives
 \[
-  (az+b)(\gamma z+\delta)-(\alpha z+\beta)(cz+d)
+ (az+b)(\gamma z+\delta)-(\alpha z+\beta)(cz+d)=0
 \]
-has three distinct roots and degree at most two, so it is zero.
-Hence $a\gamma=\alpha c$, $b\delta=\beta d$, and
-$a\delta+b\gamma=\alpha d+\beta c$. These identities give
+at three distinct points. The polynomial has degree at most two,
+so vanishes identically. Equating coefficients,
+\[
+ \begin{aligned}
+ a\gamma&=\alpha c,\\
+ a\delta+b\gamma&=\alpha d+\beta c,\\
+ b\delta&=\beta d.
+ \end{aligned}
+\]
+Consequently,
 \[
   \begin{pmatrix}d&-b\\-c&a\end{pmatrix}B
      =\begin{pmatrix}\mu&0\\0&\mu\end{pmatrix},
@@ -64,7 +76,12 @@ and at infinity.
 On the unit sphere in $\mathbb R^3$, project from the north pole
 $N=(0,0,1)$ onto the equatorial plane. The line from $N$ to
 $(x,y,0)$ is $(\lambda x,\lambda y,1-\lambda)$.
-Its second intersection with the sphere occurs at
+Its intersections with the sphere satisfy
+\[
+ \lambda^2(x^2+y^2)+(1-\lambda)^2=1
+ \iff \lambda\bigl[\lambda(1+x^2+y^2)-2\bigr]=0.
+\]
+Besides the north pole ($\lambda=0$), we obtain
 $\lambda=2/(1+x^2+y^2)$. Thus $z=x+iy$ corresponds to
 \[
  (X,Y,Z)=\left(\frac{2x}{1+|z|^2},\frac{2y}{1+|z|^2},
@@ -75,14 +92,27 @@ As $|z|\to\infty$ the sphere point tends to $N$, which therefore
 corresponds to $\infty$.
 \subsection{Composition and the matrix quotients}
 
-To keep track of poles and infinity during composition, represent
-$z$ by a nonzero column $(u,v)^\top$, up to simultaneous nonzero
-rescaling. The value represented is $u/v$ when $v\ne0$, and is
-$\infty$ when $v=0$. In particular, a finite $z$ is represented by
-$(z,1)^\top$ and $\infty$ by $(1,0)^\top$. The transformation
-associated with $A$ sends the column to $A(u,v)^\top$. This
-recovers precisely the stated value at an ordinary point, a pole
-or $\infty$, and the result is never the zero column.
+Represent a point of $\mathbb C_\infty$ by a nonzero column
+$(u,v)^\top$, up to multiplication by a nonzero scalar:
+\[
+ \binom uv\longleftrightarrow
+ \begin{cases}
+ u/v,&v\ne0,\\
+ \infty,&v=0.
+ \end{cases}
+\]
+In particular, $z\leftrightarrow(z,1)^\top$ and
+$\infty\leftrightarrow(1,0)^\top$. For
+$A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$,
+\[
+ \binom uv\longmapsto A\binom uv
+    =\binom{au+bv}{cu+dv}
+\]
+induces the M\"obius transformation $f_A$. For finite $z$ this
+gives $(az+b,cz+d)^\top$; at infinity it gives $(a,c)^\top$.
+Invertibility guarantees that neither output column is zero.
+This representation handles poles and infinity without separate
+composition rules.
 
 \begin{thm}[The M\"obius group]
 The set $\mathcal M$ of M\"obius transformations on
@@ -90,14 +120,16 @@ $\mathbb C_\infty$ forms a subgroup of
 $\operatorname{Sym}(\mathbb C_\infty)$ under composition.
 \end{thm}
 \begin{proof}
-For matrices $A,B$ denote the associated maps by $f_A,f_B$.
-On representative columns, doing $B$ then $A$ is multiplication
-by $AB$. Since $\det(AB)=\det A\det B\ne0$, the composition is
-again a M\"obius transformation. This also accounts for cases in
-which either intermediate value is $\infty$.
-
-The identity matrix gives $z\mapsto z$. The inverse matrix gives
-the inverse transformation, whose fractional expression is
+For $A,B\in\mathrm{GL}_2(\mathbb C)$, composition on representative
+columns satisfies
+\[
+ \binom uv\xmapsto{B}B\binom uv
+        \xmapsto{A}AB\binom uv
+ \implies f_A\circ f_B=f_{AB}.
+\]
+Since $AB$ is invertible, closure follows. The identity matrix
+gives the identity map and $f_{A^{-1}}$ is the two-sided inverse
+of $f_A$. Explicitly,
 \[
   f_A^{-1}(z)=\frac{dz-b}{-cz+a};
 \]
@@ -123,13 +155,21 @@ With $Z=\{\lambda I:\lambda\in\mathbb C^\times\}$,
 \]
 \end{thm}
 \begin{proof}
-The map $\Phi:\mathrm{GL}_2(\mathbb C)\to\mathcal M$ sending
-$A$ to $f_A$ is a surjective homomorphism by composition and
-the definition of a M\"obius map. To lie in its kernel, the map
-must fix $\infty$, $0$, and $1$. In this order, these conditions
-force $c=0$, $b=0$, and $a=d$. Conversely, every nonzero scalar
-matrix gives the identity. The first isomorphism theorem gives
-the first quotient.
+Define the surjective homomorphism
+\[
+ \Phi:\mathrm{GL}_2(\mathbb C)\to\mathcal M,\qquad A\mapsto f_A.
+\]
+To find its kernel, suppose $f_A$ is the identity. In particular,
+\[
+ \begin{aligned}
+ f_A(\infty)=\infty&\implies c=0,\\
+ f_A(0)=0&\implies b=0,\\
+ f_A(1)=1&\implies a=d.
+ \end{aligned}
+\]
+Thus $A=\lambda I$ with $\lambda\ne0$. Conversely any such
+matrix gives the identity. Hence $\ker\Phi=Z$ and the first
+isomorphism theorem gives the first quotient.
 
 For any $A$, choose $s\in\mathbb C^\times$ with $s^2=\det A$.
 The matrix $s^{-1}A$ has determinant one and represents the
@@ -151,9 +191,17 @@ then
   \frac{az+b}{cz+d}=\frac{a}{c}
        +\frac{B}{z+d/c},\qquad B=\frac{bc-ad}{c^2}\ne0.
 \]
-First translate by $d/c$, then invert, scale by $B$, and translate
-by $a/c$. The resulting composition also agrees at $-d/c$ and
-$\infty$ by the extended-plane conventions.
+The decomposition is
+\[
+ \begin{aligned}
+ z&\xmapsto{+d/c}z+d/c
+   \xmapsto{1/z}\frac1{z+d/c}\\
+  &\xmapsto{\times B}\frac{B}{z+d/c}
+   \xmapsto{+a/c}\frac ac+\frac{B}{z+d/c}.
+ \end{aligned}
+\]
+The extended-plane conventions give the same values at $-d/c$
+and $\infty$.
 \end{proof}
 
 \subsection{Three points determine a map}
@@ -170,14 +218,16 @@ The action of $\mathcal M$ on $\mathbb C_\infty$ is sharply
 triply transitive.
 \end{thm}
 \begin{proof}
-For distinct $z_0,z_1,z_\infty$, first construct $g$ carrying
-them to $0,1,\infty$, respectively. For finite entries, the factor
-$z-z_0$ makes the required zero and the denominator $z-z_\infty$
-makes the required pole. Choose the remaining scalar so that the
-value at $z_1$ is $1$:
+\textit{Existence.} First construct $g$ sending a triple
+$(z_0,z_1,z_\infty)$ of distinct points to $(0,1,\infty)$.
+When all are finite, the zero and pole determine the form
 \[
-   g(z)=\frac{(z-z_0)(z_1-z_\infty)}
-                    {(z-z_\infty)(z_1-z_0)} .
+ g(z)=k\,\frac{z-z_0}{z-z_\infty}.
+\]
+Imposing $g(z_1)=1$ gives $k=(z_1-z_\infty)/(z_1-z_0)$, so
+\[
+   \boxed{g(z)=\frac{(z-z_0)(z_1-z_\infty)}
+                    {(z-z_\infty)(z_1-z_0)}.}
 \]
 Its determinant is
 $(z_0-z_\infty)(z_1-z_\infty)(z_1-z_0)\ne0$, and evaluating
@@ -195,31 +245,45 @@ determinant and the stated three images. For a target triple
 $w_0,w_1,w_\infty$, construct $h$ just as above; then $h^{-1}g$
 effects the desired assignment.
 
-If two maps $f,f'$ effect it, then $f^{-1}f'$ fixes each $z_i$.
-Thus $g f^{-1} f'g^{-1}$ fixes $0$, $1$ and $\infty$. As in the
-kernel calculation, the only such map is the identity, whence
-$f=f'$.
+\textit{Uniqueness.} If $f,f'$ both send $z_i$ to $w_i$,
+then $f^{-1}f'$ fixes each $z_i$, so
+$g f^{-1} f'g^{-1}$ fixes $0,1,\infty$. By the kernel
+calculation, the only such map is the identity. Hence $f=f'$.
 \end{proof}
 
 \subsection{Conjugacy and fixed points}
 
-Conjugate matrices give conjugate M\"obius maps: if $B=PAP^{-1}$,
-then $\Phi(B)=\Phi(P)\Phi(A)\Phi(P)^{-1}$. Use the three matrix
-forms for $\mathrm{GL}_2(\mathbb C)$ from
-\autoref{sec:groups-matrix-conjugacy}.
-
-\begin{itemize}
- \item Distinct nonzero eigenvalues $\lambda,\mu$ give the
-       diagonal matrix $\operatorname{diag}(\lambda,\mu)$ and
-       the map $z\mapsto \nu z$, where $\nu=\lambda/\mu\ne0,1$.
- \item A scalar matrix $\lambda I$ gives the identity.
- \item A nontrivial Jordan block
-       $\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}$
-       with $\lambda\ne0$ gives $z\mapsto z+1/\lambda$. Conjugate
-       by $z\mapsto\lambda z$ to get $z\mapsto z+1$.
-\end{itemize}
-Every nonidentity M\"obius map is therefore conjugate to one
-of the scaling or translation forms above.
+\begin{thm}[Conjugacy forms]
+Every nonidentity M\"obius transformation is conjugate to a map
+of one of the forms
+\[
+ z\mapsto \nu z\quad(\nu\ne0,1),\qquad z\mapsto z+1.
+\]
+\end{thm}
+\begin{proof}
+Conjugate matrices give conjugate M\"obius maps since
+\[
+ \Phi(PAP^{-1})=\Phi(P)\Phi(A)\Phi(P)^{-1}.
+\]
+The three similarity forms in \autoref{sec:groups-matrix-conjugacy}
+give the following transformations:
+\[
+ \begin{array}{c|c}
+ \text{matrix}&\text{map}\\\hline
+ \operatorname{diag}(\lambda,\mu),\ \lambda\ne\mu
+     &z\mapsto (\lambda/\mu)z\\
+ \lambda I&z\mapsto z\\
+ \begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}
+     &z\mapsto z+1/\lambda
+ \end{array}
+\]
+Here the eigenvalues are nonzero by invertibility.
+The scalar matrix gives the identity. In the last case
+conjugation by $g(z)=\lambda z$ gives
+\[
+ gfg^{-1}(z)=\lambda(z/\lambda+1/\lambda)=z+1.
+\]
+\end{proof}
 
 \begin{cor}
 A nonidentity M\"obius transformation has exactly one or exactly two
@@ -265,10 +329,18 @@ The finite part of a generalized circle can be written as
   A z\bar z+Bz+\bar B\bar z+C=0,\qquad
   A,C\in\mathbb R,\quad |B|^2>AC .
 \]
-For $A\ne0$, completing the square gives centre $-\bar B/A$
-and squared radius $(|B|^2-AC)/A^2>0$. For $A=0$, one has
-$B\ne0$, and the equation is a line; include $\infty$ exactly
-in this case. The circle contains $0$ exactly when $C=0$.
+For $A\ne0$, completing the square gives
+\[
+ \left|z+\frac{\bar B}{A}\right|^2=\frac{|B|^2-AC}{A^2}>0,
+\]
+a Euclidean circle. For $A=0$, $B\ne0$ and the equation is
+$2\operatorname{Re}(Bz)+C=0$, a line.
+Consequently,
+\[
+ \infty\in C_{\mathrm{gen}}\iff A=0,\qquad
+ 0\in C_{\mathrm{gen}}\iff C=0,
+\]
+where $C_{\mathrm{gen}}$ denotes the generalized circle.
 There is exactly one generalized circle through any three
 distinct points. If one is $\infty$, it is the line through the
 other two, with $\infty$ adjoined. If all three are finite,
@@ -280,9 +352,16 @@ The image of a generalized circle under a M\"obius map is
 a generalized circle.
 \end{thm}
 \begin{proof}
-It suffices to check the generating transformations. In terms
-of the coefficient triple $(A,B,C)$ in the displayed convention,
-substituting for $z$ in terms of the new variable $w$ gives
+It suffices to check the generating transformations. Write
+the original equation as $A|z|^2+Bz+\bar B\bar z+C=0$.
+
+For scaling $w=az$ and translation $w=z+b$, substitute
+$z=w/a$ and $z=w-b$ respectively. For inversion $w=1/z$,
+substitute $z=1/w$ and multiply by $|w|^2$:
+\[
+ A+B\bar w+\bar B w+C|w|^2=0.
+\]
+The resulting coefficient triples are
 \[
 \begin{array}{c|l}
  w=az & (A/|a|^2,\ B/a,\ C)\\[2pt]
@@ -290,8 +369,6 @@ substituting for $z$ in terms of the new variable $w$ gives
  w=1/z & (C,\ \bar B,\ A).
 \end{array}
 \]
-For inversion, multiply the substituted equation by $|w|^2$
-to see in particular why the coefficient becomes $\bar B$.
 The inequality $|B|^2>AC$ is preserved: its left-minus-right
 difference is unchanged for translations and inversion and is
 divided by $|a|^2$ for scaling. Scaling and translation fix
@@ -318,7 +395,7 @@ with $f(-i)=\infty$.
 \subsection{Cross-ratios}
 
 \begin{defi}[Cross-ratio]
-For four distinct finite points, use Naylor's convention
+For four distinct finite points, define
 \[
    \boxed{[z_1,z_2,z_3,z_4]
       =\frac{(z_1-z_3)(z_2-z_4)}{(z_1-z_2)(z_3-z_4)}.}
@@ -344,8 +421,13 @@ $f\in\mathcal M$ with $f(z_i)=w_i$ for all $i$ if and only if
 their cross-ratios are equal.
 \end{thm}
 \begin{proof}
-For finite points with finite images, write $f(z)=(az+b)/(cz+d)$,
-$L_i=cz_i+d$ and $\Delta=ad-bc$. The difference formula gives
+$(\Rightarrow)$ For finite points with finite images, write
+$f(z)=(az+b)/(cz+d)$, $L_i=cz_i+d$ and $\Delta=ad-bc$.
+The difference formula gives
+\[
+ f(z_i)-f(z_j)=\frac{\Delta(z_i-z_j)}{L_i L_j}.
+\]
+Substituting into the cross-ratio,
 \[
  \begin{aligned}
  [f(z_1),f(z_2),f(z_3),f(z_4)]
@@ -362,8 +444,8 @@ $(z_i,1)$ and infinity $(1,0)$, giving the formulas above.
 Under $f$ each $D_{ij}$ gains the common factor $\Delta$, which
 cancels from the ratio.
 
-For the converse, choose $g$ sending $z_1,z_2,z_4$ to
-$0,1,\infty$ and $h$ sending $w_1,w_2,w_4$ to those same points.
+$(\Leftarrow)$ Choose $g$ sending $z_1,z_2,z_4$ to
+$0,1,\infty$ and $h$ sending $w_1,w_2,w_4$ to the same points.
 Invariance gives
 \[
   g(z_3)=[z_1,z_2,z_3,z_4]
