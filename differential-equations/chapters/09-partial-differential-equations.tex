@@ -3,41 +3,61 @@
 \section{Partial Differential Equations}
 \label{sec:de-wave-equations}
 
-A partial differential equation relates derivatives with respect to
-more than one independent variable. Here the variables are position
-$x$ and time $t$.
+A \emph{partial differential equation} (PDE) involves partial
+derivatives with respect to more than one independent variable.
+Here $\psi=\psi(x,t)$, where $x$ is position and $t$ is time.
 
 \subsection{The first-order wave equation}
 
-\begin{prop}[Unforced transport]
-Take $c>0$. A classical solution of
+Consider
 \[
-  \psi_t-c\psi_x=0
+  \frac{\partial\psi}{\partial t}
+   -c\frac{\partial\psi}{\partial x}=0,\qquad c>0.
 \]
-on the whole spatial line is of the form
+The idea of the \emph{method of characteristics} is to find paths
+along which the PDE reduces to an ODE.
+
+\begin{prop}[General solution of the first-order wave equation]
+The general $C^1$ solution on the whole $(x,t)$-plane is
 \[
-  \boxed{\psi(x,t)=f(x+ct)}
+  \boxed{\psi(x,t)=f(x+ct),}
 \]
-for a differentiable function $f$. If $\psi(x,0)=f_0(x)$ is prescribed,
-then $f=f_0$.
+where $f$ is an arbitrary $C^1$ function. In particular,
+$f(x)=\psi(x,0)$.
 \end{prop}
 \begin{proof}
-Along a path $x=x(t)$, the PDE and chain rule give
+Along a path $x=x(t)$, the chain rule and the PDE give
 \[
-  \frac{d}{dt}\psi(x(t),t)
-    =\psi_t+\dot x\,\psi_x=(c+\dot x)\psi_x.
+  \begin{aligned}
+    \frac{d}{dt}\psi(x(t),t)
+      &=\frac{\partial\psi}{\partial t}
+          +\frac{dx}{dt}\frac{\partial\psi}{\partial x}\\
+      &=\left(c+\frac{dx}{dt}\right)
+                \frac{\partial\psi}{\partial x}.
+  \end{aligned}
 \]
-Choose $\dot x=-c$. Then the value of $\psi$ is constant along each
-\emph{characteristic}:
+Choose the path so that the coefficient vanishes:
 \[
-  x(t)=x_0-ct,\qquad \psi(x_0-ct,t)=\psi(x_0,0)=f(x_0).
+  \frac{dx}{dt}=-c
+    \implies x=x_0-ct
+    \implies \frac{d}{dt}\psi(x(t),t)=0.
 \]
-At a given $(x,t)$ the label is $x_0=x+ct$, proving the representation.
-Conversely, the chain rule verifies the PDE for every such profile.
+The lines $x=x_0-ct$ are the \emph{characteristics}, labelled
+by their position $x_0$ at $t=0$. Along each line,
+\[
+  \psi(x_0-ct,t)=\psi(x_0,0)=f(x_0).
+\]
+The characteristic through $(x,t)$ has label $x_0=x+ct$.
+Hence $\psi(x,t)=f(x+ct)$.
+
+Conversely, for any $f\in C^1$,
+\[
+ \psi_t-c\psi_x=cf'(x+ct)-cf'(x+ct)=0.
+\]
 \end{proof}
 
-The argument $x+ct$ corresponds to motion to the left: a feature
-with label $x_0$ is at $x=x_0-ct$, not $x=x_0+ct$.
+At time $t$, the profile $f$ has translated to the left by $ct$:
+a fixed feature initially at $x_0$ is now at $x=x_0-ct$.
 \begin{center}
 \begin{tikzpicture}[scale=.78,>=stealth]
   \draw[->] (-1.7,0) -- (3.95,0) node[right] {$x$};
@@ -65,9 +85,9 @@ with label $x_0$ is at $x=x_0-ct$, not $x=x_0+ct$.
 snapshots at times $0$ (solid) and $t_1>0$ (dashed).
 \end{center}
 
-\begin{eg}[An initial profile transported to the left]
-For $\psi_t-c\psi_x=0$ with $\psi(x,0)=x^2-3$, the profile is
-$f(x)=x^2-3$ and therefore
+\begin{eg}[Unforced transport]
+For $\psi_t-c\psi_x=0$ with $\psi(x,0)=x^2-3$, the general solution is $\psi(x,t)=f(x+ct)$. At $t=0$,
+$f(x)=x^2-3$, so
 \[
   \psi(x,t)=(x+ct)^2-3.
 \]
@@ -78,15 +98,27 @@ Solve
 \[
   \psi_t+5\psi_x=e^{-t},\qquad \psi(x,0)=e^{-x^2}.
 \]
-On the characteristic $x=x_0+5t$,
+By the chain rule,
 \[
-  \begin{aligned}
-    \frac{d}{dt}\psi(x_0+5t,t)&=e^{-t},\\
-    \psi(x_0+5t,t)&=\psi(x_0,0)+\int_0^t e^{-s}\,ds\\
-      &=e^{-x_0^2}+1-e^{-t}.
-  \end{aligned}
+ \frac{d}{dt}\psi(x(t),t)
+   =e^{-t}+(\dot x-5)\psi_x.
 \]
-At $(x,t)$ the initial label is $x_0=x-5t$. Thus
+Choose $\dot x=5$, giving characteristics $x=x_0+5t$.
+Along each characteristic the ODE is now
+\[
+ \frac{d}{dt}\psi(x_0+5t,t)=e^{-t}
+ \implies \psi(x_0+5t,t)=f(x_0)-e^{-t},
+\]
+where the integration constant $f(x_0)$ depends on the label.
+Substituting $x_0=x-5t$ gives the general solution
+\[
+ \psi(x,t)=f(x-5t)-e^{-t}.
+\]
+The initial condition yields
+\[
+ f(x)-1=e^{-x^2}\implies f(x)=1+e^{-x^2}.
+\]
+Hence
 \[
   \boxed{\psi(x,t)=1+e^{-(x-5t)^2}-e^{-t}.}
 \]
@@ -97,20 +129,26 @@ adds the same amount $1-e^{-t}$ on each characteristic.
 
 \subsection{The second-order wave equation}
 
-The first-order equation selects a single direction of travel. In
+The second-order wave equation
 \[
-  \psi_{tt}-c^2\psi_{xx}=0,\qquad c>0,
+  \frac{\partial^2\psi}{\partial t^2}
+    -c^2\frac{\partial^2\psi}{\partial x^2}=0,\qquad c>0,
 \]
-both directions occur. For $\psi\in C^2$ the mixed derivatives commute,
-and the operator factors as
+allows propagation in both directions. Since the mixed derivatives
+commute for $\psi\in C^2$, the equation factors as
 \[
-  (\partial_t-c\partial_x)(\partial_t+c\partial_x)
-   =\partial_t^2-c^2\partial_x^2.
+  (\partial_t-c\partial_x)(\partial_t+c\partial_x)\psi=0.
 \]
-The two first-order operators commute. The first annihilates
-$f(x+ct)$ and the second annihilates $g(x-ct)$; thus a sum of such
-travelling profiles is a solution. To establish that this accounts
-for all solutions, change coordinates to their characteristic labels.
+The two first-order operators commute. By the preceding result,
+\[
+ \begin{aligned}
+ \underbrace{f(x+ct)}_{\text{left-moving}}&\in\ker(\partial_t-c\partial_x),\\
+ \underbrace{g(x-ct)}_{\text{right-moving}}&\in\ker(\partial_t+c\partial_x).
+ \end{aligned}
+\]
+Both are solutions of the second-order equation. By linearity,
+so is their sum. To show that these are all the solutions, we use
+the two characteristic labels as new coordinates.
 
 \begin{prop}[General solution on the line]
 On $\mathbb R$ in space and time, the general $C^2$ solution of the
@@ -122,24 +160,45 @@ where $f,g$ are arbitrary $C^2$ functions. The same form holds
 locally on open domains.
 \end{prop}
 \begin{proof}
-Set $\zeta=x+ct$ and $\eta=x-ct$; the inverse is
+Put
 \[
-  x=\tfrac12(\zeta+\eta),\qquad t=\tfrac1{2c}(\zeta-\eta).
+  \zeta=x+ct,\qquad \eta=x-ct.
+\]
+This is an invertible change of variables, with
+\[
+  x=\frac{\zeta+\eta}{2},\qquad t=\frac{\zeta-\eta}{2c}.
 \]
 Write $\psi(x,t)=\Psi(\zeta,\eta)$. By the chain rule,
 \[
   \begin{aligned}
-    \partial_x&=\partial_\zeta+\partial_\eta,&
-    \partial_t&=c\partial_\zeta-c\partial_\eta,\\
-    \partial_t-c\partial_x&=-2c\partial_\eta,&
-    \partial_t+c\partial_x&=2c\partial_\zeta.
+    \partial_x
+       &=\frac{\partial\zeta}{\partial x}\partial_\zeta
+          +\frac{\partial\eta}{\partial x}\partial_\eta
+         =\partial_\zeta+\partial_\eta,\\
+    \partial_t
+       &=\frac{\partial\zeta}{\partial t}\partial_\zeta
+          +\frac{\partial\eta}{\partial t}\partial_\eta
+         =c\partial_\zeta-c\partial_\eta.
   \end{aligned}
 \]
-The transformed equation is $-4c^2\Psi_{\eta\zeta}=0$.
-On a rectangle in $(\zeta,\eta)$, $\Psi_\zeta$ therefore depends only on
-$\zeta$; integration gives $\Psi(\zeta,\eta)=f(\zeta)+g(\eta)$.
-The change of variables maps the whole plane onto the whole plane,
-so in that case the representation is global.
+Consequently,
+\[
+  \partial_t-c\partial_x=-2c\partial_\eta,\qquad
+  \partial_t+c\partial_x=2c\partial_\zeta.
+\]
+The wave equation becomes
+\[
+  -4c^2\frac{\partial^2\Psi}{\partial\eta\,\partial\zeta}=0
+  \implies \frac{\partial\Psi}{\partial\zeta}=F(\zeta).
+\]
+Integrating with respect to $\zeta$ gives
+\[
+  \Psi(\zeta,\eta)=f(\zeta)+g(\eta),\qquad f'=F.
+\]
+Here the second integration constant may depend on $\eta$.
+Returning to $(x,t)$ gives the desired form. The argument holds
+globally on the plane, or locally on a rectangle in the new
+coordinates.
 \end{proof}
 
 \begin{eg}[An initial profile at rest]
@@ -147,12 +206,16 @@ Take the initial data
 \[
   \psi(x,0)=\frac{1}{1+x^2},\qquad \psi_t(x,0)=0.
 \]
-At $t=0$ the left- and right-moving profiles must satisfy
+The general solution is $\psi(x,t)=f(x+ct)+g(x-ct)$.
+The initial conditions give
 \[
- f(x)+g(x)=\frac1{1+x^2},\qquad
- c f'(x)-c g'(x)=0 .
+ \begin{aligned}
+  f(x)+g(x)&=\frac1{1+x^2},\\
+  cf'(x)-cg'(x)&=0
+      \implies f(x)-g(x)=A,
+ \end{aligned}
 \]
-The second equation gives $f-g=A$ for a constant $A$. Solving for the profiles shows exactly what cancels:
+where $A$ is constant. Solving,
 \[
  f(x)=\tfrac12\left(\frac1{1+x^2}+A\right),
  \qquad
