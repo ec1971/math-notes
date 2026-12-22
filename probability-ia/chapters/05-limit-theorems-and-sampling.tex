@@ -3,514 +3,1233 @@
 \section{Limit Theorems and Sampling}\label{pia:limits-and-sampling}
 
 \subsection{Convergence in distribution}\label{pia:convergence-in-distribution}
-\begin{defi}
-Write \(X_n\xrightarrow{d}X\) if \(F_{X_n}(x)\to F_X(x)\) at every
-continuity point of \(F_X\).
+
+A sequence of random variables may approach a limiting distribution
+even when the variables themselves are defined on different
+probability spaces. Use their CDFs to compare the laws.
+
+\begin{defi}[Convergence in distribution]
+We write \(X_n\xrightarrow{d}X\) if
+\[
+ \boxed{F_{X_n}(x)\longrightarrow F_X(x)
+       \quad\text{at every continuity point }x\text{ of }F_X.}
+\]
 \end{defi}
-\begin{eg}
-If \(X_n\) is uniform on \(\{1/n,2/n,\ldots,1\}\), its CDF on
-\([0,1]\) is \(\lfloor nx\rfloor/n\), converging to \(x\).
-Thus \(X_n\xrightarrow{d}\mathrm{Unif}[0,1]\), although none of the
-\(X_n\) has a density.
-If \(X_n\) equals \(0\) or \(1+1/n\), each with probability \(1/2\),
-then \(X_n\xrightarrow{d}\operatorname{Bernoulli}(1/2)\).
-For \(0<x<1\) the CDF is \(1/2\), and for \(x>1\) it is eventually
-\(1\). At \(x=1\), however, every \(F_{X_n}(1)=1/2\) whereas
-\(F_X(1)=1\); this does not violate the definition.
+
+\begin{eg}[Discrete uniform laws approaching a continuous law]
+Let \(X_n\) be uniform on \(\{1/n,2/n,\ldots,1\}\).
+For \(0\le x\le1\),
+\[
+ F_{X_n}(x)=\frac{\#\{k:1\le k\le n,\ k/n\le x\}}{n}
+           =\frac{\lfloor nx\rfloor}{n}.
+\]
+Since \(0\le x-F_{X_n}(x)<1/n\), this converges to \(x\) on
+\([0,1]\). Outside the interval, the CDFs are identically \(0\)
+or \(1\). Hence \(X_n\xrightarrow{d}\operatorname{Unif}[0,1]\).
+
+\begin{center}
+\begin{tikzpicture}[x=4cm,y=2.6cm,>=stealth,font=\small]
+ \draw[->] (-.1,0)--(1.18,0) node[right] {\(x\)};
+ \draw[->] (0,-.06)--(0,1.15) node[above] {\(F(x)\)};
+ \draw[thick,black!55] (0,0)--(1,1)--(1.1,1);
+ \foreach \k in {0,...,4}
+  \draw[thick] ({\k/5},{\k/5})--({(\k+1)/5},{\k/5});
+ \foreach \k in {1,...,5}{
+  \draw[fill=white] ({\k/5},{(\k-1)/5}) circle(1.1pt);
+  \fill ({\k/5},{\k/5}) circle(1.1pt);
+ }
+ \draw[thick] (1,1)--(1.1,1);
+ \node[below] at (1,0) {\(1\)};
+ \node[left] at (0,1) {\(1\)};
+ \node[above left] at (.60,.60) {\(F_X(x)=x\)};
+ \node[below right] at (.68,.60) {\(F_{X_5}\)};
+\end{tikzpicture}
+\end{center}
+The CDFs converge although the approximating variables do not
+have densities.
 \end{eg}
-\begin{prop}
-For a constant \(c\), \(X_n\xrightarrow{d}c\) if and only if
-\(\mathbb P(|X_n-c|>\varepsilon)\to0\) for every \(\varepsilon>0\).
+
+\begin{eg}[Why continuity points are necessary]
+Suppose \(X_n\) equals \(0\) or \(1+1/n\), each with probability
+\(1/2\). Its limiting law is \(X\sim\operatorname{Bern}(1/2)\):
+\[
+ F_{X_n}(x)=
+ \begin{cases}
+ 0,&x<0,\\
+ 1/2,&0\le x<1+1/n,\\
+ 1,&x\ge1+1/n.
+ \end{cases}
+\]
+For \(x<0\), \(0<x<1\), and \(x>1\), the CDFs are eventually
+equal to \(F_X(x)\). At \(x=1\) they differ:
+\(F_{X_n}(1)=1/2\) but \(F_X(1)=1\). This is permitted because
+\(1\) is a discontinuity point of \(F_X\).
+
+\begin{center}
+\begin{tikzpicture}[x=4.1cm,y=2.1cm,>=stealth,font=\small]
+ \draw[->] (-.16,0)--(1.48,0) node[right] {\(x\)};
+ \draw[->] (0,-.08)--(0,1.17) node[above] {\(F(x)\)};
+ \draw[thick] (-.15,0)--(0,0);
+ \draw[thick] (0,.5)--(1,.5) (1,1)--(1.4,1);
+ \fill (0,.5) circle(1.4pt) (1,1) circle(1.4pt);
+ \draw[fill=white] (1,.5) circle(1.4pt);
+ \draw[thick,dashed,black!65] (0,.5)--(1.25,.5) (1.25,1)--(1.4,1);
+ \draw[fill=white] (1.25,.5) circle(1.4pt);
+ \fill (1.25,1) circle(1.4pt);
+ \draw[densely dotted] (1,0)--(1,1) (1.25,0)--(1.25,1);
+ \node[below] at (1,0) {\(1\)};
+ \node[below] at (1.25,0) {\(1+1/n\)};
+ \node[left] at (0,.5) {\(1/2\)};
+ \node[left] at (0,1) {\(1\)};
+ \node[above] at (.54,.5) {\(F_X,\ F_{X_n}\)};
+\end{tikzpicture}
+\end{center}
+The position of a jump can converge without convergence of the
+CDF values at the jump.
+\end{eg}
+
+\begin{prop}[Interval probabilities]
+If \(X_n\xrightarrow{d}X\) and \(a\le b\) are finite continuity
+points of \(F_X\), then
+\[
+ \boxed{\mathbb P(a\le X_n\le b)\to\mathbb P(a\le X\le b).}
+\]
+If \(F_X\) is continuous, this holds for all intervals, with
+infinite endpoints allowed.
 \end{prop}
 \begin{proof}
-(i) If \(X_n\xrightarrow{d}c\), then
-\[
- \mathbb P(|X_n-c|>\varepsilon)
- \le F_{X_n}(c-\varepsilon)+1-F_{X_n}(c+\varepsilon)\to0.
-\]
-(ii) Conversely, for \(x<c\),
-\[
- F_{X_n}(x)\le\mathbb P(|X_n-c|>(c-x)/2)\to0.
-\]
-For \(x>c\), similarly \(1-F_{X_n}(x)\to0\). These are all
-continuity points of the CDF of \(c\).
-\end{proof}
-
-If \(F_X\) is continuous and \(X_n\xrightarrow{d}X\), then
-\(\mathbb P(a\le X_n\le b)\to\mathbb P(a\le X\le b)\).
-Indeed, for \(\delta>0\),
+For \(\delta>0\),
 \[
  F_{X_n}(b)-F_{X_n}(a)
  \le\mathbb P(a\le X_n\le b)
  \le F_{X_n}(b)-F_{X_n}(a-\delta).
 \]
-Take limits as \(n\to\infty\) and then \(\delta\downarrow0\).
-Infinite endpoints require only one CDF bound.
+Take limits at continuity points, choosing \(a-\delta\) to be
+a continuity point as well. Such points exist arbitrarily close
+to \(a\) since a nondecreasing function has at most countably
+many discontinuities. Let \(\delta\downarrow0\); continuity at
+\(a\) gives the same limit for both bounds.
+For infinite endpoints, only one CDF bound is required.
+\end{proof}
 
-For random variables on a common probability space, write
-\(X_n\xrightarrow{\mathbb P}X\) if
-\(\mathbb P(|X_n-X|>\varepsilon)\to0\) for every \(\varepsilon>0\).
-Write \(X_n\to X\) \emph{almost surely} when
-\(\mathbb P(\{\omega:X_n(\omega)\to X(\omega)\})=1\).
-Almost sure convergence implies convergence in probability:
-for fixed \(\varepsilon>0\) the events
-\(A_n=\bigcap_{m\ge n}\{|X_m-X|\le\varepsilon\}\) increase to an
-event of probability one, so
-\(\mathbb P(|X_n-X|\le\varepsilon)\ge\mathbb P(A_n)\to1\).
-The converse need not hold. Convergence in probability in turn
-implies convergence in distribution, since
+\subsubsection{Other modes of convergence}
+
+\begin{defi}
+For variables defined on a common probability space,
+\begin{enumerate}
+ \item \(X_n\xrightarrow{\mathbb P}X\) (\emph{in probability}) if
+ \[
+ \mathbb P(|X_n-X|>\varepsilon)\to0
+ \quad\text{for every }\varepsilon>0.
+ \]
+ \item \(X_n\to X\) almost surely if
+ \[
+ \mathbb P\bigl(\{\omega:X_n(\omega)\to X(\omega)\}\bigr)=1.
+ \]
+\end{enumerate}
+\end{defi}
+Convergence almost surely concerns the behaviour of an entire
+sequence for almost every outcome. Convergence in probability
+only requires the probability of a deviation at time \(n\) to vanish.
+
+\begin{prop}
 \[
- F_X(x-\varepsilon)-\mathbb P(|X_n-X|>\varepsilon)
- \le F_{X_n}(x)
- \le F_X(x+\varepsilon)+\mathbb P(|X_n-X|>\varepsilon).
+ \boxed{X_n\to X\text{ almost surely}
+ \quad\Longrightarrow\quad X_n\xrightarrow{\mathbb P}X
+ \quad\Longrightarrow\quad X_n\xrightarrow{d}X.}
 \]
-Take limits in \(n\), then \(\varepsilon\downarrow0\) at a
-continuity point of \(F_X\).
+\end{prop}
+\begin{proof}
+\textit{(i) Almost sure convergence implies convergence in probability.}
+For fixed \(\varepsilon>0\), put
+\(A_n=\bigcap_{m\ge n}\{|X_m-X|\le\varepsilon\}\).
+Then \(A_n\uparrow\bigcup_n A_n\), and the union contains the
+event of almost sure convergence, so has probability one.
+By continuity from below, \(\mathbb P(A_n)\to1\).
+Since \(A_n\subseteq\{|X_n-X|\le\varepsilon\}\), the conclusion follows.
+
+\medskip
+\noindent\textit{(ii) Convergence in probability implies convergence in distribution.}
+For \(x\in\mathbb R\), the following inclusions hold:
+\[
+ \{X\le x-\varepsilon\}\cap\{|X_n-X|\le\varepsilon\}
+ \subseteq\{X_n\le x\}
+ \subseteq\{X\le x+\varepsilon\}\cup\{|X_n-X|>\varepsilon\}.
+\]
+Taking probabilities,
+\begin{align*}
+ F_X(x-\varepsilon)-\mathbb P(|X_n-X|>\varepsilon)
+ &\le F_{X_n}(x)\\
+ &\le F_X(x+\varepsilon)+\mathbb P(|X_n-X|>\varepsilon).
+\end{align*}
+Let \(n\to\infty\), then \(\varepsilon\downarrow0\) at a continuity
+point of \(F_X\). The bounds squeeze the CDF to \(F_X(x)\).
+\end{proof}
+
+The converse implications fail in general.
+\begin{eg}
+\begin{enumerate}
+ \item Let \(X\sim\operatorname{Bern}(1/2)\) and \(X_n=1-X\) for
+ all \(n\). All \(X_n\) have the same distribution as \(X\), but
+ \(\mathbb P(|X_n-X|>1/2)=1\).
+ \item On \([0,1)\) with uniform measure, list the indicator
+ functions of the dyadic intervals of length \(2^{-k}\), in
+ increasing order of \(k\), listing every interval at each level.
+ Each indicator at level \(k\) is nonzero with probability \(2^{-k}\),
+ so the sequence converges in probability to \(0\).
+ Nevertheless at every point it equals \(1\) once per level and
+ \(0\) at other positions, so it does not converge pointwise.
+\end{enumerate}
+\end{eg}
+
+\begin{prop}[Convergence to a constant]
+For a constant \(c\),
+\[
+ \boxed{X_n\xrightarrow{d}c\iff X_n\xrightarrow{\mathbb P}c.}
+\]
+\end{prop}
+\begin{proof}
+One direction follows from the previous proposition.
+For the other, the CDF of the constant \(c\) is \(0\) below \(c\)
+and \(1\) at and above \(c\). In particular \(c\pm\varepsilon\)
+are continuity points. Hence if \(X_n\xrightarrow{d}c\),
+\[
+ \mathbb P(|X_n-c|>\varepsilon)
+ \le F_{X_n}(c-\varepsilon)+1-F_{X_n}(c+\varepsilon)\to0.
+\]
+\end{proof}
 
 \subsection{Laws of large numbers and the central limit theorem}
+
 Let \(X_1,X_2,\ldots\) be independent and identically distributed,
-with mean \(\mu\), and put \(S_n=\sum_{j=1}^n X_j\).
+with mean \(\mu\). Write \(S_n=\sum_{i=1}^n X_i\) and
+\(\overline X_n=S_n/n\).
+
+\subsubsection{Weak law of large numbers}
 
 \begin{thm}[Weak law of large numbers]
-If \(\mathbb E|X_1|<\infty\), then for every \(\varepsilon>0\),
-\(\mathbb P(|S_n/n-\mu|>\varepsilon)\to0\).
+If \(\mathbb E|X_1|<\infty\), then
+\[
+ \boxed{\overline X_n\xrightarrow{\mathbb P}\mu.}
+\]
+Equivalently, for every fixed \(\varepsilon>0\),
+\(\mathbb P(|\overline X_n-\mu|>\varepsilon)\to0\).
 \end{thm}
 \begin{proof}[Proof in the finite-variance case]
-Independence gives \(\operatorname{Var}(S_n)=n\sigma^2\), where
-\(\sigma^2=\operatorname{Var}(X_1)\). Chebyshev's inequality gives
+Assume \(\sigma^2=\operatorname{Var}(X_1)<\infty\). By linearity
+and independence,
 \[
- \mathbb P(|S_n/n-\mu|>\varepsilon)
- \le \frac{\operatorname{Var}(S_n)}{n^2\varepsilon^2}
- =\frac{\sigma^2}{n\varepsilon^2}\longrightarrow0,
+ \mathbb E[S_n]=n\mu,\quad\operatorname{Var}(S_n)=n\sigma^2,
+ \qquad
+ \mathbb E[\overline X_n]=\mu,\quad
+ \operatorname{Var}(\overline X_n)=\frac{\sigma^2}{n}.
 \]
-with \(\varepsilon\) fixed. The argument does not cover infinite variance.
+Chebyshev's inequality gives
+\[
+ \mathbb P(|\overline X_n-\mu|>\varepsilon)
+ \le\frac{\sigma^2}{n\varepsilon^2}\longrightarrow0.
+\]
+Here \(\varepsilon\) is held fixed while \(n\to\infty\).
 \end{proof}
+The mean of the average is unchanged, but its variance shrinks
+like \(1/n\). This proof does not cover infinite variance.
+
+\begin{remark}[Extension to integrable variables]
+The finite-mean theorem follows by truncation. For \(K>0\), set
+\(Y_i=X_i1_{\{|X_i|\le K\}}\), \(R_i=X_i-Y_i\), and
+\(\mu_K=\mathbb E[Y_i]\). Then
+\[
+ |\overline X_n-\mu|
+ \le |\overline Y_n-\mu_K|+|\overline R_n|+|\mu_K-\mu|.
+\]
+Integrability gives \(\mathbb E|R_i|\to0\) as \(K\to\infty\)
+and \(|\mu_K-\mu|\le\mathbb E|R_i|\).
+Given \(\varepsilon>0\), choose \(K\) such that the latter term
+is less than \(\varepsilon/3\). Then
+\[
+ \mathbb P(|\overline X_n-\mu|>\varepsilon)
+ \le \mathbb P(|\overline Y_n-\mu_K|>\varepsilon/3)
+       +\frac{3\mathbb E|R_i|}{\varepsilon}.
+\]
+The first term tends to zero for fixed \(K\) by the
+finite-variance proof (the \(Y_i\) are bounded); the second comes
+from Markov's inequality and \(\mathbb E|\overline R_n|\le
+\mathbb E|R_i|\). Taking the upper limit in \(n\), then letting
+\(K\to\infty\), proves the general result.
+\end{remark}
+
+\subsubsection{Strong law of large numbers}
+
+\begin{thm}[Strong law of large numbers]
+Under the same i.i.d.\ and finite absolute mean assumptions,
+\[
+ \boxed{\mathbb P\left(\lim_{n\to\infty}\overline X_n=\mu\right)=1.}
+\]
+\end{thm}
+This is stronger than the weak law: for almost every outcome,
+the sequence of averages itself converges. The general proof
+is beyond the course.
+
+\begin{proof}[Fourth-moment case (non-examinable)]
+Suppose \(\mathbb E|X_1|^4<\infty\). Let \(Y_i=X_i-\mu\)
+and \(T_n=\sum_iY_i\), so \(\mathbb E[Y_i]=0\).
+On expanding \(T_n^4\), every term containing an index exactly
+once has zero expectation. The remaining terms have either
+all four indices equal or two distinct indices each occurring twice.
+There are \(\binom n2\) pairs of distinct indices and
+\(4!/(2!2!)=6\) arrangements per pair. Hence
+\[
+ \mathbb E[T_n^4]
+ =n\mathbb E[Y_1^4]+6\binom n2(\mathbb E[Y_1^2])^2
+ \le 3n^2\mathbb E[Y_1^4],
+\]
+using \((\mathbb E[Y_1^2])^2\le\mathbb E[Y_1^4]\).
+Consequently
+\[
+ \mathbb E\left[\sum_{n\ge1}(T_n/n)^4\right]
+ =\sum_{n\ge1}\frac{\mathbb E[T_n^4]}{n^4}
+ \le 3\mathbb E[Y_1^4]\sum_{n\ge1}\frac1{n^2}<\infty.
+\]
+The exchange follows by monotone convergence for nonnegative
+terms. The random series is therefore finite almost surely,
+so its individual terms tend to zero. Thus \(T_n/n\to0\)
+almost surely.
+\end{proof}
+
+\subsubsection{Central limit theorem}
+
+The laws of large numbers identify the limit of \(\overline X_n\)
+but not the size or distribution of its error. The central limit
+theorem describes the fluctuations on the scale of the standard
+deviation.
 
 \begin{thm}[Central limit theorem]
 If \(0<\sigma^2=\operatorname{Var}(X_1)<\infty\), then
 \[
- \frac{S_n-n\mu}{\sigma\sqrt n}\xrightarrow{d}N(0,1).
+ \boxed{\frac{S_n-n\mu}{\sigma\sqrt n}
+      =\frac{\overline X_n-\mu}{\sigma/\sqrt n}
+      \xrightarrow{d}N(0,1).}
 \]
 \end{thm}
-The weak law says the average \(S_n/n\) approaches \(\mu\);
-it does not describe the error on a shrinking scale. The central
-limit theorem does: it scales the error \(S_n-n\mu\) by
-\(\sigma\sqrt n\), or equivalently the error in the average by
-\(\sigma/\sqrt n\).
-For \(Z\sim N(0,1)\), the resulting approximation is
+The standardised sum has mean zero and variance one for every \(n\).
+For large \(n\), its distribution is approximately standard normal,
+irrespective of the original common law. In contrast to the weak law,
+the scale \(\sigma/\sqrt n\) for the error in the average tends to zero.
+
+\begin{center}
+\begin{tikzpicture}[x=1.17cm,y=2.05cm,>=stealth,font=\small]
+ \draw[->] (-3.05,0)--(3.25,0) node[right] {\(x\)};
+ \draw[->] (0,0)--(0,1.52);
+ \draw[black!65,thick,domain=-2.9:2.9,samples=65] plot(\x,{.398942*exp(-\x*\x/2)});
+ \draw[thick,dashed,domain=-2.9:2.9,samples=65] plot(\x,{.797884*exp(-2*\x*\x)});
+ \draw[thick,domain=-2.9:2.9,samples=90] plot(\x,{1.196826*exp(-4.5*\x*\x)});
+ \node[below] at (0,0) {\(\mu\)};
+ \node[above right] at (1.05,.23) {\(n=1\)};
+ \node[right] at (.59,.40) {\(n=4\)};
+ \node[above right] at (.32,.8) {\(n=9\)};
+\end{tikzpicture}
+\par\smallskip{\small For normal summands, the average has
+standard deviation \(\sigma/\sqrt n\) exactly; the curves
+illustrate the shrinking scale about \(\mu\) (here \(\sigma=1\)).}
+\end{center}
+
+\paragraph{Normal approximation.}
+For \(Z\sim N(0,1)\), the central limit theorem gives
 \[
- \mathbb P(a\le S_n\le b)\approx
- \mathbb P\left(\frac{a-n\mu}{\sigma\sqrt n}\le Z\le
-                \frac{b-n\mu}{\sigma\sqrt n}\right).
+ S_n\approx N(n\mu,n\sigma^2),\qquad
+ \overline X_n\approx N(\mu,\sigma^2/n)
 \]
-In particular, endpoints \(a=n\mu+\sigma\sqrt n\,z_a\) and
-\(b=n\mu+\sigma\sqrt n\,z_b\) with fixed \(z_a,z_b\) give a limit
-equal to \(\mathbb P(z_a\le Z\le z_b)\).
+in distribution. To approximate an interval probability,
+\begin{align*}
+ \mathbb P(a\le S_n\le b)
+ &=\mathbb P\left(\frac{a-n\mu}{\sigma\sqrt n}
+       \le\frac{S_n-n\mu}{\sigma\sqrt n}
+       \le\frac{b-n\mu}{\sigma\sqrt n}\right)\\
+ &\approx \Phi\left(\frac{b-n\mu}{\sigma\sqrt n}\right)
+          -\Phi\left(\frac{a-n\mu}{\sigma\sqrt n}\right).
+\end{align*}
+For \(a=n\mu+\sigma\sqrt n\,z_a\) and
+\(b=n\mu+\sigma\sqrt n\,z_b\) with fixed \(z_a,z_b\), this is a
+convergence statement with limit \(\Phi(z_b)-\Phi(z_a)\).
 
 \begin{eg}[Binomial and Poisson normal approximations]
-With \(0<p<1\) fixed, \(\operatorname{Bin}(n,p)\) is a sum of iid
-Bernoulli variables, giving the normal approximation
-\(N(np,np(1-p))\). For integer \(n\), \(\operatorname{Poi}(n)\)
-is a sum of \(n\) independent \(\operatorname{Poi}(1)\) variables,
-giving \(N(n,n)\). These approximate large-sample fluctuations.
-The law \(\operatorname{Bin}(n,\lambda/n)\), by contrast, has
-the fixed Poisson limit of rare arrivals from Chapter~2; its
-summand law changes with \(n\).
+\begin{enumerate}
+ \item For fixed \(0<p<1\), \(S_n\sim\operatorname{Bin}(n,p)\)
+ is a sum of i.i.d.\ Bernoulli variables. Since their mean is \(p\)
+ and variance \(p(1-p)\),
+ \[
+ \frac{S_n-np}{\sqrt{np(1-p)}}\xrightarrow{d}N(0,1),
+ \qquad S_n\approx N(np,np(1-p)).
+ \]
+ This differs from the Poisson limit of \(\operatorname{Bin}(n,\lambda/n)\)
+ where the success probability changes with \(n\).
+ \item For integer \(n\), let \(S_n\sim\operatorname{Po}(n)\).
+ It has the law of a sum of \(n\) independent \(\operatorname{Po}(1)\)
+ variables. Therefore
+ \[
+ \frac{S_n-n}{\sqrt n}\xrightarrow{d}N(0,1),\qquad
+ S_n\approx N(n,n).
+ \]
+\end{enumerate}
 \end{eg}
 
 \begin{eg}[Sampling error for a proportion]
-If \(S_N\sim\operatorname{Bin}(N,p)\) from independent samples
-with \(0<p<1\), then \(\widehat p_N=S_N/N\to p\) almost surely. Its CLT standard
-error is \(\sqrt{p(1-p)/N}\), so for absolute error \(0.04\)
-at approximate probability \(0.99\), require
+Let \(S_N\sim\operatorname{Bin}(N,p)\) count successes from
+independent trials, \(0<p<1\), and put \(\widehat p_N=S_N/N\).
+The strong law yields \(\widehat p_N\to p\) almost surely.
+The CLT gives
 \[
- \frac{0.04\sqrt N}{\sqrt{p(1-p)}}\ge 2.58,
- \qquad \mathbb P(|Z|\le2.58)\simeq0.99,\quad Z\sim N(0,1).
+ \frac{\sqrt N(\widehat p_N-p)}{\sqrt{p(1-p)}}
+ \xrightarrow{d}N(0,1).
 \]
-Using \(p(1-p)\le1/4\) makes this condition independent of \(p\):
+Thus for an absolute error tolerance \(\varepsilon>0\),
 \[
-  0.08\sqrt N\ge2.58
-  \quad\Longleftarrow\quad
-  N\ge\left\lceil (2.58/0.08)^2\right\rceil=1041.
+ \mathbb P(|\widehat p_N-p|\le\varepsilon)
+ \approx 2\Phi\left(\frac{\varepsilon\sqrt N}{\sqrt{p(1-p)}}\right)-1.
 \]
-This bound is for the normal approximation, not an exact finite-sample
-confidence guarantee.
+For \(\varepsilon=0.04\) and approximate probability \(0.99\),
+use \(\mathbb P(|Z|\le2.58)\simeq0.99\). Require
+\[
+ N\ge \left(\frac{2.58}{0.04}\right)^2 p(1-p).
+\]
+Since \(p(1-p)\le1/4\), a sufficient choice for this normal
+approximation, independent of \(p\), is
+\[
+ \boxed{N\ge\left\lceil(2.58/0.08)^2\right\rceil=1041.}
+\]
+This is a normal-approximation calculation, not an exact
+finite-sample guarantee. For comparison, Chebyshev gives the
+rigorous but less precise upper bound \(1/(4N\varepsilon^2)\)
+on the probability of exceeding the tolerance.
 \end{eg}
 
 \subsection{Moment generating functions and limits}
+
 \begin{thm}[Continuity theorem for MGFs]
-Suppose the MGFs of \(X_n\) and \(X\) are finite on a common open
-interval about zero and \(m_{X_n}(\theta)\to m_X(\theta)\) there.
+Suppose \(X_n,X\) have MGFs finite on a common open interval
+around zero, and \(m_{X_n}(\theta)\to m_X(\theta)\) there.
 Then \(X_n\xrightarrow{d}X\).
 \end{thm}
-The proof is deferred in the source. For an MGF finite near zero,
-expansion gives
-\[
- m_X(t)=1+t\mathbb E[X]+\tfrac12t^2\mathbb E[X^2]+o(t^2).
-\]
-For the weak law under this additional assumption,
-\[
- m_{S_n/n}(\theta)
- =\bigl[m_{X_1}(\theta/n)\bigr]^n
- =\bigl[1+\mu\theta/n+o(1/n)\bigr]^n\longrightarrow e^{\mu\theta}.
-\]
-This is the MGF of the constant \(\mu\), so convergence in probability
-follows from the preceding equivalence.
+The proof belongs to Probability and Measure; here we use the
+theorem to prove limit laws under an additional MGF hypothesis.
 
-\begin{thm}[Strong law of large numbers]
-Under the same iid and finite absolute mean assumptions as for the
-weak law, \(\mathbb P(S_n/n\to\mu)=1\).
-\end{thm}
-The almost-sure statement concerns the entire sequence on one
-probability space.
-
-\begin{proof}[Fourth-moment case (non-examinable)]
-Assume \(\mathbb E|X_1|^4<\infty\). Write \(Y_i=X_i-\mu\) and
-\(T_n=\sum_{i=1}^nY_i\).
-
-In the expansion of \(T_n^4\), a term with any index appearing
-once has zero expectation by independence and centring. The
-remaining terms are fourth powers and pairs of squares:
+\begin{lemma}[MGF expansion near zero]
+If \(m_X\) is finite on a neighbourhood of zero, then
 \[
- \mathbb E[T_n^4]
- =n\mathbb E[Y_1^4]+6\binom n2(\mathbb E[Y_1^2])^2
- \le3n^2\mathbb E[Y_1^4].
+ \boxed{m_X(t)=1+t\mathbb E[X]+\frac{t^2}{2}\mathbb E[X^2]
+                  +O(|t|^3)\qquad(t\to0).}
 \]
-Thus \(\sum_n\mathbb E[(T_n/n)^4]<\infty\). By monotone convergence,
-the nonnegative random sum \(\sum_n(T_n/n)^4\) has finite expectation
-and is therefore finite almost surely. Its terms then tend to
-zero, proving the claim under this stronger hypothesis.
+\end{lemma}
+\begin{proof}
+Finiteness at \(\pm\delta\) for some \(\delta>0\) implies
+\(\mathbb E[e^{\delta|X|}]<\infty\), since
+\(e^{\delta|X|}\le e^{\delta X}+e^{-\delta X}\).
+Taylor's theorem gives
+\[
+ |e^{tX}-1-tX-\tfrac12t^2X^2|
+ \le \frac{|t|^3}{6}|X|^3 e^{|t||X|}.
+\]
+For \(|t|\le\delta/2\), the factor
+\(|X|^3e^{(\delta/2)|X|}\) is bounded by a constant times
+\(e^{\delta|X|}\), which is integrable. Taking expectations
+therefore gives the stated expansion.
 \end{proof}
 
-For the MGF proof of the central limit theorem when the MGF exists
-near zero, first replace \(X_i\) by \((X_i-\mu)/\sigma\). In this
-normalisation the mean is \(0\) and the second moment is \(1\), so
-for fixed \(\theta\),
-\[
- m_{S_n/\sqrt n}(\theta)
- =\bigl[m_{X_1}(\theta/\sqrt n)\bigr]^n
- =\bigl[1+\theta^2/(2n)+o(1/n)\bigr]^n
- \longrightarrow e^{\theta^2/2}.
-\]
-The limit is the standard normal MGF. This proof needs existence
-of the MGF near zero, unlike the stated finite-variance theorem.
+\subsubsection{Weak law via MGFs}
 
-For the MGF expansion, if \(\mathbb E e^{\delta|X_1|}<\infty\) for
-some \(\delta>0\), the exponential Taylor remainder satisfies
+Assume that the common law of \(X_i\) has an MGF finite near zero.
+By independence and scaling, for fixed \(\theta\),
+\begin{align*}
+ m_{\overline X_n}(\theta)
+ &=m_{S_n}(\theta/n)
+ =\bigl[m_{X_1}(\theta/n)\bigr]^n\\
+ &=\left[1+\frac{\mu\theta}{n}+O(n^{-2})\right]^n
+ \longrightarrow e^{\mu\theta}.
+\end{align*}
+Use \((1+c/n+o(1/n))^n\to e^c\), obtained by taking logarithms.
+Since \(e^{\mu\theta}\) is the MGF of the constant \(\mu\),
+the continuity theorem gives \(\overline X_n\xrightarrow{d}\mu\).
+Convergence in distribution to a constant is equivalent to
+convergence in probability, proving the weak law under the MGF
+hypothesis.
+
+\subsubsection{Central limit theorem via MGFs}
+
+\begin{proof}[Proof when the MGF is finite near zero]
+Standardise the summands first:
 \[
- \bigl|e^{tX_1}-1-tX_1-\tfrac12t^2X_1^2\bigr|
- \le \tfrac16 |t|^3|X_1|^3e^{|t||X_1|}.
+ Y_i=\frac{X_i-\mu}{\sigma},\qquad
+ T_n=\sum_{i=1}^nY_i,\qquad
+ \mathbb E[Y_i]=0,\quad\mathbb E[Y_i^2]=1.
 \]
-For \(|t|\le\delta/2\), \(|X_1|^3e^{(\delta/2)|X_1|}\) is bounded by
-a constant times \(e^{\delta|X_1|}\). Its expectation is finite,
-so the MGF remainder is \(O(|t|^3)\); at \(t=\theta/\sqrt n\)
-this is \(O(n^{-3/2})\). Thus the error multiplied by \(n\)
-vanishes in the exponential limit.
+Then \(T_n/\sqrt n=(S_n-n\mu)/(\sigma\sqrt n)\).
+The MGF expansion gives
+\[
+ m_{Y_1}(t)=1+\tfrac12t^2+O(|t|^3).
+\]
+For fixed \(\theta\), use independence and scaling:
+\begin{align*}
+ m_{T_n/\sqrt n}(\theta)
+ &=\mathbb E\left[e^{(\theta/\sqrt n)T_n}\right]\\
+ &=\prod_{i=1}^n m_{Y_i}(\theta/\sqrt n)\\
+ &=\left[1+\frac{\theta^2}{2n}+O(n^{-3/2})\right]^n
+ \longrightarrow e^{\theta^2/2}.
+\end{align*}
+The last limit is the MGF of \(N(0,1)\).
+All the MGFs are finite on a common neighbourhood of zero,
+so the continuity theorem gives the asserted convergence.
+\end{proof}
+The factor \(1/\sqrt n\) makes the quadratic term \(O(1/n)\),
+which survives raising to the \(n\)th power. Centering eliminates
+the linear term. The higher-order remainder vanishes on that
+scale. The general CLT needs only finite variance and cannot be
+proved by this MGF argument when the MGF is not finite near zero.
 
 \subsection{Convexity and Jensen's inequality}\label{pia:jensen}
-For \(f(x)=x^2\), nonnegative variance says
-\(\mathbb E[f(X)]\ge f(\mathbb E[X])\). Convexity gives the general
-condition behind this inequality.
-\begin{defi}
-A real function on an interval is convex if
+
+Nonnegativity of variance is equivalent to
+\(\mathbb E[X^2]\ge(\mathbb E[X])^2\).
+Convexity is the general condition behind this inequality.
+
+\begin{defi}[Convexity]
+A function \(f:I\to\mathbb R\) on an interval \(I\) is convex if
+for all \(x,y\in I\) and \(t\in[0,1]\),
 \[
- f(tx+(1-t)y)\le tf(x)+(1-t)f(y)\qquad (0\le t\le1).
+ \boxed{f(tx+(1-t)y)\le tf(x)+(1-t)f(y).}
 \]
-It is strictly convex if this is strict for \(x\ne y\) and \(0<t<1\).
-It is concave if \(-f\) is convex. Equivalently, a function is convex
-if its epigraph is convex.
+It is strictly convex if the inequality is strict whenever
+\(x\ne y\), \(0<t<1\). It is concave if \(-f\) is convex.
 \end{defi}
-At an interior point \(y\), there is a supporting line
-\(\ell(x)=f(y)+m(x-y)\le f(x)\).
-For \(x<y<z\), write \(y\) as a convex combination of \(x,z\)
-and rearrange to obtain
+The graph lies below every chord joining two of its points.
+Equivalently, its epigraph \(\{(x,z):x\in I,\ z\ge f(x)\}\)
+is a convex set.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.84cm,>=stealth,font=\small]
+ \draw[->] (-.25,0)--(4.15,0) node[right] {\(x\)};
+ \draw[->] (0,0)--(0,3.7) node[above] {\(f(x)\)};
+ \draw[thick,domain=.2:3.75,samples=60] plot(\x,{.28*(\x-1)^2+.5});
+ \draw[thick,dashed] (.65,.5343)--(3.5,2.25);
+ \draw[dotted] (.65,0)--(.65,.5343) (3.5,0)--(3.5,2.25);
+ \draw[dotted] (2.05,0)--(2.05,1.377);
+ \fill (.65,.5343) circle(1.5pt) (3.5,2.25) circle(1.5pt);
+ \node[below] at (.65,0) {\(x\)};
+ \node[below] at (3.5,0) {\(y\)};
+ \node[below] at (2.05,0) {\(tx+(1-t)y\)};
+ \node[above] at (2.45,1.65) {chord};
+ \node[right] at (3.75,2.62) {\(f\)};
+\end{tikzpicture}
+\end{center}
+
+\begin{lemma}[Supporting line]
+If \(f\) is convex and \(y\) is an interior point of its domain,
+there exists \(m\in\mathbb R\) such that
 \[
- \frac{f(y)-f(x)}{y-x}\le
- \frac{f(z)-f(y)}{z-y}.
+ \boxed{\ell(x)=f(y)+m(x-y)\le f(x)\quad\text{for all }x\in I.}
 \]
-Any \(m\) between the supremum of the left slopes and the infimum
-of the right slopes works. For twice differentiable \(f\),
-convexity is equivalent to \(f''\ge0\). Thus \(x\mapsto1/x\) is
-convex on \((0,\infty)\) and concave on \((-\infty,0)\).
+In particular \(\ell(y)=f(y)\).
+\end{lemma}
+\begin{proof}
+For \(x<y<z\), write \(y=(1-t)x+tz\) with
+\(t=(y-x)/(z-x)\). By convexity,
+\[
+ f(y)\le\frac{z-y}{z-x}f(x)+\frac{y-x}{z-x}f(z).
+\]
+Rearranging gives the ordering of secant slopes:
+\[
+ \frac{f(y)-f(x)}{y-x}\le\frac{f(z)-f(y)}{z-y}.
+\]
+Thus
+\[
+ M_-=\sup_{x<y}\frac{f(y)-f(x)}{y-x}
+ \le
+ M_+=\inf_{z>y}\frac{f(z)-f(y)}{z-y}.
+\]
+These quantities are finite: a fixed right slope bounds all
+left slopes from above, and a fixed left slope bounds all right
+slopes from below. Choose \(m\in[M_-,M_+]\).
+For \(x<y\) the left slope is at most \(m\), and for \(x>y\)
+the right slope is at least \(m\). In both cases rearranging
+gives \(f(x)\ge f(y)+m(x-y)\).
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.12cm,y=.84cm,>=stealth,font=\small]
+ \draw[->] (-.15,0)--(4.15,0) node[right] {\(x\)};
+ \draw[->] (0,0)--(0,3.35);
+ \draw[thick,domain=.15:3.9,samples=55] plot(\x,{.25*(\x-1.1)^2+.7});
+ \draw[thick,dashed,domain=.15:3.9] plot(\x,{.9025+.45*(\x-2)});
+ \draw[densely dotted] (2,0)--(2,.9025);
+ \fill (2,.9025) circle(1.6pt);
+ \node[below] at (2,0) {\(y\)};
+ \node[above left] at (2,.91) {\(f(y)\)};
+ \node[right] at (3.9,2.66) {\(f\)};
+ \node[right] at (3.9,1.75) {\(\ell\)};
+\end{tikzpicture}
+\end{center}
+When \(f\) is differentiable at \(y\), the supporting slope is
+\(m=f'(y)\), by taking the one-sided secant limits.
+
+\begin{prop}[Second derivative criterion]
+For a twice differentiable function on an open interval,
+\[
+ f\text{ convex}\iff f''\ge0.
+\]
+\end{prop}
+\begin{proof}
+For convex \(f\), the supporting-line inequalities at two points
+\(x<y\) yield
+\[
+ f'(x)\le\frac{f(y)-f(x)}{y-x}\le f'(y).
+\]
+Thus \(f'\) is nondecreasing, and \(f''\ge0\).
+Conversely if \(f''\ge0\), then \(f'\) is nondecreasing by
+the mean value theorem. Applying the mean value theorem on
+\([x,y]\) and \([y,z]\) for \(x<y<z\) yields the same ordering of
+secant slopes as in the lemma, which rearranges to convexity.
+\end{proof}
+For example, \(f(x)=1/x\) has \(f''(x)=2/x^3\), so is convex
+on \((0,\infty)\) and concave on \((-\infty,0)\).
+A positive second derivative implies strict convexity, but
+strict convexity does not require \(f''>0\) everywhere.
 
 \begin{thm}[Jensen's inequality]
 Let \(X\) be integrable and \(f\) convex on an interval containing
-its values, with \(\mathbb E[f(X)]\) defined. Then
-\(\mathbb E[f(X)]\ge f(\mathbb E[X])\).
-Reverse the inequality for concave \(f\). For strictly convex \(f\),
-equality requires that \(X\) be almost surely constant.
+the values of \(X\). Whenever the expectation is defined,
+\[
+ \boxed{f(\mathbb E[X])\le\mathbb E[f(X)].}
+\]
+For concave \(f\), reverse the inequality. If \(f\) is strictly
+convex, equality holds if and only if \(X\) is almost surely constant.
 \end{thm}
 \begin{proof}
-Take \(y=\mathbb E[X]\) and a supporting line at \(y\). Since
-\(f\ge\ell\), \(\mathbb E[f(X)]\ge\mathbb E[\ell(X)]
-=\ell(\mathbb E[X])=f(\mathbb E[X])\).
-If the mean is an endpoint, \(X\) is already almost surely that point.
-For strict convexity, equality of \(f\) with its supporting line at
-a second point would force equality along the joining segment.
-Thus expectation can be equal only when \(X=y\) almost surely.
+Set \(y=\mathbb E[X]\) and take a supporting line
+\(\ell(x)=f(y)+m(x-y)\) at \(y\).
+By monotonicity and linearity of expectation,
+\begin{align*}
+ \mathbb E[f(X)]
+ &\ge\mathbb E[\ell(X)]\\
+ &=f(y)+m(\mathbb E[X]-y)=f(\mathbb E[X]).
+\end{align*}
+If the mean is a finite endpoint of the interval, \(X\) must
+equal that endpoint almost surely, by nonnegativity of the
+distance from the endpoint and its zero expectation.
+
+For strict convexity, the supporting line touches the graph
+only at \(y\): if it also touches at \(x\ne y\), strict convexity
+would place the graph strictly below the line between the two
+points, a contradiction. Equality in Jensen requires
+\(\mathbb E[f(X)-\ell(X)]=0\), hence \(f(X)=\ell(X)\) almost
+surely. It follows that \(X=y\) almost surely. The converse
+is immediate.
 \end{proof}
+
 \begin{eg}[Arithmetic and geometric means]
-For positive \(x_1,\ldots,x_n\), choose an index uniformly and
-let \(X\) be the corresponding value. Apply Jensen to
-\(f(x)=-\log x\), whose second derivative is \(1/x^2>0\):
+For positive numbers \(x_1,\ldots,x_n\), choose an index uniformly
+and let \(X\) be the corresponding value. Apply Jensen to
+\(f(x)=-\log x\), which is strictly convex since \(f''(x)=1/x^2\):
 \[
- -\frac1n\sum_i\log x_i\ge
- -\log\!\left(\frac1n\sum_i x_i\right),\qquad
- \left(\prod_i x_i\right)^{1/n}\le \frac1n\sum_i x_i .
+ -\frac1n\sum_{i=1}^n\log x_i
+ \ge-\log\left(\frac1n\sum_{i=1}^n x_i\right).
 \]
-Equality holds when all the values coincide. For \(n=2\) the
-inequality also follows from \((x_1-x_2)^2\ge0\).
+Multiply by \(-1\) and exponentiate:
+\[
+ \boxed{\left(\prod_{i=1}^n x_i\right)^{1/n}
+            \le\frac1n\sum_{i=1}^n x_i.}
+\]
+Equality holds precisely when the \(x_i\) coincide.
+For two positive numbers \(x,y\), this also follows by squaring
+\((x+y)/2\ge\sqrt{xy}\), which gives \((x-y)^2\ge0\).
 \end{eg}
 
 \subsection{Sampling by inversion and rejection}\label{pia:sampling}
-If \(U\sim\mathrm{Unif}[0,1]\) and \(F\) is the target CDF, use
-\(Y=F^{-1}(U)\). Here the inverse is the quantile
-\(F^{-1}(u)=\inf\{x:F(x)\ge u\}\) for \(0<u<1\), so flat portions
-of \(F\) cause no ambiguity. If \(u\le F(x)\), the infimum
-is at most \(x\). Conversely, right continuity at \(F^{-1}(u)\)
-gives \(F(F^{-1}(u))\ge u\), by taking a sequence in the defining
-set decreasing to its infimum. Monotonicity then gives the reverse
-implication. It follows that
+
+We can generate independent uniform random variables and use
+them to sample other distributions. The two methods below
+construct the required CDF or density directly.
+
+\subsubsection{Inverse transform sampling}
+
+\begin{thm}[Inverse transform]
+Let \(F\) be a CDF, and \(U\sim\operatorname{Unif}(0,1)\).
+Define the generalised inverse (quantile)
 \[
- \mathbb P(Y\le x)=\mathbb P(U\le F(x))=F(x).
+ F^{-1}(u)=\inf\{x:F(x)\ge u\},\qquad 0<u<1.
 \]
-Thus \(Y\) has the target distribution.
-
-For rejection sampling, take iid \(U_n\) uniform on the unit cube
-in \(\mathbb R^d\), each generated with independent uniform
-coordinates. Let \(A\) be a measurable subset of the cube with
-volume \(a>0\), and \(N=\min\{n:U_n\in A\}\). Then
-\(\mathbb P(N>n)=(1-a)^n\to0\). For measurable \(B\subseteq A\),
+Then \(Y=F^{-1}(U)\) has CDF \(F\).
+\end{thm}
+\begin{proof}
+By monotonicity, right continuity and the endpoint limits of
+\(F\), the defining set for \(0<u<1\) is nonempty, bounded
+below, and contains its infimum. In particular,
 \[
- \{U_N\in B,\ N=n\}
-   =\{U_1\notin A,\ldots,U_{n-1}\notin A,\ U_n\in B\}.
+ F^{-1}(u)\le x\iff u\le F(x).
 \]
-By independence this event has probability
-\((1-a)^{n-1}\operatorname{vol}(B)\). Summing over \(n\) gives
+Indeed, if \(u\le F(x)\), the infimum is at most \(x\).
+Conversely, right continuity at the infimum gives
+\(F(F^{-1}(u))\ge u\), and monotonicity gives \(F(x)\ge u\).
+Hence the CDF of \(Y\) is
 \[
- \mathbb P(U_N\in B)
- =\sum_{n\ge1}(1-a)^{n-1}\operatorname{vol}(B)
- =\frac{\operatorname{vol}(B)}{a}.
+ \boxed{\mathbb P(Y\le x)=\mathbb P(U\le F(x))=F(x).}
 \]
-Thus \(U_N\) is uniform on \(A\).
+\end{proof}
+The usual inverse works when \(F\) is continuous and strictly
+increasing on its range of positive mass. The generalised inverse
+also handles flat portions and jumps.
 
-For a bounded density \(f\) on \([0,1]\), choose a uniform point
-\((U^{(1)},U^{(2)})\) in
-\(A=\{(x,y):0\le x\le1,\ 0\le y\le f(x)\}\), by rejecting outside
-\(A\) from any bounding box. The area of \(A\) is \(1\), and for
-\(0\le u\le1\),
-\(\mathbb P(U^{(1)}\le u)=\int_0^u f(x)\,dx\).
-Thus its horizontal coordinate has density \(f\).
-For a bounded density on \([-K,K]^d\), use the analogous subgraph
-in \(\mathbb R^{d+1}\) and retain the first \(d\) coordinates.
-
-In a rectangular proposal box \([0,1]\times[0,M]\), with
-\(M\ge\sup f\), the acceptance probability is \(1/M\), since the
-subgraph has area \(1\). A vertical strip above \([0,u]\) contributes
-thin slices of area \(f(x)\,dx\); conditioning on acceptance
-turns that area into the target CDF. More generally the
-acceptance probability is the ratio of subgraph volume to box volume.
-
-% Naylor pp. 83--84: draw the subgraph and its restriction in one chart.
 \begin{center}
-\begin{tikzpicture}[scale=1.0]
+\begin{tikzpicture}[x=1.24cm,y=2.65cm,>=stealth,font=\small]
+ \draw[->] (0,0)--(4.25,0) node[right] {\(x\)};
+ \draw[->] (0,0)--(0,1.17) node[above] {\(F(x)\)};
+ \draw[dashed,gray] (0,1)--(4,1);
+ \draw[thick,domain=0:4,samples=60] plot(\x,{1-exp(-\x)});
+ \draw[densely dashed,->] (0,.75)--({ln(4)},.75);
+ \draw[densely dashed,->] ({ln(4)},.75)--({ln(4)},0);
+ \node[left] at (0,.75) {\(u\)};
+ \node[left] at (0,1) {\(1\)};
+ \node[below] at ({ln(4)},0) {\(F^{-1}(u)\)};
+\end{tikzpicture}
+\end{center}
+Draw a height uniformly between \(0\) and \(1\); the CDF maps
+that height back to the sample value.
+
+\begin{eg}[Exponential samples]
+For \(F(x)=1-e^{-\lambda x}\) on \(x\ge0\),
+\[
+ u=1-e^{-\lambda x}\iff x=-\frac1\lambda\log(1-u).
+\]
+Thus \(-\log(1-U)/\lambda\sim\operatorname{Exp}(\lambda)\).
+Since \(1-U\) is also uniform, equivalently use \(-\log U/\lambda\).
+\end{eg}
+
+\subsubsection{Rejection sampling on a region}
+
+\begin{prop}[Uniform distribution on a subset]
+Let \(U_1,U_2,\ldots\) be i.i.d.\ uniform on \([0,1]^d\),
+and \(A\subseteq[0,1]^d\) measurable with volume \(a>0\).
+Let \(N=\min\{n\ge1:U_n\in A\}\). Then \(N<\infty\) almost surely,
+and \(U_N\) is uniform on \(A\), with density
+\[
+ f_{U_N}(\mathbf u)=\frac{1_A(\mathbf u)}{a}.
+\]
+\end{prop}
+\begin{proof}
+Each proposal falls in \(A\) with probability \(a\), independently,
+so \(N\sim\operatorname{Geom}(a)\) and
+\(\mathbb P(N>n)=(1-a)^n\to0\).
+For measurable \(B\subseteq A\),
+\begin{align*}
+ \mathbb P(U_N\in B)
+ &=\sum_{n\ge1}\mathbb P(U_N\in B,N=n)\\
+ &=\sum_{n\ge1}\mathbb P(U_1\notin A,\ldots,U_{n-1}\notin A,U_n\in B)\\
+ &=\sum_{n\ge1}(1-a)^{n-1}\operatorname{vol}(B)
+   =\frac{\operatorname{vol}(B)}{a}.
+\end{align*}
+This is the defining property of the uniform law on \(A\).
+\end{proof}
+The same argument holds for any bounding box: the probability
+of acceptance is the ratio of volumes, so its reciprocal is
+the expected number of proposals.
+
+\subsubsection{Sampling a bounded density}
+
+Suppose a target density \(f\) is supported on \([0,1]\) and
+bounded by \(M\). Its subgraph
+\[
+ A=\{(x,y):0\le x\le1,\ 0\le y\le f(x)\}
+ \subseteq[0,1]\times[0,M]
+\]
+has area \(\int_0^1 f(x)\,dx=1\).
+
+\begin{prop}[Rejection sampling of a density]
+Generate independent \(U\sim\operatorname{Unif}[0,1]\) and
+\(V\sim\operatorname{Unif}[0,M]\). Accept \(U\) if \(V\le f(U)\),
+otherwise repeat with fresh independent proposals.
+The accepted value has density \(f\).
+\end{prop}
+\begin{proof}
+The accepted pair is uniform on \(A\) by the preceding result.
+For \(0\le u\le1\), the probability of its first coordinate
+being at most \(u\) is the area of the subgraph above \([0,u]\)
+divided by the area of \(A\):
+\[
+ \mathbb P(U_{\rm acc}\le u)
+ =\frac{\int_0^u f(x)\,dx}{\int_0^1 f(x)\,dx}
+ =\int_0^u f(x)\,dx.
+\]
+The resulting CDF is precisely the target CDF.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.04,font=\small]
   \fill[black!10] (0,0)--(0,.41)
        .. controls (.88,.40) and (1.02,1.44) .. (2.1,1.46)
        .. controls (2.87,1.49) and (3.03,.77) .. (4,.77)--(4,0)--cycle;
   \begin{scope}
     \clip (0,0) rectangle (1.63,2.05);
-    \fill[black!25] (0,0)--(0,.41)
+    \fill[black!30] (0,0)--(0,.41)
        .. controls (.88,.40) and (1.02,1.44) .. (2.1,1.46)
        .. controls (2.87,1.49) and (3.03,.77) .. (4,.77)--(4,0)--cycle;
   \end{scope}
   \draw[densely dashed] (0,0) rectangle (4,2.05);
   \draw[thick] (0,.41) .. controls (.88,.40) and (1.02,1.44) .. (2.1,1.46)
        .. controls (2.87,1.49) and (3.03,.77) .. (4,.77)
-       node[above right] {$y=f(x)$};
+       node[above right] {\(y=f(x)\)};
   \draw[densely dotted] (1.63,0)--(1.63,2.05);
-  \draw[arrows={-stealth}] (0,0)--(4.22,0) node[right] {$x$};
-  \draw[arrows={-stealth}] (0,0)--(0,2.30) node[above] {$y$};
-  \node[left] at (0,2.05) {$M$};
-  \node[below left] at (0,0) {$0$};
-  \node[below] at (1.63,0) {$u$};
-  \node[below] at (4,0) {$1$};
-  \node at (2.50,.63) {$A$};
+  \draw[->,>=stealth] (0,0)--(4.22,0) node[right] {\(x\)};
+  \draw[->,>=stealth] (0,0)--(0,2.30) node[above] {\(y\)};
+  \node[left] at (0,2.05) {\(M\)};
+  \node[below left] at (0,0) {\(0\)};
+  \node[below] at (1.63,0) {\(u\)};
+  \node[below] at (4,0) {\(1\)};
+  \node at (1.0,.18) {\(A\)};
+  \fill (2.3,.5) circle(1.8pt) node[right] {accept};
+  \draw[thick] (3.15,1.60)--(3.25,1.70) (3.15,1.70)--(3.25,1.60);
+  \node[above] at (3.2,1.70) {reject};
 \end{tikzpicture}
-\par\smallskip{\small The accepted subgraph is shaded; its darker part
-has horizontal coordinate at most \(u\).}
+\par\smallskip{\small The shaded region is the accepted subgraph;
+the darker area gives the probability that the accepted value is
+at most \(u\).}
 \end{center}
 
+Since the proposal rectangle has area \(M\) and the subgraph
+has area \(1\), the acceptance probability is \(1/M\) and the
+expected number of proposals is \(M\). A tighter bound on the
+density therefore makes sampling more efficient.
+
+The same construction works for bounded densities on
+\([-K,K]^d\): sample uniformly below the graph in dimension
+\(d+1\), and discard the last coordinate.
+
 \begin{eg}[Box--Muller transformation]
-Take independent \(U,V\sim\mathrm{Unif}(0,1)\), put
-\(\Theta=2\pi U\) and \(R=\sqrt{-2\log V}\). For \(r\ge0\),
-\(\mathbb P(R\ge r)=\mathbb P(V\le e^{-r^2/2})=e^{-r^2/2}\).
-Thus \(\Theta\) is uniform and independent of \(R\), whose density
-is \(r e^{-r^2/2}\) for \(r>0\). For \(X=R\cos\Theta\) and
-\(Y=R\sin\Theta\), the forward polar Jacobian is \(r\). Away
-from the origin and the angle cut (both null sets), this gives
+Let \(U,V\) be independent uniform variables on \((0,1)\).
+We wish to generate independent standard normals. Recall from
+the polar-coordinate calculation in the previous chapter that
+the radius and angle of two independent standard normals
+are independent, with densities \(re^{-r^2/2}\) and \(1/(2\pi)\).
+
+Generate these polar coordinates directly:
+\[
+ \Theta=2\pi U,\qquad R=\sqrt{-2\log V}.
+\]
+Indeed, for \(r\ge0\),
+\[
+ \mathbb P(R\ge r)
+ =\mathbb P(V\le e^{-r^2/2})=e^{-r^2/2},
+\]
+so \(R\) has density \(re^{-r^2/2}\) on \(r>0\);
+\(\Theta\) is independent and uniform on \((0,2\pi)\).
+Set
+\[
+ \boxed{X=R\cos\Theta,\qquad Y=R\sin\Theta.}
+\]
+Away from the probability-zero origin and angular cut, the
+polar Jacobian is \(r\), so in Cartesian coordinates,
 \[
  f_{X,Y}(x,y)
-   =\frac{(2\pi)^{-1}r e^{-r^2/2}}{r}
-   =\frac{e^{-x^2/2}}{\sqrt{2\pi}}\,
-    \frac{e^{-y^2/2}}{\sqrt{2\pi}},
- \qquad r=\sqrt{x^2+y^2}.
+ =\frac{(2\pi)^{-1}r e^{-r^2/2}}{r}
+ =\frac{e^{-x^2/2}}{\sqrt{2\pi}}\,
+  \frac{e^{-y^2/2}}{\sqrt{2\pi}},
+ \qquad r^2=x^2+y^2.
 \]
-Hence \(X\) and \(Y\) are independent standard normals.
+The density factors on \(\mathbb R^2\) up to null sets, so
+\(X,Y\) are independent \(N(0,1)\) variables.
 \end{eg}
 
 \subsection{Multivariate normal random variables}\label{pia:gaussian-vectors}
+
 Independent normal variables have normal linear combinations:
-rescale them and multiply their MGFs. Normal marginals alone
-are not sufficient. This motivates the definition.
+rescale each variable and multiply their MGFs. Normal marginals
+alone, however, do not imply this property.
+
+\begin{eg}[Normal marginals without joint normality]
+Let \(X\sim N(0,1)\), and let \(S\) be independent of \(X\),
+taking \(+1\) and \(-1\) each with probability \(1/2\).
+Set \(Y=SX\). By symmetry of the normal law, \(Y\sim N(0,1)\).
+But \(X+Y=(1+S)X\) is zero with probability \(1/2\), and
+with probability \(1/2\) has the law of \(2X\).
+It is neither a nondegenerate normal distribution nor a
+constant. Moreover,
+\[
+ \operatorname{Cov}(X,Y)=\mathbb E[SX^2]=\mathbb E[S]\mathbb E[X^2]=0,
+\]
+although \(X,Y\) are dependent since \(|X|=|Y|\) almost surely.
+\end{eg}
+
+\subsubsection{Covariance matrix and Gaussian projections}
+
+\begin{defi}[Gaussian vector]
+A random vector \(\mathbf X=(X_1,\ldots,X_d)^\top\) is Gaussian
+if for every \(\mathbf u\in\mathbb R^d\), the linear combination
+\(\mathbf u^\top\mathbf X\) is Gaussian, allowing variance zero.
+Its mean vector and covariance matrix are
+\[
+ \boxed{\boldsymbol\mu=\mathbb E[\mathbf X],\qquad
+ V=(\operatorname{Cov}(X_i,X_j))_{i,j=1}^d
+   =\mathbb E[(\mathbf X-\boldsymbol\mu)
+             (\mathbf X-\boldsymbol\mu)^\top].}
+\]
+\end{defi}
+Every independent collection of normal variables is jointly
+Gaussian. In general the components can be dependent.
+
+\begin{prop}[Mean and variance of a linear combination]
+For a vector with finite second moments and a constant vector
+\(\mathbf u\),
+\[
+ \mathbb E[\mathbf u^\top\mathbf X]=\mathbf u^\top\boldsymbol\mu,
+ \qquad \operatorname{Var}(\mathbf u^\top\mathbf X)=\mathbf u^\top V\mathbf u.
+\]
+In particular \(V\) is symmetric positive semidefinite.
+\end{prop}
+\begin{proof}
+The first identity is linearity of expectation. For the second,
+write \(\mathbf Y=\mathbf X-\boldsymbol\mu\) and expand:
+\begin{align*}
+ \operatorname{Var}(\mathbf u^\top\mathbf X)
+ &=\mathbb E[(\mathbf u^\top\mathbf Y)^2]\\
+ &=\mathbb E[\mathbf u^\top\mathbf Y\mathbf Y^\top\mathbf u]\\
+ &=\mathbf u^\top\mathbb E[\mathbf Y\mathbf Y^\top]\mathbf u
+  =\mathbf u^\top V\mathbf u.
+\end{align*}
+Since variance is nonnegative for every \(\mathbf u\), the
+quadratic form is nonnegative. Symmetry follows from
+\(\operatorname{Cov}(X_i,X_j)=\operatorname{Cov}(X_j,X_i)\).
+\end{proof}
+For two coordinates this is the familiar formula
+\[
+ \operatorname{Var}(bX+cY)
+ =b^2\operatorname{Var}(X)+2bc\operatorname{Cov}(X,Y)
+   +c^2\operatorname{Var}(Y).
+\]
+If \(\mathbf X\) is Gaussian, the defining property and these
+two moment identities imply
+\[
+ \boxed{\mathbf u^\top\mathbf X\sim
+       N(\mathbf u^\top\boldsymbol\mu,\mathbf u^\top V\mathbf u).}
+\]
+
+\subsubsection{Joint moment generating function}
 
 \begin{defi}
-A random vector \(\mathbf X=(X_1,\ldots,X_d)^\top\) is Gaussian
-if \(\mathbf u^\top\mathbf X\) is Gaussian for every
-\(\mathbf u\in\mathbb R^d\), allowing variance zero.
-Its mean is \(\boldsymbol\mu=\mathbb E[\mathbf X]\), and its
-covariance matrix is \(V=(\operatorname{Cov}(X_i,X_j))_{ij}\).
-\end{defi}
-In particular,
-\(\operatorname{Var}(bX+cY)
-=b^2\operatorname{Var}(X)+c^2\operatorname{Var}(Y)
-+2bc\operatorname{Cov}(X,Y)\).
-In vector notation \(V\) is symmetric and
+For a random vector \(\mathbf X\), the joint MGF is
 \[
- \mathbf u^\top\mathbf X\sim
- N(\mathbf u^\top\boldsymbol\mu,\mathbf u^\top V\mathbf u),
- \qquad
  m_{\mathbf X}(\mathbf u)
- =\exp\!\left(\mathbf u^\top\boldsymbol\mu+
-                    \tfrac12\mathbf u^\top V\mathbf u\right).
+ =\mathbb E[e^{\mathbf u^\top\mathbf X}]
+ =\mathbb E[e^{u_1X_1+\cdots+u_dX_d}],
 \]
-Here \(V\) is positive semidefinite since these variances are
-nonnegative. As the joint MGF on a neighbourhood of zero determines
-the law, \(\boldsymbol\mu,V\) determine the Gaussian law.
-
-For a general vector the joint MGF is
-\(m_{\mathbf X}(\mathbf u)=\mathbb E[e^{\mathbf u^\top\mathbf X}]\).
-Finiteness on a neighbourhood of zero gives uniqueness of the law
-and permits differentiation at zero. In particular
+where finite.
+\end{defi}
+The multivariate uniqueness theorem states that finiteness on
+a neighbourhood of the origin suffices to determine the joint law.
+As in one dimension, mixed differentiation at zero recovers
+moments: for distinct \(i,j\),
 \[
- \partial_i^r m_{\mathbf X}(\mathbf0)=\mathbb E[X_i^r],
- \qquad
- \partial_i^r\partial_j^s m_{\mathbf X}(\mathbf0)
- =\mathbb E[X_i^rX_j^s].
+ \partial_i^r m_{\mathbf X}(\mathbf0)=\mathbb E[X_i^r],\qquad
+ \partial_i^r\partial_j^s m_{\mathbf X}(\mathbf0)=\mathbb E[X_i^rX_j^s].
 \]
-Independence gives \(m_{\mathbf X}(\mathbf u)=\prod_i m_{X_i}(u_i)\)
-by factorisation of expectation. Conversely, if this identity holds
-near zero, the joint MGF equals that of the independent product
-of the marginal laws, so uniqueness gives independence.
+Finiteness near zero justifies differentiation under expectation
+by the same exponential bounds as in one dimension.
 
-For Gaussian \(\mathbf X\) and a real matrix \(A\) (possibly
-rectangular), \(A\mathbf X+\mathbf b\) is Gaussian since
-\(\mathbf u^\top(A\mathbf X+\mathbf b)=(A^\top\mathbf u)^\top
-\mathbf X+\mathbf u^\top\mathbf b\).
-Its mean and covariance are \(A\boldsymbol\mu+\mathbf b\)
-and \(AVA^\top\), respectively.
-Conversely let \(V\) be real symmetric positive semidefinite.
-Write \(V=Q\operatorname{diag}(\lambda_i)Q^\top\) with \(Q\) orthogonal,
-and take \(B=Q\operatorname{diag}(\sqrt{\lambda_i})Q^\top\).
-A vector \(\mathbf Z\) of independent standard normal components
-is Gaussian, since each of its linear combinations is normal.
-Then \(\boldsymbol\mu+B\mathbf Z\) is Gaussian with mean
-\(\boldsymbol\mu\) and covariance \(BB^\top=V\), so realizes the
-law for every such \(V\).
+\begin{prop}[Independence via joint MGFs]
+If the joint MGF is finite on a neighbourhood of zero, then
+\(X_1,\ldots,X_d\) are independent if and only if
+\[
+ m_{\mathbf X}(\mathbf u)=\prod_{i=1}^d m_{X_i}(u_i)
+\]
+on a neighbourhood of zero.
+\end{prop}
+\begin{proof}
+If independent, the expectation of \(\prod_i e^{u_i X_i}\)
+factors. Conversely, the right-hand side is the joint MGF of
+independent variables with the respective marginal laws.
+By uniqueness the two joint laws agree.
+\end{proof}
 
-For positive definite \(V\), \(B\) is invertible. Put
-\(\mathbf z=B^{-1}(\mathbf x-\boldsymbol\mu)\). The inverse
-Jacobian and exponent are
+\begin{prop}[MGF of a Gaussian vector]
+If \(\mathbf X\) is Gaussian with mean \(\boldsymbol\mu\) and
+covariance \(V\), then
 \[
-  |\det B^{-1}|=\frac1{\sqrt{\det V}},\qquad
-  |\mathbf z|^2=(\mathbf x-\boldsymbol\mu)^\top
-                   V^{-1}(\mathbf x-\boldsymbol\mu).
+ \boxed{m_{\mathbf X}(\mathbf u)=
+ \exp\left(\mathbf u^\top\boldsymbol\mu+\frac12\mathbf u^\top V\mathbf u\right).}
 \]
-The transformed standard normal density is therefore
-\[
- f_{\mathbf X}(\mathbf x)
- =\frac{\exp[-\tfrac12(\mathbf x-\boldsymbol\mu)^\top
-                         V^{-1}(\mathbf x-\boldsymbol\mu)]}
- {(2\pi)^{d/2}\sqrt{\det V}}.
-\]
-If \(V\) is singular, a zero-variance linear combination is
-constant almost surely; there is no density with respect to
-\(d\)-dimensional volume.
-% Naylor p.85: the density uses V^{-1}; the mixed MGF exponent is
-% u_1 u_2 Cov(X_1,X_2), not twice this.
+Consequently \(\boldsymbol\mu,V\) determine its joint law.
+\end{prop}
+\begin{proof}
+For fixed \(\mathbf u\), the scalar
+\(Y=\mathbf u^\top\mathbf X\) has normal distribution with
+mean \(\mathbf u^\top\boldsymbol\mu\) and variance
+\(\mathbf u^\top V\mathbf u\).
+Thus its MGF at argument \(1\) is
+\(m_Y(1)=\exp(\mathbf u^\top\boldsymbol\mu+\frac12\mathbf u^\top V\mathbf u)\).
+By definition this equals \(m_{\mathbf X}(\mathbf u)\).
+The expression is finite for all \(\mathbf u\), so uniqueness
+gives the final assertion.
+\end{proof}
+The mean and covariance generally do not determine a distribution,
+but for Gaussian vectors they specify every linear projection,
+and hence the entire law.
+
+\subsubsection{Affine transformations and the joint density}
 
 \begin{prop}
-The components of a Gaussian vector are independent if and only if
-its covariance matrix is diagonal. This includes constant components.
+If \(\mathbf X\) is Gaussian with mean \(\boldsymbol\mu\)
+and covariance \(V\), then for any real matrix \(A\) and
+constant vector \(\mathbf b\) of appropriate dimensions,
+\(A\mathbf X+\mathbf b\) is Gaussian with
+\[
+ \boxed{\boldsymbol\mu'=A\boldsymbol\mu+\mathbf b,\qquad
+        V'=AVA^\top.}
+\]
 \end{prop}
 \begin{proof}
-Independence implies zero off-diagonal covariances. Conversely, the
-joint MGF is the product of the marginal MGFs times
+For every vector \(\mathbf u\) of the appropriate dimension,
+\(\mathbf u^\top(A\mathbf X+\mathbf b)
+=(A^\top\mathbf u)^\top\mathbf X+\mathbf u^\top\mathbf b\),
+which is normal by joint Gaussianity. Linearity gives the mean,
+and the centred variable is \(A(\mathbf X-\boldsymbol\mu)\).
+Thus
 \[
- \exp\left(\sum_{i<j}u_i u_j\operatorname{Cov}(X_i,X_j)\right).
+ V'=\mathbb E[A(\mathbf X-\boldsymbol\mu)
+                 (\mathbf X-\boldsymbol\mu)^\top A^\top]
+   =AVA^\top.
 \]
-A diagonal covariance therefore gives factorisation and independence.
-For a positive definite diagonal \(V\) the same result can be read
-off from the factored density, but the MGF proof also covers zeros
-on the diagonal. Zero covariance need not imply independence without
-joint Gaussianity.
 \end{proof}
 
-Covariance changes with units: for example,
-\(\operatorname{Cov}(100X,Y)=100\operatorname{Cov}(X,Y)\).
-For positive finite variances the \emph{correlation} is
+\begin{prop}[Construction of Gaussian vectors]
+For any mean \(\boldsymbol\mu\in\mathbb R^d\) and real symmetric
+positive semidefinite \(d\times d\) matrix \(V\), there exists a
+Gaussian vector with those parameters.
+\end{prop}
+\begin{proof}
+By the spectral theorem,
 \[
- \operatorname{Corr}(X,Y)=
- \frac{\operatorname{Cov}(X,Y)}
- {\sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)}}\in[-1,1],
+ V=Q\operatorname{diag}(\lambda_1,\ldots,\lambda_d)Q^\top,
+ \qquad Q^\top Q=I,\qquad\lambda_i\ge0.
 \]
-by Cauchy--Schwarz on the centred variables.
+Put \(B=Q\operatorname{diag}(\sqrt{\lambda_1},\ldots,
+\sqrt{\lambda_d})Q^\top\), so \(BB^\top=V\).
+If \(\mathbf Z\) has independent \(N(0,1)\) components,
+then \(\mathbf Z\) is Gaussian with mean \(\mathbf0\) and covariance
+\(I\). By the affine transformation rule,
+\[
+ \boxed{\mathbf X=\boldsymbol\mu+B\mathbf Z}
+\]
+is Gaussian with mean \(\boldsymbol\mu\) and covariance
+\(BIB^\top=V\).
+\end{proof}
 
-For a Gaussian pair with standard deviations \(\sigma_1,\sigma_2>0\)
-and correlation \(\rho\), the covariance matrix is
+\begin{thm}[Density of a nondegenerate Gaussian vector]
+If \(V\) is positive definite, the Gaussian law with parameters
+\(\boldsymbol\mu,V\) has joint density
+\[
+ \boxed{f_{\mathbf X}(\mathbf x)=
+ \frac{\exp\!\left[-\frac12(\mathbf x-\boldsymbol\mu)^\top
+                  V^{-1}(\mathbf x-\boldsymbol\mu)\right]}
+      {(2\pi)^{d/2}\sqrt{\det V}}.}
+\]
+\end{thm}
+\begin{proof}
+By the preceding construction and uniqueness, \(\mathbf X\)
+has the law of \(\boldsymbol\mu+B\mathbf Z\), where
+\(BB^\top=V\). Positive definiteness ensures that \(B\) is invertible.
+The joint density of \(\mathbf Z\) is
+\[
+ f_{\mathbf Z}(\mathbf z)=(2\pi)^{-d/2}
+            \exp(-\tfrac12\mathbf z^\top\mathbf z).
+\]
+The inverse transformation
+\(\mathbf z=B^{-1}(\mathbf x-\boldsymbol\mu)\)
+has absolute Jacobian
+\[
+ |\det B^{-1}|=\frac1{|\det B|}
+ =\frac1{\sqrt{\det(BB^\top)}}=\frac1{\sqrt{\det V}}.
+\]
+Furthermore,
+\begin{align*}
+ \mathbf z^\top\mathbf z
+ &=(\mathbf x-\boldsymbol\mu)^\top
+    (B^{-1})^\top B^{-1}(\mathbf x-\boldsymbol\mu)\\
+ &=(\mathbf x-\boldsymbol\mu)^\top
+    V^{-1}(\mathbf x-\boldsymbol\mu).
+\end{align*}
+Substitution into the change-of-variables formula gives the density.
+\end{proof}
+If \(V\) is singular, choose a nonzero vector \(\mathbf u\)
+with \(V\mathbf u=0\). Then
+\(\operatorname{Var}(\mathbf u^\top\mathbf X)=0\), so
+\(\mathbf u^\top\mathbf X=\mathbf u^\top\boldsymbol\mu\)
+almost surely. The law is supported on a lower-dimensional
+affine subspace and has no density with respect to \(d\)-dimensional
+volume.
+
+% Naylor p.85: the quadratic form in the density involves V^{-1}.
+\subsubsection{Independence and correlation}
+
+\begin{thm}
+The components of a Gaussian vector are mutually independent
+if and only if its covariance matrix is diagonal.
+\end{thm}
+\begin{proof}
+If the components are independent, distinct components have
+zero covariance. Conversely, expand the quadratic form:
+\[
+ \frac12\mathbf u^\top V\mathbf u
+ =\frac12\sum_i u_i^2\operatorname{Var}(X_i)
+ +\sum_{i<j}u_i u_j\operatorname{Cov}(X_i,X_j).
+\]
+Thus the joint MGF factors as
+\[
+ m_{\mathbf X}(\mathbf u)
+ =\prod_i m_{X_i}(u_i)
+   \exp\left(\sum_{i<j}u_i u_j\operatorname{Cov}(X_i,X_j)\right).
+\]
+If \(V\) is diagonal, the last factor is one; the joint MGF
+criterion gives independence.
+\end{proof}
+This proof includes singular covariance matrices, e.g.\ constant
+components. Zero covariance does not in general imply
+independence, as shown by the normal-marginals counterexample.
+% Naylor p.85: the mixed exponent for a pair is u_1 u_2 Cov(X_1,X_2).
+
+Covariance depends on the units of the variables: for example,
+\(\operatorname{Cov}(100X,Y)=100\operatorname{Cov}(X,Y)\).
+Correlation removes the scale.
+
+\begin{defi}[Correlation]
+For variables with positive finite variances,
+\[
+ \boxed{\rho=\operatorname{Corr}(X,Y)
+        =\frac{\operatorname{Cov}(X,Y)}
+          {\sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)}}.}
+\]
+\end{defi}
+The correlation is the covariance of the standardised variables.
+By Cauchy--Schwarz applied to the centred variables,
+\[
+ |\operatorname{Cov}(X,Y)|\le
+ \sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)},
+ \qquad -1\le\rho\le1.
+\]
+At \(\rho=\pm1\), the standardised variables satisfy
+\[
+ \mathbb E\left[\left(\frac{Y-\mathbb E[Y]}{\sigma_Y}
+         -\rho\,\frac{X-\mathbb E[X]}{\sigma_X}\right)^2\right]
+ =1+\rho^2-2\rho^2=0.
+\]
+Thus they are equal up to sign almost surely.
+
+\subsubsection{The bivariate normal distribution}
+
+Let \((X_1,X_2)\) be Gaussian with means \(\mu_i\), positive
+standard deviations \(\sigma_i\), and correlation \(\rho\).
+The covariance matrix is
 \[
  V=\begin{pmatrix}\sigma_1^2&\rho\sigma_1\sigma_2\\
-                  \rho\sigma_1\sigma_2&\sigma_2^2\end{pmatrix}.
+                   \rho\sigma_1\sigma_2&\sigma_2^2\end{pmatrix}.
 \]
-Conversely for any \(|\rho|\le1\) this is a possible covariance:
-at a vector \((u_1,u_2)\), its quadratic form is
-\((\sigma_1u_1+\rho\sigma_2u_2)^2+(1-\rho^2)\sigma_2^2u_2^2\).
-It is positive definite precisely when \(|\rho|<1\). With
-\(z_i=(x_i-\mu_i)/\sigma_i\), substituting \(\det V\) and
-\(V^{-1}\) into the general density gives
+Its quadratic form admits the decomposition
 \[
- f(x_1,x_2)=\frac{\exp[-(z_1^2-2\rho z_1z_2+z_2^2)/(2(1-\rho^2))]}
- {2\pi\sigma_1\sigma_2\sqrt{1-\rho^2}}\qquad(|\rho|<1).
+ \mathbf u^\top V\mathbf u
+ =(\sigma_1u_1+\rho\sigma_2u_2)^2
+   +(1-\rho^2)\sigma_2^2u_2^2.
 \]
-At \(\rho=\pm1\) it is a singular distribution on a line, not a
-two-dimensional density.
+Hence \(V\) is positive semidefinite for every \(|\rho|\le1\),
+and positive definite precisely when \(|\rho|<1\).
+For \(|\rho|<1\),
+\[
+ \det V=\sigma_1^2\sigma_2^2(1-\rho^2),\qquad
+ V^{-1}=\frac1{\det V}
+ \begin{pmatrix}\sigma_2^2&-\rho\sigma_1\sigma_2\\
+                 -\rho\sigma_1\sigma_2&\sigma_1^2\end{pmatrix}.
+\]
+Write \(z_i=(x_i-\mu_i)/\sigma_i\). Substituting into the
+general density gives
+\[
+ \boxed{f_{X_1,X_2}(x_1,x_2)=
+ \frac{\exp\!\left[-\dfrac{z_1^2-2\rho z_1z_2+z_2^2}{2(1-\rho^2)}\right]}
+      {2\pi\sigma_1\sigma_2\sqrt{1-\rho^2}}.}
+\]
+At \(\rho=\pm1\) the law is supported on a line.
+
+
+\begin{center}
+\begin{tikzpicture}[scale=.86,font=\small,>=stealth]
+ \foreach \p/\ang/\a/\b/\lab in {0/-45/1.55/.65/{\rho<0},4/0/1.1/1.1/{\rho=0},8/45/1.55/.65/{\rho>0}}{
+  \begin{scope}[shift={(\p,0)}]
+   \draw[->] (-1.65,0)--(1.7,0) node[right] {\(z_1\)};
+   \draw[->] (0,-1.58)--(0,1.7) node[above] {\(z_2\)};
+   \begin{scope}[rotate=\ang,xscale=\a,yscale=\b]
+    \draw[thick] (0,0) circle (1);
+    \draw (0,0) circle (.57);
+   \end{scope}
+   \node[below] at (0,-1.6) {\(\lab\)};
+  \end{scope}
+ }
+\end{tikzpicture}
+\par\smallskip{\small Equal-density contours for standardised
+Gaussian pairs. Positive or negative correlation tilts the ellipses;
+with zero correlation, the joint standardised law is rotationally
+symmetric.}
+\end{center}
+
+\subsubsection{Independent residual and conditioning}
+
 \begin{prop}[Independent residual of a Gaussian pair]
-If \((X,Y)\) is jointly Gaussian and \(\operatorname{Var}(X)>0\), write
+If \((X,Y)\) is jointly Gaussian with \(\operatorname{Var}(X)>0\),
+then for
 \[
- a=\frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)},\qquad
- Y=aX+Z.
+ \boxed{a=\frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)},
+         \qquad Y=aX+Z,}
 \]
-Then \(Z\) is Gaussian and independent of \(X\).
+the residual \(Z=Y-aX\) is Gaussian and independent of \(X\).
 \end{prop}
 \begin{proof}
-Take \(Z=Y-aX\). Every linear combination \(uX+vZ\) equals
-\((u-av)X+vY\), so \((X,Z)\) is jointly Gaussian. The choice
-of \(a\) ensures \(\operatorname{Cov}(X,Z)=
-\operatorname{Cov}(X,Y)-a\operatorname{Var}(X)=0\).
+For any \(u,v\in\mathbb R\),
+\[
+ uX+vZ=(u-av)X+vY
+\]
+is Gaussian by joint Gaussianity of \((X,Y)\). Thus \((X,Z)\)
+is jointly Gaussian. Its covariance is
+\[
+ \operatorname{Cov}(X,Z)=\operatorname{Cov}(X,Y)-a\operatorname{Var}(X)=0
+\]
+by the choice of \(a\). The Gaussian independence theorem gives
+the result.
 \end{proof}
 
-
-In particular, writing \(\mu_i=\mathbb E[X_i]\) and
-\(\sigma_i^2=\operatorname{Var}(X_i)>0\) for a Gaussian pair,
-the independent residual has mean \(\mu_2-a\mu_1\) and variance
-\(\sigma_2^2-2a\operatorname{Cov}(X_1,X_2)+a^2\sigma_1^2
-=\sigma_2^2(1-\rho^2)\).
-Conditioning on \(X_1\) leaves this residual distribution unchanged,
-so
+\begin{cor}[Conditional Gaussian distribution]
+For a Gaussian pair \((X_1,X_2)\) with positive variances
+\(\sigma_i^2\), means \(\mu_i\), and correlation \(\rho\),
+the conditional law of \(X_2\) given \(X_1=x\) is
 \[
- \mathbb E[X_2\mid X_1]=
- \mu_2+\rho\frac{\sigma_2}{\sigma_1}(X_1-\mu_1),
+ \boxed{N\left(\mu_2+\rho\frac{\sigma_2}{\sigma_1}(x-\mu_1),
+                    \ \sigma_2^2(1-\rho^2)\right).}
+\]
+At \(|\rho|=1\), interpret this as a point mass.
+\end{cor}
+\begin{proof}
+By the independent-residual result,
+\[
+ X_2=aX_1+Z,\quad a=\rho\sigma_2/\sigma_1,\quad
+ Z\text{ independent of }X_1.
+\]
+The residual has mean and variance
+\begin{align*}
+ \mathbb E[Z]&=\mu_2-a\mu_1,\\
+ \operatorname{Var}(Z)
+ &=\sigma_2^2+a^2\sigma_1^2-2a\rho\sigma_1\sigma_2
+ =\sigma_2^2(1-\rho^2).
+\end{align*}
+Conditional on \(X_1=x\), the independent residual retains its
+distribution, while the term \(aX_1\) becomes the constant \(ax\).
+Thus the conditional law has the stated parameters.
+\end{proof}
+In particular,
+\[
+ \mathbb E[X_2\mid X_1]=\mu_2+\rho\frac{\sigma_2}{\sigma_1}(X_1-\mu_1),
  \qquad
  \operatorname{Var}(X_2\mid X_1)=\sigma_2^2(1-\rho^2).
 \]
-Thus the conditional distribution is Gaussian with the displayed
-parameters, allowing a constant when \(|\rho|=1\).
+The conditional mean is affine in \(X_1\), and the residual
+variance does not depend on its observed value.

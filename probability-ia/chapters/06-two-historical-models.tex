@@ -3,133 +3,310 @@
 \section{Two Historical Models}\label{pia:historical-models}
 
 \subsection{Bertrand's chord problem}\label{pia:bertrand-chord}
-In a circle of radius \(r\) and centre \(O\), let \(M\) be the
-midpoint of a random chord.
 
-First choose both endpoints independently and uniformly on the
-circumference. By rotational symmetry, fix the first endpoint.
-The smaller angle subtended at \(O\) is uniform on \([0,\pi]\),
-since folding the clockwise angle at \(\pi\) gives constant
-density \(1/\pi\). Its half \(\theta\) is uniform on \([0,\pi/2]\);
-the chord has length \(2r\sin\theta\) and \(|OM|=r\cos\theta\).
+Consider a random chord \(AB\) of a circle of radius \(r\),
+with centre \(O\) and chord midpoint \(M\).
+We seek the probability that \(M\) lies within distance
+\(\varepsilon r\) of \(O\), for \(0\le\varepsilon\le1\).
+The answer depends on how the random chord is generated.
 
-% Naylor pp. 86--87: chord triangle and midpoint region, redrawn together.
+\subsubsection{Method I: uniform endpoints}
+
+Choose \(A,B\) independently and uniformly on the circumference.
+By rotational symmetry, we may fix \(A\).
+Let \(\Phi\in[0,2\pi)\) be the angle from \(OA\) to \(OB\);
+then \(\Phi\sim\operatorname{Unif}[0,2\pi)\).
+The smaller angle subtended by the chord at \(O\) is
+\(\alpha=\min(\Phi,2\pi-\Phi)\).
+For \(0\le a\le\pi\),
+\[
+ \mathbb P(\alpha\le a)
+ =\frac{a+a}{2\pi}=\frac a\pi.
+\]
+Thus \(\alpha\sim\operatorname{Unif}[0,\pi]\) and its half
+\(\theta=\alpha/2\sim\operatorname{Unif}[0,\pi/2]\).
+
+Since \(OM\) bisects the angle and is perpendicular to the chord,
+the right-angled triangle \(OMA\) gives
+\[
+ \boxed{|OM|=r\cos\theta,\qquad |AB|=2r\sin\theta.}
+\]
+
 \begin{center}
-\begin{tikzpicture}[scale=1.03]
-  \def\R{1.30}
-  \def\ang{46}
+\begin{tikzpicture}[scale=1.2,font=\small,>=stealth]
+  \def\R{1.40}
+  \def\ang{54}
   \coordinate (O) at (0,0);
   \coordinate (A) at (\ang:\R);
   \coordinate (B) at (-\ang:\R);
   \coordinate (M) at ({\R*cos(\ang)},0);
-  \fill[black!11] (O) circle[radius=.38];
+  \fill[black!12] (O) circle[radius=.48];
   \draw (O) circle[radius=\R];
-  \draw[densely dashed] (O) circle[radius=.38];
-  \draw (O)--(M) (O)--(A) node[midway,above left] {$r$};
+  \draw[densely dashed] (O) circle[radius=.48];
+  \draw (O)--(M) (O)--(A) node[midway,above left] {\(r\)} (O)--(B);
   \draw[thick] (A)--(B);
-  \draw (.57,0) arc[start angle=0,end angle=\ang,radius=.57];
-  \node at (.68,.28) {$\theta$};
+  \draw (.59,0) arc[start angle=0,end angle=\ang,radius=.59];
+  \node at (.75,.29) {\(\theta\)};
   \draw ({\R*cos(\ang)-.095},0)--++(0,.095)--++(.095,0);
-  \fill (O) circle[radius=1.15pt] node[below left] {$O$};
-  \fill (A) circle[radius=1.15pt] node[above right] {$A$};
-  \fill (B) circle[radius=1.15pt] node[below right] {$B$};
-  \fill (M) circle[radius=1.15pt] node[right] {$M$};
-  \draw[gray,arrows={-stealth}] (-1.88,-.49)--(-.30,-.19);
-  \node[gray,left] at (-1.88,-.49) {$|OM|\le\varepsilon r$};
+  \fill (O) circle[radius=1.15pt] node[below left] {\(O\)};
+  \fill (A) circle[radius=1.15pt] node[above right] {\(A\)};
+  \fill (B) circle[radius=1.15pt] node[below right] {\(B\)};
+  \fill (M) circle[radius=1.15pt] node[right] {\(M\)};
+  \draw[->] (-1.60,-.80)--(-.40,-.25);
+  \node[left] at (-1.60,-.80) {\(\varepsilon r\)};
 \end{tikzpicture}
+\par\smallskip{\small The event of interest is that the chord midpoint
+lies inside the shaded disk.}
 \end{center}
-For \(0\le\varepsilon\le1\), the midpoint event
-\(|OM|\le\varepsilon r\) is exactly
-\(\theta\ge\arccos\varepsilon\), since \(|OM|=r\cos\theta\)
-and cosine decreases on \([0,\pi/2]\). Divide the length of
-the resulting interval by \(\pi/2\):
+
+Cosine is decreasing on \([0,\pi/2]\), so
 \[
- \mathbb P(|OM|\le\varepsilon r)
- =\frac2\pi\left(\frac\pi2-\arccos\varepsilon\right)
- =\frac2\pi\arcsin\varepsilon
- \sim \frac2\pi\,\varepsilon\quad(\varepsilon\downarrow0).
+ |OM|\le\varepsilon r
+ \iff \cos\theta\le\varepsilon
+ \iff \theta\ge\arccos\varepsilon.
 \]
-Alternatively choose \(M\) uniformly in the disk, then take the
-chord perpendicular to \(OM\) through \(M\) (the centre is a null event).
-Now \(\mathbb P(|OM|\le\varepsilon r)=\pi(\varepsilon r)^2/(\pi r^2)
-=\varepsilon^2\). The two meanings of a uniform chord give different
-distributions.
+Since \(\theta\) is uniform, divide the length of the resulting
+interval by the length \(\pi/2\) of its support:
+\[
+ \boxed{\mathbb P(|OM|\le\varepsilon r)
+ =\frac{\pi/2-\arccos\varepsilon}{\pi/2}
+ =\frac2\pi\arcsin\varepsilon.}
+\]
+In particular, since \(\arcsin\varepsilon\sim\varepsilon\)
+as \(\varepsilon\downarrow0\), the probability is asymptotic
+to \((2/\pi)\varepsilon\).
 % Naylor p.87: the linear asymptotic is (2/pi) epsilon, independent of r.
 
-\subsection{Buffon's needle}\label{pia:buffons-needle}
-Parallel lines are spaced \(L>0\) apart, and the needle has length \(L\).
-Let \(X\) be its centre coordinate perpendicular to the lines,
-modulo \(L\), and \(\Theta\) the angle it makes with them. Assume
-\[
- X\sim\mathrm{Unif}[0,L),\qquad
- \Theta\sim\mathrm{Unif}[0,\pi),\qquad X,\Theta\text{ independent}.
-\]
-The needle extends a perpendicular distance \((L/2)\sin\Theta\)
-on either side of its centre.
+\subsubsection{Method II: uniform midpoint}
 
-% Naylor p. 88: one period of the line pattern and the normal projection.
+Alternatively, choose \(M\) uniformly in the disk. For \(M\ne O\),
+there is a unique chord whose midpoint is \(M\): the chord
+through \(M\) perpendicular to \(OM\). The case \(M=O\) is a null
+event, and any diameter may be chosen there.
+
 \begin{center}
-\begin{tikzpicture}[scale=.99]
-  \def\L{3.20}
-  \def\xx{.72}
+\begin{tikzpicture}[scale=1.12,font=\small,>=stealth]
+ \def\R{1.4}
+ \coordinate (O) at (0,0);
+ \coordinate (M) at (.82,0);
+ \coordinate (A) at (.82,{sqrt(\R*\R-.82*.82)});
+ \coordinate (B) at (.82,{-sqrt(\R*\R-.82*.82)});
+ \fill[black!12] (O) circle[radius=.60];
+ \draw (O) circle[radius=\R];
+ \draw[densely dashed] (O) circle[radius=.60];
+ \draw[thick] (A)--(B);
+ \draw (O)--(M);
+ \fill (O) circle (1.2pt) node[below left] {\(O\)};
+ \fill (M) circle (1.2pt) node[right] {\(M\)};
+ \draw[->] (-1.75,.65)--(-.48,.36);
+ \node[left] at (-1.75,.65) {\(\pi(\varepsilon r)^2\)};
+ \draw[->] (1.80,1.00)--(1.16,.78);
+ \node[right] at (1.80,1.00) {\(\pi r^2\)};
+\end{tikzpicture}
+\end{center}
+
+The two-dimensional uniform law assigns probability in
+proportion to area. Hence
+\[
+ \boxed{\mathbb P(|OM|\le\varepsilon r)
+        =\frac{\pi(\varepsilon r)^2}{\pi r^2}=\varepsilon^2.}
+\]
+
+\begin{eg}[Chord longer than the side of an inscribed equilateral triangle]
+The side of the triangle has length \(\sqrt3r\).
+By Pythagoras,
+\[
+ |AB|=2\sqrt{r^2-|OM|^2},
+ \qquad |AB|>\sqrt3r\iff |OM|<r/2.
+\]
+The two methods therefore give respectively
+\[
+ \frac2\pi\arcsin(1/2)=\frac13,
+ \qquad (1/2)^2=\frac14.
+\]
+\end{eg}
+
+Both constructions are rotationally invariant, but they give
+different laws for the distance of the midpoint from the centre.
+A uniform random chord does not specify a probability distribution
+without a sampling rule.
+
+\subsection{Buffon's needle}\label{pia:buffons-needle}
+
+\subsubsection{Probability of crossing a line}
+
+Parallel lines are spaced \(L>0\) apart. A needle of length \(L\)
+is dropped at random. To model its position and orientation, let
+\begin{itemize}
+ \item \(X\) be the perpendicular distance from its centre to
+ the line on its left, measured modulo \(L\);
+ \item \(\Theta\) be the angle of the needle relative to the lines,
+ measured modulo \(\pi\).
+\end{itemize}
+Assume \(X\sim\operatorname{Unif}[0,L)\),
+\(\Theta\sim\operatorname{Unif}[0,\pi)\), independently.
+The random centre and orientation then have joint density
+\[
+ f_{X,\Theta}(x,\theta)=\frac1{L\pi},
+ \qquad 0<x<L,\quad 0<\theta<\pi,
+\]
+and zero outside this rectangle.
+
+\begin{center}
+\begin{tikzpicture}[scale=1,font=\small,>=stealth]
+  \def\L{3.4}
+  \def\xx{.74}
   \def\yy{1.45}
-  \def\ang{35}
+  \def\ang{38}
   \pgfmathsetmacro{\dx}{\L*sin(\ang)/2}
   \pgfmathsetmacro{\dy}{\L*cos(\ang)/2}
   \coordinate (M) at (\xx,\yy);
   \coordinate (A) at ({\xx-\dx},{\yy-\dy});
   \coordinate (B) at ({\xx+\dx},{\yy+\dy});
-  \draw[black!55] (0,-.47)--(0,3.12) (\L,-.47)--(\L,3.12);
-  \draw[thick] (A)--(B) node[above] {\small needle};
-  \draw[densely dashed] (\xx,0)--(\xx,{\yy+1.10});
-  \draw (\xx,{\yy+.58}) arc[start angle=90,end angle={90-\ang},radius=.58];
-  \node at ({\xx+.25},{\yy+.72}) {$\Theta$};
+  \draw[black!55] (0,-.48)--(0,3.1) (\L,-.48)--(\L,3.1);
+  \draw[thick] (A)--(B) node[above right] {\(B\)};
+  \node[below left] at (A) {\(A\)};
+  \draw[densely dashed] (\xx,0)--(\xx,{\yy+1.12});
+  \draw (\xx,{\yy+.56}) arc[start angle=90,end angle={90-\ang},radius=.56];
+  \node at ({\xx+.25},{\yy+.75}) {\(\Theta\)};
   \draw[densely dotted] (M)--({\xx+\dx},\yy)--(B);
-  \node at ({\xx+.5*\dx},{\yy-.22}) {\scriptsize $(L/2)\sin\Theta$};
-  \fill (M) circle[radius=1.15pt] node[above left] {$M$};
-  \draw[arrows={stealth-stealth}] (0,0)--(\xx,0) node[midway,above] {$X$};
-  \draw[arrows={stealth-stealth}] (\xx,0)--(\L,0) node[midway,above] {$L-X$};
-  \draw[arrows={stealth-stealth}] (0,-.43)--(\L,-.43) node[midway,below] {$L$};
+  \node[below right] at ({\xx+.15},\yy) {\(\frac L2\sin\Theta\)};
+  \fill (M) circle[radius=1.2pt] node[above left] {\(M\)};
+  \draw[<->] (0,-.05)--(\xx,-.05) node[midway,above] {\(X\)};
+  \draw[<->] (\xx,-.05)--(\L,-.05) node[midway,above] {\(L-X\)};
+  \draw[<->] (0,-.48)--(\L,-.48) node[midway,below] {\(L\)};
 \end{tikzpicture}
 \end{center}
-A crossing occurs when
+
+The perpendicular projection of each half of the needle has
+length \((L/2)\sin\Theta\).
+Hence the needle crosses a line precisely when
 \[
- X\le (L/2)\sin\Theta
- \quad\text{or}\quad L-X\le (L/2)\sin\Theta .
+ \boxed{X\le (L/2)\sin\Theta
+       \quad\text{or}\quad L-X\le (L/2)\sin\Theta.}
 \]
-These events have equal probability and overlap only on a null set.
-Integrating the joint density over either crossing region gives
+The two crossing regions are reflections in \(x=L/2\).
+They overlap only at the null event \(X=L/2,\Theta=\pi/2\).
+
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=3.25cm,font=\small,>=stealth]
+ \fill[black!13] (0,0)--plot[domain=0:3.14159,samples=65]
+   (\x,{.5*sin(deg(\x))})--(3.14159,0)--cycle;
+ \fill[black!13] (0,1)--plot[domain=0:3.14159,samples=65]
+   (\x,{1-.5*sin(deg(\x))})--(3.14159,1)--cycle;
+ \draw[->] (0,0)--(3.47,0) node[right] {\(\theta\)};
+ \draw[->] (0,0)--(0,1.17) node[above] {\(x/L\)};
+ \draw (0,1)--(3.14159,1)--(3.14159,0);
+ \draw[thick] plot[domain=0:3.14159,samples=65] (\x,{.5*sin(deg(\x))});
+ \draw[thick] plot[domain=0:3.14159,samples=65] (\x,{1-.5*sin(deg(\x))});
+ \draw[dotted] (0,.5)--(3.14159,.5);
+ \node[left] at (0,.5) {\(\frac12\)};
+ \node[left] at (0,1) {\(1\)};
+ \node[below] at (0,0) {\(0\)};
+ \node[below] at (1.5708,0) {\(\pi/2\)};
+ \node[below] at (3.14159,0) {\(\pi\)};
+ \node at (1.57,.22) {left};
+ \node at (1.57,.78) {right};
+\end{tikzpicture}
+\par\smallskip{\small Shaded regions: a crossing of the left or right
+line, respectively. The joint law is uniform on the rectangle.}
+\end{center}
+
+By symmetry it suffices to integrate over the first region:
+\begin{align*}
+ p=\mathbb P(\text{crossing})
+ &=2\int_0^\pi\int_0^{(L/2)\sin\theta}
+             \frac1{L\pi}\,dx\,d\theta\\
+ &=\frac1\pi\int_0^\pi\sin\theta\,d\theta
+ =\frac2\pi.
+\end{align*}
+Thus
 \[
- \begin{aligned}
-   p=\mathbb P(\text{crossing})
-     &=2\int_0^\pi\int_0^{(L/2)\sin\theta}\frac{dx\,d\theta}{L\pi}\\
-     &=\frac1\pi\int_0^\pi\sin\theta\,d\theta=\frac2\pi .
- \end{aligned}
+ \boxed{p=2/\pi.}
 \]
-For \(n\) independent drops, \(S_n\sim\operatorname{Bin}(n,p)\) counts
-crossings. Set \(\widehat p_n=S_n/n\) and \(\widehat\pi_n=2/\widehat p_n\)
-when \(S_n>0\); the excluded event has probability \((1-p)^n\).
-The CLT gives
-\(\sqrt n(\widehat p_n-p)\xrightarrow{d}N(0,p(1-p))\).
-Near \(p=2/\pi\), Taylor expansion gives
+If the needle instead has length \(\ell\le L\), replace
+\((L/2)\sin\theta\) by \((\ell/2)\sin\theta\) in the integral;
+this gives \(p=2\ell/(\pi L)\).
+
+\subsubsection{Estimating \(\pi\)}
+
+For \(n\) independent drops of a needle of length \(L\),
+let \(S_n\) count the number of crossings. Then
 \[
- \widehat\pi_n-\pi=
- -\frac{2}{p^2}(\widehat p_n-p)+O((\widehat p_n-p)^2).
+ S_n\sim\operatorname{Bin}(n,p),\qquad p=2/\pi.
 \]
-On the CLT scale, the quadratic Taylor term vanishes after
-multiplication by \(\sqrt n\). Equivalently,
+Estimate \(p\) by the observed proportion of crossings,
+and invert the relation \(p=2/\pi\):
+\[
+ \boxed{\widehat p_n=\frac{S_n}{n},
+       \qquad \widehat\pi_n=\frac2{\widehat p_n}
+                          =\frac{2n}{S_n}.}
+\]
+By the law of large numbers, \(\widehat p_n\to p\) in
+probability. Since \(p>0\), taking reciprocals yields
+\(\widehat\pi_n\to\pi\) in probability. The exceptional event
+\(S_n=0\) has probability \((1-p)^n\to0\); assigning any fixed
+estimate on that event does not change the asymptotic results.
+
+\paragraph{Size of the error.}
+The central limit theorem applied to the Bernoulli crossing
+indicators gives
+\[
+ \sqrt n(\widehat p_n-p)\xrightarrow{d}N(0,p(1-p)).
+\]
+To transfer this fluctuation to the estimate of \(\pi\), use
+\(g(x)=2/x\). Its derivative at \(p\) is \(-2/p^2\).
+Writing \(h=\widehat p_n-p\),
+\begin{align*}
+ \widehat\pi_n-\pi
+ &=\frac2{p+h}-\frac2p\\
+ &=-\frac2{p^2}h+\frac{2h^2}{p^2(p+h)}.
+\end{align*}
+The first term is linear in the sampling error, and the
+second is quadratic. On the scale \(\sqrt n\), only the first
+term contributes to the limiting distribution.
+
+\begin{proof}[Control of the quadratic term]
+With probability tending to one,
+\(\widehat p_n\ge p/2\), by the weak law. On this event,
+\[
+ \sqrt n\left|\frac{2h^2}{p^2(p+h)}\right|
+ \le\frac4{p^3}\sqrt n h^2.
+\]
+Since \(\mathbb E[h^2]=p(1-p)/n\), Markov's inequality gives
+\[
+ \mathbb P(\sqrt n h^2>\varepsilon)
+ \le\frac{p(1-p)}{\varepsilon\sqrt n}\to0.
+\]
+Thus the scaled remainder tends to zero in probability.
+Adding such a remainder does not change a limit in distribution:
+for any fixed \(\delta>0\), the CDF of the sum is bounded by
+the CDF of the first term at \(x-\delta\) and \(x+\delta\),
+up to the probability that the remainder exceeds \(\delta\)
+in absolute value. Taking limits and then \(\delta\downarrow0\)
+gives the same limiting CDF at its continuity points.
+\end{proof}
+
+Multiplying the CLT by \(-2/p^2\) and dropping the negligible
+remainder therefore gives
 \[
  \sqrt n(\widehat\pi_n-\pi)
-   \xrightarrow{\ d\ }
- N\!\left(0,\frac{4(1-p)}{p^3}\right)
-   =N\!\left(0,\frac{\pi^2(\pi-2)}{2}\right).
+ \xrightarrow{d}N\left(0,\frac4{p^4}p(1-p)\right).
 \]
-Assigning any fixed estimate when \(S_n=0\) leaves this limit
-unchanged, since that event has probability tending to zero.
-The coefficient of \(Z/\sqrt n\) is
-\(-\pi\sqrt{(\pi-2)/2}\approx-2.4\):
-the negative sign reflects the fact that more observed crossings
-give a smaller estimate of \(\pi\). A typical error of order
-\(10^{-k}\) therefore calls for order \(10^{2k}\) drops, not a
-guarantee of \(k\) correct decimal places.
+Substituting \(p=2/\pi\),
+\[
+ \boxed{\sqrt n(\widehat\pi_n-\pi)
+ \xrightarrow{d}N\left(0,\frac{\pi^2(\pi-2)}2\right).}
+\]
+Equivalently, for large \(n\), the error is approximately
+normal with standard deviation
+\[
+ \frac{\pi}{\sqrt n}\sqrt{\frac{\pi-2}{2}}
+ \approx\frac{2.4}{\sqrt n}.
+\]
+The fluctuation decreases only as \(n^{-1/2}\).
+Reducing the typical error by a factor of ten requires about
+one hundred times as many drops. Thus an error of order
+\(10^{-k}\) calls for order \(10^{2k}\) drops; this is a scale
+estimate, not a guarantee of \(k\) correct decimal places.
 % Naylor p.89: the final fluctuation denominator is sqrt(n), not n.
