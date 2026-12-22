@@ -4,300 +4,617 @@
 \section{Power Series}
 \label{ana:ia-power-series}
 
-A complex power series has the form $\sum_{n\ge0}a_n z^n$ with
-$a_n,z\in\mathbb C$. A series centred at $z_0$ reduces to this
-form by replacing $z$ by $z-z_0$; it always converges at its
-centre. One example is the Taylor series of a smooth real
-function $f$ at $a$, with coefficients $f^{(n)}(a)/n!$. Its
-definition alone does not say where it converges or whether the
-sum equals $f$.
-
-In general a sequence of functions $f_n$ has a pointwise limit
-where each numerical sequence $f_n(x)$ converges; for a series
-of functions this applies to its partial sums. Even for
-continuous $f_n$, continuity of the limit would require an
-interchange of limits. Such interchanges are not automatic:
-for $s_{n,m}=m/(m+n)$,
+\begin{defi}
+A power series centred at \(z_0\in\mathbb C\) is a series
+\(\sum_{n\ge0}a_n(z-z_0)^n\), with \(a_n\in\mathbb C\).
+By translation we may take \(z_0=0\) and consider
 \[
- \lim_{n\to\infty}\lim_{m\to\infty}s_{n,m}=1,\qquad
- \lim_{m\to\infty}\lim_{n\to\infty}s_{n,m}=0.
+ \sum_{n=0}^{\infty}a_nz^n.
 \]
-For power series a tail bound independent of the point on
-each smaller disc will justify the relevant interchanges.
-% \source{Zhang, pp.~63--64, for the function-series perspective
-% and the two-limit example.}
+\end{defi}
+It always converges at its centre. A Taylor series is a particular
+power series; the coefficients alone do not guarantee that it
+converges away from the centre or represents the original function.
 
 \subsection{Radius of convergence}
 
 \begin{lemma}
-If $\sum_{n\ge0}a_n z_1^n$ converges at $z_1$, then
-$\sum_{n\ge0}a_n z^n$ converges absolutely whenever $|z|<|z_1|$.
+If \(\sum_{n\ge0}a_nz_1^n\) converges at \(z_1\ne0\), then
+\(\sum_{n\ge0}a_nz^n\) converges absolutely whenever \(|z|<|z_1|\).
 \end{lemma}
 \begin{proof}
-The terms $a_n z_1^n$ tend to zero, so their magnitudes are bounded
-by some $K$. For $|z|<|z_1|$,
+By the necessary condition for convergence, \(a_nz_1^n\to0\).
+Thus there is a bound \(K\) with \(|a_nz_1^n|\le K\) for all \(n\).
+For \(|z|<|z_1|\),
 \[
- |a_n z^n|\le K|z/z_1|^n,
+ |a_nz^n|=|a_nz_1^n|\left|\frac z{z_1}\right|^n
+ \le K\left|\frac z{z_1}\right|^n.
 \]
-and the geometric majorant is summable.
+The geometric majorant is summable, so the comparison test gives
+absolute convergence.
 \end{proof}
 
 \begin{thm}[Radius of convergence]
-There is $R\in[0,\infty]$ such that a power series converges
-absolutely for $|z|<R$ and diverges for $|z|>R$. When $R=0$ it
-converges only at $0$; when $R=\infty$ it converges everywhere.
-For $0<R<\infty$, the circle $|z|=R$ is the \emph{circle of
-convergence}.
+For every power series \(\sum_{n\ge0}a_nz^n\), there exists
+\(R\in[0,\infty]\) such that
+\[
+ \begin{cases}
+ |z|<R &\implies\text{absolute convergence},\\
+ |z|>R &\implies\text{divergence}.
+ \end{cases}
+\]
+If \(R=0\), the series converges only at \(0\); if \(R=\infty\),
+it converges absolutely everywhere. For \(0<R<\infty\), \(R\)
+is the radius of convergence and \(|z|=R\) is the circle of convergence.
 \end{thm}
 \begin{proof}
-Let $S=\{r\ge0:\sum_n a_n r^n\text{ converges}\}$ and $R=\sup S$,
-allowing $R=\infty$. Since $0\in S$, the set is nonempty. If
-$|z|<R$, there is $r\in S$ with $|z|<r$, so the lemma applies.
-If $|z|>R$ and the series converged at $z$, then for any real
-$r$ with $R<r<|z|$ it would converge at $r$ by the lemma,
-contradicting the definition of $R$.
+Consider the set of nonnegative real points of convergence:
+\[
+ S=\left\{r\ge0:\sum_{n=0}^{\infty}a_nr^n
+                       \text{ converges}\right\}.
+\]
+Since \(0\in S\), it is nonempty. The lemma shows that if \(r\in S\),
+then \([0,r]\subseteq S\). Let \(R=\sup S\), taking \(R=\infty\)
+when \(S\) is unbounded.
+
+(i) If \(|z|<R\), there exists \(r\in S\) with \(|z|<r\)
+(by the definition of supremum, or unboundedness).
+The series converges at \(r\), hence converges absolutely at \(z\)
+by the lemma.
+
+(ii) If \(|z|>R\), assume for contradiction that the series
+converges at \(z\). Choose \(r\) with \(R<r<|z|\).
+By the lemma, the series converges at \(r\), so \(r\in S\),
+contrary to \(R=\sup S\).
 \end{proof}
 
-If $a_n\ne0$ eventually and $|a_{n+1}/a_n|\to L$, then $R=1/L$,
-where $1/0=\infty$ and $1/\infty=0$. Indeed, for $z\ne0$ the
-ratio of successive term magnitudes satisfies
+\begin{center}
+\begin{tikzpicture}[scale=1.06,>=stealth]
+ \fill[black!7] (0,0) circle[radius=1.55];
+ \draw[densely dashed,thick] (0,0) circle[radius=1.55];
+ \draw[->] (-2.55,0)--(2.65,0) node[right] {$\operatorname{Re}z$};
+ \draw[->] (0,-2.2)--(0,2.2) node[above] {$\operatorname{Im}z$};
+ \fill (0,0) circle[radius=.9pt];
+ \draw[->] (0,0)--(39:1.55) node[midway,above left] {$R$};
+ \node at (-.91,-.55) {\small absolute};
+ \node at (-.91,-.82) {\small convergence};
+ \node[align=center] at (1.85,-1.62) {\small divergence};
+ \node[above right] at (1.22,1.23) {\small boundary};
+\end{tikzpicture}
+\end{center}
+
+The theorem gives no general conclusion on \(|z|=R\).
+Each boundary point must be considered separately.
+
+\begin{prop}[Computing the radius]
+If \(a_n\ne0\) eventually and
+\(\displaystyle\left|\frac{a_{n+1}}{a_n}\right|\to L\), then
+\[
+ R=\frac1L
+\]
+with \(1/0=\infty\) and \(1/\infty=0\).
+The same formula holds if \(|a_n|^{1/n}\to L\).
+\end{prop}
+\begin{proof}
+For \(z\ne0\) the ratio of absolute terms satisfies
 \[
  \frac{|a_{n+1}z^{n+1}|}{|a_nz^n|}
-   = |z|\left|\frac{a_{n+1}}{a_n}\right|\longrightarrow L|z|.
+ =|z|\left|\frac{a_{n+1}}{a_n}\right|\longrightarrow |z|L.
 \]
-For $L|z|<1$ the series converges absolutely; for $L|z|>1$ its
-terms do not tend to zero. The ratio test does not decide the case
-$L|z|=1$.
-Likewise the root test gives $R=1/L$ when $|a_n|^{1/n}\to L$.
-
-\begin{eg}[Boundary behaviour]
-The series $\sum z^n/n!$ has $R=\infty$, since its coefficient
-ratio is $1/(n+1)$. The geometric series $\sum z^n$ has $R=1$
-and diverges everywhere on the boundary since its terms do not
-tend to zero. The series $\sum n!z^n$ has $R=0$, since its
-coefficient ratio is $n+1$.
-
-For $\sum_{n\ge1}z^n/n$, the radius is $1$ and $z=1$ gives
-the divergent harmonic series. For $|z|=1$ and $z\ne1$,
-multiply the finite sum by $1-z$ and shift the index in the
-subtracted sum:
+By the ratio test, the series converges absolutely when
+\(|z|L<1\) and diverges when \(|z|L>1\). This determines \(R\),
+including the limiting cases. For the root criterion use
 \[
- \begin{aligned}
- (1-z)\sum_{n=1}^N\frac{z^n}{n}
-  &=z+\sum_{n=2}^N z^n\Bigl(\frac1n-\frac1{n-1}\Bigr)
-     -\frac{z^{N+1}}N \\
-  &=z-\frac{z^{N+1}}N-\sum_{n=2}^N\frac{z^n}{n(n-1)}.
- \end{aligned}
+ |a_nz^n|^{1/n}=|a_n|^{1/n}|z|\longrightarrow L|z|
 \]
-The shifted coefficients are absolutely summable since
-$1/[n(n-1)]$ telescopes; the remaining endpoint term tends to zero.
-Division by $1-z$ proves convergence, which is conditional
-because the original absolute values form the harmonic series.
-Finally $\sum_{n\ge1}z^n/n^2$ has $R=1$ and converges absolutely
-at every boundary point. Thus the radius alone does not decide
-boundary convergence.
+and apply the root test.
+\end{proof}
+
+\begin{eg}
+(i) For \(\sum z^n/n!\),
+\[
+ \frac{|a_{n+1}|}{|a_n|}=\frac1{n+1}\to0
+ \quad\Longrightarrow\quad R=\infty.
+\]
+
+(ii) The geometric series \(\sum z^n\) has \(R=1\).
+It diverges at every point of \(|z|=1\) since \(|z^n|=1\).
+
+(iii) For \(\sum n!z^n\),
+\[
+ \frac{|a_{n+1}|}{|a_n|}=n+1\to\infty
+ \quad\Longrightarrow\quad R=0.
+\]
+
+(iv) For \(\sum_{n\ge1}z^n/n\), the radius is \(1\).
+At \(z=1\) we have the divergent harmonic series. Suppose
+\(|z|=1\) and \(z\ne1\). Let \(S_N=\sum_{n=1}^Nz^n/n\).
+Multiplying by \(1-z\) gives
+\[
+\begin{aligned}
+ (1-z)S_N
+ &=\sum_{n=1}^N\frac{z^n}n-\sum_{n=1}^N\frac{z^{n+1}}n\\
+ &=\sum_{n=1}^N\frac{z^n}n-\sum_{n=2}^{N+1}\frac{z^n}{n-1}\\
+ &=z-\frac{z^{N+1}}N
+      -\sum_{n=2}^N\frac{z^n}{n(n-1)}.
+\end{aligned}
+\]
+Now \(|z^{N+1}/N|=1/N\to0\), while
+\[
+ \sum_{n=2}^\infty\left|\frac{z^n}{n(n-1)}\right|
+ =\sum_{n=2}^\infty\left(\frac1{n-1}-\frac1n\right)=1.
+\]
+Thus the series on the right converges absolutely. Since \(1-z\ne0\),
+\(S_N\) converges. This convergence is conditional because the
+original series of absolute values is harmonic.
+
+(v) For \(\sum_{n\ge1}z^n/n^2\), again \(R=1\), but at
+every point on the boundary \(|z|=1\) we have
+\(\sum|z^n/n^2|=\sum1/n^2<\infty\). Thus convergence is absolute.
 \end{eg}
+
+These examples give three different types of boundary behavior:
+divergence everywhere, convergence at some points only, and
+absolute convergence everywhere.
 
 \subsection{Termwise operations inside the circle}
 
-\begin{prop}[Continuity and a uniform tail bound]
-Let $f(z)=\sum_{n\ge0}a_nz^n$ have radius $R>0$, and put
-$S_N(z)=\sum_{n=0}^Na_nz^n$. For $0<r<R$,
+A pointwise limit of continuous functions need not be continuous.
+Nor may two limits simply be interchanged: for \(s_{n,m}=m/(m+n)\),
 \[
- |f(z)-S_N(z)|\le \sum_{n>N}|a_n|r^n
- \qquad (|z|\le r).
+ \lim_{n\to\infty}\lim_{m\to\infty}s_{n,m}=1,\qquad
+ \lim_{m\to\infty}\lim_{n\to\infty}s_{n,m}=0.
 \]
-The right side tends to zero independently of $z$.
-In particular $f$ is continuous for $|z|<R$.
+For power series the crucial additional property is control of
+all tails on any smaller closed disc.
+
+% Supplementary uniform-tail perspective; provenance recorded in original source.
+\begin{prop}[Continuity of a power series]
+Let \(f(z)=\sum_{n\ge0}a_nz^n\) have radius \(R>0\), and let
+\(S_N(z)=\sum_{n=0}^Na_nz^n\). For each \(0<r<R\),
+\[
+ \boxed{|f(z)-S_N(z)|\le\sum_{n>N}|a_n|r^n
+        \qquad (|z|\le r).}
+\]
+In particular \(f\) is continuous for \(|z|<R\).
 \end{prop}
 \begin{proof}
-The bound
-follows by absolute convergence at radius $r$. For fixed
-$z_0$ inside that smaller disc, choose $N$ so that each of the
-tails at $z$ and $z_0$ is less than $\varepsilon/3$. Then choose
-$z$ close enough to $z_0$ that
-$|S_N(z)-S_N(z_0)|<\varepsilon/3$, using continuity of the
-finite polynomial. Thus $|f(z)-f(z_0)|<\varepsilon$; any point
-inside the circle lies inside some such smaller disc.
+Since the power series converges absolutely at \(r\),
+\[
+ |f(z)-S_N(z)|\le\sum_{n>N}|a_n||z|^n
+               \le\sum_{n>N}|a_n|r^n\longrightarrow0.
+\]
+The last bound is independent of \(z\) on the smaller disc.
+
+Fix \(z_0\) with \(|z_0|<r<R\). Given \(\varepsilon>0\),
+choose \(N\) so that the bound above is less than \(\varepsilon/3\).
+The polynomial \(S_N\) is continuous, so choose \(\delta>0\)
+small enough that \(|z-z_0|<\delta\) implies both \(|z|\le r\)
+and \(|S_N(z)-S_N(z_0)|<\varepsilon/3\). Then
+\[
+\begin{aligned}
+ |f(z)-f(z_0)|
+ &\le |f(z)-S_N(z)|+|S_N(z)-S_N(z_0)|\\
+ &\qquad+|S_N(z_0)-f(z_0)|\\
+ &<\varepsilon/3+\varepsilon/3+\varepsilon/3.
+\end{aligned}
+\]
+Thus \(f\) is continuous at \(z_0\), and \(z_0\) was arbitrary.
 \end{proof}
 
-\begin{prop}[Integration of a real power series]
-If $a_n$ are real and $f(x)=\sum_{n\ge0}a_nx^n$ has radius
-$R>0$, then $f$ is integrable on $[-r,r]$ for every $r<R$, and
+\begin{prop}[Termwise integration on the real axis]
+If \(a_n\) are real and \(f(x)=\sum_{n\ge0}a_nx^n\) has radius
+\(R>0\), then
 \[
- \int_0^x f(t)\,dt=\sum_{n\ge0}\frac{a_n}{n+1}x^{n+1}
- \qquad (|x|<R).
+ \boxed{\int_0^x f(t)\,dt=\sum_{n\ge0}\frac{a_n}{n+1}x^{n+1},
+        \qquad |x|<R.}
 \]
-For a series centred at $a$, the lower limit is $a$ and the
-powers on the right are $(x-a)^{n+1}$.
 \end{prop}
 \begin{proof}
-Continuity gives integrability.
-Fix $|x|\le r<R$. The error after integrating the finite
-polynomial $S_N$ is bounded by
+Fix \(|x|\le r<R\). Continuity of \(f\) on \([-r,r]\)
+ensures integrability. Integrating a finite partial sum,
 \[
- \left|\int_0^x(f(t)-S_N(t))\,dt\right|
- \le |x|\sup_{|t|\le r}|f(t)-S_N(t)|,
+ \int_0^x S_N(t)\,dt=\sum_{n=0}^N\frac{a_n}{n+1}x^{n+1}.
 \]
-which tends to zero by the tail bound.
+The error is controlled by the uniform tail bound:
+\[
+ \left|\int_0^x f(t)\,dt-\int_0^x S_N(t)\,dt\right|
+ \le |x|\sup_{|t|\le r}|f(t)-S_N(t)|
+ \le |x|\sum_{n>N}|a_n|r^n\longrightarrow0.
+\]
+Taking \(N\to\infty\) gives the result.
 \end{proof}
+For a series centred at \(a\), translate the integration interval
+to obtain powers \((x-a)^{n+1}\) and lower limit \(a\).
 
-\begin{lemma}
-The formally differentiated series
-$\sum_{n\ge1}na_n z^{n-1}$ and
-$\sum_{n\ge2}n(n-1)a_n z^{n-2}$ have the same radius as
-$\sum_{n\ge0}a_n z^n$.
+\subsubsection{Termwise differentiation}
+
+The candidate derivative is obtained by formally differentiating
+each term, as for a polynomial. We must establish that the
+resulting series converges, and that it is the actual derivative.
+
+\begin{lemma}[Radius after differentiation]
+If \(\sum_{n\ge0}a_n z^n\) has radius \(R\), then
+\[
+ \sum_{n\ge1}na_nz^{n-1},\qquad
+ \sum_{n\ge2}n(n-1)a_nz^{n-2}
+\]
+have the same radius \(R\).
 \end{lemma}
 \begin{proof}
-For $0<|z|<r<R$, the numbers $|a_n|r^n$ have a common bound $K$.
-Thus the magnitudes of the differentiated terms are bounded by
-$K n |z|^{-1}(|z|/r)^n$ and
-$K n(n-1)|z|^{-2}(|z|/r)^n$, respectively; both majorants
-converge by the ratio test. The point $z=0$ causes no difficulty.
-Conversely, if either differentiated series converged at some
-$|z|>R$, its terms would tend to zero. Multiplying by $z/n$,
-or $z^2/[n(n-1)]$, would imply that $|a_n z^n|$ is bounded.
-Geometric comparison at any $R<s<|z|$ would make the original
-series converge at $s$, a contradiction.
+(i) Let \(0<|z|<r<R\). Since \(a_nr^n\to0\), there is
+\(K\) with \(|a_n|r^n\le K\) for all \(n\). Thus
+\[
+\begin{aligned}
+ |na_nz^{n-1}|&\le \frac{K}{|z|}\,n\left(\frac{|z|}{r}\right)^n,\\
+ |n(n-1)a_nz^{n-2}|&\le \frac{K}{|z|^2}\,n(n-1)
+                                      \left(\frac{|z|}{r}\right)^n.
+\end{aligned}
+\]
+Writing \(q=|z|/r<1\), the first majorant is a constant times
+\(nq^n\), whose successive-term ratio is \((n+1)q/n\to q<1\).
+The second is a constant times \(n(n-1)q^n\) and the ratio
+again tends to \(q\). Both series therefore converge absolutely.
+At \(z=0\) only the constant terms of the differentiated
+series survive.
+
+(ii) If the first differentiated series converged at \(z\)
+with \(|z|>R\), then \(na_nz^{n-1}\to0\). Consequently
+\[
+ |a_nz^n|=\frac{|z|}{n}|na_nz^{n-1}|
+\]
+would be bounded, so by geometric comparison the original
+series would converge at any real \(r\) with \(R<r<|z|\),
+a contradiction. For the second differentiated series use
+the same argument with \(|z|^2/[n(n-1)]\) in place of \(|z|/n\).
 \end{proof}
+These arguments include \(R=0\) and \(R=\infty\), with the
+appropriate interior or exterior implication vacuous.
 
 \begin{lemma}[Binomial remainder]
-For $n\ge2$ and $z,h\in\mathbb C$,
+For \(n\ge2\) and \(z,h\in\mathbb C\),
 \[
  |(z+h)^n-z^n-nhz^{n-1}|
-    \le n(n-1)(|z|+|h|)^{n-2}|h|^2.
+ \le n(n-1)(|z|+|h|)^{n-2}|h|^2.
 \]
 \end{lemma}
 \begin{proof}
-The binomial expansion starts at $h^2$ after subtracting the
-constant and linear terms. For $2\le j\le n$,
+For \(2\le j\le n\),
 \[
  \binom nj=\frac{n(n-1)}{j(j-1)}\binom{n-2}{j-2}
-          \le n(n-1)\binom{n-2}{j-2}.
+       \le n(n-1)\binom{n-2}{j-2}.
 \]
-Take absolute values, factor out $|h|^2$, and apply the binomial
-theorem to the remaining sum.
+By the binomial theorem the constant and linear terms cancel:
+\[
+ (z+h)^n-z^n-nhz^{n-1}
+ =\sum_{j=2}^n\binom nj z^{n-j}h^j.
+\]
+Thus, taking moduli and writing \(k=j-2\),
+\[
+\begin{aligned}
+ |(z+h)^n-z^n-nhz^{n-1}|
+ &\le n(n-1)|h|^2\sum_{j=2}^n
+          \binom{n-2}{j-2}|z|^{n-j}|h|^{j-2}\\
+ &=n(n-1)|h|^2\sum_{k=0}^{n-2}
+          \binom{n-2}{k}|z|^{n-2-k}|h|^k\\
+ &=n(n-1)|h|^2(|z|+|h|)^{n-2}.
+\end{aligned}
+\]
 \end{proof}
 
 \begin{thm}[Termwise differentiation]
-If $f(z)=\sum_{n\ge0}a_n z^n$ has radius $R$, then for $|z|<R$,
+Let \(f(z)=\sum_{n\ge0}a_nz^n\) have radius \(R>0\).
+Then \(f\) is differentiable for \(|z|<R\), with
 \[
-              f'(z)=\sum_{n\ge1}na_n z^{n-1}.
+ \boxed{f'(z)=\sum_{n=1}^{\infty}na_nz^{n-1}.}
 \]
 \end{thm}
 \begin{proof}
-This proof is non-examinable in the source. Let $g(z)$ be the
-series on the right, which converges by the radius lemma. Fix
-$|z|<R$ and choose $r>0$ with $|z|+r<R$. For $0<|h|<r$ all
-series in the difference quotient converge absolutely, and the
-binomial remainder gives
+This proof is non-examinable in the source.
+By the radius lemma the proposed derivative
 \[
- \left|\frac{f(z+h)-f(z)}h-g(z)\right|
-   \le |h|\sum_{n\ge2}n(n-1)|a_n|(|z|+r)^{n-2}.
+ g(z)=\sum_{n\ge1}na_nz^{n-1}
 \]
-The sum is finite by the radius lemma for the second differentiated
-series and independent of $h$. Thus the difference tends to zero.
+is defined throughout \(|z|<R\).
+Fix \(z\) there and choose \(r>0\) with \(|z|+r<R\).
+
+For \(0<|h|<r\), the series at \(z+h\), \(z\), and the series
+defining \(g(z)\) all converge absolutely. Form the error in
+the difference quotient:
+\[
+\begin{aligned}
+ I(h)&=\frac{f(z+h)-f(z)-hg(z)}h\\
+ &=\frac1h\sum_{n=2}^\infty a_n
+        \bigl((z+h)^n-z^n-nhz^{n-1}\bigr).
+\end{aligned}
+\]
+The terms for \(n=0,1\) vanish. By the binomial remainder lemma,
+\[
+\begin{aligned}
+ |I(h)|
+ &\le\frac1{|h|}\sum_{n=2}^\infty |a_n|
+         |(z+h)^n-z^n-nhz^{n-1}|\\
+ &\le |h|\sum_{n=2}^\infty n(n-1)|a_n|(|z|+|h|)^{n-2}\\
+ &\le |h|\underbrace{\sum_{n=2}^\infty n(n-1)
+             |a_n|(|z|+r)^{n-2}}_{K<\infty}.
+\end{aligned}
+\]
+The constant \(K\) is finite by the radius lemma for the
+second differentiated series (since \(|z|+r<R\)).
+Crucially, \(K\) does not depend on \(h\).
+Thus \(|I(h)|\le K|h|\to0\), i.e.
+\[
+ \lim_{h\to0}\frac{f(z+h)-f(z)}h=g(z).
+\]
 \end{proof}
 
-\paragraph{Real-axis proof (supplementary).}
-The derivative series $g$ is continuous on each smaller interval
-by the radius lemma and tail bound. Termwise integration gives
+\begin{cor}
+A power series may be differentiated repeatedly inside its
+circle of convergence. In particular,
 \[
- \int_0^x g(t)\,dt=\int_0^x\sum_{n\ge1}na_nt^{n-1}\,dt
-   =\sum_{n\ge1}a_nx^n=f(x)-a_0,
+ f^{(k)}(z)=\sum_{n=k}^\infty
+ \frac{n!}{(n-k)!}a_nz^{n-k},\qquad f^{(k)}(0)=k!a_k.
 \]
-so $f'=g$ by the fundamental theorem of calculus
-(Section~\ref{ana:ia-ftc}).
+Hence the coefficients of a power series representing \(f\)
+near \(0\) are necessarily its Taylor coefficients.
+\end{cor}
+\begin{proof}
+The differentiated series has the same radius, so induction
+gives the formula. Evaluating at \(z=0\) leaves only the term \(n=k\).
+\end{proof}
 
 \begin{eg}[The boundary is not covered]
-The series $\sum_{n\ge1}x^n/n^2$ converges absolutely on
-$[-1,1]$, but its differentiated series
-$\sum_{n\ge1}x^{n-1}/n$ diverges at $x=1$. Both series
-have the same radius $1$. Inside the interval the integral is
-$\sum_{n\ge1}x^{n+1}/[(n+1)n^2]$.
+The series \(f(x)=\sum_{n\ge1}x^n/n^2\) converges absolutely
+on \([-1,1]\). Inside that interval its derivative is
+\[
+ f'(x)=\sum_{n\ge1}\frac{x^{n-1}}n \qquad (|x|<1).
+\]
+The differentiated series diverges at \(x=1\), although the
+original series converges there. Equality of radii does not
+imply equal boundary behavior.
 \end{eg}
-% \source{Zhang, pp.~67--70, for the tail/continuity and
-% integration results, real-axis FTC proof and boundary example.}
+
+\paragraph{Alternative real-axis proof.}
+For real coefficients, the derivative series \(g(x)\) is continuous
+inside the radius. The termwise integration result gives
+\[
+ \int_0^xg(t)\,dt
+ =\sum_{n\ge1}na_n\frac{x^n}{n}=f(x)-a_0.
+\]
+By the fundamental theorem of calculus
+(Section~\ref{ana:ia-ftc}), \(f'(x)=g(x)\). The direct proof above
+additionally establishes complex differentiability.
+% The uniform-tail and FTC arguments are supplementary (original provenance:
+% Zhang, pp.~67--70).
 
 \subsection{Exponential, logarithm and real powers}\label{ana:ia-exponential}
 
-Define $\exp z=\sum_{n\ge0}z^n/n!$. Its radius is infinite, so
-termwise differentiation gives $(\exp z)'=\exp z$, with $\exp0=1$.
-Termwise integration, for real $x$, correspondingly gives
-$\int_0^x\exp t\,dt=\exp x-1$. The analytic definition also
-agrees with the usual real exponential: if $E$ denotes the
-usual real function with $E'=E$ and $E(0)=1$, Taylor's theorem
-gives a remainder $E(\xi)x^N/N!$ after degree $N-1$, with
-$\xi$ between $0$ and $x$. For fixed $x$, $E$ is bounded on
-that segment and the factorial forces the remainder to zero.
+\subsubsection{The exponential}
+
+\begin{defi}
+The exponential function on \(\mathbb C\) is defined by
+\[
+ \boxed{\exp z=\sum_{n=0}^{\infty}\frac{z^n}{n!}.}
+\]
+\end{defi}
+As the radius is infinite, termwise differentiation gives
+\[
+ (\exp z)'=\sum_{n=1}^\infty\frac{nz^{n-1}}{n!}
+          =\sum_{m=0}^\infty\frac{z^m}{m!}=\exp z,
+ \qquad \exp0=1.
+\]
 
 \begin{lemma}
-If $F:\mathbb C\to\mathbb C$ is differentiable with $F'\equiv0$,
-then $F$ is constant.
+If \(F:\mathbb C\to\mathbb C\) is differentiable everywhere
+and \(F'\equiv0\), then \(F\) is constant.
 \end{lemma}
 \begin{proof}
-For fixed $z$, the function $g(t)=F(tz)$ on $[0,1]$ satisfies
-$g'(t)=F'(tz)z=0$. The real and imaginary parts have zero
-derivative and are constant by the mean value theorem. Hence
-$F(z)=F(0)$.
+Fix \(z\in\mathbb C\). The function \(g(t)=F(tz)\), \(0\le t\le1\),
+has by the chain rule \(g'(t)=zF'(tz)=0\).
+Write \(g(t)=u(t)+iv(t)\) for real-valued \(u,v\). Then
+\[
+ 0=g'(t)=u'(t)+iv'(t)
+ \quad\Longrightarrow\quad u'(t)=v'(t)=0.
+\]
+The real mean value theorem makes \(u,v\) constant. Hence
+\(F(z)=g(1)=g(0)=F(0)\). Since \(z\) is arbitrary, \(F\) is constant.
 \end{proof}
 
-For $a,b\in\mathbb C$, the derivative of
-$F(z)=\exp(a+b-z)\exp z$ is zero by the product and chain rules.
-At $z=b$ and $z=0$ its values therefore give
+\begin{prop}[Exponential addition law]
+For every \(a,b\in\mathbb C\),
 \[
-                  \exp(a+b)=\exp a\,\exp b.
+ \boxed{\exp(a+b)=\exp a\,\exp b.}
 \]
-For real $x\ge0$ the defining series is positive, and
-$\exp(-x)\exp x=1$ shows positivity for negative $x$ as well.
-Since its derivative is positive, $\exp$ is strictly increasing
-on $\mathbb R$. For $x>0$, $\exp x>1+x$, so $\exp x\to\infty$
-as $x\to\infty$; by the reciprocal identity $\exp x\to0$ as
-$x\to-\infty$. The intermediate value theorem now gives a
-bijection $\exp:\mathbb R\to(0,\infty)$, and the addition law
-makes it an isomorphism from addition to multiplication.
+\end{prop}
+\begin{proof}
+Consider \(F(z)=\exp(a+b-z)\exp z\).
+The product and chain rules give
+\[
+ F'(z)=-\exp(a+b-z)\exp z+\exp(a+b-z)\exp z=0.
+\]
+By the lemma, \(F\) is constant. Comparing its values at \(z=0\)
+and \(z=b\),
+\[
+ F(0)=\exp(a+b)\exp0=\exp(a+b),\qquad
+ F(b)=\exp a\,\exp b.
+\]
+\end{proof}
 
-Define $\log:(0,\infty)\to\mathbb R$ as its inverse. The inverse
-differentiation rule and the addition law give
+In particular,
 \[
-  (\log x)'=\frac{1}{\exp(\log x)}=\frac1x,\qquad
-  \log(xy)=\log x+\log y\quad(x,y>0).
+ \exp z\,\exp(-z)=\exp0=1.
 \]
-It is strictly increasing and smooth on $(0,\infty)$, with
-$\log x\to-\infty$ as $x\to0^+$ and $\log x\to\infty$ as
-$x\to\infty$, by the corresponding limits for its inverse.
-Since $\log 1=0$, the fundamental theorem also gives
-$\log x=\int_1^x dt/t$. Thus for real $|u|<1$, integrating
-the geometric series on the segment from $0$ to $u$ yields
-\[
- \log(1+u)=\int_0^u\frac{dt}{1+t}
-          =\sum_{n\ge1}\frac{(-1)^{n-1}u^n}{n}.
-\]
-The endpoint $u=1$ is not covered by the termwise-integration
-theorem as stated. The alternating harmonic series does sum
-to $\log 2$.
+Thus the complex exponential never vanishes, and
+\(\exp(-z)=1/\exp z\).
 
-For real $\alpha$ and $x>0$, define $r_\alpha(x)=\exp(\alpha\log x)$.
-Using the two function laws and $\log\exp=\mathrm{id}$ gives
+\begin{thm}[Real exponential]
+The restriction \(\exp:\mathbb R\to\mathbb R\) has the following
+properties.
+\begin{enumerate}
+ \item It is differentiable and \((\exp x)'=\exp x\).
+ \item \(\exp(x+y)=\exp x\,\exp y\).
+ \item \(\exp x>0\) for all \(x\in\mathbb R\).
+ \item It is strictly increasing.
+ \item \(\exp x\to\infty\) as \(x\to\infty\), and
+       \(\exp x\to0\) as \(x\to-\infty\).
+ \item It is a bijection from \(\mathbb R\) onto \((0,\infty)\).
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(i), (ii) follow from the preceding results. For (iii), the
+defining series has nonnegative terms for \(x\ge0\) and begins
+with \(1\), so \(\exp x>0\). If \(x<0\), then
+\(\exp x=1/\exp(-x)>0\).
+
+(iv) Since \((\exp x)'=\exp x>0\), the mean value theorem
+gives strict increase.
+
+(v) For \(x>0\),
 \[
- \begin{gathered}
- r_\alpha(xy)=r_\alpha(x)r_\alpha(y),\qquad
- r_{\alpha+\beta}(x)=r_\alpha(x)r_\beta(x),\\
- r_\alpha(r_\beta(x))=r_{\alpha\beta}(x),\qquad
- r_1(x)=x,\qquad r_0(x)=1 .
- \end{gathered}
+ \exp x=1+x+\frac{x^2}{2!}+\cdots>1+x\to\infty.
 \]
-In particular repeated multiplication gives $r_n(x)=x^n$ for
-positive integers $n$; the reciprocal law gives negative integer
-powers. For $q\ge1$, $(r_{1/q}(x))^q=x$ and $r_{1/q}(x)>0$,
-so this is the positive $q$th root. Applying $r_p$ shows
-agreement with rational powers. Hence we write $r_\alpha(x)=x^\alpha$.
-For $e=\exp1=\sum_{n\ge0}1/n!$ we have $\log e=1$, so
-$e^x=\exp x$. The chain rule gives
+The reciprocal identity then gives \(\exp(-x)\to0\).
+
+(vi) Strict increase gives injectivity. For any \(y>0\),
+the limits in (v) give real \(a<b\) with
+\(\exp a<y<\exp b\). By the intermediate value theorem there
+exists \(x\in(a,b)\) with \(\exp x=y\).
+\end{proof}
+
+Equivalently, the exponential is a group isomorphism
+\((\mathbb R,+)\to((0,\infty),\times)\).
+
+\subsubsection{The logarithm}
+
+\begin{defi}
+The logarithm \(\log:(0,\infty)\to\mathbb R\) is the inverse
+of the real exponential. In particular,
 \[
-       (x^\alpha)'=\alpha x^{\alpha-1},
-       \qquad (a^x)'=a^x\log a\quad(a>0).
+ \log(\exp x)=x,\qquad \exp(\log y)=y\quad(y>0),
+ \qquad \log1=0.
 \]
+\end{defi}
+
+\begin{prop}[Properties of the logarithm]
+The logarithm is strictly increasing and differentiable, and
+for positive \(x,y\),
+\[
+ \boxed{(\log x)'=\frac1x,\qquad \log(xy)=\log x+\log y.}
+\]
+\end{prop}
+\begin{proof}
+Strict increase follows from that of the exponential. The
+inverse rule gives
+\[
+ (\log x)'=\frac1{\exp'(\log x)}
+          =\frac1{\exp(\log x)}=\frac1x.
+\]
+For the product law,
+\[
+ \exp(\log x+\log y)=\exp(\log x)\exp(\log y)=xy.
+\]
+Applying \(\log\) to both sides gives the result.
+\end{proof}
+
+The exponential limits imply
+\(\log x\to-\infty\) as \(x\to0^+\), and
+\(\log x\to\infty\) as \(x\to\infty\).
+
+\begin{eg}[Logarithmic series]
+By the fundamental theorem of calculus,
+\[
+ \log x=\int_1^x\frac{dt}{t},\qquad x>0.
+\]
+Integrating the geometric series \(1/(1+t)=\sum_{n\ge0}(-t)^n\)
+term by term, for real \(|u|<1\) we obtain
+\[
+ \boxed{\log(1+u)=\sum_{n=1}^{\infty}
+                  \frac{(-1)^{n-1}u^n}{n}.}
+\]
+The endpoint \(u=1\) is not covered by the integration theorem.
+To establish its value, use the finite geometric identity:
+\[
+ \frac1{1+t}=\sum_{n=0}^{N-1}(-t)^n+\frac{(-t)^N}{1+t}.
+\]
+Integrating over \([0,1]\), the remainder has magnitude
+at most \(\int_0^1t^N\,dt=1/(N+1)\to0\). Hence
+\(\sum_{n\ge1}(-1)^{n-1}/n=\log2\).
+\end{eg}
+
+\subsubsection{Real powers}
+
+\begin{defi}
+For \(x>0\) and \(\alpha\in\mathbb R\), define
+\[
+ r_\alpha(x)=\exp(\alpha\log x).
+\]
+\end{defi}
+
+\begin{prop}[Laws of powers]
+For \(x,y>0\) and \(\alpha,\beta\in\mathbb R\),
+\begin{enumerate}
+ \item \(r_\alpha(xy)=r_\alpha(x)r_\alpha(y)\);
+ \item \(r_{\alpha+\beta}(x)=r_\alpha(x)r_\beta(x)\);
+ \item \(r_\alpha(r_\beta(x))=r_{\alpha\beta}(x)\);
+ \item \(r_1(x)=x\) and \(r_0(x)=1\).
+\end{enumerate}
+\end{prop}
+\begin{proof}
+By the inverse identities and addition laws,
+\[
+\begin{aligned}
+ r_\alpha(xy)&=\exp(\alpha(\log x+\log y))
+                =r_\alpha(x)r_\alpha(y),\\
+ r_{\alpha+\beta}(x)&=\exp(\alpha\log x+\beta\log x)
+                =r_\alpha(x)r_\beta(x),\\
+ r_\alpha(r_\beta(x))
+       &=\exp\bigl(\alpha\log(\exp(\beta\log x))\bigr)
+         =r_{\alpha\beta}(x).
+\end{aligned}
+\]
+Finally \(r_1(x)=\exp(\log x)=x\) and \(r_0(x)=\exp0=1\).
+\end{proof}
+
+These definitions extend the usual rational powers.
+For positive integer \(n\), repeated use of (ii) gives
+\[
+ r_n(x)=r_1(x)^n=x^n,\qquad
+ r_{-n}(x)r_n(x)=r_0(x)=1.
+\]
+For positive integer \(q\), (iii) gives
+\[
+ \bigl(r_{1/q}(x)\bigr)^q=r_1(x)=x.
+\]
+Since \(r_{1/q}(x)>0\), it is precisely the positive \(q\)th root.
+For \(p\in\mathbb Z\),
+\(r_{p/q}(x)=r_p(r_{1/q}(x))=(x^{1/q})^p\).
+Thus we write \(x^\alpha=r_\alpha(x)\) for every real \(\alpha\).
+
+In particular define \(e=\exp1=\sum_{n=0}^\infty1/n!\).
+Since \(\log e=1\), the new notation satisfies
+\(e^x=\exp(x\log e)=\exp x\) for real \(x\).
+For complex \(z\), \(e^z\) denotes the function \(\exp z\).
+
+\begin{prop}[Derivatives of real powers]
+For \(\alpha\in\mathbb R\), \(x>0\), and \(a>0\),
+\[
+ \boxed{\frac{d}{dx}x^\alpha=\alpha x^{\alpha-1},
+        \qquad \frac{d}{dx}a^x=a^x\log a.}
+\]
+\end{prop}
+\begin{proof}
+Apply the chain rule:
+\[
+\begin{aligned}
+ \frac{d}{dx}x^\alpha
+ &=\frac{d}{dx}\exp(\alpha\log x)
+ =\exp(\alpha\log x)\frac\alpha x=\alpha x^{\alpha-1},\\
+ \frac{d}{dx}a^x
+ &=\frac{d}{dx}\exp(x\log a)=a^x\log a.
+\end{aligned}
+\]
+\end{proof}
+
 \paragraph{Growth comparisons.}
 For $k>0$ and an integer $n>k$, the exponential series gives
 \[
@@ -320,115 +637,284 @@ Similarly, writing $x=e^{-t}$ gives
 
 \subsection{Trigonometric and hyperbolic functions}
 
+\subsubsection{Trigonometric functions}
+
+\begin{defi}
+Define sine and cosine on \(\mathbb C\) by the power series
+\[
+ \boxed{\begin{aligned}
+ \cos z&=\sum_{k=0}^\infty\frac{(-1)^kz^{2k}}{(2k)!},\\
+ \sin z&=\sum_{k=0}^\infty\frac{(-1)^kz^{2k+1}}{(2k+1)!}.
+ \end{aligned}}
+\]
+\end{defi}
+
+Both series converge absolutely everywhere by comparison with
+\(\sum|z|^n/n!\). Termwise differentiation gives
+\[
+\begin{aligned}
+ (\sin z)'&=\sum_{k=0}^\infty\frac{(-1)^kz^{2k}}{(2k)!}
+            =\cos z,\\
+ (\cos z)'&=\sum_{k=1}^\infty\frac{(-1)^kz^{2k-1}}{(2k-1)!}
+            =-\sin z.
+\end{aligned}
+\]
+Also \(\cos0=1\), \(\sin0=0\); cosine is even and sine is odd
+by the powers appearing in their series.
+
+\begin{prop}[Euler's formula]
+For \(z\in\mathbb C\),
+\[
+ \boxed{e^{iz}=\cos z+i\sin z.}
+\]
+\end{prop}
+\begin{proof}
+The exponential series is absolutely convergent, so we may
+separate its even and odd powers:
+\[
+\begin{aligned}
+ e^{iz}
+ &=\sum_{k=0}^\infty\frac{(iz)^{2k}}{(2k)!}
+   +\sum_{k=0}^\infty\frac{(iz)^{2k+1}}{(2k+1)!}\\
+ &=\sum_{k=0}^\infty\frac{(-1)^kz^{2k}}{(2k)!}
+   +i\sum_{k=0}^\infty\frac{(-1)^kz^{2k+1}}{(2k+1)!}\\
+ &=\cos z+i\sin z.
+\end{aligned}
+\]
+\end{proof}
+Replacing \(z\) by \(-z\) gives \(e^{-iz}=\cos z-i\sin z\).
+Adding and subtracting these identities,
+\[
+ \boxed{\cos z=\frac{e^{iz}+e^{-iz}}2,\qquad
+        \sin z=\frac{e^{iz}-e^{-iz}}{2i}.}
+\]
+
+\begin{prop}[Trigonometric identities]
+For all \(z,w\in\mathbb C\),
+\[
+\begin{aligned}
+ \sin(z+w)&=\sin z\cos w+\cos z\sin w,\\
+ \cos(z+w)&=\cos z\cos w-\sin z\sin w,\\
+ \cos^2z+\sin^2z&=1.
+\end{aligned}
+\]
+\end{prop}
+\begin{proof}
+Using the exponential addition law,
+\[
+\begin{aligned}
+ \cos z\cos w-\sin z\sin w
+ &=\tfrac14(e^{iz}+e^{-iz})(e^{iw}+e^{-iw})
+   +\tfrac14(e^{iz}-e^{-iz})(e^{iw}-e^{-iw})\\
+ &=\tfrac12(e^{i(z+w)}+e^{-i(z+w)})\\
+ &=\cos(z+w).
+\end{aligned}
+\]
+Similarly, adding the two products for the sine formula leaves
+\((e^{i(z+w)}-e^{-i(z+w)})/(2i)=\sin(z+w)\).
+Finally,
+\[
+ 1=e^{iz}e^{-iz}=(\cos z+i\sin z)(\cos z-i\sin z)
+   =\cos^2z+\sin^2z.
+\]
+\end{proof}
+
+For real \(x\), both \(\cos x,\sin x\) are real, so the last
+identity implies \(|\cos x|,|\sin x|\le1\). This does not
+give bounds on the complex plane: for real \(y\),
+\[
+ \cos(iy)=\tfrac12(e^{-y}+e^y)\longrightarrow\infty
+ \qquad(y\to\infty).
+\]
+
+\subsubsection{Periodicity and the definition of \(\pi\)}
+
+\begin{prop}
+Cosine has a least positive zero \(a\), satisfying
+\[
+ \sqrt2<a<\sqrt3,\qquad \sin a=1.
+\]
+\end{prop}
+\begin{proof}
+(i) Show that cosine is strictly decreasing on \((0,2)\).
+For \(0<x<2\), the consecutive magnitudes in the sine series
+have ratio
+\[
+ \frac{x^2}{(2k+2)(2k+3)}<1\qquad(k\ge0).
+\]
+Pair the terms:
+\[
+ \sin x=\underbrace{\left(x-\frac{x^3}{3!}\right)}_{>0}
+       +\underbrace{\left(\frac{x^5}{5!}-\frac{x^7}{7!}\right)}_{>0}
+       +\cdots>0.
+\]
+Therefore \((\cos x)'=-\sin x<0\).
+
+(ii) Find a sign change. For \(x=\sqrt2\), the first two
+cosine terms cancel, and pairing the remaining terms gives
+\[
+ \cos\sqrt2
+ =\underbrace{\left(\frac{(\sqrt2)^4}{4!}
+                   -\frac{(\sqrt2)^6}{6!}\right)}_{>0}
+    +\cdots>0.
+\]
+The paired terms are positive since the ratio of consecutive
+magnitudes at either \(x=\sqrt2\) or \(x=\sqrt3\) is
+\[
+ \frac{x^2}{(2k+1)(2k+2)}<1\qquad(k\ge1).
+\]
+
+At \(x=\sqrt3\), truncate before the next negative term:
+\[
+ \cos\sqrt3
+ =1-\frac32+\frac9{24}
+   -\underbrace{\left(\frac{(\sqrt3)^6}{6!}
+                   -\frac{(\sqrt3)^8}{8!}\right)}_{>0}
+   -\cdots
+ <-\frac18<0.
+\]
+By the intermediate value theorem and strict decrease,
+there is exactly one zero \(a\in(\sqrt2,\sqrt3)\); there
+are no earlier positive zeros since \(\cos0=1\).
+
+(iii) As \(0<a<2\), \(\sin a>0\). Now
+\(\sin^2a=1-\cos^2a=1\), hence \(\sin a=1\).
+\end{proof}
+
+\begin{defi}
+Define \(\pi=2a\), where \(a\) is the least positive zero
+of the analytically defined cosine. Thus
+\[
+ \cos\frac\pi2=0,\qquad\sin\frac\pi2=1.
+\]
+\end{defi}
+
+\begin{thm}[Periodicity]
+For every \(z\in\mathbb C\),
+\[
+\begin{array}{ll}
+ \sin(z+\pi/2)=\cos z, &\cos(z+\pi/2)=-\sin z,\\
+ \sin(z+\pi)=-\sin z, &\cos(z+\pi)=-\cos z,\\
+ \sin(z+2\pi)=\sin z, &\cos(z+2\pi)=\cos z.
+\end{array}
+\]
+\end{thm}
+\begin{proof}
+Substitute \(w=\pi/2\) into the two addition formulas.
+Applying the resulting identities twice gives the shift by
+\(\pi\); twice more gives the shift by \(2\pi\).
+\end{proof}
+Euler's formula then gives
+\[
+ e^{i\pi/2}=i,\qquad e^{i\pi}=-1,\qquad e^{2\pi i}=1,
+ \qquad e^{z+2\pi i}=e^z.
+\]
+Thus the complex exponential has period \(2\pi i\).
+
+\subsubsection{Relation with geometry}
+
+For \(0<t<\pi/2\) we already have \(\sin t>0\).
+For \(\pi/2<t<\pi\), the addition formulas and parity give
+\(\sin t=\sin(\pi-t)>0\). Hence sine is positive on all of
+\((0,\pi)\).
+It follows that cosine is strictly decreasing on \([0,\pi]\)
+with endpoint values \(1,-1\). The intermediate value theorem
+makes it a bijection onto \([-1,1]\).
+
+For nonzero real vectors \(\mathbf x,\mathbf y\in\mathbb R^2\),
+Cauchy--Schwarz gives
+\[
+ -1\le\frac{\mathbf x\cdot\mathbf y}{|\mathbf x||\mathbf y|}\le1.
+\]
+Hence we can define their angle as the unique \(\theta\in[0,\pi]\)
+satisfying
+\[
+ \cos\theta=\frac{\mathbf x\cdot\mathbf y}{|\mathbf x||\mathbf y|}.
+\]
+For a unit vector \((h,v)\) and \(\mathbf y=(1,0)\), this gives
+\(\cos\theta=h\).
+
+\begin{prop}[Parametrisation of the unit circle]
+The map \(t\mapsto e^{it}\) parametrises the unit circle
+bijectively on \([0,2\pi)\), counterclockwise from \(1\)
+and with unit speed. Its least positive period is \(2\pi\)
+and the circle has perimeter \(2\pi\).
+\end{prop}
+\begin{proof}
+First, \(|e^{it}|^2=\cos^2t+\sin^2t=1\) for real \(t\).
+For a point \(h+iv\) on the upper semicircle (\(v\ge0\)),
+there is a unique \(t\in[0,\pi]\) with \(\cos t=h\).
+Since \(\sin t\ge0\),
+\[
+ \sin t=\sqrt{1-h^2}=v.
+\]
+Thus \(e^{it}=h+iv\). For \(v<0\), reflect the corresponding
+upper-semicircle point in the real axis, using \(2\pi-t\)
+in place of \(t\). Strict monotonicity of cosine on \([0,\pi]\)
+gives injectivity on each open semicircle, and the signs of sine
+distinguish the two; the endpoints \(1,-1\) each occur once
+in \([0,2\pi)\). This also excludes a smaller positive period.
+
+The parametrisation has derivative \(ie^{it}\), of modulus \(1\),
+pointing upwards at \(t=0\). It therefore travels counterclockwise,
+and the arc length of one revolution is
+\[
+ \int_0^{2\pi}|ie^{it}|\,dt=\int_0^{2\pi}1\,dt=2\pi.
+\]
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5,>=stealth]
+ \draw[->] (-1.35,0)--(1.45,0) node[right] {$\operatorname{Re}z$};
+ \draw[->] (0,-1.25)--(0,1.45) node[above] {$\operatorname{Im}z$};
+ \draw[thick] (0,0) circle[radius=1];
+ \draw[->,thick] (0,0)--(42:1) node[above right] {$e^{it}$};
+ \draw[densely dashed] (42:1)--({cos(42)},0)
+                       (42:1)--(0,{sin(42)});
+ \draw[->] (.35,0) arc[start angle=0,end angle=42,radius=.35];
+ \node at (20:.48) {$t$};
+ \draw[->,thick] (42:1)--++(132:.46) node[above left] {$ie^{it}$};
+ \node[below] at ({cos(42)},0) {$\cos t$};
+ \node[left] at (0,{sin(42)}) {$\sin t$};
+ \node[below right] at (1,0) {$1$};
+\end{tikzpicture}
+\end{center}
+
+In particular the parameter is arc length measured from \(1\)
+on the unit circle, i.e. the angle in radians. This identifies
+the real restrictions of these analytic functions with the
+usual geometric sine and cosine.
+% Supplementary geometric argument: original provenance Zhang, pp.~76--77.
+
+\subsubsection{Hyperbolic functions}
+
+\begin{defi}
 Define
 \[
- \cos z=\sum_{k\ge0}\frac{(-1)^kz^{2k}}{(2k)!},\qquad
- \sin z=\sum_{k\ge0}\frac{(-1)^kz^{2k+1}}{(2k+1)!}.
+ \boxed{\cosh z=\frac{e^z+e^{-z}}2,\qquad
+        \sinh z=\frac{e^z-e^{-z}}2.}
 \]
-Both have infinite radius by comparison with the exponential series.
-For real $x$, Taylor's theorem identifies these series with the
-usual trigonometric functions: the derivative cycles give the
-coefficients, and the remainder after degree $N-1$ satisfies
-\[
- |R_N(x)|\le\frac{|x|^N}{N!}\longrightarrow0.
-\] Termwise differentiation gives $(\sin z)'=\cos z$ and
-$(\cos z)'=-\sin z$. Separating even and odd terms in $\exp(iz)$
-gives
-\[
- e^{iz}=\cos z+i\sin z,\qquad
- \cos z=\frac{e^{iz}+e^{-iz}}2,\qquad
- \sin z=\frac{e^{iz}-e^{-iz}}{2i}.
-\]
-Thus cosine is even, sine odd, and $\cos0=1$, $\sin0=0$.
-The exponential addition law, applied to the expressions at
-$z+w$ and $-(z+w)$, gives the complex addition formulas
-\[
- \begin{aligned}
- \sin(z+w)&=\sin z\cos w+\cos z\sin w,\\
- \cos(z+w)&=\cos z\cos w-\sin z\sin w .
- \end{aligned}
-\]
-Also $(\cos z+i\sin z)(\cos z-i\sin z)=1$, so
-$\cos^2z+\sin^2z=1$. For real $x$ the series are real, hence
-$|\cos x|,|\sin x|\le1$. This is not a complex bound:
-$\cos(iy)=(e^y+e^{-y})/2\to\infty$ as $y\to\infty$.
+\end{defi}
+From the corresponding trigonometric expressions,
+\(\cosh z=\cos(iz)\) and \(\sinh z=-i\sin(iz)\).
 
-\begin{prop}[Analytic definition of $\pi$]
-There is a smallest positive zero $a$ of cosine, and
-$\sqrt2<a<\sqrt3$. Moreover $\sin a=1$.
+\begin{prop}
+The hyperbolic functions satisfy
+\[
+ \boxed{(\cosh z)'=\sinh z,\quad(\sinh z)'=\cosh z,\quad
+        \cosh^2z-\sinh^2z=1.}
+\]
 \end{prop}
 \begin{proof}
-For $0<x<2$, the absolute terms in the sine series strictly
-decrease: the ratio of successive magnitudes is
-$x^2/[(2k+2)(2k+3)]<1$. Grouping in successive pairs starting
-with $x-x^3/3!$ shows $\sin x>0$. Thus cosine is strictly
-decreasing on $(0,2)$.
-
-At $x=\sqrt2$ the first two cosine terms cancel, and the
-remaining alternating terms start with $x^4/4!$; paired
-successive terms have positive sums. Thus $\cos\sqrt2>0$.
-At $x=\sqrt3$ the sum through $x^4/4!$ is
-$1-\frac32+\frac38=-\frac18$, and the remaining alternating
-tail is negative by the same pairing. Thus $\cos\sqrt3<0$.
-The intermediate value theorem and strict decrease give the
-first positive zero $a$ in $(\sqrt2,\sqrt3)$. Since $\sin a>0$
-and $\cos^2a+\sin^2a=1$, we have $\sin a=1$.
-\end{proof}
-
-Define $\pi=2a$. Substituting $\cos(\pi/2)=0$ and
-$\sin(\pi/2)=1$ in the addition formulas gives
+Differentiate the defining expressions, remembering
+\((e^{-z})'=-e^{-z}\). For the last identity,
 \[
- \begin{array}{ll}
- \sin(z+\pi/2)=\cos z, & \cos(z+\pi/2)=-\sin z,\\
- \sin(z+\pi)=-\sin z,  & \cos(z+\pi)=-\cos z,\\
- \sin(z+2\pi)=\sin z,  & \cos(z+2\pi)=\cos z .
- \end{array}
+ \cosh^2z-\sinh^2z
+ =(\cosh z+\sinh z)(\cosh z-\sinh z)
+ =e^ze^{-z}=1.
 \]
-In particular $e^{i\pi/2}=i$, $e^{i\pi}=-1$, and
-$e^{z+2\pi i}=e^z$ by $e^{2\pi i}=1$.
-
-For nonzero real vectors $\mathbf x,\mathbf y$ in the plane,
-Cauchy--Schwarz places their normalised dot product in $[-1,1]$.
-Cosine is a bijection from $[0,\pi]$ to $[-1,1]$: it decreases
-on $(0,\pi/2)$ as above, and the addition laws give
-$\sin(\pi-t)=\sin t>0$ for $0<t<\pi/2$. Thus the angle is the
-unique $\theta\in[0,\pi]$ with
-$\cos\theta=\mathbf x\cdot\mathbf y/(\|\mathbf x\|\|\mathbf y\|)$,
-where $\mathbf x\cdot\mathbf y=x_1y_1+x_2y_2$.
-For $\mathbf x=(h,v)$ of unit length and $\mathbf y=(1,0)$,
-this cosine is $h$.
-
-\begin{prop}[Relation with the unit circle]
-The map $t\mapsto e^{it}$ parametrises the unit circle bijectively
-on $[0,2\pi)$, counterclockwise from $1$ and with unit speed.
-Consequently $2\pi$ is its perimeter and is the least positive
-period of $t\mapsto e^{it}$.
-\end{prop}
-\begin{proof}
-For a unit point $h+iv$ with $v\ge0$, choose the unique
-$t\in[0,\pi]$ with $\cos t=h$. Sine is positive in $(0,\pi)$
-and zero at its endpoints, so $\sin t=\sqrt{1-h^2}=v$.
-When $v<0$, use the reflected parameter $2\pi-t$ for the
-corresponding point $h-iv$ on the upper semicircle. The strict
-monotonicity of cosine on $[0,\pi]$ and the opposite signs of
-sine on the two open semicircles give injectivity as well
-as surjectivity; the endpoints $1$ and $-1$ occur just once on
-$[0,2\pi)$. This rules out any smaller positive period.
-The derivative is $ie^{it}$ with modulus $1$ and at $t=0$
-points upwards. By the arc-length formula on $[0,2\pi]$ the
-length of one turn is $\int_0^{2\pi}1\,dt=2\pi$.
 \end{proof}
-% \source{Zhang, pp.~76--77, for the circle parametrisation
-% and perimeter.}
+The usual trigonometric quotients and reciprocals are
+\(\tan=\sin/\cos\), \(\cot=\cos/\sin\), \(\sec=1/\cos\),
+and \(\csc=1/\sin\), defined wherever their denominators are nonzero.
 
-Finally define
-\[
-  \cosh z=\frac{e^z+e^{-z}}2=\cos(iz),\qquad
-  \sinh z=\frac{e^z-e^{-z}}2=-i\sin(iz).
-\]
-Differentiating the exponential expressions gives
-$(\cosh z)'=\sinh z$ and $(\sinh z)'=\cosh z$, and subtracting
-their squares gives $\cosh^2z-\sinh^2z=1$. The usual
-trigonometric quotients and reciprocals are
-$\tan=\sin/\cos$, $\cot=\cos/\sin$, $\sec=1/\cos$ and
-$\csc=1/\sin$, defined wherever their denominators are nonzero.
