@@ -4,22 +4,24 @@ This repository documents my long-term independent study of mathematics, with an
 
 The emphasis is on understanding definitions and hypotheses, reconstructing proofs, solving problems independently, and connecting abstract ideas with calculation and visualization. The notes are not official course materials.
 
-> **Work in progress.** Much of this repository is still being developed: some notebooks contain detailed proofs and worked examples, while others are partial drafts or preliminary reference material. Even courses with full first-draft coverage are undergoing active review, revision and independent problem solving.
+> **Work in progress.** I prepare first-draft notes ahead of my actual study — a preliminary or “shadow” pass through the syllabus, often with AI assistance. All eight Part IA notebooks have been prepared this way. A finished draft is a reference for learning, not evidence that I have already studied or completed the course.
 
 ## Cambridge Mathematical Tripos — study tracker
 
-I am working through the Cambridge curriculum independently. **Current focus:** reviewing Part IA and working through problems across its eight courses, while beginning a first reading pass of Part IB.
+I am working through the Cambridge curriculum independently, with an initial reading pass extending into Part IB. My current focus is working through Part IA systematically: reading closely, reconstructing proofs, solving problems independently, and refining the prepared notes as my understanding develops.
 
-- [x] Part IA: initial notes prepared for all eight courses
-- [ ] Part IA: review, independent problem solving and revision — in progress
+The tables distinguish **note preparation** from **actual study progress**. The small, incremental updates made during daily study are recorded in the [commit history](https://github.com/ec1971/math-notes/commits/main/); these, rather than bulk preparatory commits, are a better record of my ongoing learning.
+
+- [x] Part IA: preparatory (shadow-pass) notes drafted for all eight courses
+- [ ] Part IA: active learning, review and independent problem solving — in progress
 - [ ] Part IB: first reading pass and note consolidation — in progress
 - [ ] Part II: future study
 
-### Note coverage at a glance
+### Prepared note coverage (not study completion)
 
 *Last updated: 23 December 2026*
 
-| Part | Term | First-draft note coverage |
+| Part | Term | Prepared note coverage |
 | --- | --- | --- |
 | IA | Michaelmas | `██████████` 100% |
 | IA | Lent | `██████████` 100% |
@@ -29,27 +31,27 @@ I am working through the Cambridge curriculum independently. **Current focus:** 
 | IB | Easter | `░░░░░░░░░░` 0% |
 | **IB overall** | **16 lecture courses** | `█░░░░░░░░░` ~11% |
 
-Coverage measures how much of the course's broad syllabus is represented in the repository's notes, **not** how much I have personally mastered. For IA, 100% means a first-draft chapter set exists across the course; review and exercises are ongoing. IB percentages are rough estimates based on existing notes, including relevant earlier textbook study; term and part totals are simple averages across courses. 0% means no course-specific coverage is tracked yet, not necessarily no prior knowledge. See the [official curriculum and syllabus](https://www.maths.cam.ac.uk/undergrad/files/schedules.pdf) and [lecture lists](https://www.maths.cam.ac.uk/undergrad/lecturelists).
+Coverage measures the breadth of the prepared notes, **not** the proportion of material personally studied or mastered. For IA, 100% means the initial chapter set spans the course; it does not mean the course has been learned or completed. IB percentages are rough estimates based on existing notes, including relevant earlier textbook study; term and part totals are simple averages across courses. 0% means no course-specific coverage is tracked yet, not necessarily no prior knowledge. See the [official curriculum and syllabus](https://www.maths.cam.ac.uk/undergrad/files/schedules.pdf) and [lecture lists](https://www.maths.cam.ac.uk/undergrad/lecturelists).
 
 ### Part IA — foundations
 
-#### Michaelmas (4/4 first drafts)
+#### Michaelmas — active study in progress (4/4 drafts prepared)
 
-| Subject | First-draft notes | Read | Outline |
-| --- | --- | --- | --- |
-| Numbers and Sets | `██████████` 100% | [PDF](published/numbers-and-sets.pdf) · [TeX](numbers-and-sets/main.tex) | [PDF](published/numbers-and-sets-outline.pdf) |
-| Differential Equations | `██████████` 100% | [PDF](published/differential-equations.pdf) · [TeX](differential-equations/main.tex) | [PDF](published/differential-equations-outline.pdf) |
-| Vectors and Matrices | `██████████` 100% | [PDF](published/vectors-and-matrices.pdf) · [TeX](vectors-and-matrices/main.tex) | [PDF](published/vectors-and-matrices-outline.pdf) |
-| Groups | `██████████` 100% | [PDF](published/groups.pdf) · [TeX](groups/main.tex) | [PDF](published/groups-outline.pdf) |
+| Subject | Prepared notes | Actual study (current pass) | Read | Outline |
+| --- | --- | --- | --- | --- |
+| Numbers and Sets | `██████████` 100% | In progress | [PDF](published/numbers-and-sets.pdf) · [TeX](numbers-and-sets/main.tex) | [PDF](published/numbers-and-sets-outline.pdf) |
+| Differential Equations | `██████████` 100% | In progress | [PDF](published/differential-equations.pdf) · [TeX](differential-equations/main.tex) | [PDF](published/differential-equations-outline.pdf) |
+| Vectors and Matrices | `██████████` 100% | In progress | [PDF](published/vectors-and-matrices.pdf) · [TeX](vectors-and-matrices/main.tex) | [PDF](published/vectors-and-matrices-outline.pdf) |
+| Groups | `██████████` 100% | In progress | [PDF](published/groups.pdf) · [TeX](groups/main.tex) | [PDF](published/groups-outline.pdf) |
 
-#### Lent (4/4 first drafts)
+#### Lent — prepared for the next study phase (4/4 drafts prepared)
 
-| Subject | First-draft notes | Read | Outline |
-| --- | --- | --- | --- |
-| Analysis I | `██████████` 100% | [PDF](published/analysis-ia.pdf) · [TeX](analysis-ia/main.tex) | — |
-| Probability | `██████████` 100% | [PDF](published/probability-ia.pdf) · [TeX](probability-ia/main.tex) | — |
-| Vector Calculus | `██████████` 100% | [PDF](published/vector-calculus.pdf) · [TeX](vector-calculus/main.tex) | — |
-| Dynamics and Relativity | `██████████` 100% | [PDF](published/dynamics-and-relativity.pdf) · [TeX](dynamics-and-relativity/main.tex) | — |
+| Subject | Prepared notes | Actual study (current pass) | Read | Outline |
+| --- | --- | --- | --- | --- |
+| Analysis I | `██████████` 100% | Pending | [PDF](published/analysis-ia.pdf) · [TeX](analysis-ia/main.tex) | — |
+| Probability | `██████████` 100% | Pending | [PDF](published/probability-ia.pdf) · [TeX](probability-ia/main.tex) | — |
+| Vector Calculus | `██████████` 100% | Pending | [PDF](published/vector-calculus.pdf) · [TeX](vector-calculus/main.tex) | — |
+| Dynamics and Relativity | `██████████` 100% | Pending | [PDF](published/dynamics-and-relativity.pdf) · [TeX](dynamics-and-relativity/main.tex) | — |
 
 ### Part IB — first pass
 
