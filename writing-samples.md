@@ -1,8 +1,8 @@
-# Model writing sample
+# Approved writing samples
 
-Jingchao Liu selected the [Second-Order Linear Differential Equations chapter](differential-equations/chapters/04-second-order-linear.tex) on 14 December 2026 as the primary model for recording mathematical notes. The approved portion runs from the introduction of linear differential operators through the three cases of complementary functions (distinct real, complex conjugate, and repeated roots). Read the actual chapter before recording substantial new material. This replaces the previous collection of writing samples.
+Jingchao Liu selected the [Second-Order Linear Differential Equations chapter](differential-equations/chapters/04-second-order-linear.tex) on 14 December 2026 as the primary model for recording mathematical notes. The approved portion runs from the introduction of linear differential operators through the three cases of complementary functions (distinct real, complex conjugate, and repeated roots). Read the actual chapter before recording substantial new material. For the complete editorial method and examples across Part IA, use the **[Permanent Notes Editorial Handbook](PERMANENT_NOTES_GUIDE.md)**. This file identifies the precise approved passage and highlights its distinctive qualities.
 
-## What to emulate
+## What to emulate in the approved passage
 
 - **Develop the general theory once.** Introduce notation and the underlying structure before stating computational rules. The chapter derives the characteristic equation from the action of the differential operator on exponentials rather than presenting a formula to memorize.
 - **State results cleanly, then prove them.** Use descriptive proposition titles, explicit hypotheses, a clear general conclusion and a direct proof. Name the mathematical facts that justify decisive steps (linearity, injectivity, dimension, Euler's formula).
@@ -12,7 +12,7 @@ Jingchao Liu selected the [Second-Order Linear Differential Equations chapter](d
 - **Separate motivation from verification when useful.** The repeated-root proposition has a short direct proof, followed by the fuller detuning argument explaining how the second solution arises. Retain the fixed initial conditions, the dependence of coefficients on the detuning parameter, and the justification that the remainder vanishes. The learning notebook should preserve this insight even though the exam solution may be much shorter.
 - **Connect related techniques selectively.** The difference quotient explaining the factor of x and the connection to Example Sheet 2, Q4 are useful reusable insights. Do not record every conversational observation.
 
-The model is not a rigid template: use definitions, lemmas, theorems, propositions, proofs, examples and remarks as the mathematics requires. Keep connected prose economical, use displayed equations for decisive derivations, and box important final formulas selectively. Expand locally when a conceptual or logical transition would otherwise feel abrupt. The aim is a rigorous learning reference, not a transcript and not a minimal exam answer.
+These are specific observations about the approved passage, not a separate editorial rulebook. Apply the handbook's general principles rather than imitating this chapter's length or imposing its structure on every subject.
 
 ## Reconstructed lecture sample: introducing a proof
 

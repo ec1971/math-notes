@@ -4,8 +4,8 @@ This is the default protocol when working through Cambridge example sheets or ot
 
 ## Standing references
 
-- Use **the learner's latest TeX/PDF notes in `math-notes`** as the record of material actually developed and insights to preserve. These notes are deliberately built incrementally, not a wholesale copy of the lecture notes.
-- Consult **[Supplementary Cambridge notes](https://academic.micfong.space/)** as the preferred supplementary reference across subjects, with **[Dexter Chua's pinned notes](https://github.com/ec1971/cam-notes/tree/0c1046b9244d84f65df513b14f22d26c51fd78b5)** as a fallback where Zhang's coverage is unavailable, as needed for definitions, notation, theorem statements, and proof techniques that have not yet been developed in the learner's notes. Check the relevant source section rather than assuming its contents.
+- Use **the learner's latest TeX/PDF notes in `math-notes`** as a mathematical reference and the record of established note content and insights to preserve. Prepared chapters do not prove that the learner has studied the material; check the actual study context.
+- Consult **[Supplementary Cambridge notes](https://academic.micfong.space/)** as the preferred supplementary reference across subjects, with **[Dexter Chua's pinned notes](https://github.com/ec1971/cam-notes/tree/0c1046b9244d84f65df513b14f22d26c51fd78b5)** as a fallback where the supplementary coverage is unavailable, as needed for definitions, notation, theorem statements, and proof techniques that have not yet been developed in the learner's notes. Check the relevant source section rather than assuming its contents.
 - Read the **actual exercise statement** from the supplied example sheet. Preserve its hypotheses, numbering, notation, and intended scope. If a referenced source or specific exercise is unavailable, say so rather than claiming to have checked it.
 - When the references differ, explain the difference and choose an approach consistent with the exercise and the learner's established notes. Do not assume either contains everything needed.
 
@@ -27,9 +27,7 @@ concise exposition, see [REVISION_WORKFLOW.md](REVISION_WORKFLOW.md).
 - Track revisit decisions in the shared Part IA `part-ia-problem-solving/` TeX document at **example-sheet level only**. Use the overall impression of a sheet to decide whether to redo it, redo it only if time permits, or not redo it. Do not mark individual problems or maintain per-question revisit reasons or attempt logs. Reconstruct solutions independently from the original sheet. The current course-wide defaults are to redo all Differential Equations and Numbers and Sets sheets, and redo Vectors and Matrices and Groups sheets only if time permits. Record sheet-specific exceptions only when the learner agrees to change the plan.
 - Keep selected quick-reference formulas and identities in a compact Formula sheet chapter of the same Part IA Problem Solving Notes, rather than a separate document.
 - Collect transferable problem-solving techniques in a single final chapter, *General problem solving techniques*, shared across subjects. Keep subject chapters before this chapter, and identify the source question by subject, sheet and question number when known, without creating an individual revisit entry. Add a brief remark and reference in the theory notes only when it contributes a reusable insight there.
-- Keep the theory notes self-contained; avoid commentary on the source unless specifically requested.
-- Selection remains deliberate: solving a question does not automatically authorize an edit.
-- Once a note change is agreed, follow AGENTS.md repository procedures: inspect the latest files, make the smallest coherent edit, verify/compile when possible, and commit/push the requested change. Explain what was actually updated.
+- Selection remains deliberate: solving a question does not automatically authorize an edit. For agreed permanent-note additions, apply the [Permanent Notes Editorial Handbook](PERMANENT_NOTES_GUIDE.md) and the repository procedures in [AGENTS.md](AGENTS.md).
 
 ## Short operating rule
 

@@ -2,9 +2,9 @@
 
 An editorial handbook for agents maintaining Jingchao Liu's mathematics notebook.
 
-This is the detailed implementation of the note-recording rules in [AGENTS.md](AGENTS.md). It is primarily for converting Daniel Naylor's Cambridge lecture notes into durable, independently readable LaTeX chapters, and for maintaining those chapters as the learner studies. It codifies the practices developed in the eight Part IA subjects. It is not a substitute for reading the lecture or the current repository.
+This is the authoritative editorial handbook for permanent notes, linked from [AGENTS.md](AGENTS.md) and the [README](README.md). It is primarily for converting Daniel Naylor's Cambridge lecture notes into durable, independently readable LaTeX chapters, and for maintaining those chapters as the learner studies. It codifies the practices developed in the eight Part IA subjects. It is not a substitute for reading the lecture or the current repository.
 
-Read [writing-samples.md](writing-samples.md) and the actual [second-order linear ODE chapter](differential-equations/chapters/04-second-order-linear.tex) before writing. They are the primary stylistic calibration. The examples below illustrate how to apply that standard; they are not mandatory templates or replacement course notes.
+Read [writing-samples.md](writing-samples.md) and the actual [second-order linear ODE chapter](differential-equations/chapters/04-second-order-linear.tex) before writing. The approved passage is the primary stylistic calibration; this handbook governs the editorial workflow. The [exercise workflow](EXERCISE_WORKFLOW.md), [revision workflow](REVISION_WORKFLOW.md) and [proof anticipation](PROOF_ANTICIPATION.md) govern the corresponding learning activities, not permanent-note style. The examples below illustrate how to apply that standard; they are not mandatory templates or replacement course notes.
 
 ## Contents
 
@@ -1045,7 +1045,7 @@ Read the primary sample in full before drafting. Then select the most relevant c
 
 | Reference | What to study as a writer |
 | --- | --- |
-| [Writing samples](writing-samples.md) | Primary editorial requirements and the learner-approved model |
+| [Writing samples](writing-samples.md) | Exact scope and distinctive features of the learner-approved model |
 | [DE: second-order linear ODEs](differential-equations/chapters/04-second-order-linear.tex) | General development, characteristic roots, completeness, detuning, compact applications |
 | [DE: nonlinear first order](differential-equations/chapters/03-nonlinear-first-order.tex) | Conditions, exact versus approximate equations and qualitative interpretation |
 | [DE: higher-order and discrete equations](differential-equations/chapters/05-higher-order-discrete.tex) | Recurrence structure, operator calculations and examples |

@@ -29,54 +29,28 @@ with being able to reconstruct it independently.
   avoid duplicating equivalent exercises already completed.
 - Use past papers later for exam-style consolidation.
 
-## 2. Theory review and permanent notes
+## 2. Theory review
 
-Work through the source in small units. Let the learner identify what needs
-explanation, which proofs to reconstruct, and when to move on.
+Work through familiar material in small units, distinguishing genuinely new
+mathematics from applications of established results. Let the learner choose
+what to reconstruct and what to revisit. For applied courses, prioritize
+methods, hypotheses, formulas and computational fluency. Invoke established
+foundation theorems with their relevant hypotheses rather than reproving
+them unnecessarily. Defer fuller treatment to the natural course when it
+is not needed for the present argument.
 
-When reviewing a familiar result, distinguish genuinely new mathematics from
-an application of existing results. For applied courses such as Differential
-Equations, prioritize methods, hypotheses, formulas, and computational
-fluency. Invoke established foundational theorems (e.g. the implicit function
-theorem) with explicit hypotheses rather than reproving them unnecessarily.
-Defer a fuller treatment to its natural course (e.g. line integrals to Vector
-Calculus) when it is not needed for the current argument.
+When a proof is unclear, locate the exact difficulty and recover the decisive
+idea. Define composite functions explicitly when notation obscures dependencies;
+distinguish a function, its input and its derivative. Follow the interactive
+workflow in [AGENTS.md](AGENTS.md) and use
+[selective proof anticipation](PROOF_ANTICIPATION.md) when helpful.
 
-When a proof is unclear:
-
-1. Identify its central mechanism and the exact point of confusion.
-2. Explain one manageable step at a time unless the learner requests a full
-   walkthrough. Define composite functions explicitly when dependencies are
-   obscured by notation; distinguish a function, its inputs, and its derivative.
-3. Expand nontrivial calculations and explain why hypotheses permit a step.
-   Use a concrete example, visual, or optional standalone HTML walkthrough when
-   requested or useful. Do not replace a mathematical proof with a diagram.
-4. If the source is incorrect, inspect the actual passage, distinguish typos
-   from invalid reasoning, and explain corrections in discussion. The lasting
-   notes should contain a coherent correct argument, not commentary about
-   the source unless requested.
-
-Consolidate on request at a natural stopping point. An exploratory exchange
-does not automatically authorize a TeX edit. The existing active py-notebook
-workflow in AGENTS.md remains applicable when explicitly working in that
-mode. Preserve all useful reasoning needed to reconstruct a proof months
-later, but omit conversational repetition and routine exposition. Use the
-compact, essence-first default in AGENTS.md: preserve motivation, context,
-transitions, exact statements and decisive reasoning, while deliberately
-leaving routine calculations and readily reconstructible steps to the learner.
-The permanent notes are a reference for active reconstruction, not a
-step-by-step tutorial; detailed walkthroughs belong in discussion or the
-py notebook unless explicitly selected for preservation.
-
-Use the existing statement environments and shared LaTeX formatting.
-Make notes self-contained: state needed hypotheses and definitions, introduce
-a general result before applying it, and refer to established results by
-name. Prefer complete sentences and concise logical transitions. Annotate
-equations with underbraces when they explain a genuine mechanism (e.g. the
-three contributions to the Leibniz integral rule). Avoid needless headings,
-duplicated proofs, or source-by-source transcripts. In Differential
-Equations Chapter 1, use explicit partial-derivative notation rather than
-subscript shorthand; retain ordinary single-variable prime notation.
+For any lasting TeX/PDF edit, follow the
+**[Permanent Notes Editorial Handbook](PERMANENT_NOTES_GUIDE.md)** and
+read the [approved sample](writing-samples.md). Consolidate at a natural
+stopping point or on request; do not treat every exploratory exchange as
+authorization to edit. The handbook governs decisions about proof detail,
+exposition, source corrections, LaTeX structure and preservation of insights.
 
 Maintain a compact formula sheet where one exists. Add requested reusable
 formulas with their domain or convergence conditions; omit proofs and examples
@@ -84,45 +58,20 @@ unless asked. Do not confuse a formula reference with the theory notes.
 
 ## 3. Independent example-sheet practice
 
-The learner may use chat as a scratchpad and submit handwritten work in
-informal language. A problem number, partial calculation, or uploaded
-question is not permission to give hints or a solution. Follow the
-attempt-first rules in EXERCISE_WORKFLOW.md.
+Follow the [exercise workflow](EXERCISE_WORKFLOW.md) for attempt-first
+interaction, level of assistance, proof feedback and recording decisions.
+In revision, the learner may use informal scratch work to reconstruct an
+argument; correctness and independence matter more than immediately producing
+a polished exam answer. Do not make the learner rewrite correct work solely
+to improve tone. Exposure to good solutions should develop mathematical
+writing gradually.
 
-Review an attempt in this order:
+## 4. Exercise-writing examples
 
-- **Correctness:** check the actual argument and identify the first error or
-  gap, if any. Confirm valid reasoning without inventing difficulties.
-- **Precision:** identify missing hypotheses, limit justifications, edge cases,
-  or quantifiers. Distinguish a valid intuition from a complete argument.
-- **Exposition:** offer concise improved wording or a polished version of
-  the learner's own argument when useful. Clearly distinguish required
-  mathematical fixes from optional stylistic improvements.
-
-Do not make the learner rewrite correct work just to improve its tone.
-Understanding comes first; exposure to polished solutions should gradually
-prime better mathematical writing. When checking a routine exercise, a
-short confirmation and one targeted correction may be sufficient. If asked
-for a polished solution, provide the complete argument without unnecessary
-annotations or tutorial commentary. Do not proceed to the next question or
-reveal its solution unasked.
-
-If the learner asks what a question means, clarify its instructions without
-solving it. If a hint is requested, give the smallest useful next step and
-return control. Preserve the learner's own successful proof whenever
-possible; present alternative methods when invited or when a comparison
-genuinely clarifies the mathematics.
-
-## 4. Mathematical writing models
-
-Aim for the economy of Rudin and the explicit logical transitions of
-Munkres, with the existing Dexter-style reference notes as a formatting
-and exposition baseline. These are models, not rigid imitation rules.
-Complete sentences should perform a logical function: "Since ...",
-"By the ...", "It follows that ...". Do not turn every algebraic operation
-into a sentence. Formal proof techniques can make a proof shorter, not
-longer. Calibrate detail to the difficulty of the argument and the
-learner's current understanding.
+For permanent-note prose and proof detail, use the handbook. These short
+examples instead illustrate feedback on completed exercise arguments: aim for
+the economy of Rudin and explicit logical transitions of Munkres, without
+omitting nontrivial reasoning.
 
 Example of a concise justification for a finite sum in a difference
 quotient: "Since \(x\) is fixed and every remaining term contains a
@@ -152,23 +101,15 @@ instruction to omit nontrivial reasoning.
 
 ## 5. What to preserve after practice
 
-Do not create a complete solution archive or mandatory exercise log.
-Routine exercises may remain in chat. In the shared Part IA Problem Solving
-Notes (`part-ia-problem-solving/`), record only whole-sheet revisit priorities:
-redo, redo if time permits, or do not redo. Use course-wide defaults where
-appropriate; do not record individual question flags or revisit reasons.
-Use the original sheet for independent reattempts. Preserve selected answers
-separately when requested. Put transferable techniques in the general
-techniques chapter with source question references, and add a theory remark
-only if it contributes something reusable.
-
-Record actual progress, not projected completion. Follow repository
-verification, commit and push procedures in AGENTS.md for requested edits.
+Follow the sheet-level revisit policy and technique/formula recording
+conventions in [EXERCISE_WORKFLOW.md](EXERCISE_WORKFLOW.md). Routine exercises
+may remain in chat; preserve selected answers on request and transferable
+mathematics where it belongs. Record actual progress, not projected completion.
 
 ## Session handoff
 
-A new session should read this guide, AGENTS.md, EXERCISE_WORKFLOW.md,
-and the relevant current subject files. Identify the actual course,
+A revision session should read this guide, AGENTS.md, the exercise workflow
+when working on problems, and the relevant current subject files. Identify the actual course,
 source edition, current section, and exercise number from the conversation
 or supplied materials. If these are unavailable, do not invent them.
 Resume at the learner's stated stopping point. Prioritize independent

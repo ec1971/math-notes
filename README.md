@@ -2,9 +2,19 @@
 
 This repository documents my long-term independent study of mathematics, with an emphasis on proof-based learning and problem solving. I only recently began consolidating my notes in Git; the repository brings together material from earlier study as well as my current work.
 
-The emphasis is on understanding definitions and hypotheses, reconstructing proofs, solving problems independently, and connecting abstract ideas with calculation and visualization. The notes are not official course materials.
+The notes are personal learning materials, not official course materials.
 
 > **Work in progress.** I prepare first-draft notes ahead of my actual study — a preliminary or “shadow” pass through the syllabus, often with AI assistance. All eight Part IA notebooks have been prepared this way. A finished draft is a reference for learning, not evidence that I have already studied or completed the course.
+
+## Note-taking philosophy
+
+**[Permanent Notes Editorial Handbook](PERMANENT_NOTES_GUIDE.md)** — a detailed account of how I approach mathematical note-taking, developed through the preparation and revision of all eight Part IA notebooks.
+
+> **Compress exposition, not mathematical substance.**
+
+I want my notes to preserve the essential mathematics: precise definitions and hypotheses, the decisive ideas in proofs, meaningful intermediate calculations, and examples that illuminate the theory. The aim is a rigorous, economical reference from which I can reconstruct the reasoning independently months later — neither a lecture transcript nor a formula sheet. I expand explanations where understanding depends on them and compress routine material.
+
+The handbook sets out the principles, writing process and quality standards behind these notes, with concrete examples across all eight courses. It also describes how I preserve insights from independent problem solving and revise the notes as my understanding develops. This is the editorial standard I use when collaborating with AI on the notebook.
 
 ## Cambridge Mathematical Tripos — study tracker
 
@@ -139,4 +149,4 @@ make clean                   # remove auxiliary files; preserve PDFs
 
 Compiled subject PDFs live in `<subject>/build/main.pdf`; standalone outlines in `outlines/build/`. The `pdfs/` directory collects links to both. Checked-in reading copies live in `published/` and are linked above. Refresh them with `make publish-pdfs` after editing the notes; build auxiliary files remain untracked. Each subject has a `main.tex` entry point and chapter files; shared formatting lives in [preamble.tex](preamble.tex).
 
-The [study and editing conventions](AGENTS.md) document the workflow, including source checks, proof-based exposition, and distinguishing exploratory work from established results.
+For collaboration and repository procedures, see [AGENTS.md](AGENTS.md). The [Permanent Notes Editorial Handbook](PERMANENT_NOTES_GUIDE.md) governs the mathematical exposition and quality of the permanent notes.

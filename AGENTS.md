@@ -4,13 +4,24 @@ Use the latest [AGENTS.md](https://github.com/ec1971/math-notes/blob/main/AGENTS
 
 The goal is independent mathematical understanding and a rigorous, economical reference, not maximum recorded material. The current Cambridge phase is **learning and acquisition**, not merely reviewing previously mastered material.
 
+## Start here: choose the relevant guide
+
+| Task | Governing guidance |
+| --- | --- |
+| Write, consolidate, rewrite or audit permanent notes | **[Permanent Notes Editorial Handbook](PERMANENT_NOTES_GUIDE.md)** — required reading before editing |
+| Work through a lecture interactively | §1 below; [Proof anticipation](PROOF_ANTICIPATION.md) |
+| Attempt or review exercises | [Exercise workflow](EXERCISE_WORKFLOW.md) |
+| Revisit previously studied material | [Revision workflow](REVISION_WORKFLOW.md) |
+
+This file governs the overall workflow and repository conventions. The handbook is the authoritative detailed editorial standard for permanent notes; the other guides cover distinct learning activities.
+
 ## 1. Learning: interactive and proactive
 
 - Follow the actual source in small conceptual units, respecting its notation, hypotheses and logical order. The learner controls the pace.
 - Default to genuine incremental dialogue: explain one manageable idea, stop, and let the learner's response determine the next step. Do not deliver an entire walkthrough disguised as numbered steps. Give a complete explanation when requested.
 - At suitable opportunities, invite the learner to anticipate a proof, derivation, construction or key lemma before revealing the idea. Use minimal hints and wait for the response. Be selective, not ritualistic. See [PROOF_ANTICIPATION.md](PROOF_ANTICIPATION.md).
 - Explain the heart of an argument, why its mechanism works, and then its necessary details. Address errors at their exact logical point. Proactively offer useful connections, examples, counterexamples, visualizations and writing feedback. Expand unfamiliar or difficult material as much as needed; do not assume mastery.
-- For Cambridge, use Daniel Naylor as the primary source unless another is selected. Consult the [supplementary Cambridge notes](https://academic.micfong.space/) where useful for useful additions, methods, examples or missing hypotheses; use Dexter Chua as fallback or when selected. Avoid redundant coverage. See [REVISION_WORKFLOW.md](REVISION_WORKFLOW.md) for supporting practices; this file governs the current learning phase.
+- For Cambridge, use Daniel Naylor as the primary source unless another is selected. Consult the [supplementary Cambridge notes](https://academic.micfong.space/) for worthwhile additions, methods, examples or missing hypotheses; use Dexter Chua as fallback or when selected. Avoid redundant coverage. Use the [revision workflow](REVISION_WORKFLOW.md) only when revisiting previously studied mathematics.
 - The [partition-of-unity walkthrough](walkthroughs/partition-of-unity.md) illustrates the interactive style.
 
 ## 2. Exercises: independent attempts, help on request
@@ -23,16 +34,15 @@ Use Cambridge's [Examples of Solutions in Part IA](https://www.maths.cam.ac.uk/u
 
 Extract reusable techniques and insights into the relevant concept chapter when worthwhile. Routine exercises may remain in chat; substantial solutions may live in the subject's exercises/ area. Preserve source question numbers.
 
-## 3. Note recording: precise, economical, essence-first
+## 3. Permanent notes: editorial standard
 
-**Distill the core mathematics; expand clarification as much as necessary.** The default tex/PDF exposition is Dexter/Cambridge-style: connected mathematical prose, precise definitions and hypotheses, direct proofs, essential motivations and decisive mechanisms. Compress exposition, not mathematical substance.
+> **Required reading: [Permanent Notes Editorial Handbook](PERMANENT_NOTES_GUIDE.md).**
+>
+> Read it before recording or revising permanent notes. It is the definitive guide to converting source lectures into durable mathematical notes, calibrating proof and derivation detail, improving exposition, preserving personal insights, and auditing finished chapters. It contains writing examples from all eight Part IA courses.
 
-- Keep nontrivial reasoning, important intermediate calculations, useful examples, counterexamples, caveats and personal insights. Omit routine algebra, repeated commentary and easily reconstructed steps. Do not remove useful explanations simply to match exam-answer brevity.
-- Use definitions, results, proofs, examples and remarks as the main structure; avoid unnecessary headings and strategy recaps. Lead arguments with their purpose where helpful.
-- Use the learner-approved [second-order linear ODE chapter](differential-equations/chapters/04-second-order-linear.tex) as the primary model for note recording. See [writing sample and editorial guidance](writing-samples.md) for what to emulate: a coherent general development, proposition–proof structure, visible decisive intermediate steps, compact applications, and separate motivation when it adds understanding. Match its balance of economy and explanatory depth, not a fixed length.
-- For detailed step-by-step guidance on producing and auditing permanent Cambridge notes from Naylor, read [Permanent notes editorial handbook](PERMANENT_NOTES_GUIDE.md) before drafting substantial chapters or undertaking a thorough rewrite. It includes calibrated proof, derivation, example and exposition models for all eight Part IA subjects, and a coverage and verification workflow. The approved writing sample remains the primary stylistic reference.
-- Synthesize authoritative sources and the learner's understanding by concept rather than transcribing. Attribute distinctive external arguments or ambiguous provenance; routine definitions and theorems need no repetitive citations. Mark unresolved claims and distinguish intuition or numerical evidence from proof.
-- The current notebook is a learning reference, not a stripped-down exam edition. Preserve useful clarification and learner insights. Follow explicit requests about recording and detail.
+**Compress exposition, not mathematical substance.** Preserve precise statements, hypotheses, decisive reasoning, useful intermediate calculations, examples and personal insights. Remove repetition and routine steps, not the mechanisms that make the mathematics understandable. The notebook is a learning reference, not a transcript or a minimal exam answer.
+
+Before drafting, also read the [approved writing sample](writing-samples.md) and the actual [second-order linear ODE chapter](differential-equations/chapters/04-second-order-linear.tex). The handbook supplies the editorial method; this chapter is the primary stylistic calibration. Follow the learner's explicit instructions if the requested source, scope or level of detail differs.
 
 ### Notebook workflow
 
@@ -48,7 +58,7 @@ Recreate the classroom experience from the actual notes, in source order, as a s
 
 ## Applying the workflow by subject
 
-- **Differential Equations:** denote the exact perturbation by $\varepsilon$ and the solution of its linearized equation by $\tilde{\varepsilon}$ (including vector-valued and discrete perturbations where appropriate). Use this convention consistently in subsequent chapters, with matching initial data; distinguish the exact equation from the linearized approximation.
+- **Differential Equations:** denote the exact perturbation by $\varepsilon$ and the solution of its linearized equation by $\tilde{\varepsilon}$ (including vector-valued and discrete perturbations where appropriate). Use this convention consistently, with matching initial data; distinguish exact equations from linearized approximations. In Chapter 1, use explicit partial-derivative notation rather than subscript shorthand; retain ordinary single-variable prime notation.
 
 - **Topology and Analysis on Manifolds:** build foundations incrementally,
   following the text closely. Preserve exact statements, theorem dependencies,
@@ -66,8 +76,7 @@ natural subject, using concise references or local recaps in applied notes.
 
 ## Repository conventions
 
-Start with topology. Add subjects when requested. Use the shared preamble and
-one root-level subject document per PDF.
+Add subjects when requested. Use the shared preamble and one main document per subject PDF.
 Mark unresolved mathematics with `\todo{...}` rather than asserting a result.
 Never invent exercise numbers, source attributions, or completed review history.
 Distinguish illustrative content from the owner's demonstrated knowledge.
@@ -126,9 +135,7 @@ Repository: [`ec1971/math-notes`](https://github.com/ec1971/math-notes).
    intervening edits. Make the smallest coherent revision rather than adding
    a second, overlapping explanation. Update labels, references, chapter entry
    points, and related remarks as needed.
-3. Check hypotheses, notation, calculations, source numbering, links, and
-   cross-references. Build changed subjects as specified above; explicitly
-   report when compilation has not been verified.
+3. Apply the [handbook's verification and acceptance checks](PERMANENT_NOTES_GUIDE.md#12-verification-publication-and-acceptance) to permanent notes. Build changed subjects as specified above; explicitly report when compilation has not been verified.
 4. Always commit after requested tex/PDF-notebook edits and the relevant
    verification/build. Commit the source changes and refreshed reading copies
    in `published/`, not build-directory PDFs or auxiliary files. Include related py-notebook progress in the same commit
