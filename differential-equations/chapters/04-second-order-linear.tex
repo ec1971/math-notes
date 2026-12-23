@@ -282,54 +282,27 @@ Substitution into the original equation gives
        +v\underbrace{(y_1''+py_1'+qy_1)}_{=0}.
   \end{aligned}
 \]
-The term involving $v$ vanishes because $y_1$ is a solution.
-Since only $v'$ and $v''$ remain, set $u=v'$ to obtain
+Only $v'$ and $v''$ remain. Set $u=v'$ to obtain
 \[
-  \boxed{u'+\left(2\frac{y_1'}{y_1}+p\right)u=0.}
+ \boxed{u'+\left(2\frac{y_1'}{y_1}+p\right)u=0.}
 \]
-For $u\ne0$, separation of variables gives
+For $u\ne0$, separation gives
 \[
-  \frac{u'}{u}=-2\frac{y_1'}{y_1}-p(x).
+ \ln|u|=-2\ln|y_1|-\int_{x_0}^x p(s)\,ds+K,
 \]
-Integrating,
+hence
 \[
-  \ln|u(x)|=-2\ln|y_1(x)|-\int_{x_0}^x p(s)\,ds+K.
+ u=\frac{A}{y_1(x)^2}\exp\left(-\int_{x_0}^x p(s)\,ds\right).
 \]
-Exponentiating and absorbing the constant and sign,
+This includes $u=0$ by taking $A=0$. Integrating once more,
 \[
-  u(x)=\frac{A}{y_1(x)^2}
-          \exp\left(-\int_{x_0}^x p(s)\,ds\right).
+ v(x)=A\int_{x_0}^x
+ \frac{\exp\left(-\int_{x_0}^t p(s)\,ds\right)}
+ {y_1(t)^2}\,dt+B.
 \]
-The zero solution is included by taking $A=0$.
-Since $v'=u$, a further integration gives
-\[
-  v(x)=A\int_{x_0}^x
-    \frac{\exp\left(-\int_{x_0}^t p(s)\,ds\right)}
-         {y_1(t)^2}\,dt+B.
-\]
-Writing
-\[
-  g(x)=y_1(x)\int_{x_0}^x
-    \frac{\exp\left(-\int_{x_0}^t p(s)\,ds\right)}
-         {y_1(t)^2}\,dt,
-\]
-we have $y_2=Ag+By_1$. For $A\ne0$,
-\[
-  \operatorname{span}\{y_1,Ag+By_1\}
-    =\operatorname{span}\{y_1,g\}.
-\]
-Thus $A$ rescales the new component and $B$ adds a multiple
-of the known solution. Choose $A=1$, $B=0$ to obtain the
-stated second solution; the arbitrary coefficients are restored
-in the general linear combination.
-
-Finally, by the fundamental theorem of calculus,
-\[
-  v'(x)=\frac{\exp\left(-\int_{x_0}^x p(s)\,ds\right)}
-             {y_1(x)^2}>0.
-\]
-Hence $v$ is strictly increasing, so $y_2/y_1=v$ is nonconstant.
-The two solutions are linearly independent and therefore form
+In $vy_1$, $A$ scales the new solution and $B$ adds a multiple
+of $y_1$; choose $A=1$, $B=0$. Then $v'>0$, so $v=y_2/y_1$
+is nonconstant. Hence $y_1,y_2$ are independent and form
 a basis of the two-dimensional solution space.
 \end{proof}
 
@@ -546,22 +519,11 @@ Thus
 \[
   \boxed{W'=-pW.}
 \]
-On an interval where $W\ne0$,
-separation and integration give
-\[
-  \int_{x_0}^x\frac{W'(t)}{W(t)}\,dt
-    =-\int_{x_0}^x p(t)\,dt,
-  \qquad
-  \ln\left|\frac{W(x)}{W(x_0)}\right|
-    =-\int_{x_0}^x p(t)\,dt.
-\]
-Since $W$ is continuous and nonvanishing on the interval,
-it has constant sign. Thus $W(x)/W(x_0)>0$, and
-exponentiating yields the stated formula.
-The formula satisfies the first-order equation and initial condition
-on all of $I$; uniqueness therefore extends it to all of $I$,
-including the case $W(x_0)=0$. Since the exponential is positive,
-$W(x)=0$ if and only if $W(x_0)=0$.
+This is a homogeneous first-order linear equation. Multiplying
+by $\mu(x)=\exp(\int_{x_0}^x p(t)\,dt)$ gives $(\mu W)'=0$.
+Since $\mu(x_0)=1$, we have $\mu(x)W(x)=W(x_0)$, yielding
+the formula. This argument includes the case $W(x_0)=0$
+without dividing by $W$.
 \end{proof}
 
 \begin{remark}
@@ -718,8 +680,8 @@ is positive without the absolute value, giving the stated formula.
 
 The same argument for a first-order system $\mathbf Y'=A\mathbf Y$
 gives $W'=\operatorname{tr}(A)W$ for the determinant of any matrix of
-solution columns. In Naylor's convention $\mathbf Y'+A_{\rm N}\mathbf Y=0$,
-$A_{\rm N}=-A$, so this reads $W'+\operatorname{tr}(A_{\rm N})W=0$.
+solution columns. Equivalently, for $\mathbf Y'+B\mathbf Y=0$,
+we have $B=-A$ and $W'+\operatorname{tr}(B)W=0$.
 
 \subsubsection{Linear equidimensional ODEs}
 
@@ -732,14 +694,18 @@ where $a,b,c$ are constants and $a\ne0$.
 \end{defi}
 
 \paragraph{Solving by eigenfunctions.}
-The homogeneous equation is scale invariant: under $x\mapsto\lambda x$
-with $\lambda>0$, the factors $\lambda$ and $\lambda^2$ from the
-chain rule combine with $x$ and $x^2$ to give $\lambda x$ and
-$(\lambda x)^2$. Powers are natural trials because a dilation only
-multiplies them by a constant: $(\lambda x)^k=\lambda^k x^k$.
+Let $L[y]=ax^2y''+bxy'+cy$. For $z(x)=y(\lambda x)$,
+$\lambda>0$, the chain rule gives
+\[
+ L[z](x)=a(\lambda x)^2y''(\lambda x)
+ +b(\lambda x)y'(\lambda x)+cy(\lambda x)
+ =L[y](\lambda x).
+\]
+Thus the homogeneous equation is scale invariant. Powers
+are natural trials since $(\lambda x)^k=\lambda^kx^k$.
 
-On $x>0$, try $y_c=x^k$ in the homogeneous equation. With
-$L[y]=ax^2y''+bxy'+cy$, substitution gives
+On $x>0$, try $y_c=x^k$ in the homogeneous equation.
+Substitution gives
 \[
   L[x^k]=\bigl[ak(k-1)+bk+c\bigr]x^k,\qquad
   P(k)=ak^2+(b-a)k+c.
@@ -1026,53 +992,27 @@ a particular integral is
 \]
 \end{prop}
 \begin{proof}
-By Abel's theorem and independence, $W(x)\ne0$ throughout $I$.
-Thus the solution vectors
-$\mathbf Y_1=(y_1,y_1')^{\mathsf T}$ and
-$\mathbf Y_2=(y_2,y_2')^{\mathsf T}$ form a basis of $\mathbb R^2$
-at each $x\in I$. Let $\mathbf Y_p=(y_p,y_p')^{\mathsf T}$
-be the state vector of a particular integral.
+\textbf{Represent the state vector.}
+By Abel's theorem, $W(x)\ne0$ throughout $I$. Thus at each
+$x$, the two state vectors $(y_i(x),y_i'(x))^{\mathsf T}$
+form a basis of $\mathbb R^2$. For any particular integral
+$y_p$, write
+\[
+ \begin{pmatrix}y_p\\y_p'\end{pmatrix}
+ =
+ \underbrace{\begin{pmatrix}y_1&y_2\\y_1'&y_2'\end{pmatrix}}_{M(x)}
+ \begin{pmatrix}u(x)\\v(x)\end{pmatrix}.
+\]
+The coordinates $u,v$ are uniquely determined at each $x$
+by $M(x)^{-1}(y_p,y_p')^{\mathsf T}$ and are continuously
+differentiable since $\det M=W\ne0$.
+This is a pointwise basis of $\mathbb R^2$, not a basis of
+arbitrary vector-valued functions over constant scalars.
+The coordinates may vary with $x$; for homogeneous solutions
+they are constant.
 
-At a fixed point $a\in I$, there exist unique numbers $u_a,v_a$
-such that
-\[
-  \mathbf Y_p(a)=u_a\mathbf Y_1(a)+v_a\mathbf Y_2(a).
-\]
-At another point $b\in I$, the same argument gives a unique pair
-$u_b,v_b$, which need not agree with $u_a,v_a$. As each $x\in I$
-determines a unique pair of coefficients, we may define functions
-$u,v:I\to\mathbb R$ by
-\[
-  \begin{pmatrix}u(x)\\v(x)\end{pmatrix}
-  =
-  \begin{pmatrix}
-    y_1(x)&y_2(x)\\
-    y_1'(x)&y_2'(x)
-  \end{pmatrix}^{-1}
-  \begin{pmatrix}y_p(x)\\y_p'(x)\end{pmatrix}.
-\]
-The matrix is invertible throughout $I$ since its determinant
-is $W(x)\ne0$. Moreover, $u,v$ are continuously
-differentiable: the matrix entries and the state vector are
-continuously differentiable, and the inverse matrix entries
-are quotients of continuously differentiable functions with
-nonvanishing denominator.
-
-By construction the identity
-\[
-  \mathbf Y_p(x)=u(x)\mathbf Y_1(x)+v(x)\mathbf Y_2(x)
-  \qquad (x\in I)
-\]
-holds at every point, hence as an equality of functions.
-We are not asserting that $\mathbf Y_1,\mathbf Y_2$ form a
-basis of a space of arbitrary vector-valued functions over
-$\mathbb R$. Rather, they form a basis of $\mathbb R^2$
-at each point, and we allow the coordinates in this basis
-to vary with $x$. Constant coefficients describe homogeneous
-solutions; variable coefficients can represent any continuously
-differentiable state vector. Thus the representation follows
-from the pointwise basis property, rather than being a trial form
-whose generality must be assumed.
+\medskip
+\noindent\textbf{Determine the varying coefficients.}
 In components,
 \[
   y_p=uy_1+vy_2,\qquad y_p'=uy_1'+vy_2'.
@@ -1086,19 +1026,15 @@ Differentiating the second identity gives
 \[
   y_p''=uy_1''+vy_2''+u'y_1'+v'y_2'.
 \]
-Substituting into the inhomogeneous equation and grouping terms,
+Substituting into the inhomogeneous equation,
 \[
-  \begin{aligned}
-  &u\underbrace{(y_1''+py_1'+qy_1)}_{=0}\\
-  &\quad+v\underbrace{(y_2''+py_2'+qy_2)}_{=0}\\
-  &\quad+u'y_1'+v'y_2'=f.
-  \end{aligned}
+ \begin{aligned}
+ &u\underbrace{(y_1''+py_1'+qy_1)}_{=0}
+ +v\underbrace{(y_2''+py_2'+qy_2)}_{=0}\\
+ &\qquad+u'y_1'+v'y_2'=f.
+ \end{aligned}
 \]
-Since $y_1,y_2$ solve the homogeneous equation, the terms
-involving $u,v$ vanish. Hence
-\[
-  \boxed{u'y_1'+v'y_2'=f.}
-\]
+Hence $\boxed{u'y_1'+v'y_2'=f}$.
 Together these equations give
 \[
   \begin{pmatrix}y_1&y_2\\y_1'&y_2'\end{pmatrix}
@@ -1261,7 +1197,7 @@ parameter $\kappa$. Define the critical damping coefficient
 \]
 Then $\kappa=b/b_{\mathrm{crit}}$ is the damping ratio:
 it measures the damping coefficient relative to the critical
-value separating oscillatory and non-oscillatory free responses. Following Naylor, we subsequently write
+value separating oscillatory and non-oscillatory free responses. We subsequently write
 $y(\tau)$ for the rescaled function $Y(\tau)$.
 
 \subsubsection{Free (unforced or natural) response}
@@ -1498,11 +1434,9 @@ the amplitude is
   =\boxed{\frac{F_0/m}
     {\sqrt{(\omega_0^2-\omega^2)^2+(\mu\omega)^2}}.}
 \]
-The period $T$ is determined by $\omega T=2\pi$, since
-the argument of the sine must increase by $2\pi$ over one
-complete oscillation. Hence $T=2\pi/\omega$: the steady state
-oscillates at the driving angular frequency $\omega$, regardless
-of its amplitude and phase. The transient oscillates at
+The steady state oscillates at the driving angular frequency
+$\omega$, with period $T=2\pi/\omega$, regardless of amplitude
+or phase. The underdamped transient oscillates at
 $\omega_{\mathrm{free}}$ and decays.
 \end{eg}
 
@@ -1526,7 +1460,7 @@ $\omega_{\mathrm{free}}$ and decays.
 \subsection{Impulses and point forces}
 
 A strike on an oscillator, or the brief force on a vehicle going
-over a curb (supplementary example), motivates a force concentrated
+over a curb, motivates a force concentrated
 in a short interval $(T-\epsilon,T+\epsilon)$, with impulse
 \[
   I=\int_{T-\epsilon}^{T+\epsilon}F(t)\,dt.
@@ -1549,20 +1483,14 @@ Integrating the equation across the pulse gives
    +b[y]_{T-\epsilon}^{T+\epsilon}
    +k\int_{T-\epsilon}^{T+\epsilon}y(t)\,dt=I.
 \]
-By continuity at $T$, both endpoint displacements tend to $y(T)$,
-so the damping contribution satisfies
+By continuity of the limiting displacement,
+$b[y]_{T-\epsilon}^{T+\epsilon}\to0$. If $|y|\le M$ uniformly
+through the pulse, then
 \[
-  b[y]_{T-\epsilon}^{T+\epsilon}
-  =b\bigl(y(T+\epsilon)-y(T-\epsilon)\bigr)
-  \longrightarrow b\bigl(y(T)-y(T)\bigr)=0.
+ \left|k\int_{T-\epsilon}^{T+\epsilon}y(t)\,dt\right|
+ \le2\epsilon |k|M\longrightarrow0.
 \]
-For the spring contribution, take a bound $|y(t)|\le M$ on
-a fixed neighborhood of $T$. For sufficiently small $\epsilon$,
-\[
-  \left|k\int_{T-\epsilon}^{T+\epsilon}y(t)\,dt\right|
-  \le 2\epsilon |k|M \longrightarrow 0.
-\]
-The remaining term is the change in momentum.
+Only the change in momentum remains.
 \end{proof}
 
 \begin{center}
@@ -1738,7 +1666,7 @@ zero, its action extends to functions continuous at zero by
 cutting them off away from zero.
 
 In particular, taking $g=1$ gives unit mass, and taking $g$
-supported away from zero gives zero. In Naylor's notation,
+supported away from zero gives zero. In the usual symbolic notation,
 \[
   \delta(x)=0\quad(x\ne0),\qquad
   \int_{-\infty}^{\infty}\delta(x)\,dx=1.
@@ -1952,23 +1880,10 @@ Explicitly,
 \]
 \end{defi}
 
-\begin{remark}[Evaluation from the delta integral]
-For $x<0$, the interval $(-\infty,x]$ misses the support of the
-delta, so
-\[
-  H(x)=\int_{-\infty}^{x}\delta(t)\,dt=0.
-\]
-For $x>0$, the interval contains the entire unit impulse, so
-\[
-  H(x)=\int_{-\infty}^{x}\delta(t)\,dt
-      =\int_{-\infty}^{\infty}\delta(t)\,dt=1.
-\]
-At $x=0$, the upper endpoint is exactly at the impulse. If we
-evaluate the integral as a limit of pulse integrals, the result
-depends on how much of the pulse lies to the left of zero.
-The symmetric rectangular pulse gives $1/2$. We leave $H(0)$
-undefined.
-\end{remark}
+For $x<0$ the integration interval misses the impulse, while
+for $x>0$ it contains the entire unit mass. At $x=0$, the
+pulse limit depends on the fraction of area to the left of zero
+($1/2$ for a symmetric pulse); no value is needed here.
 
 \begin{remark}[Derivative]
 In the distributional sense,
@@ -2045,32 +1960,14 @@ Since $y$ remains finite,
   \left|\int_{-\epsilon}^{\epsilon}q(x)y\,dx\right|
   \le 2\epsilon\sup |qy|\to0.
 \]
-For the $p$-term, split $p(x)=p(0)+(p(x)-p(0))$:
+Similarly, $p$ and $y'$ are bounded near zero, so
 \[
-\begin{aligned}
-  \int_{-\epsilon}^{\epsilon}p(x)y'\,dx
-  &=p(0)\int_{-\epsilon}^{\epsilon}y'\,dx
-    +\int_{-\epsilon}^{\epsilon}(p(x)-p(0))y'\,dx\\
-  &=p(0)[y]_{-\epsilon}^{\epsilon}
-    +\int_{-\epsilon}^{\epsilon}(p(x)-p(0))y'\,dx.
-\end{aligned}
+ \left|\int_{-\epsilon}^{\epsilon}p(x)y'\,dx\right|
+ \le2\epsilon\sup |py'|\longrightarrow0.
 \]
-Since $p(x)-p(0)\to0$ and $y'$ is bounded near $0$,
+Hence
 \[
-  \int_{-\epsilon}^{\epsilon}(p(x)-p(0))y'\,dx\to0.
-\]
-Thus
-\[
-  \lim_{\epsilon\to0^+}\int_{-\epsilon}^{\epsilon}p(x)y'\,dx
-  =p(0)\lim_{\epsilon\to0^+}[y]_{-\epsilon}^{\epsilon}.
-\]
-Since $y$ is continuous at $0$,
-\[
-  \lim_{\epsilon\to0^+}[y]_{-\epsilon}^{\epsilon}=0,
-\]
-so the $p$-term also vanishes. Hence
-\[
-  \boxed{\lim_{\epsilon\to0^+}[y']_{-\epsilon}^{\epsilon}=0,}
+ \boxed{\lim_{\epsilon\to0^+}[y']_{-\epsilon}^{\epsilon}=0,}
 \]
 so the one-sided limits of $y'$ agree. Let $L$ be their common
 value. By continuity of $y$ at $0$, the mean value theorem gives

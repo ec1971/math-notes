@@ -77,6 +77,11 @@ at total degree \(r\). Since $\exp(x)\exp(-x)=1$, neither factor can vanish; thu
 $\exp(x)=\exp(x/2)^2>0$. Write $e^x=\exp(x)$, where
 $e=\exp(1)=\lim_{k\to\infty}(1+1/k)^k=2.71828\ldots$.
 
+Since $(e^x)'=e^x>0$, the exponential is strictly increasing.
+For $x\ge0$, its series gives $e^x\ge1+x$; hence $e^x\to\infty$
+as $x\to\infty$ and $e^{-x}=1/e^x\to0$. Continuity gives the
+range $(0,\infty)$.
+
 \begin{defi}[Natural logarithm]
 The exponential is a strictly increasing bijection from $\mathbb R$
 onto $(0,\infty)$. Its inverse is the natural logarithm $\ln$:
@@ -93,41 +98,17 @@ $f'=f$, $f(0)=1$ satisfies
 \]
 \end{prop}
 \begin{proof}
-To eliminate the derivative and obtain an implicit relation
-between $x$ and $f(x)$, first separate variables:
-\[
- \frac{f'(s)}{f(s)}=1.
-\]
-Integrating with respect to $s$ from the initial point $0$ to $x$,
-\[
- \int_0^x\frac{f'(s)}{f(s)}\,ds
- =\int_0^x1\,ds=x.
-\]
-The left-hand side has the form required by the substitution theorem:
-if $u$ is continuously differentiable and $g$ is continuous on
-an interval containing its image, then
-\[
- \int_a^b g(u(s))u'(s)\,ds
- =\int_{u(a)}^{u(b)}g(t)\,dt.
-\]
-Here choose
-\[
- u(s)=f(s),\qquad u'(s)=f'(s),\qquad g(t)=\frac1t.
-\]
-The hypotheses hold because $f'=f$ is continuous and $f>0$.
-The new bounds are $u(0)=f(0)=1$ and $u(x)=f(x)$. Thus
+Separate variables and integrate from $0$ to $x$:
 \[
  \begin{aligned}
- x&=\int_0^x
- \underbrace{\frac{1}{f(s)}}_{g(u(s))}
- \underbrace{f'(s)}_{u'(s)}\,ds\\
- &=\int_{u(0)}^{u(x)}g(t)\,dt\\
+ x&=\int_0^x1\,ds
+ =\int_0^x\frac{f'(s)}{f(s)}\,ds\\
  &=\int_{f(0)}^{f(x)}\frac{dt}{t}
  =\int_1^{f(x)}\frac{dt}{t}.
  \end{aligned}
 \]
-Taking $f=\exp$, a known positive solution, gives the identity
-for the exponential on all of $\mathbb R$.
+The substitution is $t=f(s)$, with $dt=f'(s)\,ds$; it is
+valid since $f>0$ and $f'=f$ is continuous.
 \end{proof}
 
 In particular,
@@ -258,60 +239,25 @@ Consider the initial value problem
 \[
  5y'-3y=0,\qquad y(0)=y_0.
 \]
-Instead of finding the function analytically, we construct
-approximate values one step at a time.
-
-Choose a step size $h>0$ and a grid $x_n=nh$:
+Choose a step size $h>0$ and grid $x_n=nh$. For the exact
+solution, the forward difference approximates the derivative:
 \[
- x_0=0,\quad x_1=h,\quad x_2=2h,\quad x_3=3h,\quad\ldots.
+ y'(x_n)\approx\frac{y(x_{n+1})-y(x_n)}{h}.
 \]
-In particular, $x_{n+1}=(n+1)h=x_n+h$.
-
-For the exact solution $y$, the derivative at a fixed grid point is
+Evaluating the ODE at $x_n$ and replacing the derivative,
 \[
- y'(x_n)=\lim_{\delta\to0^+}
- \frac{y(x_n+\delta)-y(x_n)}{\delta}.
+ 5\frac{y(x_{n+1})-y(x_n)}{h}-3y(x_n)\approx0.
 \]
-Using the finite step $\delta=h$ in place of the limit gives the
-\emph{forward difference approximation}:
+Define a separate sequence $(y_n)$, with $y_0=y(0)$, by imposing
+this relation as an equality:
 \[
- \begin{aligned}
- y'(x_n)&\approx\frac{y(x_n+h)-y(x_n)}{h}\\
- &=\frac{y(x_{n+1})-y(x_n)}{h}.
- \end{aligned}
-\]
-Evaluating the ODE at $x_n$ gives an exact equality; replacing
-the derivative by the forward difference gives an approximation:
-\[
- \begin{aligned}
- 5y'(x_n)-3y(x_n)&=0,\\[3pt]
- 5\frac{y(x_{n+1})-y(x_n)}{h}-3y(x_n)&\approx0.
- \end{aligned}
-\]
-At this stage, all function values still belong to the exact
-solution $y$.
-
-Introduce a separate sequence $(y_n)$, with $y_0=y(0)$,
-by imposing the exact equation
-\[
- 5\frac{y_{n+1}-y_n}{h}-3y_n=0.
-\]
-Rearranging gives the recurrence (forward Euler method)
-\[
+ 5\frac{y_{n+1}-y_n}{h}-3y_n=0
+ \quad\Longrightarrow\quad
  \boxed{y_{n+1}=\left(1+\frac{3h}{5}\right)y_n.}
 \]
-The recurrence is exact by construction; the approximation is
-the relationship $y_n\approx y(x_n)$, not the recurrence itself.
-
-Writing $q=1+3h/5$, successive substitution gives
-\[
- \begin{aligned}
- y_1&=qy_0,\\
- y_2&=qy_1=q^2y_0,\\
- y_3&=qy_2=q^3y_0,\quad\ldots.
- \end{aligned}
-\]
-At the grid point $x_n=nh$, compare the two values:
+The recurrence is exact; it is the relation $y_n\approx y(x_n)$
+that is approximate. Successive substitution, with $q=1+3h/5$,
+gives $y_1=qy_0$, $y_2=q^2y_0$, and in general
 \[
  \underbrace{y_n=y_0\left(1+\frac{3h}{5}\right)^n}
  _{\text{discrete approximation}}
@@ -343,93 +289,39 @@ at the fixed destination.
 \subsubsection{Series solutions}
 
 \begin{eg}[Power series solution]
-Consider again $5y'-3y=0$. Instead of guessing a specific function
-or discretizing the equation, we seek a power series representation
-and determine its unknown coefficients from the original ODE.
-
-Suppose the solution admits a convergent power series in a
-neighbourhood of $0$:
+Consider again $5y'-3y=0$ and seek a convergent power series
+about $0$:
 \[
- y(x)=\sum_{n=0}^{\infty}a_nx^n.
+ y=\sum_{n=0}^{\infty}a_nx^n,\qquad
+ y'=\sum_{n=1}^{\infty}na_nx^{n-1}
+    =\sum_{n=0}^{\infty}(n+1)a_{n+1}x^n.
 \]
-Termwise differentiation is valid inside its radius of convergence:
+Substituting,
 \[
- y'(x)=\sum_{n=1}^{\infty}na_nx^{n-1}.
-\]
-
-To align the powers of $x$, set $m=n-1$, so $n=m+1$:
-\[
- \begin{aligned}
- y'(x)&=\sum_{m=0}^{\infty}(m+1)a_{m+1}x^m\\
- &=\sum_{n=0}^{\infty}(n+1)a_{n+1}x^n.
- \end{aligned}
-\]
-Substituting directly into the original equation gives
-\[
- \begin{aligned}
  0=5y'-3y
- &=\sum_{n=0}^{\infty}5(n+1)a_{n+1}x^n
-   -\sum_{n=0}^{\infty}3a_nx^n\\
- &=\sum_{n=0}^{\infty}
-   \bigl[5(n+1)a_{n+1}-3a_n\bigr]x^n.
- \end{aligned}
+ =\sum_{n=0}^{\infty}[5(n+1)a_{n+1}-3a_n]x^n.
 \]
-
-Power series coefficients are unique: if
-$g(x)=\sum_{n=0}^{\infty}c_nx^n$ in a neighbourhood of $0$,
-then repeated termwise differentiation gives
-$c_n=g^{(n)}(0)/n!$.
-In particular, a series representing the zero function on
-such a neighbourhood has all coefficients zero.
-
-Thus
-\[
- 5(n+1)a_{n+1}-3a_n=0
- \quad(n\ge0),
-\]
-which gives the recurrence
+By uniqueness of power series coefficients
+($a_n=y^{(n)}(0)/n!$), each coefficient must vanish:
 \[
  \boxed{a_{n+1}=\frac{3}{5(n+1)}a_n,\qquad n\ge0.}
 \]
-Unlike the discrete method, this recurrence determines the
-coefficients of a candidate solution, not approximate function
-values at grid points. The resulting series must still be
-shown to converge and satisfy the ODE.
-
-Successive substitution gives
+For example, $a_1=(3/5)a_0$ and
+$a_2=(3/5)^2a_0/2!$. Inductively,
 \[
- \begin{aligned}
- a_1&=\frac35a_0,\\
- a_2&=\frac{3}{5\cdot2}a_1
-     =\left(\frac35\right)^2\frac{a_0}{2!},\\
- a_3&=\frac{3}{5\cdot3}a_2
-     =\left(\frac35\right)^3\frac{a_0}{3!}.
- \end{aligned}
+ a_n=\left(\frac35\right)^n\frac{a_0}{n!},
+ \qquad
+ y=a_0\sum_{n=0}^{\infty}\frac{(3x/5)^n}{n!}=a_0e^{3x/5}.
 \]
-In general, by induction,
-\[
- \boxed{a_n=\left(\frac35\right)^n\frac{a_0}{n!}.}
-\]
-The coefficient $a_0$ remains arbitrary; the recurrence determines
-all subsequent coefficients in terms of $a_0$.
-
-Substituting the coefficients into the series gives
-\[
- \begin{aligned}
- y(x)&=\sum_{n=0}^{\infty}a_nx^n\\
- &=a_0\sum_{n=0}^{\infty}\frac{(3x/5)^n}{n!}\\
- &=a_0e^{3x/5}.
- \end{aligned}
-\]
-
-The exponential series converges for every $x\in\mathbb R$,
-and differentiation gives $y'=(3/5)y$, verifying the original ODE.
-If $y(0)=y_0$, then $a_0=y_0$, so
+The series converges on $\mathbb R$ and satisfies $y'=(3/5)y$.
+For $y(0)=y_0$, we obtain the unique solution
 \[
  \boxed{y(x)=y_0e^{3x/5}.}
 \]
-By the earlier characterization of homogeneous first-order linear
-ODEs, this is the unique solution of the initial value problem.
+Unlike Euler's recurrence, the recurrence here determines the
+coefficients of a candidate exact solution, not approximate values
+at grid points. Convergence and satisfaction of the ODE must
+still be verified.
 
 \end{eg}
 
@@ -466,8 +358,9 @@ set is the affine translate $y_p+\ker L$.
 
 \subsubsection{Constant forcing}
 
-For a constant-coefficient equation with constant forcing,
-try a constant particular integral; its derivative vanishes.
+For $ay'+by=F$, with constant $F$ and $a\ne0$, try the
+constant particular integral $y_p=F/b$ if $b\ne0$.
+If $b=0$, take $y_p=Fx/a$ instead.
 
 \begin{eg}
 Solve
@@ -502,6 +395,17 @@ If the forcing function is an eigenfunction of $L$, the
 operator preserves its functional form, so we can find a
 particular integral by rescaling it.
 
+\begin{prop}[Eigenfunction forcing]
+Suppose $f\ne0$ and $L[f]=\lambda f$ for a linear operator $L$,
+where $\lambda\ne0$. A particular integral of $L[y]=f$ is
+\[
+ \boxed{y_p=\frac{f}{\lambda}.}
+\]
+\end{prop}
+\begin{proof}
+By linearity, $L[f/\lambda]=L[f]/\lambda=f$.
+\end{proof}
+
 \begin{eg}[An exponential eigenfunction]
 Consider $y'+2y=e^{3x}$, with $L=D+2I$.
 Since
@@ -514,17 +418,6 @@ Adding the complementary function gives
  \boxed{y=Ae^{-2x}+\frac15e^{3x}.}
 \]
 \end{eg}
-
-\begin{prop}[Eigenfunction forcing]
-Suppose $f\ne0$ and $L[f]=\lambda f$ for a linear operator $L$,
-where $\lambda\ne0$. A particular integral of $L[y]=f$ is
-\[
- \boxed{y_p=\frac{f}{\lambda}.}
-\]
-\end{prop}
-\begin{proof}
-By linearity, $L[f/\lambda]=L[f]/\lambda=f$.
-\end{proof}
 
 \paragraph{Application to exponential forcing.}
 For the constant-coefficient equation
@@ -700,57 +593,23 @@ The general solution is
 Here the integrals denote chosen antiderivatives and $C\in\mathbb R$.
 \end{prop}
 \begin{proof}
-The term $p(x)y(x)$ prevents us from integrating the equation
-directly, since $y$ is unknown. We seek to turn the entire
-left-hand side into the derivative of a product.
-
-Multiply the equation by a nowhere-zero function $\mu(x)$:
+Multiply the equation by a nowhere-zero function $\mu$.
+To recognize the left-hand side as a product derivative, require
 \[
- \mu y'+\mu py=\mu f.
+ \underbrace{\mu y'+\mu py}_{\text{multiplied equation}}
+ =\underbrace{\mu y'+\mu'y}_{(\mu y)'}
+ \quad\Longleftrightarrow\quad \mu'=p\mu.
 \]
-Compare the left-hand side with the product rule
+Choose $\mu>0$. Separating gives $(\ln\mu)'=p$, hence
+$\mu=\exp(\int p(x)\,dx)$ (a constant multiplier is unnecessary).
+The original equation becomes
 \[
- (\mu y)'=\mu y'+\mu'y.
+ (\mu y)'=\mu f
+ \quad\Longleftrightarrow\quad
+ \mu y=\int\mu(x)f(x)\,dx+C.
 \]
-The coefficients of $y'$ already agree. To make the coefficients
-of $y$ agree, require
-\[
- \boxed{\mu'=\mu p.}
-\]
-The modified equation then becomes $(\mu y)'=\mu f$.
-
-Seek a positive function $\mu$. Dividing by $\mu$ and using
-the chain rule,
-\[
- \underbrace{\frac{\mu'}{\mu}}_{(\ln\mu)'}=p(x).
-\]
-Taking an antiderivative of both sides,
-\[
- \ln\mu(x)=\int p(x)\,dx+C_1.
-\]
-Here $\int p(x)\,dx$ denotes a chosen antiderivative of $p$.
-Exponentiating,
-\[
- \begin{aligned}
- \mu(x)&=\exp\left(\int p(x)\,dx+C_1\right)\\
- &=e^{C_1}\exp\left(\int p(x)\,dx\right).
- \end{aligned}
-\]
-We only need one integrating factor, so choose $C_1=0$.
-This gives the stated $\mu>0$, and the chain rule gives $\mu'=p\mu$.
-
-The original equation is now equivalent to
-\[
- (\mu y)'=\mu f.
-\]
-Taking an antiderivative,
-\[
- \mu(x)y(x)=\int\mu(x)f(x)\,dx+C,
- \qquad C\in\mathbb R,
-\]
-where the integral denotes a chosen antiderivative of $\mu f$.
-Dividing by $\mu$ gives the stated general solution.
-All transformations are reversible because $\mu$ is nowhere zero.
+Divide by $\mu$ to obtain the stated solution. All steps are
+reversible since $\mu$ is nowhere zero.
 \end{proof}
 
 The method applies to constant as well as non-constant coefficients

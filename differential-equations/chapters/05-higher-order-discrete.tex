@@ -1,24 +1,17 @@
 % !TeX root = ../main.tex
 \section{Higher-Order Discrete Equations}
 
-We have encountered discrete equations in two settings. First,
-discretizing an ODE by forward Euler produced a linear recurrence
-$y_{n+1}=ky_n$ whose solution $y_n=k^ny_0$ approximated the
-continuous solution. Second, for an autonomous map $x_{n+1}=f(x_n)$,
-linearization about a fixed point $x_f$ gave
-\[
-  \tilde\varepsilon_{n+1}=f'(x_f)\tilde\varepsilon_n.
-\]
-The same geometric progression then determined local stability.
-
-The distinction is in purpose: discretization concerns approximation
-as the step size tends to zero at a fixed elapsed time, whereas
-stability concerns the long-time behaviour of a fixed evolution rule.
-We now develop the analogue of the theory of higher-order linear
-ODEs for discrete equations. The recurrence may arise by discretization
-or may itself define the model, as in the Fibonacci sequence.
-Its characteristic roots determine both the general solution and
-the growth or decay of its homogeneous modes.
+We encountered geometric recurrences in two settings:
+\begin{itemize}
+ \item Forward Euler: $y_{n+1}=ky_n$ approximates a continuous
+ solution as the step size tends to zero at fixed elapsed time.
+ \item Fixed-point stability:
+ $\tilde\varepsilon_{n+1}=f'(x_f)\tilde\varepsilon_n$ describes
+ the long-time behaviour of a fixed evolution rule.
+\end{itemize}
+We now develop the higher-order analogue of linear ODE theory.
+A recurrence may arise from discretization or itself define the
+model (e.g. the Fibonacci sequence).
 
 \subsection{Second-order linear difference equations}
 
@@ -39,23 +32,23 @@ Consider the constant-coefficient ODE
 \[
   ay''+by'+cy=f(x),\qquad a\ne0.
 \]
-Put $x_n=nh$, $y_n=y(x_n)$ and $f_n=f(x_n)$.
+Put $x_n=nh$, $Y_n=y(x_n)$ and $f_n=f(x_n)$.
 For sufficiently smooth $y$, Taylor expansion gives
 \[
-  y_{n\pm1}=y_n\pm hy'(x_n)+\frac{h^2}{2}y''(x_n)+O(h^3).
+ Y_{n\pm1}=Y_n\pm hy'(x_n)+\tfrac{h^2}{2}y''(x_n)+O(h^3).
 \]
-Subtracting and adding the two expansions, respectively, gives
+Subtracting and adding, respectively,
 \[
-  \begin{aligned}
-    y'(x_n)&\approx\frac{y_{n+1}-y_{n-1}}{2h},\\
-    y''(x_n)&\approx\frac{y_{n+1}-2y_n+y_{n-1}}{h^2}.
-  \end{aligned}
+ \begin{aligned}
+ y'(x_n)&\approx\frac{Y_{n+1}-Y_{n-1}}{2h},\\
+ y''(x_n)&\approx\frac{Y_{n+1}-2Y_n+Y_{n-1}}{h^2}.
+ \end{aligned}
 \]
-Substituting these approximations into the ODE and taking the
-resulting relation as an equality gives
+Substitute into the ODE and define approximate values $y_n$
+by imposing the resulting relation as an exact recurrence:
 \[
-  a\frac{y_{n+1}-2y_n+y_{n-1}}{h^2}
-  +b\frac{y_{n+1}-y_{n-1}}{2h}+cy_n=f_n.
+ a\frac{y_{n+1}-2y_n+y_{n-1}}{h^2}
+ +b\frac{y_{n+1}-y_{n-1}}{2h}+cy_n=f_n.
 \]
 Collecting terms,
 \[
@@ -145,10 +138,9 @@ equation for $k$. Increasing the order changes the degree
 of the characteristic polynomial, not the form of the trial.
 \end{tcolorbox}
 
-As the exponential ansatz $y=e^{\lambda x}$ works for
-constant-coefficient ODEs, we try the geometric sequence $y_n=k^n$
-($k\ne0$). In particular, sampling $e^{\lambda x}$ on the
-mesh $x_n=nh$ gives $e^{\lambda nh}=(e^{\lambda h})^n$.
+The analogy with ODEs is also visible by sampling
+$e^{\lambda x}$ on the grid $x_n=nh$: this gives
+$(e^{\lambda h})^n$. Try $y_n=k^n$ with $k\ne0$.
 Substitution into the homogeneous recurrence gives
 \[
   ak^{n+2}+bk^{n+1}+ck^n=k^n(ak^2+bk+c)=0.
@@ -297,22 +289,29 @@ Hence
 
 \subsubsection{Polynomial forcing}
 
-Let $f_n=n^p$. Substitution of a polynomial of degree $p$
-preserves its degree when $P(1)=a+b+c\ne0$, since its leading
-coefficient is multiplied by $P(1)$. Equating coefficients,
-starting with the highest power, determines the trial.
-
-If $1$ is a characteristic root, the leading terms cancel.
-Indeed, the coefficients of $n^d$ and $n^{d-1}$ in
+Let $f_n=n^p$. For a monomial of degree $d$, the binomial
+theorem gives
 \[
-  a(n+2)^d+b(n+1)^d+cn^d
+ \begin{aligned}
+ (L(n^d))_n
+ &=a(n+2)^d+b(n+1)^d+cn^d\\
+ &=\underbrace{(a+b+c)}_{P(1)}n^d
+ +\underbrace{d(2a+b)}_{dP'(1)}n^{d-1}
+ +\cdots.
+ \end{aligned}
 \]
-are $P(1)$ and $dP'(1)$, respectively. For a double root,
-both vanish and the coefficient of $n^{d-2}$ is $ad(d-1)$.
-Thus the degree drops by exactly $s$ for $d\ge s$, where $s$
-is the multiplicity of $1$. Multiplying the polynomial trial
-by $n^s$ restores the required degree, and its coefficients
-can again be determined successively.
+For $d\ge2$, the coefficient of $n^{d-2}$ is
+$\binom d2(4a+b)$. Hence:
+\begin{itemize}
+ \item $P(1)\ne0$: degree is preserved.
+ \item $P(1)=0$, $P'(1)\ne0$: degree drops by one for $d\ge1$.
+ \item $P(1)=P'(1)=0$: $b=-2a$, and the coefficient
+ of $n^{d-2}$ is $ad(d-1)$; degree drops by two for $d\ge2$.
+\end{itemize}
+If $1$ is a root of multiplicity $s$ (or $s=0$ for a nonroot),
+try $n^s$ times a polynomial of degree $p$.
+The resulting polynomial has degree $p$; equate coefficients
+in descending powers to determine the trial.
 
 \begin{eg}[Quadratic forcing, Sheet 3 Q3(i)]
 Consider $y_{n+2}+y_{n+1}-6y_n=n^2$. The characteristic
