@@ -16,6 +16,8 @@ I want my notes to preserve the essential mathematics: precise definitions and h
 
 The handbook sets out the principles, writing process and quality standards behind these notes, with concrete examples across all eight courses. It also describes how I preserve insights from independent problem solving and revise the notes as my understanding develops. This is the editorial standard I use when collaborating with AI on the notebook.
 
+**[Course Reference Editorial Handbook](COURSE_REFERENCE_GUIDE.md)** — the companion guide for creating the shorter, operational course references linked in the tracker below. These preserve the course's essential results and their hypotheses, explain when and how to use them, and retain the decisive ideas needed to reconstruct important arguments. The guide includes a complete production workflow and concrete examples from all eight Part IA references.
+
 ## Cambridge Mathematical Tripos — study tracker
 
 I am working through the Cambridge curriculum independently, with an initial reading pass extending into Part IB. My current focus is working through Part IA systematically: reading closely, reconstructing proofs, solving problems independently, and refining the prepared notes as my understanding develops.
@@ -140,7 +142,7 @@ Install a TeX distribution with `pdflatex` and `latexmk`, such as [MacTeX](https
 
 ```sh
 make differential-equations  # build one subject
-make outlines                # build the four standalone course outlines
+make outlines                # build the standalone course outlines
 make                         # build all subjects and outlines
 make pdfs                    # collect links to existing PDFs
 make publish-pdfs            # build and refresh the checked-in reading copies
@@ -149,4 +151,4 @@ make clean                   # remove auxiliary files; preserve PDFs
 
 Compiled subject PDFs live in `<subject>/build/main.pdf`; standalone outlines in `outlines/build/`. The `pdfs/` directory collects links to both. Checked-in reading copies live in `published/` and are linked above. Refresh them with `make publish-pdfs` after editing the notes; build auxiliary files remain untracked. Each subject has a `main.tex` entry point and chapter files; shared formatting lives in [preamble.tex](preamble.tex).
 
-For collaboration and repository procedures, see [AGENTS.md](AGENTS.md). The [Permanent Notes Editorial Handbook](PERMANENT_NOTES_GUIDE.md) governs the mathematical exposition and quality of the permanent notes.
+For collaboration and repository procedures, see [AGENTS.md](AGENTS.md). The [Permanent Notes Editorial Handbook](PERMANENT_NOTES_GUIDE.md) governs the mathematical exposition and quality of the permanent notes; the [Course Reference Editorial Handbook](COURSE_REFERENCE_GUIDE.md) governs the standalone operational references.

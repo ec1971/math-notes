@@ -9,11 +9,12 @@ The goal is independent mathematical understanding and a rigorous, economical re
 | Task | Governing guidance |
 | --- | --- |
 | Write, consolidate, rewrite or audit permanent notes | **[Permanent Notes Editorial Handbook](PERMANENT_NOTES_GUIDE.md)** — required reading before editing |
+| Create, rewrite, audit or update an operational course reference / outline | **[Course Reference Editorial Handbook](COURSE_REFERENCE_GUIDE.md)** — required reading before editing |
 | Work through a lecture interactively | §1 below; [Proof anticipation](PROOF_ANTICIPATION.md) |
 | Attempt or review exercises | [Exercise workflow](EXERCISE_WORKFLOW.md) |
 | Revisit previously studied material | [Revision workflow](REVISION_WORKFLOW.md) |
 
-This file governs the overall workflow and repository conventions. The handbook is the authoritative detailed editorial standard for permanent notes; the other guides cover distinct learning activities.
+This file governs the overall workflow and repository conventions. The two editorial handbooks are authoritative for their respective artifacts; the other guides cover distinct learning activities.
 
 ## 1. Learning: interactive and proactive
 
@@ -56,6 +57,18 @@ The tex notebook is the curated LaTeX reference; the PDF notebook is its compile
 
 Recreate the classroom experience from the actual notes, in source order, as a standalone readable HTML manuscript by default. Use expansive lecturer-style narrative, motivations, full derivations, examples and helpful diagrams or interactive experiments. Keep main derivations visible; distinguish supplementary material and source errors. Prefer spacious monochrome styling, navigation and offline usability. This is not a transcript, compact revision summary or authorization to edit permanent notes. Check coverage, mathematics, rendering and interactions; disclose limitations. Incremental dialogue rules do not apply to a requested complete manuscript.
 
+## 4. Course references / outlines: editorial standard
+
+> **Required reading: [Course Reference Editorial Handbook](COURSE_REFERENCE_GUIDE.md).**
+>
+> Read it before creating or revising any standalone course reference. It teaches the complete workflow, including source alignment, mathematical coverage, compression, operational methods, proof skeletons, layout, and verification, with examples and calibration links across all eight Part IA courses.
+
+**Compress development, not results, hypotheses or decisive mechanisms.** A reference is a relatively detailed operational cheat sheet: it should let the learner find the right theorem, verify its assumptions, apply it to a problem, and reconstruct its essential argument. It is neither a formula list nor a second permanent notebook.
+
+Use the latest permanent notes as the baseline, audit whole-course coverage against the primary lecture notes, and preserve useful personal additions. Reconstruct the mathematical inventory for a thorough rewrite rather than merely reformatting the previous outline. Do not change the permanent notebook or study-progress tracker unless requested.
+
+Maintain standalone sources in `outlines/<course-slug>.tex` and reading copies in `published/<course-slug>-outline.pdf`. Follow the reference family's compact layout, rather than imposing the permanent-note preamble. Apply the [reference-specific verification and publication checklist](COURSE_REFERENCE_GUIDE.md#13-verification-publication-and-acceptance).
+
 ## Applying the workflow by subject
 
 - **Differential Equations:** denote the exact perturbation by $\varepsilon$ and the solution of its linearized equation by $\tilde{\varepsilon}$ (including vector-valued and discrete perturbations where appropriate). Use this convention consistently, with matching initial data; distinguish exact equations from linearized approximations. In Chapter 1, use explicit partial-derivative notation rather than subscript shorthand; retain ordinary single-variable prime notation.
@@ -76,7 +89,7 @@ natural subject, using concise references or local recaps in applied notes.
 
 ## Repository conventions
 
-Add subjects when requested. Use the shared preamble and one main document per subject PDF.
+Add subjects when requested. Use the shared preamble and one main document per permanent subject PDF. Standalone course references use their own established compact layout; see §4.
 Mark unresolved mathematics with `\todo{...}` rather than asserting a result.
 Never invent exercise numbers, source attributions, or completed review history.
 Distinguish illustrative content from the owner's demonstrated knowledge.
@@ -108,7 +121,7 @@ book number using `\munkreslabel{12.2}{ana:thm:fubini}` and refer to it with
 unnumbered, so a bare `\label` would inherit the last section number.
 Refer to results without an established book number by name; never invent one.
 
-Match Dexter Chua's Analysis I formatting. Preserve the unmodified header in
+For permanent notes, match Dexter Chua's Analysis I formatting. Preserve the unmodified header in
 `vendor/cam-notes/header.tex`, A4 article defaults, and upstream environments
 (`defi`, `thm`, `prop`, `lemma`, `cor`, `eg`, `remark`). Put personal helpers
 and accurate metadata in `preamble.tex`. Retain the reference's default A4
@@ -135,7 +148,7 @@ Repository: [`ec1971/math-notes`](https://github.com/ec1971/math-notes).
    intervening edits. Make the smallest coherent revision rather than adding
    a second, overlapping explanation. Update labels, references, chapter entry
    points, and related remarks as needed.
-3. Apply the [handbook's verification and acceptance checks](PERMANENT_NOTES_GUIDE.md#12-verification-publication-and-acceptance) to permanent notes. Build changed subjects as specified above; explicitly report when compilation has not been verified.
+3. Apply the [handbook's verification and acceptance checks](PERMANENT_NOTES_GUIDE.md#12-verification-publication-and-acceptance) to permanent notes. Apply the [course-reference checks](COURSE_REFERENCE_GUIDE.md#13-verification-publication-and-acceptance) to standalone outlines. Build changed subjects or references as appropriate; explicitly report when compilation has not been verified.
 4. Always commit after requested tex/PDF-notebook edits and the relevant
    verification/build. Commit the source changes and refreshed reading copies
    in `published/`, not build-directory PDFs or auxiliary files. Include related py-notebook progress in the same commit
