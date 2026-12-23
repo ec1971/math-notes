@@ -79,11 +79,10 @@ prerequisites again before inserting them. The archive records no solutions.
 | Random-predictor variance decomposition and Chebyshev test sizes | Risk estimation after conditional variance and concentration | The earlier adaptation of D2L 1.0.3 §2.6.8, Exercise 3, parts 1–2, and its extensions remain archived. Chapter 1 instead examines which assumptions make its existing expectation and convergence arguments work. |
 | Mean, variance, and convergence with shared labels | Probability or evaluation after variance and convergence have been developed | The within/between-observation independence examples remain in §1.1, without requiring error averages before evaluation is introduced. |
 
-**Cornell handout.** The supplied [HW1 PDF](</Users/ec/assets/books/math/cambridge/text/AI/CS 4780/hw1_2018.pdf>)
+**Cornell handout.** The supplied HW1
 is headed “CS4780/5780 Homework 1,” due September 13, 2018. Its Problem 1 is
 about **image categories**, not speakers or patients; citations here were
-checked against that specific file. The PDF links to the local handout, so
-that link requires the file to remain at its current location. The
+checked against that specific file. The
 [Fall 2018 course page](https://www.cs.cornell.edu/courses/cs4780/2018fa/)
 provides course context, not a verified public download of this assignment.
 Problems 2–3 belong with nearest neighbors and dimensionality, not Chapter 1.
@@ -127,12 +126,11 @@ concepts are reached; the remaining items are optional or deferred.
 
 | Supplied source | Header and extent |
 | --- | --- |
-| [HW2](</Users/ec/assets/books/math/cambridge/text/AI/CS 4780/hw2_2018.pdf>) | “CS 4780/5780 Homework 2,” due September 25, 2018; four perceptron problems, two pages |
-| [HW3](</Users/ec/assets/books/math/cambridge/text/AI/CS 4780/hw3_2018.pdf>) | “CS4780/5780 Homework 3,” due October 2, 2018; one problem, “Estimating Probabilities from data,” with three numbered parts, one page |
-| [HW4](</Users/ec/assets/books/math/cambridge/text/AI/CS 4780/hw4.pdf>) | “CS 4780/5780 Homework 4,” due October 18, 2018; five problems, three pages |
+| HW2 | “CS 4780/5780 Homework 2,” due September 25, 2018; four perceptron problems, two pages |
+| HW3 | “CS4780/5780 Homework 3,” due October 2, 2018; one problem, “Estimating Probabilities from data,” with three numbered parts, one page |
+| HW4 | “CS 4780/5780 Homework 4,” due October 18, 2018; five problems, three pages |
 
-These are references to the supplied local files; their links require those
-files to remain in place. The assignment deadlines identify the source
+The source handouts were consulted locally; public download links have not been verified. The assignment deadlines identify the source
 versions, not personal study deadlines.
 
 ### Recommended selections

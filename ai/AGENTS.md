@@ -7,23 +7,7 @@ or a record of topics completed.
 
 ## Purpose and learning context
 
-The owner is transitioning from senior software engineering toward possible
-AI / ML research engineering. The long-term goal is to combine rigorous
-mathematical understanding, programming, and empirical investigation.
-
-Study follows the collaboration principles in the repository-root `AGENTS.md`,
-with the following study priorities:
-- **Morning:** TWO protected deep-focus sessions of systematic pure
-  mathematics (currently Munkres compactness; next advanced analysis and
-  linear algebra). This develops mathematical depth for its own sake **and**
-  strengthens the foundation needed for more advanced AI. These sessions are
-  not available for ad hoc applied work, even during an AI sprint.
-- **Noon / afternoon, optionally evening:** career-focused AI/ML sprint
-  centered on Cornell CS 4780, from theory to exercises, implementations,
-  and experiments. Learn missing prerequisites just in time in this session,
-  rather than interrupting the protected systematic mathematics study.
-- **Putnam:** temporarily on hold to prioritize near-term AI job preparation.
-  Do not assume daily problem-solving or prompt for it as an obligation.
+The long-term goal is to combine rigorous mathematical understanding, programming, and empirical investigation. Follow the collaboration principles in the repository-root `AGENTS.md`. Balance systematic mathematical study with applied AI/ML theory, implementations and experiments; respect the learner’s current priorities.
 
 Do not turn unfinished pure-math topics into prerequisites for beginning
 AI or machine learning. Learn missing probability, statistics, matrix calculus, numerical

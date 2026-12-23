@@ -1,6 +1,6 @@
 # Project-guided AI study: choosing a first paper
 
-Study plan for Jingchao Liu · revised 29 October 2026.
+Independent study plan · revised 29 October 2026.
 
 **Recommendation:** investigate **when a classifier's confidence can be
 trusted**, starting with Guo, Pleiss, Sun, and Weinberger's
@@ -41,7 +41,7 @@ The analysis notes on differentiation and the chain rule offer useful
 connections. Advanced topology, completed manifold theory, and a full
 linear-algebra course need not precede the project.
 
-The question also connects to Jingchao Liu's interests in cognition,
+The question connects to cognition,
 reasoning, and empirical research. It develops a transferable experimental
 skill: distinguishing a measurable prediction from a tempting
 interpretation. Classifier calibration alone does not establish

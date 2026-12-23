@@ -1,110 +1,72 @@
-# Math notes
+# Mathematics and machine learning notes
 
-Jingchao Liu's personal mathematics and machine-learning notes: definitions,
-proofs, worked examples, and insights from exercises. These are working notes,
-not a record of completed study.
+An independent, ongoing study project by Jingchao Liu. The repository brings together proof-based mathematical notes, worked examples, course references, and computational explorations.
 
-## Subjects
+The emphasis is on understanding definitions and hypotheses, reconstructing proofs, solving problems independently, and connecting abstract ideas with calculation and visualization. The materials range from earlier study to current work and prepared reference chapters; their presence does not imply mastery or completion of a course. The notes are not official course materials.
 
-- [Topology](topology/main.tex)
-- [Analysis](analysis/main.tex)
-- [Analysis I](analysis-ia/main.tex) — Cambridge Part IA, following Daniel Naylor
-- [Fourier series](fourier-analysis/main.tex) — following Georgi P. Tolstov
-- [Linear algebra](linear-algebra/main.tex) — following Dexter Chua’s chapter structure; current study focuses on endomorphisms
-- [Measure theory](measure-theory/main.tex) — following Terence Tao
-- [IMPA measure theory lectures](impa-measure-theory/main.tex) — Claudio Landim's recordings with Hubert Lacoin's commentary
-- [Probability](probability/main.tex)
-- [Part IA Probability](probability-ia/main.tex) — Cambridge Part IA, following Daniel Naylor
-- [Markov chains](markov-chains/main.tex) — Cambridge Part IB
-- [Number theory](number-theory/main.tex)
-- [Calculus](calculus/main.tex) — calculus foundations and techniques, initially following Daniel Naylor
-- [Differential equations](differential-equations/main.tex) — Cambridge Part IA
-- [Groups](groups/main.tex) — Cambridge Part IA, following Daniel Naylor
-- [Vectors and matrices](vectors-and-matrices/main.tex) — Cambridge Part IA, following Daniel Naylor
-- [Vector calculus](vector-calculus/main.tex) — Cambridge Part IA, following Daniel Naylor
-- [Dynamics and relativity](dynamics-and-relativity/main.tex) — Cambridge Part IA, following Daniel Naylor
-- [Part IA Problem Solving Notes](part-ia-problem-solving/main.tex) — example-sheet revisit plan, formula sheet, and general techniques
-- [Putnam and Beyond](putnam/main.tex) — paused
-- [AI and machine learning](ai/main.tex)
-- [Toronto neural networks and deep learning](deep-learning-toronto/main.tex)
+## Start here
 
-## Course outlines
+The Cambridge Mathematical Tripos Part IA materials form a structured undergraduate foundation for independent study.
 
-All standalone course outlines live in [`outlines/`](outlines/), separate from the learning notebooks.
+| Subject | Learning notes | Course reference |
+| --- | --- | --- |
+| Numbers and Sets | [Notes](numbers-and-sets/main.tex) | [Outline](outlines/numbers-and-sets.tex) |
+| Differential Equations | [Notes](differential-equations/main.tex) | [Outline](outlines/differential-equations.tex) |
+| Vectors and Matrices | [Notes](vectors-and-matrices/main.tex) | [Outline](outlines/vectors-and-matrices.tex) |
+| Groups | [Notes](groups/main.tex) | [Outline](outlines/groups.tex) |
+| Analysis I | [Notes](analysis-ia/main.tex) | — |
+| Probability | [Notes](probability-ia/main.tex) | — |
+| Vector Calculus | [Notes](vector-calculus/main.tex) | — |
+| Dynamics and Relativity | [Notes](dynamics-and-relativity/main.tex) | — |
 
-- Differential Equations: [course outline](outlines/differential-equations.tex)
-- Groups: [course outline](outlines/groups.tex)
-- Numbers and Sets: [course outline](outlines/numbers-and-sets.tex)
-- Vectors and Matrices: [course outline](outlines/vectors-and-matrices.tex)
+The [problem-solving notebook](part-ia-problem-solving/main.tex) records selected worked arguments, techniques and reference formulas.
+
+## Beyond the first-year curriculum
+
+- **Analysis and topology:** [Topology](topology/main.tex), [Analysis on manifolds](analysis/main.tex), [Measure theory](measure-theory/main.tex), [IMPA measure theory lectures](impa-measure-theory/main.tex), [Fourier series](fourier-analysis/main.tex)
+- **Algebra and number theory:** [Linear algebra](linear-algebra/main.tex), [Number theory](number-theory/main.tex)
+- **Probability and applied mathematics:** [Probability](probability/main.tex), [Markov chains](markov-chains/main.tex), [Mathematical methods](method/main.tex), [Calculus](calculus/main.tex)
+- **Machine learning:** [AI and machine learning](ai/main.tex), [Toronto neural networks and deep learning](deep-learning-toronto/main.tex)
+- **Problem solving:** [Putnam and Beyond](putnam/main.tex) (in progress)
+
+## References and attribution
+
+See [REFERENCES.md](REFERENCES.md) for a subject-by-subject source guide. The principal sources, source editions and problem identifiers are also recorded in the subject introductions, chapter comments and local citations where relevant.
+
+These are personal study materials developed from textbooks, lecture notes, exercises, and independent mathematical reasoning, with AI assistance in discussion, drafting, revision and visualization. They are not a substitute for the original sources. Errors and omissions may remain.
+
+Third-party sources and adapted material retain their original attribution and applicable terms; publication of this repository does not grant rights to third-party content. See the [formatting provenance](vendor/cam-notes/README.md).
 
 ## Build and read
 
-Install a TeX distribution with `pdflatex` and `latexmk`, such as
-[MacTeX](https://www.tug.org/mactex/) on macOS. From the repository root:
+Install a TeX distribution with `pdflatex` and `latexmk`, such as [MacTeX](https://www.tug.org/mactex/) on macOS. From the repository root:
 
 ```sh
-make analysis                # build one subject; use any subject directory name
-make measure-theory          # build the measure theory notebook
-make deep-learning-toronto   # build the Toronto course notes
-make outlines                # build all course outlines and link their PDFs
-make                         # build all subjects and course outlines
-make pdfs                    # collect links to existing PDFs without rebuilding
+make differential-equations  # build one subject
+make outlines                # build the four standalone course outlines
+make                         # build all subjects and outlines
+make pdfs                    # collect links to existing PDFs
 make clean                   # remove auxiliary files; preserve PDFs
 ```
 
-Open the `pdfs/` folder to find both types of document. For example,
-`pdfs/differential-equations.pdf` is the learning notebook and
-`pdfs/differential-equations-outline.pdf` is the course outline.
-Subject PDFs are built in `<subject>/build/main.pdf`; outlines are built in
-`outlines/build/<name>.pdf` and linked as `pdfs/<name>-outline.pdf`.
-Run `make outlines` to create the outline PDFs after cloning or pulling.
-PDFs and build files are generated locally and are not committed.
+Compiled subject PDFs live in `<subject>/build/main.pdf`; standalone outlines in `outlines/build/`. The `pdfs/` directory collects links to both. Generated PDFs are not committed. Each subject has a `main.tex` entry point and chapter files; shared formatting lives in [preamble.tex](preamble.tex).
 
-In VS Code, use **LaTeX Workshop** to build and preview a subject's `main.tex`.
+## Computational notebooks
 
-## Organization and workflow
+Jupyter notebooks complement the LaTeX notes with derivations, visual intuition and computational exploration. Examples:
 
-Each subject has a `main.tex` entry point and sources in `chapters/`.
-Shared formatting lives in [preamble.tex](preamble.tex), using
-[Dexter Chua's pinned header](vendor/cam-notes/README.md).
-Templates for new subjects and chapters are in [templates/](templates/).
-
-See [AGENTS.md](AGENTS.md) for the study workflow, mathematical exposition,
-formatting, and repository conventions.
-
-## Interactive notebooks
-
-Linear algebra:
-
+- [Change of variables](analysis/notebooks/02-section-17-change-of-variables.ipynb)
+- [Jordan measure](measure-theory/notebooks/02-jordan-measure.ipynb)
+- [Lebesgue measure](measure-theory/notebooks/03-lebesgue-measure.ipynb)
 - [Endomorphisms and invariants](linear-algebra/notebooks/01-endomorphisms.ipynb)
+- [Minimal polynomials](linear-algebra/notebooks/02-minimal-polynomial.ipynb)
 
-Study notebooks live alongside each subject's chapters. Analysis notebooks:
-
-- [Earlier sections: integration and partitions of unity](analysis/notebooks/01-change-of-variables.ipynb)
-- [§17: The Change of Variables Theorem](analysis/notebooks/02-section-17-change-of-variables.ipynb)
-
-Measure theory notebooks:
-
-- [Elementary measure: prologue and walkthrough](measure-theory/notebooks/01-problem-of-measure.ipynb)
-- [Jordan measure: outline and walkthrough](measure-theory/notebooks/02-jordan-measure.ipynb)
-
-Open the notes, PDF preview, and notebook together in VS Code, or run:
-
-```sh
-./scripts/launch.sh
-```
-
-This opens JupyterLab at the math-notes root using the existing `math-viz`
-Conda environment. Select the **Python (math-viz)** kernel. The terminal shortcut
-`launch math-viz` also opens this workspace.
-
-For a new machine, create the environment from `environment.yml` and register it:
+Create the environment with:
 
 ```sh
 conda env create -f environment.yml
 conda run -n math-viz python -m ipykernel install --user --name math-viz --display-name "Python (math-viz)"
+./scripts/launch.sh
 ```
 
-Generated notebook figures belong in `analysis/exports/` (ignored by Git).
-The original [math-viz repository](https://github.com/ec1971/math-viz) is retained
-as an archive of the notebook's earlier history; continue study work here.
+The [study and editing conventions](AGENTS.md) document the workflow, including source checks, proof-based exposition, and distinguishing exploratory work from established results.
