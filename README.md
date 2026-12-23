@@ -1,6 +1,8 @@
 # Mathematics and machine learning notes
 
-An independent, ongoing study project by Jingchao Liu. The repository brings together proof-based mathematical notes, worked examples, course references, and computational explorations.
+This repository documents my long-term independent study of mathematics, with an emphasis on proof-based learning and problem solving. I only recently began consolidating my notes in Git; the repository brings together material from earlier study as well as my current work.
+
+— Jingchao Liu
 
 The emphasis is on understanding definitions and hypotheses, reconstructing proofs, solving problems independently, and connecting abstract ideas with calculation and visualization. The materials range from earlier study to current work and prepared reference chapters; their presence does not imply mastery or completion of a course. The notes are not official course materials.
 
