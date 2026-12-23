@@ -2,8 +2,6 @@
 
 This repository documents my long-term independent study of mathematics, with an emphasis on proof-based learning and problem solving. I only recently began consolidating my notes in Git; the repository brings together material from earlier study as well as my current work.
 
-— Jingchao Liu
-
 The emphasis is on understanding definitions and hypotheses, reconstructing proofs, solving problems independently, and connecting abstract ideas with calculation and visualization. The materials range from earlier study to current work and prepared reference chapters; their presence does not imply mastery or completion of a course. The notes are not official course materials.
 
 ## Start here
@@ -17,15 +15,9 @@ The Cambridge Mathematical Tripos Part IA materials form a structured undergradu
 | Vectors and Matrices | [Notes](vectors-and-matrices/main.tex) | [Outline](outlines/vectors-and-matrices.tex) |
 | Groups | [Notes](groups/main.tex) | [Outline](outlines/groups.tex) |
 
-The [problem-solving notebook](part-ia-problem-solving/main.tex) records selected worked arguments, techniques and reference formulas.
-
 ## Beyond the first-year curriculum
 
 - **Analysis and topology:** [Topology](topology/main.tex), [Analysis on manifolds](analysis/main.tex), [Measure theory](measure-theory/main.tex), [IMPA measure theory lectures](impa-measure-theory/main.tex), [Fourier series](fourier-analysis/main.tex)
-- **Algebra and number theory:** [Linear algebra](linear-algebra/main.tex), [Number theory](number-theory/main.tex)
-- **Probability and applied mathematics:** [Probability](probability/main.tex), [Markov chains](markov-chains/main.tex), [Mathematical methods](method/main.tex), [Calculus](calculus/main.tex)
-- **Machine learning:** [AI and machine learning](ai/main.tex), [Toronto neural networks and deep learning](deep-learning-toronto/main.tex)
-- **Problem solving:** [Putnam and Beyond](putnam/main.tex) (in progress)
 
 ## References and attribution
 
