@@ -15,8 +15,8 @@ With $n+1=S(n)$, define addition, multiplication and positive
 powers recursively:
 \[
 \begin{aligned}
- n+S(m)&=S(n+m), & n\cdot1&=n, &
- n\cdot S(m)&=nm+n,\\
+ n+1&=S(n), & n+S(m)&=S(n+m),\\
+ n\cdot1&=n, & n\cdot S(m)&=nm+n,\\
  n^1&=n, & n^{S(m)}&=n^m n.
 \end{aligned}
 \]
@@ -140,17 +140,9 @@ Repeated application would give $p_1\mid q_j$ for some $j$,
 hence $p_1=q_j$. Matching and cancelling primes would then
 establish uniqueness.
 
-\paragraph{Roadmap.}
-To prove the lemma and complete the Fundamental Theorem of Arithmetic,
-we develop the following results in order:
-\begin{enumerate}
-    \item GCD: characterize the common divisor divisible by every common divisor.
-    \item Division algorithm: obtain quotient and remainder.
-    \item Euclidean algorithm: establish existence and compute the GCD.
-    \item B\'ezout's identity: express the GCD as an integer linear combination.
-    \item Euclid's lemma: use B\'ezout's identity to establish the prime divisibility property.
-    \item Fundamental Theorem of Arithmetic: establish uniqueness by matching and cancelling primes.
-\end{enumerate}
+We establish Euclid's lemma through the GCD, the Euclidean algorithm
+and B\'ezout's identity. The latter expresses the GCD as an integer
+linear combination and supplies the decisive divisibility argument.
 
 \begin{defi}[Greatest common divisor (GCD)]
 For $a,b\in\mathbb N$, a positive integer $c$ is their greatest
@@ -183,7 +175,7 @@ both defining conditions for $\gcd(12,18)=6$.
 \end{eg}
 
 \begin{prop}[Division algorithm]
-For $n,k\in\mathbb N$, there exist $q,r\in\mathbb Z$ such that
+For $n,k\in\mathbb N$, there exist unique $q,r\in\mathbb Z$ such that
 \[
     n=qk+r,\qquad 0\le r<k.
 \]
@@ -195,7 +187,21 @@ Suppose $n=qk+r$ with $0\le r<k$.
 If $r<k-1$, then $n+1=qk+(r+1)$.
 If $r=k-1$, then $n+1=(q+1)k+0$.
 In both cases the new remainder lies in $[0,k-1]$.
+
+For uniqueness, if $qk+r=q'k+r'$ with $0\le r,r'<k$, then
+$(q-q')k=r'-r$. Since $|r'-r|<k$, both sides vanish, so
+$q=q'$ and $r=r'$.
 \end{proof}
+
+The result extends to arbitrary $n\in\mathbb Z$ with $k>0$:
+if $n<0$, write $-n=qk+r$ with $0\le r<k$. Then
+\[
+ n=\begin{cases}
+ (-q)k,&r=0,\\
+ (-q-1)k+(k-r),&r>0.
+ \end{cases}
+\]
+The remainder is in $[0,k)$ in each case. For $n=0$, take $q=r=0$.
 
 \paragraph{Euclidean algorithm.}
 Given $a,b\in\mathbb N$, put $r_{-1}=a$ and $r_0=b$.
@@ -205,25 +211,22 @@ At each step divide the preceding pair:
 \]
 Stop at the first zero remainder and return the current divisor.
 
+The positive remainders strictly decrease, so the algorithm terminates.
+If the first remainder is zero, return $b$.
+
+\begin{eg}
+For $(a,b)=(372,162)$, the divisions are
 \[
-\begin{array}{c|l|l}
-\text{Step}&\text{General algorithm}&\text{Example: }(372,162)\\
-\hline
-1&a=q_1b+r_1&372=2\cdot162+48\\
-2&b=q_2r_1+r_2&162=3\cdot48+18\\
-3&r_1=q_3r_2+r_3&48=2\cdot18+12\\
-\vdots&\vdots&\vdots\\
-n&r_{n-2}=q_nr_{n-1}+r_n&18=1\cdot12+6\\
-n+1&r_{n-1}=q_{n+1}r_n+0&12=2\cdot6+0\\
-\hline
-\text{Output}&\boxed{r_n}&\boxed{6}
-\end{array}
+\begin{aligned}
+372&=2\cdot162+48,\\
+162&=3\cdot48+18,\\
+48&=2\cdot18+12,\\
+18&=1\cdot12+6,\\
+12&=2\cdot6+0.
+\end{aligned}
 \]
-In the example $n=4$; the dots represent omitted symbolic steps,
-not additional numerical divisions.
-If $r_1=0$, return $b$ immediately (i.e.\ $n=0$).
-Termination follows from $b>r_1>r_2>\cdots\ge0$:
-a strictly decreasing sequence of nonnegative integers must reach zero.
+The last nonzero remainder is $6$.
+\end{eg}
 
 \paragraph{Key invariant.}
 Write $D(x,y)=\{d\in\mathbb N:d\mid x,\ d\mid y\}$.
@@ -857,21 +860,17 @@ with $ax+ny=b$, proving existence.
 \end{enumerate}
 \end{proof}
 
-\begin{remark}[Method for solving linear congruences]
-Compute $d=\gcd(a,n)$ using the Euclidean algorithm.
-If $d\nmid b$, stop: there is no solution.
-Otherwise:
-\begin{enumerate}
-    \item If $d=1$, reverse the Euclidean algorithm to obtain
-    $au+nv=1$. Then $u$ is the inverse of $a$ modulo $n$, and
-    $x\equiv ub\pmod n$.
-    \item If $1<d<n$, divide $a$, $b$ and $n$ by $d$, then apply
-    (1) to the reduced congruence. The integer solution set is unchanged,
-    but the modulus is now $n/d$.
-    If $d=n$, every integer is a solution.
-\end{enumerate}
-The division in (2) is cancellation in an ordinary integer equality,
-not cancellation modulo the original modulus.
+\begin{remark}[Computing the solutions]
+Use the Euclidean algorithm to obtain $d=\gcd(a,n)$. If $d\nmid b$,
+there is no solution; if $d=n$ and $d\mid b$, every integer is a
+solution. Otherwise reduce to modulus $n'=n/d$ and reverse the
+Euclidean algorithm:
+\[
+ (a/d)u+n'v=1
+ \quad\Longrightarrow\quad x\equiv u(b/d)\pmod{n'}.
+\]
+The division by $d$ is in an ordinary integer equality, not
+cancellation modulo the original modulus.
 \end{remark}
 
 \begin{eg}
@@ -960,16 +959,9 @@ satisfying both conditions at once. We first consider two examples.
 \end{enumerate}
 \end{eg}
 
-The contrast between the examples raises two questions:
-\begin{enumerate}
-    \item When does a system have a solution, and how can we find one?
-    \item Given one solution, how can we characterize all solutions
-    without enumerating residues?
-\end{enumerate}
-We address the second question first. If a particular solution is
-known, we can replace the prescribed residues by that common
-representative. The following proposition handles this situation
-when the moduli are coprime.
+To characterize all solutions, first suppose one solution is known.
+The prescribed residues can then be replaced by a common representative.
+Existence of that representative is a separate question, settled by CRT.
 
 \begin{prop}[Combining congruences with the same residue]
 Let $m,n\ge2$ be coprime. Then
@@ -982,11 +974,9 @@ Let $m,n\ge2$ be coprime. Then
 \]
 \end{prop}
 \begin{proof}
-The LCM divides every common multiple of $m$ and $n$, and both
-$m$ and $n$ divide their LCM. Transitivity of divisibility therefore
-justifies the common-multiple step below. Also,
-$\gcd(m,n)\operatorname{lcm}(m,n)=mn$, so coprimality gives
-$\operatorname{lcm}(m,n)=mn$. Hence
+By the GCD--LCM identity, $\operatorname{lcm}(m,n)=mn$.
+The LCM divides every common multiple and is itself a common
+multiple. Hence
 \[
 \begin{aligned}
     &x\equiv a\pmod m,\quad x\equiv a\pmod n\\
@@ -1395,10 +1385,11 @@ $\gcd(M,n)=1$,
 \]
 Since $0\le M<n$, the least nonnegative residue is exactly $M$.
 \begin{remark}
-The preceding proof assumes $\gcd(M,n)=1$.
-The RSA algorithm remains valid when $\gcd(M,n)\ne1$, without
-any modification, but the proof of correctness is different
-(using Fermat's Little Theorem and CRT modulo $p$ and $q$).
+The same conclusion holds when $\gcd(M,n)\ne1$. Modulo $p$,
+if $p\mid M$ then $M^{ed}\equiv M\equiv0$; otherwise
+$ed=1+k(p-1)(q-1)$ and Fermat's Little Theorem give
+$M^{ed}\equiv M$. Similarly modulo $q$. By CRT,
+$M^{ed}\equiv M\pmod{pq}$.
 \end{remark}
 
 \paragraph{Efficient modular exponentiation.}

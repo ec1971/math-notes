@@ -39,9 +39,10 @@ Theorem of Arithmetic.
 
 \begin{proof}[Proof 2]
 Suppose $x^2=2$ and $x=a/b$ with $a,b\in\mathbb N$.
-Every positive integer linear combination of $x$ and $1$ satisfies
+Every integer linear combination of $x$ and $1$ that is positive satisfies
 \[
-    cx+d=\frac{ca+db}{b}\geq\frac1b
+    0<cx+d=\frac{ca+db}{b}
+    \quad\Longrightarrow\quad cx+d\ge\frac1b
     \qquad(c,d\in\mathbb Z).
 \]
 By the binomial theorem, $(x-1)^n=c_nx+d_n$ for some
@@ -56,8 +57,9 @@ contradicting the lower bound above.
 
 
 \begin{remark}
-Unlike the usual proof involving the parity of $a$ and $b$,
-this argument does not require the fraction to be in lowest terms.
+Neither proof requires the fraction to be in lowest terms. In the
+second proof, the positive linear combinations have a uniform
+lower bound, yet the powers of $x-1$ are arbitrarily small.
 \end{remark}
 
 \begin{cor}
@@ -289,8 +291,9 @@ a contradiction.
 \subsection{Sequences}
 
 \begin{defi}
-A sequence $(a_n)_{n=1}^{\infty}$ is an enumerated collection of
-objects in which order matters and repetitions are allowed.
+A sequence $(a_n)_{n=1}^{\infty}$ in a set $X$ is a function
+$\mathbb N\to X$, $n\mapsto a_n$. Order matters and repetitions
+are allowed.
 \end{defi}
 
 Getting progressively closer does not suffice: the sequence
@@ -595,39 +598,26 @@ expansion of $r$.
 Every $x\in[0,1)$ has a decimal expansion.
 \end{prop}
 \begin{proof}
-Construct the digits successively, always taking the largest
-digit for which the partial sum does not exceed $x$.
-
-Choose $d_1$ maximal with $d_1/10\le x$. Since $0\le x<1$,
-we have $0\le d_1\le9$, and maximality gives
+Construct the digits successively, maintaining the bound
 \[
-    0\le x-\frac{d_1}{10}<\frac1{10}.
+ s_n=\sum_{j=1}^n d_j10^{-j},\qquad 0\le x-s_n<10^{-n}.
 \]
-Next choose $d_2$ maximal with $d_2/100\le x-d_1/10$.
-The preceding bound ensures $0\le d_2\le9$, and maximality
-now gives
+Start with $s_0=0$. If $0\le x-s_{n-1}<10^{-(n-1)}$, choose
+$d_n$ to be the greatest integer not exceeding $10^n(x-s_{n-1})$.
+The bound on the previous remainder ensures $0\le d_n\le9$.
+Then
 \[
-    0\le x-\frac{d_1}{10}-\frac{d_2}{100}<\frac1{100}.
+ \begin{aligned}
+ s_n&=s_{n-1}+d_n10^{-n},\\
+ 0&\le x-s_n<10^{-n}.
+ \end{aligned}
 \]
-
-Inductively, put $s_0=0$ and suppose
-$0\le x-s_{n-1}<10^{-(n-1)}$. Choose $d_n\in\mathbb Z$
-maximal with
+The latter inequality follows from maximality of $d_n$.
+By induction the error bound holds for all $n$, and since
+$10^{-n}\to0$, we obtain
 \[
-    \frac{d_n}{10^n}\le x-s_{n-1},
-    \qquad s_n=s_{n-1}+\frac{d_n}{10^n}.
-\]
-Since $0\le 10^n(x-s_{n-1})<10$, we have $0\le d_n\le9$.
-By maximality, increasing $d_n$ by one would exceed the
-remaining error. Thus
-\[
-    0\le x-s_n<10^{-n}.
-\]
-Since $10^{-n}\to0$, the definition of convergence gives
-$s_n\to x$, so
-\[
-    x=\sum_{n=1}^{\infty}\frac{d_n}{10^n}
-     =0.d_1d_2d_3\ldots.
+ x=\lim_{n\to\infty}s_n
+ =\sum_{n=1}^{\infty}d_n10^{-n}=0.d_1d_2d_3\ldots.
 \]
 \end{proof}
 
@@ -949,9 +939,10 @@ position and zeros elsewhere:
 The increasingly long gaps allow exceptionally accurate
 rational approximations by truncating the decimal expansion.
 
-\paragraph{Proof outline.}
-First establish the following two facts about polynomials;
-then use them to prove Liouville's theorem.
+The proof compares two bounds on a polynomial evaluated at these
+truncations: a small upper bound from polynomial variation and a
+nonzero lower bound from its integer numerator. The following
+lemmas justify the two estimates.
 
 \begin{lemma}[Fact A: Bound on polynomial variation]
 For any polynomial $p$, there exists a constant $K$ such that
@@ -992,11 +983,11 @@ Thus $|x^j-y^j|\le j|x-y|$. By the triangle inequality,
 \begin{aligned}
     |p(x)-p(y)|
     &\le\sum_{j=1}^d |a_j||x^j-y^j|\\
-    &\le\sum_{j=1}^d j|a_j||x-y|\\
-    &\le\underbrace{\left(d\sum_{j=1}^d |a_j|\right)}_{K}|x-y|.
+    &\le\underbrace{\left(\sum_{j=1}^d j|a_j|\right)}_{K}|x-y|.
 \end{aligned}
 \]
-The constant $K$ depends only on the polynomial.
+The constant $K$ depends only on the polynomial; in particular
+$K\le d\sum_{j=1}^d|a_j|$.
 \end{proof}
 
 \begin{lemma}[Factor Theorem]
