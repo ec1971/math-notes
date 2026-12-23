@@ -2,7 +2,9 @@
 
 This repository documents my long-term independent study of mathematics, with an emphasis on proof-based learning and problem solving. I only recently began consolidating my notes in Git; the repository brings together material from earlier study as well as my current work.
 
-The emphasis is on understanding definitions and hypotheses, reconstructing proofs, solving problems independently, and connecting abstract ideas with calculation and visualization. The materials range from earlier study to current work and prepared reference chapters; their presence does not imply mastery or completion of a course. The notes are not official course materials.
+The emphasis is on understanding definitions and hypotheses, reconstructing proofs, solving problems independently, and connecting abstract ideas with calculation and visualization. The notes are not official course materials.
+
+> **Work in progress.** Much of this repository is still being developed: some notebooks contain detailed proofs and worked examples, while others are partial drafts or preliminary reference material. Even courses with full first-draft coverage are undergoing active review, revision and independent problem solving.
 
 ## Cambridge Mathematical Tripos — study tracker
 
@@ -93,30 +95,24 @@ Coverage measures how much of the course's broad syllabus is represented in the 
 
 Part IB offers optional lecture courses; this tracker is a map of the available subjects rather than a commitment to take them all. Computational projects are not included in the coverage figures.
 
-## Other notes
+## Beyond Cambridge
 
-<details>
-<summary>Earlier and supplementary study materials (PDF and LaTeX)</summary>
+Textbook-based and supplementary course notes, listed roughly in order of how extensively they have been developed.
 
-| Subject | PDF | LaTeX source |
-| --- | --- | --- |
-| AI and machine learning | [Read PDF](published/ai.pdf) | [Source](ai/main.tex) |
-| Analysis on manifolds | [Read PDF](published/analysis.pdf) | [Source](analysis/main.tex) |
-| Calculus | [Read PDF](published/calculus.pdf) | [Source](calculus/main.tex) |
-| Toronto neural networks and deep learning | [Read PDF](published/deep-learning-toronto.pdf) | [Source](deep-learning-toronto/main.tex) |
-| Fourier analysis | [Read PDF](published/fourier-analysis.pdf) | [Source](fourier-analysis/main.tex) |
-| IMPA measure theory lectures | [Read PDF](published/impa-measure-theory.pdf) | [Source](impa-measure-theory/main.tex) |
-| Linear algebra | [Read PDF](published/linear-algebra.pdf) | [Source](linear-algebra/main.tex) |
-| Markov chains | [Read PDF](published/markov-chains.pdf) | [Source](markov-chains/main.tex) |
-| Measure theory | [Read PDF](published/measure-theory.pdf) | [Source](measure-theory/main.tex) |
-| Study methods | [Read PDF](published/method.pdf) | [Source](method/main.tex) |
-| Number theory | [Read PDF](published/number-theory.pdf) | [Source](number-theory/main.tex) |
-| Part IA problem solving | [Read PDF](published/part-ia-problem-solving.pdf) | [Source](part-ia-problem-solving/main.tex) |
-| Probability | [Read PDF](published/probability.pdf) | [Source](probability/main.tex) |
-| Putnam and Beyond | [Read PDF](published/putnam.pdf) | [Source](putnam/main.tex) |
-| Topology | [Read PDF](published/topology.pdf) | [Source](topology/main.tex) |
+| Notes | Current scope |
+| --- | --- |
+| [AI and machine learning](published/ai.pdf) · [TeX](ai/main.tex) | Supervised learning, statistical inference, classification, clustering, optimization, SVMs |
+| [Analysis on manifolds](published/analysis.pdf) · [TeX](analysis/main.tex) | Multivariable differentiation, inverse and implicit function theorems, change of variables |
+| [Topology](published/topology.pdf) · [TeX](topology/main.tex) | Point-set foundations, connectedness, compactness |
+| [Fourier series](published/fourier-analysis.pdf) · [TeX](fourier-analysis/main.tex) | Orthogonality, coefficients, convergence, expansions |
+| [Measure theory — IMPA lectures](published/impa-measure-theory.pdf) · [TeX](impa-measure-theory/main.tex) | Measurable sets, set functions, Carathéodory's theorem |
+| [Neural networks and deep learning — Toronto](published/deep-learning-toronto.pdf) · [TeX](deep-learning-toronto/main.tex) | Regression, classification, multilayer perceptrons |
+| [Measure theory — Tao](published/measure-theory.pdf) · [TeX](measure-theory/main.tex) | Preliminary material and measure reference |
+| [Number theory](published/number-theory.pdf) · [TeX](number-theory/main.tex) | Divisibility |
+| [Probability — Shiryaev](published/probability.pdf) · [TeX](probability/main.tex) | Preliminaries |
+| [Putnam and Beyond](published/putnam.pdf) · [TeX](putnam/main.tex) | Problem collection; solutions pending |
 
-</details>
+**Supplementary Cambridge material:** [Calculus](published/calculus.pdf) ([TeX](calculus/main.tex)) · [Part IA problem-solving notes](published/part-ia-problem-solving.pdf) ([TeX](part-ia-problem-solving/main.tex)). Linear Algebra, Markov Chains and Methods are linked in the tracker above.
 
 ## References and attribution
 
