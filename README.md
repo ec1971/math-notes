@@ -51,22 +51,4 @@ make clean                   # remove auxiliary files; preserve PDFs
 
 Compiled subject PDFs live in `<subject>/build/main.pdf`; standalone outlines in `outlines/build/`. The `pdfs/` directory collects links to both. Generated PDFs are not committed. Each subject has a `main.tex` entry point and chapter files; shared formatting lives in [preamble.tex](preamble.tex).
 
-## Computational notebooks
-
-Jupyter notebooks complement the LaTeX notes with derivations, visual intuition and computational exploration. Examples:
-
-- [Change of variables](analysis/notebooks/02-section-17-change-of-variables.ipynb)
-- [Jordan measure](measure-theory/notebooks/02-jordan-measure.ipynb)
-- [Lebesgue measure](measure-theory/notebooks/03-lebesgue-measure.ipynb)
-- [Endomorphisms and invariants](linear-algebra/notebooks/01-endomorphisms.ipynb)
-- [Minimal polynomials](linear-algebra/notebooks/02-minimal-polynomial.ipynb)
-
-Create the environment with:
-
-```sh
-conda env create -f environment.yml
-conda run -n math-viz python -m ipykernel install --user --name math-viz --display-name "Python (math-viz)"
-./scripts/launch.sh
-```
-
 The [study and editing conventions](AGENTS.md) document the workflow, including source checks, proof-based exposition, and distinguishing exploratory work from established results.
