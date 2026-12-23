@@ -20,9 +20,6 @@ linearity extends to arbitrary finite linear combinations:
     T\left(\sum_{i=1}^n\lambda_i\mathbf x_i\right)
     =\sum_{i=1}^n\lambda_i T(\mathbf x_i).
 \]
-Indeed, separate the last summand and apply linearity and the
-inductive hypothesis.
-
 If $\{\mathbf e_1,\ldots,\mathbf e_n\}$ is a basis of $V$, then
 \[
     \mathbf x=\sum_{i=1}^n x_i\mathbf e_i
@@ -42,7 +39,7 @@ is the image of $\mathbf x\in V$. Define
     \boxed{\ker T=\{\mathbf x\in V:T(\mathbf x)=\mathbf 0_W\},}
 \]
 \[
-    \boxed{\operatorname{Im}T=\{\mathbf x'\in W:\mathbf x'=T(\mathbf x)\text{ for some }\mathbf x\in V\}.}
+    \boxed{\operatorname{Im}T=\{T(\mathbf x):\mathbf x\in V\}.}
 \]
 \end{defi}
 
@@ -100,8 +97,8 @@ $x_2=x_3$, so
     \ker T=\operatorname{span}\left\{
         \begin{pmatrix}2\\-1\\-1\end{pmatrix}\right\}.
 \]
-The images of the standard basis vectors span $\operatorname{Im}T$.
-Since $T(\mathbf e_3)=2T(\mathbf e_1)-T(\mathbf e_2)$,
+By linearity the images of the standard basis vectors span
+$\operatorname{Im}T$. Since $T(\mathbf e_3)=2T(\mathbf e_1)-T(\mathbf e_2)$,
 \[
     \operatorname{Im}T=\operatorname{span}\left\{
         \begin{pmatrix}3\\-1\\2\end{pmatrix},
@@ -171,9 +168,9 @@ $\operatorname{null}T=k$, giving the result.
 In the examples above, the pairs $(\operatorname{null}T,
 \operatorname{rank}T)$ are $(n,0)$ for the zero map, $(0,n)$ for
 the identity, and $(1,2)$ for the displayed map in $\mathbb R^3$.
-Naylor marks the proof of rank--nullity as non-examinable.
+The proof of rank--nullity is non-examinable.
 
-\begin{prop}[Corollary of rank--nullity]\label{cor:vm-rank-injectivity-surjectivity}
+\begin{prop}[Injectivity and surjectivity]\label{cor:vm-rank-injectivity-surjectivity}
 Let $T:V\to W$ be a linear map between finite-dimensional vector spaces.
 Then
 \[
@@ -186,9 +183,14 @@ In particular, if $\dim V=\dim W$, injectivity, surjectivity
 and bijectivity are equivalent.
 \end{prop}
 \begin{proof}
-By rank--nullity, $\operatorname{rank}T=\dim V$ if and only if
-$\operatorname{null}T=0$, i.e.\ $\ker T=\{\mathbf 0\}$.
-This is equivalent to injectivity.
+A linear map is injective if and only if $\ker T=\{\mathbf0\}$:
+\[
+ T(\mathbf x)=T(\mathbf y)
+ \iff T(\mathbf x-\mathbf y)=\mathbf0
+ \iff \mathbf x-\mathbf y\in\ker T.
+\]
+By rank--nullity, the trivial-kernel condition is equivalent to
+$\operatorname{rank}T=\dim V$.
 Since $\operatorname{Im}T$ is a subspace of $W$, it equals $W$
 if and only if $\dim\operatorname{Im}T=\dim W$.
 This is equivalent to surjectivity.
@@ -374,50 +376,37 @@ $\operatorname{Im}T=\mathbb R^n$.
 
 Let $T:\mathbb R^n\to\mathbb R^m$ be linear, with standard
 bases $\{\mathbf e_i\}_{i=1}^n$ and $\{\mathbf f_a\}_{a=1}^m$.
-Write
+Since $T$ is determined by its action on the basis, put
+$\mathbf C_i=T(\mathbf e_i)$ and collect these as columns:
 \[
-    \mathbf x=x_i\mathbf e_i=
-    \begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix},
-    \qquad
-    \mathbf x'=T(\mathbf x)=x'_a\mathbf f_a=
-    \begin{pmatrix}x'_1\\\vdots\\x'_m\end{pmatrix}.
+ M=(\mathbf C_1\ \cdots\ \mathbf C_n)
+ =\begin{pmatrix}
+ M_{11}&\cdots&M_{1n}\\
+ \vdots&&\vdots\\
+ M_{m1}&\cdots&M_{mn}
+ \end{pmatrix}.
 \]
-Since $T$ is determined by its action on the basis, collect
-the vectors $\mathbf C_i=T(\mathbf e_i)$ as the columns of
-an $m\times n$ matrix $M$:
+The $i$th column corresponds to the $i$th input basis vector;
+row $a$ gives output coordinate $a$.
+
+For $\mathbf x=x_i\mathbf e_i$, linearity gives
 \[
-    M=(\mathbf C_1\ \cdots\ \mathbf C_n)
-      =\begin{pmatrix}
-          M_{11}&\cdots&M_{1n}\\
-          \vdots&&\vdots\\
-          M_{m1}&\cdots&M_{mn}
-        \end{pmatrix}.
+ T(\mathbf x)=x_iT(\mathbf e_i)=x_i\mathbf C_i.
 \]
-Writing $\mathbf R_a$ for the $a$th row, we have
+Thus matrix-vector multiplication forms a linear combination
+of the columns:
 \[
-    (\mathbf C_i)_a=M_{ai}=(\mathbf R_a)_i.
+ \boxed{M\mathbf x
+  =(\mathbf C_1\ \cdots\ \mathbf C_n)
+     \begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix}
+  =\sum_{i=1}^n x_i\mathbf C_i.}
 \]
-By linearity,
+Equivalently, writing $\mathbf R_a$ for row $a$,
 \[
-    \mathbf x'=T(\mathbf x)
-        =T(x_i\mathbf e_i)
-        =x_iT(\mathbf e_i)
-        =x_i\mathbf C_i.
+ \boxed{x'_a=M_{ai}x_i=\mathbf R_a\cdot\mathbf x,
+        \qquad \mathbf x'=M\mathbf x.}
 \]
-Taking the $a$th component,
-\[
-    \begin{aligned}
-        x'_a&=(x_i\mathbf C_i)_a\\
-             &=x_i(\mathbf C_i)_a\\
-             &=M_{ai}x_i\\
-             &=\mathbf R_a\cdot\mathbf x.
-    \end{aligned}
-\]
-This defines matrix-vector multiplication:
-\[
-    \boxed{\mathbf x'=M\mathbf x,\qquad x'_a=M_{ai}x_i.}
-\]
-Conversely, every real $m\times n$ matrix defines a linear map
+Conversely, every $m\times n$ real matrix defines a linear map
 $\mathbb R^n\to\mathbb R^m$ by this formula.
 
 \subsubsection{Image and kernel}
@@ -854,7 +843,7 @@ multiplication by $M$. The matrix depends on the choice of
 bases; the linear map itself does not.
 
 \begin{eg}[A matrix space as the domain]
-For an example from the supplementary reference, let $V=M_{2\times2}(\mathbb R)$, with the
+Let $V=M_{2\times2}(\mathbb R)$, with the
 basis $E_{11},E_{12},E_{21},E_{22}$, where $E_{ij}$ has its only
 nonzero entry, a $1$, at $(i,j)$. For the linear map
 \[
@@ -947,7 +936,7 @@ has an inverse $A^{-1}$ satisfying
 \]
 \end{defi}
 For square matrices, a left inverse implies injectivity and a
-right inverse implies surjectivity. By Corollary~\ref{cor:vm-rank-injectivity-surjectivity}, either
+right inverse implies surjectivity. By the rank--nullity consequence in Section~\ref{cor:vm-rank-injectivity-surjectivity}, either
 condition implies the other. If both inverses exist,
 $B=B(AC)=(BA)C=C$, so the inverse is unique.
 If $\mathbf x'=M\mathbf x$ with $M$ invertible, then
@@ -1029,18 +1018,8 @@ For matrices of the appropriate sizes,
 \]
 \end{prop}
 \begin{proof}
-Exchanging the indices twice restores the original entry.
-For the linear combination, entrywise,
-\[
-\begin{aligned}
- [(\alpha A+\beta B)^\top]_{ia}
- &= (\alpha A+\beta B)_{ai}\\
- &= \alpha A_{ai}+\beta B_{ai}\\
- &= \alpha(A^\top)_{ia}+\beta(B^\top)_{ia}\\
- &= (\alpha A^\top+\beta B^\top)_{ia}.
-\end{aligned}
-\]
-For the product, take $A$ of size $m\times n$ and
+The first two identities follow directly by exchanging the
+indices. For the product, take $A$ of size $m\times n$ and
 $B$ of size $n\times p$. Then
 \[
  \begin{aligned}
@@ -1050,43 +1029,30 @@ $B$ of size $n\times p$. Then
   = (B^\top A^\top)_{ra}.
  \end{aligned}
 \]
-In the middle step only scalar entries are commuted. The row of
-$A$ and column of $B$ used on the first line become a column of
-$A^\top$ and a row of $B^\top$, respectively; this is why the
-matrix factors reverse order.
+Only scalar entries were commuted. A row of $A$ and a column
+of $B$ become a column of $A^\top$ and a row of $B^\top$,
+which explains the reversed order.
 \end{proof}
 
-For $\mathbf x=(x_1,\ldots,x_n)^\top$ and
-$\mathbf y=(y_1,\ldots,y_n)^\top$ in $\mathbb R^n$, a column
-vector is an $n\times1$ matrix and its transpose is a
-$1\times n$ matrix. In full matrix notation,
+For real column vectors $\mathbf x,\mathbf y$, consider the two
+possible products:
 \[
- (\mathbf x)_{i1}=x_i,\qquad
- (\mathbf x^\top)_{1i}=x_i.
+ \begin{array}{c|c|c}
+ \text{Product}&\text{Size}&\text{Entry}\\ \hline
+ \mathbf x^\top\mathbf y & 1\times1 & x_i y_i\\
+ \mathbf y\mathbf x^\top & n\times n & y_i x_j
+ \end{array}
 \]
-We usually suppress the index whose only possible value is $1$.
-
-The product $\mathbf x^\top\mathbf y$ is a $1\times1$ matrix.
-By the usual matrix multiplication rule,
+In full matrix notation, $(\mathbf x)_{i1}=x_i$ and
+$(\mathbf x^\top)_{1i}=x_i$; the index whose only value is $1$
+is usually suppressed. Hence
 \[
- \begin{aligned}
- (\mathbf x^\top\mathbf y)_{11}
- &= (\mathbf x^\top)_{1k}(\mathbf y)_{k1}\\
- &=x_k y_k=\mathbf x\cdot\mathbf y.
- \end{aligned}
+ \mathbf x^\top\mathbf y=\mathbf x\cdot\mathbf y,\qquad
+ (\mathbf y\mathbf x^\top)\mathbf v
+     =\mathbf y(\mathbf x\cdot\mathbf v).
 \]
-Identifying a $1\times1$ matrix with its sole entry, we obtain
-$\mathbf x^\top\mathbf y=\mathbf x\cdot\mathbf y$.
-
-Reversing the order gives the outer product
-$\mathbf y\mathbf x^\top$, an $n\times n$ matrix. Its entries are
-\[
- (\mathbf y\mathbf x^\top)_{ij}
- =(\mathbf y)_{i1}(\mathbf x^\top)_{1j}=y_i x_j.
-\]
-Here the contracted index has only one possible value, while
-$i$ and $j$ remain free. In particular, the outer product
-acts by $\mathbf v\mapsto\mathbf y(\mathbf x\cdot\mathbf v)$.
+The first is the inner product (identifying a $1\times1$ matrix
+with its entry); the second is an outer product.
 
 \begin{defi}[Symmetric and antisymmetric matrices]
 A square matrix $M$ is symmetric if $M^\top=M$, equivalently
@@ -1169,41 +1135,21 @@ For matrices of the appropriate sizes,
 \]
 \end{prop}
 \begin{proof}
-Both transposition and conjugation are involutions:
+Conjugation and transposition commute and are involutions.
+The first identity follows by applying each twice; the second
+follows by conjugating the coefficients of a linear combination.
+For the product,
 \[
- [(M^\dagger)^\dagger]_{ij}
- =\overline{(M^\dagger)_{ji}}
- =\overline{\overline{M_{ij}}}=M_{ij}.
-\]
-Transposition preserves linear combinations, while conjugation
-conjugates their coefficients:
-\[
-\begin{aligned}
- [(\alpha A+\beta B)^\dagger]_{ij}
- &=\overline{(\alpha A+\beta B)_{ji}}\\
- &=\overline{\alpha A_{ji}+\beta B_{ji}}\\
- &=\overline\alpha\,\overline{A_{ji}}
-   +\overline\beta\,\overline{B_{ji}}\\
- &=\overline\alpha(A^\dagger)_{ij}
-   +\overline\beta(B^\dagger)_{ij}\\
- &=(\overline\alpha A^\dagger+\overline\beta B^\dagger)_{ij}.
-\end{aligned}
-\]
-For the product, conjugation preserves the order of the factors,
-while transposition reverses it:
-\[
-\begin{aligned}
+ \begin{aligned}
  [(AB)^\dagger]_{ij}
- &=\overline{(AB)_{ji}}\\
  &=\overline{A_{jk}B_{ki}}\\
- &=\overline{A_{jk}}\,\overline{B_{ki}}\\
  &=\overline{B_{ki}}\,\overline{A_{jk}}\\
- &=(B^\dagger)_{ik}(A^\dagger)_{kj}\\
- &=(B^\dagger A^\dagger)_{ij}.
-\end{aligned}
+ &=(B^\dagger)_{ik}(A^\dagger)_{kj}
+  =(B^\dagger A^\dagger)_{ij}.
+ \end{aligned}
 \]
-The fourth equality uses commutativity of scalar multiplication.
-The identities follow by equality of the corresponding entries.
+Conjugation preserves the order of matrix products; transposition
+reverses it, as in the real case.
 \end{proof}
 
 For $\mathbf z,\mathbf w\in\mathbb C^n$, the Hermitian inner
@@ -1412,7 +1358,7 @@ Conversely, if $U$ preserves the Hermitian inner product, then
  =\mathbf z^\dagger\mathbf w
  \qquad\text{for all }\mathbf z,\mathbf w\in\mathbb C^n.
 \]
-For any matrix $M$, $\mathbf e_i^\dagger M\mathbf e_j=M_{ij}$:
+For any $n\times n$ matrix $M$, $\mathbf e_i^\dagger M\mathbf e_j=M_{ij}$:
 multiplication on the right selects the $j$th column, and
 multiplication on the left selects its $i$th entry.
 Taking $\mathbf z=\mathbf e_i$ and $\mathbf w=\mathbf e_j$ gives
