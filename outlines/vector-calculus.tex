@@ -1,0 +1,1265 @@
+% Independently reconstructed from Daniel Naylor, Vector Calculus (24 May 2023).
+% Standalone operational reference. Build: latexmk -pdf -outdir=outlines/build outlines/vector-calculus.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage{amsmath,amssymb,mathtools,booktabs,tabularx,array,needspace,enumitem,fancyhdr,microtype}
+\usepackage[a4paper,left=19mm,right=19mm,top=18mm,bottom=18mm,includeheadfoot,
+ headheight=13pt,headsep=8pt,footskip=19pt]{geometry}
+\usepackage[hidelinks,pdftitle={Vector Calculus: Course Reference},pdfauthor={Jingchao Liu}]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\ord}{o}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Img}{Im}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SO}{SO}
+\newcommand{\OO}{\mathrm O}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Mob}{\mathcal M}
+\newcommand{\Cinf}{\mathbb C_\infty}
+\newcommand{\powset}{\mathcal P}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\DeclareMathOperator{\im}{Im}
+\newcommand{\src}[1]{\hfill\textnormal{\footnotesize\itshape Naylor pp.~#1}}
+\newcommand{\topic}[2]{\par\Needspace{5\baselineskip}\subsection{#1}\vspace{-1.5ex}\noindent{\footnotesize\itshape Naylor pp.~#2}\par\nobreak\smallskip}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\term}[1]{\par\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\proofidea}{\term{Key argument}}
+\newcommand{\use}{\term{Method}}
+\newcommand{\eg}{\term{Example}}
+\newcommand{\warn}{\term{Caution}}
+\newcommand{\scope}[1]{\par\noindent\textit{Scope in Naylor:} #1\par}
+\newenvironment{lookup}[1]{\par\smallskip\noindent\renewcommand{\arraystretch}{1.18}%
+  \tabularx{\linewidth}{@{}#1@{}}\toprule}{\bottomrule\endtabularx\par\smallskip}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt plus .8pt minus .5pt}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\setlist[itemize]{leftmargin=1.4em,label=--,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=1pt,topsep=3pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Vector Calculus}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[L]{\small\hyperlink{contents}{Contents}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection. #1}{}}
+\setcounter{tocdepth}{2}
+\makeatletter
+\renewcommand*\l@section[2]{\addvspace{2pt}\@dottedtocline{1}{0em}{1.5em}{\bfseries #1}{\bfseries #2}}
+\makeatother
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\grad}{\nabla}
+\newcommand{\curl}{\nabla\times}
+\newcommand{\dv}{\nabla\cdot}
+\newcommand{\lap}{\nabla^2}
+\newcommand{\rr}{\vct r}
+\newcommand{\xx}{\vct x}
+\newcommand{\Fv}{\vct F}
+\newcommand{\Gv}{\vct G}
+\newcommand{\nn}{\vct n}
+\newcommand{\ee}{\vct e}
+\newcommand{\ttv}{\vct t}
+\newcommand{\bb}{\vct b}
+\newcommand{\dS}{\dd\vct S}
+\newcommand{\dx}{\dd\xx}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\begin{document}
+\thispagestyle{empty}
+{\small Cambridge Mathematics\enspace$\cdot$\enspace Part IA\par}
+\vspace{4pt}
+{\LARGE\bfseries Vector Calculus\par}
+{\large Course Reference\hfill\normalsize Jingchao Liu\par}
+\vspace{4pt}\hrule height .6pt\vspace{4pt}
+{\small Primary source: Daniel Naylor, \emph{Vector Calculus}, 24 May 2023.
+Reconstructed across all six chapters; selected useful consequences and
+supplements from the prepared notebook are incorporated. Page references
+are to Naylor. Emphasis on choosing a parametrisation, constructing
+differential elements, applying integral theorems with the correct orientation,
+and recovering the essentials of the proofs. Non-examinable material is
+marked as in Naylor. This reference does not indicate completed study.\par}
+\hypertarget{contents}{}{\footnotesize\setlength{\parskip}{0pt}\setlength{\baselineskip}{9pt}\tableofcontents}
+\vspace{4pt}
+{\small\textbf{Before applying a result:}
+Check the domain and singularities; scalar versus oriented element;
+coordinate Jacobian and coverage; boundary orientation and every component;
+potential sign, boundary data and compatibility; basis and index convention.
+\par}
+\clearpage
+\term{Choosing a method}
+\begin{lookup}{p{.36\linewidth}Y}
+\textbf{Problem structure}&\textbf{First approach}\\\midrule
+Length, curvature, torsion & Parametrise; differentiate; use speed, unit tangent and Frenet formulae.\\
+Work/circulation along a curve & Test for a potential; for a closed curve consider Green or Stokes; otherwise integrate $\Fv\cdot\xx'$.\\
+Area or volume & Draw domain and coordinate ranges; choose symmetry-adapted variables; include absolute Jacobian.\\
+Surface area or scalar integral & Find parametrisation and magnitude of tangent cross product.\\
+Flux across a surface & Choose orientation and vector area element. If closed, try divergence theorem; if open, add a cap and subtract its flux.\\
+Grad, div, curl & Cartesian index notation for algebra; scale factors for orthogonal coordinates. Check singularities.\\
+Potential exists? & Curl-free on a simply connected domain gives scalar potential; div-free on $\R^3$ gives vector potential. Check global domain.\\
+Conservation law & Integrate density over a fixed volume; outward flux and sources give local continuity equation.\\
+Poisson or Laplace & Use symmetry to reduce PDE, enforce boundary/interface conditions, verify uniqueness.\\
+Tensor computation & Fix passive basis convention; use index contractions, symmetry, isotropic forms and traces before component integrals.\\
+\end{lookup}
+\term{The integral dictionary}
+\begin{lookup}{p{.23\linewidth}p{.35\linewidth}Y}
+\textbf{Element}&\textbf{Parametrised form}&\textbf{Effect of orientation}\\\midrule
+Line $\dd s$&$|\xx'(t)|\dd t$&None (length element)\\
+Vector line $\dx$&$\xx'(t)\dd t$&Path reversal changes sign\\
+Surface $\dd S$&$|\xx_u\times\xx_v|\dd u\dd v$&None\\
+Vector area $\dS$&$\pm(\xx_u\times\xx_v)\dd u\dd v$&Normal reversal changes sign\\
+Volume $\dd V$&$|\det D\xx|\dd u\dd v\dd w$&None\\
+\end{lookup}
+A parametrisation specifies the points at which a field is evaluated; its
+derivatives determine the measure and direction. Substitute the coordinates
+into the integrand as well as changing the differential element and bounds.
+\section{Curves}
+\topic{Parametrisation, tangent and arc length}{3--6}
+A parametrised curve is a map $\xx:I\subseteq\R\to\R^n$; the image is
+the geometric curve, the parameter also records traversal. In a fixed
+Cartesian orthonormal basis $\xx=x_i\ee_i$,
+$\dot\xx=\dot x_i\ee_i$. A regular parametrisation has $\dot\xx\ne0$
+everywhere. Smoothness alone need not give regularity:
+$(t^3,t^3)$ parametrises a line but has zero velocity at $0$.
+\[
+\xx(t+h)=\xx(t)+h\dot\xx(t)+o(h),\qquad
+\dx=\dot\xx\dd t.
+\]
+For $C^2$ curves the error is $O(h^2)$. Tangent direction is invariant
+up to sign under regular reparametrisation $t=t(u)$:
+$\xx_u=\xx_t t'(u)$; speed is not invariant.
+Product rules:
+$(f\vct a)'=f'\vct a+f\vct a'$, 
+$(\vct a\cdot\vct b)'=\vct a'\cdot\vct b+\vct a\cdot\vct b'$,
+$(\vct a\times\vct b)'=\vct a'\times\vct b+\vct a\times\vct b'$.
+\term{Arc length} Fix $t_0$ and define oriented arc-length parameter
+$s(t)=\int_{t_0}^t|\dot\xx(u)|\dd u$. For $a<b$,
+\[
+\boxed{L=\int_a^b|\dot\xx|\dd t,\quad
+\frac{\dd s}{\dd t}=|\dot\xx|,\quad
+\ttv=\frac{\dd\xx}{\dd s}=\frac{\dot\xx}{|\dot\xx|}.}
+\]
+Since $s$ is strictly increasing along a regular curve, it can replace $t$;
+then $|\ttv|=1$. Scalar length is invariant under monotone regular changes
+of parameter (use absolute derivative in the substitution); reversing the
+orientation reverses $\ttv$. A curve traced twice counts twice in its
+integrals unless the intended geometric curve is traversed once.
+\topic{Frenet frame, curvature and torsion}{6--9}
+For a regular $C^3$ curve in $\R^3$ with nonzero curvature,
+\[
+\kappa=\left|\frac{\dd\ttv}{\dd s}\right|,\quad
+\nn=\frac{1}{\kappa}\frac{\dd\ttv}{\dd s},\quad
+\bb=\ttv\times\nn.
+\]
+The principal normal points to the centre of the osculating circle, whose
+radius is $1/\kappa$. $\ttv\cdot\nn=0$ by differentiating
+$\ttv\cdot\ttv=1$. The osculating plane is spanned by $\ttv,\nn$.
+The orthonormal Frenet frame obeys
+\[
+\boxed{\frac{\dd\ttv}{\dd s}=\kappa\nn,\qquad
+\frac{\dd\nn}{\dd s}=-\kappa\ttv+\tau\bb,\qquad
+\frac{\dd\bb}{\dd s}=-\tau\nn.}
+\]
+The last equation defines signed torsion. Since $\bb'$ is orthogonal
+to both $\bb$ and $\ttv$ (differentiate the dot products), it is a multiple
+of $\nn$; the middle formula follows by orthonormality. Planar curves
+with $\kappa>0$ have $\tau=0$; conversely vanishing torsion on a connected
+interval gives constant binormal and hence a fixed plane.
+\term{Parameter-independent computation}
+\[
+\boxed{\kappa=\frac{|\dot\xx\times\ddot\xx|}{|\dot\xx|^3},\quad
+\tau=\frac{(\dot\xx\times\ddot\xx)\cdot\dddot\xx}
+{|\dot\xx\times\ddot\xx|^2}.}
+\]
+Indeed $\dot\xx=v\ttv$ and $\ddot\xx=\dot v\ttv+v^2\kappa\nn$;
+their cross product is $v^3\kappa\bb$. The $\bb$ component of the third
+derivative is $v^3\kappa\tau$. These also show tangential acceleration
+$\dot v\ttv$ and normal acceleration $v^2\kappa\nn$.
+\eg Helix $\xx(t)=(a\cos t,a\sin t,bt)$, $a>0$:
+$v=\sqrt{a^2+b^2}$, $\kappa=a/(a^2+b^2)$, $\tau=b/(a^2+b^2)$.
+Circle ($b=0$): $\kappa=1/a$, $\tau=0$. Straight line:
+$\kappa=0$; principal normal, binormal and torsion not defined by Frenet.
+\term{Curve reconstruction}
+With continuous prescribed $\kappa>0,\tau$, Frenet equations are a linear
+first-order system in the frame, preserving all inner products. Given an
+initial oriented orthonormal frame the solution is unique; integrate
+$\xx'=\ttv$ (derivative in $s$) with initial position. Thus arc-length
+curvature and signed torsion determine a space curve up to translation and
+proper rotation (reflection changes the sign of torsion).
+\topic{Scalar and vector line integrals}{9--12}
+For $C:\xx(t)$, $a\le t\le b$, scalar field $f$ and vector field $\Fv$,
+\[
+\boxed{\int_C f\dd s=\int_a^b f(\xx(t))|\dot\xx(t)|\dd t,
+\qquad
+\int_C\Fv\cdot\dx=\int_a^b\Fv(\xx(t))\cdot\dot\xx(t)\dd t.}
+\]
+Both are invariant under orientation-preserving reparametrisation.
+Only the vector integral changes sign when $C$ is reversed.
+Scalar $f=1$ gives length; a line density $f$ gives total mass.
+Vector integral is work along a path, or circulation $\oint_C$ if closed.
+Integrals are additive under concatenation of piecewise smooth paths.
+\use Write $\xx(t)$ with explicit limits and order, then evaluate the field
+at $\xx(t)$, multiply by the correct element, integrate. For vector
+$\Fv=(P,Q,R)$ use $P\dd x+Q\dd y+R\dd z$ if simpler.
+\eg From $(0,0)$ to $(1,1)$ for $\Fv=(y,0)$, the straight line
+$(t,t)$ gives $1/2$; the horizontal then vertical path gives $0$.
+Thus endpoint equality alone does not imply path independence.
+Along the same segment, $\int_C y\dd s=\sqrt2/2$, independent of reversal.
+\topic{Gradient, conservative fields and exact differentials}{12--16}
+For a differentiable scalar field $\phi$ on an open set,
+\[
+\phi(\xx+\vct h)=\phi(\xx)+\grad\phi(\xx)\cdot\vct h+o(|\vct h|),
+\quad
+\grad\phi=\pd{\phi}{x_i}\ee_i,\quad
+\frac{\dd}{\dd t}\phi(\xx(t))=\grad\phi\cdot\dot\xx.
+\]
+If $C^2$, the error is $O(|\vct h|^2)$ locally. Existence of partials
+alone need not imply differentiability; continuous first partials suffice.
+For a unit direction $\vct u$, $D_{\vct u}\phi=\vct u\cdot\grad\phi$;
+largest directional derivative $|\grad\phi|$, attained in gradient
+direction if nonzero.
+\term{Fundamental theorem of line integrals}
+On an open path-connected domain, for continuous $\Fv$,
+\[
+\boxed{\Fv=\grad\phi
+\iff\text{path independence}
+\iff\oint_C\Fv\cdot\dx=0\ \text{for every closed path }C.}
+\]
+When $\Fv=\grad\phi$, $\int_{A}^{B}\Fv\cdot\dx=\phi(B)-\phi(A)$
+by the chain rule. Conversely fix a base point $A$ and define
+$\phi(\xx)=\int_A^{\xx}\Fv\cdot\dx$; path independence makes this
+well-defined. For small coordinate increment $h\ee_i$ use a final straight
+segment; $[\phi(\xx+h\ee_i)-\phi(\xx)]/h\to F_i(\xx)$ by continuity.
+Hence $\grad\phi=\Fv$. Equivalence with zero closed integrals follows
+by concatenating one path with the reverse of the other.
+Potentials are unique up to a constant on connected domains.
+\term{Finding a potential}
+Necessary condition for $C^1$ $\Fv$: $\partial_i F_j=\partial_jF_i$,
+equivalently $\curl\Fv=0$ in three dimensions. On star-shaped or
+simply connected open domains this is sufficient. In coordinates:
+integrate $F_1$ in $x_1$, introducing an arbitrary function of the other
+variables; match remaining partials successively. Or integrate $\Fv$
+along a convenient piecewise coordinate path in its domain.
+For star-shaped domain with centre $A$, one can use
+$\phi(\xx)=\int_0^1\Fv(A+t(\xx-A))\cdot(\xx-A)\dd t$.
+Differentiating and using equal mixed partials of components yields
+$\partial_i\phi=\int_0^1\frac{\dd}{\dd t}[tF_i(A+t(\xx-A))]\dd t=F_i(\xx)$.
+\eg $\Fv=(2xy+z,x^2,x)$ gives $\phi=x^2y+xz+C$.
+A differential $P\dd x+Q\dd y+R\dd z$ is exact if it equals $\dd\phi$;
+the mixed partial test checks closedness, not automatically global exactness.
+\warn On $\R^2\setminus\{0\}$,
+$\Fv=(-y,x)/(x^2+y^2)$ has zero scalar curl but
+$\oint_{|\xx|=1}\Fv\cdot\dx=2\pi$. Locally $\Fv=\grad\varphi$
+(the polar angle), which is not a single-valued global potential.
+Extend to $\R^3$ with the $z$-axis removed for the same obstruction.
+\term{Mechanics convention} For a conservative force one often writes
+$\Fv=-\grad U$ instead of $+\grad\phi$. Then work is $U(A)-U(B)$;
+from $m\ddot\xx=\Fv$,
+$\frac{\dd}{\dd t}(\tfrac12m|\dot\xx|^2+U)=0$ for time-independent $U$.
+\section{Surfaces and volumes}
+\topic{Area integrals, Fubini and change of variables}{17--23}
+For a suitable planar domain $D$ and scalar integrand $f$, area integral
+$\iint_D f\dd A$ is a limit of sums $\sum_j f(\xx_j)\Delta A_j$.
+Fubini (for continuous fields on suitable bounded regions, or absolutely
+integrable cases) permits slicing:
+\[
+\iint_D f\dd A
+=\int_a^b\int_{x_-(y)}^{x_+(y)}f(x,y)\dd x\dd y
+=\int_c^d\int_{y_-(x)}^{y_+(x)}f(x,y)\dd y\dd x.
+\]
+The bounds describe the same domain; split it into pieces if a slice
+has disconnected intervals. For nonnegative functions the iterated
+integrals also agree as extended values. Conditional improper integrals
+need separate care.
+\term{Change of variables}
+Let $\xx=\xx(u,v)$ be smooth and one-to-one with nonsingular derivative
+on the interior of parameter domain $D'$, mapping onto $D$ up to
+negligible boundary pieces. Then
+\[
+\boxed{\iint_D f(x,y)\dd A=
+\iint_{D'}f(\xx(u,v))
+\left|\frac{\partial(x,y)}{\partial(u,v)}\right|\dd u\dd v.}
+\]
+The determinant belongs to the map from new to old variables, not its
+inverse. For an inverse coordinate change the Jacobians are reciprocal
+where nonsingular. A small parameter rectangle maps approximately to a
+parallelogram spanned by $\xx_u\dd u,\xx_v\dd v$; its area yields
+the absolute determinant. Negative determinant still gives positive area.
+\term{Plane polar coordinates}
+\[
+x=\rho\cos\varphi,\quad y=\rho\sin\varphi,\quad
+\rho\ge0,\quad 0\le\varphi<2\pi,\quad
+\boxed{\dd A=\rho\dd\rho\dd\varphi.}
+\]
+Use a restricted angular interval for a sector and explicit radial bounds;
+the origin and a chosen angle seam may have redundant coordinates but
+are negligible for regular area integrals.
+\eg Quarter disk of radius $R$:
+$\int_0^{\pi/2}\int_0^R \exp(-\rho^2/2)\rho\dd\rho\dd\varphi
+=\frac\pi2(1-e^{-R^2/2})$. Letting $R\to\infty$ and using the
+product integral by Fubini yields
+$\int_0^\infty e^{-x^2/2}\dd x=\sqrt{\pi/2}$,
+or $\int_{-\infty}^{\infty}e^{-x^2}\dd x=\sqrt\pi$.
+\topic{Volume integrals and standard coordinates}{23--27}
+Triple integrals use the analogous slicing, e.g.
+$\iiint_V f\dd V=\iint_D\int_{z_-(x,y)}^{z_+(x,y)} f\dd z\dd A$.
+For a nonsingular, injective coordinate change on the interior,
+\[
+\boxed{\dd V=|\xx_u\cdot(\xx_v\times\xx_w)|\dd u\dd v\dd w
+=\left|\frac{\partial(x,y,z)}{\partial(u,v,w)}\right|\dd u\dd v\dd w.}
+\]
+The determinant is the oriented volume of a small parallelepiped; take
+absolute value for integration. Coordinate seams/poles may be handled
+by limits or multiple patches. Do not integrate over overlapping images
+unless multiplicity is intended.
+\begin{lookup}{p{.23\linewidth}Y}
+\textbf{Coordinates}&\textbf{Mapping, ranges and measure}\\\midrule
+Cartesian $(x,y,z)$ & $\dd V=\dd x\dd y\dd z$.\\
+Cylindrical $(\rho,\varphi,z)$ & $(\rho\cos\varphi,\rho\sin\varphi,z)$, $\rho\ge0$, $0\le\varphi<2\pi$. $\dd V=\rho\dd\rho\dd\varphi\dd z$.\\
+Spherical $(r,\theta,\varphi)$ & $(r\sin\theta\cos\varphi,r\sin\theta\sin\varphi,r\cos\theta)$, $r\ge0$, $0\le\theta\le\pi$ (colatitude), $0\le\varphi<2\pi$. $\dd V=r^2\sin\theta\dd r\dd\theta\dd\varphi$.\\
+\end{lookup}
+For radial $f(r)$ on a ball of radius $R$,
+$\iiint_{B_R}f\dd V=4\pi\int_0^R f(r)r^2\dd r$;
+on full spherical shell change radial limits. In $\R^2$, disk analog
+$2\pi\int_0^R f(\rho)\rho\dd\rho$.
+Cylinder and sphere intersection: use $z=\pm\sqrt{R^2-\rho^2}$
+or convert constraints to $r,\theta,\varphi$.
+\eg Ball with axial cylindrical hole of radius $a<R$:
+$\rho\in[a,R]$, $|z|\le\sqrt{R^2-\rho^2}$ so remaining volume
+$4\pi\int_a^R\rho\sqrt{R^2-\rho^2}\dd\rho=\frac{4\pi}{3}(R^2-a^2)^{3/2}$.
+\term{Mass and centre of mass}
+For density $\mu(\xx)\ge0$,
+\[
+M=\iiint_V\mu\dd V,\qquad
+\bar\xx=\frac1M\iiint_V\xx\mu\dd V\quad(M>0).
+\]
+Use symmetry first: a reflection-symmetric body and density yield zero
+first moment normal to the symmetry plane. For uniform solid upper
+hemisphere, $M=2\pi\mu R^3/3$, $\bar x=\bar y=0$ and
+\[
+M\bar z=2\pi\mu\int_0^Rr^3\dd r\int_0^{\pi/2}\cos\theta\sin\theta\dd\theta
+=\frac{\pi\mu R^4}{4},\qquad \bar z=3R/8.
+\]
+For a thin lamina or wire replace $\dd V$ by $\dd A$, $\dd S$ or $\dd s$
+and use the corresponding density.
+\topic{Surfaces, normals and orientation}{28--31}
+Two descriptions: implicit level surface $H(\xx)=0$, or parametric
+$\xx(u,v)$ on planar domain $D$. If $\grad H\ne0$ on the level set,
+$\grad H$ is a normal: tangent curves satisfy
+$0=\frac{\dd}{\dd t}H(\xx(t))=\grad H\cdot\dot\xx$.
+A regular parametrisation has $\xx_u\times\xx_v\ne0$.
+\[
+\boxed{\nn=\pm\frac{\grad H}{|\grad H|}
+\quad\text{or}\quad
+\nn=\pm\frac{\xx_u\times\xx_v}{|\xx_u\times\xx_v|}.}
+\]
+For boundary of a solid $H\le0$ the $+\grad H$ direction is outward.
+For a graph $\xx=(x,y,h(x,y))$, the upward vector normal
+$\xx_x\times\xx_y=(-h_x,-h_y,1)$.
+For sphere $|\xx|=R>0$ the outward unit normal is $\xx/R$.
+\term{Orientation} An orientable surface admits a continuous choice
+of unit normal (piecewise smooth where necessary). Sphere is orientable;
+M\"obius strip is not. Closed in the geometric sense: compact without
+boundary. A surface boundary $\partial S$ may have several closed curve
+components or be empty. On a consistently oriented surface the induced
+boundary orientation has $\ttv\times\nn$ pointing out of the surface,
+where $\ttv$ is the positive unit boundary tangent;
+equivalently the surface is on the left when traversed with head in
+direction $\nn$. With upward normal, positive planar boundary is
+anticlockwise as viewed from above.
+\topic{Scalar surface integrals, flux and reparametrisation}{31--34}
+The tangent parallelogram area gives
+\[
+\boxed{\dd S=|\xx_u\times\xx_v|\dd u\dd v,\qquad
+\dS=\nn\dd S=\pm(\xx_u\times\xx_v)\dd u\dd v.}
+\]
+\[
+\int_S f\dd S=\iint_D f(\xx)|\xx_u\times\xx_v|\dd u\dd v,\quad
+\int_S\Fv\cdot\dS=\pm\iint_D\Fv(\xx)\cdot(\xx_u\times\xx_v)\dd u\dd v.
+\]
+If $(u,v)=(u(p,q),v(p,q))$, then
+$\xx_p\times\xx_q=\frac{\partial(u,v)}{\partial(p,q)}
+(\xx_u\times\xx_v)$ by bilinearity and antisymmetry. The scalar integral
+uses absolute determinant; the oriented flux remains invariant when
+orientation is preserved (or the sign is adjusted). Scalar integral
+with $f=1$ gives surface area.
+\begin{lookup}{p{.36\linewidth}Y}
+\textbf{Surface}&\textbf{Useful signed element}\\\midrule
+Graph $z=h(x,y)$& Upward $(-h_x,-h_y,1)\dd x\dd y$; scalar factor $\sqrt{1+h_x^2+h_y^2}$.\\
+Sphere $r=R$& Outward $R^2\sin\theta\,\hat{\vct r}\dd\theta\dd\varphi$.\\
+Cylinder $\rho=R$& Outward $R\hat{\boldsymbol\rho}\dd\varphi\dd z$.\\
+Plane with unit normal $\nn$& $\nn\dd S$; projection onto $xy$-plane has $\dd A=|\nn\cdot\hat{\vct z}|\dd S$.\\
+Level set $H=0$, $H_z\ne0$& Graph locally, upward $\grad H/H_z\dd x\dd y$; choose sign for orientation.\\
+\end{lookup}
+\eg Spherical cap $r=R$, $0\le\theta\le\alpha$: area
+$2\pi R^2(1-\cos\alpha)$. For constant field $\Fv=k\hat{\vct z}$,
+outward flux
+$2\pi kR^2\int_0^\alpha\cos\theta\sin\theta\dd\theta
+=\pi kR^2\sin^2\alpha$, the signed projected disk area times $k$.
+\use For a closed piecewise smooth surface, sum all patches with outward
+normal. For an open surface, choose normal explicitly and check a sample
+point against the cross product. For flux use the unnormalised vector
+element directly; do not multiply by its length a second time.
+\topic{Gaussian curvature and Gauss--Bonnet (non-examinable)}{35--36}
+At a smooth surface point, the extreme \emph{signed} normal curvatures
+$\kappa_1,\kappa_2$ are principal curvatures; their product
+$K=\kappa_1\kappa_2$ is Gaussian curvature, independent of normal sign.
+For compact connected orientable surface of genus $g$ without boundary,
+$\int_S K\dd S=4\pi(1-g)$. For a geodesic triangle bounding a disk,
+with interior angles $\alpha,\beta,\gamma$,
+$\alpha+\beta+\gamma-\pi=\int_\triangle K\dd S$.
+For a sphere, $K=1/R^2$; the angle excess equals area divided by $R^2$.
+Flat regions give Euclidean triangle angle sum. These relate local geometry
+to global topology, but are not examinable in Naylor.
+\section{Grad, div and curl}
+\topic{Cartesian differential operators and radial fields}{37--40}
+In a fixed orthonormal Cartesian basis, let $\partial_i=\partial/\partial x_i$.
+Nabla is $\grad=\ee_i\partial_i$. For sufficiently smooth fields,
+\[
+\boxed{\begin{aligned}
+(\grad f)_i&=\partial_i f,\quad
+\dv\Fv=\partial_i F_i,\quad
+(\curl\Fv)_i=\epsilon_{ijk}\partial_j F_k,\\
+\lap f&=\partial_i\partial_i f= f_{xx}+f_{yy}+f_{zz}.
+\end{aligned}}
+\]
+Divergence is scalar, curl is a vector in oriented $\R^3$, gradient of
+scalar is a vector. The gradient of a vector field is a derivative
+matrix with entries $\partial_j F_i$ (row component, column direction);
+its trace is div, antisymmetric part encodes curl.
+Vector Laplacian acts on Cartesian components. In moving bases it is not
+the scalar Laplacian applied independently to physical components.
+\[
+\curl\Fv=
+\begin{pmatrix}\partial_y F_z-\partial_z F_y\\
+\partial_z F_x-\partial_x F_z\\
+\partial_xF_y-\partial_y F_x\end{pmatrix},\qquad
+\dv\Fv=\partial_xF_x+\partial_yF_y+\partial_zF_z.
+\]
+\eg $\Fv=(x^2,0,0)$: div $=2x$, curl $=0$.
+$\Fv=(y,-x,0)$: div $=0$, curl $=-2\hat{\vct z}$.
+A constant rotation velocity $\Fv=\boldsymbol\omega\times\xx$ gives
+$\curl\Fv=2\boldsymbol\omega$; divergence zero. Divergence measures
+net outward flux per volume, curl measures circulation per unit area
+in its normal direction (integral theorems below).
+\term{Radial shortcuts} Let $r=|\xx|$, $\hat{\rr}=\xx/r$, $r>0$.
+From $r^2=x_ix_i$, $\partial_i r=x_i/r$:
+\[
+\begin{aligned}
+\grad f(r)&=f'(r)\hat{\rr},&
+\partial_j\hat r_i&=\frac{\delta_{ij}-\hat r_i\hat r_j}{r},\\
+\dv\xx&=n,&\curl\xx&=0\ (n=3),\\
+\dv(f(r)\xx)&=rf'(r)+nf(r),&
+\dv(g(r)\hat{\rr})&=g'(r)+\frac{n-1}{r}g(r),\\
+\lap f(r)&=f''(r)+\frac{n-1}{r}f'(r),&
+\lap r^p&=p(p+n-2)r^{p-2}.
+\end{aligned}
+\]
+In $\R^3$ the curl of a radial field $g(r)\hat{\rr}$ vanishes: locally
+it is gradient of $\int g(r)\dd r$. In particular
+$\grad(1/r)=-\hat{\rr}/r^2$,
+$\dv(\hat{\rr}/r^2)=0$ for $r>0$. At the origin this field is
+singular; distributionally $\dv(\hat{\rr}/r^2)=4\pi\delta^3(\xx)$.
+\topic{Product rules and identities}{40--42}
+All three first-order operators and the Laplacian are linear.
+For scalar fields $f,g$ and vector fields $\Fv,\Gv$:
+\[
+\boxed{\begin{aligned}
+\grad(fg)&=f\grad g+g\grad f,\\
+\dv(f\Fv)&=\grad f\cdot\Fv+f\dv\Fv,\\
+\curl(f\Fv)&=\grad f\times\Fv+f\curl\Fv,\\
+\lap(fg)&=g\lap f+2\grad f\cdot\grad g+f\lap g.
+\end{aligned}}
+\]
+For vector products,
+\[
+\begin{aligned}
+\dv(\Fv\times\Gv)&=\Gv\cdot(\curl\Fv)-\Fv\cdot(\curl\Gv),\\
+\curl(\Fv\times\Gv)&=\Fv(\dv\Gv)-\Gv(\dv\Fv)
+ +(\Gv\cdot\grad)\Fv-(\Fv\cdot\grad)\Gv,\\
+\grad(\Fv\cdot\Gv)&=(\Fv\cdot\grad)\Gv+(\Gv\cdot\grad)\Fv
++\Fv\times(\curl\Gv)+\Gv\times(\curl\Fv).
+\end{aligned}
+\]
+Here $(\Fv\cdot\grad)G_i=F_j\partial_jG_i$; the operator acts on
+what follows it, not on $\Fv$ unless indicated by parentheses.
+\proofidea Expand in Cartesian indices using
+$\delta_{ij}a_j=a_i$, $\delta_{ii}=n$ and
+$\epsilon_{ijk}\epsilon_{klm}=\delta_{il}\delta_{jm}-\delta_{im}\delta_{jl}$.
+Example:
+\[
+\begin{aligned}
+[\curl(\Fv\times\Gv)]_i
+&=\epsilon_{ijk}\partial_j(\epsilon_{klm}F_lG_m)\\
+&=\partial_j(F_iG_j-F_jG_i)\\
+&=G_j\partial_jF_i+F_i\partial_jG_j-G_i\partial_jF_j-F_j\partial_jG_i.
+\end{aligned}
+\]
+For the dot-product gradient, $(\Fv\times\curl\Gv)_i
+=F_j\partial_i G_j-F_j\partial_jG_i$; add the symmetric term.
+No need to memorize long expansions if these contractions are available.
+\term{Second-order identities} For $C^2$ fields,
+\[
+\boxed{\curl(\grad f)=0,\qquad \dv(\curl\Fv)=0,\qquad
+\curl(\curl\Fv)=\grad(\dv\Fv)-\lap\Fv.}
+\]
+First two use symmetry of mixed partials contracted with antisymmetric
+$\epsilon$. Third:
+$\epsilon_{ijk}\epsilon_{klm}\partial_j\partial_l F_m
+=\partial_i\partial_jF_j-\partial_j\partial_jF_i$.
+\topic{Potentials and differential equations}{41--43}
+\begin{lookup}{p{.33\linewidth}Y}
+\textbf{Field/property}&\textbf{Potential representation}\\\midrule
+Conservative $\Fv=\grad\phi$&Always irrotational ($\curl\Fv=0$). Converse on $\R^3$ or simply connected open domain for smooth fields.\\
+Solenoidal $\dv\Fv=0$&$\Fv=\curl\vct A$ on $\R^3$ (also star-shaped domains). Converse always, for smooth $\vct A$.\\
+\end{lookup}
+A scalar potential is unique up to a constant on a connected domain.
+Vector potential has gauge freedom $\vct A\mapsto\vct A+\grad h$.
+On a star-shaped domain with centre 0, for $C^1$ divergence-free $\Fv$,
+a constructive formula (supplement) is
+$\vct A(\xx)=-\xx\times\int_0^1 t\Fv(t\xx)\dd t$:
+use the curl product rule to get
+$\curl[t\Fv(t\xx)\times\xx]
+=2t\Fv(t\xx)+t^2(\xx\cdot\grad)\Fv(t\xx)
+=\frac\dd{\dd t}[t^2\Fv(t\xx)]$
+where the final gradient acts at $t\xx$. Integrate in $t$.
+\warn A domain can be simply connected yet have a solenoidal field
+without vector potential. On $\R^3\setminus\{0\}$,
+$\hat{\rr}/r^2$ has div zero but flux $4\pi$ through a sphere.
+A global curl would have flux zero by Stokes on the closed sphere.
+For scalar potentials, a removed axis can similarly obstruct
+the converse (circulation).
+\term{Physical operators}
+Heat equation $\partial_t T=D\lap T$. Maxwell equations in SI units:
+\[
+\dv\vct E=\rho_e/\varepsilon_0,\quad \dv\vct B=0,\quad
+\curl\vct E=-\partial_t\vct B,\quad
+\curl\vct B=\mu_0\vct J+\mu_0\varepsilon_0\partial_t\vct E.
+\]
+Divergence of the last equation gives charge continuity using the first.
+In the static case, $\curl\vct E=0$ and $\curl\vct B=\mu_0\vct J$.
+\topic{Orthogonal curvilinear coordinates: geometry}{43--45}
+Let $\xx=\xx(q_1,q_2,q_3)$ be a regular smooth coordinate map,
+with mutually orthogonal coordinate tangents. Define
+$h_i=|\xx_{q_i}|>0$, $\ee_i=\xx_{q_i}/h_i$; choose right-handed
+ordering $\ee_1\times\ee_2=\ee_3$.
+\[
+\boxed{\dx=\sum_i h_i\ee_i\dd q_i,\quad
+\dd s^2=\sum_i h_i^2\dd q_i^2,\quad
+\dd V=h_1h_2h_3\dd q_1\dd q_2\dd q_3.}
+\]
+On $q_i=$ constant, an area element has magnitude $h_jh_k\dd q_j\dd q_k$
+with unit normal $\pm\ee_i$ for cyclic $(i,j,k)$.
+Physical components $F_i=\Fv\cdot\ee_i$ are with respect to the
+unit vectors, not the unnormalised coordinate tangents $\xx_{q_i}$.
+\begin{lookup}{p{.24\linewidth}Y}
+\textbf{System}&\textbf{Scale factors / orthonormal basis}\\\midrule
+Cartesian & $(1,1,1)$; constant Cartesian unit basis.\\
+Cylindrical $(\rho,\varphi,z)$&
+$(1,\rho,1)$;
+$\hat{\boldsymbol\rho}=(\cos\varphi,\sin\varphi,0)$,
+$\hat{\boldsymbol\varphi}=(-\sin\varphi,\cos\varphi,0)$,
+$\hat{\vct z}=(0,0,1)$.\\
+Spherical $(r,\theta,\varphi)$&
+$(1,r,r\sin\theta)$;
+$\hat{\rr}=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$,
+$\hat{\boldsymbol\theta}=(\cos\theta\cos\varphi,\cos\theta\sin\varphi,-\sin\theta)$,
+$\hat{\boldsymbol\varphi}=(-\sin\varphi,\cos\varphi,0)$.\\
+\end{lookup}
+\term{Moving basis derivatives} (Useful for recovering operator formulae.)
+Cylindrical: $\partial_\varphi\hat{\boldsymbol\rho}=\hat{\boldsymbol\varphi}$,
+$\partial_\varphi\hat{\boldsymbol\varphi}=-\hat{\boldsymbol\rho}$;
+other basis derivatives vanish.
+Spherical:
+\[
+\begin{array}{c|ccc}
+ &\hat{\rr}&\hat{\boldsymbol\theta}&\hat{\boldsymbol\varphi}\\\hline
+\partial_\theta&\hat{\boldsymbol\theta}&-\hat{\rr}&0\\
+\partial_\varphi&\sin\theta\hat{\boldsymbol\varphi}
+&\cos\theta\hat{\boldsymbol\varphi}
+&-\sin\theta\hat{\rr}-\cos\theta\hat{\boldsymbol\theta}
+\end{array}
+\]
+All radial basis derivatives vanish. $\rho=0$, $r=0$ and $\sin\theta=0$
+are coordinate degeneracies, not necessarily singularities of the field.
+Use Cartesian expressions or limiting behaviour there.
+\topic{Orthogonal coordinate differential operators}{45--46}
+Write $H=h_1h_2h_3$ and $\partial_{q_i}$ for coordinate partials.
+The general formulae for physical components are
+\[
+\boxed{\begin{aligned}
+\grad f&=\sum_i\frac{\ee_i}{h_i}\partial_{q_i} f,\\
+\dv\Fv&=\frac1H\sum_i\partial_{q_i}\left(\frac H{h_i}F_i\right),\\
+(\curl\Fv)_i&=\frac1{h_jh_k}
+\big[\partial_{q_j}(h_k F_k)-\partial_{q_k}(h_j F_j)\big]
+\quad(i,j,k\text{ cyclic}),\\
+\lap f&=\frac1H\sum_i\partial_{q_i}\left(\frac H{h_i^2}\partial_{q_i}f\right).
+\end{aligned}}
+\]
+Equivalently curl is determinant divided by $H$, with first row $h_i\ee_i$,
+second row $\partial_{q_i}$ and third row $h_iF_i$ (derivatives act only
+on third row in the expansion).
+\proofidea Compare $\dd f=\grad f\cdot\dx$ with $\sum_i f_{q_i}\dd q_i$.
+For div, opposite faces of a small coordinate box normal to $\ee_i$ have
+flux difference $\partial_{q_i}(h_jh_k F_i)\dd q_1\dd q_2\dd q_3$.
+Sum and divide by its volume using Gauss. For curl component $i$,
+circulation around small positive $q_j,q_k$ rectangle is
+$[\partial_{q_j}(h_kF_k)-\partial_{q_k}(h_jF_j)]\dd q_j\dd q_k$.
+Divide by area and use Stokes. Laplacian is divergence of gradient.
+Naylor states these formulae without proof; this supplies the mechanism.
+\term{Cylindrical formulae} For $(\rho,\varphi,z)$,
+\[
+\begin{aligned}
+\grad f&=f_\rho\hat{\boldsymbol\rho}+\rho^{-1}f_\varphi\hat{\boldsymbol\varphi}
++f_z\hat{\vct z},\\
+\dv\Fv&=\rho^{-1}\partial_\rho(\rho F_\rho)+
+\rho^{-1}\partial_\varphi F_\varphi+\partial_z F_z,\\
+(\curl\Fv)_\rho&=\rho^{-1}\partial_\varphi F_z-\partial_z F_\varphi,\\
+(\curl\Fv)_\varphi&=\partial_z F_\rho-\partial_\rho F_z,\\
+(\curl\Fv)_z&=\rho^{-1}[\partial_\rho(\rho F_\varphi)-\partial_\varphi F_\rho],\\
+\lap f&=\rho^{-1}\partial_\rho(\rho f_\rho)+\rho^{-2}f_{\varphi\varphi}+f_{zz}.
+\end{aligned}
+\]
+\term{Spherical formulae} For $(r,\theta,\varphi)$,
+\[
+\begin{aligned}
+\grad f&=f_r\hat{\rr}+\frac{f_\theta}{r}\hat{\boldsymbol\theta}
+ +\frac{f_\varphi}{r\sin\theta}\hat{\boldsymbol\varphi},\\
+\dv\Fv&=\frac1{r^2}\partial_r(r^2F_r)
++\frac1{r\sin\theta}\partial_\theta(\sin\theta F_\theta)
++\frac1{r\sin\theta}\partial_\varphi F_\varphi,\\
+(\curl\Fv)_r&=\frac{\partial_\theta(\sin\theta F_\varphi)-\partial_\varphi F_\theta}{r\sin\theta},\\
+(\curl\Fv)_\theta&=\frac1r\left[\frac{\partial_\varphi F_r}{\sin\theta}-\partial_r(rF_\varphi)\right],\\
+(\curl\Fv)_\varphi&=\frac1r[\partial_r(rF_\theta)-\partial_\theta F_r],\\
+\lap f&=\frac1{r^2}\partial_r(r^2 f_r)
++\frac1{r^2\sin\theta}\partial_\theta(\sin\theta f_\theta)
++\frac{f_{\varphi\varphi}}{r^2\sin^2\theta}.
+\end{aligned}
+\]
+\eg $\Fv=\rho\hat{\boldsymbol\varphi}$ has div zero, curl
+$2\hat{\vct z}$, even though the physical azimuthal component depends
+only on $\rho$. The scale-factor formula includes variation of basis.
+For radial $f$, $\lap f=r^{-2}(r^2f')'$ in 3D; for cylindrical
+$f=f(\rho)$, $\lap f=\rho^{-1}(\rho f')'$.
+\section{Integral theorems}
+\topic{Divergence theorem (Gauss)}{47--54}
+For a bounded solid $V$ with piecewise smooth boundary $S=\partial V$,
+and $C^1$ vector field $\Fv$ on a neighbourhood of $\overline V$,
+\[
+\boxed{\iiint_V\dv\Fv\dd V=\iint_{\partial V}\Fv\cdot\dS
+\quad(\nn\text{ outward}).}
+\]
+For suitably shrinking volumes about $\xx$,
+$\dv\Fv(\xx)=\lim_{V\to\xx}|V|^{-1}\int_{\partial V}\Fv\cdot\dS$.
+It is net outward flux density; if divergence is zero, any closed
+surface enclosing a regular region has zero net flux.
+\proofidea For $\Fv=f\hat{\vct z}$ over a $z$-simple solid between
+graphs $z=z_\pm(x,y)$ over $D$, integrate $\partial_z f$ first:
+\[
+\int_V\partial_zf\dd V
+=\iint_D[f(x,y,z_+)-f(x,y,z_-)]\dd x\dd y.
+\]
+On top and bottom $\hat{\vct z}\cdot\dS=\pm\dd x\dd y$ and on vertical
+sides it is zero. Apply the same argument to $x,y$ components using
+the appropriate projections. Subdivide more general piecewise smooth
+regions into suitable pieces; internal oriented fluxes cancel.
+This is the multidimensional FTC; small-box arguments express the same
+cancellation but require care at a curved boundary.
+\term{Planar analogue}
+For $D\subseteq\R^2$, positively oriented $C=\partial D$, and
+$\vct F=(P,Q)$, outward planar unit normal $\nn$,
+\[
+\iint_D(\partial_xP+\partial_yQ)\dd A
+=\oint_C\vct F\cdot\nn\dd s=\oint_C P\dd y-Q\dd x.
+\]
+Proof by slicing each component (difference of endpoint values).
+\term{Consequences}
+For scalar $f$ and constant vector $\vct a$, use $\Fv=f\vct a$ and
+arbitrariness of $\vct a$:
+\[
+\int_V\grad f\dd V=\int_{\partial V}f\dS.
+\]
+With constant $f=1$, $\int_{\partial V}\dS=0$.
+Use $\Fv=\xx$ with $\dv\xx=3$ to get volume
+$|V|=\frac13\int_{\partial V}\xx\cdot\dS$.
+\use If required flux is through an open patch $S$, close it with
+simpler surfaces $S_0$, choose a common outward orientation, compute
+$\int_V\dv\Fv-\int_{S_0}\Fv\cdot\dS$, then correct sign if needed.
+For holes, inner boundaries point \emph{into} each hole (out of material).
+\eg Upper solid hemisphere radius $R$, $\Fv=(0,0,z+R)$:
+divergence $1$, total flux $2\pi R^3/3$.
+Base outward normal $-\hat{\vct z}$ gives flux $-\pi R^3$,
+so flux through curved hemisphere is $5\pi R^3/3$.
+Direct spherical flux agrees:
+$2\pi R^3\int_0^{\pi/2}\cos\theta(\cos\theta+1)\sin\theta\dd\theta$.
+\warn $\Fv=\hat{\rr}/r^2$ has div zero away from 0 but flux $4\pi$
+through a sphere enclosing 0. Cannot apply Gauss to a volume containing
+a singularity as if the field were smooth. Excise a small ball; its
+inward-oriented boundary has flux $-4\pi$, cancelling the outer flux.
+If isolated singularities arise, excise them or use a separately
+justified distributional source term.
+\topic{Conservation laws and diffusion}{54--56}
+Let $\rho(\xx,t)$ be density of a locally conserved quantity,
+$\vct J(\xx,t)$ its flux per unit area. In fixed $V$,
+\[
+Q_V=\int_V\rho\dd V,\qquad
+\frac{\dd Q_V}{\dd t}=-\int_{\partial V}\vct J\cdot\dS
++\int_V s\dd V
+\]
+where $s$ is local production per volume (zero for conservation).
+Interchange differentiation and integration for smooth fields, use Gauss,
+then arbitrariness of $V$ to infer
+\[
+\boxed{\partial_t\rho+\dv\vct J=s.}
+\]
+The pointwise conclusion needs continuity (or appropriate weak
+formulation); a continuous function integrating to zero on every small
+volume is identically zero. Conversely the local equation integrates
+to the flux balance. A fixed region can lose conserved stuff because
+it leaves across the boundary.
+\term{Mass conservation} Fluid density $\rho$, velocity $\vct u$,
+$\vct J=\rho\vct u$ and $s=0$:
+$\partial_t\rho+\vct u\cdot\grad\rho+\rho\dv\vct u=0$.
+For constant positive density, $\dv\vct u=0$. For a material element,
+$D\rho/Dt=\partial_t\rho+\vct u\cdot\grad\rho=-\rho\dv\vct u$.
+\term{Diffusion} With flux $\vct J=-D\grad\rho$ (constant $D>0$),
+$\partial_t\rho=D\lap\rho$. For heat density $e=c_v T$,
+heat flux $\vct J=-k\grad T$ and constants $c_v,k$,
+$c_v\partial_t T=k\lap T$. Variable $k$ remains inside
+$\dv(k\grad T)$. No-flux boundary implies total quantity is conserved;
+outward flow has the negative sign in the rate of change.
+\topic{Green's theorem in the plane}{56--58}
+Let $D$ be a bounded planar region with piecewise smooth boundary $C$,
+$P,Q\in C^1$ on a neighbourhood of $\overline D$. Then
+\[
+\boxed{\oint_C P\dd x+Q\dd y
+=\iint_D(\partial_xQ-\partial_yP)\dd A.}
+\]
+Positive orientation: outer boundary anticlockwise, inner boundaries
+clockwise. For the proof apply planar divergence theorem to $(Q,-P)$:
+outward normal element $(\dd y,-\dd x)$ gives
+$(Q,-P)\cdot(\dd y,-\dd x)=P\dd x+Q\dd y$.
+\term{Area by boundary integration}
+Take fields with $\partial_xQ-\partial_yP=1$:
+\[
+\boxed{|D|=\oint_C x\dd y=-\oint_C y\dd x
+=\frac12\oint_C(x\dd y-y\dd x).}
+\]
+For simple closed curve $C$ use positive orientation; reversed
+orientation gives negative signed area. For circle $R(\cos t,\sin t)$
+the last integral gives $\pi R^2$. For ellipse $(a\cos t,b\sin t)$,
+$a,b>0$, gives $\pi ab$.
+\use Replace difficult circulation with area integral when the curl has
+simple form, or vice versa. For regions with holes ensure field regular
+throughout the region used; cut and cancel contributions across the cut.
+For $\Fv=(-y,x)$, scalar curl $2$, so circulation around any positively
+oriented simple loop equals $2|D|$.
+\topic{Stokes' theorem and global consequences}{58--64}
+For an oriented piecewise smooth surface $S$ with boundary
+$C=\partial S$, smooth $\Fv$ on a neighbourhood of $S$,
+\[
+\boxed{\iint_S(\curl\Fv)\cdot\dS=\oint_{\partial S}\Fv\cdot\dx.}
+\]
+Normal and boundary orientation must agree (right-hand rule,
+$\ttv\times\nn$ outward). For a smooth local surface patch shrinking
+to $\xx$ in a plane with normal $\nn$,
+\[
+\nn\cdot\curl\Fv(\xx)=
+\lim_{S\to\xx}\frac{1}{|S|}\oint_{\partial S}\Fv\cdot\dx.
+\]
+Stokes reduces to Green for a planar surface with upward normal.
+For a regular parametrisation $\xx(u,v)$ and orientation $\xx_u\times\xx_v$,
+pull the boundary integral back to the $uv$-plane:
+\[
+\oint_C\Fv\cdot\dx=\oint_{\partial D}P\dd u+Q\dd v,\qquad
+P=\Fv(\xx)\cdot\xx_u,\ Q=\Fv(\xx)\cdot\xx_v.
+\]
+Green converts it to $\int_D(\partial_uQ-\partial_vP)\dd u\dd v$.
+Chain rule cancels the mixed second partials of $\xx$, leaving
+\[
+\partial_uQ-\partial_vP
+=\partial_jF_i[(\xx_u)_j(\xx_v)_i-(\xx_v)_j(\xx_u)_i]
+=(\curl\Fv)\cdot(\xx_u\times\xx_v).
+\]
+Sum oriented patches; interior boundary integrals cancel. This explains
+why only the boundary circulation remains.
+\term{Surface replacement} Flux of $\curl\Fv$ is the same through
+any two admissible oriented surfaces with the same oriented boundary,
+by Stokes. For closed orientable $S$, flux of curl is zero (empty boundary).
+If $\curl\Fv=0$ on a simply connected open domain, every loop contracts
+within the domain; Stokes (or smooth homotopy partition argument)
+then gives zero circulation. By the fundamental theorem of line
+integrals a global scalar potential exists. Without a spanning surface
+or contraction within the regular domain, the implication may fail.
+\eg Cap $r=R$, $0\le\theta\le\alpha$, outward oriented,
+$\Fv=(0,xz,0)$, $\curl\Fv=(-x,0,z)$.
+Replace cap by horizontal disk at $z=R\cos\alpha$ with upward normal.
+Curl flux is constant $z$ times disk area:
+$\pi R^3\cos\alpha\sin^2\alpha$.
+Alternatively boundary $\xx(\varphi)=R(\sin\alpha\cos\varphi,
+\sin\alpha\sin\varphi,\cos\alpha)$ gives the same integral by
+$\int_0^{2\pi}\cos^2\varphi\dd\varphi=\pi$.
+\eg Cone $z=\rho$, $a\le\rho\le b$ with $a>0$:
+$\xx_\rho\times\xx_\varphi=\rho(-\cos\varphi,-\sin\varphi,1)$
+points inward. For the same field as above, curl flux is
+$\int_a^b\int_0^{2\pi}\rho^2(1+\cos^2\varphi)\dd\varphi\dd\rho
+=\pi(b^3-a^3)$. Boundary orientation is upper circle increasing
+$\varphi$ minus lower circle increasing $\varphi$. Reversing the
+surface orientation reverses both terms.
+\topic{Ampere's law and theorem selection}{64--65}
+In magnetostatics, $\curl\vct B=\mu_0\vct J$; by Stokes,
+\[
+\oint_C\vct B\cdot\dx=\mu_0\int_S\vct J\cdot\dS=\mu_0 I_{\rm enclosed}.
+\]
+For an infinite straight wire on $z$-axis with steady current $I$ in
+$+z$ direction, cylindrical symmetry and the azimuthal magnetic field
+ansatz give $\vct B=B_\varphi(\rho)\hat{\boldsymbol\varphi}$.
+On a circle exterior to the wire, $2\pi\rho B_\varphi=\mu_0 I$:
+$\vct B=\mu_0 I\hat{\boldsymbol\varphi}/(2\pi\rho)$.
+For regular axial current density $J_z(\rho)$ inside a finite-radius wire,
+replace $I$ by $2\pi\int_0^\rho J_z(s)s\dd s$.
+For an ideal line current the disk meets a singular source: interpret
+Ampere's law in integral form or as a distributional limit of a regular wire.
+\begin{lookup}{p{.28\linewidth}Y}
+\textbf{Recognise}&\textbf{Apply and check}\\\midrule
+Gradient along a path& Endpoints only, no singularities of a single-valued potential.\\
+Closed surface flux& Gauss; the complete boundary of a volume, outward normals, field regular throughout volume.\\
+Closed planar circulation& Green; correct boundary orientation, field regular on enclosed region.\\
+Curl flux / circulation& Stokes; matching normal and tangent, smoothness on chosen surface (not necessarily entire enclosed volume).\\
+\end{lookup}
+\section{Vector calculus equations}
+\topic{Gravity, electrostatics and Gauss flux method}{66--69}
+For point mass $M$ and point charge $Q$ at origin,
+\[
+\vct g=-\frac{GM}{r^2}\hat{\rr},\qquad
+\vct E=\frac{Q}{4\pi\varepsilon_0r^2}\hat{\rr}.
+\]
+For test mass $m$ or charge $q$, forces are $m\vct g$, $q\vct E$.
+The point-source flux through any regular enclosing surface is
+$-4\pi GM$ or $Q/\varepsilon_0$ (use sphere, deform by Gauss away
+from source). Superpose for multiple sources or continuous densities.
+\[
+\boxed{\begin{aligned}
+\int_{\partial V}\vct g\cdot\dS&=-4\pi G\int_V\rho_m\dd V,
+&\dv\vct g&=-4\pi G\rho_m,\\
+\int_{\partial V}\vct E\cdot\dS&=\frac1{\varepsilon_0}\int_V\rho_e\dd V,
+&\dv\vct E&=\rho_e/\varepsilon_0.
+\end{aligned}}
+\]
+Integral and differential forms equivalent for smooth sources by
+Gauss and arbitrary $V$. For point sources use distributional interpretation.
+These relations determine flux, not field direction by themselves.
+\use Gauss flux method: use symmetry to establish direction and constant
+magnitude on a suitable Gaussian surface. Compute flux, include only
+enclosed source, solve magnitude. Spherical symmetry:
+\[
+g_r(r)=-\frac{G M(r)}{r^2},\quad M(r)=4\pi\int_0^r\rho_m(s)s^2\dd s,
+\qquad E_r(r)=\frac{Q(r)}{4\pi\varepsilon_0r^2}.
+\]
+Outside spherical source same field as point source of total mass/charge.
+Inside uniform solid sphere $\vct g=-4\pi G\rho_m\xx/3$;
+inside a hollow spherical shell with no enclosed source, radial field zero.
+Infinite uniform line charge $\lambda$: cylinder of radius $\rho$
+and length $L$; end caps have zero flux, lateral flux $2\pi\rho LE_\rho$
+equals $\lambda L/\varepsilon_0$, so
+$\vct E=\lambda\hat{\boldsymbol\rho}/(2\pi\varepsilon_0\rho)$.
+In $n$ dimensions radial field outside point source scales as $r^{1-n}$
+because sphere area scales as $r^{n-1}$.
+\term{Potentials} Gravitational and electrostatic fields are
+$\vct g=-\grad\Phi$ and $\vct E=-\grad\phi$.
+Hence
+\[
+\boxed{\lap\Phi=4\pi G\rho_m,\qquad
+\lap\phi=-\rho_e/\varepsilon_0.}
+\]
+Point potentials with zero at infinity:
+$\Phi=-GM/r$, $\phi=Q/(4\pi\varepsilon_0r)$.
+A particle in static fields has conserved energy
+$\tfrac12 m|\dot\xx|^2+m\Phi+q\phi$.
+Signs: gravitational potential negative for positive mass with zero
+at infinity; electric potential sign follows charge.
+\topic{Laplace and Poisson equations; symmetry reduction}{70--72}
+Use generic convention
+\[
+\boxed{\lap\psi=-\rho(\xx)}\quad\text{(Poisson)},\qquad
+\lap\psi=0\quad\text{(Laplace)}.
+\]
+A particular solution plus an arbitrary harmonic function gives all solutions
+to the fixed Poisson source; sum of two particular solutions has twice the
+source, not the original source. Boundary conditions choose the harmonic
+correction. A harmonic function is smooth enough to satisfy Laplace
+(classically $C^2$).
+\term{Radial solutions}
+For $\psi=\psi(r)$ in $\R^n$ ($r>0$),
+\[
+\lap\psi=r^{1-n}(r^{n-1}\psi')',\quad
+\psi_{\rm harm}(r)=
+\begin{cases}A/r^{n-2}+B,&n\ge3,\\
+A\log r+B,&n=2.\end{cases}
+\]
+In $\R^3$, Poisson reduces to $(r^2\psi')'=-r^2\rho(r)$.
+For a solution regular at origin,
+$r^2\psi'(r)=-\int_0^r s^2\rho(s)\dd s$. Cylindrical radial problems
+($\psi=\psi(\rho)$ independent of $z$) have the two-dimensional formula.
+Planar symmetry $\psi=\psi(z)$ gives $\psi''=-\rho(z)$.
+Derivatives of harmonic functions are harmonic wherever the derivatives
+exist with sufficient smoothness: commute constant-coefficient Laplacian
+with derivatives. E.g. $\vct d\cdot\grad(1/r)=-\vct d\cdot\xx/r^3$
+is harmonic away from origin.
+\term{Uniform ball source}
+Solve $\lap\psi=-\rho_0$ for $r<R$ and $0$ for $r>R$, with regularity
+at origin, $\psi\to0$ at infinity, no surface source at $R$.
+Interior form $A/r+B-\rho_0 r^2/6$, exterior $C/r+D$.
+Regularity sets $A=0$, decay sets $D=0$.
+Match $\psi,\psi'$ at $R$; derivative gives $C=\rho_0R^3/3$ and
+value gives $B=\rho_0 R^2/2$:
+\[
+\boxed{\psi(r)=
+\begin{cases}\rho_0(3R^2-r^2)/6,&0\le r\le R,\\
+\rho_0 R^3/(3r),&r\ge R.
+\end{cases}}
+\]
+General strategy: solve in each smooth source region, impose regularity,
+asymptotics and interface data. A jump in second derivative is allowed
+for discontinuous volume density. A surface delta source
+$-\sigma\delta_S$ gives jump
+$\partial_n\psi_{\rm outside}-\partial_n\psi_{\rm inside}=-\sigma$
+where $\nn$ points from inside to outside (pillbox Gauss);
+ordinary surface sources keep $\psi$ continuous.
+\topic{Boundary data, uniqueness and Green's identities}{72--74}
+On a bounded connected domain $V$ with piecewise smooth boundary,
+\[
+\begin{array}{ll}
+\text{Dirichlet:}&\psi=f\ \text{on }\partial V,\\
+\text{Neumann:}&\partial_n\psi=\nn\cdot\grad\psi=g\ \text{on }\partial V,
+\end{array}
+\]
+or mixed data on different boundary portions.
+Sufficient smoothness for the following identities:
+\[
+\boxed{\begin{aligned}
+\int_V[f\lap g+\grad f\cdot\grad g]\dd V
+&=\int_{\partial V}f\partial_n g\dd S,\\
+\int_V[f\lap g-g\lap f]\dd V
+&=\int_{\partial V}(f\partial_n g-g\partial_n f)\dd S.
+\end{aligned}}
+\]
+First is divergence theorem on $f\grad g$, second subtracts the first
+with roles reversed. First is a multidimensional integration by parts.
+\term{Uniqueness} For two solutions with the same source/data, let
+$u=\psi_1-\psi_2$. Then $\lap u=0$ and $u=0$ on Dirichlet parts,
+$\partial_n u=0$ on Neumann parts. Green's first identity gives
+\[
+\int_V|\grad u|^2\dd V=\int_{\partial V}u\partial_n u\dd S=0.
+\]
+Thus $\grad u=0$ and $u$ is constant on connected $V$.
+With nonempty Dirichlet part, $u=0$; for pure Neumann,
+only uniqueness up to additive constant. On disconnected domains
+there is a separate constant on each component without Dirichlet data.
+Uniqueness is not existence: for pure Neumann with $\lap\psi=-\rho$,
+necessary compatibility is
+\[
+\boxed{\int_{\partial V}g\dd S=-\int_V\rho\dd V.}
+\]
+For harmonic Neumann data the net prescribed flux must be zero.
+Unbounded domains require additional decay/growth conditions;
+one cannot discard the integral at infinity automatically.
+\use Symmetric source/domain/data and uniqueness imply the solution
+has that symmetry (up to constants in Neumann case, fix normalisation).
+Thus symmetry-adapted ansatz is justified once it satisfies all conditions.
+\topic{Harmonic functions: mean value and extrema}{74--75}
+If $\psi$ is harmonic on a neighbourhood of $\overline{B_R(a)}$,
+\[
+\boxed{\psi(a)=\frac1{4\pi R^2}\int_{S_R(a)}\psi\dd S
+=\frac3{4\pi R^3}\int_{B_R(a)}\psi\dd V.}
+\]
+Let $m(r)=(4\pi)^{-1}\int_{S^2}\psi(a+r\vct\omega)\dd\Omega$.
+Differentiate on the fixed unit sphere:
+$m'(r)=(4\pi r^2)^{-1}\int_{S_r}\partial_n\psi\dd S
+=(4\pi r^2)^{-1}\int_{B_r}\lap\psi\dd V=0$.
+As $r\downarrow0$, $m(r)\to\psi(a)$ by continuity.
+Integrate sphere averages over radii for the ball average.
+\term{Maximum principle}
+If a harmonic function attains its global maximum in a connected open
+set, it is constant (similarly minimum). At a maximiser equality
+of averages implies constancy in a small ball, since the difference from
+the maximum is continuous and nonnegative there. The set of maximisers
+is both closed and open by the ball argument; connectedness gives constancy.
+On bounded connected $V$ with continuity on $\overline V$, a nonconstant
+function attains maximum/minimum only on the boundary.
+In particular strict local extrema are impossible by the same mean-value
+argument; a non-strict local extremum forces constancy in a neighbourhood.
+The extension of local constancy to the whole domain follows from
+analyticity of harmonic functions (beyond this argument).
+\warn Hessian trace zero ($\lap\psi=0$) excludes positive/negative
+definite Hessian, but not all eigenvalues being zero; the mean-value
+principle is stronger. Saddle example $\psi=x^2-y^2$.
+\term{Free-space uniqueness} A harmonic function on all of $\R^3$
+tending to zero at infinity vanishes: use the maximum and minimum
+principles on arbitrarily large balls. Thus a decaying Poisson solution
+in free space with sufficiently regular source is unique.
+\topic{Dirac delta, point sources and integral solution}{75--76}
+The three-dimensional delta is a distribution defined by
+$\int f(\xx)\delta^3(\xx-a)\dd V=f(a)$ for test functions on
+a region containing $a$ (zero integral if support excludes $a$).
+$\delta^3(\xx)=\delta(x)\delta(y)\delta(z)$.
+It represents a unit point source, not an ordinary function of infinite height.
+\[
+\boxed{\lap\frac1{|\xx-a|}=-4\pi\delta^3(\xx-a),\qquad
+\lap\frac{\lambda}{4\pi|\xx-a|}=-\lambda\delta^3(\xx-a).}
+\]
+Away from $a$ the function is harmonic. On any sphere about $a$,
+$\partial_n(1/r)=-1/r^2$ and integral $=-4\pi$.
+For rigor, apply Green's second identity on the complement of a small
+ball to a test function: the inner normal is $-\hat{\rr}$,
+the $r^{-2}$ boundary term tends to $-4\pi f(a)$ with the
+test-function derivative term of order $r$ vanishing. This yields the
+distributional identity including the sign.
+\term{Free-space Green function}
+For sufficiently regular compactly supported $\rho$ (or suitable
+decay ensuring convergence),
+\[
+\boxed{\psi(\xx)=\frac1{4\pi}\int_{\R^3}\frac{\rho(\xx')}{|\xx-\xx'|}\dd V'}
+\quad\Longrightarrow\quad \lap\psi=-\rho.
+\]
+By linear superposition of point-source potentials; apply $\lap$ to
+unprimed $\xx$ and use the delta identity in the distributional sense.
+For compact support this solution tends to zero at infinity.
+The kernel singularity $1/|\xx-\xx'|$ is locally integrable in 3D
+($\int_0^\eps r\dd r<\infty$); naive second differentiation inside
+an ordinary integral at $\xx'=\xx$ must not ignore the delta.
+In a bounded region this particular solution need not obey assigned
+boundary data: add a harmonic correction.
+For gravity, $\Phi=-G\int \rho_m(\xx')/|\xx-\xx'|\dd V'$;
+for electrostatics, $\phi=(4\pi\varepsilon_0)^{-1}
+\int \rho_e(\xx')/|\xx-\xx'|\dd V'$.
+\Needspace{9\baselineskip}\section{Tensors}
+\topic{Orthogonal basis changes and tensor law}{77--79}
+In Euclidean $\R^n$ fix orthonormal basis $\ee_i$. Naylor uses passive
+basis change
+\[
+\boxed{\ee'_i=R_{ij}\ee_j,\quad RR^T=R^TR=I,\quad
+x'_i=R_{ij}x_j.}
+\]
+Indeed $\xx=x_i\ee_i=x'_i\ee'_i$, and dotting with $\ee'_j$
+gives $x'_j=R_{jk}x_k$. The geometric vector has not moved.
+$R\in O(n)$, $\det R=\pm1$; $SO(n)$ consists of proper rotations
+($\det R=1$). An active rotation in fixed axes is a different operation;
+keep the declared passive convention consistent.
+\term{Rank $p$ tensor} An array $T_{i_1\ldots i_p}$ in each orthonormal basis
+represents a tensor if the arrays transform as
+\[
+\boxed{T'_{i_1\ldots i_p}=R_{i_1j_1}\cdots R_{i_pj_p}T_{j_1\ldots j_p}.}
+\]
+Rank 0 scalar, rank 1 vector, rank 2 matrix (with tensor law).
+For rank 2, $T'=RTR^T$. Arbitrary lists of numbers are not necessarily
+tensor components. Rank here counts indices, not matrix rank.
+Equivalently a rank $p$ tensor is a multilinear map
+$T:(\R^n)^p\to\R$:
+\[
+T(\vct a_1,\ldots,\vct a_p)=T_{i_1\ldots i_p}
+(a_1)_{i_1}\cdots(a_p)_{i_p},\quad
+T_{i_1\ldots i_p}=T(\ee_{i_1},\ldots,\ee_{i_p}).
+\]
+By multilinearity, new components obey the law. Conversely contracting
+with transformed vector components gives the same scalar because
+$R_{ij}R_{ik}=\delta_{jk}$. Using the Euclidean inner product,
+one may leave one index free to represent a vector-valued map of $p-1$
+vectors; for rank 2, $u_i=T_{ij}v_j$.
+\topic{Tensor operations and quotient rule}{79--80}
+\begin{lookup}{p{.32\linewidth}Y}
+\textbf{Operation}&\textbf{Components and rank}\\\midrule
+Sum/scalar multiple & $S+T,\lambda T$ same rank for equal-rank tensors.\\
+Tensor product & $(S\otimes T)_{i_1\ldots i_pj_1\ldots j_q}=S_{i_1\ldots i_p}T_{j_1\ldots j_q}$, rank $p+q$. In particular $(\vct a\otimes\vct b)_{ij}=a_i b_j$.\\
+Contraction & $\delta_{ij}T_{ij k\cdots}=T_{ii k\cdots}$, rank decreases by two. E.g. $\operatorname{tr}T=T_{ii}$.\\
+Product + contraction & $S_{i\cdots}T_{i\cdots}$ rank $p+q-2$. Inner product, matrix multiplication and matrix action are examples.\\
+\end{lookup}
+These operations preserve the transformation law: products concatenate
+$R$ factors; each contraction collapses two via orthogonality.
+Free indices (not summed) specify output rank; dummy indices are summed
+and may be renamed consistently. Each term in an indexed equality must
+have the same free indices, and each dummy index occurs twice in a term.
+\term{Quotient rule}
+If an array $T_{i_1\ldots i_pj_1\ldots j_q}$ contracted with every
+rank $q$ tensor $U$ produces a rank $p$ tensor,
+\[
+V_{i_1\ldots i_p}=T_{i_1\ldots i_pj_1\ldots j_q}U_{j_1\ldots j_q},
+\]
+then $T$ is a rank $(p+q)$ tensor (provided this relation holds in every
+basis for the same objects).
+\proofidea Take $U=\vct b_1\otimes\cdots\otimes\vct b_q$ and
+fully contract $V$ with arbitrary vectors $\vct a_1,\ldots,\vct a_p$.
+By hypothesis this is an invariant scalar multilinear in all arguments.
+Its components, recovered by inserting basis vectors, are precisely $T$.
+Equivalently compare transformed equations and choose $U$ with a single
+nonzero component to recover each required component equality.
+\use To identify constitutive matrices as tensors, e.g. $J_i=\sigma_{ij}E_j$
+for arbitrary input field $\vct E$, require both $\vct J,\vct E$ to be vectors
+in every basis. The quotient rule gives tensorial $\sigma$.
+\topic{Symmetries and irreducible parts of rank two}{80--81}
+A tensor symmetric in a pair of slots is unchanged by swapping them,
+antisymmetric changes sign. These are basis-independent (transformation
+factors simply swap the corresponding indices). Total antisymmetry
+implies repeated-index components vanish; independent components are
+$\binom np$ for rank $p$, zero when $p>n$. Total symmetry has
+$\binom{n+p-1}{p}$ independent components (supplement).
+\[
+\boxed{S_{ij}=\tfrac12(T_{ij}+T_{ji}),\quad
+A_{ij}=\tfrac12(T_{ij}-T_{ji}),\quad T=S+A.}
+\]
+In $\R^3$ let $Q=T_{ii}=S_{ii}$, $P_{ij}=S_{ij}-Q\delta_{ij}/3$.
+Then $P$ symmetric traceless and
+\[
+\boxed{T_{ij}=P_{ij}+\frac Q3\delta_{ij}+\epsilon_{ijk}B_k,\qquad
+B_k=\frac12\epsilon_{kij}A_{ij}.}
+\]
+Recover via trace, symmetric and antisymmetric parts.
+There are $5+1+3=9$ independent components. The axial vector $\vct B$
+transforms as vector under $SO(3)$; for reflections it is a pseudovector
+($B'_i=\det R\,R_{ij}B_j$).
+To see the inverse formula contract two epsilons:
+$\epsilon_{kij}\epsilon_{ijl}=2\delta_{kl}$.
+\warn Here $A_{ij}=\epsilon_{ijk}B_k$ implies
+$(A\vct v)_i=\epsilon_{ijk}v_j B_k=(\vct v\times\vct B)_i$
+(not $\vct B\times\vct v$). Check convention when passing between
+an antisymmetric matrix and a cross-product operator.
+\topic{Isotropic tensors and invariant integrals}{81--83}
+An isotropic tensor under proper rotations has identical components in
+all rotated orthonormal bases. Kronecker delta is invariant under $O(n)$:
+$R_{ik}R_{jl}\delta_{kl}=\delta_{ij}$. In $\R^3$,
+\[
+R_{il}R_{jm}R_{kn}\epsilon_{lmn}=(\det R)\epsilon_{ijk}.
+\]
+Thus Levi-Civita is invariant under $SO(3)$, but not all of $O(3)$
+(as a true rank-three tensor); under reflections the fixed symbol
+is treated as a pseudotensor. Distinguish these two uses of isotropy.
+\begin{lookup}{p{.18\linewidth}Y}
+\textbf{Rank}&\textbf{Most general isotropic tensor in 3D under $SO(3)$}\\\midrule
+0& Constant scalar\\
+1& Zero\\
+2& $T_{ij}=a\delta_{ij}$\\
+3& $T_{ijk}=b\epsilon_{ijk}$ (zero for full $O(3)$ isotropy)\\
+4& $T_{ijkl}=a\delta_{ij}\delta_{kl}+b\delta_{ik}\delta_{jl}+c\delta_{il}\delta_{jk}$\\
+\end{lookup}
+\proofidea Use rotations by $\pi$ about coordinate axes: at rank 1
+each component reverses under some such rotation; at rank 2 off-diagonal
+components reverse, and $\pi/2$ rotations equate diagonal values.
+At rank 3 only terms with three distinct indices can survive all
+half-turns; quarter-turns enforce antisymmetry, hence a multiple of epsilon.
+Higher invariant forms are built from $\delta,\epsilon$ (rank 4 form
+as stated in Naylor). Full reflection invariance forbids odd true rank.
+\term{Isotropic integrals}
+For radial $f(r)$ and rotationally invariant region $V\subseteq\R^3$,
+$T_{i_1\ldots i_p}=\int_Vf(r)x_{i_1}\cdots x_{i_p}\dd V$
+is totally symmetric and isotropic: rotation is a change of integration
+variables preserving $V$, $r$ and $\dd V$. Use form dictated by rank and
+symmetry, then determine constants by contraction rather than integrating
+each component. For a full ball/shell, odd moments vanish by inversion.
+\[
+\boxed{\int_Vf(r)x_ix_j\dd V=\frac{\delta_{ij}}3\int_V f(r)r^2\dd V.}
+\]
+Trace gives $3a=\int f r^2$. In rank four, total symmetry makes all three
+coefficients equal; double contraction $i=j$, $k=l$ gives $9+3+3=15$:
+\[
+\boxed{\int_Vf(r)x_ix_jx_kx_l\dd V=
+\frac{\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}}{15}
+\int_Vf(r)r^4\dd V.}
+\]
+Analogous angular integrals on the unit sphere:
+$\int_{S^2}\hat r_i\hat r_j\dd\Omega=4\pi\delta_{ij}/3$;
+rank-four counterpart is $4\pi/15$ times the sum of deltas.
+For a uniform solid ball radius $R$, $\int_{B_R}x_1^2\dd V
+=4\pi R^5/15$; all $\int x_ix_j$ for $i\ne j$ vanish.
+\topic{Tensor fields and differentiation}{83--84}
+A tensor field assigns a tensor to each point $\xx$.
+Under constant orthogonal Cartesian change, $x'_i=R_{ij}x_j$ and
+\[
+\partial'_i=\frac{\partial x_j}{\partial x'_i}\partial_j
+=R_{ij}\partial_j.
+\]
+At corresponding points $T'_{j_1\ldots j_p}(\xx')=
+R_{j_1k_1}\cdots R_{j_pk_p}T_{k_1\ldots k_p}(\xx)$.
+Apply the chain rule (constant $R$) to show
+$\partial_{i_1}\cdots\partial_{i_q}T_{j_1\ldots j_p}$ is a
+rank $(p+q)$ field. Grad of scalar, Jacobian of vector and Hessian of
+scalar are examples; div and Laplacian result by contraction.
+For proper rotations curl is vector; for full $O(3)$ it is an axial vector.
+In a moving basis these simple component derivative laws generally fail
+because derivatives hit basis transformation factors (later covariant
+derivative framework); use the curvilinear formulae instead.
+\topic{Conductivity and inertia tensor}{84--87}
+\term{Conductivity}
+In a material with linear response, $J_i=\sigma_{ij}E_j$ where
+$\vct J$ is current density, $\vct E$ electric field. If the response
+is independent of direction, isotropy in 3D forces
+$\sigma_{ij}=\sigma\delta_{ij}$ (scalar conductivity).
+With only $SO(2)$ invariance in 2D,
+$\sigma_{ij}=a\delta_{ij}+b\epsilon_{ij}$,
+$\epsilon_{12}=1$; antisymmetric part represents transverse Hall response.
+Reflection invariance additionally forces $b=0$.
+\term{Inertia tensor}
+About a chosen origin, for discrete masses $m_a$ at $\xx_a$ rotating with
+angular velocity $\boldsymbol\omega$, $\dot\xx_a=\boldsymbol\omega\times\xx_a$.
+Use vector triple product:
+\[
+\vct L=\sum_a m_a\xx_a\times(\boldsymbol\omega\times\xx_a)
+=\sum_a m_a[|\xx_a|^2\boldsymbol\omega-(\xx_a\cdot\boldsymbol\omega)\xx_a].
+\]
+Hence $L_i=I_{ij}\omega_j$, with continuum equivalent
+\[
+\boxed{I_{ij}=\sum_a m_a(|\xx_a|^2\delta_{ij}-(x_a)_i(x_a)_j)
+=\int_V\rho(\xx)(r^2\delta_{ij}-x_ix_j)\dd V}
+\]
+(the sum and integral are respective definitions for discrete and
+continuous bodies). Diagonals are moments about coordinate axes:
+$I_{11}=\int\rho(y^2+z^2)$, etc.; off-diagonals are
+negative products of inertia, $I_{ij}=-\int\rho x_ix_j$ for $i\ne j$.
+\term{Energy and principal axes}
+$I$ is real symmetric positive semidefinite:
+$\vct u^TI\vct u=\int\rho|\vct u\times\xx|^2\dd V\ge0$.
+For unit $\vct u$ this is moment of inertia about axis $\vct u$.
+Rotational kinetic energy
+$T=\tfrac12\boldsymbol\omega^TI\boldsymbol\omega
+=\tfrac12\boldsymbol\omega\cdot\vct L$.
+By the real spectral theorem choose a proper orthogonal basis change
+$R$ with $RIR^T=\operatorname{diag}(I_1,I_2,I_3)$ (flip one
+eigenvector's sign if needed). Principal axes are eigenvector directions;
+$\vct L\parallel\boldsymbol\omega$ when rotating about one.
+If eigenvalues are repeated, the principal axes in that eigenspace
+are not unique.
+\eg Radial sphere density $\rho(r)$:
+isotropic second moment gives
+$I_{ij}=\tfrac23\delta_{ij}\int\rho r^2\dd V=
+\frac{8\pi}{3}\delta_{ij}\int_0^R\rho(r)r^4\dd r$.
+For constant density, $I=(2MR^2/5)\mathbf1$, where $\mathbf1$ is the identity matrix.
+\eg Uniform solid cylinder of radius $a$ and length $2L$ along $z$,
+origin at centre, $M=2\pi a^2L\rho$. Symmetry kills off-diagonals
+and equates $I_{11}$ and $I_{22}$. With $\dd V=\rho_{\rm cyl}\dd\rho_{\rm cyl}
+\dd\varphi\dd z$, use
+$\langle x^2\rangle=\langle y^2\rangle=a^2/4$, $\langle z^2\rangle=L^2/3$,
+where averages are volume averages. Then
+\[
+I=\operatorname{diag}\left(M(a^2/4+L^2/3),\,
+ M(a^2/4+L^2/3),\,Ma^2/2\right).
+\]
+For length $\ell=2L$, transverse moment $M(3a^2+\ell^2)/12$.
+About another origin displaced by $\vct d$ from centre of mass,
+$\xx'=\xx-\vct d$ and $\int\rho\xx=0$ kill cross terms:
+$I'=I_{\rm CM}+M(|\vct d|^2\mathbf1-\vct d\vct d^T)$
+(parallel-axis theorem in tensor form).
+\end{document}
