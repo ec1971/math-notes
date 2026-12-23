@@ -2,8 +2,14 @@ SUBJECTS := $(patsubst %/main.tex,%,$(wildcard */main.tex))
 OUTLINES := $(notdir $(basename $(wildcard outlines/*.tex)))
 LATEXMK ?= latexmk
 
-.PHONY: all clean pdfs outlines ai-session-01 $(SUBJECTS)
+.PHONY: all clean pdfs publish-pdfs outlines ai-session-01 $(SUBJECTS)
 all: $(SUBJECTS) outlines
+
+# Regular files for GitHub's PDF viewer; pdfs/ remains local symlinks.
+publish-pdfs: all
+	@mkdir -p published
+	@for subject in $(SUBJECTS); do cp "$$subject/build/main.pdf" "published/$$subject.pdf" || exit $$?; done
+	@for outline in $(OUTLINES); do cp "outlines/build/$$outline.pdf" "published/$$outline-outline.pdf" || exit $$?; done
 
 $(SUBJECTS):
 	@command -v $(LATEXMK) >/dev/null 2>&1 || { echo "Install a TeX distribution providing latexmk and pdflatex (see README.md)."; exit 1; }

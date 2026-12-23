@@ -111,7 +111,8 @@ limit). Assume readers know Einstein summation: use repeated-index notation
 without routinely explaining the summation convention.
 
 Build changed subjects with `make <subject>` when a TeX distribution is present.
-Do not commit generated PDFs or auxiliary files. Avoid adding infrastructure
+Commit reading copies in `published/` using `make publish-pdfs` when updating
+notes for GitHub. Do not commit build-directory PDFs or auxiliary files. Avoid adding infrastructure
 that makes everyday studying harder.
 
 ## Editing and synchronization
@@ -128,8 +129,8 @@ Repository: [`ec1971/math-notes`](https://github.com/ec1971/math-notes).
    cross-references. Build changed subjects as specified above; explicitly
    report when compilation has not been verified.
 4. Always commit after requested tex/PDF-notebook edits and the relevant
-   verification/build. Commit the source changes, not generated PDFs or
-   auxiliary files. Include related py-notebook progress in the same commit
+   verification/build. Commit the source changes and refreshed reading copies
+   in `published/`, not build-directory PDFs or auxiliary files. Include related py-notebook progress in the same commit
    when appropriate. Py-only learning edits do not require a separate commit;
    they may remain in the working tree until the next tex/PDF update.
    Commit requested repository-instruction changes as well. Always push
