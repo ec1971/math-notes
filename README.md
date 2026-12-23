@@ -48,7 +48,7 @@ Coverage measures the breadth of the prepared notes, **not** the proportion of m
 
 | Subject | Prepared notes | Actual study (current pass) | Read | Outline |
 | --- | --- | --- | --- | --- |
-| Analysis I | `██████████` 100% | Pending | [PDF](published/analysis-ia.pdf) · [TeX](analysis-ia/main.tex) | — |
+| Analysis I | `██████████` 100% | Pending | [PDF](published/analysis-ia.pdf) · [TeX](analysis-ia/main.tex) | [PDF](published/analysis-ia-outline.pdf) |
 | Probability | `██████████` 100% | Pending | [PDF](published/probability-ia.pdf) · [TeX](probability-ia/main.tex) | [PDF](published/probability-ia-outline.pdf) |
 | Vector Calculus | `██████████` 100% | Pending | [PDF](published/vector-calculus.pdf) · [TeX](vector-calculus/main.tex) | — |
 | Dynamics and Relativity | `██████████` 100% | Pending | [PDF](published/dynamics-and-relativity.pdf) · [TeX](dynamics-and-relativity/main.tex) | [PDF](published/dynamics-and-relativity-outline.pdf) |

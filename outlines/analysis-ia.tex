@@ -1,0 +1,1054 @@
+% Independently reconstructed from Daniel Naylor, Analysis I (25 Apr 2022).
+% Standalone operational reference. Build: latexmk -pdf -outdir=outlines/build outlines/analysis-ia.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage{amsmath,amssymb,mathtools,booktabs,tabularx,array,needspace,enumitem,fancyhdr,microtype}
+\usepackage[a4paper,left=19mm,right=19mm,top=18mm,bottom=18mm,includeheadfoot,
+ headheight=13pt,headsep=8pt,footskip=19pt]{geometry}
+\usepackage[hidelinks,pdftitle={Analysis I: Course Reference},pdfauthor={Jingchao Liu}]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\ord}{o}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Img}{Im}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SO}{SO}
+\newcommand{\OO}{\mathrm O}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Mob}{\mathcal M}
+\newcommand{\Cinf}{\mathbb C_\infty}
+\newcommand{\powset}{\mathcal P}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\DeclareMathOperator{\im}{Im}
+\newcommand{\src}[1]{\hfill\textnormal{\footnotesize\itshape Naylor pp.~#1}}
+\newcommand{\topic}[2]{\par\Needspace{5\baselineskip}\subsection{#1}\vspace{-1.5ex}\noindent{\footnotesize\itshape Naylor pp.~#2}\par\nobreak\smallskip}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\term}[1]{\par\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\proofidea}{\term{Key argument}}
+\newcommand{\use}{\term{Method}}
+\newcommand{\eg}{\term{Example}}
+\newcommand{\warn}{\term{Caution}}
+\newcommand{\scope}[1]{\par\noindent\textit{Scope in Naylor:} #1\par}
+\newenvironment{lookup}[1]{\par\smallskip\noindent\renewcommand{\arraystretch}{1.18}%
+  \tabularx{\linewidth}{@{}#1@{}}\toprule}{\bottomrule\endtabularx\par\smallskip}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt plus .8pt minus .5pt}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\setlist[itemize]{leftmargin=1.4em,label=--,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=1pt,topsep=3pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Analysis I}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[L]{\small\hyperlink{contents}{Contents}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection. #1}{}}
+\setcounter{tocdepth}{2}
+\makeatletter
+\renewcommand*\l@section[2]{\addvspace{2pt}\@dottedtocline{1}{0em}{1.5em}{\bfseries #1}{\bfseries #2}}
+\makeatother
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\mesh}{\operatorname{mesh}}
+\newcommand{\limsupn}{\limsup_{n\to\infty}}
+\begin{document}
+\thispagestyle{empty}
+{\small Cambridge Mathematics\enspace$\cdot$\enspace Part IA\par}
+\vspace{4pt}
+{\LARGE\bfseries Analysis I\par}
+{\large Course Reference\hfill\normalsize Jingchao Liu\par}
+\vspace{4pt}\hrule height .6pt\vspace{4pt}
+{\small Primary source: Daniel Naylor, \emph{Analysis I}, 25 April 2022.
+Reconstructed from all five chapters; selected results from the prepared
+Analysis IA notebook are included where useful. Page references are to Naylor.
+Emphasis is on hypotheses, proof mechanisms, applications and counterexamples.
+Non-examinable material is marked as in Naylor. This is a reference for learning
+and problem solving, not a record of completed study.\par}
+\hypertarget{contents}{}{\footnotesize\setlength{\parskip}{0pt}\setlength{\baselineskip}{9pt}\tableofcontents}
+\clearpage
+\term{Choosing a proof or calculation}
+\begin{lookup}{p{.35\linewidth}Y}
+\textbf{Goal}&\textbf{First approach}\\\midrule
+Establish convergence without a candidate limit & Monotone boundedness; Cauchy criterion; or boundedness plus uniqueness of subsequential limits.\\
+Prove a proposed limit & Estimate the error, use squeeze/limit laws; for recurrences first prove existence, then take limits.\\
+Test a series & Terms must tend to zero. Nonnegative: comparison, ratio/root, condensation, integral. Signed: absolute convergence, alternating or Dirichlet.\\
+Disprove a limit or continuity & Construct a sequence violating the definition, or two approaching sequences with distinct image limits.\\
+Existence / uniqueness of a zero & IVT for existence; strict monotonicity or Rolle for uniqueness.\\
+Boundedness / maximum / uniform continuity & Continuous on a closed bounded interval; use Bolzano--Weierstrass.\\
+Control differences or show constancy & Mean value theorem on the interval joining two points; Cauchy's MVT for ratios.\\
+Prove an expansion & Taylor polynomial plus remainder estimate; a formal series is not yet an equality.\\
+Power series & Find radius; justify termwise operations strictly inside; examine each boundary point separately.\\
+Riemann integrability & Bound upper minus lower sums; monotonicity, uniform continuity, or isolate exceptional points.\\
+Evaluate an integral & FTC with hypotheses; substitution or parts. For improper integrals, truncate first and take limits.\\
+\end{lookup}
+\term{Logical backbone}
+Completeness $\Rightarrow$ monotone convergence, supremum, Bolzano--Weierstrass
+$\Rightarrow$ Cauchy convergence and compactness arguments
+$\Rightarrow$ extrema and uniform continuity. IVT plus monotonicity gives
+continuous inverses. Extrema $\Rightarrow$ Rolle $\Rightarrow$ MVT
+$\Rightarrow$ Taylor. Uniform continuity $\Rightarrow$ Riemann integrability;
+FTC relates integration to differentiation. Keep the roles of these
+theorems separate: a formal algebraic identity does not establish existence.
+\section{Limits and convergence}
+\topic{Sequences, limits and completeness}{2--3}
+\term{Definition} For $a_n,a\in\C$ (or $\R$),
+\[
+\boxed{a_n\to a\iff\forall\eps>0\ \exists N\in\N\ \forall n\ge N:
+|a_n-a|<\eps.}
+\]
+The index $N$ may depend on $\eps$, not on $n$. Negation: some $\eps_0>0$
+has, for every $N$, an $n\ge N$ with $|a_n-a|\ge\eps_0$.
+A convergent sequence is bounded (control the tail with $\eps=1$,
+then take the maximum of the finitely many initial moduli).
+\term{Limit laws} If $a_n\to a$, $b_n\to b$, then
+\[
+a_n+b_n\to a+b,\quad \lambda a_n\to\lambda a,\quad
+a_nb_n\to ab,\quad a_n/b_n\to a/b\quad(b\ne0).
+\]
+Denominators are nonzero eventually. Limits are unique; all subsequences
+$a_{n_j}$ ($n_1<n_2<\cdots$) share the limit. For real sequences,
+$a_n\le b_n$ eventually implies $a\le b$; if
+$a_n\le c_n\le b_n$ and $a_n,b_n\to L$, then $c_n\to L$.
+Strict inequalities need not remain strict.
+\proofidea Uniqueness uses $|a-b|\le|a-a_n|+|a_n-b|$.
+For products use
+$|a_nb_n-ab|\le |a_n||b_n-b|+|b||a_n-a|$ and boundedness.
+For reciprocals use $|1/b_n-1/b|=|b_n-b|/(|b_n||b|)$ with
+$|b_n|\ge|b|/2$ eventually. Choose a common $N$ for finitely many conditions.
+\term{Completeness of the real numbers}
+Every increasing real sequence bounded above converges (to its supremum).
+Equivalently every decreasing sequence bounded below converges, or
+every nonempty subset of $\R$ bounded above has a least upper bound.
+\[
+s=\sup A\iff
+\begin{cases}
+x\le s& (x\in A),\\
+\forall\eps>0\ \exists x\in A:\ s-\eps<x\le s.
+\end{cases}
+\]
+Infimum is dual: $\inf A=-\sup(-A)$. A supremum need not belong to $A$.
+The limit of a bounded monotone sequence is its least upper/greatest lower
+bound by limit ordering and the approximation condition.
+\proofidea LUB gives monotone convergence: choose a term within $\eps$ of
+the supremum, then all later terms lie between it and the supremum.
+Conversely, from monotone convergence first get $1/n\to0$: it decreases
+to $L\ge0$, while $1/(2n)\to L/2$ and is a subsequence, so $L=0$.
+Bisect an interval with lower endpoint not an upper bound of $A$ and upper
+endpoint an upper bound. The endpoints converge together, giving the supremum.
+This also yields the Archimedean property: given $x\in\R$ find $n>x$.
+\use For $a_{n+1}=F(a_n)$, prove a suitable interval invariant, prove
+monotonicity by induction or compare $F(x)-x$, then invoke completeness.
+Only after establishing convergence may one write $L=F(L)$ (with $F$
+continuous at $L$); rule out other roots by the established bounds.
+\eg If $0<a_1<2$, $a_{n+1}=\sqrt{2+a_n}$, then $0<a_n<2$ and
+$2+a_n>a_n^2$ so $a_n$ increases. Thus $L=\sqrt{2+L}$ and $L=2$.
+\term{Elementary limits}
+$n^{-1}\to0$, $r^n\to0$ for $|r|<1$, $n^{1/n}\to1$.
+For $0<r<1$, write $r^{-1}=1+\delta$; Bernoulli gives
+$r^n\le(1+n\delta)^{-1}$. For $n^{1/n}=1+\delta_n$,
+$n\ge\binom n2\delta_n^2$, so $\delta_n\to0$.
+For $a_n\to+\infty$, replace the $\eps$-condition by
+$\forall M\in\R\ \exists N\ \forall n\ge N:\ a_n>M$; similarly $-\infty$.
+Divergence need not mean tending to infinity.
+\topic{Subsequences, Bolzano--Weierstrass and Cauchy}{4--5}
+\term{Nested interval principle}
+If $[a_n,b_n]$ are nonempty nested closed bounded intervals and
+$b_n-a_n\to0$, their intersection is a singleton. Indeed $a_n$ increases
+and $b_n$ decreases; the two limits coincide and belong to every interval.
+\term{Bolzano--Weierstrass} Every bounded sequence in $\R$ has a convergent
+subsequence. Also true in $\C$: first extract a subsequence on which real
+parts converge, then one of that subsequence for imaginary parts.
+\proofidea Bisect a closed interval containing all terms and retain a half
+containing infinitely many indexed terms. Repeat, obtaining $I_j$ of length
+$2^{1-j}|I_1|$; choose $n_j>n_{j-1}$ with $a_{n_j}\in I_j$.
+Nested intervals and squeeze give $a_{n_j}\to c$. Infinitely many terms,
+not merely one in each interval, are needed for increasing indices.
+\use A bounded sequence with only one possible subsequential limit $L$
+converges to $L$: otherwise a subsequence stays at distance $\ge\eps$ from $L$
+and BW gives a convergent subsubsequence with a different limit.
+Two different subsequential limits imply divergence (e.g. $(-1)^n$).
+\term{Cauchy criterion}
+\[
+\boxed{a_n\text{ converges in }\R\text{ or }\C
+\iff\forall\eps>0\ \exists N\ \forall m,n\ge N:\ |a_n-a_m|<\eps.}
+\]
+Unlike a limit proof, no candidate $a$ is necessary.
+\proofidea Necessity: triangle inequality through the limit.
+Sufficiency: Cauchy with $\eps=1$ gives boundedness. BW gives $a_{n_j}\to a$.
+For large $n$ choose $n_j\ge N$ with $|a_{n_j}-a|<\eps/2$;
+$|a_n-a|\le|a_n-a_{n_j}|+|a_{n_j}-a|<\eps$.
+Completeness matters: rational approximations to $\sqrt2$ are Cauchy
+in $\Q$ but have no limit there.
+\eg If $|a_{n+1}-a_n|\le Cq^n$ with $0<q<1$, telescoping yields
+$|a_m-a_n|\le Cq^n/(1-q)$ for $m>n$, hence convergence.
+Merely $a_{n+1}-a_n\to0$ is insufficient ($a_n=\sum_{j=1}^n1/j$).
+\topic{Series and first tests}{6--11}
+\term{Definition} $\sum_{n=1}^\infty a_n=S$ means
+$S_N=\sum_{n=1}^N a_n\to S$. All limit arguments are applied to $S_N$.
+Finite initial changes preserve convergence, not necessarily the sum.
+Convergent series may be added and scaled termwise.
+\[
+\boxed{\sum a_n\text{ converges}\iff
+\forall\eps>0\ \exists N\ \forall m>n\ge N:
+\left|\sum_{k=n+1}^m a_k\right|<\eps.}
+\]
+Necessary condition $a_n=S_n-S_{n-1}\to0$; not sufficient.
+For $a_n\ge0$, the partial sums increase, so convergence is equivalent
+to bounded partial sums.
+\term{Benchmarks}
+\[
+\sum_{n=0}^{\infty}r^n=\frac1{1-r}\ (|r|<1),\qquad
+\sum_{n=1}^{\infty}n^{-p}\text{ converges iff }p>1.
+\]
+Geometric finite sum $(1-r^{N+1})/(1-r)$ for $r\ne1$; $r=1$ diverges;
+if $|r|\ge1$, terms do not tend to zero. Harmonic series:
+$S_{2n}-S_n\ge1/2$, violating Cauchy. Telescoping:
+$\sum_{n=2}^N1/[n(n-1)]=1-1/N$, so $\sum_{n=1}^\infty n^{-2}\le2$.
+\begin{lookup}{p{.24\linewidth}Y}
+\textbf{Test}&\textbf{Condition and conclusion (eventual conditions suffice)}\\\midrule
+Comparison & $0\le b_n\le Ca_n$, $C>0$: convergence of $\sum a_n$ implies convergence of $\sum b_n$; divergence of smaller implies divergence of larger.\\
+Limit comparison & $a_n,b_n>0$, $a_n/b_n\to L\in(0,\infty)$: same convergence behaviour. If $L=0$, convergence of $\sum b_n$ is sufficient.\\
+Root & $a_n\ge0$, $a_n^{1/n}\to L$: converges if $L<1$, diverges if $L>1$.\\
+Ratio & $a_n>0$, $a_{n+1}/a_n\to L$: converges if $L<1$, diverges if $L>1$.\\
+Condensation & $a_n\ge0$ nonincreasing: $\sum a_n$ converges iff $\sum_{j=0}^\infty 2^ja_{2^j}$ converges.\\
+Integral & $a_n=f(n)$, $f\ge0$ decreasing: compare $\int_1^\infty f$ (see Section 5).\\
+\end{lookup}
+\proofidea Comparison uses bounded increasing partial sums. For root and
+ratio with $L<1$, choose $L<q<1$; eventually $a_n\le q^n$ or
+$a_n\le a_Nq^{n-N}$. For $L>1$, terms fail to tend to zero.
+A limit need not exist for the bound $a_{n+1}\le qa_n$ or $a_n^{1/n}\le q<1$
+to work. At $L=1$ both tests are inconclusive ($1/n,1/n^2$).
+\term{Condensation mechanism}
+\[
+2^{j-1}a_{2^j}\le\sum_{k=2^{j-1}+1}^{2^j}a_k
+\le 2^{j-1}a_{2^{j-1}}.
+\]
+Sum block estimates and use monotonicity of the partial sums.
+For $p>0$, $2^j(2^j)^{-p}=2^{j(1-p)}$, giving the $p$-series criterion;
+for $p\le0$ the terms fail the necessary condition.
+\eg $\sum n/2^n$: ratio $(n+1)/(2n)\to1/2$.
+$\sum ((n+1)/(3n+5))^n$: root tends to $1/3$.
+$\sum (n\log n)^{-1}$, $n\ge2$: condensation gives $1/(j\log2)$,
+so divergence. More generally $\sum_{n\ge2}1/[n(\log n)^p]$ converges
+iff $p>1$ (use condensation or integral test).
+\topic{Alternating, absolute and conditional convergence}{11--13}
+\term{Alternating series} If $a_n\ge0$, $a_{n+1}\le a_n$ and $a_n\to0$, then
+\[
+\boxed{S=\sum_{n=1}^\infty(-1)^{n+1}a_n\text{ exists},\quad
+S_{2k}\le S\le S_{2k-1},\quad |S-S_N|\le a_{N+1}.}
+\]
+Even sums increase, odd sums decrease and their gap is the next term.
+Their limits coincide; the inequalities also give a quantitative truncation bound.
+\term{Summation by parts and Dirichlet (supplement from notebook)}
+For $A_k=\sum_{j=1}^k a_j$,
+\[
+\sum_{k=1}^n a_kb_k=A_nb_n+\sum_{k=1}^{n-1}A_k(b_k-b_{k+1}).
+\]
+If $|A_k|\le M$ and $b_k\ge0$ decreases to zero, the first term vanishes
+and the sum on the right converges absolutely by telescoping. Hence
+$\sum a_kb_k$ converges. Use for $a_k=z^k$, $|z|=1$, $z\ne1$,
+since the finite geometric sums are bounded.
+\term{Absolute convergence} $\sum a_n$ is absolutely convergent if
+$\sum|a_n|<\infty$. Absolute convergence implies convergence:
+the triangle inequality bounds each tail by the tail of $\sum|a_n|$,
+so Cauchy's criterion applies. Equivalently for real terms use
+$a_n=a_n^+-a_n^-$, with $a_n^{\pm}=(|a_n|\pm a_n)/2$ and compare
+both nonnegative series to $\sum|a_n|$. For complex terms use real
+and imaginary parts. Conditional convergence means convergence without
+absolute convergence, e.g. $\sum(-1)^{n+1}/n$.
+\term{Rearrangement} A permutation $\sigma:\N\to\N$ preserves the sum of
+every absolutely convergent series. Given $\eps>0$, choose $N$ with
+$\sum_{k>N}|a_k|<\eps$. Once the first $N$ original indices are included
+in the rearranged partial sum, the omitted terms all belong to this small
+tail. Conditional convergence does not guarantee invariance.
+\eg If the alternating harmonic series sums to $S$, placing two positive
+terms before each negative gives partial sums at block endpoints
+\[
+T_{3n}=\sum_{k=1}^{2n}\frac1{2k-1}-\sum_{k=1}^{n}\frac1{2k}
+=S_{4n}+\tfrac12S_{2n}\to\tfrac32 S.
+\]
+The intermediate terms tend to zero, so the rearranged series has that sum;
+$S>0$ by the alternating bounds. Do not reorder a conditionally
+convergent series as if it were a finite sum.
+\section{Continuity}
+\topic{Pointwise continuity and function limits}{14--16}
+Let $E\subseteq\C$, $f:E\to\C$ and $a\in E$.
+\[
+\boxed{\begin{aligned}
+f\text{ continuous at }a
+&\iff \forall\eps>0\ \exists\delta>0\ \forall z\in E:
+|z-a|<\delta\Rightarrow |f(z)-f(a)|<\eps\\
+&\iff z_n\in E,\ z_n\to a\Rightarrow f(z_n)\to f(a)
+\text{ for every such sequence}.
+\end{aligned}}
+\]
+\proofidea The $\eps$--$\delta$ condition gives the sequential condition
+using the definition of sequence convergence. For the converse, negate:
+some $\eps_0>0$ admits $z_n\in E$ with $|z_n-a|<1/n$ but
+$|f(z_n)-f(a)|\ge\eps_0$; this violates sequential continuity.
+\term{Algebra and composition} Continuous functions are closed under
+sums, scalar multiples, products, and reciprocals wherever the denominator
+is nonzero. If $f:A\to B$ is continuous at $a$ and $g:B\to\C$ continuous
+at $f(a)$, then $g\circ f$ is continuous at $a$. Proof via sequences and
+limit laws. In particular polynomials are continuous everywhere and rational
+functions continuous off their poles.
+\term{Limit point} $a$ is a limit point of $E$ if each punctured neighbourhood
+$0<|z-a|<\delta$ contains some $z\in E$. Equivalently there exists
+$z_n\in E\setminus\{a\}$ with $z_n\to a$. A point of $E$ not satisfying
+this is isolated; every function on $E$ is continuous there.
+\term{Function limit} At a limit point $a$ (not necessarily in $E$),
+\[
+\lim_{z\to a} f(z)=L
+\iff\forall\eps>0\ \exists\delta>0:\
+z\in E,\ 0<|z-a|<\delta\Rightarrow |f(z)-L|<\eps.
+\]
+Equivalently every punctured sequence tending to $a$ has $f(z_n)\to L$.
+Uniqueness and arithmetic laws follow as for sequences; denominator limit
+must be nonzero for division. One-sided real limits restrict to one side;
+two-sided limit exists iff both one-sided limits exist and agree
+(when both sides accumulate at $a$). At a limit point $a\in E$,
+continuity iff limit equals $f(a)$.
+\eg Define functions at $0$ by zero. Then $\sin(1/x)$ is discontinuous:
+$x_n=1/(\pi/2+2n\pi)$ gives value $1$. But $x\sin(1/x)$ is continuous
+there by $|x\sin(1/x)|\le |x|$. Indicator of $\Q$ is discontinuous
+everywhere by density of rationals and irrationals.
+\use To prove a limit directly, estimate $|f(z)-L|$ as $C|z-a|^p$ locally,
+then choose $\delta$ with $C\delta^p\le\eps$. For rational functions,
+first bound denominators away from zero; for piecewise formulas, compare
+one-sided limits with the assigned value. One path/sequence is sufficient
+to disprove a limit, not to prove it.
+\topic{Intermediate values, boundedness and extrema}{17--19}
+\term{Intermediate value theorem (IVT)}
+If $f:[a,b]\to\R$ is continuous, then it takes every value between
+$f(a)$ and $f(b)$. For a strict intermediate value $\eta$ there is
+$c\in(a,b)$ with $f(c)=\eta$.
+\proofidea Assume $f(a)<\eta<f(b)$. Let
+$c=\sup\{x\in[a,b]: f(x)<\eta\}$. Choose points in the set approaching
+$c$, so $f(c)\le\eta$; in particular $c<b$. Points immediately to the right
+of $c$ have $f(x)\ge\eta$; pass to the limit to get $f(c)\ge\eta$.
+Hence equality. The endpoints and continuity ensure the set is nonempty,
+bounded, and the two inequalities can be combined.
+\use To show $f(x)=g(x)$, apply IVT to $f-g$; opposite signs at endpoints
+give a root. To show a fixed point of $f:[a,b]\to[a,b]$, use
+$h(x)=f(x)-x$, with $h(a)\ge0\ge h(b)$. To find positive $n$th root
+of $y>0$, apply IVT to $x^n$ on $[0,1+y]$; strict increase gives uniqueness.
+\term{Extreme value theorem}
+If $f:[a,b]\to\R$ is continuous, it is bounded and attains its maximum and
+minimum on $[a,b]$.
+\proofidea If unbounded choose $x_n\in[a,b]$ with $|f(x_n)|>n$.
+BW gives $x_{n_j}\to c\in[a,b]$, contradicting continuity.
+Now $M=\sup f([a,b])$ exists. Choose $x_n$ with
+$M-1/n<f(x_n)\le M$; BW and continuity give $f(c)=M$.
+Analogous for $m$. Alternative: if $M$ is not attained, $1/(M-f(x))$
+is continuous on $[a,b]$ yet unbounded.
+\warn Closedness keeps the subsequential limit in the domain; boundedness
+enables BW. Both are needed for the general theorem. $f(x)=1/x$ on $(0,1]$
+is unbounded, $f(x)=x$ on $(0,1)$ is bounded without extrema,
+$f(x)=x$ on $\R$ is unbounded. Continuity is needed even on $[0,1]$
+(set $f(0)=0$, $f(x)=1/x$ for $x>0$). IVT fails for step functions.
+\term{Compactness formulation (notebook supplement)}
+Every sequence in a closed bounded subset of $\R$ or $\C$ has
+a subsequence converging within it. Its continuous image is closed and
+bounded: use preimages of any sequence of image points, take a convergent
+subsequence, and apply continuity. For real-valued functions, this implies
+extrema on any nonempty closed bounded subset.
+\topic{Inverse functions}{19--20}
+\term{Strict monotonicity} $f$ is increasing if $x<y\Rightarrow f(x)\le f(y)$,
+strictly increasing if the inequality is strict; decreasing is dual.
+If $f:[a,b]\to\R$ is continuous and strictly increasing, then
+\[
+f:[a,b]\longrightarrow[f(a),f(b)]\text{ is bijective},\qquad
+f^{-1}\text{ is continuous and strictly increasing}.
+\]
+Analogous for strictly decreasing with reversed image endpoints.
+\proofidea IVT gives surjectivity, strict monotonicity injectivity.
+For $y=f(x)$ in the interior choose $x_-<x<x_+$ within $\eps$ of $x$.
+Then $f(x_-)<y<f(x_+)$, and all nearby $y'$ between these values have
+$x_-<f^{-1}(y')<x_+$. At endpoints use only the available side.
+The same proof works on any interval with the inverse on its image.
+\warn A continuous bijection need not have a continuous inverse on an
+arbitrary noncompact/noninterval domain. Strict monotonicity alone,
+without continuity, need not give the whole interval as the image.
+\section{Differentiability}
+\topic{Derivative, linear approximation and rules}{21--25}
+For $f:E\to\C$, $a\in E$ a limit point, differentiability at $a$ means
+\[
+\boxed{f'(a)=\lim_{h\to0,\ a+h\in E}\frac{f(a+h)-f(a)}h
+\iff f(a+h)=f(a)+Ah+r(h),\quad r(h)/h\to0,\quad A=f'(a).}
+\]
+Here $h\ne0$ in the limit. Equivalently $r(h)=h\eta(h)$ with
+$\eta(h)\to0$ and $\eta(0)=0$. Differentiability implies continuity since
+$Ah+r(h)\to0$; converse false ($|x|$ at zero).
+At an endpoint of a real interval only the admissible one-sided limit is used.
+\begin{lookup}{p{.29\linewidth}Y}
+\textbf{Rule}&\textbf{Derivative at a point where the indicated derivatives exist}\\\midrule
+Constant, linearity & $c'=0$, $(\lambda f+\mu g)'=\lambda f'+\mu g'$\\
+Product & $(fg)'=f'g+fg'$\\
+Reciprocal, quotient & $(1/f)'=-f'/f^2$, $(f/g)'=(f'g-fg')/g^2$ (nonzero denominator)\\
+Chain & $(g\circ f)'(a)=g'(f(a))f'(a)$ ($f$ maps into domain of $g$)\\
+Integer powers & $(x^n)'=nx^{n-1}$, $n\in\Z$; negative powers require $x\ne0$, $n=0$ constant.\\
+\end{lookup}
+\proofidea Product: split $f(a+h)g(a+h)-f(a)g(a)$ into
+$f(a+h)[g(a+h)-g(a)]+g(a)[f(a+h)-f(a)]$, divide by $h$.
+Reciprocal: difference quotient denominator tends to $f(a)^2$.
+Chain: put $u=f(a+h)-f(a)=h(f'(a)+\eta_f(h))$; then
+\[
+g(f(a+h))-g(f(a))
+=u(g'(f(a))+\eta_g(u)).
+\]
+Since $u\to0$ the desired derivative follows on dividing by $h$.
+The error form avoids division by $u$, which may vanish for some $h$.
+\topic{Rolle, mean value and consequences}{26--29}
+All the real mean value theorems below require continuity on $[a,b]$,
+differentiability on $(a,b)$, $a<b$, and real-valued functions.
+\term{Stationary point lemma} At a differentiable interior local extremum,
+$f'(c)=0$ (difference quotients on opposite sides have opposite weak signs).
+A stationary point need not be an extremum: $x^3$ at zero.
+\term{Rolle's theorem} If $f(a)=f(b)$, some $c\in(a,b)$ has $f'(c)=0$.
+By EVT a nonconstant $f$ with equal endpoints attains either a strictly
+larger maximum or strictly smaller minimum in the interior.
+\term{Mean value theorem (MVT)}
+\[
+\boxed{f(b)-f(a)=(b-a)f'(c),\quad c\in(a,b).}
+\]
+Equivalently $f(a+h)-f(a)=hf'(a+\theta h)$, $0<\theta<1$
+(with $h\ne0$ and $[a,a+h]$ understood in either order).
+\proofidea Subtract the secant line: for
+$k=(f(b)-f(a))/(b-a)$, the function $f(x)-kx$ has equal endpoint values.
+Rolle gives $f'(c)=k$.
+\begin{lookup}{p{.32\linewidth}Y}
+\textbf{Hypothesis in the interior}&\textbf{Conclusion on the interval}\\\midrule
+$f'>0$ ($f'<0$)& Strict increase (decrease).\\
+$f'\ge0$ ($f'\le0$)& Increase (decrease).\\
+$f'=0$& $f$ constant; hence functions with equal derivative differ by a constant.\\
+$m\le f'\le M$& $m(y-x)\le f(y)-f(x)\le M(y-x)$ for $x<y$.\\
+$|f'|\le K$& $|f(y)-f(x)|\le K|y-x|$ (Lipschitz).\\
+\end{lookup}
+\use Apply the MVT to the interval joining arbitrary $x,y$ to obtain a
+global conclusion. To prove an inequality, examine derivative signs of
+the difference of its two sides. For a contraction estimate
+$|F(x)-F(y)|\le q|x-y|$, $q<1$, successive iteration differences then
+decay geometrically (Cauchy criterion). MVT also proves uniqueness of roots
+when derivative is strictly signed, or Rolle excludes two roots.
+\warn Domain must contain the full interval. $f(x)=1$ for $x>0$ and $0$
+for $x<0$ has zero derivative on $\R\setminus\{0\}$ but is not constant.
+The real MVT equality is false for general complex-valued functions:
+$f(t)=e^{it}$ on $[0,2\pi]$ has equal endpoints but no zero derivative.
+\term{Inverse derivative} For continuous strictly monotone $f:I\to\R$,
+differentiable at $x$ with $f'(x)\ne0$, its inverse $g$ is differentiable
+at $y=f(x)$, with
+\[
+\boxed{g'(y)=\frac1{f'(g(y))}.}
+\]
+In Naylor's theorem $f'>0$ on the interior, ensuring strict increase.
+Since $g$ is continuous, $y'\to y$ implies $x'=g(y')\to x$, and
+$(g(y')-g(y))/(y'-y)=(f(x')-f(x))^{-1}(x'-x)$ tends to $1/f'(x)$.
+For $x>0$, the inverse of $x^q$ gives $(x^{1/q})'=(1/q)x^{1/q-1}$,
+and the chain/product rules give $(x^r)'=rx^{r-1}$ for rational $r$.
+$f(x)=x^3$ has a continuous inverse not differentiable at zero.
+\term{Cauchy's mean value theorem (CMVT)}
+For $f,g$ satisfying the real MVT hypotheses there is $c\in(a,b)$ with
+\[
+(f(b)-f(a))g'(c)=(g(b)-g(a))f'(c).
+\]
+Apply Rolle to $H(x)=(g(b)-g(a))(f(x)-f(a))-(f(b)-f(a))(g(x)-g(a))$.
+If $g'(x)\ne0$ in the interior, then $g(b)\ne g(a)$ by Rolle and
+the equation gives equality of increment ratio to $f'(c)/g'(c)$.
+MVT is the special case $g(x)=x$.
+\term{L'H\^opital, $0/0$ case}
+Suppose $f(x),g(x)\to0$ as $x\to a$ from an interval, both are
+differentiable in a punctured neighbourhood and $g'\ne0$ there.
+If $f'(x)/g'(x)\to L$, then $f(x)/g(x)\to L$.
+Extend $f(a)=g(a)=0$ and apply CMVT on the segment $[a,x]$ (or reversed);
+the intermediate point tends to $a$. Thus
+$\lim_{x\to0}(e^x-1)/\sin x=1$. Do not blindly differentiate a ratio
+not in an indeterminate form. The existence of the ratio of derivatives
+is sufficient, not necessary, for the limit.
+\topic{Taylor's theorem and remainder control}{29--33}
+For $n\ge1$, assume $f,f',\ldots,f^{(n-1)}$ continuous on the closed
+segment from $a$ to $a+h$, $f^{(n)}$ exists in its interior (with endpoint
+derivatives understood one-sided). Write
+\[
+P_{n-1}(a+h)=\sum_{k=0}^{n-1}\frac{h^k}{k!}f^{(k)}(a),\qquad
+R_n=f(a+h)-P_{n-1}(a+h).
+\]
+\begin{lookup}{p{.25\linewidth}Y}
+\textbf{Remainder}&\textbf{Exact expression}\\\midrule
+Lagrange & $\displaystyle R_n=\frac{h^n}{n!}f^{(n)}(a+\theta h)$\\[5pt]
+Cauchy & $\displaystyle R_n=\frac{h^n(1-\theta)^{n-1}}{(n-1)!}f^{(n)}(a+\theta h)$\\[5pt]
+Integral ($f^{(n)}$ continuous) & $\displaystyle R_n=\frac{h^n}{(n-1)!}\int_0^1(1-t)^{n-1}f^{(n)}(a+th)\dd t$\\
+\end{lookup}
+In the first two rows $0<\theta<1$ may depend on $n,a,h$ and the form.
+Both apply for $h<0$. For $n=1$ recover MVT.
+\proofidea Lagrange: choose $B=n!R_n/h^n$, so
+$\phi(t)=f(a+t)-P_{n-1}(a+t)-Bt^n/n!$ vanishes at $0,h$
+and $\phi^{(j)}(0)=0$ for $1\le j<n$. Apply Rolle $n$ times,
+using each new zero and zero at $0$; $\phi^{(n)}(\theta h)=0$.
+\proofidea A moving-basepoint proof gives both expressions. Set
+\[
+F(t)=f(a+h)-\sum_{k=0}^{n-1}\frac{(h-t)^k}{k!}f^{(k)}(a+t).
+\]
+Then $F(0)=R_n$, $F(h)=0$, and differentiation telescopes:
+$F'(t)=-(h-t)^{n-1}f^{(n)}(a+t)/(n-1)!$.
+Rolle on $F(t)-((h-t)/h)^p R_n$ for $1\le p\le n$ yields
+\[
+R_n=\frac{h^n(1-\theta)^{n-p}}{p(n-1)!}f^{(n)}(a+\theta h);
+\]
+$p=n$ gives Lagrange and $p=1$ Cauchy. Integral form follows by integrating
+$-F'$ when continuous (or by repeated parts; see Section 5).
+\use Error estimate: if $|f^{(n)}|\le M_n$ on the segment then
+$|R_n|\le M_n|h|^n/n!$. To identify a function with its infinite Taylor
+series, prove $R_n\to0$ for each relevant $h$. Smoothness alone does not
+guarantee this: $e^{-1/x^2}$ for $x\ne0$, extended by $0$, is smooth at zero
+with every derivative there zero yet is nonzero away from zero.
+For differentiable expansions, use exact remainder or a justified little-$o$
+estimate; do not assume convergence of a formal power series.
+\eg For real $x$, derivatives of $\sin,\cos$ are bounded by 1,
+so their Taylor remainders tend to zero for every fixed $x$; exponential
+derivatives are bounded by $e^{|x|}$ on the segment from $0$ to $x$.
+These estimates are also useful for local inequalities and numerical errors.
+\term{Binomial series}
+For $r\in\Q$ (indeed real once real powers are defined) and $|x|<1$,
+\[
+(1+x)^r=\sum_{k=0}^\infty\binom rk x^k,\qquad
+\binom rk=\frac{r(r-1)\cdots(r-k+1)}{k!},\quad \binom r0=1.
+\]
+For nonnegative integer $r$, this is finite; otherwise the ratio of absolute
+successive terms tends to $|x|$, so the series converges inside $(-1,1)$.
+To prove equality with the function, use
+$f^{(n)}(t)=n!\binom rn(1+t)^{r-n}$ and Cauchy's remainder:
+\[
+|R_n|= n\left|\binom rn x^n\right|\,
+(1+\theta x)^{r-1}
+\left(\frac{1-\theta}{1+\theta x}\right)^{n-1}.
+\]
+Since $|x|<1$, the fraction is at most 1, the first power factor is bounded
+uniformly in $\theta$, and $n|\binom rn x^n|\to0$ by ratio test.
+This handles negative $x$ too; a naive Lagrange estimate may not suffice
+near $-1$. Boundary values require separate analysis.
+\topic{Complex differentiability}{33--34}
+The derivative is the same quotient but $h\in\C$ can approach zero in all
+directions. Arithmetic/chain rules hold; the real order and real MVT
+do not carry over. Holomorphic functions (complex differentiable on an
+open set) are studied in IB.
+\eg $f(z)=\overline z$ has quotient $\overline h/h$, equal to $1$ along
+real $h$ and $-1$ along imaginary $h$: nowhere complex differentiable.
+Directional limits along any single path do not prove complex differentiability.
+\section{Power series}
+\topic{Radius of convergence and boundary}{35--37}
+For $f(z)=\sum_{n=0}^\infty a_nz^n$ with $a_n\in\C$, there is a unique
+$R\in[0,\infty]$ such that
+\[
+\boxed{|z|<R\Rightarrow\text{absolute convergence},\quad
+|z|>R\Rightarrow\text{divergence}.}
+\]
+If $R=0$ only $z=0$ converges; $R=\infty$ means convergence everywhere.
+For series centred at $c$, replace $z$ by $z-c$. When $0<R<\infty$,
+convergence on $|z|=R$ may vary from point to point.
+\proofidea If the series converges at $z_1\ne0$, then $|a_nz_1^n|\le K$,
+and for $|z|<|z_1|$,
+$|a_nz^n|\le K(|z|/|z_1|)^n$. Comparison proves absolute convergence.
+Let $R=\sup\{r\ge0:\sum a_nr^n\text{ converges}\}$.
+Any $|z|<R$ lies below some convergent radius; if convergence held at
+$|z|>R$, the comparison property would contradict the supremum.
+\term{Computing the radius} When the indicated limit exists,
+\[
+\boxed{R=\frac1{\lim|a_{n+1}/a_n|}
+\quad\text{or}\quad R=\frac1{\lim|a_n|^{1/n}}.}
+\]
+Use $1/0=\infty$, $1/\infty=0$; ratio requires eventual nonzero coefficients.
+Apply the tests to the actual terms $a_nz^n$. If many coefficients vanish,
+root test or reindexing is often better. More generally, the root bound
+gives $R=1/\limsupn |a_n|^{1/n}$ (supplement; limsup is the limit of
+suprema of tails).
+\begin{lookup}{p{.28\linewidth}p{.10\linewidth}Y}
+\textbf{Series}&$R$&\textbf{Behaviour at boundary}\\\midrule
+$\sum z^n/n!$&$\infty$& Converges for all $z$.\\
+$\sum n!z^n$&$0$& Only zero converges.\\
+$\sum z^n$&$1$& Diverges everywhere on unit circle (term test).\\
+$\sum_{n\ge1}z^n/n$&$1$& Diverges at $z=1$, conditionally converges at every other point of unit circle.\\
+$\sum_{n\ge1}z^n/n^2$&$1$& Absolute convergence everywhere on unit circle.\\
+\end{lookup}
+\proofidea For $|z|=1$, $z\ne1$, Dirichlet applies to $\sum z^n/n$.
+Naylor's direct argument: multiply finite sum by $1-z$ to obtain
+$z-z^{N+1}/N-\sum_{n=2}^{N}z^n/[n(n-1)]$. The last sum converges
+absolutely, the middle term vanishes, and $1-z\ne0$.
+\topic{Termwise operations in the open disk}{37--39}
+For $|z|<R$ a power series is continuous and differentiable to every order:
+\[
+\boxed{f'(z)=\sum_{n=1}^\infty na_nz^{n-1},\qquad
+f^{(k)}(z)=\sum_{n=k}^\infty\frac{n!}{(n-k)!}a_nz^{n-k}.}
+\]
+Each differentiated series has the same radius $R$.
+Also for real $|x|<R$,
+$\int_0^x f(t)\dd t=\sum_{n=0}^\infty a_n x^{n+1}/(n+1)$
+(with integration of real and imaginary parts if complex coefficients).
+The antiderivative series has radius $R$.
+\term{Mechanism} For any $0<r<s<R$, $|a_ns^n|\le K$ implies
+$|a_nz^n|\le K(r/s)^n$ on $|z|\le r$. Thus tails are bounded
+uniformly by a geometric tail, and the same argument works after any fixed
+number of differentiations with an extra polynomial factor in $n$.
+Conversely convergence of the derivative at a nonzero $z$ implies
+absolute convergence of the original at every smaller radius (or integrate
+the derivative coefficients); hence the radius is unchanged.
+Uniform tails imply continuity and permit real integration by bounding the
+integral of the tail by interval length times its uniform bound.
+\scope{The proof of termwise differentiability is non-examinable.}
+For $|z|+r<R$, $0<|h|<r$, the binomial inequality
+\[
+|(z+h)^n-z^n-nhz^{n-1}|\le n(n-1)|h|^2(|z|+|h|)^{n-2}
+\]
+follows from $\binom nk\le n(n-1)\binom{n-2}{k-2}$ for $k\ge2$.
+Sum it after multiplying by $|a_n|$ and divide by $|h|$:
+the difference quotient error is at most
+$|h|\sum_{n\ge2}n(n-1)|a_n|(|z|+r)^{n-2}\to0$.
+\term{Coefficient recovery} $a_n=f^{(n)}(0)/n!$.
+Equality of power series on a neighbourhood of zero gives equality of
+coefficients. To identify a series with a function, use differentiation,
+an initial value and uniqueness (e.g. if $f'=g'$ and $f(0)=g(0)$).
+For a product of two absolutely convergent series at $z$,
+\[
+\left(\sum a_nz^n\right)\left(\sum b_nz^n\right)
+=\sum_{n=0}^\infty\left(\sum_{k=0}^na_kb_{n-k}\right)z^n.
+\]
+Justification: absolute sums bound the double sum, so grouping by total
+degree is legitimate. Radius of product at least the smaller radius;
+cancellation may enlarge it.
+\warn Do not use termwise differentiation or integration at the circle
+boundary merely because the original converges there; derivative series
+may diverge there. E.g. $\sum z^n/n^2$ at $z=1$.
+\topic{Exponential, logarithm and real powers}{39--43}
+\term{Exponential} Define $E(z)=\sum_{n=0}^\infty z^n/n!$ for $z\in\C$.
+Its radius is infinite, $E(0)=1$ and $E'=E$.
+\[
+\boxed{E(z+w)=E(z)E(w),\quad E(-z)=1/E(z).}
+\]
+One proof: absolutely convergent Cauchy product gives coefficient sum
+$\sum_{k=0}^n z^kw^{n-k}/(k!(n-k)!)=(z+w)^n/n!$.
+Alternatively differentiate $E(x+y)E(-x)$ in real $x$ to establish
+the real identity using its constant derivative; for complex inputs use
+power series or constancy along a line segment.
+For real $x\ge0$, $E(x)\ge1+x$; then $E(x)>0$ also for negatives
+by reciprocal identity. Since $E'=E>0$, it increases strictly;
+$E(x)\to\infty$ as $x\to\infty$ and $E(x)\to0$ as $x\to-\infty$.
+IVT gives the bijection $E:\R\to(0,\infty)$.
+\term{Logarithm} Define $\log:(0,\infty)\to\R$ as $E^{-1}$.
+From the inverse rule and addition law,
+\[
+(\log x)'=1/x,\quad \log(xy)=\log x+\log y,\quad
+\log1=0,\quad \log E(x)=x.
+\]
+Let $e=E(1)$. For $x>0$, $\alpha\in\R$, define $x^\alpha=E(\alpha\log x)$.
+Then $e^x=E(x)$, and
+\[
+(xy)^\alpha=x^\alpha y^\alpha,\quad
+x^{\alpha+\beta}=x^\alpha x^\beta,\quad (x^\alpha)^\beta=x^{\alpha\beta},
+\qquad \boxed{\frac{\dd}{\dd x}x^\alpha=\alpha x^{\alpha-1}.}
+\]
+The definition agrees with positive rational roots by the power laws and
+uniqueness. $\frac{\dd}{\dd x}a^x=a^x\log a$ for $a>0$.
+These real power laws require positive bases unless a separate extension
+is specified. Complex logarithms are not globally single-valued inverses.
+\eg Integrate the geometric series on $|x|<1$ to obtain
+$\log(1+x)=\sum_{n=1}^\infty(-1)^{n+1}x^n/n$
+(using $\log 1=0$). Do not infer equality at endpoints from the
+interior calculation without further proof.
+\topic{Trigonometric and hyperbolic functions}{43--48}
+Define entire functions by
+\[
+\begin{aligned}
+\sin z&=\sum_{n=0}^\infty\frac{(-1)^nz^{2n+1}}{(2n+1)!},
+&\cos z&=\sum_{n=0}^\infty\frac{(-1)^nz^{2n}}{(2n)!},\\
+\sinh z&=(e^z-e^{-z})/2,&\cosh z&=(e^z+e^{-z})/2.
+\end{aligned}
+\]
+All four series have infinite radius (or are combinations of exponentials).
+Separating even and odd powers gives
+\[
+\boxed{e^{iz}=\cos z+i\sin z,\qquad
+\cos z=\frac{e^{iz}+e^{-iz}}2,\quad
+\sin z=\frac{e^{iz}-e^{-iz}}{2i}.}
+\]
+\begin{lookup}{p{.47\linewidth}Y}
+\textbf{Trigonometric}&\textbf{Hyperbolic}\\\midrule
+$\sin'=\cos$, $\cos'=-\sin$&$\sinh'=\cosh$, $\cosh'=\sinh$\\
+$\cos^2z+\sin^2z=1$&$\cosh^2z-\sinh^2z=1$\\
+$\sin(z+w)=\sin z\cos w+\cos z\sin w$&
+$\sinh(z+w)=\sinh z\cosh w+\cosh z\sinh w$\\
+$\cos(z+w)=\cos z\cos w-\sin z\sin w$&
+$\cosh(z+w)=\cosh z\cosh w+\sinh z\sinh w$\\
+$\cos$ even, $\sin$ odd&$\cosh$ even, $\sinh$ odd\\
+\end{lookup}
+All identities follow by the exponential law (or termwise differentiation).
+For real $x$, $|\sin x|,|\cos x|\le1$; not for complex $z$:
+$\cos(iy)=\cosh y\to\infty$ as $y\to\infty$.
+Also $\sinh z=-i\sin(iz)$, $\cosh z=\cos(iz)$.
+Define $\tan=\sin/\cos$ where defined, etc.; quotient rule gives
+$\tan'=1/\cos^2$, $\tanh'=1/\cosh^2$.
+\term{Analytic construction of $\pi$}
+For $0<x<2$, group successive pairs in the sine series; each pair
+is positive, so $\sin x>0$. Then $\cos'=-\sin<0$ on $(0,2)$.
+By alternating estimates $\cos\sqrt2>0$ (first two terms cancel,
+remaining pairs positive), and $\cos\sqrt3<0$
+(the first three terms sum to $-1/8$, remaining pairs negative).
+IVT gives a unique first positive zero $\alpha\in(\sqrt2,\sqrt3)$
+of cosine. Define $\pi=2\alpha$. Then $\sin(\pi/2)=1$ by the
+Pythagorean identity and positivity.
+\[
+\sin(z+\pi/2)=\cos z,\quad \cos(z+\pi/2)=-\sin z,\quad
+\sin(z+\pi)=-\sin z,\quad\cos(z+\pi)=-\cos z.
+\]
+The sine and cosine have period $2\pi$ and $e^z$ has period $2\pi i$.
+On $[0,\pi]$ cosine decreases from 1 to $-1$ (sine positive in the
+interior, using the addition formulas on the second quadrant).
+The map $t\mapsto(\cos t,\sin t)$ parametrises the unit circle;
+every unit vector has such a representation, with a unique angle modulo
+$2\pi$. For nonzero real vectors $u,v$, the angle
+$\theta\in[0,\pi]$ is determined by
+$\cos\theta=(u\cdot v)/(|u||v|)$, possible by Cauchy--Schwarz.
+\term{Useful local limits} From the series,
+$\sin x/x\to1$, $(1-\cos x)/x^2\to1/2$,
+$(e^x-1)/x\to1$, $\log(1+x)/x\to1$.
+Use Taylor to the first nonzero order when numerator and denominator vanish;
+keep sufficient terms to control cancellations.
+\section{Integration}
+\topic{Darboux sums and Riemann integrability}{48--50}
+Let $f:[a,b]\to\R$ be bounded, $a<b$. A dissection (partition)
+$D=\{a=x_0<x_1<\cdots<x_n=b\}$ has subintervals $I_j=[x_{j-1},x_j]$,
+lengths $\Delta x_j$ and mesh $\mesh D=\max_j\Delta x_j$.
+Set $M_j=\sup_{I_j}f$, $m_j=\inf_{I_j}f$. Define
+\[
+S(f,D)=\sum_j M_j\Delta x_j,\qquad s(f,D)=\sum_j m_j\Delta x_j,
+\qquad I^*(f)=\inf_D S(f,D),\quad I_*(f)=\sup_Ds(f,D).
+\]
+If $D'\supseteq D$ (refinement), then
+$S(f,D)\ge S(f,D')\ge s(f,D')\ge s(f,D)$:
+subdivision cannot increase the local supremum or decrease the infimum.
+For arbitrary $D_1,D_2$ use common refinement $D_1\cup D_2$;
+$s(f,D_1)\le S(f,D_2)$, hence $I_*\le I^*$.
+Both integrals are finite by boundedness.
+\term{Riemann integral} $f$ is integrable if $I_*=I^*$; their common
+value is denoted $\int_a^b f(x)\dd x$. Operational criterion:
+\[
+\boxed{f\text{ integrable}\iff\forall\eps>0\ \exists D:
+S(f,D)-s(f,D)=\sum_j\osc_{I_j}(f)\Delta x_j<\eps,}
+\]
+where $\osc_I(f)=\sup_I f-\inf_I f$.
+\proofidea If such $D$ exists, $0\le I^*-I_*\le S-s<\eps$
+for arbitrary $\eps$. Conversely approximate $I^*$ and $I_*$ within
+$\eps/2$ using possibly different partitions and take their common
+refinement. Every further refinement preserves the error bound.
+\term{Tagged sums (useful consequence)}
+For tags $t_j\in I_j$, $s(f,D)\le\sum_j f(t_j)\Delta x_j\le S(f,D)$.
+If $f$ is integrable, these tagged sums tend to the integral as
+$\mesh D\to0$, uniformly in choices of tags. To see why, fix a good
+partition $P$; refine $D$ by $P$. Only the $D$-intervals containing
+interior points of $P$ can change, and their total length is at most
+$(|P|-2)\mesh D$, where $|P|$ counts partition points. Their oscillations
+are bounded by $2\sup|f|$. Thus the upper--lower gap for $D$ can be
+made small. Conversely if all tagged sums converge to $I$ with small mesh,
+choose tags arbitrarily near the suprema and infima to deduce the criterion.
+\eg $\mathbf1_{\Q}$ on $[0,1]$ is bounded but not integrable:
+every nondegenerate subinterval contains rational and irrational points,
+so $S=1,s=0$ for every partition. For $f(x)=x$ on $[0,1]$ with
+equal mesh $1/n$, $s=(n-1)/(2n)$ and $S=(n+1)/(2n)$;
+both squeeze the integral to $1/2$.
+\topic{Monotone, continuous and piecewise continuous functions}{51--53, 68}
+\term{Monotone functions} Every real monotone function on $[a,b]$
+is bounded and integrable, even with jumps.
+If increasing then $M_j=f(x_j)$, $m_j=f(x_{j-1})$; hence
+\[
+S-s\le\mesh D\sum_j(f(x_j)-f(x_{j-1}))
+=\mesh D\,(f(b)-f(a))\to0.
+\]
+For decreasing use $-f$.
+\term{Uniform continuity}
+\[
+\boxed{\forall\eps>0\ \exists\delta>0\ \forall x,y\in E:
+|x-y|<\delta\Rightarrow |f(x)-f(y)|<\eps.}
+\]
+The same $\delta$ works throughout $E$, unlike pointwise continuity,
+where it may depend on the basepoint. Lipschitz continuity implies uniform
+continuity. $1/x$ on $(0,1]$ is not uniformly continuous: take
+$x_n=1/n$, $y_n=1/(n+1)$, whose distance tends to zero but image difference is 1.
+\term{Heine--Cantor} A continuous function on $[a,b]$ is uniformly
+continuous. If false, take $x_n,y_n$ with $|x_n-y_n|<1/n$ and image
+difference $\ge\eps_0$. BW gives a subsequence $x_{n_j}\to c\in[a,b]$,
+and $y_{n_j}\to c$ too. Continuity gives a contradiction.
+The same proof works on closed bounded sets.
+\term{Continuous functions are integrable} Boundedness follows by EVT.
+Given $\eps>0$, uniform continuity gives $\delta$ such that any interval
+of length $<\delta$ has oscillation $\le\eps/(2(b-a))$.
+Pick $\mesh D<\delta$, then $S-s\le\eps/2$. Pointwise continuity
+alone would not directly give one common mesh size.
+\term{Isolating exceptional points} Altering finitely many values of
+an integrable function leaves integrability and integral unchanged.
+Isolate each changed point in intervals whose combined length is
+arbitrarily small; boundedness controls their contribution to $S-s$,
+and the integral of the finitely supported difference is zero.
+A piecewise continuous function (finitely many continuous pieces, finite
+one-sided limits at breakpoints) is integrable: extend each piece
+continuously to its closed endpoints, use the theorem, restore endpoint
+values and use additivity across the pieces.
+\eg Thomae's function on $[0,1]$:
+$f(p/q)=1/q$ in lowest terms ($q\ge1$), $f(x)=0$ for irrational $x$.
+For every $N$ only finitely many rationals in $[0,1]$ have $q\le N$.
+Isolate them in intervals of total length $<\eps/2$; elsewhere $f\le1/N$.
+Thus $s=0$ and $S\le\eps/2+1/N$, proving integrability with integral zero.
+This function is discontinuous at every rational and continuous at
+every irrational: neighbourhoods of the latter avoid the finite set of
+large values. Dense discontinuities do not by themselves prevent
+Riemann integrability.
+\topic{Arithmetic, inequalities and splitting intervals}{53--56}
+For bounded integrable real $f,g$ on $[a,b]$ and $k\in\R$:
+\[
+\begin{aligned}
+f\le g &\Rightarrow \int_a^b f\le\int_a^b g,\\
+\int_a^b(f+kg)&=\int_a^b f+k\int_a^b g,\qquad
+\left|\int_a^b f\right|\le\int_a^b|f|,\\
+\int_a^b f&=\int_a^c f+\int_c^b f\quad(a\le c\le b).
+\end{aligned}
+\]
+The functions $f+kg$, $|f|$, $fg$ are integrable.
+For any $c\in(a,b)$, integrability on $[a,b]$ is equivalent to integrability
+on both $[a,c]$ and $[c,b]$.
+With oriented integrals $\int_b^a f=-\int_a^b f$ and $\int_a^a f=0$,
+additivity holds with any order of endpoints where $f$ is integrable.
+In particular $\left|\int_a^b f\right|\le K|b-a|$ if $|f|\le K$.
+\proofidea Order comes from upper/lower sums. Linearity:
+$S(f+g,D)\le S(f,D)+S(g,D)$ and corresponding reverse lower bound;
+common refinement makes both gaps small and squeezes the integral.
+Negative scaling interchanges sup and inf. Since
+$||u|-|v||\le|u-v|$, the oscillation of $|f|$ is at most that of $f$.
+Similarly
+\[
+\osc_I(fg)\le\|f\|_\infty\osc_I g+\|g\|_\infty\osc_I f.
+\]
+Take common good partitions. Alternatively prove $f^2$ integrable
+using $|u^2-v^2|\le2K|u-v|$, then polarise
+$4fg=(f+g)^2-(f-g)^2$.
+For additivity restrict attention to partitions containing $c$
+(refinement does not worsen approximations). Upper and lower sums
+split into independent subinterval sums, so their integrals split too.
+\warn $\int fg\ne(\int f)(\int g)$ in general. Integrability of $|f|$
+does not imply integrability of $f$: $f=1$ on rationals, $-1$ elsewhere
+has $|f|=1$ but is not Riemann integrable.
+For continuous nonnegative $f$, $\int_a^b f=0$ forces $f\equiv0$
+(any positive value gives a subinterval bounded away from zero).
+For merely integrable $f\ge0$, this fails (finite support, Thomae).
+\topic{Fundamental theorem of calculus}{57--59}
+Let $f$ bounded and Riemann integrable on $[a,b]$ and define
+$F(x)=\int_a^x f(t)\dd t$. Then $F$ is Lipschitz:
+$|F(x)-F(y)|\le K|x-y|$ if $|f|\le K$. If $f$ is continuous at $x$,
+\[
+\boxed{F'(x)=f(x).}
+\]
+Endpoints use one-sided derivatives. Proof:
+\[
+\frac{F(x+h)-F(x)}h-f(x)
+=\frac1h\int_x^{x+h}(f(t)-f(x))\dd t.
+\]
+Its absolute value is bounded by the supremum of $|f(t)-f(x)|$
+on the segment, tending to zero by continuity at $x$.
+\eg For $f=-1$ on $[-1,0]$, $f=1$ on $(0,1]$,
+$F(x)=|x|-1$ is continuous but nondifferentiable at zero.
+The FTC does not assert $F'=f$ at arbitrary discontinuities.
+\term{Integration as inverse differentiation} If $G'=f$ on the interior
+and $f$ is continuous on $[a,b]$, with $G$ continuous to the endpoints,
+$F-G$ has zero derivative, so
+\[
+\boxed{\int_a^b f(t)\dd t=G(b)-G(a).}
+\]
+Every continuous $f$ therefore has a primitive, unique up to an additive
+constant on an interval. For the IVP $y'=f(x), y(a)=y_0$ with continuous
+$f$, the unique solution is $y(x)=y_0+\int_a^x f$.
+\term{Integrable derivative (notebook supplement)}
+The Newton--Leibniz formula still holds if $G$ is continuous on $[a,b]$,
+differentiable in $(a,b)$ and $G'$ is Riemann integrable (with arbitrary
+bounded endpoint values). On each partition interval use MVT:
+$G(x_j)-G(x_{j-1})=G'(t_j)\Delta x_j$, $t_j$ interior.
+Summing sandwiches $G(b)-G(a)$ between the Darboux sums;
+use the integrability criterion.
+\term{Substitution and parts} For $u,v\in C^1([a,b])$,
+\[
+\boxed{\int_a^b u\,v'=[uv]_a^b-\int_a^b u'v.}
+\]
+For $g:[\alpha,\beta]\to I$ continuously differentiable,
+$f$ continuous on an interval $I$ containing the image,
+\[
+\boxed{\int_\alpha^\beta f(g(t))g'(t)\dd t
+=\int_{g(\alpha)}^{g(\beta)} f(x)\dd x.}
+\]
+Use the product rule and chain rule with FTC respectively. Substitution
+does not require injectivity when interpreted as oriented integrals of a
+continuous function. If solving for an inverse, check its domain and signs.
+For improper integrals apply these identities on proper truncated intervals
+before taking limits.
+\topic{Taylor's integral remainder and weighted mean value}{60--62}
+For $f^{(n)}$ continuous on the segment from $a$ to $a+h$,
+the remainder after degree $n-1$ is
+\[
+\boxed{R_n=\frac1{(n-1)!}\int_a^{a+h}(a+h-u)^{n-1}f^{(n)}(u)\dd u
+=\frac{h^n}{(n-1)!}\int_0^1(1-t)^{n-1}f^{(n)}(a+th)\dd t.}
+\]
+This follows from $F'$ in the moving-basepoint Taylor proof,
+or by successive integrations by parts reducing the derivative order;
+the boundary terms give the Taylor coefficients. For $n=1$ this is FTC.
+\term{Weighted integral mean value theorem} If $f,g$ are continuous on
+$[a,b]$ and $g(x)\ne0$ on $(a,b)$, some $c\in(a,b)$ satisfies
+\[
+\int_a^b f g=f(c)\int_a^b g.
+\]
+Apply Cauchy's MVT to $F(x)=\int_a^x fg$, $G(x)=\int_a^x g$ and
+cancel $g(c)\ne0$. In particular with $g=1$,
+$\int_a^b f=(b-a)f(c)$.
+More generally nonnegative integrable weights with positive integral
+give a weighted average between $\min f$ and $\max f$ for continuous $f$;
+IVT gives a representative point in $[a,b]$.
+\use Recover Lagrange's Taylor remainder by using weight
+$(1-t)^{n-1}$ with integral $1/n$. For Cauchy's form use weight $1$
+and apply the theorem to $(1-t)^{n-1}f^{(n)}(a+th)$.
+Unlike the differentiability-chapter proofs, this route requires continuity
+of $f^{(n)}$.
+\topic{Improper integrals}{62--65}
+Assume $f$ is integrable on each proper truncation of the interval.
+\[
+\int_a^\infty f=\lim_{R\to\infty}\int_a^R f,qquad
+\int_a^b f=\lim_{\delta\downarrow0}\int_{a+\delta}^b f
+\quad\text{(singular at }a\text{)}.
+\]
+The integral converges when the indicated limit exists finitely.
+Use the analogous limit at a right singular endpoint or $-\infty$;
+split at any interior singularity. For two bad endpoints, split at
+a regular interior point and require the two limits separately.
+A symmetric principal value is not sufficient:
+$\int_{-R}^R x\dd x=0$ for all $R$, but $\int_{-\infty}^\infty x$
+does not converge. The same issue occurs with $1/x$ at zero.
+\begin{lookup}{p{.36\linewidth}Y}
+\textbf{Benchmark}&\textbf{Convergence/value}\\\midrule
+$\displaystyle\int_1^\infty x^{-p}\dd x$& $p>1$, value $1/(p-1)$; diverges for $p\le1$.\\[4pt]
+$\displaystyle\int_0^1 x^{-p}\dd x$& $p<1$, value $1/(1-p)$; diverges for $p\ge1$.\\[4pt]
+$\displaystyle\int_0^\infty e^{-cx}\dd x$& $c>0$, value $1/c$.\\[4pt]
+$\displaystyle\int_2^\infty\frac{\dd x}{x(\log x)^p}$&
+$p>1$ by $u=\log x$.\\
+\end{lookup}
+For $p\ne1$ the antiderivative is $x^{1-p}/(1-p)$; at $p=1$ use $\log x$.
+Be clear whether the singularity is at zero or infinity: the inequalities reverse.
+\term{Comparison} If $0\le f\le Cg$ near the bad endpoint for $g\ge0$,
+$C>0$, convergence of $\int g$ implies convergence of $\int f$;
+divergence of the smaller implies divergence of the larger.
+For a nonnegative function the cumulative truncated integral is monotone
+and converges iff bounded; comparison uses precisely this fact.
+If $f/g\to L\in(0,\infty)$ near the endpoint, both converge or both
+diverge. Ratio tending to zero gives the one-sided upper comparison;
+a ratio tending to $+\infty$ gives the lower comparison.
+\term{Absolute convergence (useful extension)}
+If $\int|f|$ converges, so does $\int f$ by the Cauchy criterion
+for the truncated integral: $|\int_S^R f|\le\int_S^R|f|$.
+Cauchy criterion works with truncated real arguments, not only integer
+ones: if tails are small for any sufficiently large $S,R$, integer
+truncations are Cauchy and intermediate truncations have the same limit.
+For signed convergence need cancellation estimates or an exact primitive;
+the positive comparison test does not directly apply.
+\eg $\int_0^\infty e^{-x^2/2}\dd x$ converges: the part on $[0,1]$
+is proper; on $[1,\infty)$ the integrand is at most $e^{-x/2}$.
+This proves existence, not the Gaussian value.
+$\int_1^\infty \sin x/x\dd x$ converges by parts: the boundary term
+$[-\cos x/x]_1^R$ has a limit and $\int_1^R\cos x/x^2\dd x$ converges
+absolutely. It is not absolutely convergent by comparing on intervals
+where $|\sin x|\ge1/2$ to a harmonic tail.
+\warn Unlike series, convergence of $\int_0^\infty f$ does not force
+$f(x)\to0$, even with $f\ge0$ continuous. Make disjoint triangular spikes
+of height 1 centred at positive integers, widths $1/(n+1)^2$:
+total area is finite, but $f(n)=1$. A positive decreasing $f$ with
+convergent integral must tend to zero.
+\term{Moving a finite singularity to infinity}
+For a singularity at $0$, substituting $x=1/t$ in a truncation gives
+$\int_0^b f(x)\dd x=\int_{1/b}^\infty f(1/t)t^{-2}\dd t$,
+whenever either converges. Keep the Jacobian and reversed orientation.
+\topic{Integral test and Euler's constant}{65--67}
+For nonnegative decreasing $f:[1,\infty)\to\R$, on each unit interval
+\[
+f(k+1)\le\int_k^{k+1}f(x)\dd x\le f(k).
+\]
+Consequently
+\[
+\boxed{\sum_{k=1}^\infty f(k)\text{ converges}\iff
+\int_1^\infty f(x)\dd x\text{ converges}.}
+\]
+For convergent sums and integer $N\ge1$,
+$\int_{N+1}^\infty f\le\sum_{k>N}f(k)\le\int_N^\infty f$,
+providing useful quantitative tail estimates.
+\term{Sum--integral difference}
+$D_n=\sum_{k=1}^n f(k)-\int_1^n f$ satisfies
+$0\le D_n\le f(1)$ and
+$D_n-D_{n-1}=f(n)-\int_{n-1}^n f\le0$.
+Thus $D_n$ converges to some $D\in[0,f(1)]$, even when sum and integral
+both diverge. With $f=1/x$,
+\[
+\boxed{\gamma=\lim_{n\to\infty}\left(\sum_{k=1}^n\frac1k-\log n\right),
+\quad 0\le\gamma\le1.}
+\]
+For $1/(x\log x)$, integrate from $2$ to $R$ to obtain
+$\log\log R-\log\log2\to\infty$; the corresponding series diverges.
+\topic{Lebesgue criterion (non-examinable)}{68--70}
+A set $A\subseteq\R$ has measure zero if, given $\eps>0$, it is covered
+by countably many intervals with total length $<\eps$.
+Every countable set has measure zero (cover the $n$th point with length
+$<\eps/2^{n+1}$). Subsets and countable unions of null sets are null
+(use length budget $\eps/2^{n+1}$ for each constituent set).
+\term{Criterion} A bounded real function on $[a,b]$ is Riemann integrable
+if and only if its set of discontinuities has measure zero.
+For $x\in[a,b]$, define the point oscillation
+$\omega_f(x)=\lim_{r\downarrow0}\osc_{[a,b]\cap(x-r,x+r)} f$.
+Continuity iff $\omega_f(x)=0$. Set
+$N_\alpha=\{x:\omega_f(x)\ge\alpha\}$; each $N_\alpha$ is closed
+(if oscillation is $<\alpha$ at a point it is $<\alpha$ nearby).
+The discontinuity set is $\bigcup_{k\ge1}N_{1/k}$.
+\proofidea If integrable, choose a partition with $S-s<\alpha\eps/2$.
+Every cell whose interior meets $N_\alpha$ has oscillation at least
+$\alpha$, so these cells have combined length $<\eps/2$.
+Cover remaining finitely many partition points using the remaining budget.
+Thus every $N_\alpha$ is null, and so is their countable union.
+Conversely if discontinuities are null, each compact $N_\alpha$ is
+covered by finitely many open intervals of arbitrarily small total length.
+Outside their union each point has a neighbourhood with oscillation
+$<\alpha$. Compactness gives a finite cover of the full interval by
+these good neighbourhoods and the bad union; sufficiently fine partition
+cells lie within one member of the cover (Lebesgue number property,
+by BW contradiction). Cells inside the bad union have total length
+bounded by that of the cover and oscillation $\le2K$, $K=\sup|f|$;
+all other cells have oscillation $\le\alpha$. Hence
+$S-s\le2K\,\text{(bad length)}+\alpha(b-a)$, arbitrarily small.
+\section*{Final theorem checks}
+\addcontentsline{toc}{section}{Final theorem checks}
+\begin{lookup}{p{.36\linewidth}Y}
+\textbf{Tempting inference}&\textbf{Missing condition or counterexample}\\\midrule
+Bounded sequence $\Rightarrow$ convergence & Need monotone/Cauchy or unique cluster point; $(-1)^n$.\\
+Terms tend to zero $\Rightarrow$ sum exists & Harmonic series.\\
+Convergent series may be rearranged & Absolute convergence guarantees invariance; alternating harmonic rearrangement changes sum.\\
+Continuous $\Rightarrow$ bounded or uniform continuity & Need compactness for these guarantees; $1/x$ on $(0,1]$.\\
+Differentiable $\Rightarrow$ derivative continuous & False, e.g. $x^2\sin(1/x)$ extended by zero.\\
+$f'=0\Rightarrow f$ constant & Need an interval (or work on each component).\\
+Smooth $\Rightarrow$ equals Taylor series & Must show remainder vanishes.\\
+Series converges at radius $R$ $\Rightarrow$ can differentiate there & Termwise theorem is interior only.\\
+Bounded $\Rightarrow$ Riemann integrable & Need small oscillation sum; indicator of rationals.\\
+Improper integral converges $\Rightarrow f(x)\to0$ & False for continuous positive spikes; monotonicity suffices.\\
+\end{lookup}
+\end{document}
