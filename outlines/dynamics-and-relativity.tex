@@ -1,0 +1,1062 @@
+% Independently reconstructed from Daniel Naylor, Dynamics and Relativity (28 Apr 2022).
+% Standalone operational reference. Build: latexmk -pdf -outdir=outlines/build outlines/dynamics-and-relativity.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage{amsmath,amssymb,mathtools,booktabs,tabularx,array,needspace,enumitem,fancyhdr,microtype}
+\usepackage[a4paper,left=19mm,right=19mm,top=18mm,bottom=18mm,includeheadfoot,
+ headheight=13pt,headsep=8pt,footskip=19pt]{geometry}
+\usepackage[hidelinks,pdftitle={Dynamics and Relativity: Course Reference},pdfauthor={Jingchao Liu}]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\ord}{o}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Img}{Im}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SO}{SO}
+\newcommand{\OO}{\mathrm O}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Mob}{\mathcal M}
+\newcommand{\Cinf}{\mathbb C_\infty}
+\newcommand{\powset}{\mathcal P}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\DeclareMathOperator{\im}{Im}
+\newcommand{\src}[1]{\hfill\textnormal{\footnotesize\itshape Naylor pp.~#1}}
+\newcommand{\topic}[2]{\par\Needspace{5\baselineskip}\subsection{#1}\vspace{-1.5ex}\noindent{\footnotesize\itshape Naylor pp.~#2}\par\nobreak\smallskip}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\term}[1]{\par\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\proofidea}{\term{Key argument}}
+\newcommand{\use}{\term{Method}}
+\newcommand{\eg}{\term{Example}}
+\newcommand{\warn}{\term{Caution}}
+\newcommand{\scope}[1]{\par\noindent\textit{Scope in Naylor:} #1\par}
+\newenvironment{lookup}[1]{\par\smallskip\noindent\renewcommand{\arraystretch}{1.18}%
+  \tabularx{\linewidth}{@{}#1@{}}\toprule}{\bottomrule\endtabularx\par\smallskip}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt plus .8pt minus .5pt}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\setlist[itemize]{leftmargin=1.4em,label=--,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=1pt,topsep=3pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Dynamics and Relativity}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[L]{\small\hyperlink{contents}{Contents}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection. #1}{}}
+\setcounter{tocdepth}{2}
+\makeatletter
+\renewcommand*\l@section[2]{\addvspace{2pt}\@dottedtocline{1}{0em}{1.5em}{\bfseries #1}{\bfseries #2}}
+\makeatother
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\newcommand{\hatr}{\hat{\vct r}}
+\newcommand{\hatt}{\hat{\vct\theta}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\veff}{V_{\mathrm{eff}}}
+\newcommand{\com}{\mathrm{CM}}
+\newcommand{\Tkin}{T_{\mathrm{kin}}}
+\begin{document}
+\thispagestyle{empty}
+{\small Cambridge Mathematics\enspace$\cdot$\enspace Part IA\par}
+\vspace{4pt}
+{\LARGE\bfseries Dynamics and Relativity\par}
+{\large Course Reference\hfill\normalsize Jingchao Liu\par}
+\vspace{4pt}\hrule height .6pt\vspace{4pt}
+{\small Source: Daniel Naylor, \emph{Dynamics and Relativity}, 28 April 2022.
+Reconstructed across the full lecture course; selected supplementary consequences
+of the theory and prepared notebook are included. Page references refer to Naylor.
+Formulae are stated with their conditions and the essential derivations.
+Non-examinable topics are marked where identified by Naylor.
+This reference is for learning and problem solving, not evidence of completed study.\par}
+\hypertarget{contents}{}{\footnotesize\setlength{\parskip}{0pt}\setlength{\baselineskip}{9pt}\tableofcontents}
+\clearpage
+\term{Choosing a method}
+\begin{lookup}{p{.36\linewidth}Y}
+\textbf{Problem structure}&\textbf{First approach}\\\midrule
+Particle trajectory & Choose frame and coordinates; draw forces; use Newton's law.\\
+Conservative force & Integrate force for potential; use energy and turning points.\\
+Equilibrium / small motion & Expand potential or force; linearize about equilibrium.\\
+Central force & Angular momentum, effective potential for radial motion, Binet equation for orbit shape.\\
+Many particles / collision & Separate centre of mass and relative motion; momentum, energy, impulse.\\
+Rigid body & Resolve translation and rotation; moment of inertia about appropriate axis; rolling constraint.\\
+Rotating frame & Differentiate moving basis; add centrifugal, Coriolis and Euler terms.\\
+Relativity & Fix frames, transform events; use interval or proper time; use four-momentum invariants for collisions.\\
+\end{lookup}
+\section{Newtonian mechanics}
+\topic{Reference frames and kinematics}{3--5}
+A particle is modelled by its position $\vct x(t)$ (and mass).
+A reference frame specifies origin and spatial axes. Velocity
+$\vct v=\dot{\vct x}$ and acceleration $\vct a=\ddot{\vct x}$;
+dots denote time derivatives. For differentiable vector functions,
+\[
+\frac{d}{dt}(\vct f\cdot\vct g)=\dot{\vct f}\cdot\vct g+\vct f\cdot\dot{\vct g},
+\qquad
+\frac{d}{dt}(\vct f\times\vct g)=\dot{\vct f}\times\vct g+\vct f\times\dot{\vct g}.
+\]
+An inertial frame is one in which a free particle has constant velocity.
+Newton's first law asserts such frames exist. Given one, another is obtained
+by constant translation, fixed orthogonal change of axes and constant boost.
+In particular for $S'$ moving at $\vct U$ relative to $S$, coincident origins at
+$t=0$, $\vct x'=\vct x-\vct U t$, $t'=t$;
+$\vct v'=\vct v-\vct U$, $\vct a'=\vct a$. Galilean relativity:
+laws take the same form in all inertial frames. A rotating or accelerating
+frame is generally not inertial.
+\term{Newton's laws}
+\[
+\boxed{\vct p=m\vct v,\qquad \dot{\vct p}=\vct F,\qquad
+m\ddot{\vct x}=\vct F\quad(m\text{ constant}).}
+\]
+The net force may depend on $\vct x,\vct v,t$; initial position and velocity
+are required for each degree of freedom. For interacting particles
+$\vct F_{ij}=-\vct F_{ji}$ (third law; stronger central-pair form in Ch.~5).
+The momentum law applies directly to a fixed collection of material;
+open systems such as rockets require momentum flux, not naive
+differentiation of $m(t)\vct v(t)$ alone.
+\use Choose inertial frame and axes; identify actual forces and constraints
+(normal reactions, tensions, friction); resolve equations, specify initial or
+boundary conditions, then exploit conserved quantities before trying to solve
+the full second-order system. Check dimensions and physical admissibility
+(e.g. positive contact normal, feasible constraint, direction of friction).
+
+\section{Force laws, energy and small oscillations}
+\topic{Potentials in one dimension}{6--9}
+If $F=F(x)$, define potential energy up to an additive constant by
+$V(x)=-\int_{x_0}^x F(s)\dd s$. Then $F=-V'$,
+\[
+\boxed{m\ddot x=-V'(x),\qquad E=\tfrac12 m\dot x^2+V(x)
+=\text{constant}.}
+\]
+Proof: $\dot E=\dot x(m\ddot x+V')=0$. Conversely the energy equation
+recovers Newton's equation on intervals with $\dot x\ne0$; do not divide by
+zero at a stationary solution or turning point.
+\term{Quadrature} On each monotone part of motion,
+\[
+\boxed{\dot x=\pm\sqrt{\frac2m(E-V(x))},\qquad
+t-t_0=\pm\sqrt{\frac m2}\int_{x_0}^x\frac{\dd s}{\sqrt{E-V(s)}}.}
+\]
+Choose sign from velocity. Allowed region $V(x)\le E$; turning points
+$V=E$ with nonzero force reverse the direction. For oscillations between
+$x_-<x_+$, full period $T=2\sqrt{m/2}\int_{x_-}^{x_+}(E-V)^{-1/2}\dd x$.
+At a nondegenerate maximum where $V(x_*)=E$,
+$E-V\simeq \tfrac12|V''(x_*)|(x-x_*)^2$:
+integral diverges logarithmically; approach takes infinite time.
+\eg $V=m(x^3-3x)$ has stable well at $1$, unstable barrier at $-1$ of height $2m$;
+release from rest at $2$ approaches $-1$ asymptotically, while release inside
+$(-1,2)$ gives bounded oscillation (except equilibrium).
+\term{Equilibria} $V'(x_*)=0$ with $\dot x=0$.
+Put $x=x_*+\eps$, $\eps$ small. Taylor expansion gives
+$m\ddot{\tilde\eps}=-V''(x_*)\tilde\eps$.
+\begin{lookup}{p{.30\linewidth}Y}
+\textbf{Local potential}&\textbf{Perturbation}\\\midrule
+$V''(x_*)>0$ & Stable minimum; oscillations with $\omega^2=V''(x_*)/m$,
+$T=2\pi/\omega$.\\
+$V''(x_*)<0$ & Unstable maximum; modes $e^{\pm\alpha t}$,
+$\alpha^2=-V''(x_*)/m$.\\
+$V''(x_*)=0$ & Linearization inconclusive; examine higher terms or potential.\\
+\end{lookup}
+Harmonic oscillator $V=kx^2/2$, $k>0$:
+$x=A\cos\omega t+B\sin\omega t$, $\omega=\sqrt{k/m}$,
+$E=k(A^2+B^2)/2$. The constant-energy curve in $(x,\dot x)$ is an ellipse.
+\term{Simple pendulum} Point mass at length $l$, angle $\theta$ from downward vertical:
+\[
+\boxed{\ddot\theta=-\frac gl\sin\theta,\qquad
+E=\tfrac12 ml^2\dot\theta^2-mgl\cos\theta.}
+\]
+Tangential component of gravity gives the equation; string tension does no work.
+$-mgl<E<mgl$: libration; $E>mgl$: full rotations;
+$E=mgl$: separatrix and inverted equilibrium.
+For amplitude $0<\theta_0<\pi$,
+$T=4\sqrt{l/g}\int_0^{\theta_0}[2(\cos\theta-\cos\theta_0)]^{-1/2}\dd\theta$.
+Small-angle approximation gives $T\simeq2\pi\sqrt{l/g}$ via
+$\sin\theta\simeq\theta$ (or quadrature with $\cos\theta\simeq1-\theta^2/2$).
+This assumes a maintained length constraint, e.g. a rigid link for full rotations;
+for a string check nonnegative tension $m(g\cos\theta+l\dot\theta^2)$.
+
+\topic{Work, conservative forces and torque in 3D}{10--11}
+For motion on curve $C$ under net force $\vct F$, work and power:
+\[
+\boxed{W=\int_C\vct F\cdot\dd\vct x=\Delta\Tkin,\quad
+\Tkin=\tfrac12 m|\vct v|^2,\quad
+\dot\Tkin=\vct F\cdot\vct v.}
+\]
+Since $\dot\Tkin=m\dot{\vct v}\cdot\vct v$, this follows directly from
+Newton's law. Conservative position-dependent force iff path-independent work,
+equivalently zero integral round every closed path, iff $\vct F=-\nabla V$
+on a path-connected region. Curl-free ($\nabla\times\vct F=0$) suffices on
+simply connected regions with smooth field; not globally on arbitrary domains.
+If $\vct F=-\nabla V+\vct F_{\rm nc}$, with time-independent $V$,
+\[
+\boxed{E=\Tkin+V,\qquad \dot E=\vct F_{\rm nc}\cdot\vct v.}
+\]
+If $V$ explicitly depends on time, add $\partial V/\partial t$.
+A velocity-dependent force may conserve energy (magnetic force), even if not conservative in the position-potential sense.
+\term{Angular momentum and torque about a fixed origin}
+$\vct L=\vct x\times m\vct v$,
+$\dot{\vct L}=\vct\tau=\vct x\times\vct F$ since
+$\vct v\times m\vct v=0$.
+For $\vct F=F(r)\hatr$, $r=|\vct x|$, torque vanishes.
+If $V=V(r)$, $\nabla V=V'(r)\hatr$.
+
+\topic{Gravitation}{11--12}
+Gravitational potential per unit mass $\phi=-GM/r$ for point mass $M$;
+\[
+\boxed{V=-\frac{GMm}{r},\quad
+\vct F=-\frac{GMm}{r^2}\hatr,\quad
+\phi(\vct x)=-G\sum_i\frac{M_i}{|\vct x-\vct r_i|}.}
+\]
+Gravitational acceleration $\vct g=-\nabla\phi$. For extended density
+$\rho$, replace sum by volume integral; exterior of spherical mass
+equals field of point mass at centre (shell theorem; proved in vector calculus).
+Inside a spherical shell field vanishes; inside spherical ball
+$\vct g=-GM(<r)\hatr/r^2$ by spherical symmetry and shell theorem.
+Near spherical surface $r=R+z$ with $|z|\ll R$,
+$V=\mathrm{const}+mgz+O(z^2)$, $g=GM/R^2$.
+Escape threshold from $R$: with zero potential at infinity,
+$\tfrac12 mv_{\rm esc}^2-GMm/R=0$, so
+$v_{\rm esc}=\sqrt{2GM/R}$ (no further forces or resistance).
+For uniform $\vct g$, $\vct x=\vct x_0+\vct u t+\tfrac12\vct g t^2$.
+Inertial mass measures resistance to acceleration, gravitational mass sets
+gravitational coupling; equality is an empirical equivalence principle.
+
+\topic{Electromagnetism}{13--14}
+Lorentz force on charge $q$:
+\[
+\boxed{\vct F=q(\vct E+\vct v\times\vct B),\qquad
+\vct E=-\nabla\phi,\quad E_{\rm mech}=\tfrac12 m v^2+q\phi.}
+\]
+For static conservative electric field, $E_{\rm mech}$ conserved:
+$\vct v\cdot(\vct v\times\vct B)=0$. Magnetic field does no work,
+irrespective of position dependence.
+Fixed charge $Q$: $\phi=Q/(4\pi\epsilon_0r)$,
+$\vct F=qQ\hatr/(4\pi\epsilon_0r^2)$; same signs repel.
+\term{Uniform magnetic field} $\vct B=B\hat{\vct z}$, no electric field.
+Write $\omega_c=qB/m$ signed. Then
+$\ddot x=\omega_c\dot y,\ \ddot y=-\omega_c\dot x,\ \ddot z=0$.
+Let $\xi=x+iy$; $\ddot\xi=-i\omega_c\dot\xi$,
+$\dot\xi(t)=\dot\xi(0)e^{-i\omega_ct}$; integrate once for $\xi$.
+\[
+\boxed{R_c=\frac{m v_\perp}{|q|\,|B|},\quad
+T_c=\frac{2\pi m}{|q|\,|B|},\quad v_\parallel=\text{constant}.}
+\]
+Circular motion perpendicular to field, helix if parallel velocity nonzero;
+signed direction reverses with charge. For $qB>0$, viewed from $+z$ motion
+clockwise. If $qB=0$, motion is uniform. Vector method: dot equation with
+$\vct B$ for parallel component, or integrate
+$m\vct v=q\vct x\times\vct B+\vct C$ for constant $\vct B$.
+
+\topic{Friction and drag}{15--17}
+\begin{lookup}{p{.34\linewidth}Y}
+\textbf{Force}&\textbf{Law / use}\\\midrule
+Dry sliding friction & Magnitude $\mu_k R$, opposite relative slip; $R$ normal reaction.
+Static friction satisfies $|F_t|\le\mu_s R$, value fixed by constraints.\\
+Linear drag & $-\gamma\vct v$, $\gamma>0$, relative fluid velocity;
+$[\gamma]=MT^{-1}$. For Stokes flow around sphere radius $a$,
+$\gamma=6\pi\eta a$ ($\eta$ dynamic viscosity).\\
+Quadratic drag & $-\gamma|\vct v|\vct v$, $[\gamma]=ML^{-1}$;
+power $-\gamma|\vct v|^3$.\\
+\end{lookup}
+With linear drag, power $-\gamma v^2$. Under constant $\vct g$,
+$m\dot{\vct v}=m\vct g-\gamma\vct v$; use integrating factor
+$e^{\gamma t/m}$, then integrate velocity. Set $\tau=m/\gamma$.
+\[
+\boxed{\begin{aligned}
+\vct v(t)&=\tau\vct g+(\vct u-\tau\vct g)e^{-t/\tau},\\
+\vct x(t)&=\vct x_0+\tau\vct g t+
+\tau(\vct u-\tau\vct g)(1-e^{-t/\tau}).
+\end{aligned}}
+\]
+In vertical plane, if $z$ up and initial velocity
+$(u\cos\theta,u\sin\theta)$, $x-x_0=\tau u\cos\theta(1-e^{-t/\tau})$;
+$z-z_0=-g\tau t+\tau(u\sin\theta+g\tau)(1-e^{-t/\tau})$.
+The horizontal displacement is bounded by $\tau u\cos\theta$ for
+positive horizontal launch. Actual impact time solves $z=z_{\rm ground}$,
+so do not identify asymptotic displacement with landing range.
+Terminal velocity in linear drag $\tau\vct g$.
+For vertical quadratic drag and downward $v\ge0$,
+$\dot v=g-(\gamma/m)v^2$, terminal speed $v_T=\sqrt{mg/\gamma}$.
+Released from rest: $v=v_T\tanh(gt/v_T)$ by separation.
+Damped small oscillations (notebook supplement):
+$m\ddot{\tilde\eps}+b\dot{\tilde\eps}+k\tilde\eps=0$;
+characteristic roots $(-b\pm\sqrt{b^2-4mk})/(2m)$.
+Damping is under/critical/over according to sign of $b^2-4mk$.
+
+\section{Dimensional analysis}
+\topic{Dimensions, scaling and nondimensionalization}{18--19}
+\begin{lookup}{p{.43\linewidth}Y}
+\textbf{Quantity}&\textbf{Dimensions in mass, length, time}\\\midrule
+Velocity, acceleration & $LT^{-1}$, $LT^{-2}$\\
+Force, momentum & $MLT^{-2}$, $MLT^{-1}$\\
+Energy, torque, power & $ML^2T^{-2}$, $ML^2T^{-2}$, $ML^2T^{-3}$\\
+Angular momentum, moment of inertia & $ML^2T^{-1}$, $ML^2$\\
+Angular frequency, $G$ & $T^{-1}$, $M^{-1}L^3T^{-2}$\\
+\end{lookup}
+Terms being added must have matching dimensions; arguments of $\exp,\log,\sin$
+must be dimensionless. Numerical constants and functions of dimensionless
+parameters cannot be determined from dimensions alone.
+\term{Bridgman scaling / dimensional reduction}
+If inputs $X_1,\ldots,X_n$ span $r$ independent dimensions, choose $r$
+dimensionally independent scales. Solve linear equations on exponents to build
+a quantity $Y_0=\prod_{i=1}^r X_i^{a_i}$ with same dimensions as desired $Y$.
+Remaining inputs give dimensionless groups $\Pi_j$ by dividing each by an
+appropriate monomial of the scales. Then
+$Y=Y_0 f(\Pi_1,\ldots,\Pi_{n-r})$, assuming dependence on only stated inputs.
+With no dimensionless group, $f$ is a dimensionless constant.
+\eg Pendulum period depends on $m,l,g,\theta_0$:
+matching $T$ yields $T=\sqrt{l/g}\,f(\theta_0)$, independent of $m$;
+small oscillation calculation gives $f(0)=2\pi$.
+\use Nondimensionalize an ODE directly: set $x=L_0 X$, $t=T_0 s$,
+then $\dot x=(L_0/T_0)X'$, $\ddot x=(L_0/T_0^2)X''$.
+Example pendulum $t=\sqrt{l/g}\,s$ gives $\theta''(s)=-\sin\theta$;
+linear damped oscillator $T_0=\sqrt{m/k}$ leaves $b/\sqrt{mk}$ as
+dimensionless damping. Use to identify regimes and check calculated formulas.
+
+\section{Central forces and orbits}
+\topic{Planar motion and polar kinematics}{20--22}
+With force $F(r)\hatr$, $\vct L=m\vct x\times\dot{\vct x}$ conserved.
+If nonzero, $\vct x\cdot\vct L=0$ confines motion to its perpendicular plane.
+If $\vct L=0$, motion radial while $r>0$ (collision at origin may be singular).
+In plane, $\vct x=r\hatr$, $\hatr=(\cos\theta,\sin\theta)$,
+$\hatt=(-\sin\theta,\cos\theta)$.
+$\partial_\theta\hatr=\hatt,\ \partial_\theta\hatt=-\hatr$. Product rule:
+\[
+\boxed{\begin{aligned}
+\vct v&=\dot r\hatr+r\dot\theta\hatt,\\
+\vct a&=(\ddot r-r\dot\theta^2)\hatr+
+(r\ddot\theta+2\dot r\dot\theta)\hatt.
+\end{aligned}}
+\]
+For circular motion $r$ constant and $\dot\theta=\omega$,
+$v=r|\omega|$, $\vct a=-r\omega^2\hatr$; centripetal acceleration
+is not an extra force.
+Tangential equation $r\ddot\theta+2\dot r\dot\theta=0$
+gives $\ell=r^2\dot\theta$ constant (signed angular momentum per unit mass);
+$\vct L=m\ell\,\hat{\vct z}$.
+\topic{Effective potential and circular stability}{22--24}
+For conservative $F=-V'$ eliminate $\dot\theta=\ell/r^2$:
+\[
+\boxed{\begin{gathered}
+m\ddot r=F(r)+\frac{m\ell^2}{r^3}=-\veff'(r),\qquad
+\veff(r)=V(r)+\frac{m\ell^2}{2r^2},\\
+E=\tfrac12 m\dot r^2+\veff(r),\quad
+t-t_0=\pm\sqrt{\frac m2}\int_{r_0}^r\frac{\dd s}{\sqrt{E-\veff(s)}}.
+\end{gathered}}
+\]
+The extra term is the angular kinetic energy, not a new physical force.
+Allowed radii satisfy $\veff(r)\le E$. Periapsis and apoapsis are
+inner/outer turning radii; reconstruction $\theta(t)=\theta_0+\int\ell/r^2\dd t$.
+For a circular orbit at $r_*$,
+\[
+V'(r_*)=\frac{m\ell^2}{r_*^3},\quad
+\veff''(r_*)=V''(r_*)+\frac{3V'(r_*)}{r_*}.
+\]
+At fixed angular momentum, stable radial oscillations for
+$\veff''>0$ with $\omega_r^2=\veff''/m$; unstable for $\veff''<0$.
+For $V=-K/r^n$ ($K>0,n>0$), circular condition
+$m\ell^2=nK r_*^{2-n}$ gives $\veff''(r_*)=n(2-n)K/r_*^{n+2}$:
+stable for $n<2$, unstable for $n>2$, degenerate $n=2$.
+For inverse square $V=-K/r$,
+$r_*=m\ell^2/K$, $E_{\min}=-K^2/(2m\ell^2)$.
+$E_{\min}<E<0$ bound motion, $E=0$ marginal escape, $E>0$ unbound.
+
+\topic{Orbit equation and Kepler conics}{24--28}
+To find orbit shape rather than timing, assume $\ell\ne0$ and set
+$u=1/r$ as function of $\theta$; primes in this subsection denote $d/d\theta$.
+Since $\dot\theta=\ell u^2$, $\dot r=-\ell u'$,
+$\ddot r=-\ell^2u^2u''$. Radial Newton equation becomes
+\[
+\boxed{u''+u=-\frac{F(1/u)}{m\ell^2u^2}.}
+\]
+Conversely for a given orbit $u(\theta)$, infer radial force via this relation
+(provided it defines a single-valued function of $r$).
+Naylor's inverse-square convention $V=-mk/r$, $F=-mk/r^2$;
+$k=GM$ for fixed gravitational source, or $k=-qQ/(4\pi\epsilon_0m)$
+for Coulomb interaction. Then $u''+u=k/\ell^2$.
+Set origin of angle at closest approach, $u=A\cos\theta+k/\ell^2$ with $A\ge0$.
+For $k>0$ let $p=\ell^2/k$ (semi-latus rectum), $e=A\ell^2/k$:
+\[
+\boxed{r=\frac{p}{1+e\cos\theta},\qquad
+E=\frac{mk^2}{2\ell^2}(e^2-1).}
+\]
+Derive energy by substituting $\dot r=-\ell u'$ into
+$E=\tfrac12m\ell^2[(u')^2+u^2]-mku$.
+\begin{lookup}{p{.25\linewidth}Y}
+\textbf{Eccentricity}&\textbf{Geometry / energy}\\\midrule
+$e=0$ & Circle $r=p$; $E=E_{\min}$.\\
+$0<e<1$ & Ellipse, $E<0$; $r_{\min}=p/(1+e)$, $r_{\max}=p/(1-e)$.\\
+$e=1$ & Parabola, $E=0$; $r\to\infty$ at $\theta=\pi$.\\
+$e>1$ & Hyperbola, $E>0$; $r\to\infty$ when $\cos\theta=-1/e$.\\
+\end{lookup}
+Ellipse: $r+ex=p$, so squaring gives
+$(x+ea)^2/a^2+y^2/b^2=1$, where $a=p/(1-e^2)$,
+$b=a\sqrt{1-e^2}$; the origin is a focus,
+$r_{\min}=a(1-e)$, $r_{\max}=a(1+e)$; $E=-mk/(2a)$.
+Hyperbola: $a=p/(e^2-1)$, $b=a\sqrt{e^2-1}$,
+$(x-ea)^2/a^2-y^2/b^2=1$ with branch selected by $r+ex=p$.
+Repulsive $k<0$: $p=\ell^2/|k|$, $e=A\ell^2/|k|>1$,
+$r=p/(e\cos\theta-1)$, $|\theta|<\cos^{-1}(1/e)$;
+energy formula still holds. Always check positivity of $r$.
+
+\topic{Kepler's laws and scattering}{28--31}
+For bound inverse-square orbits: ellipse with attracting centre at focus;
+equal areas in equal times (valid for all central forces):
+\[
+\boxed{\frac{\dd A}{\dd t}=\tfrac12|\ell|,\qquad
+T=\frac{2\pi ab}{|\ell|}=2\pi\sqrt{\frac{a^3}{k}}.}
+\]
+Proof of third law: area $\pi ab$, $\ell^2=kp=ka(1-e^2)$;
+hence $T^2=4\pi^2a^3/k$ independent of eccentricity. In a two-body
+gravitational problem use $k=G(m_1+m_2)$ for relative orbit.
+\term{Scattering} For $V(r)\to0$ at infinity, incoming speed $v$,
+impact parameter $b$ = perpendicular distance from incoming asymptote to
+force centre. Conservation of energy and angular momentum give
+$E=\tfrac12 mv^2$, $|\ell|=bv$, outgoing speed also $v$;
+incoming and outgoing impact parameter magnitudes equal.
+Closest approach solves $E=\veff(r_{\min})$.
+For general repulsive central potential, angle from periapsis to infinity
+$\alpha=\int_{r_{\min}}^\infty|\ell|\,\dd r/[r^2\sqrt{2(E-\veff)/m}]$;
+deflection $\phi=\pi-2\alpha$ in the usual one-turn scattering geometry.
+\term{Rutherford scattering} Repulsive Coulomb $V=K/r$, $K=qQ/(4\pi\epsilon_0)>0$,
+so $|k|=K/m$. Asymptote has $\cos\alpha=1/e$ and
+$e^2-1=\ell^2v^2/k^2=b^2v^4/k^2$.
+Hence $\tan(\phi/2)=\cot\alpha=|k|/(bv^2)$:
+\[
+\boxed{\phi=2\tan^{-1}\!\frac{K}{mv^2 b}
+=2\tan^{-1}\!\frac{K}{2Eb}.}
+\]
+For head-on repulsion $b=0$ use limiting $\phi=\pi$ and radial motion;
+larger $b$ or $v$ yields smaller deflection.
+
+\section{Systems of particles}
+\topic{Centre of mass and conservation laws}{32--34}
+For particles $m_i$, positions $\vct x_i$, momenta $\vct p_i=m_i\dot{\vct x}_i$,
+$m_i$ constant, write
+$\dot{\vct p}_i=\vct F_i^{\rm ext}+\sum_{j\ne i}\vct F_{ij}$.
+If $\vct F_{ij}=-\vct F_{ji}$, summing cancels internal forces.
+\[
+\boxed{M=\sum_i m_i,\quad
+\vct R=\frac1M\sum_i m_i\vct x_i,\quad
+\vct P=\sum_i\vct p_i=M\dot{\vct R},\quad
+\dot{\vct P}=\sum_i\vct F_i^{\rm ext}.}
+\]
+COM moves as a particle with total mass $M$ subject to resultant external force.
+Total momentum conserved when resultant external force zero (or a particular
+component if that component of force vanishes).
+\term{Angular momentum} About fixed origin,
+$\vct L=\sum_i\vct x_i\times\vct p_i$,
+\[
+\dot{\vct L}=\sum_i\vct x_i\times\vct F_i^{\rm ext}
++\sum_{i<j}(\vct x_i-\vct x_j)\times\vct F_{ij}.
+\]
+Internal torque vanishes under strong third law:
+$\vct F_{ij}=-\vct F_{ji}$ and $\vct F_{ij}\parallel(\vct x_i-\vct x_j)$.
+Then $\dot{\vct L}=\vct\tau_{\rm ext}$ and zero external torque implies
+conservation; equal-and-opposite alone does not suffice.
+\term{COM decomposition} Set $\vct y_i=\vct x_i-\vct R$,
+so $\sum m_i\vct y_i=\sum m_i\dot{\vct y}_i=0$.
+\[
+\boxed{\begin{aligned}
+\Tkin&=\tfrac12 M|\dot{\vct R}|^2+\tfrac12\sum_i m_i|\dot{\vct y}_i|^2,\\
+\vct L&=\vct R\times M\dot{\vct R}+\sum_i m_i\vct y_i\times\dot{\vct y}_i.
+\end{aligned}}
+\]
+Expand and cancel cross terms. Intrinsic angular momentum about COM satisfies
+$\dot{\vct L}_{\com}=\sum_i\vct y_i\times\vct F_i^{\rm ext}$ when internal torques
+cancel; the additional term from acceleration of COM sums to zero.
+\term{Total energy} If $\vct F_i^{\rm ext}=-\nabla_i V_i$ and pair forces arise
+from symmetric, time-independent pair potentials
+$\vct F_{ij}=-\nabla_i V_{ij}(|\vct x_i-\vct x_j|)$ with $V_{ij}=V_{ji}$,
+\[
+\boxed{E=\Tkin+\sum_i V_i(\vct x_i)+\sum_{i<j}V_{ij}(|\vct x_i-\vct x_j|)
+=\text{constant}.}
+\]
+Each pair counts once, equivalently $\tfrac12\sum_{i\ne j}$. Proof:
+pair power $\vct F_{ij}\cdot(\dot{\vct x}_i-\dot{\vct x}_j)
+=-\dd V_{ij}/\dd t$; external powers cancel derivatives of $V_i$.
+
+\topic{Reduction of the two-body problem}{34--35}
+Two isolated masses $m_1,m_2$; $M=m_1+m_2$, $\vct r=\vct x_1-\vct x_2$,
+\[
+\boxed{\begin{gathered}
+\mu=\frac{m_1m_2}{m_1+m_2},\quad
+\vct x_1=\vct R+\frac{m_2}{M}\vct r,\quad
+\vct x_2=\vct R-\frac{m_1}{M}\vct r,\\
+\ddot{\vct R}=0,\qquad
+\mu\ddot{\vct r}=\vct F_{12}(\vct r),\\
+\Tkin=\tfrac12 M|\dot{\vct R}|^2+\tfrac12\mu|\dot{\vct r}|^2,\quad
+\vct L_{\com}=\mu\vct r\times\dot{\vct r}.
+\end{gathered}}
+\]
+Subtract acceleration equations using $\vct F_{21}=-\vct F_{12}$; substitute
+coordinates into kinetic energy and angular momentum. For gravity
+$\mu\ddot{\vct r}=-Gm_1m_2\hatr/r^2$ so $k=G(m_1+m_2)$
+in the Kepler equation. If $m_2\gg m_1$, $\mu\to m_1$ and heavy body
+approximately fixed.
+
+\topic{Collisions and impulse}{35--37}
+An impulse $\vct J=\int_{t_1}^{t_2}\vct F\dd t=\Delta\vct p$.
+Internal impulses cancel in isolated collision or if external impulse negligible.
+Elastic collision conserves total kinetic energy and momentum; inelastic
+conserves momentum but kinetic energy may be converted to internal energy.
+Perfectly inelastic collision means particles stick.
+\term{COM frame} Incoming relative velocity $\vct u_1-\vct u_2$; after elastic
+collision its magnitude is unchanged as kinetic energy in COM frame is
+$\mu|\vct u_1-\vct u_2|^2/2$. Direction generally unknown without geometry.
+Equal masses, second initially stationary: $\vct u=\vct v_1+\vct v_2$,
+$u^2=v_1^2+v_2^2$ gives $\vct v_1\cdot\vct v_2=0$ (or one at rest).
+\term{One-dimensional elastic collision} Along signed axis, incoming $u_1,u_2$,
+outgoing $v_1,v_2$; momentum and nontrivial energy branch yield
+$v_1-v_2=-(u_1-u_2)$ (reverse relative velocity, assuming collision).
+\[
+\boxed{\begin{aligned}
+v_1&=\frac{(m_1-m_2)u_1+2m_2u_2}{m_1+m_2},\\
+v_2&=\frac{2m_1u_1+(m_2-m_1)u_2}{m_1+m_2}.
+\end{aligned}}
+\]
+Proof: subtract initial/final kinetic energy, factor squares, divide by
+nonzero momentum transfer; or use COM frame.
+Perfectly inelastic common $v=(m_1u_1+m_2u_2)/M$ and
+$T_{\rm lost}=\mu(u_1-u_2)^2/2$.
+More generally coefficient of restitution $e_r\in[0,1]$:
+$v_2-v_1=e_r(u_1-u_2)$ for ordered particles approaching along the line;
+combine with momentum, loss $\mu(1-e_r^2)(u_1-u_2)^2/2$.
+\eg Bouncing balls: lower mass $M$ rebounds upward with $u$ while upper
+mass $m$ approaching downward at $-u$, after mutual elastic collision upper
+velocity $u(3M-m)/(M+m)\to3u$ for $M\gg m$. Treat the collisions in
+sequence, not simultaneous. For smooth fixed surface, tangential velocity
+unchanged and elastic normal component reversed:
+$\vct v=\vct u-2(\vct u\cdot\hat{\vct n})\hat{\vct n}$.
+
+\topic{Variable mass and rocket equation}{37--38}
+Rocket moving along line, $m(t)$ remaining mass, exhaust leaves with speed
+$u>0$ backward relative to rocket. For $\dd m<0$ exhaust mass is $-\dd m$
+and its lab velocity $v-u$ to first order. Compare momentum of rocket
+plus newly emitted mass before and after emission:
+$\dd p_{\rm total}=m\dd v+u\dd m$.
+\[
+\boxed{m\dot v=F_{\rm ext}-u\dot m,\qquad
+F_{\rm ext}=0:\ v=v_0+u\log(m_0/m).}
+\]
+More generally vector exhaust velocity relative to rocket $\vct w$
+gives $m\dot{\vct v}=\vct F_{\rm ext}+\dot m\,\vct w$.
+For constant burn rate $\dot m=-\alpha<0$, $m=m_0-\alpha t$,
+$v=v_0-u\log(1-\alpha t/m_0)$.
+With $s=\alpha t/m_0$ and $x(0)=0$,
+\[
+x=v_0t+\frac{um_0}{\alpha}[(1-s)\log(1-s)+s].
+\]
+Only valid while burning and $m$ exceeds dry mass; $m=0$ singular not physical.
+If gravity acts uniformly opposing thrust, add $-gt$ to velocity and
+$-gt^2/2$ to displacement (ignoring drag). Thrust $-u\dot m>0$.
+
+\section{Rigid bodies}
+\topic{Rigid motion and angular velocity}{39--41}
+Rigid body: all mutual distances fixed. A rotation about fixed origin
+with angular velocity $\vct\omega=\omega\hat{\vct n}$ gives
+\[
+\boxed{\dot{\vct x}_i=\vct\omega\times\vct x_i,\quad
+v_i=|\omega|d_i,\quad d_i=|\hat{\vct n}\times\vct x_i|.}
+\]
+$d_i$ is perpendicular distance to axis, not distance to origin.
+Right-hand rule for angular velocity. Fixed distances follow since
+$\frac{d}{dt}|\vct x_i-\vct x_j|^2=
+2(\vct x_i-\vct x_j)\cdot[\vct\omega\times(\vct x_i-\vct x_j)]=0$.
+To see why a single $\vct\omega$ suffices for rigid rotation:
+if $\vct x=Q(t)\vct x_0$ with $Q^\top Q=I$, then $\dot Q Q^\top$ is
+skew-symmetric, so acts as cross product with some $\vct\omega$.
+
+\topic{Moment of inertia and torque}{40--47}
+About specified axis $\hat{\vct n}$ through fixed origin,
+\[
+\boxed{I=\sum_i m_i d_i^2=\int d^2\dd m,\quad
+\Tkin=\tfrac12 I\omega^2,\quad
+L_{\rm axis}=\vct L\cdot\hat{\vct n}=I\omega.}
+\]
+Last identity follows from $\vct L=\sum_i m_i\vct x_i\times
+(\vct\omega\times\vct x_i)$ and
+$\hat{\vct n}\cdot[\vct x\times(\hat{\vct n}\times\vct x)]=d^2$.
+For fixed axis, $I$ constant, so $\tau_{\rm axis}=I\dot\omega$.
+This is a scalar equation; generally $\vct L$ not parallel to $\vct\omega$.
+Constraint reactions may supply transverse torques.
+Continuous mass element $\dd m=\rho\dd V$ / $\sigma\dd A$ / $\lambda\dd s$
+for volume, surface, line density. Normalize via $M=\int\dd m$.
+\begin{lookup}{p{.57\linewidth}Y}
+\textbf{Uniform body / axis}&\textbf{Moment of inertia}\\\midrule
+Thin hoop, radius $a$, centre normal & $Ma^2$\\
+Thin disc or uniform solid cylinder, radius $a$, central symmetry axis & $\tfrac12 Ma^2$\\
+Thin disc, in-plane diameter & $\tfrac14 Ma^2$\\
+Thin hoop, in-plane diameter & $\tfrac12 Ma^2$\\
+Solid sphere, diameter axis & $\tfrac25 Ma^2$\\
+Thin spherical shell, diameter axis & $\tfrac23 Ma^2$\\
+Thin rod, length $L$, perpendicular through midpoint / end & $ML^2/12$, $ML^2/3$\\
+Rectangular lamina, sides $a,b$, centre normal & $M(a^2+b^2)/12$\\
+Disc, perpendicular axis through rim & $\tfrac32 Ma^2$\\
+\end{lookup}
+\proofidea Disc about normal:
+$I=\int_0^a\int_0^{2\pi}\sigma r^2 r\dd\theta\dd r
+=\pi\sigma a^4/2$, $M=\pi\sigma a^2$.
+Sphere: $d=r\sin\theta$ and $\dd V=r^2\sin\theta\dd r\dd\theta\dd\phi$;
+$I=2\pi\rho(a^5/5)(4/3)=8\pi\rho a^5/15$.
+Rod midpoint: $(M/L)\int_{-L/2}^{L/2}x^2\dd x=ML^2/12$.
+\term{Axis theorems}
+\[
+\boxed{I_z=I_x+I_y\ \text{(planar lamina in }xy\text{ plane)},\qquad
+I=I_{\com}+Mh^2.}
+\]
+Perpendicular axes must meet at one point; from $d_z^2=x^2+y^2$.
+Parallel-axis theorem: new parallel axis is distance $h$ from COM axis;
+write $\vct x_i=\vct R+\vct y_i$ relative to new axis origin;
+expand $|\hat{\vct n}\times(\vct R+\vct y_i)|^2$ and use
+$\sum_i m_i\vct y_i=0$. Obtain disc rim axis via adding $Ma^2$.
+Cannot shift between arbitrary parallel axes by simply adding $Mh^2$
+unless the starting axis passes through COM.
+
+\topic{Inertia tensor (non-examinable)}{47}
+For a specified origin define the symmetric tensor
+\[
+\boxed{\mathsf I_{ab}=\sum_i m_i(|\vct x_i|^2\delta_{ab}-x_{ia}x_{ib}),
+\quad I_{\hat{\vct n}}=\hat{\vct n}^{\top}\mathsf I\hat{\vct n}.}
+\]
+Then $\Tkin=\tfrac12\vct\omega^\top\mathsf I\vct\omega$,
+$\vct L=\mathsf I\vct\omega$ via vector triple product.
+$\mathsf I$ is positive semidefinite; eigenvectors give principal axes,
+eigenvalues moments of inertia. Rotation about principal axis makes
+$\vct L\parallel\vct\omega$; orientation changes require tensor components
+to transform. This tensor section is explicitly non-examinable in Naylor.
+
+\topic{Translation plus rotation; rolling}{48--49}
+For COM $\vct R(t)$ and relative positions $\vct y_i=\vct x_i-\vct R$,
+\[
+\boxed{\vct v_i=\dot{\vct R}+\vct\omega\times(\vct x_i-\vct R),\quad
+\Tkin=\tfrac12 M|\dot{\vct R}|^2+\tfrac12 I_{\com}\omega^2.}
+\]
+At any body point $Q$, subtract its velocity to get
+$\vct v_i=\vct v_Q+\vct\omega\times(\vct x_i-\vct Q)$.
+Angular velocity independent of reference body point.
+Kinetic energy decomposition about COM has no cross term; about $Q$ not
+generically a sum of two such terms (unless $Q$ stationary or cross term vanishes).
+\term{Rolling without slipping} At instantaneous contact $A$ with stationary floor,
+$\vct v_A=0$; wheel radius $a$, $v_{\com}=a|\omega|$.
+All other velocities are instantaneous rotation about $A$:
+$\vct v_P=\vct\omega\times(\vct P-\vct A)$.
+Top speed $2v_{\com}$, bottom zero. At a general point at angular displacement
+$\theta$ from top, $|AP|=2a|\cos(\theta/2)|$, so speed is
+$2a|\omega\cos(\theta/2)|$.
+Contact point changes with time; instantaneous rotation description is not
+a fixed-pivot acceleration law. On fixed surface static friction does zero
+work because contact-point velocity zero; friction may still provide torque.
+Slip invalidates rolling relation.
+
+\topic{Physical pendulum and rolling down a slope}{49--52}
+Body pivots about fixed horizontal axis $O$, COM distance $h$ from it;
+angle $\theta$ from stable downward vertical.
+\[
+\boxed{E=\tfrac12 I_O\dot\theta^2-Mgh\cos\theta,\quad
+I_O\ddot\theta=-Mgh\sin\theta,\quad
+\omega_0^2=Mgh/I_O.}
+\]
+Compute $I_O$ by parallel-axis theorem; linearize for small period
+$2\pi\sqrt{I_O/(Mgh)}$. Uniform rod length $L$ pivoted at end:
+$h=L/2$, $I_O=ML^2/3$, $\ddot\theta=-(3g/2L)\sin\theta$.
+Equivalent simple pendulum length $I_O/(Mh)$.
+\term{Rolling incline} Body mass $M$, radius $a$, inertia $I$ about central axis;
+$x$ downhill, inclination $\alpha$. No slip $\dot x=a\omega$.
+\[
+\boxed{E=\tfrac12(M+I/a^2)\dot x^2-Mgx\sin\alpha,\qquad
+\ddot x=\frac{g\sin\alpha}{1+I/(Ma^2)}.}
+\]
+Alternatively $M\ddot x=Mg\sin\alpha-f$ and $I\ddot x/a=fa$:
+static friction points uphill here, $f=I\ddot x/a^2$;
+check $|f|\le\mu_s Mg\cos\alpha$. If $I=\kappa Ma^2$ then
+$a_{\com}=g\sin\alpha/(1+\kappa)$; disc $2g\sin\alpha/3$,
+hoop $g\sin\alpha/2$, solid sphere $5g\sin\alpha/7$.
+From rest and vertical drop $h$, $v^2=2gh/(1+\kappa)$.
+
+\section{Non-inertial frames}
+\topic{Derivative in rotating coordinates}{53--54}
+Let $S$ inertial and $S'$ share its origin but rotate with angular velocity
+$\vct\omega(t)$. Orthonormal moving axes $\vct e_i'$ satisfy
+$\dot{\vct e}_i'=\vct\omega\times\vct e_i'$ in $S$.
+For any vector $\vct A=A_i'\vct e_i'$, differentiating components and basis:
+\[
+\boxed{D_S\vct A=D_{S'}\vct A+\vct\omega\times\vct A.}
+\]
+Write $\vct v'=D_{S'}\vct r$, $\vct a'=D_{S'}\vct v'$.
+Apply twice and note $D_S\vct\omega=D_{S'}\vct\omega$:
+\[
+\boxed{\begin{aligned}
+\vct v&=\vct v'+\vct\omega\times\vct r,\\
+\vct a&=\vct a'+2\vct\omega\times\vct v'
++\dot{\vct\omega}\times\vct r+\vct\omega\times(\vct\omega\times\vct r).
+\end{aligned}}
+\]
+If rotating frame origin has inertial trajectory $\vct R_0(t)$, add
+$\dot{\vct R}_0$ to velocity and $\ddot{\vct R}_0$ to acceleration.
+
+\topic{Fictitious forces and energy}{54--55, 58--60}
+Inserting acceleration into inertial Newton's law,
+\[
+\boxed{m\vct a'=\vct F-m\ddot{\vct R}_0
+-2m\vct\omega\times\vct v'-m\dot{\vct\omega}\times\vct r
+-m\vct\omega\times(\vct\omega\times\vct r).}
+\]
+\begin{lookup}{p{.32\linewidth}Y}
+\textbf{Term}&\textbf{Interpretation}\\\midrule
+$-m\ddot{\vct R}_0$ & Uniform inertial force due to accelerating origin.\\
+$-2m\vct\omega\times\vct v'$ & Coriolis: perpendicular to relative velocity; no work.\\
+$-m\dot{\vct\omega}\times\vct r$ & Euler: changing angular velocity (usually omitted in course applications).\\
+$-m\vct\omega\times(\vct\omega\times\vct r)$ & Centrifugal: outward from rotation axis, magnitude $m\omega^2d$.\\
+\end{lookup}
+For constant angular velocity and fixed origin, centrifugal force is conservative:
+$V_{\rm cf}=-\tfrac12m|\vct\omega\times\vct r|^2$ via triple product.
+If true potential $V$ time-independent in rotating coordinates, energy
+$\tfrac12m|\vct v'|^2+V+V_{\rm cf}$ conserved because Coriolis does no work.
+For a stationary point in rotating frame, balance true forces plus centrifugal.
+Do not add fictitious forces in an inertial frame.
+
+\topic{Apparent gravity, rotating fluid and Earth}{55--60}
+Earth rotates $\omega\simeq 7.3\times10^{-5}\,\mathrm{s}^{-1}$.
+At latitude $\lambda$ and radius $R$, use local basis
+$(\hat{\vct e},\hat{\vct n},\hat{\vct z})$ east, north, up, right-handed.
+$\vct\omega=\omega(\cos\lambda\,\hat{\vct n}+\sin\lambda\,\hat{\vct z})$.
+Neglect orbital effects and oblateness.
+\[
+\boxed{\vct g_{\rm eff}=(-g+\omega^2R\cos^2\lambda)\hat{\vct z}
+-\omega^2R\sin\lambda\cos\lambda\,\hat{\vct n}.}
+\]
+Derived from $\vct g-\vct\omega\times(\vct\omega\times R\hat{\vct z})$.
+A plumb bob aligns with $\vct g_{\rm eff}$, equatorward deflection:
+$\tan\phi=\omega^2R\sin\lambda\cos\lambda/(g-\omega^2R\cos^2\lambda)$
+(signed). Magnitude largest near $45^\circ$; at equator magnitude $g-\omega^2R$,
+at pole $g$. $\omega^2R/g\ll1$.
+\term{Rotating bucket} Fluid at rest in frame spinning at $\omega$ around vertical;
+potential per unit mass $gz-\omega^2r^2/2$. Free surface constant pressure,
+hence equipotential, $z=z_0+\omega^2r^2/(2g)$.
+\term{Coriolis on Earth} Horizontal velocity
+$\vct v'=u\hat{\vct e}+v\hat{\vct n}$ has acceleration
+\[
+\vct a_{\rm cor}=2\omega\sin\lambda\, v\hat{\vct e}
+-2\omega\sin\lambda\,u\hat{\vct n}
++2\omega\cos\lambda\,u\hat{\vct z}.
+\]
+So northward motion deflects east in northern hemisphere, eastward
+deflects south (plus upward component). Horizontal deflection to right
+in north, left in south, vanishes at equator for purely horizontal motion
+(vertical component need not vanish).
+If only Coriolis acts perpendicular to $\vct\omega$, velocity rotates with
+angular speed $2|\omega|$; mathematically uniform magnetic field problem.
+Inward flow toward low pressure deflects to form anticlockwise circulation
+in northern hemisphere and clockwise in southern.
+
+\topic{Small rotation effects: drop, Foucault, Larmor}{62--63}
+\term{Dropped particle} For short drop, constant $\vct g$, neglect $O(\omega^2)$;
+release at rest in rotating frame. Solve
+$\ddot{\vct r}=\vct g-2\vct\omega\times\dot{\vct r}$ perturbatively:
+zeroth-order $\dot{\vct r}=\vct g t$, so
+\[
+\vct r=\vct r_0+\tfrac12\vct g t^2-\tfrac13\vct\omega\times\vct g\,t^3+O(\omega^2).
+\]
+In local east-north-up axes $\vct g=-g\hat{\vct z}$;
+east displacement $\frac13\omega g\cos\lambda(2h/g)^{3/2}$
+at fall time $\sqrt{2h/g}$. Equivalent intuition: starts with greater
+axial angular momentum than ground point.
+\term{Foucault pendulum} Small horizontal oscillations in east $x$, north $y$:
+$\ddot x=-g x/l+2\omega\sin\lambda\dot y$,
+$\ddot y=-g y/l-2\omega\sin\lambda\dot x$.
+For $\zeta=x+iy$, $\Omega=\omega\sin\lambda$:
+$\ddot\zeta+2i\Omega\dot\zeta+(g/l)\zeta=0$.
+Set $\zeta=e^{-i\Omega t}w$, then
+$\ddot w+(g/l+\Omega^2)w=0$. To first order in Earth rotation,
+swing frequency $\sqrt{g/l}$; plane precesses by $-\omega\sin\lambda$
+relative to Earth. Period $2\pi/|\Omega|=$ one sidereal day/$|\sin\lambda|$;
+no precession at equator, full rotation per day at pole.
+\term{Larmor precession} Charged particle bound by an attractive central force,
+weak uniform $\vct B$. In rotating frame with constant
+$\vct\omega=-q\vct B/(2m)$, the velocity-dependent term
+$q\vct v'\times\vct B-2m\vct\omega\times\vct v'$ cancels.
+Remaining force is
+\[
+m\vct a'=-V'(r)\hatr+\frac{q^2}{4m}\vct B\times(\vct B\times\vct r).
+\]
+Use inertial $\vct v=\vct v'+\vct\omega\times\vct r$ in Lorentz force,
+then subtract centrifugal acceleration. For weak field ignore $O(B^2)$,
+so orbital motion approximately unchanged in that frame; inertially it precesses
+with vector $-q\vct B/(2m)$, magnitude half cyclotron frequency.
+
+\clearpage
+\section{Special relativity}
+\topic{Postulates and Lorentz boosts}{64--67}
+Two postulates: laws of physics same in all inertial frames; speed of light
+in vacuum $c$ same in all inertial frames. Galilean boost $x'=x-vt$,
+$t'=t$ fails second postulate. In standard configuration $S'$ moves with
+velocity $v\hat{\vct x}$ relative to $S$, origins coincide at $t=t'=0$.
+Set $\beta=v/c$, $\gamma=(1-\beta^2)^{-1/2}$ for $|v|<c$.
+\[
+\boxed{\begin{aligned}
+ct'&=\gamma(ct-\beta x),&x'&=\gamma(x-\beta ct),\\
+y'&=y,&z'&=z.
+\end{aligned}}
+\]
+Inverse replaces $v$ with $-v$:
+$t=\gamma(t'+vx'/c^2)$, $x=\gamma(x'+vt')$.
+\proofidea Homogeneity and inertial motion imply affine transformation;
+coincident origins remove constant term. $x=vt$ maps to $x'=0$, so
+$x'=\gamma(x-vt)$. Reciprocity and isotropy give inverse
+$x=\gamma(x'+vt')$. For a light ray $x=ct$, $x'=ct'$:
+$ct'=\gamma(c-v)t$, $ct=\gamma(c+v)t'$; hence
+$\gamma^2(c^2-v^2)=c^2$. Substitute for $x'$ in inverse to obtain $t'$.
+Transverse coordinates unchanged in standard boost; transverse light
+$x=0,y=ct$ has $x'=-vt'$, $y'=ct'/\gamma$ and speed
+$\sqrt{v^2+c^2/\gamma^2}=c$.
+\term{Spacetime diagram} Coordinates $(ct,x)$ with $ct$ vertical, $x$ horizontal.
+Events are points, worldlines trajectories; light follows $ct=\pm x$.
+$t'$-axis $x'=0$ is $x=\beta ct$, $x'$-axis $t'=0$ is $ct=\beta x$.
+Lines parallel to $x'$-axis are simultaneous in $S'$.
+Massive-particle worldlines stay within light cone slopes.
+\warn Boost direction matters: use $x'=0$ moving worldline to check sign.
+Transform spacetime events (or their differences), not spatial distances alone.
+Limit $|v|/c\ll1$ and $vx/c^2$ negligible: Galilean transformations.
+
+\topic{Simultaneity, causality, time and length}{67--73}
+For two events, $\Delta t'=\gamma(\Delta t-v\Delta x/c^2)$.
+Thus events simultaneous in $S$ ($\Delta t=0$) are generally not in $S'$.
+Only spacelike-separated events can have temporal order reversed by a
+physical boost; causal signals at or below $c$ stay in light cone.
+\term{Time dilation} A clock at rest in $S'$ ticks at same $x'$, so inverse gives
+\[
+\boxed{\Delta t=\gamma\Delta t'=\gamma\Delta\tau.}
+\]
+$\Delta\tau$ proper time between ticks of that clock. Moving clock ticks
+more slowly relative to coordinate time of $S$.
+\term{Length contraction} A rod at rest in $S'$ has proper length $L'$.
+Measure endpoints simultaneously in $S$, $\Delta t=0$:
+$\Delta x'=\gamma\Delta x$, hence
+\[
+\boxed{L=L'/\gamma\quad\text{(along relative motion)}.}
+\]
+No contraction transverse to boost. Events used to measure rod length
+in the two frames are different endpoint pairs; $\Delta t'=0$ cannot
+be imposed simultaneously with $\Delta t=0$ unless $v\Delta x=0$.
+Barn/ladder apparent contradiction resolved by non-simultaneous door
+closing in ladder frame. Train flashes: simultaneous hits in train frame
+need not be simultaneous on ground.
+\term{Twin paradox} Home twin remains inertial; travelling twin changes frames.
+If outbound and return speeds have magnitude $v$ with each leg taking $T$
+in home frame, elapsed proper times are $2T$ and $2T/\gamma$.
+At turnaround $(t,x)=(T,vT)$, outbound simultaneity line meets home
+worldline at $t=T(1-\beta^2)=T/\gamma^2$; inbound line meets it at
+$t=T(1+\beta^2)$. Change in assigned simultaneous home time is
+$2T\beta^2$. No discontinuity in physical aging, only change of simultaneity
+convention. Compare proper times along actual worldlines.
+
+\topic{Velocity transformation}{72--73, 81}
+Differentiate Lorentz boost; if particle velocity in $S$ is $\vct u$,
+\[
+\boxed{\begin{aligned}
+u'_x&=\frac{u_x-v}{1-vu_x/c^2},\\
+u'_y&=\frac{u_y}{\gamma(1-vu_x/c^2)},\quad
+u'_z=\frac{u_z}{\gamma(1-vu_x/c^2)}.
+\end{aligned}}
+\]
+For inverse use $v\mapsto-v$ and primed inputs; collinear
+$u=(u'+v)/(1+u'v/c^2)$.
+If $u_x=u\cos\alpha$, $u_y=u\sin\alpha$ in $S$ then
+$\tan\alpha'=u\sin\alpha/[\gamma(u\cos\alpha-v)]$;
+use both transformed components to choose correct quadrant.
+Subluminal velocities stay subluminal: $1-u'^2/c^2=
+(1-u^2/c^2)/[\gamma^2(1-vu_x/c^2)^2]$.
+Light speed invariant; small velocities recover ordinary addition.
+Transverse components of velocity are not invariant despite $y'=y$.
+
+\topic{Minkowski geometry and the Lorentz group}{73--78}
+With convention $X=(ct,x,y,z)^\top$, metric $\eta=\operatorname{diag}(1,-1,-1,-1)$,
+define Minkowski product $X\cdot Y=X^\top\eta Y$.
+\[
+\boxed{\Delta s^2=c^2\Delta t^2-|\Delta\vct x|^2
+=\Delta X^\top\eta\Delta X}.
+\]
+Invariant under Lorentz boost by expansion using $\gamma^2(1-\beta^2)=1$.
+\begin{lookup}{p{.24\linewidth}Y}
+\textbf{Interval}&\textbf{Consequence for distinct events}\\\midrule
+$\Delta s^2>0$ timelike & A frame exists where both occur at same spatial point;
+proper time $\sqrt{\Delta s^2}/c$. Future/past ordering invariant for
+orthochronous boosts.\\
+$\Delta s^2=0$ null & Can be joined by light signal, no subluminal observer at rest
+with both events. Zero interval does not imply same event.\\
+$\Delta s^2<0$ spacelike & A frame exists where simultaneous; spatial interval
+there $\sqrt{-\Delta s^2}$. No causal signal at or below $c$ can join them.\\
+\end{lookup}
+For timelike separation choose boost parallel to $\Delta\vct x$ with
+$v=\Delta x/\Delta t$ after aligning axes. For spacelike separation choose
+$v=c^2\Delta t/\Delta x$. Respective inequalities ensure $|v|<c$.
+\term{Lorentz transformation}
+\[
+\boxed{X'=\Lambda X,\quad \Lambda^\top\eta\Lambda=\eta,\quad
+\Lambda^{-1}=\eta\Lambda^\top\eta.}
+\]
+By polarization preservation of squared norm implies full product preservation.
+A spatial orthogonal transformation is $\mathrm{diag}(1,R)$ with $R^\top R=I$.
+Boost in $x$ direction:
+\[
+\Lambda(v)=
+\begin{pmatrix}\gamma&-\gamma\beta&0&0\\
+-\gamma\beta&\gamma&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}.
+\]
+Products and inverses preserve metric, hence form group $O(1,3)$.
+Taking determinants gives $\det\Lambda=\pm1$; proper subgroup has
+$\det\Lambda=1$, proper orthochronous additionally $\Lambda^0{}_0>0$.
+General physical transformations with coincident origins can be built from
+rotations and boosts; these need not commute.
+\term{Rapidity} Signed $\varphi=\operatorname{artanh}(v/c)$, so
+$\cosh\varphi=\gamma,\ \sinh\varphi=\gamma v/c$.
+Boost $ct,x$ block $\left(\begin{smallmatrix}\cosh\varphi&-\sinh\varphi\\
+-\sinh\varphi&\cosh\varphi\end{smallmatrix}\right)$.
+Collinear boosts multiply by adding rapidities, via hyperbolic addition formulas:
+$\Lambda(\varphi_1)\Lambda(\varphi_2)=\Lambda(\varphi_1+\varphi_2)$,
+equivalent to velocity addition with denominator $1+v_1v_2/c^2$.
+
+\topic{Proper time and four-velocity}{79--81}
+A four-vector is a quantity transforming as $A'=\Lambda A$; four-vector
+products invariant. For a massive particle with instantaneous speed $u<c$,
+\[
+\boxed{\dd\tau=\frac{\dd s}{c}=\dd t\sqrt{1-u^2/c^2}
+=\frac{\dd t}{\gamma_u},\qquad
+\tau_2-\tau_1=\int_{t_1}^{t_2}\frac{\dd t}{\gamma_u(t)}.}
+\]
+Proper time is invariant along the worldline, also for acceleration.
+For a straight timelike worldline between two events,
+$\Delta\tau=\sqrt{\Delta s^2}/c$; for a curved worldline integrate,
+do not use endpoint interval alone. For null worldline proper time increment
+zero, so cannot parametrize photon motion this way.
+\[
+\boxed{U=\frac{\dd X}{\dd\tau}=\gamma_u(c,\vct u)^\top,\qquad U\cdot U=c^2.}
+\]
+As $\tau$ invariant, $U'=\Lambda U$. Norm follows either by substitution
+or rest frame $U=(c,\vct0)$; ordinary $\dd X/\dd t$ is not a four-vector.
+Extract coordinate velocity $u_i=c U^i/U^0$.
+Velocity transformation at angle follows immediately by boosting $U$.
+Acceleration four-vector $A=\dd U/\dd\tau$ satisfies
+$U\cdot A=0$ by differentiating norm.
+
+\topic{Four-momentum, energy and four-force}{81--83}
+Rest mass $m$ is Lorentz invariant; for massive particle
+\[
+\boxed{\begin{aligned}
+P&=mU=(E/c,\vct p)^\top,\quad
+E=\gamma_u mc^2,\quad \vct p=\gamma_u m\vct u,\\
+P\cdot P&=m^2c^2,\quad E^2=p^2c^2+m^2c^4,\quad
+\vct u=\frac{c^2\vct p}{E},\\
+K&=E-mc^2=(\gamma_u-1)mc^2.
+\end{aligned}}
+\]
+Take positive-energy branch; $E,\vct p$ frame-dependent while mass fixed.
+For small $u/c$, $\gamma_u=1+u^2/(2c^2)+O(u^4/c^4)$,
+so $K\simeq mu^2/2$, $\vct p\simeq m\vct u$. As $u\to c$, $E$ and momentum
+diverge for fixed nonzero $m$.
+Boost along $x$:
+\[
+\boxed{E'=\gamma(E-vp_x),\quad
+p'_x=\gamma(p_x-vE/c^2),\quad
+p'_y=p_y,\ p'_z=p_z.}
+\]
+For physical massless particle $m=0$, $P^2=0$, $E=pc$,
+$P=(E/c)(1,\hat{\vct n})^\top$ where $\hat{\vct n}$ propagation direction.
+No rest frame. Photon $E=h\nu=\hbar\omega=hc/\lambda$.
+If photon angle to boost axis is $\alpha$, energy
+$E'=\gamma E(1-\beta\cos\alpha)$ (relativistic Doppler effect).
+\term{Force law} For fixed rest mass, $F^\mu=\dd P^\mu/\dd\tau$.
+Let ordinary force $\vct f=\dd\vct p/\dd t$.
+Differentiating mass-shell identity yields $\dot E=\vct f\cdot\vct u$,
+hence
+\[
+\boxed{F=\gamma_u(\vct f\cdot\vct u/c,\vct f)^\top,\qquad
+F\cdot U=0.}
+\]
+Spatial acceleration relation $\vct f=m\gamma_u\vct a+
+m\gamma_u^3(\vct u\cdot\vct a)\vct u/c^2$:
+parallel $f_\parallel=m\gamma_u^3 a_\parallel$,
+perpendicular $f_\perp=m\gamma_u a_\perp$.
+For constant one-dimensional force $f$ from rest, $p=ft$,
+$u= cft/\sqrt{m^2c^2+f^2t^2}$ and
+$x-x_0=\frac{mc^2}{f}(\sqrt{1+(ft/mc)^2}-1)$ for $f\ne0$.
+These are direct consequences of the relativistic force law.
+
+\topic{Particle reactions and invariant energy}{83--87}
+In an isolated collision or decay total four-momentum conserved:
+$\sum_{\rm in}P_i=\sum_{\rm out}P_j$. This combines energy and all three
+momentum components; sum of individual rest masses not conserved.
+For a system with total $(E_{\rm tot}/c,\vct p_{\rm tot})$, define
+invariant mass $M_{\rm sys}$ and centre-of-momentum energy $E_{\com}$:
+\[
+\boxed{E_{\com}^2=M_{\rm sys}^2c^4=
+E_{\rm tot}^2-c^2|\vct p_{\rm tot}|^2=c^2P_{\rm tot}^2.}
+\]
+When total momentum timelike, boost velocity of COM frame is
+$\vct v_{\com}=c^2\vct p_{\rm tot}/E_{\rm tot}$;
+total spatial momentum zero there. No COM frame for photons all moving in the same direction.
+\use Choose a convenient frame (rest frame of decaying particle or COM).
+Write each $P_i=(E_i/c,\vct p_i)$, impose conservation, use individual
+mass-shell conditions $P_i^2=m_i^2c^2$. To eliminate an unknown,
+isolate its four-vector then square with Minkowski product, not Euclidean.
+For measured masses/energies, compare invariant system energy rather than
+lab total energy when determining thresholds.
+\term{Two-body decay} Parent mass $M$ at rest decays into $m_2,m_3$:
+$\vct p_2=-\vct p_3$; $Mc^2=E_2+E_3$ demands $M\ge m_2+m_3$.
+Square $P_3=P_1-P_2$:
+$m_3^2c^2=M^2c^2+m_2^2c^2-2ME_2$, and similarly exchange labels.
+\[
+\boxed{\begin{aligned}
+ E_2&=\frac{M^2+m_2^2-m_3^2}{2M}c^2,\quad
+ E_3=\frac{M^2+m_3^2-m_2^2}{2M}c^2,\\
+ p&=\frac{c}{2M}\sqrt{[M^2-(m_2+m_3)^2][M^2-(m_2-m_3)^2]}.
+\end{aligned}}
+\]
+At threshold $p=0$ (phase space vanishes). For decay into two photons
+back-to-back, each energy $Mc^2/2$. In any frame for two photons at angle
+$\theta$, $(P_1+P_2)^2=2E_1E_2(1-\cos\theta)/c^2$; can recover parent mass.
+\term{Elastic equal-mass scattering} In COM frame incoming four-vectors
+$(\gamma mc,\pm\gamma m\vct v)$ and after collision same energies,
+opposite momenta of equal magnitude, directions changed by scattering angle.
+For lab frame with one incoming mass at rest, projectile speed related
+to COM speed $v$ by $u=2v/(1+v^2/c^2)$.
+\term{Thresholds for production} Future-directed massive momenta satisfy
+$P\cdot Q\ge m_P m_Q c^2$ (rest frame of $P$: $m_P E_Q\ge m_P m_Qc^2$);
+massless case follows by continuity or direct inequality $E\ge pc$.
+Thus $P_{\rm tot}^2\ge(\sum_j m_j)^2c^2$ and
+$E_{\com}\ge(\sum_j m_j)c^2$. Minimum for massive products occurs when
+all are at rest relative to one another in COM frame (if massless products
+required, equality can be only a limiting configuration).
+For two equal masses $m$ colliding to produce two particles of mass $m$
+and new mass $M$, COM incoming energies $2\gamma mc^2$, so
+\[
+\boxed{\gamma\ge 1+\frac{M}{2m},\qquad
+K_{\rm each,COM}\ge \tfrac12Mc^2.}
+\]
+Threshold speed $v_{\min}=c\sqrt{1-(1+M/(2m))^{-2}}$.
+For a projectile of rest mass $m_a$ and total lab energy $E_a$ incident on
+stationary target mass $m_b$, $E_{\com}^2=(m_a^2+m_b^2)c^4+2m_b c^2 E_a$.
+If total product rest mass $M_f$,
+\[
+\boxed{E_{a,\min}=\frac{M_f^2-m_a^2-m_b^2}{2m_b}c^2}
+\]
+when endothermic threshold exceeds projectile rest energy; subtract $m_ac^2$
+to get required kinetic energy. For equal masses producing additional $M$,
+$K_{a,\min}=(2M+M^2/(2m))c^2$. Fixed target requires more lab kinetic
+energy than symmetric collider because final total momentum must be carried
+by products. Invariants enforce simultaneous momentum and energy conservation.
+
+\end{document}
