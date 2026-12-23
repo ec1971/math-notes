@@ -4,57 +4,119 @@ This repository documents my long-term independent study of mathematics, with an
 
 The emphasis is on understanding definitions and hypotheses, reconstructing proofs, solving problems independently, and connecting abstract ideas with calculation and visualization. The materials range from earlier study to current work and prepared reference chapters; their presence does not imply mastery or completion of a course. The notes are not official course materials.
 
-## Start here
+## Cambridge Mathematical Tripos — study tracker
 
-The Cambridge Mathematical Tripos Part IA materials form a structured undergraduate foundation for independent study.
+I am working through the Cambridge curriculum independently. **Current focus:** reviewing Part IA and working through problems across its eight courses, while beginning a first reading pass of Part IB.
 
-| Subject | Learning notes | Course reference |
+- [x] Part IA: initial notes prepared for all eight courses
+- [ ] Part IA: review, independent problem solving and revision — in progress
+- [ ] Part IB: first reading pass and note consolidation — in progress
+- [ ] Part II: future study
+
+### Note coverage at a glance
+
+*Last updated: 23 December 2026*
+
+| Part | Term | First-draft note coverage |
 | --- | --- | --- |
-| Numbers and Sets | [Notes](numbers-and-sets/main.tex) | [Outline](outlines/numbers-and-sets.tex) |
-| Differential Equations | [Notes](differential-equations/main.tex) | [Outline](outlines/differential-equations.tex) |
-| Vectors and Matrices | [Notes](vectors-and-matrices/main.tex) | [Outline](outlines/vectors-and-matrices.tex) |
-| Groups | [Notes](groups/main.tex) | [Outline](outlines/groups.tex) |
+| IA | Michaelmas | `██████████` 100% |
+| IA | Lent | `██████████` 100% |
+| **IA overall** | **8 core courses** | `██████████` 100% |
+| IB | Michaelmas | `██░░░░░░░░` ~24% |
+| IB | Lent | `█░░░░░░░░░` ~8% |
+| IB | Easter | `░░░░░░░░░░` 0% |
+| **IB overall** | **16 lecture courses** | `█░░░░░░░░░` ~11% |
 
-## Read the notes
+Coverage measures how much of the course's broad syllabus is represented in the repository's notes, **not** how much I have personally mastered. For IA, 100% means a first-draft chapter set exists across the course; review and exercises are ongoing. IB percentages are rough estimates based on existing notes, including relevant earlier textbook study; term and part totals are simple averages across courses. 0% means no course-specific coverage is tracked yet, not necessarily no prior knowledge. See the [official curriculum and syllabus](https://www.maths.cam.ac.uk/undergrad/files/schedules.pdf) and [lecture lists](https://www.maths.cam.ac.uk/undergrad/lecturelists).
+
+### Part IA — foundations
+
+#### Michaelmas (4/4 first drafts)
+
+| Subject | First-draft notes | Read | Outline |
+| --- | --- | --- | --- |
+| Numbers and Sets | `██████████` 100% | [PDF](published/numbers-and-sets.pdf) · [TeX](numbers-and-sets/main.tex) | [PDF](published/numbers-and-sets-outline.pdf) |
+| Differential Equations | `██████████` 100% | [PDF](published/differential-equations.pdf) · [TeX](differential-equations/main.tex) | [PDF](published/differential-equations-outline.pdf) |
+| Vectors and Matrices | `██████████` 100% | [PDF](published/vectors-and-matrices.pdf) · [TeX](vectors-and-matrices/main.tex) | [PDF](published/vectors-and-matrices-outline.pdf) |
+| Groups | `██████████` 100% | [PDF](published/groups.pdf) · [TeX](groups/main.tex) | [PDF](published/groups-outline.pdf) |
+
+#### Lent (4/4 first drafts)
+
+| Subject | First-draft notes | Read | Outline |
+| --- | --- | --- | --- |
+| Analysis I | `██████████` 100% | [PDF](published/analysis-ia.pdf) · [TeX](analysis-ia/main.tex) | — |
+| Probability | `██████████` 100% | [PDF](published/probability-ia.pdf) · [TeX](probability-ia/main.tex) | — |
+| Vector Calculus | `██████████` 100% | [PDF](published/vector-calculus.pdf) · [TeX](vector-calculus/main.tex) | — |
+| Dynamics and Relativity | `██████████` 100% | [PDF](published/dynamics-and-relativity.pdf) · [TeX](dynamics-and-relativity/main.tex) | — |
+
+### Part IB — first pass
+
+<details>
+<summary>Michaelmas · ██░░░░░░░░ ~24% note coverage</summary>
+
+| Subject | Note coverage | Read |
+| --- | --- | --- |
+| Linear Algebra | `██████░░░░` ~60% | [PDF](published/linear-algebra.pdf) · [TeX](linear-algebra/main.tex) |
+| Analysis II | `███░░░░░░░` ~30% | [Related analysis notes](published/analysis.pdf) · [TeX](analysis/main.tex) |
+| Methods | `█░░░░░░░░░` ~10% | [PDF](published/method.pdf) · [TeX](method/main.tex) |
+| Quantum Mechanics | `░░░░░░░░░░` 0% | — |
+| Markov Chains | `██░░░░░░░░` ~20% | [PDF](published/markov-chains.pdf) · [TeX](markov-chains/main.tex) |
+
+</details>
+
+<details>
+<summary>Lent · █░░░░░░░░░ ~8% note coverage</summary>
+
+| Subject | Note coverage | Read |
+| --- | --- | --- |
+| Groups, Rings and Modules | `░░░░░░░░░░` 0% | — |
+| Complex Analysis | `░░░░░░░░░░` 0% | — |
+| Complex Methods | `░░░░░░░░░░` 0% | — |
+| Topological Spaces | `██████░░░░` ~60% | [Related topology notes](published/topology.pdf) · [TeX](topology/main.tex) |
+| Electromagnetism | `░░░░░░░░░░` 0% | — |
+| Fluid Dynamics | `░░░░░░░░░░` 0% | — |
+| Numerical Analysis | `░░░░░░░░░░` 0% | — |
+| Statistics | `░░░░░░░░░░` 0% | — |
+
+</details>
+
+<details>
+<summary>Easter · ░░░░░░░░░░ 0% note coverage</summary>
+
+| Subject | Note coverage | Read |
+| --- | --- | --- |
+| Variational Principles | `░░░░░░░░░░` 0% | — |
+| Optimisation | `░░░░░░░░░░` 0% | — |
+| Geometry | `░░░░░░░░░░` 0% | — |
+
+</details>
+
+Part IB offers optional lecture courses; this tracker is a map of the available subjects rather than a commitment to take them all. Computational projects are not included in the coverage figures.
+
+## Other notes
+
+<details>
+<summary>Earlier and supplementary study materials (PDF and LaTeX)</summary>
 
 | Subject | PDF | LaTeX source |
 | --- | --- | --- |
 | AI and machine learning | [Read PDF](published/ai.pdf) | [Source](ai/main.tex) |
 | Analysis on manifolds | [Read PDF](published/analysis.pdf) | [Source](analysis/main.tex) |
-| Analysis I | [Read PDF](published/analysis-ia.pdf) | [Source](analysis-ia/main.tex) |
 | Calculus | [Read PDF](published/calculus.pdf) | [Source](calculus/main.tex) |
 | Toronto neural networks and deep learning | [Read PDF](published/deep-learning-toronto.pdf) | [Source](deep-learning-toronto/main.tex) |
-| Differential equations | [Read PDF](published/differential-equations.pdf) | [Source](differential-equations/main.tex) |
-| Dynamics and relativity | [Read PDF](published/dynamics-and-relativity.pdf) | [Source](dynamics-and-relativity/main.tex) |
 | Fourier analysis | [Read PDF](published/fourier-analysis.pdf) | [Source](fourier-analysis/main.tex) |
-| Groups | [Read PDF](published/groups.pdf) | [Source](groups/main.tex) |
 | IMPA measure theory lectures | [Read PDF](published/impa-measure-theory.pdf) | [Source](impa-measure-theory/main.tex) |
 | Linear algebra | [Read PDF](published/linear-algebra.pdf) | [Source](linear-algebra/main.tex) |
 | Markov chains | [Read PDF](published/markov-chains.pdf) | [Source](markov-chains/main.tex) |
 | Measure theory | [Read PDF](published/measure-theory.pdf) | [Source](measure-theory/main.tex) |
 | Study methods | [Read PDF](published/method.pdf) | [Source](method/main.tex) |
 | Number theory | [Read PDF](published/number-theory.pdf) | [Source](number-theory/main.tex) |
-| Numbers and sets | [Read PDF](published/numbers-and-sets.pdf) | [Source](numbers-and-sets/main.tex) |
-| Part ia problem solving | [Read PDF](published/part-ia-problem-solving.pdf) | [Source](part-ia-problem-solving/main.tex) |
+| Part IA problem solving | [Read PDF](published/part-ia-problem-solving.pdf) | [Source](part-ia-problem-solving/main.tex) |
 | Probability | [Read PDF](published/probability.pdf) | [Source](probability/main.tex) |
-| Part IA Probability | [Read PDF](published/probability-ia.pdf) | [Source](probability-ia/main.tex) |
 | Putnam and Beyond | [Read PDF](published/putnam.pdf) | [Source](putnam/main.tex) |
 | Topology | [Read PDF](published/topology.pdf) | [Source](topology/main.tex) |
-| Vector calculus | [Read PDF](published/vector-calculus.pdf) | [Source](vector-calculus/main.tex) |
-| Vectors and matrices | [Read PDF](published/vectors-and-matrices.pdf) | [Source](vectors-and-matrices/main.tex) |
 
-### Course outlines
-
-| Course | PDF | LaTeX source |
-| --- | --- | --- |
-| Differential Equations | [Read PDF](published/differential-equations-outline.pdf) | [Source](outlines/differential-equations.tex) |
-| Groups | [Read PDF](published/groups-outline.pdf) | [Source](outlines/groups.tex) |
-| Numbers And Sets | [Read PDF](published/numbers-and-sets-outline.pdf) | [Source](outlines/numbers-and-sets.tex) |
-| Vectors And Matrices | [Read PDF](published/vectors-and-matrices-outline.pdf) | [Source](outlines/vectors-and-matrices.tex) |
-
-## Beyond the first-year curriculum
-
-- **Analysis and topology:** [Topology](topology/main.tex), [Analysis on manifolds](analysis/main.tex), [Measure theory](measure-theory/main.tex), [IMPA measure theory lectures](impa-measure-theory/main.tex), [Fourier series](fourier-analysis/main.tex)
+</details>
 
 ## References and attribution
 
