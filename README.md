@@ -16,10 +16,6 @@ The Cambridge Mathematical Tripos Part IA materials form a structured undergradu
 | Differential Equations | [Notes](differential-equations/main.tex) | [Outline](outlines/differential-equations.tex) |
 | Vectors and Matrices | [Notes](vectors-and-matrices/main.tex) | [Outline](outlines/vectors-and-matrices.tex) |
 | Groups | [Notes](groups/main.tex) | [Outline](outlines/groups.tex) |
-| Analysis I | [Notes](analysis-ia/main.tex) | — |
-| Probability | [Notes](probability-ia/main.tex) | — |
-| Vector Calculus | [Notes](vector-calculus/main.tex) | — |
-| Dynamics and Relativity | [Notes](dynamics-and-relativity/main.tex) | — |
 
 The [problem-solving notebook](part-ia-problem-solving/main.tex) records selected worked arguments, techniques and reference formulas.
 
