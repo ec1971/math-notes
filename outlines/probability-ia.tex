@@ -1,0 +1,934 @@
+% Independently reconstructed from Daniel Naylor, Probability (13 Apr 2022).
+% Standalone operational reference. Build: latexmk -pdf -outdir=outlines/build outlines/probability-ia.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage{amsmath,amssymb,mathtools,booktabs,tabularx,array,needspace,enumitem,fancyhdr,microtype}
+\usepackage[a4paper,left=19mm,right=19mm,top=18mm,bottom=18mm,includeheadfoot,
+ headheight=13pt,headsep=8pt,footskip=19pt]{geometry}
+\usepackage[hidelinks,pdftitle={Probability IA: Course Reference},pdfauthor={Jingchao Liu}]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\ord}{o}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Img}{Im}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Orb}{Orb}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SO}{SO}
+\newcommand{\OO}{\mathrm O}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Mob}{\mathcal M}
+\newcommand{\Cinf}{\mathbb C_\infty}
+\newcommand{\powset}{\mathcal P}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\DeclareMathOperator{\im}{Im}
+\newcommand{\src}[1]{\hfill\textnormal{\footnotesize\itshape Naylor pp.~#1}}
+\newcommand{\topic}[2]{\par\Needspace{5\baselineskip}\subsection{#1}\vspace{-1.5ex}\noindent{\footnotesize\itshape Naylor pp.~#2}\par\nobreak\smallskip}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\term}[1]{\par\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\proofidea}{\term{Key argument}}
+\newcommand{\use}{\term{Method}}
+\newcommand{\eg}{\term{Example}}
+\newcommand{\warn}{\term{Caution}}
+\newcommand{\scope}[1]{\par\noindent\textit{Scope in Naylor:} #1\par}
+\newenvironment{lookup}[1]{\par\smallskip\noindent\renewcommand{\arraystretch}{1.18}%
+  \tabularx{\linewidth}{@{}#1@{}}\toprule}{\bottomrule\endtabularx\par\smallskip}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt plus .8pt minus .5pt}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\setlist[itemize]{leftmargin=1.4em,label=--,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=1pt,topsep=3pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Probability IA}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[L]{\small\hyperlink{contents}{Contents}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection. #1}{}}
+\setcounter{tocdepth}{2}
+\makeatletter
+\renewcommand*\l@section[2]{\addvspace{2pt}\@dottedtocline{1}{0em}{1.5em}{\bfseries #1}{\bfseries #2}}
+\makeatother
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Corr}{Corr}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\Bern}{Bern}
+\DeclareMathOperator{\Geom}{Geom}
+\DeclareMathOperator{\Po}{Po}
+\DeclareMathOperator{\Exp}{Exp}
+\DeclareMathOperator{\Unif}{U}
+\DeclareMathOperator{\Normal}{N}
+\newcommand{\ind}{\mathbf{1}}
+\begin{document}
+\thispagestyle{empty}
+{\small Cambridge Mathematics\enspace$\cdot$\enspace Part IA\par}
+\vspace{4pt}
+{\LARGE\bfseries Probability\par}
+{\large Course Reference\hfill\normalsize Jingchao Liu\par}
+\vspace{4pt}\hrule height .6pt\vspace{4pt}
+{\small Source: Daniel Naylor, \emph{Probability}, 13 April 2022.
+Reconstructed in lecture order, with selected additional results from the prepared
+Probability IA notebook. Page references refer to Naylor. Key arguments, distribution
+identities and methods are retained; hypotheses and typographical errors are corrected.
+A working reference for learning and solving problems, not a record of completed study.\par}
+\hypertarget{contents}{}{\footnotesize\setlength{\parskip}{0pt}\setlength{\baselineskip}{9pt}\tableofcontents}
+\smallskip
+\term{Choosing a method}
+\begin{lookup}{p{.37\linewidth}Y}
+\textbf{Question structure}&\textbf{First approach}\\\midrule
+Uniform outcomes, arrangements & Count equiprobable outcomes; complement, multinomial, inclusion--exclusion.\\
+Information revealed, mixtures & Condition, partition, multiply along a path, use Bayes for reversal.\\
+Count of occurrences & Sum indicators; expectation needs no independence. For variance include pair intersections.\\
+Random sum, population & Condition on number of terms; compose PGFs; find smallest extinction fixed point.\\
+First passage & First-step recurrence with boundary conditions; then take limits.\\
+Transformed variable & CDF for one variable; joint density and integration or Jacobian for several.\\
+Independent sum, limiting law & Convolution, PGF or MGF; Chebyshev for concentration, CLT for fluctuations.\\
+Sampling or Gaussian vector & Invert CDF or reject points; covariance matrix and linear projections for Gaussian laws.\\
+\end{lookup}
+\clearpage
+\section{Probability spaces, counting and conditioning}
+\topic{Axioms and event calculus}{2--5, 8--9}
+A probability space is $(\Omega,\mathcal F,\Pp)$: outcomes $\Omega$; a
+$\sigma$-algebra $\mathcal F$ containing $\Omega$, closed under complements and
+countable unions; and $\Pp:\mathcal F\to[0,1]$ with $\Pp(\Omega)=1$ and
+$\Pp(\bigcup_i A_i)=\sum_i\Pp(A_i)$ for pairwise disjoint $A_i\in\mathcal F$.
+It follows that $\varnothing\in\mathcal F$ and countable intersections and
+differences are events (De Morgan's laws).
+\[
+\boxed{\begin{gathered}
+\Pp(\varnothing)=0,\quad \Pp(A^c)=1-\Pp(A),\quad
+A\subseteq B\Rightarrow\Pp(A)\le\Pp(B),\\
+\Pp(B\setminus A)=\Pp(B)-\Pp(A)\quad(A\subseteq B),\\
+\Pp(A\cup B)=\Pp(A)+\Pp(B)-\Pp(A\cap B).
+\end{gathered}}
+\]
+All follow by decomposing events into disjoint pieces.
+On countable $\Omega$ with $\mathcal F=\mathcal P(\Omega)$, nonnegative
+weights $p_\omega$ summing to one determine $\Pp(A)=\sum_{\omega\in A}p_\omega$.
+For uniform finite $\Omega$, $\Pp(A)=|A|/|\Omega|$. No uniform law on a
+countably infinite set: equal singleton masses give zero or infinite total mass.
+On uncountable spaces, singleton probabilities need not determine the law.
+\term{Countable unions and continuity}
+\[
+\boxed{\begin{aligned}
+\Pp(\bigcup_n A_n)&\le\sum_n\Pp(A_n),\\
+A_n\uparrow A&\Rightarrow \Pp(A_n)\uparrow\Pp(A),\\
+A_n\downarrow A&\Rightarrow \Pp(A_n)\downarrow\Pp(A).
+\end{aligned}}
+\]
+Here $\uparrow$ means increasing with union $A$, and $\downarrow$ decreasing
+with intersection $A$.
+\proofidea Disjointify: $B_n=A_n\setminus\bigcup_{k<n}A_k$.
+Then $\bigcup B_n=\bigcup A_n$, $B_n\subseteq A_n$. For increasing events
+$\Pp(A_n)=\sum_{k\le n}\Pp(B_k)$; take limits. For decreasing events,
+take complements. Use continuity to pass from finite-horizon to eventual events.
+
+\topic{Counting toolkit}{4--8}
+Choose a sample space of equiprobable outcomes.
+\begin{lookup}{p{.48\linewidth}Y}
+\textbf{Construction}&\textbf{Number}\\\midrule
+Ordered $k$ draws, replacement & $n^k$\\
+Ordered $k$ draws, no replacement & $(n)_k=n!/(n-k)!$\\
+Unordered $k$ draws, no replacement & $\binom nk=(n)_k/k!$\\
+Partition into labelled sets of sizes $n_1,\ldots,n_r$, $\sum n_i=n$&
+$\displaystyle\binom{n}{n_1,\ldots,n_r}=\frac{n!}{\prod_i n_i!}$\\
+Weak compositions $m_1+\cdots+m_r=m$, $m_i\ge0$ &
+$\binom{m+r-1}{r-1}$\\
+Positive compositions ($m_i\ge1$) & $\binom{m-1}{r-1}$ for $m\ge r$\\
+\end{lookup}
+Multinomial: choose labelled subsets successively and telescope factorials.
+Stars and bars: $m$ stars and $r-1$ dividers; for positive parts subtract one
+from each. Occupancy patterns need not be equally likely.
+\eg Birthdays: $n$ independent uniform days among $d$.
+$\Pp(\text{collision})=1-(d)_n/d^n$ for $n\le d$, otherwise one.
+\eg Of $N$ items, $K$ are marked; $n$ sampled uniformly without replacement.
+The marked count $X$ has
+$\Pp(X=k)=\binom Kk\binom{N-K}{n-k}/\binom Nn$ on feasible $k$
+(hypergeometric, not binomial).
+\term{Stirling} $a_n\sim b_n$ means $a_n/b_n\to1$.
+\[
+\boxed{n!\sim\sqrt{2\pi n}(n/e)^n,\qquad\log(n!)\sim n\log n.}
+\]
+The weak form follows by bounding $\sum_{k=1}^n\log k$ between
+$\int_1^n\log t\,dt$ and $\int_1^{n+1}\log t\,dt$.
+For a symmetric walk, return after $2m$ steps has probability
+$\binom{2m}{m}/2^{2m}\sim(\pi m)^{-1/2}$; odd times are impossible.
+
+\topic{Inclusion--exclusion and Bonferroni}{9--14}
+Let $S_k=\sum_{i_1<\cdots<i_k}\Pp(A_{i_1}\cap\cdots\cap A_{i_k})$.
+\[
+\boxed{\Pp(\bigcup_{i=1}^n A_i)=\sum_{k=1}^n(-1)^{k+1}S_k.}
+\]
+Truncation after $r$ terms: odd $r$ gives an upper bound; even $r$ a lower bound.
+In particular $S_1-S_2\le\Pp(\bigcup_i A_i)\le S_1$.
+\proofidea At an outcome belonging to exactly $j$ events, the contribution
+is $\sum_{k=1}^j(-1)^{k+1}\binom jk=1$ if $j>0$, otherwise zero.
+Partial sum for $r<j$ is $1-(-1)^r\binom{j-1}{r}$, giving the bounds.
+Take expectations. The same identities hold for cardinalities.
+\use For no occurrences, complement the union of bad events. If all $k$-fold
+intersections have probability $a_k$, then $S_k=\binom nk a_k$.
+\eg Onto maps from $n$ labelled elements to $m$: excluding prescribed $k$
+targets leaves $(m-k)^n$ maps. Number onto:
+$\sum_{k=0}^m(-1)^k\binom mk(m-k)^n$.
+\eg Derangements: for a uniform permutation $\sigma$, let
+$A_i=\{\sigma(i)=i\}$. Prescribing $k$ fixed points leaves $(n-k)!$ permutations.
+\[
+\boxed{\Pp(\text{no fixed point})=\sum_{k=0}^n\frac{(-1)^k}{k!}\longrightarrow e^{-1}.}
+\]
+For a uniform random function instead, coordinates are independent
+and the probability is $(1-1/n)^n\to e^{-1}$, a different model.
+
+\topic{Independence}{14--16}
+Events $A,B$ independent iff $\Pp(A\cap B)=\Pp(A)\Pp(B)$.
+A family is mutually independent iff every finite subfamily has
+intersection probability equal to the product of its probabilities.
+Replacing any events in an independent family by complements preserves independence
+(by subtraction). Events of probability zero or one are independent of every event.
+\warn Pairwise independence is weaker. Two fair independent coin tosses:
+$A=$ first head, $B=$ second head, $C=$ equal outcomes. Each pair has
+intersection probability $1/4$, but triple intersection is $1/4\ne1/8$.
+Disjoint positive-probability events are never independent.
+
+\topic{Conditional probability and Bayes}{16--22}
+For $\Pp(B)>0$, define
+$\Pp(A\mid B)=\Pp(A\cap B)/\Pp(B)$. It is a probability measure
+(on $B$ with trace $\sigma$-algebra, or on the original space).
+Independence iff $\Pp(A\mid B)=\Pp(A)$ when $\Pp(B)>0$.
+\[
+\boxed{\Pp(\bigcap_{i=1}^n A_i)=\Pp(A_1)
+\prod_{k=2}^n\Pp(A_k\mid A_1\cap\cdots\cap A_{k-1}).}
+\]
+Use the chain rule while conditioning events have positive probability.
+For a finite or countable measurable partition $(B_i)$, omitting zero-mass cells,
+\[
+\boxed{\begin{aligned}
+\Pp(A)&=\sum_i\Pp(A\mid B_i)\Pp(B_i),\\
+\Pp(B_j\mid A)&=\frac{\Pp(A\mid B_j)\Pp(B_j)}
+{\sum_i\Pp(A\mid B_i)\Pp(B_i)}\quad(\Pp(A)>0).
+\end{aligned}}
+\]
+\proofidea $A=\bigsqcup_i(A\cap B_i)$; Bayes divides the $j$th summand
+by the total. Within event $B$ use its conditional measure:
+$\Pp(A\mid B)=\sum_i\Pp(A\mid C_i\cap B)\Pp(C_i\mid B)$
+if $(C_i)$ partitions $\Omega$ (ignore zero-probability terms).
+If all conditional probabilities agree, the weighted mean is that value.
+\eg Cards without replacement: $\Pp(\text{two aces})=(4/52)(3/51)$.
+After a specified sequence of distinct cards, next draw is uniform on remaining cards.
+\eg Two types with prior $p,1-p$ and observation likelihoods $s,t$:
+posterior of first type is $ps/[ps+(1-p)t]$. Large likelihood alone does not
+justify a large posterior when the prior is tiny.
+\warn Simpson's paradox: comparing $\Pp(A\mid B,C_i)$ with
+$\Pp(A\mid B^c,C_i)$ within each stratum need not determine the aggregate comparison,
+since weights $\Pp(C_i\mid B)$ and $\Pp(C_i\mid B^c)$ can differ.
+
+\section{Discrete random variables and moments}
+\topic{Mass functions and joint laws}{23--27}
+A discrete random variable $X:\Omega\to\R$ has countable range and measurable
+level sets. Its PMF is $p_X(x)=\Pp(X=x)$, nonnegative with sum one over
+distinct values. Conversely any such mass function defines a law.
+$\ind_A(\omega)=1$ on $A$ and $0$ outside; $\ind_A\sim\Bern(\Pp(A))$.
+Joint law $p_{X,Y}(x,y)=\Pp(X=x,Y=y)$;
+$p_X(x)=\sum_y p_{X,Y}(x,y)$ and similarly for $Y$.
+Mutual independence iff the joint mass factors into the product of marginals
+at every tuple; summing yields independence of events $\{X_i\in A_i\}$.
+Independence is a property of a joint law, not of separate marginals.
+For a function $g$, $p_{g(X)}(y)=\sum_{x:g(x)=y}p_X(x)$.
+\term{Distribution of a sum} For independent integer-valued $X,Y$,
+$p_{X+Y}(k)=\sum_j p_X(j)p_Y(k-j)$ on valid support.
+Without independence sum the joint mass on $x+y=k$.
+
+\topic{Discrete distribution lookup}{25--28, 36, 47--50}
+Throughout $q=1-p$; outside listed support mass is zero.
+\begin{lookup}{p{.22\linewidth}p{.34\linewidth}Y}
+\textbf{Law / support}&\textbf{PMF}&\textbf{Mean; variance}\\\midrule
+$\Bern(p)$, $0,1$ & $p_X(0)=q,\ p_X(1)=p$ & $p;\ pq$\\
+$\Bin(n,p)$, $0,\ldots,n$ & $\binom nk p^k q^{n-k}$ & $np;\ npq$\\
+$\Geom(p)$, $1,2,\ldots$ & $q^{k-1}p$ & $1/p;\ q/p^2$\\
+Failures before success, $0,1,\ldots$ & $q^kp$ & $q/p;\ q/p^2$\\
+$\Po(\lambda)$, $0,1,\ldots$ & $e^{-\lambda}\lambda^k/k!$ & $\lambda;\ \lambda$\\
+\end{lookup}
+Bernoulli/binomial $0\le p\le1$; geometric $0<p\le1$;
+Poisson $\lambda>0$ (degenerate at zero for $\lambda=0$).
+\term{Recognize the model}
+\begin{itemize}
+\item Independent Bernoulli trials of common $p$: number of successes
+is binomial by choosing $k$ success positions. With $r$ mutually exclusive
+categories of probabilities $p_i$, $n$ independent trials give multinomial
+counts: joint mass $n!\prod_i p_i^{k_i}/k_i!$ for $\sum k_i=n$;
+marginals $\Bin(n,p_i)$, cross covariance $-np_ip_j$ for $i\ne j$ (within each trial two distinct
+categories cannot both occur; across trials covariances vanish).
+\item Geometric: waiting time to first success, $\Pp(X>k)=q^k$,
+$\Pp(X>s+t\mid X>s)=q^t$ whenever defined (integers $s,t\ge0$).
+Specify whether the successful trial is counted.
+\item Poisson: rare independent arrivals. For fixed $k$,
+$\Bin(n,\lambda/n)$ has mass
+$\frac{(n)_k}{n^k}\frac{\lambda^k}{k!}(1-\lambda/n)^{n-k}\to
+e^{-\lambda}\lambda^k/k!$. Thus the binomial law converges in distribution
+to Poisson; convergence of moments requires a separate argument.
+\end{itemize}
+
+\topic{Expectation and indicator methods}{28--34}
+For discrete $X$, $\E X=\sum_x xp_X(x)$. The nonnegative case may be infinite;
+for signed $X$ split positive and negative parts; $\infty-\infty$ is undefined.
+Integrable means $\E|X|<\infty$. On countable $\Omega$ equivalently sum
+$X(\omega)\Pp(\{\omega\})$.
+\[
+\boxed{\E[g(X)]=\sum_x g(x)p_X(x),\quad
+\E\Big[\sum_i a_i X_i\Big]=\sum_i a_i\E X_i}
+\]
+for finite sums of integrable variables (also countable nonnegative sums
+by monotone convergence). The first identity groups level sets of $g(X)$;
+the second follows by summing over the joint law. Independence is not needed.
+$X\ge0\Rightarrow\E X\ge0$ with equality iff $X=0$ a.s.;
+$X\ge Y$ a.s. implies $\E X\ge\E Y$ whenever defined.
+\term{Indicator calculus} $\E\ind_A=\Pp(A)$,
+$\ind_A\ind_B=\ind_{A\cap B}$. If $N$ counts events $A_i$, then
+$N=\sum_i\ind_{A_i}$, $\E N=\sum_i\Pp(A_i)$.
+This avoids deriving the full distribution. For fixed points of a uniform
+permutation, $\E N=n(1/n)=1$ although indicators are dependent.
+\term{Tail sum} For nonnegative integer-valued $X$,
+\[
+\boxed{\E X=\sum_{k\ge1}\Pp(X\ge k)=\sum_{k\ge0}\Pp(X>k).}
+\]
+Write $X=\sum_{k\ge1}\ind_{\{X\ge k\}}$, then take expectations.
+For geometric $X$ this becomes $\sum_{k\ge0}q^k=1/p$.
+\warn Symmetry does not guarantee mean zero: masses proportional to
+$1/k^2$ at $\pm k$ give divergent positive and negative first moments.
+
+\topic{Variance, covariance and inequalities}{33--40}
+For finite second moments, $\mu=\E X$,
+\[
+\boxed{\Var X=\E[(X-\mu)^2]=\E X^2-\mu^2,\quad
+\Var(aX+b)=a^2\Var X.}
+\]
+Variance vanishes iff $X$ is constant a.s.; standard deviation
+$\sigma=\sqrt{\Var X}$ has the units of $X$.
+\[
+\boxed{\Cov(X,Y)=\E[(X-\E X)(Y-\E Y)]=\E[XY]-\E X\E Y.}
+\]
+Symmetric, bilinear; constants have zero covariance.
+Independent $X,Y$ satisfy $\E[f(X)g(Y)]=\E f(X)\E g(Y)$ for integrable
+functions (factor joint law); hence zero covariance. Converse false:
+for $X$ uniform on $\{-1,0,1\}$, $Y=X^2$ has zero covariance with $X$
+but is not independent.
+\[
+\boxed{\Var\Big(\sum_i a_iX_i\Big)=
+\sum_i a_i^2\Var X_i+2\sum_{i<j}a_i a_j\Cov(X_i,X_j).}
+\]
+Pairwise uncorrelated is sufficient for variances to add.
+For indicator counts,
+$\Cov(\ind_{A_i},\ind_{A_j})=\Pp(A_i\cap A_j)-\Pp(A_i)\Pp(A_j)$.
+\eg Uniform permutation fixed-point count, $n\ge2$:
+$\E[N(N-1)]=n(n-1)/(n(n-1))=1$ by ordered pairs, so
+$\Var N=1+1-1=1$. For $n=1$, variance is zero.
+\term{Factorial moment trick} $\E X^2=\E[X(X-1)]+\E X$.
+For Poisson, cancellation of $k!$ gives $\E X=\lambda$,
+$\E[X(X-1)]=\lambda^2$. For binomial,
+$\E[X(X-1)]=n(n-1)p^2$ by counting ordered pairs of successes.
+\term{Markov and Chebyshev}
+\[
+\boxed{\Pp(X\ge a)\le\frac{\E X}{a}\ (X\ge0,a>0),\qquad
+\Pp(|X-\mu|\ge r)\le\frac{\sigma^2}{r^2}\ (r>0).}
+\]
+Markov: $X\ge a\ind_{\{X\ge a\}}$; Chebyshev: apply Markov to
+$(X-\mu)^2$ at $r^2$. At $r=k\sigma$ (positive $\sigma$), bound $1/k^2$.
+For nonnegative integer $N$, $\Pp(N\ge1)\le\E N$.
+\term{Cauchy--Schwarz (supplement)}
+$|\E[XY]|^2\le\E[X^2]\E[Y^2]$ by minimizing $\E[(X-tY)^2]\ge0$.
+In particular $|\Cov(X,Y)|\le\sigma_X\sigma_Y$.
+
+\topic{Conditional expectation and random sums}{41--42}
+For $\Pp(B)>0$,
+\[
+\boxed{\E[X\mid B]=\frac{\E[X\ind_B]}{\Pp(B)}
+=\sum_x x\Pp(X=x\mid B).}
+\]
+If $(B_i)$ is a partition, $\E X=\sum_i\E[X\mid B_i]\Pp(B_i)$
+for integrable or nonnegative $X$, by $\sum_i\ind_{B_i}=1$.
+For discrete $Y$, $\E[X\mid Y]$ is the variable taking value
+$\E[X\mid Y=y]$ at $Y=y$ (up to null events);
+$\E(\E[X\mid Y])=\E X$. If independent, $\E[X\mid Y]=\E X$ a.s.
+\term{Random sums} Let $S_N=\sum_{i=1}^N X_i$ with $S_0=0$,
+$(X_i)$ i.i.d., independent of nonnegative integer $N$, with finite first moments.
+\[
+\boxed{\E S_N=\mu\E N,\qquad
+\Var S_N=\sigma^2\E N+\mu^2\Var N}
+\]
+(variance assumes finite second moments). Condition on $N=n$: mean
+$n\mu$, variance $n\sigma^2$. Average second moments $n\sigma^2+n^2\mu^2$
+and subtract $(\mu\E N)^2$. More generally total variance:
+$\Var X=\E[\Var(X\mid Y)]+\Var(\E[X\mid Y])$.
+Do not apply random-sum formulas when $N$ depends on the summands
+without independent justification.
+
+\section{Random walks, generating functions and branching}
+\topic{Simple random walk and first passage}{42--47}
+$S_n=x+\sum_{i=1}^n X_i$ with i.i.d. increments.
+For simple random walk, $\Pp(X_i=1)=p$, $\Pp(X_i=-1)=q=1-p$.
+Then $S_n=x+2B_n-n$ in law with $B_n\sim\Bin(n,p)$;
+$\E S_n=x+n(p-q)$, $\Var S_n=4npq$.
+Write $\Pp_x,\E_x$ for start $S_0=x$.
+For integer $0\le x\le a$, let
+$T=\inf\{n\ge0:S_n\in\{0,a\}\}$; assume $0<p<1$.
+Define $h_x=\Pp_x(S_T=a)$ and $\tau_x=\E_x T$. Conditioning on the first step
+gives the two boundary-value problems:
+\[
+\boxed{\begin{aligned}
+h_x&=ph_{x+1}+qh_{x-1},&h_0&=0,\ h_a=1,\\
+\tau_x&=1+p\tau_{x+1}+q\tau_{x-1},&
+\tau_0&=\tau_a=0.
+\end{aligned}}
+\]
+The extra one counts the step already taken. Absorption has finite mean:
+in each block of $a$ steps, $a$ consecutive upward steps suffice to hit a boundary;
+$\Pp_x(T>ka)\le(1-p^a)^k$. This justifies using finite expectation.
+\term{Solve the recurrence} Substitute $h_x=r^x$ to obtain
+$pr^2-r+q=0=(r-1)(pr-q)$. For $p\ne q$ the homogeneous solution is
+$A+B(q/p)^x$; for $p=q$ the repeated root gives $A+Bx$.
+Apply both boundary conditions.
+\[
+\boxed{h_x=\begin{cases}
+\displaystyle\frac{1-(q/p)^x}{1-(q/p)^a},&p\ne q,\\[3pt]
+x/a,&p=q.
+\end{cases}}
+\]
+Inhomogeneous equation $p\tau_{x+1}-\tau_x+q\tau_{x-1}=-1$:
+particular solution $x/(q-p)$ for $p\ne q$; $-x^2$ for $p=q$.
+Adding homogeneous solutions and imposing zero boundary conditions gives
+\[
+\boxed{\tau_x=\begin{cases}
+\displaystyle\frac{a h_x-x}{p-q},&p\ne q,\\
+x(a-x),&p=q.
+\end{cases}}
+\]
+For deterministic steps $p=0,1$ evaluate directly. Fair game: $\E_x S_T=ah_x=x$.
+\term{Unbounded gambler's ruin} For $x>0$, $T_0=\inf\{n:S_n=0\}$.
+As $a\to\infty$, events hitting zero before $a$ increase to $\{T_0<\infty\}$.
+\[
+\boxed{\Pp_x(T_0<\infty)=
+\begin{cases}1,&p\le q,\\ (q/p)^x,&p>q.\end{cases}}
+\]
+Indeed take limit of $1-h_x$. For fair walk $T_0<\infty$ a.s. but
+$\E_x T_0\ge x(a-x)\to\infty$. Almost-sure finiteness does not imply finite mean.
+\use For other first-passage questions, name the unknown as a function of
+starting state, condition on the first step, specify terminal values, then
+solve the difference equation. On an infinite domain, take limits of finite
+problems or justify the correct bounded/nonnegative solution.
+
+\topic{Probability generating functions}{47--50}
+For $X$ nonnegative integer-valued,
+$G_X(z)=\E[z^X]=\sum_{k\ge0}p_X(k)z^k$. Analytic for $|z|<1$,
+continuous on $[0,1]$, $G_X(1)=1$, with convention $0^0=1$.
+\[
+\boxed{\begin{aligned}
+\Pp(X=k)&=[z^k]G_X(z)=G_X^{(k)}(0)/k!,\\
+\E(X)_k&=G_X^{(k)}(1-),\qquad \E X=G_X'(1-),\\
+\Var X&=G_X''(1-)+G_X'(1-)-[G_X'(1-)]^2 .
+\end{aligned}}
+\]
+Here $(X)_k=X(X-1)\cdots(X-k+1)$; moments may diverge at the boundary,
+and the variance formula requires finite second moment.
+Termwise differentiation inside the convergence disk gives coefficients and
+factorial moments by taking $z\uparrow1$. Falling factorials form a polynomial
+basis, so recover ordinary moments by expansion.
+\begin{lookup}{p{.43\linewidth}Y}
+\textbf{Law}&\textbf{PGF}\\\midrule
+$\Bern(p)$ & $q+pz$\\
+$\Bin(n,p)$ & $(q+pz)^n$\\
+$\Geom(p)$ (counts trials) & $pz/(1-qz)$\\
+Failures before first success & $p/(1-qz)$\\
+$\Po(\lambda)$ & $\exp(\lambda(z-1))$\\
+Constant $c\in\Z_{\ge0}$ & $z^c$\\
+\end{lookup}
+For geometric trials, derivative gives $1/p$, second derivative gives
+$2q/p^2$, recovering variance $q/p^2$.
+\term{Independent sums}
+\[
+\boxed{G_{X_1+\cdots+X_n}(z)=\prod_i G_{X_i}(z).}
+\]
+Proof: factor expectation of $\prod_i z^{X_i}$. In particular independent
+Poissons add (sum of rates), independent binomials of common $p$ add
+(sum of trial counts). PGFs determine distributions by coefficients;
+for an unknown sum, identify the product as a known PGF if possible.
+
+\topic{Random-sum PGFs and branching}{50--55}
+For $S_N=\sum_{i=1}^N X_i$, with i.i.d. nonnegative integer summands independent
+of the count $N$, condition on $N=n$:
+\[
+\boxed{G_{S_N}(z)=\sum_n \Pp(N=n)G_X(z)^n=G_N(G_X(z)).}
+\]
+Composition, not multiplication. Differentiation at one gives the
+random-sum mean and variance.
+\eg Poisson thinning: $N\sim\Po(\lambda)$ and each of $N$ items independently
+retained with probability $p$. Retained count has PGF
+$\exp(\lambda(q+pz-1))=\exp(\lambda p(z-1))$, hence $\Po(\lambda p)$.
+In fact retained and rejected counts are independent: joint PGF
+$\exp(\lambda(pz+qw-1))$ factors into the two marginal PGFs.
+\term{Galton--Watson process} $Z_0=1$; individuals independently produce
+offspring with common nonnegative integer law $X$, mean $\mu$, PGF $G$.
+$Z_{n+1}=\sum_{i=1}^{Z_n} X_i^{(n)}$ with new independent offspring.
+Writing $G_n$ for PGF of $Z_n$,
+\[
+\boxed{\E Z_n=\mu^n,\quad G_0(z)=z,\quad G_{n+1}=G_n\circ G,\quad
+G_n=G^{\circ n}.}
+\]
+For finite offspring variance $v$, total variance gives
+$\Var Z_{n+1}=\mu^2\Var Z_n+v\mu^n$ and $\Var Z_0=0$.
+\term{Extinction} $q_n=\Pp(Z_n=0)=G^{\circ n}(0)$.
+Zero is absorbing, so $q_n\uparrow q=\Pp(\exists n:Z_n=0)$.
+Continuity yields $G(q)=q$; equally, condition on first generation:
+$q=\sum_k p_X(k)q^k$ since all descendant subtrees must die out.
+\[
+\boxed{q=\min\{s\in[0,1]:G(s)=s\}.}
+\]
+Proof: for any fixed point $s\ge0$, monotonicity gives
+$G^{\circ n}(0)\le G^{\circ n}(s)=s$. Take limits.
+When $X$ is not identically one, extinction is certain iff $\mu\le1$.
+\proofidea $G(1)=1$, $G'(1-)=\mu$, $G$ convex with nonnegative coefficients.
+If $\mu\le1$, $G(z)>z$ for $0\le z<1$ (strict convexity if any mass
+on $k\ge2$; otherwise check linear case). If $\mu>1$, $G(z)<z$ near $1$
+and $G(0)\ge0$, giving a smaller fixed point (unique below $1$ by strict convexity).
+When $\mu<1$, also $\Pp(Z_n>0)\le\mu^n\to0$ by Markov.
+If $X=1$ a.s., $q=0$ even though $\mu=1$. If $\Pp(X=0)=0$, $q=0$.
+\eg Offspring law $0$ with probability $p$, $2$ with probability $1-p$.
+Solve $s=p+(1-p)s^2$: roots $1$ and $p/(1-p)$ when $p<1$.
+$q=\min(1,p/(1-p))$; if $p=1$, $q=1$.
+\warn Choose the smallest feasible root, not an arbitrary root of $G(s)=s$.
+Population mean diverging does not itself prove positive survival probability.
+
+\section{Continuous random variables}
+\topic{CDFs, densities and support}{56--59}
+A real random variable is measurable: $\{X\le x\}\in\mathcal F$ for all $x$.
+Its CDF is $F_X(x)=\Pp(X\le x)$. A CDF is nondecreasing, right-continuous,
+tends to $0$ at $-\infty$ and $1$ at $+\infty$.
+\[
+\boxed{\begin{aligned}
+\Pp(X>x)&=1-F_X(x),& \Pp(X<x)&=F_X(x-),\\
+\Pp(a<X\le b)&=F_X(b)-F_X(a),&
+\Pp(X=x)&=F_X(x)-F_X(x-).
+\end{aligned}}
+\]
+Use event continuity to prove the limits, e.g.
+$\{X\le x+1/n\}\downarrow\{X\le x\}$.
+A CDF is continuous iff all point masses vanish. In this course the continuous models
+have densities: $f_X\ge0$ with integral one,
+\[
+\boxed{F_X(x)=\int_{-\infty}^x f_X(t)\,dt,\qquad
+\Pp(X\in A)=\int_A f_X(t)\,dt.}
+\]
+Then $f_X=F_X'$ wherever the derivative exists and agrees with the density
+a.e.; endpoints do not matter. Continuous CDF alone does not in general
+imply existence of a density. Density is not a probability (may exceed one).
+\use To normalize $c g(x)$ on a region $D$, use $c=1/\int_Dg$;
+assign zero outside. To recover a density from a CDF, check for jumps first
+and differentiate its continuous, absolutely continuous part.
+
+\topic{Continuous distribution lookup}{59--66, 69, 73}
+Densities are zero outside the indicated support. Gamma notation $J(n,\lambda)$
+follows Naylor (integer shape $n\ge1$, rate $\lambda>0$).
+\begin{lookup}{p{.24\linewidth}p{.38\linewidth}Y}
+\textbf{Law / support}&\textbf{Density}&\textbf{Mean; variance}\\\midrule
+$\Unif[a,b]$, $a<x<b$ & $1/(b-a)$ & $(a+b)/2;\ (b-a)^2/12$\\
+$\Exp(\lambda)$, $x>0$ & $\lambda e^{-\lambda x}$ & $1/\lambda;\ 1/\lambda^2$\\
+$J(n,\lambda)$, $x>0$ & $\displaystyle\frac{\lambda^n x^{n-1}e^{-\lambda x}}{(n-1)!}$ & $n/\lambda;\ n/\lambda^2$\\
+$\Normal(\mu,\sigma^2)$, $x\in\R$ & $\displaystyle\frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/(2\sigma^2)}$ & $\mu;\ \sigma^2$\\
+\end{lookup}
+Uniform: $F(x)=(x-a)/(b-a)$ on $[a,b]$ (zero below, one above).
+Exponential: $F(x)=1-e^{-\lambda x}$ for $x\ge0$; survival $e^{-\lambda x}$.
+\term{Memorylessness} For $\Exp(\lambda)$,
+$\Pp(X>s+t\mid X>s)=e^{-\lambda t}=\Pp(X>t)$.
+Conversely nonnegative continuous waiting time with memoryless property
+has survival $H(s+t)=H(s)H(t)$, hence $H(t)=e^{-\lambda t}$ by monotonicity
+and continuity (first prove on rationals, then extend). Corresponds to geometric
+waiting in discrete time.
+\term{Expectation} $\E[g(X)]=\int g(x)f_X(x)\,dx$ when defined.
+All earlier expectation/variance identities extend; integrable means
+$\int |x|f_X(x)\,dx<\infty$. For nonnegative $X$,
+\[
+\boxed{\E X=\int_0^\infty\Pp(X>t)\,dt.}
+\]
+Proof: $x=\int_0^x dt$, interchange integrals over $0<t<x$.
+More generally $\E X^k=k\int_0^\infty t^{k-1}\Pp(X>t)\,dt$ for $k>0$.
+Uniform moments by integration or affine rescaling from $[0,1]$;
+exponential moments $\E X^k=k!/\lambda^k$ by integration by parts.
+A median $m$ of continuous $X$ satisfies $F_X(m)=1/2$; need not be unique.
+If symmetric about a finite mean, that mean is a median.
+
+\topic{Scalar transformations and the normal law}{62--66}
+For $Y=g(X)$ with strictly increasing differentiable inverse,
+$F_Y(y)=F_X(g^{-1}(y))$ on its support; if decreasing,
+$F_Y(y)=1-F_X(g^{-1}(y))$ for continuous $X$.
+\[
+\boxed{f_Y(y)=f_X(g^{-1}(y))\,|(g^{-1})'(y)|.}
+\]
+Assume a smooth invertible change of variable on support with nonzero derivative
+except possibly null boundary points. Set density zero outside image.
+For piecewise monotone $g$, sum $f_X(x)/|g'(x)|$ over regular preimages.
+Alternatively use CDF directly, especially if $g$ is not monotone.
+\eg $Y=aX+b$, $a\ne0$: $f_Y(y)=|a|^{-1}f_X((y-b)/a)$.
+$cX\sim\Exp(\lambda/c)$ when $c>0$ and $X\sim\Exp(\lambda)$.
+For $Y=X^2$ and $y>0$, $f_Y(y)=[f_X(\sqrt y)+f_X(-\sqrt y)]/(2\sqrt y)$.
+\term{Standard normal} $Z\sim\Normal(0,1)$, density
+$\phi(z)=(2\pi)^{-1/2}e^{-z^2/2}$, CDF $\Phi$.
+Normalization: square $I=\int_{\R}e^{-x^2/2}dx$, convert the double
+integral to polar coordinates: $I^2=2\pi\int_0^\infty re^{-r^2/2}dr=2\pi$.
+Mean zero by oddness, $\E Z^2=1$ by integration by parts using $\phi'=-z\phi$.
+If $X\sim\Normal(\mu,\sigma^2)$, $\sigma>0$, then
+\[
+\boxed{\frac{X-\mu}{\sigma}\sim\Normal(0,1),\quad
+F_X(x)=\Phi((x-\mu)/\sigma).}
+\]
+Equivalently $X$ has law $\mu+\sigma Z$; moments follow by scaling.
+$\Phi(-z)=1-\Phi(z)$, so
+$\Pp(a\le X\le b)=\Phi((b-\mu)/\sigma)-\Phi((a-\mu)/\sigma)$,
+and $\Pp(|X-\mu|\le k\sigma)=2\Phi(k)-1$.
+Affine normal laws include the constant case if the scaling is zero.
+
+\topic{Joint, marginal and conditional densities}{67--69}
+A random vector $\mathbf X=(X_1,\ldots,X_n)$ with joint density $f$
+satisfies $\Pp(\mathbf X\in A)=\int_A f(\mathbf x)d\mathbf x$.
+Marginalize by integrating out the other variables:
+\[
+\boxed{f_{X_i}(x_i)=\int_{\R^{n-1}} f(\mathbf x)\prod_{j\ne i}dx_j.}
+\]
+Support matters; determine integration bounds from the actual region.
+For any integrable $g$, $\E[g(\mathbf X)]=\int g(\mathbf x)f(\mathbf x)d\mathbf x$.
+Independence iff joint CDF factors at every tuple, or for variables with
+joint density,
+\[
+\boxed{f_{\mathbf X}(\mathbf x)=\prod_i f_{X_i}(x_i)\quad\text{a.e.}}
+\]
+If the joint density factors into nonnegative one-variable functions on all
+of $\R^n$, normalize each factor to obtain marginals. A triangular support
+can prevent independence despite factorization of the interior expression.
+\term{Conditional density (notebook supplement)}
+\[
+\boxed{f_{X\mid Y=y}(x)=\frac{f_{X,Y}(x,y)}{f_Y(y)}
+\quad(f_Y(y)>0).}
+\]
+This defines a conditional law even though $\Pp(Y=y)=0$ for continuous $Y$.
+Compute conditional moments by integrating against this density; averaging
+over $y$ recovers unconditional moments.
+\term{Convolution} For independent $X,Y$ with densities,
+\[
+\boxed{f_{X+Y}(z)=\int_{\R} f_X(x)f_Y(z-x)\,dx.}
+\]
+Proof: integrate over $x+y\le z$, substitute $u=x+y$, interchange integration,
+then differentiate. More generally use $f_{X,Y}(x,z-x)$ instead of the product.
+\eg For independent exponential variables of common rate $\lambda$,
+$f_{X+Y}(z)=\int_0^z\lambda^2e^{-\lambda z}dx=\lambda^2ze^{-\lambda z}$
+for $z>0$, the $J(2,\lambda)$ law. Repeating convolution gives
+$J(n,\lambda)$ for $n$ such terms. Its CDF for $x\ge0$ is
+$1-e^{-\lambda x}\sum_{j=0}^{n-1}(\lambda x)^j/j!$ by integration by parts.
+
+\topic{Multivariate changes of variable}{70--71}
+For a smooth one-to-one map $\mathbf u=g(\mathbf x)$ with smooth inverse
+(on the interiors of supports, up to null sets),
+\[
+\boxed{f_{\mathbf U}(\mathbf u)=
+f_{\mathbf X}(g^{-1}(\mathbf u))
+\left|\det\frac{\partial \mathbf x}{\partial\mathbf u}\right|,
+\quad \mathbf u\in g(D).}
+\]
+Proof: substitute $\mathbf x=g^{-1}(\mathbf u)$ into the probability integral.
+The absolute inverse Jacobian is reciprocal to the absolute forward Jacobian
+at corresponding points.
+\use (i) Choose coordinates including the desired variable and enough others
+to invert. (ii) Solve inverse explicitly. (iii) Compute absolute determinant.
+(iv) Transform all inequalities defining support. (v) Integrate out nuisance
+variables or test factorization. If non-injective, split into invertible pieces.
+\eg With $X,Y$ independent standard normals, set $X=R\cos\Theta$,
+$Y=R\sin\Theta$, $R>0$, $\Theta\in[0,2\pi)$.
+The determinant $\partial(x,y)/\partial(r,\theta)$ has magnitude $r$, so
+\[
+ f_{R,\Theta}(r,\theta)=\frac{1}{2\pi}r e^{-r^2/2}.
+\]
+Support is a product; $\Theta\sim\Unif[0,2\pi)$ and $R$ independently has
+density $re^{-r^2/2}$, $R^2\sim\Exp(1/2)$.
+\eg Independent $X,Y\sim\Exp(\lambda)$, set $S=X+Y$, $U=X/S$.
+Inverse $(x,y)=(us,(1-u)s)$, determinant magnitude $s$;
+$0<u<1,\ s>0$ gives $f_{U,S}(u,s)=\lambda^2 s e^{-\lambda s}$.
+Thus $U$ uniform, independent of $S\sim J(2,\lambda)$.
+By contrast $(X,S)$ has triangular support $0<x<s$.
+
+\par\Needspace{5\baselineskip}\subsection{Order statistics (notebook supplement)}
+For i.i.d. continuous $X_1,\ldots,X_n$ with CDF $F$ and density $f$,
+$X_{(1)}\le\cdots\le X_{(n)}$ are sorted observations.
+\[
+\boxed{F_{\max}(x)=F(x)^n,\qquad F_{\min}(x)=1-(1-F(x))^n.}
+\]
+Differentiate to get densities $nfF^{n-1}$ and $nf(1-F)^{n-1}$.
+The $k$th order CDF is $\sum_{j=k}^n\binom nj F(x)^j(1-F(x))^{n-j}$,
+since at least $k$ observations must be at most $x$.
+Its density is $n! f(x)F(x)^{k-1}(1-F(x))^{n-k}/[(k-1)!(n-k)!]$.
+Sorted joint density is $n!\prod_i f(x_i)$ on $x_1<\cdots<x_n$,
+zero elsewhere; all permutations contribute equally.
+
+\topic{Moment generating functions}{71--73}
+For any real $X$, $m_X(t)=\E[e^{tX}]$ when finite ($m_X(0)=1$).
+If finite in a neighborhood of zero, its MGF uniquely determines the law,
+is differentiable there, and $m_X^{(k)}(0)=\E X^k$.
+\[
+\boxed{m_{aX+b}(t)=e^{bt}m_X(at),\qquad
+m_{\sum_i X_i}(t)=\prod_i m_{X_i}(t)\ \text{(independent)}.}
+\]
+Proof: substitute and factor expectations; moments follow by differentiation
+under the expectation (finiteness near zero justifies it).
+MGF uniqueness is used as a theorem, not proved in IA.
+\begin{lookup}{p{.32\linewidth}Y}
+\textbf{Law}&\textbf{MGF and domain}\\\midrule
+$\Bern(p)$ / $\Bin(n,p)$ & $q+pe^t$ / $(q+pe^t)^n$, all $t$\\
+$\Po(\lambda)$ & $\exp(\lambda(e^t-1))$, all $t$\\
+$\Geom(p)$ on positive integers & $pe^t/(1-qe^t)$, $qe^t<1$\\
+$\Unif[a,b]$ & $(e^{bt}-e^{at})/((b-a)t)$ for $t\ne0$, $1$ at $0$\\
+$\Exp(\lambda)$ / $J(n,\lambda)$ &
+$\lambda/(\lambda-t)$ / $(\lambda/(\lambda-t))^n$, $t<\lambda$\\
+$\Normal(\mu,\sigma^2)$ & $\exp(\mu t+\sigma^2t^2/2)$, all $t$\\
+\end{lookup}
+For discrete $X\ge0$, $m_X(t)=G_X(e^t)$ where defined.
+Gamma: integration replaces rate $\lambda$ by $\lambda-t$; pull out
+$(\lambda/(\lambda-t))^n$. Normal: complete square in
+$tx-(x-\mu)^2/(2\sigma^2)$ to leave a shifted normalized density times
+$e^{\mu t+\sigma^2t^2/2}$.
+\term{Identifying independent sums}
+If independent gamma variables share a rate, add shapes; if independent
+normals have arbitrary means and variances, add both means and variances.
+Both follow from multiplying MGFs and uniqueness.
+\warn Not all distributions have MGFs finite near zero; e.g. a Cauchy law
+has no such MGF. PGFs are naturally for nonnegative integer laws;
+MGFs apply more broadly but have a stronger existence requirement.
+
+\section{Limit theorems, inequalities and simulation}
+\topic{Modes of convergence}{74--75}
+\[
+\boxed{X_n\xrightarrow{d}X\iff F_{X_n}(x)\to F_X(x)
+\text{ at every continuity point of }F_X.}
+\]
+The variables need not live on one probability space.
+For $X$ continuous, interval probabilities converge
+$\Pp(a\le X_n\le b)\to\Pp(a\le X\le b)$. Not necessarily densities
+or moments. Example $\Unif\{1,\ldots,n\}/n\xrightarrow d\Unif[0,1]$:
+CDF equals $\lfloor nx\rfloor/n$ for $0\le x\le1$.
+At a jump point convergence is not required; e.g. $X_n$ equally likely
+$0$ or $1+1/n$ tends in law to $\Bern(1/2)$ but $F_{X_n}(1)=1/2\ne1$.
+\term{Other modes} $X_n\xrightarrow{\Pp}X$ iff for each $\eps>0$,
+$\Pp(|X_n-X|>\eps)\to0$; $X_n\to X$ a.s. iff
+$\Pp(\{\omega:X_n(\omega)\to X(\omega)\})=1$.
+On a common space, a.s. implies in probability implies in distribution;
+converses generally false. For constant $c$, $X_n\xrightarrow{d}c$
+iff $X_n\xrightarrow{\Pp}c$ (bound tails using the CDF at $c\pm\eps$).
+\eg $X_n=n$ with probability $1/n$, zero otherwise:
+$X_n\xrightarrow{\Pp}0$ yet $\E X_n=1$.
+
+\topic{Laws of large numbers and CLT}{75--78}
+Let $X_i$ i.i.d. and $S_n=\sum_{i=1}^n X_i$, $\bar X_n=S_n/n$.
+\[
+\boxed{\begin{aligned}
+\E|X_1|<\infty,\ \mu=\E X_1:\quad
+&\bar X_n\xrightarrow{\Pp}\mu\quad\text{(weak LLN)},\\
+&\bar X_n\to\mu\ \text{a.s.}\quad\text{(strong LLN)}.
+\end{aligned}}
+\]
+Weak law proof for $\sigma^2=\Var X_1<\infty$:
+$\E \bar X_n=\mu$, $\Var\bar X_n=\sigma^2/n$, so
+$\Pp(|\bar X_n-\mu|\ge\eps)\le\sigma^2/(n\eps^2)\to0$ for fixed $\eps$.
+The general finite-mean weak law and strong law hold without finite variance;
+the strong law is stated, not proved in IA.
+\term{Central limit theorem} For $0<\sigma^2<\infty$,
+\[
+\boxed{\frac{S_n-n\mu}{\sigma\sqrt n}\xrightarrow d\Normal(0,1),
+\qquad\frac{\sqrt n(\bar X_n-\mu)}{\sigma}\xrightarrow d\Normal(0,1).}
+\]
+LLN controls scale $n$ (sum), CLT describes fluctuations of order $\sqrt n$
+(sum) or $1/\sqrt n$ (mean). For large $n$ use
+$S_n\approx\Normal(n\mu,n\sigma^2)$ or $\bar X_n\approx\Normal(\mu,\sigma^2/n)$.
+For interval probabilities of $S_n$, evaluate
+$\Phi((b-n\mu)/(\sigma\sqrt n))-\Phi((a-n\mu)/(\sigma\sqrt n))$.
+The theorem gives convergence for fixed standardized endpoints;
+the approximation is not an exact distribution.
+\eg Bernoulli count $B\sim\Bin(n,p)$: approximate $\Normal(np,npq)$
+when both expected success and failure counts are large.
+For integer bounds $a\le B\le b$ a useful continuity correction
+is $a-1/2,b+1/2$ before standardizing. For a rare count with $np$
+moderate and $p$ small, Poisson approximation may be more appropriate.
+\term{MGF continuity theorem} If $m_{X_n}(t)\to m_X(t)$ on a neighborhood
+of zero where the limiting MGF is finite (and MGFs exist there eventually),
+then $X_n\xrightarrow d X$. Used without proof.
+\proofidea With MGF finite near zero,
+$m_X(t)=1+\mu t+\tfrac12\E[X^2]t^2+o(t^2)$.
+For WLLN,
+$m_{\bar X_n}(t)=m_X(t/n)^n=(1+\mu t/n+o(1/n))^n\to e^{\mu t}$,
+the MGF of constant $\mu$; convergence to a constant in law implies
+convergence in probability. For CLT, center and scale each $X_i$ to $Y_i$
+with mean zero and variance one:
+\[
+m_{\sum_iY_i/\sqrt n}(t)
+=[m_Y(t/\sqrt n)]^n
+=\left(1+\frac{t^2}{2n}+o(1/n)\right)^n\to e^{t^2/2}.
+\]
+The limit is the standard normal MGF. These MGF proofs require existence
+near zero, stronger than the full LLN/CLT assumptions.
+
+\topic{Convexity and Jensen}{78--81}
+A function $f$ on an interval is convex when
+$f(tx+(1-t)y)\le tf(x)+(1-t)f(y)$ for $0\le t\le1$.
+Concave iff $-f$ convex. Twice differentiable: convex iff $f''\ge0$.
+At any interior $y$, convexity gives a supporting line
+$\ell(x)=f(y)+m(x-y)\le f(x)$: every left secant slope is at most
+every right secant slope, so choose $m$ between their supremum and infimum.
+\[
+\boxed{f(\E X)\le\E f(X)\quad(f\text{ convex})}
+\]
+when $X$ integrable and $f(X)$ has defined expectation, with values in domain;
+reverse for concave. Proof: take supporting line at $y=\E X$ and use
+$\E f(X)\ge\E\ell(X)=\ell(\E X)=f(\E X)$ (endpoint case is constant a.s.).
+Strict convexity yields equality only when $X$ is constant a.s.
+\eg $f(x)=x^2$ gives nonnegative variance. For $x_i>0$,
+apply concavity of $\log$ to a uniformly picked index:
+$\log(\sum x_i/n)\ge n^{-1}\sum\log x_i$;
+exponentiation gives AM--GM, equality iff all $x_i$ equal.
+For strictly positive $X$ and finite expectations, $\E(1/X)\ge1/\E X$.
+
+\topic{Inverse and rejection sampling}{82--84}
+For a CDF $F$, let $F^{-1}(u)=\inf\{x:F(x)\ge u\}$, $0<u<1$.
+If $U\sim\Unif[0,1]$, then $F^{-1}(U)$ has CDF $F$, since
+$\Pp(F^{-1}(U)\le x)=\Pp(U\le F(x))=F(x)$.
+Use generalized inverse when $F$ is not strictly increasing.
+\eg Exponential: $X=-\log(1-U)/\lambda$ (equivalently $-\log U/\lambda$).
+\term{Uniform sampling in a region} A measurable $A\subseteq D$ of positive
+finite volume, with easy-to-sample bounding region $D$:
+draw i.i.d. uniform on $D$, keep first point in $A$.
+Then $N\sim\Geom(\operatorname{vol}(A)/\operatorname{vol}(D))$.
+For $B\subseteq A$, summing over the acceptance time gives
+$\Pp(U_N\in B)=\sum_{n\ge1}(1-p)^{n-1}\operatorname{vol}(B)/\operatorname{vol}(D)
+=\operatorname{vol}(B)/\operatorname{vol}(A)$.
+\term{Bounded density} If $f$ is a density supported on finite-volume box $D$,
+$f\le M$, sample uniform $(x,y)$ on $D\times[0,M]$; accept iff $y\le f(x)$.
+Accepted $x$ has density $f$: probability mass in $B$ proportional to
+$\int_B f$ (the total undergraph volume is one).
+Acceptance probability $1/(M\operatorname{vol}(D))$;
+expected draws $M\operatorname{vol}(D)$. Works in arbitrary dimension.
+\use More generally proposal density $g$ with $f(x)\le Mg(x)$:
+draw $X\sim g$, $U\sim\Unif[0,1]$ independently and accept if
+$U\le f(X)/(Mg(X))$. Accepted mass is proportional to $f(x)dx$;
+acceptance probability $1/M$.
+
+\clearpage
+\topic{Gaussian vectors and covariance matrices}{84--86}
+A vector $\mathbf X\in\R^d$ is jointly Gaussian if
+$\mathbf u^\top\mathbf X$ is Gaussian (allowing constants) for every
+$\mathbf u\in\R^d$. Its mean vector is $\boldsymbol\mu=\E\mathbf X$;
+covariance matrix $V_{ij}=\Cov(X_i,X_j)$, symmetric positive semidefinite
+because $\mathbf u^\top V\mathbf u=\Var(\mathbf u^\top\mathbf X)\ge0$.
+\[
+\boxed{\mathbf u^\top\mathbf X\sim
+\Normal(\mathbf u^\top\boldsymbol\mu,\mathbf u^\top V\mathbf u),\quad
+m_{\mathbf X}(\mathbf u)=e^{\mathbf u^\top\boldsymbol\mu+\mathbf u^\top V\mathbf u/2}.}
+\]
+Joint MGF $m_{\mathbf X}(\mathbf u)=\E e^{\mathbf u^\top\mathbf X}$
+determines joint law if finite near zero. Gaussian law determined by $(\boldsymbol\mu,V)$.
+If $V$ positive definite, joint density is
+\[
+\boxed{f_{\mathbf X}(\mathbf x)=
+\frac{\exp[-(\mathbf x-\boldsymbol\mu)^\top V^{-1}
+(\mathbf x-\boldsymbol\mu)/2]}{(2\pi)^{d/2}\sqrt{\det V}}.}
+\]
+Construct $\mathbf X=\boldsymbol\mu+AZ$ with $Z$ vector of independent
+standard normals and $AA^\top=V$ (orthogonal diagonalization or square root).
+The density follows by applying the Jacobian formula when $A$ invertible.
+For singular $V$, law is supported on a lower-dimensional affine subspace,
+no full-dimensional density.
+Affine transformations preserve joint normality:
+$B\mathbf X+\mathbf b$ has mean $B\boldsymbol\mu+\mathbf b$
+and covariance $BVB^\top$.
+\term{Independence} Jointly Gaussian coordinates are mutually independent
+iff $V$ diagonal. For two jointly Gaussian subvectors, independence iff
+cross-covariance block is zero. Proof by factorization of joint MGF
+(the cross quadratic term vanishes iff cross covariance zero).
+\warn Having Gaussian marginals does not imply joint Gaussianity.
+Let $Z$ standard normal, $\epsilon$ an independent fair sign;
+$(Z,\epsilon Z)$ has standard normal marginals, covariance zero, but
+sum has an atom at zero, hence not jointly Gaussian and not independent.
+\term{Correlation} For positive variances,
+$\rho=\Corr(X,Y)=\Cov(X,Y)/(\sigma_X\sigma_Y)\in[-1,1]$ by Cauchy--Schwarz.
+Magnitude measures linear association; positive rescaling leaves $\rho$
+unchanged, negative rescaling flips sign (if only one is rescaled).
+For nondegenerate bivariate normal, $|\rho|<1$, put
+$x_*=(x-\mu_X)/\sigma_X$, $y_*=(y-\mu_Y)/\sigma_Y$. Then
+\[
+f_{X,Y}(x,y)=
+\frac{\exp[-(x_*^2-2\rho x_*y_*+y_*^2)/(2(1-\rho^2))]}
+{2\pi\sigma_X\sigma_Y\sqrt{1-\rho^2}}.
+\]
+\term{Independent residual and conditional Gaussian law}
+For a jointly Gaussian pair and $\sigma_X^2>0$, set
+$a=\Cov(X,Y)/\Var X$, $Z=Y-aX$. Then $(X,Z)$ is Gaussian by linearity,
+and $\Cov(X,Z)=0$, so $X,Z$ independent. Here
+$\E Z=\mu_Y-a\mu_X$, $\Var Z=\sigma_Y^2-a^2\sigma_X^2$.
+Thus the conditional law (for the nondegenerate case, via conditional density) is
+\[
+\boxed{Y\mid X=x\ \sim\
+\Normal(\mu_Y+a(x-\mu_X),\ \sigma_Y^2(1-\rho^2)).}
+\]
+The residual decomposition works also in the degenerate case
+(with constant residual if conditional variance is zero).
+Do not infer independent residuals for an arbitrary non-Gaussian pair.
+
+\clearpage
+\section{Two historical models}
+\topic{Bertrand's chord problem}{86--87}
+A uniform random chord is ambiguous unless the sampling procedure is specified.
+For a circle of radius $r$, let $D$ be distance of chord midpoint from centre.
+\begin{itemize}
+\item Two independent uniform boundary endpoints: the smaller central angle
+is uniform on $[0,\pi]$, half-angle $\theta\sim\Unif[0,\pi/2]$.
+$D=r\cos\theta$, chord length $2r\sin\theta$. Hence
+$\Pp(D\le \eps r)=\frac{2}{\pi}\arcsin\eps$ for $0\le\eps\le1$.
+\item Midpoint uniform on disc: radial CDF $\Pp(D\le d)=d^2/r^2$;
+hence $\Pp(D\le\eps r)=\eps^2$.
+\end{itemize}
+A chord longer than the side of an inscribed equilateral triangle
+($\sqrt3r$) satisfies $D<r/2$. Probabilities are $1/3$ and $1/4$ respectively.
+Different randomization mechanisms give different laws, not a contradiction.
+
+\topic{Buffon's needle and estimating pi}{88--89}
+Parallel lines distance $L$ apart; needle length $\ell\le L$, centre uniform
+modulo $L$, angle $\Theta$ independently uniform on $[0,\pi)$.
+Crossing iff distance from centre to nearest line is at most
+$(\ell/2)\sin\Theta$. Conditional on $\Theta=\theta$ crossing probability
+$\ell\sin\theta/L$ by the total length of the two edge intervals.
+\[
+\boxed{p=\Pp(\text{crosses})=\frac{\ell}{\pi L}\int_0^\pi\sin\theta\,d\theta
+=\frac{2\ell}{\pi L}.}
+\]
+Naylor's case $\ell=L$: $p=2/\pi$. For $n$ independent throws,
+$S_n\sim\Bin(n,p)$, $\hat p_n=S_n/n$, $\hat\pi_n=2/\hat p_n$ when
+$\hat p_n>0$. LLN gives consistency; CLT gives
+$\sqrt n(\hat p_n-p)\xrightarrow d\Normal(0,p(1-p))$.
+Taylor expansion at $p$:
+\[
+\hat\pi_n-\pi\approx -\frac{2}{p^2}(\hat p_n-p),\qquad
+\sqrt n(\hat\pi_n-\pi)\xrightarrow d
+\Normal(0,4(1-p)/p^3).
+\]
+Asymptotic standard deviation of error is about $2.4/\sqrt n$;
+to shrink typical error by factor ten, increase number of trials by factor
+one hundred. This is not a computationally efficient way to evaluate $\pi$.
+\end{document}
