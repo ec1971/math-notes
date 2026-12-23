@@ -1,4 +1,4 @@
-# Mathematics and machine learning notes
+# Mathematics learning notes
 
 This repository documents my long-term independent study of mathematics, with an emphasis on proof-based learning and problem solving. I only recently began consolidating my notes in Git; the repository brings together material from earlier study as well as my current work.
 
