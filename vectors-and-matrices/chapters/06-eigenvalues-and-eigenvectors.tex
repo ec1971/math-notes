@@ -1191,19 +1191,26 @@ we obtain
 \end{enumerate}
 
 \begin{center}
-\begin{tikzpicture}[x=.9cm,y=.9cm,every node/.style={font=\small}]
- \draw[->,thin] (-1.42,0)--(1.47,0) node[right] {$x'_1$};
- \draw[->,thin] (0,-.89)--(0,1.04) node[above] {$x'_2$};
- \draw[thick] (0,0) ellipse [x radius=.9cm,y radius=.6364cm];
- \node[below] at (0,-1) {Ellipse};
- \begin{scope}[xshift=4.8cm]
-  \draw[->,thin] (-1.82,0)--(1.89,0) node[right] {$x'_1$};
-  \draw[->,thin] (0,-.89)--(0,1.04) node[above] {$x'_2$};
+\begin{tikzpicture}[x=1.12cm,y=1.12cm,every node/.style={font=\small}]
+ \foreach \shift/\title in {0/Ellipse,5.3/Hyperbola}{
+  \begin{scope}[xshift=\shift cm]
+   \draw[->,thin,gray!80!black] (-1.91,0)--(1.94,0) node[right] {$x'_1$};
+   \draw[->,thin,gray!80!black] (0,-1.13)--(0,1.22) node[above] {$x'_2$};
+   \foreach \a in {-1,1}{
+    \fill (\a,0) circle (1.3pt) node[below=2pt] {$\a$};
+   }
+   \node[below] at (0,-1.32) {\title};
+  \end{scope}
+ }
+ \draw[very thick] (0,0) ellipse [x radius=1,y radius={1/sqrt(2)}];
+ \fill (0,{1/sqrt(2)}) circle (1.3pt) node[above right] {$1/\sqrt2$};
+ \begin{scope}[xshift=5.3cm]
   \foreach \s in {-1,1}{
-   \draw[thick,domain=-.9:.9,samples=36,variable=\u]
-    plot ({\s*sqrt(1+2*\u*\u)},{\u});
+   \draw[dashed,gray] (-1.57,{-\s*1.57/sqrt(2)})
+                         --(1.57,{\s*1.57/sqrt(2)});
+   \draw[very thick,domain=-1:1,samples=45,variable=\u]
+     plot ({\s*sqrt(1+2*\u*\u)},{\u});
   }
-  \node[below] at (0,-1) {Hyperbola};
  \end{scope}
 \end{tikzpicture}
 \end{center}
@@ -1252,27 +1259,49 @@ can be written
 \end{enumerate}
 
 \begin{center}
-\begin{tikzpicture}[x=.88cm,y=.88cm,every node/.style={font=\small}]
- \draw[->,thin] (-1.55,0)--(1.62,0) node[right] {$x'_1$};
- \draw[->,thin] (0,-1.22)--(0,1.31) node[above] {$x'_3$};
- \foreach \s in {-1,1}{
-  \draw[thick,domain=-1.25:1.25,samples=36,variable=\u]
-   plot ({\u},{\s*sqrt((1+\u*\u)/2)});
+\begin{tikzpicture}[x=1.22cm,y=1.22cm,every node/.style={font=\small}]
+ % Project (r cos(t),r sin(t),z) as (r cos(t),z+.22 r sin(t)).
+ \foreach \shift/\level/\title in {0/1/Two sheets,5.1/-1/One sheet}{
+  \begin{scope}[xshift=\shift cm]
+   \draw[->,thin,gray] (0,-2)--(0,2.05) node[above] {$x'_3$};
+   \ifnum\level=1
+    \def\heights{-1.25,-1.08,-.91,-.76,.76,.91,1.08,1.25}
+   \else
+    \def\heights{-1,-.75,-.5,-.25,0,.25,.5,.75,1}
+   \fi
+   \foreach \z in \heights {
+    \pgfmathsetmacro{\rad}{sqrt(2*\z*\z-\level)}
+    \draw[gray,dashed,thin,domain=0:180,samples=31,variable=\t]
+      plot ({\rad*cos(\t)},{\z+.22*\rad*sin(\t)});
+    \draw[gray!75!black,thin,domain=180:360,samples=31,variable=\t]
+      plot ({\rad*cos(\t)},{\z+.22*\rad*sin(\t)});
+   }
+   \ifnum\level=1
+    \foreach \s in {-1,1}{
+     \foreach \a in {-1,1}{
+      \draw[thick,domain=0:1.46,samples=36,variable=\r]
+        plot ({\a*\r},{\s*sqrt((1+\r*\r)/2)});
+     }
+     \fill (0,{\s/sqrt(2)}) circle (1.4pt);
+    }
+    \node[right] at (0,{1/sqrt(2)}) {$1/\sqrt2$};
+   \else
+    \foreach \a in {-1,1}{
+     \draw[thick,domain=-1:1,samples=42,variable=\z]
+       plot ({\a*sqrt(1+2*\z*\z)},{\z});
+    }
+    \draw[thick,domain=180:360,samples=31,variable=\t]
+      plot ({cos(\t)},{.22*sin(\t)});
+    \node[anchor=north west] at (1,0) {$r=1$};
+   \fi
+   \node[below] at (0,-2.02) {\title\ ($F=\level$)};
+  \end{scope}
  }
- \node[below] at (0,-1.34) {$F=1$: two sheets};
- \begin{scope}[xshift=4.8cm]
-  \draw[->,thin] (-1.75,0)--(1.82,0) node[right] {$x'_1$};
-  \draw[->,thin] (0,-1.22)--(0,1.31) node[above] {$x'_3$};
-  \foreach \s in {-1,1}{
-   \draw[thick,domain=-.9:.9,samples=36,variable=\u]
-    plot ({\s*sqrt(1+2*\u*\u)},{\u});
-  }
-  \node[below] at (0,-1.34) {$F=-1$: one sheet};
- \end{scope}
 \end{tikzpicture}
 
-{\small The sections $x'_2=0$ generate the level surfaces by
-rotation about the $x'_3$-axis.}
+{\small Each ring is a horizontal circular cross-section. The
+two-sheeted surface ends at two points, while the one-sheeted
+surface has a waist of radius $1$ at $x'_3=0$.}
 \end{center}
 \end{eg}
 % Source errata: Naylor pp. 91--92 writes vector-valued codomains;
