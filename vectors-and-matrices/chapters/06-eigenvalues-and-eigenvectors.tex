@@ -1213,6 +1213,30 @@ we obtain
   }
  \end{scope}
 \end{tikzpicture}
+\par\smallskip
+{\small The same curves in the original coordinates. The dashed
+lines show the principal axes at $45^\circ$ to the original axes.}
+
+\smallskip
+\begin{tikzpicture}[x=1.12cm,y=1.12cm,every node/.style={font=\small}]
+ \foreach \shift in {0,5.3}{
+  \begin{scope}[xshift=\shift cm]
+   \draw[->,thin,gray] (-1.65,0)--(1.7,0) node[right] {$x_1$};
+   \draw[->,thin,gray] (0,-1.65)--(0,1.7) node[above] {$x_2$};
+   \draw[dashed,gray] (-1.35,-1.35)--(1.35,1.35) node[above] {$x'_1$};
+   \draw[dashed,gray] (1.18,-1.18)--(-1.18,1.18) node[above] {$x'_2$};
+  \end{scope}
+ }
+ \begin{scope}[rotate=45]
+  \draw[very thick] (0,0) ellipse [x radius=1,y radius={1/sqrt(2)}];
+ \end{scope}
+ \begin{scope}[xshift=5.3cm,rotate=45]
+  \foreach \s in {-1,1}{
+   \draw[very thick,domain=-1:1,samples=45,variable=\u]
+      plot ({\s*sqrt(1+2*\u*\u)},{\u});
+  }
+ \end{scope}
+\end{tikzpicture}
 \end{center}
 \end{eg}
 
@@ -1264,6 +1288,15 @@ can be written
  \foreach \shift/\level/\title in {0/1/Two sheets,5.1/-1/One sheet}{
   \begin{scope}[xshift=\shift cm]
    \draw[->,thin,gray] (0,-2)--(0,2.05) node[above] {$x'_3$};
+   % Project the original unit vectors in the orthonormal eigenbasis.
+   \ifnum\level=1
+    \draw[->,thin,dashed,gray] (0,0)--({1.45/sqrt(2)},{1.45*(1/sqrt(3)+.22/sqrt(6))})
+      node[right] {$x_1$};
+    \draw[->,thin,dashed,gray] (0,0)--({-1.45/sqrt(2)},{1.45*(1/sqrt(3)+.22/sqrt(6))})
+      node[left] {$x_2$};
+    \draw[->,thin,dashed,gray] (0,0)--(0,{1.45*(1/sqrt(3)-.44/sqrt(6))})
+      node[right] {$x_3$};
+   \fi
    \ifnum\level=1
     \def\heights{-1.25,-1.08,-.91,-.76,.76,.91,1.08,1.25}
    \else
@@ -1299,7 +1332,9 @@ can be written
  }
 \end{tikzpicture}
 
-{\small Each ring is a horizontal circular cross-section. The
+{\small Each ring is a circular cross-section at fixed $x'_3$. The dashed
+arrows in the left panel show the original axes along with the
+principal rotation axis $x'_3$. The
 two-sheeted surface ends at two points, while the one-sheeted
 surface has a waist of radius $1$ at $x'_3=0$.}
 \end{center}
