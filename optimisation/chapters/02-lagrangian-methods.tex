@@ -1,0 +1,308 @@
+% !TeX root = ../main.tex
+\section{Lagrangian Methods}
+
+\subsection{Lagrange sufficiency}
+
+Consider minimising $f(x)$ subject to $h(x)=b$ and $x\in\mathcal X$.
+Introduce the \emph{Lagrangian}
+\[
+ L(x,\lambda)=f(x)-\lambda^T(h(x)-b),
+ \qquad \lambda\in\mathbb R^m.
+\]
+For fixed $\lambda$, the functional constraint has been removed
+from the minimisation; it appears instead as a term in the objective.
+On the original feasible set, $L(x,\lambda)=f(x)$.
+
+\begin{thm}[Lagrange sufficiency]
+Suppose $x^*\in\mathcal X$, $h(x^*)=b$ and there exists
+$\lambda^*$ such that
+\[
+ L(x^*,\lambda^*)=\min_{x\in\mathcal X} L(x,\lambda^*).
+\]
+Then $x^*$ minimises $f$ subject to the original constraints.
+\end{thm}
+\begin{proof}
+For every feasible $x$,
+\[
+ f(x)=L(x,\lambda^*)\ge L(x^*,\lambda^*)=f(x^*).
+\]
+\end{proof}
+
+The method is to minimise $L(\cdot,\lambda)$ over the regional
+constraint for fixed multipliers, then choose $\lambda$ so that a
+minimiser is feasible for the original problem. Stationarity of
+$L$ alone is not sufficient: the theorem requires a global minimum
+over $\mathcal X$.
+
+\begin{eg}
+Minimise $-x_1-x_2+x_3$ subject to
+$x_1^2+x_2^2=4$ and $x_1+x_2+x_3=1$.
+The Lagrangian is
+\[
+ \begin{aligned}
+ L={}&-\lambda_1 x_1^2-(1+\lambda_2)x_1
+       -\lambda_1 x_2^2-(1+\lambda_2)x_2\\
+    &+(1-\lambda_2)x_3+4\lambda_1+\lambda_2.
+ \end{aligned}
+\]
+For $L$ to be bounded below on $\mathbb R^3$, the coefficient of
+$x_3$ must vanish, so $\lambda_2=1$. The remaining quadratics
+require $\lambda_1<0$. Completing the square or differentiating
+gives the minimisers
+\[
+ x_1=x_2=-1/\lambda_1,\qquad x_3\in\mathbb R.
+\]
+Imposing the two original constraints gives
+\[
+ \frac{2}{\lambda_1^2}=4,\qquad -2/\lambda_1+x_3=1.
+\]
+Thus $\lambda_1=-1/\sqrt2$ and
+\[
+ \boxed{x^*=(\sqrt2,\sqrt2,1-2\sqrt2)^T,\qquad
+           f(x^*)=1-4\sqrt2.}
+\]
+The choice of multiplier makes $x^*$ a global minimiser of
+$L$ and feasible, so sufficiency applies.
+\end{eg}
+
+\subsection{Inequality constraints and complementary slackness}
+
+For $h(x)\le b$, introduce $s=b-h(x)\ge0$. Then the equality
+formulation has Lagrangian
+\[
+ L(x,s,\lambda)
+ =f(x)-\lambda^T(h(x)-b)-\lambda^Ts.
+\]
+The minimisation is now over $x\in\mathcal X$ and $s\ge0$.
+For each $i$, if $\lambda_i>0$ the term $-\lambda_i s_i$
+is unbounded below as $s_i\to\infty$. Thus we require
+$\lambda_i\le0$. If $\lambda_i<0$, minimising over $s_i$
+requires $s_i=0$; if $\lambda_i=0$ any non-negative slack is
+permitted. This gives
+\[
+ \boxed{\lambda_i\le0,\quad s_i\ge0,\quad \lambda_i s_i=0.}
+\]
+These equations are the \emph{complementary slackness} conditions.
+A constraint with positive slack must have zero multiplier;
+a nonzero multiplier requires a tight constraint. A tight
+constraint need not have a nonzero multiplier. Equality constraints
+have unrestricted multipliers.
+
+Equivalently, one may minimise $L_0(x,\lambda)=f(x)-\lambda^T(h(x)-b)$
+over $\mathcal X$ for $\lambda\le0$. If $x^*$ is such a minimiser,
+is feasible, and satisfies $\lambda_i(h_i(x^*)-b_i)=0$,
+then it solves the original problem by Lagrange sufficiency.
+
+\paragraph{Finding the multipliers.}
+For a differentiable Lagrangian on $\mathcal X=\mathbb R^n$, solve
+\[
+ \nabla_x L_0(x,\lambda)=0,\quad
+ h(x)+s=b,\quad \lambda_i s_i=0.
+\]
+For $m$ inequalities there are at most $2^m$ choices of whether
+$\lambda_i=0$ or $s_i=0$. In each case check feasibility, the
+multiplier signs, and that the stationary point actually minimises
+$L_0$. If $L_0$ is convex, stationarity suffices for this last
+check. If $\mathcal X$ has a boundary, its regional restriction must
+be respected when minimising $L_0$.
+
+\begin{eg}
+Minimise $x_1-3x_2$ subject to $x_1^2+x_2^2\le4$ and
+$x_1+x_2\le2$. The Lagrangian without the slack terms is
+\[
+ L_0=-\lambda_1(x_1^2+x_2^2)
+ +(1-\lambda_2)x_1+(-3-\lambda_2)x_2
+ +4\lambda_1+2\lambda_2.
+\]
+Both multipliers must be non-positive. If $\lambda_1=0$ the
+two linear coefficients cannot vanish simultaneously, so $L_0$
+is unbounded below. Hence $\lambda_1<0$ and the circle is tight.
+
+If $\lambda_2<0$, the line is also tight, and the intersections
+are $(0,2)$ and $(2,0)$. Stationarity requires
+\[
+ -2\lambda_1x_1+1-\lambda_2=0,\qquad
+ -2\lambda_1x_2-3-\lambda_2=0.
+\]
+The first point gives $\lambda_2=1$, the second $\lambda_1=1$;
+both violate the signs.
+
+If $\lambda_2=0$, stationarity gives
+$x_1=1/(2\lambda_1)$ and $x_2=-3/(2\lambda_1)$.
+The circle constraint yields $\lambda_1=-\sqrt{10}/4$, so
+\[
+ x^*=\frac{2}{\sqrt{10}}(-1,3)^T.
+\]
+Here $x_1+x_2=4/\sqrt{10}<2$, as required.
+Since the Hessian of $L_0$ is $-2\lambda_1 I\succ0$,
+this point minimises $L_0$, with complementary slackness.
+The optimal value is $\boxed{-2\sqrt{10}}$.
+\end{eg}
+
+\subsection{Weak and strong duality}
+
+For the equality problem, define
+\[
+ g(\lambda)=\inf_{x\in\mathcal X}L(x,\lambda),\qquad
+ \Lambda=\{\lambda:g(\lambda)>-\infty\}.
+\]
+Assume $\mathcal X$ is nonempty and the original objective is real
+on $\mathcal X$. The dual problem is to maximise $g$ over $\Lambda$.
+For inequality constraints the same definition is used with
+$L_0$ and the extra restriction $\lambda\le0$.
+
+\begin{prop}
+The dual function $g$ is concave, even when the original problem
+is not convex.
+\end{prop}
+\begin{proof}
+For $\lambda,\mu\in\Lambda$ and $0\le t\le1$, the Lagrangian is
+affine in its multiplier, so
+\[
+ \begin{aligned}
+ L(x,(1-t)\lambda+t\mu)
+ &=(1-t)L(x,\lambda)+tL(x,\mu)\\
+ &\ge (1-t)g(\lambda)+tg(\mu).
+ \end{aligned}
+\]
+Taking the infimum over $x$ proves the inequality for $g$ and
+also shows $\Lambda$ is convex.
+\end{proof}
+
+\begin{thm}[Weak duality]
+If $x$ is primal feasible and $\lambda$ dual feasible, then
+\[
+ g(\lambda)\le f(x).
+\]
+In particular, if $p^*$ and $d^*$ denote the primal infimum
+and dual supremum, then $d^*\le p^*$.
+\end{thm}
+\begin{proof}
+For equality constraints, $g(\lambda)\le L(x,\lambda)=f(x)$.
+For inequalities, $\lambda\le0$ and $h(x)-b\le0$, hence
+$g(\lambda)\le L_0(x,\lambda)\le f(x)$. Taking the supremum
+over $\lambda$ and infimum over $x$ yields the result.
+\end{proof}
+
+For finite optimal values, $p^*-d^*$ is the \emph{duality gap}.
+\emph{Strong duality} holds when the gap is zero.
+A primal feasible point and a dual feasible multiplier giving
+equal values certify each other's optimality without having to
+solve either problem further.
+
+\begin{prop}[Equality of values and Lagrange sufficiency]
+If the primal and dual optima are attained, the Lagrange
+multiplier method succeeds if and only if strong duality holds.
+\end{prop}
+\begin{proof}
+A successful Lagrange pair $(x^*,\lambda^*)$ satisfies
+$g(\lambda^*)=L(x^*,\lambda^*)=f(x^*)$ (using complementary
+slackness for inequalities); weak duality gives equality of
+optimal values.
+
+Conversely, if optimal feasible $x^*,\lambda^*$ satisfy
+$g(\lambda^*)=f(x^*)$, then
+\[
+ g(\lambda^*)\le L(x^*,\lambda^*)\le f(x^*).
+\]
+Both inequalities are equalities. The first shows that $x^*$
+minimises the Lagrangian for $\lambda^*$; for inequalities the
+second gives complementary slackness.
+\end{proof}
+
+Attainment matters. For example, minimising $x$ subject to
+$x^2\le0$ has optimum zero, while for $\lambda<0$ the dual value
+is $1/(4\lambda)<0$. Its supremum is zero as $\lambda\to-\infty$,
+but no finite multiplier attains it.
+
+\subsection{The value function and supporting hyperplanes}
+
+The equality constraint $h(x)=b$ may be viewed as a parameterised
+family of optimisation problems:
+\[
+ \phi(c)=\inf\{f(x):x\in\mathcal X,\ h(x)=c\}.
+\]
+Use $\phi(c)=+\infty$ when the feasible set is empty.
+
+\begin{defi}
+At a point $b$ where $\phi(b)$ is finite, a supporting hyperplane
+to $\phi$ is an affine function
+\[
+ \phi(b)+\lambda^T(c-b)\le\phi(c)\qquad\text{for all }c.
+\]
+The vector $\lambda$ is its slope. If $\phi$ is differentiable
+and has a support there, its slope is $\nabla\phi(b)$.
+\end{defi}
+
+\begin{thm}
+The equality problem has an attained dual optimum with
+$g(\lambda)=\phi(b)$ if and only if $\phi$ has a supporting
+hyperplane at $b$ with slope $\lambda$.
+\end{thm}
+\begin{proof}
+Partition the minimisation over $x\in\mathcal X$ by the possible
+values $c=h(x)$. Then
+\[
+ \begin{aligned}
+ g(\lambda)
+ &=\inf_{x\in\mathcal X}\{f(x)-\lambda^T(h(x)-b)\}\\
+ &=\inf_c\{\phi(c)-\lambda^T(c-b)\}.
+ \end{aligned}
+\]
+The term at $c=b$ equals $\phi(b)$. Thus the infimum equals
+$\phi(b)$ precisely when every term is at least $\phi(b)$,
+which is the supporting hyperplane inequality.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=.8cm,font=\small]
+ \draw[->] (-2,0)--(2.6,0) node[right] {$c$};
+ \draw[->] (0,-.6)--(0,3.8) node[above] {$\phi$};
+ \draw[thick,domain=-1.8:2.2] plot (\x,{.55*\x*\x+.7});
+ \draw[domain=-1.5:2.2] plot (\x,{1.1*\x+.15});
+ \fill (1,1.25) circle (1.6pt);
+ \draw[dashed] (1,0)--(1,1.25);
+ \node[below] at (1,0) {$b$};
+ \node[right] at (1.7,1.95) {support};
+\end{tikzpicture}
+\end{center}
+
+If the primal infimum is attained, the existence of a supporting
+hyperplane is therefore exactly the condition for a Lagrange
+certificate. The multiplier describes a supporting linear
+approximation to the optimal value as the constraint is varied.
+
+\begin{prop}[Convex value functions]
+Suppose $f,h_1,\ldots,h_m$ are convex on the convex set
+$\mathcal X$. The inequality value function
+\[
+ \phi(c)=\inf\{f(x):x\in\mathcal X,\ h(x)\le c\}
+\]
+is convex wherever it has finite values (in the extended-value
+sense if it never takes the value $-\infty$).
+\end{prop}
+\begin{proof}
+For $h(x)\le c$ and $h(y)\le d$, put $z=(1-t)x+ty$.
+Then $z\in\mathcal X$ and componentwise convexity gives
+\[
+ h(z)\le (1-t)h(x)+th(y)\le (1-t)c+td.
+\]
+Consequently
+\[
+ \phi((1-t)c+td)\le f(z)\le(1-t)f(x)+tf(y).
+\]
+Taking feasible $x,y$ with objectives arbitrarily close to
+$\phi(c),\phi(d)$ gives the result.
+\end{proof}
+
+For inequality constraints, $\phi$ is also non-increasing in each
+coordinate. A supporting slope $\lambda$ must therefore satisfy
+$\lambda\le0$. The supporting-hyperplane argument applies by
+including the slack variables in the equality formulation.
+At an interior point of the effective domain of a proper convex
+value function there is a supporting hyperplane (a standard
+convex analysis result). In particular a strictly feasible point
+and a finite primal optimum give strong duality for the convex
+inequality problem (Slater's condition). Convexity alone, without
+a domain or regularity condition, does not guarantee an attained
+dual solution.

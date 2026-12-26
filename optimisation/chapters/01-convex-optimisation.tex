@@ -1,0 +1,490 @@
+% !TeX root = ../main.tex
+\section{Convex Optimisation}
+
+\subsection{Optimisation problems}
+
+Consider the problem
+\[
+  \begin{aligned}
+  \text{minimise}\quad &f(x)\\
+  \text{subject to}\quad &h(x)=b,\qquad x\in\mathcal X,
+  \end{aligned}
+\]
+where $f:\mathcal X\to\mathbb R$, $h:\mathcal X\to\mathbb R^m$ and
+$\mathcal X\subseteq\mathbb R^n$. The function $f$ is the
+\emph{objective function}; $h(x)=b$ is the functional constraint
+and $x\in\mathcal X$ the regional constraint. The feasible set is
+\[
+  \mathcal X(b)=\{x\in\mathcal X:h(x)=b\}.
+\]
+An optimal solution $x^*$ belongs to $\mathcal X(b)$ and satisfies
+$f(x^*)\le f(x)$ for every $x\in\mathcal X(b)$; $f(x^*)$ is the
+optimal value. An infimum need not be attained, and the feasible
+set may be empty. Maximising $f$ is equivalent to minimising $-f$.
+
+An inequality constraint $h(x)\le b$ (componentwise) can be written
+as an equality by introducing \emph{slack variables}:
+\[
+  h(x)\le b\iff h(x)+s=b,\quad s\ge0.
+\]
+The new variable $s=b-h(x)$ measures the unused allowance.
+
+\subsection{Convex sets and convex functions}
+
+\begin{defi}
+A set $S\subseteq\mathbb R^n$ is convex if
+\[
+  (1-t)x+ty\in S\qquad(x,y\in S,\ 0\le t\le1).
+\]
+A function $f:S\to\mathbb R$ on a convex set is convex if
+\[
+  f((1-t)x+ty)\le (1-t)f(x)+tf(y)
+\]
+for all $x,y\in S$ and $t\in[0,1]$. It is strictly convex if the
+inequality is strict when $x\ne y$ and $0<t<1$.
+It is concave if $-f$ is convex.
+\end{defi}
+
+Geometrically, a convex set contains every segment joining two
+of its points; the graph of a convex function lies below its chords.
+
+\begin{center}
+\begin{tikzpicture}[scale=.78,font=\small]
+ \begin{scope}
+ \draw[fill=black!8] (0,0) ellipse (1.7 and 1);
+ \fill (-1,-.3) circle (1.5pt) node[below] {$x$};
+ \fill (1,.45) circle (1.5pt) node[above] {$y$};
+ \draw[thick] (-1,-.3)--(1,.45);
+ \node at (0,-1.5) {Convex set};
+ \end{scope}
+ \begin{scope}[xshift=5cm]
+ \draw[->] (-1.8,0)--(2,0) node[right] {$x$};
+ \draw[->] (0,-.15)--(0,2.65) node[above] {$f$};
+ \draw[thick,domain=-1.5:1.5,samples=60] plot (\x,{.7*\x*\x+.25});
+ \draw (-1.3,1.433)--(1.45,1.72175);
+ \draw[dashed] (.35,0)--(.35,1.60625);
+ \fill (.35,.33575) circle (1.4pt);
+ \node[below] at (.35,0) {$x_t$};
+ \node at (0,-1.5) {Graph below chord};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{eg}
+The function $x^2$ is strictly convex on $\mathbb R$:
+\[
+ (1-t)x^2+ty^2-((1-t)x+ty)^2=t(1-t)(x-y)^2.
+\]
+The function $\log x$ is concave on $(0,\infty)$.
+\end{eg}
+
+\begin{prop}
+Every local minimum of a convex function on a convex set is global.
+If a strictly convex function has a minimum, it is unique.
+\end{prop}
+\begin{proof}
+If $x$ is a local minimum but $f(y)<f(x)$ for some $y\in S$, then
+for $0<t<1$,
+\[
+ f(x+t(y-x))\le f(x)+t(f(y)-f(x))<f(x).
+\]
+Taking $t$ arbitrarily small contradicts local minimality.
+If $x\ne y$ are both minimisers of a strictly convex function,
+their midpoint has strictly smaller value.
+\end{proof}
+
+\subsubsection{First-order condition}
+
+\begin{thm}[First-order characterisation]
+Let $f:\mathbb R^n\to\mathbb R$ be differentiable. Then $f$ is convex
+if and only if
+\[
+  \boxed{f(y)\ge f(x)+\nabla f(x)^T(y-x)\qquad(x,y\in\mathbb R^n).}
+\]
+\end{thm}
+\begin{proof}
+Suppose $f$ is convex. For $0<t\le1$,
+\[
+ f(x+t(y-x))\le f(x)+t(f(y)-f(x)).
+\]
+Subtract $f(x)$, divide by $t$ and let $t\to0^+$. The directional
+derivative gives
+\[
+ \nabla f(x)^T(y-x)\le f(y)-f(x).
+\]
+Conversely, put $z=(1-t)x+ty$. Applying the first-order condition
+at $z$ to $x$ and $y$ gives
+\[
+ \begin{aligned}
+ f(x)&\ge f(z)+\nabla f(z)^T(x-z),\\
+ f(y)&\ge f(z)+\nabla f(z)^T(y-z).
+ \end{aligned}
+\]
+Multiplying by $1-t$ and $t$, respectively, and adding,
+the derivative terms cancel since $(1-t)(x-z)+t(y-z)=0$.
+Thus $(1-t)f(x)+tf(y)\ge f(z)$.
+\end{proof}
+
+The first-order condition says that every tangent hyperplane lies
+below the graph. In particular, if $\nabla f(x^*)=0$, then
+$f(y)\ge f(x^*)$ for every $y$: a stationary point of a differentiable
+convex function is a global minimiser.
+
+\begin{center}
+\begin{tikzpicture}[scale=.8,font=\small]
+ \draw[->] (-2,0)--(2.65,0) node[right] {$x$};
+ \draw[->] (0,-.7)--(0,3) node[above] {$f$};
+ \draw[thick,domain=-1.8:2,samples=70] plot (\x,{.55*\x*\x+.5});
+ \draw[domain=-1:2.3] plot (\x,{1.1*\x-.05});
+ \draw[dashed] (1,0)--(1,1.05);
+ \fill (1,1.05) circle (1.5pt);
+ \node[below] at (1,0) {$x_0$};
+ \node[right] at (2.05,2.2) {Tangent};
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Second-order condition}
+
+For $f\in C^2(\mathbb R^n)$, denote its Hessian by
+\[
+ H(x)=\nabla^2 f(x),\qquad H_{ij}(x)=
+ \frac{\partial^2 f}{\partial x_i\partial x_j}(x).
+\]
+Apply the one-variable Taylor theorem to
+$g(t)=f(x+t(y-x))$. Writing $d=y-x$,
+\[
+ g'(t)=\nabla f(x+td)^Td,\qquad
+ g''(t)=d^TH(x+td)d.
+\]
+Consequently, for some $z$ on the segment from $x$ to $y$,
+\[
+ f(y)=f(x)+\nabla f(x)^Td+\frac12 d^TH(z)d.
+\]
+In particular the Hessian is the quadratic term of the local
+Taylor expansion.
+
+For symmetric matrices, $A\succeq0$ means $v^TAv\ge0$ for every
+$v$ (equivalently, all eigenvalues are non-negative).
+Write $A\preceq B$ if $B-A\succeq0$.
+
+\begin{thm}[Second-order characterisation]
+For $f\in C^2(\mathbb R^n)$,
+\[
+  f\text{ convex}\quad\Longleftrightarrow\quad
+  H(x)\succeq0\quad\text{for all }x.
+\]
+\end{thm}
+\begin{proof}
+If $H(z)\succeq0$ everywhere, the Taylor formula gives the
+first-order condition. Conversely, convexity implies
+$f(x+tv)+f(x-tv)-2f(x)\ge0$. Dividing by $t^2$ and letting
+$t\to0$ gives $v^TH(x)v\ge0$ for every $v$.
+\end{proof}
+
+\subsection{Gradient descent}
+
+Near $x$, the first-order approximation is
+$f(x+d)\simeq f(x)+\nabla f(x)^Td$. Among unit vectors $v$,
+Cauchy--Schwarz gives
+\[
+ \nabla f(x)^Tv\ge-\|\nabla f(x)\|,
+\]
+with equality for $v=-\nabla f(x)/\|\nabla f(x)\|$ if the gradient
+is nonzero. The negative gradient is therefore the direction
+of steepest first-order decrease in the Euclidean norm.
+
+Taking $d=-\eta\nabla f(x)$ gives
+\[
+  f(x+d)=f(x)-\eta\|\nabla f(x)\|^2+o(\eta).
+\]
+For sufficiently small $\eta>0$, this decreases $f$ whenever
+$\nabla f(x)\ne0$.
+
+\paragraph{Gradient descent.}
+Starting from $x_0$, generate
+\[
+ \boxed{x_{t+1}=x_t-\eta_t\nabla f(x_t),\qquad \eta_t>0.}
+\]
+More generally one may use any descent direction
+$v_t$ with $\nabla f(x_t)^Tv_t<0$, and set
+$x_{t+1}=x_t+\eta_t v_t$. Stop when a prescribed accuracy criterion
+is satisfied. Too large a step can overshoot the minimum (or
+diverge), whereas a very small step can converge slowly.
+
+\begin{eg}[Effect of the step size]
+For $f(x)=x^2/2$ and constant $\eta$, the iteration is
+$x_{t+1}=(1-\eta)x_t$. For $x_0\ne0$, convergence to zero occurs
+exactly when $0<\eta<2$. For $1<\eta<2$ the signs alternate;
+for $\eta=2$ the oscillation never decays.
+\end{eg}
+
+\subsubsection{Smoothness and strong convexity}
+
+\begin{defi}
+A twice continuously differentiable function $f$ is
+$\beta$-smooth if $H(x)\preceq\beta I$ everywhere, and
+$\alpha$-strongly convex if $H(x)\succeq\alpha I$ everywhere,
+where $\alpha,\beta>0$. In the convex smooth case the Hessian
+eigenvalues lie in $[0,\beta]$; with both conditions they lie
+in $[\alpha,\beta]$.
+\end{defi}
+
+\begin{prop}[Quadratic bounds]
+If $f$ is $\beta$-smooth, then
+\[
+ f(y)\le f(x)+\nabla f(x)^T(y-x)
+                 +\frac{\beta}{2}\|y-x\|^2.
+\]
+If $f$ is $\alpha$-strongly convex, then
+\[
+ f(y)\ge f(x)+\nabla f(x)^T(y-x)
+                 +\frac{\alpha}{2}\|y-x\|^2.
+\]
+\end{prop}
+\begin{proof}
+In Taylor's formula the remainder is $\frac12d^TH(z)d$.
+The stated matrix inequalities bound this term above by
+$\frac{\beta}{2}\|d\|^2$ or below by
+$\frac{\alpha}{2}\|d\|^2$, respectively.
+\end{proof}
+
+The two quadratic models have the same value and gradient as $f$
+at $x$, but bound its curvature from above and below.
+
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=.9cm,font=\small]
+ \draw[->] (-1.55,0)--(2,0) node[right] {$y$};
+ \draw[->] (0,-.2)--(0,3.55);
+ \draw[dashed,domain=-1.35:1.35] plot (\x,{.28*\x*\x+.45*\x+1});
+ \draw[thick,domain=-1.35:1.35] plot (\x,{.63*\x*\x+.45*\x+1});
+ \draw[dotted,thick,domain=-1.35:1.35] plot (\x,{1.05*\x*\x+.45*\x+1});
+ \node[right] at (1.35,1.0+.45*1.35+.28*1.35*1.35) {$q_\alpha$};
+ \node[right] at (1.35,1.0+.45*1.35+.63*1.35*1.35) {$f$};
+ \node[right] at (1.35,1.0+.45*1.35+1.05*1.35*1.35) {$q_\beta$};
+ \fill (0,1) circle (1.5pt);
+ \node[below] at (0,0) {$x$};
+\end{tikzpicture}
+\end{center}
+
+\begin{cor}[Guaranteed decrease]
+If $f$ is $\beta$-smooth, then
+\[
+ \boxed{f(x-\beta^{-1}\nabla f(x))
+       \le f(x)-\frac{1}{2\beta}\|\nabla f(x)\|^2.}
+\]
+\end{cor}
+\begin{proof}
+Write $g=\nabla f(x)$. The upper quadratic in $d=y-x$ is
+\[
+ f(x)+g^Td+\frac{\beta}{2}\|d\|^2
+ = f(x)-\frac{\|g\|^2}{2\beta}
+    +\frac{\beta}{2}\|d+g/\beta\|^2.
+\]
+It is minimised at $d=-g/\beta$, giving the bound.
+\end{proof}
+
+Thus $\eta=1/\beta$ is a step size with a guaranteed decrease.
+
+\begin{cor}[Gradient bound on suboptimality]
+If $f$ is $\alpha$-strongly convex, it has a unique minimiser
+$x^*$ and
+\[
+  \boxed{0\le f(x)-f(x^*)\le
+              \frac{1}{2\alpha}\|\nabla f(x)\|^2.}
+\]
+\end{cor}
+\begin{proof}
+The lower quadratic at any fixed point tends to infinity as
+$\|y\|\to\infty$, so continuity gives attainment of the minimum.
+Strong convexity implies strict convexity and hence uniqueness.
+Completing the square in the lower bound at $x$,
+\[
+ f(y)\ge f(x)-\frac{\|\nabla f(x)\|^2}{2\alpha}
+       +\frac{\alpha}{2}
+        \left\|y-x+\frac{\nabla f(x)}{\alpha}\right\|^2.
+\]
+Set $y=x^*$ and discard the non-negative final term.
+\end{proof}
+
+A stopping criterion is therefore $\|\nabla f(x)\|^2\le2\alpha\epsilon$,
+which guarantees objective error at most $\epsilon$.
+
+\subsubsection{Convergence}
+
+\begin{thm}
+Suppose $f$ is $\alpha$-strongly convex and $\beta$-smooth.
+Then gradient descent with $\eta_t=1/\beta$ satisfies
+\[
+ \boxed{f(x_T)-f(x^*)\le
+ (1-\alpha/\beta)^T(f(x_0)-f(x^*)).}
+\]
+\end{thm}
+\begin{proof}
+Set $E_t=f(x_t)-f(x^*)$. The preceding corollaries give
+\[
+ \begin{aligned}
+ E_{t+1}&\le E_t-\frac{1}{2\beta}\|\nabla f(x_t)\|^2\\
+ &\le E_t-\frac{\alpha}{\beta}E_t
+ =(1-\alpha/\beta)E_t.
+ \end{aligned}
+\]
+Iterating the inequality yields the result.
+\end{proof}
+
+Since $1-u\le e^{-u}$, $E_T\le e^{-\alpha T/\beta}E_0$.
+For $0<\epsilon<E_0$, it suffices to take
+\[
+ T\ge \frac{\beta}{\alpha}\log\frac{E_0}{\epsilon}.
+\]
+The iteration count is $O(\log(1/\epsilon))$ for fixed problem data.
+The ratio $\beta/\alpha$ measures the disparity in curvature.
+
+\begin{eg}
+For $f(x)=\frac12(x_1^2+100x_2^2)$, the Hessian is
+$\operatorname{diag}(1,100)$. We may take $\alpha=1$, $\beta=100$.
+At step size $1/100$,
+\[
+ x_{t+1}=\begin{pmatrix}.99&0\\0&0\end{pmatrix}x_t.
+\]
+The second coordinate reaches zero immediately, but the first
+decays by a factor of $.99$ per step. The steep direction limits
+the step size in the shallow direction.
+\end{eg}
+
+\subsection{Newton's method}
+
+Instead of using a uniform upper bound on the Hessian, approximate
+$f$ by its own second-order Taylor polynomial at $x_t$:
+\[
+ Q_t(d)=f(x_t)+\nabla f(x_t)^Td+\tfrac12d^TH(x_t)d.
+\]
+If $H(x_t)$ is positive definite, this quadratic has a unique
+minimum, determined by
+\[
+ \nabla_d Q_t=\nabla f(x_t)+H(x_t)d=0.
+\]
+Hence the Newton iteration is
+\[
+ \boxed{x_{t+1}=x_t-H(x_t)^{-1}\nabla f(x_t).}
+\]
+In one dimension this is the Newton--Raphson method for the
+equation $f'(x)=0$. In practice one solves the linear system
+$H(x_t)d=-\nabla f(x_t)$ rather than forming the inverse.
+If $H$ is indefinite, the stationary point of $Q_t$ need not be
+a minimum. Even with positive definite Hessians, the full step
+need not decrease $f$ far from its minimiser.
+
+\begin{eg}
+For $f(x)=\frac12 x^THx+b^Tx+c$ with constant positive definite
+$H$, the Newton step gives $x_{t+1}=-H^{-1}b$ from any $x_t$.
+Here the Taylor model is exact, so one step suffices.
+\end{eg}
+
+\begin{defi}
+The induced Euclidean matrix norm is
+\[
+ \|A\|=\sup_{\|v\|=1}\|Av\|.
+\]
+It is the least constant $a$ such that $\|Av\|\le a\|v\|$.
+For a symmetric positive semidefinite matrix it equals the largest
+eigenvalue. A Hessian is $\ell$-Lipschitz if
+$\|H(x)-H(y)\|\le\ell\|x-y\|$ for all $x,y$.
+\end{defi}
+
+\begin{thm}[Local quadratic convergence]
+Suppose $f$ is $\alpha$-strongly convex with $\ell$-Lipschitz Hessian,
+$\ell>0$. For full Newton steps,
+\[
+ f(x_k)-f(x^*)\le
+ \frac{2\alpha^3}{\ell^2}
+ \left(\frac{\ell\|\nabla f(x_0)\|}{2\alpha^2}\right)^{2^{k+1}}.
+\]
+In particular, if $\|\nabla f(x_0)\|<2\alpha^2/\ell$, the bound
+decreases doubly exponentially.
+\end{thm}
+\begin{proof}
+Write $g=\nabla f(x)$, $d=-H(x)^{-1}g$. Since $H(x)\succeq\alpha I$,
+$\|d\|\le\|g\|/\alpha$. The fundamental theorem of calculus gives
+\[
+ \begin{aligned}
+ \nabla f(x+d)
+ &=g+H(x)d+\int_0^1[H(x+td)-H(x)]d\,dt\\
+ &=\int_0^1[H(x+td)-H(x)]d\,dt.
+ \end{aligned}
+\]
+Therefore $\|\nabla f(x+d)\|\le\ell\|d\|^2/2
+\le\ell\|g\|^2/(2\alpha^2)$. With
+$r_k=\ell\|\nabla f(x_k)\|/(2\alpha^2)$, this is $r_{k+1}\le r_k^2$,
+so $r_k\le r_0^{2^k}$. The strong convexity error bound
+$f(x_k)-f(x^*)\le\|\nabla f(x_k)\|^2/(2\alpha)$ gives the result.
+\end{proof}
+
+For $r_0<1$ the number of iterations to reach accuracy $\epsilon$
+is $O(\log\log(1/\epsilon))$. The improvement is local, and each
+step requires solving a generally dense linear system. Higher
+Taylor orders are more expensive and need not have a tractable
+minimisation step.
+
+\subsection{Barrier method}
+
+Consider minimising $f(x)$ subject to $a_i^Tx\le b_i$, $1\le i\le m$.
+Equivalently, minimise
+\[
+ f(x)+\sum_i I(a_i^Tx-b_i),\qquad
+ I(u)=\begin{cases}0,&u\le0,\\+\infty,&u>0.\end{cases}
+\]
+The indicator enforces the constraints exactly but is discontinuous
+at zero. Replace it by a differentiable barrier on the strict
+interior $D=\{x:a_i^Tx<b_i\ \forall i\}$:
+\[
+ \phi(u)=-\log(-u),\qquad u<0.
+\]
+As $u\to0^-$, $\phi(u)\to+\infty$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=.8cm,font=\small]
+ \draw[->] (-3.2,0)--(.8,0) node[right] {$u$};
+ \draw[->] (0,-1.6)--(0,3.6);
+ \draw[thick,domain=-3:-.035,samples=100] plot (\x,{-ln(-\x)});
+ \draw[dashed,thick] (-3,0)--(0,0);
+ \node[left] at (-.13,2.5) {$-\log(-u)$};
+ \node at (-2,-1.65) {Strictly feasible};
+\end{tikzpicture}
+\end{center}
+
+For $t>0$ define
+\[
+ F_t(x)=tf(x)-\sum_{i=1}^m\log(b_i-a_i^Tx),\qquad x\in D.
+\]
+With $s_i=b_i-a_i^Tx$,
+\[
+ \nabla F_t=t\nabla f+\sum_i\frac{a_i}{s_i},\qquad
+ \nabla^2 F_t=tH+\sum_i\frac{a_i a_i^T}{s_i^2}.
+\]
+If $f$ is convex then $F_t$ is convex on $D$.
+
+\paragraph{Barrier algorithm.}
+\begin{enumerate}
+ \item Find a strictly feasible point, and choose $t>0$ and $\gamma>1$.
+ \item Minimise $F_t$ over $D$ using Newton steps with step sizes
+       chosen to remain strictly feasible (and to decrease $F_t$).
+ \item Use the new minimiser as the starting point for $t\leftarrow\gamma t$.
+       Repeat until the required accuracy is reached.
+\end{enumerate}
+
+The relative weight of the barrier decreases as $t$ increases.
+For convex differentiable $f$, whenever an interior minimiser $x_t$
+of $F_t$ exists, the following calculation makes this precise.
+Stationarity gives $\nabla f(x_t)=-\sum_i a_i/(ts_i)$.
+For any feasible $y$, convexity gives
+\[
+ \begin{aligned}
+ f(y)&\ge f(x_t)+\nabla f(x_t)^T(y-x_t)\\
+ &\ge f(x_t)-\sum_i \frac{b_i-a_i^Tx_t}{ts_i}
+ = f(x_t)-\frac{m}{t}.
+ \end{aligned}
+\]
+Thus $0\le f(x_t)-\inf_{y\text{ feasible}} f(y)\le m/t$.
+In particular $m/t$ provides an accuracy criterion for exact
+barrier minimisers. Strict feasibility and existence of the
+subproblem minima are separate requirements.

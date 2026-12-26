@@ -1,0 +1,621 @@
+% !TeX root = ../main.tex
+\section{Applications of Linear Programming}
+
+\subsection{Two-person zero-sum games}
+
+A finite two-person zero-sum game is specified by an $m\times n$
+payoff matrix $A=(a_{ij})$. If player 1 chooses row $i$ and player 2
+chooses column $j$, their payoffs are $a_{ij}$ and $-a_{ij}$,
+respectively. Player 1 seeks to maximise the payoff, player 2 to
+minimise it.
+
+\begin{eg}
+For rock--paper--scissors, the strategies of both players are
+ordered $(R,P,S)$ and
+\[
+ A=\begin{pmatrix}0&-1&1\\1&0&-1\\-1&1&0\end{pmatrix}.
+\]
+No fixed action guarantees a positive payoff.
+\end{eg}
+
+\subsubsection{Pure and mixed strategies}
+
+If player 1 uses row $i$, their guaranteed payoff is
+$\min_j a_{ij}$; the best guarantee is $\max_i\min_j a_{ij}$.
+Similarly, player 2 can guarantee that the payoff is at most
+$\min_j\max_i a_{ij}$.
+For every $i,j$,
+\[
+ \min_k a_{ik}\le a_{ij}\le\max_k a_{kj},
+\]
+so $\max_i\min_j a_{ij}\le\min_j\max_i a_{ij}$.
+
+\begin{defi}
+A saddle point in pure strategies is a pair $(i^*,j^*)$ such that
+\[
+ a_{ij^*}\le a_{i^*j^*}\le a_{i^*j}
+ \qquad\text{for every }i,j.
+\]
+The entry is a maximum in its column and a minimum in its row.
+\end{defi}
+A saddle point exists exactly when the pure maximin and minimax
+values coincide: choosing an $i^*$ attaining the maximin and a
+$j^*$ attaining the minimax then squeezes $a_{i^*j^*}$ between the
+common value and itself. Neither player can improve their payoff
+by changing strategy unilaterally.
+
+\begin{eg}
+For $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$, row minima are $1,3$
+and column maxima are $3,4$. Thus $(2,1)$ is a saddle point
+with value $3$. In contrast, for
+$A=\begin{pmatrix}4&2\\1&3\end{pmatrix}$ the pure maximin is $2$
+and minimax is $3$. There is no pure saddle point.
+\end{eg}
+
+\begin{defi}
+A mixed strategy is a probability distribution on the set of
+available actions. A pure strategy assigns probability $1$ to
+one action. Write
+\[
+ \Delta_m=\{p\in\mathbb R^m:p\ge0,\ \mathbf 1_m^Tp=1\},
+\]
+and similarly $\Delta_n$ for player 2.
+\end{defi}
+
+For independently selected actions with distributions $p,q$,
+the expected payoff to player 1 is
+\[
+ \sum_{i,j}p_i a_{ij}q_j=p^TAq.
+\]
+Against fixed $p$, the least possible expected payoff is
+$\min_j(A^Tp)_j$: a weighted average cannot be less than its
+smallest term, and player 2 can choose the corresponding pure
+column. Therefore the two players' problems are
+\[
+ \begin{array}{ll}
+ \text{P1: maximise }v&\text{P2: minimise }w\\
+ A^Tp\ge v\mathbf1_n&Aq\le w\mathbf1_m\\
+ \mathbf1_m^Tp=1&\mathbf1_n^Tq=1\\
+ p\ge0&q\ge0.
+ \end{array}
+\]
+The variables $v,w$ are free. They encode the worst-case
+payoff rather than a particular opponent's strategy.
+
+\begin{prop}
+The two problems are dual linear programs.
+\end{prop}
+\begin{proof}
+For player 2, with non-negative slack $s$ in
+$Aq+s=w\mathbf1_m$, form
+\[
+ \begin{aligned}
+ L&=w+p^T(Aq+s-w\mathbf1_m)
+          -v(\mathbf1_n^Tq-1)\\
+  &=w(1-\mathbf1_m^Tp)+(p^TA-v\mathbf1_n^T)q+p^Ts+v.
+ \end{aligned}
+\]
+The minimum over free $w$ and non-negative $q,s$ is finite exactly
+when $\mathbf1_m^Tp=1$, $A^Tp\ge v\mathbf1_n$, and $p\ge0$,
+in which case it equals $v$. Maximising this over $p,v$ gives
+player 1's problem.
+\end{proof}
+
+\begin{thm}[Minimax theorem for finite games]
+There are mixed strategies $p^*\in\Delta_m$, $q^*\in\Delta_n$ and
+a value $v$ such that
+\[
+ \max_{p\in\Delta_m}\min_{q\in\Delta_n}p^TAq
+ =v=
+ \min_{q\in\Delta_n}\max_{p\in\Delta_m}p^TAq.
+\]
+Equivalently, an optimal pair satisfies
+\[
+ p^TAq^*\le p^{*T}Aq^*=v\le p^{*T}Aq\qquad
+ (p\in\Delta_m,\ q\in\Delta_n).
+\]
+\end{thm}
+\begin{proof}
+Both linear programs are feasible and bounded (all payoffs lie
+between the least and largest entries of $A$). By strong LP
+duality their optima coincide, $v=w$, and are attained.
+Primal and dual feasibility imply
+\[
+ p^TAq^*\le v,\qquad p^{*T}Aq\ge v
+\]
+for every $p,q$. Taking $p=p^*,q=q^*$ gives equality at the pair.
+Conversely, such a pair guarantees the common value from both
+sides and is optimal.
+\end{proof}
+
+For an optimal pair, complementary slackness gives
+\[
+ p_i^*>0\Rightarrow (Aq^*)_i=v,\qquad
+ q_j^*>0\Rightarrow (A^Tp^*)_j=v.
+\]
+Thus each action used with positive probability has the same
+expected payoff against the opponent's optimal strategy.
+
+\subsubsection{Finding optimal strategies}
+
+First check for a pure saddle point. If none exists, remove any
+dominated row (a row componentwise no larger than another row)
+and any dominated column (a column componentwise no smaller than
+another column). Replacing probability on the dominated action
+by probability on the dominating one cannot worsen the player's
+guarantee. Weak domination permits removal without changing the
+value, though it need not exclude the action from every optimum.
+Then solve the reduced LP graphically for two remaining actions
+or by simplex in higher dimensions.
+
+\begin{eg}
+Consider
+\[
+ A=\begin{pmatrix}2&3&4\\3&1&1/2\\1&3&2\end{pmatrix}.
+\]
+Row $3$ is dominated by row $1$, so take $p=(r,1-r,0)^T$.
+The expected payoffs against the three columns are
+\[
+ u_1=3-r,\qquad u_2=1+2r,\qquad u_3=\tfrac12+\tfrac72r.
+\]
+The guaranteed value is the lower envelope $\min_j u_j(r)$.
+The decreasing line $u_1$ meets $u_2$ at $r=2/3$, where
+$u_1=u_2=7/3$ and $u_3=17/6>7/3$. For $r<2/3$, $u_2<7/3$;
+for $r>2/3$, $u_1<7/3$. Thus this intersection maximises the
+lower envelope.
+
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=.8cm,font=\small]
+ \draw[->] (0,0)--(1.13,0) node[right] {$r$};
+ \draw[->] (0,0)--(0,4.6) node[above] {Payoff};
+ \draw (0,3)--(1,2) node[right] {$u_1$};
+ \draw (0,1)--(1,3) node[right] {$u_2$};
+ \draw (0,.5)--(1,4) node[right] {$u_3$};
+ \draw[very thick] (0,.5)--(1/3,5/3)--(2/3,7/3)--(1,2);
+ \draw[dashed] (2/3,0)--(2/3,7/3)--(0,7/3);
+ \fill (2/3,7/3) circle (1.5pt);
+ \node[below] at (2/3,0) {$2/3$};
+ \node[below] at (1,0) {$1$};
+ \node[left] at (0,7/3) {$7/3$};
+\end{tikzpicture}
+\end{center}
+
+For player 2, complementary slackness gives $q_3=0$, and the
+first two rows must have equal payoff:
+\[
+ 2q_1+3q_2=3q_1+q_2,\qquad q_1+q_2=1.
+\]
+Hence $q_1=2/3$, $q_2=1/3$. The omitted third row has expected
+payoff $5/3<7/3$, so dual feasibility holds for the original
+game. The optimal strategies and value are
+\[
+ \boxed{p^*=q^*=(2/3,1/3,0)^T,\qquad v=7/3.}
+\]
+\end{eg}
+
+\subsection{Network flows}
+
+\begin{defi}
+A directed graph $G=(V,E)$ consists of vertices $V$ and edges
+$E\subseteq V\times V$. A flow assigns a quantity $x_{ij}$ to
+each directed edge $(i,j)\in E$.
+\end{defi}
+Let $b_i$ denote net external supply at vertex $i$ (negative for
+demand). Conservation of flow is
+\[
+ b_i+\sum_{j:(j,i)\in E}x_{ji}
+      =\sum_{j:(i,j)\in E}x_{ij}.
+\]
+Summing over all vertices cancels every internal flow, so
+$\sum_i b_i=0$ is necessary for feasibility.
+
+If $C_{ij}$ is the unit cost and $\ell_{ij},u_{ij}$ are lower
+and upper capacities, the minimum-cost flow problem is
+\[
+ \begin{aligned}
+ \text{minimise}\quad &\sum_{(i,j)\in E}C_{ij}x_{ij}\\
+ \text{subject to}\quad&
+ \sum_{j:(i,j)\in E}x_{ij}-\sum_{j:(j,i)\in E}x_{ji}=b_i,\\
+ &\ell_{ij}\le x_{ij}\le u_{ij}.
+ \end{aligned}
+\]
+This is a linear program.
+
+\subsubsection{The transport problem}
+
+There are $n$ suppliers with non-negative supplies $s_i$ and
+$m$ consumers with non-negative demands $d_j$, satisfying
+$\sum_i s_i=\sum_j d_j$. Sending one unit from supplier $i$ to
+consumer $j$ costs $C_{ij}$. The objective and constraints are
+\[
+ \boxed{\begin{aligned}
+ \text{minimise}\quad &\sum_{i=1}^n\sum_{j=1}^m C_{ij}x_{ij}\\
+ \text{subject to}\quad&\sum_jx_{ij}=s_i,\quad
+                         \sum_ix_{ij}=d_j,\quad x_{ij}\ge0.
+ \end{aligned}}
+\]
+There are $n+m$ equality constraints, but summing the supply
+equations gives the same total as summing the demand equations.
+For a complete bipartite graph there is exactly one linear
+dependence: coefficients $a_i,b_j$ in any linear combination
+of constraint rows giving zero must satisfy $a_i+b_j=0$ for
+every $i,j$, hence all $a_i$ equal a common constant and all
+$b_j$ its negative. The rank is therefore $n+m-1$.
+
+\begin{thm}
+Every minimum-cost flow problem with finite edge capacities
+can be reduced to an equivalent transport problem with allowed
+routes.
+\end{thm}
+\begin{proof}
+First remove lower bounds: set $y_{ij}=x_{ij}-\ell_{ij}$.
+Then $0\le y_{ij}\le u_{ij}-\ell_{ij}$, and the cost changes
+by the constant $\sum C_{ij}\ell_{ij}$. Conservation becomes
+\[
+ \sum_j y_{ij}-\sum_j y_{ji}
+ =b_i+\sum_j\ell_{ji}-\sum_j\ell_{ij}.
+\]
+Relabel the modified supplies, capacities and flows as $b,u,x$;
+we may now assume zero lower bounds.
+
+Create a supplier for each directed edge $(i,j)$, with supply
+$u_{ij}$, and a consumer for each original vertex. The edge
+supplier sends $u_{ij}-x_{ij}$ to consumer $i$ at zero cost,
+and $x_{ij}$ to consumer $j$ at cost $C_{ij}$ per unit.
+No other routes from this supplier are allowed.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+ \node[draw,rounded corners] (e) at (0,0) {Edge $(i,j)$: $u_{ij}$};
+ \node[draw,circle] (i) at (6,1) {$i$};
+ \node[draw,circle] (j) at (6,-1) {$j$};
+ \draw[->] (e)--(i) node[midway,above,sloped] {$u_{ij}-x_{ij}$, cost $0$};
+ \draw[->] (e)--(j) node[midway,below,sloped] {$x_{ij}$, cost $C_{ij}$};
+\end{tikzpicture}
+\end{center}
+
+Set the demand at consumer $i$ to $\sum_j u_{ij}-b_i$.
+Its actual receipts are $\sum_j(u_{ij}-x_{ij})+\sum_j x_{ji}$.
+Equating receipts and demand is precisely conservation of flow
+at $i$. The supply equations enforce the capacity constraints.
+The total demand equals total supply because $\sum_i b_i=0$,
+and the transport cost equals the original flow cost, up to
+the removed constant. A negative demand identifies an infeasible
+original problem; otherwise the two feasible sets correspond.
+\end{proof}
+
+If capacities are infinite but all costs are positive and lower
+bounds are zero, an optimal flow need not contain a directed
+cycle of positive flow: subtracting its minimum edge flow preserves
+conservation and lowers cost. Decomposing a cycle-free flow into
+supply-to-demand paths bounds each edge flow by the total positive
+supply $\sum_{b_i>0}b_i$. Thus infinite upper capacities may be
+replaced by this bound without excluding all optimal solutions.
+Forbidden routes in a transport formulation are omitted (or fixed
+at zero), rather than treated as ordinary finite-cost routes.
+
+\subsubsection{Dual optimality conditions}
+
+\begin{thm}
+A feasible transport plan $X=(x_{ij})$ is optimal if there are
+multipliers $\lambda_i,\mu_j$ with
+\[
+ \boxed{\lambda_i+\mu_j\le C_{ij},\qquad
+        x_{ij}(C_{ij}-\lambda_i-\mu_j)=0}
+\]
+on all allowed routes. For a feasible finite transport problem
+these conditions are also necessary for optimality.
+\end{thm}
+\begin{proof}
+The Lagrangian is
+\[
+ \begin{aligned}
+ L&=\sum_{i,j} C_{ij}x_{ij}
+   -\sum_i\lambda_i\Big(\sum_jx_{ij}-s_i\Big)
+   -\sum_j\mu_j\Big(\sum_ix_{ij}-d_j\Big)\\
+ &=\sum_{i,j}(C_{ij}-\lambda_i-\mu_j)x_{ij}
+     +\sum_i\lambda_i s_i+\sum_j\mu_j d_j.
+ \end{aligned}
+\]
+For the minimum over $x_{ij}\ge0$ to be finite, the coefficients
+$r_{ij}=C_{ij}-\lambda_i-\mu_j$ must be non-negative.
+The minimum then equals the last two sums. Complementary
+slackness gives $r_{ij}x_{ij}=0$; apply the LP optimality
+theorem.
+\end{proof}
+
+Only the sums $\lambda_i+\mu_j$ occur in the inequalities.
+Replacing $(\lambda_i,\mu_j)$ by $(\lambda_i+a,\mu_j-a)$
+also leaves the dual objective unchanged by balance of total
+supply and demand. Hence set $\lambda_1=0$ without loss of
+generality.
+
+\subsubsection{The transportation simplex algorithm}
+
+Regard the $n+m$ suppliers and consumers as vertices of an
+undirected bipartite graph; an occupied cell corresponds to
+an edge. A basis of the complete transport problem corresponds
+to a spanning tree of $n+m-1$ edges.
+
+Indeed, a cycle gives a dependence between columns of the
+constraint matrix: alternate coefficients $+1,-1$ on the cycle;
+their sum at each vertex vanishes. Conversely a forest has
+independent columns, by removing a leaf and its incident column
+successively in any proposed dependence. A forest with $n+m-1$
+edges is a spanning tree. In a nondegenerate basic feasible
+solution the tree consists exactly of positive flows; in a
+degenerate one, zero-flow basic edges must also be retained.
+
+\paragraph{Initial solution: north-west corner rule.}
+For a complete transport problem, start in cell $(1,1)$ and
+allocate the smaller of the remaining supply and demand.
+Move right if the demand is exhausted, down if the supply
+is exhausted. Repeat until both totals are exhausted. If both
+are exhausted simultaneously before the last cell, retain a
+suitable zero basic cell to complete a tree. This rule finds a
+feasible basis, not necessarily a low-cost one.
+
+\paragraph{Optimality test and pivot.}
+For a current tree, solve
+$\lambda_i+\mu_j=C_{ij}$ on all basic edges. Since the tree is
+connected and has no cycles, fixing $\lambda_1=0$ determines all
+other potentials uniquely by propagation along the edges.
+Calculate $r_{ij}=C_{ij}-\lambda_i-\mu_j$ for nonbasic cells.
+
+If every $r_{ij}\ge0$, the plan is optimal. Otherwise choose a
+cell with $r_{ij}<0$ and add its edge to the tree. This creates
+a unique even cycle. Increase its new flow by $\theta$ and
+alternately decrease and increase the other flows around the
+cycle. Every affected supply and demand has one increase and
+one decrease, so the row and column totals are unchanged.
+
+The cost change is $\theta r_{ij}$: on the cycle the sums
+$\lambda_i+\mu_j$ cancel in pairs, and every old basic edge has
+zero reduced cost. Therefore the largest feasible improvement is
+\[
+ \theta=\min\{x_{kl}:(k,l)\text{ is a decreasing edge of the cycle}\}.
+\]
+Remove one of the decreasing edges attaining zero, and recompute
+the potentials on the new tree. In nondegenerate problems this
+strictly decreases cost; zero steps require the usual simplex
+anti-cycling precautions.
+
+\begin{eg}[Transportation tableau]
+Let
+\[
+ s=(14,10,9)^T,\quad d=(12,5,8,8)^T,\qquad
+ C=\begin{pmatrix}5&3&4&6\\2&7&4&1\\5&6&2&4\end{pmatrix}.
+\]
+The north-west corner rule gives the following plan, with the
+right and bottom margins denoting supply and demand:
+\[
+ \begin{array}{c|rrrr|r}
+ &1&2&3&4&s\\\hline
+ 1&12&2&0&0&14\\
+ 2&0&3&7&0&10\\
+ 3&0&0&1&8&9\\\hline
+ d&12&5&8&8&
+ \end{array}
+\]
+Its six positive cells form a basis and its cost is $149$.
+Setting $\lambda_1=0$, the occupied-cell equations give
+\[
+ \begin{aligned}
+ \mu_1=5,\quad\mu_2=3,\quad&
+ \lambda_2=7-\mu_2=4,\quad\mu_3=4-\lambda_2=0,\\
+ \lambda_3=2-\mu_3=2,\quad&\mu_4=4-\lambda_3=2.
+ \end{aligned}
+\]
+The reduced costs are
+\[
+ R=\begin{pmatrix}0&0&4&4\\-7&0&0&-5\\-2&1&0&0\end{pmatrix}.
+\]
+Choose cell $(2,1)$, with reduced cost $-7$. The cycle is
+\[
+ (2,1)^+,\ (1,1)^-,\ (1,2)^+,\ (2,2)^-.
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=1.8cm,y=1.15cm,font=\small]
+ \foreach \x/\y/\lab in {0/1/{12-\theta},1/1/{2+\theta},0/0/{\theta},1/0/{3-\theta}}
+  {\node[draw,minimum width=1.55cm,minimum height=.78cm] at (\x,\y) {$\lab$};}
+ \draw[->] (0,.35)--(0,.65);
+ \draw[->] (.45,1)--(.55,1);
+ \draw[->] (1,.65)--(1,.35);
+ \draw[->] (.55,0)--(.45,0);
+ \node[left] at (-.5,1) {Row 1};
+ \node[left] at (-.5,0) {Row 2};
+ \node[above] at (0,1.43) {Col.\ 1};
+ \node[above] at (1,1.43) {Col.\ 2};
+\end{tikzpicture}
+\end{center}
+
+The decreasing cells contain $12$ and $3$, hence $\theta=3$
+and $(2,2)$ leaves. The new plan is
+\[
+ X'=\begin{pmatrix}9&5&0&0\\3&0&7&0\\0&0&1&8\end{pmatrix},
+ \qquad \text{cost}=149-7(3)=128.
+\]
+The new potentials are $\lambda=(0,-3,-5)^T$,
+$\mu=(5,3,7,9)^T$. Cell $(2,4)$ has reduced cost $1-(-3+9)=-5$.
+Its cycle is $(2,4)^+,(3,4)^-,(3,3)^+,(2,3)^-$.
+Thus $\theta=\min(8,7)=7$ and $(2,3)$ leaves.
+
+The final plan and potentials are
+\[
+ X^*=\begin{pmatrix}9&5&0&0\\3&0&0&7\\0&0&8&1\end{pmatrix},
+ \qquad
+ \lambda=(0,-3,0)^T,\quad\mu=(5,3,2,4)^T.
+\]
+The final reduced costs are
+\[
+ R^*=\begin{pmatrix}0&0&2&2\\0&7&5&0\\0&3&0&0\end{pmatrix}\ge0.
+\]
+The optimal cost is $128-5(7)=93$, with dual certificate
+$\lambda^Ts+\mu^Td=93$. The nonbasic zero reduced cost at
+$(3,1)$ indicates a possible alternative optimum.
+\end{eg}
+
+\subsection{Max-flow min-cut theorem}
+
+Consider a directed network with source $s$, sink $t$, and finite
+non-negative capacities $c_{ij}$. Define the net outflow at $i$ as
+\[
+ \phi_i(X)=\sum_{j:(i,j)\in E}x_{ij}
+             -\sum_{j:(j,i)\in E}x_{ji}.
+\]
+The maximum flow problem is
+\[
+ \begin{aligned}
+ \text{maximise}\quad &\delta\\
+ \text{subject to}\quad &\phi_s(X)=\delta,\quad
+ \phi_t(X)=-\delta,\quad\phi_i(X)=0\ (i\ne s,t),\\
+ &0\le x_{ij}\le c_{ij}.
+ \end{aligned}
+\]
+The value is the net flow out of the source, not merely the sum
+of its outgoing flows. The zero flow is feasible; finite
+capacities give a compact feasible set, so a maximum is attained.
+
+\begin{defi}
+An $s$--$t$ cut is a partition $(S,V\setminus S)$ with
+$s\in S$ and $t\notin S$. Its capacity is
+\[
+ c(S)=\sum_{\substack{(i,j)\in E\\i\in S,\ j\notin S}}c_{ij}.
+\]
+Only edges directed out of $S$ contribute.
+\end{defi}
+
+\begin{prop}[Cut bound]
+The value $\delta$ of every feasible flow satisfies
+$\delta\le c(S)$ for every $s$--$t$ cut.
+\end{prop}
+\begin{proof}
+Summing conservation over $i\in S$ cancels edges internal to $S$:
+\[
+ \delta=\sum_{i\in S}\phi_i(X)
+ =\sum_{\substack{i\in S\\j\notin S}}x_{ij}
+  -\sum_{\substack{i\notin S\\j\in S}}x_{ij}
+ \le\sum_{\substack{i\in S\\j\notin S}}c_{ij}=c(S),
+\]
+where each sum is over existing edges. The inequalities use
+non-negative inward flow and the outward capacity bounds.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+ \draw[dashed,rounded corners] (-.6,-1.1) rectangle (2.4,1.5);
+ \node at (.65,1.25) {$S$};
+ \node[circle,draw] (s) at (0,0) {$s$};
+ \node[circle,draw] (a) at (1.7,.65) {$a$};
+ \node[circle,draw] (b) at (3.7,.65) {$b$};
+ \node[circle,draw] (t) at (5.3,0) {$t$};
+ \draw[->] (s)--(a);
+ \draw[->,thick] (a)--(b) node[midway,above] {$x_{ab}\le c_{ab}$};
+ \draw[->] (b)--(t);
+ \draw[->] (t) to[bend left=18] node[below] {$x_{ts}$} (s);
+\end{tikzpicture}
+\end{center}
+
+Equality holds if all outward cut edges are saturated and all
+inward edges carry zero flow.
+
+\subsubsection{Augmenting paths}
+
+A residual edge from $i$ to $j$ represents one possible change
+to the current flow:
+\[
+ \begin{array}{c|c|c}
+ &\text{Condition}&\text{Residual capacity}\\\hline
+ \text{Forward along }(i,j)&x_{ij}<c_{ij}&c_{ij}-x_{ij}\\
+ \text{Backward along }(j,i)&x_{ji}>0&x_{ji}
+ \end{array}
+\]
+If both kinds exist, distinguish the two residual edges. The
+backward edge permits cancelling part of an earlier flow, not
+sending negative flow along a new route.
+
+An augmenting path is a path from $s$ to $t$ in the residual graph,
+using only edges with positive residual capacity.
+
+\begin{lemma}
+A feasible flow with an augmenting path is not optimal.
+\end{lemma}
+\begin{proof}
+Take a simple augmenting path and let $\epsilon$ be the minimum
+residual capacity of its edges. Increase flow by $\epsilon$
+along forward edges and decrease it by $\epsilon$ along backward
+edges. The residual bounds ensure feasibility on each edge.
+Every internal vertex of the path gains and loses the same net
+amount, so conservation is maintained. Net outflow at $s$ increases
+by $\epsilon>0$ and net inflow at $t$ increases by the same amount.
+Thus the value has strictly increased.
+\end{proof}
+
+\begin{thm}[Max-flow min-cut]
+In a finite capacitated network,
+\[
+ \boxed{\max_X\delta=\min_{\substack{s\in S\\t\notin S}}c(S).}
+\]
+A feasible flow is optimal precisely when it has no augmenting path.
+\end{thm}
+\begin{proof}
+Suppose there is no augmenting path for a feasible flow $X$.
+Let $S$ consist of the source and all vertices reachable from it
+along residual edges. Then $s\in S$ but $t\notin S$.
+Any original outward edge from $S$ must be saturated; otherwise
+its forward residual edge would reach a vertex outside $S$.
+Likewise every original inward edge has zero flow; otherwise its
+backward residual edge would leave $S$. Thus
+\[
+ \delta=\sum_{\substack{i\in S\\j\notin S}}c_{ij}
+         -0=c(S).
+\]
+The cut bound proves both flow and cut are optimal.
+Conversely the preceding lemma rules out an augmenting path in
+an optimal flow. Apply the argument to an attained maximum to obtain
+equality of the two optimal values.
+\end{proof}
+
+\subsubsection{Ford--Fulkerson algorithm}
+
+Start with zero flow. Find an augmenting path in the residual
+graph, let $\epsilon$ be its minimum residual capacity and modify
+the flow as above. Repeat until the sink is unreachable.
+At termination the reachable set gives a minimum cut.
+
+For integer capacities, all flows and augmentations remain integral.
+Each augmentation increases the bounded objective by at least $1$,
+so termination is guaranteed. Rational capacities can be scaled
+to integers. For arbitrary real capacities, unrestricted path
+choices need not terminate; using shortest residual paths in number
+of edges (Edmonds--Karp) guarantees termination, a result not
+proved here.
+
+\begin{eg}[Reversing an earlier choice]
+All five edges in the following graph have capacity $1$:
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1.5cm,y=1.2cm]
+ \node[circle,draw] (s) at (0,0) {$s$};
+ \node[circle,draw] (a) at (1.6,.85) {$a$};
+ \node[circle,draw] (b) at (1.6,-.85) {$b$};
+ \node[circle,draw] (t) at (3.2,0) {$t$};
+ \draw[->] (s)--(a) node[midway,above] {$1$};
+ \draw[->] (s)--(b) node[midway,below] {$1$};
+ \draw[->] (a)--(b) node[midway,right] {$1$};
+ \draw[->] (a)--(t) node[midway,above] {$1$};
+ \draw[->] (b)--(t) node[midway,below] {$1$};
+\end{tikzpicture}
+\end{center}
+The path $s,a,b,t$ first gives a flow of value $1$. There is no
+further path consisting solely of unsaturated forward edges.
+However, the residual path $s,b,a,t$ is available:
+$b\to a$ is a backward edge because $x_{ab}=1$. Increasing along
+$s\to b$ and $a\to t$ and decreasing $x_{ab}$ by $1$ gives
+\[
+ x_{sa}=x_{at}=x_{sb}=x_{bt}=1,\qquad x_{ab}=0.
+\]
+Now $\delta=2$ and the cut $S=\{s\}$ has capacity $2$.
+Hence the flow is optimal. Backward residual edges allow the
+algorithm to undo a poor earlier routing without losing feasibility.
+\end{eg}

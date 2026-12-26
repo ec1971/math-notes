@@ -1,0 +1,409 @@
+% !TeX root = ../main.tex
+\section{Linear Programming and the Simplex Method}
+
+\subsection{Linear programs and their duals}
+
+A linear program (LP) has a linear objective and linear constraints.
+In its most general form, we minimise $c^Tx$ subject to
+\[
+ \begin{array}{lll}
+ a_i^Tx\ge b_i &(i\in M_1),& x_j\ge0\quad(j\in N_1),\\
+ a_i^Tx\le b_i &(i\in M_2),& x_j\le0\quad(j\in N_2),\\
+ a_i^Tx=b_i &(i\in M_3),& x_j\in\mathbb R\quad(j\in N_3).
+ \end{array}
+\]
+Here $M_1,M_2,M_3$ partition the $m$ constraint indices and
+$N_1,N_2,N_3$ partition the $n$ variables. Write $A$ for the
+$m\times n$ matrix with rows $a_i^T$ and columns $A_j$.
+
+\begin{thm}[Dual of a linear program]
+The dual of the above minimisation problem is to maximise
+$b^T\lambda$ subject to
+\[
+ \begin{array}{c|c}
+ \text{Primal constraint}&\text{Dual variable}\\ \hline
+ a_i^Tx\ge b_i & \lambda_i\ge0\\
+ a_i^Tx\le b_i & \lambda_i\le0\\
+ a_i^Tx=b_i & \lambda_i\in\mathbb R
+ \end{array}
+ \qquad
+ \begin{array}{c|c}
+ \text{Primal variable}&\text{Dual constraint}\\ \hline
+ x_j\ge0 & \lambda^TA_j\le c_j\\
+ x_j\le0 & \lambda^TA_j\ge c_j\\
+ x_j\in\mathbb R & \lambda^TA_j=c_j
+ \end{array}
+\]
+\end{thm}
+\begin{proof}
+Introduce $s_i\ge0$ so that for $i\in M_1$,
+$a_i^Tx-b_i-s_i=0$, and for $i\in M_2$,
+$a_i^Tx-b_i+s_i=0$. The Lagrangian becomes
+\[
+ \begin{aligned}
+ L(x,s,\lambda)
+ &=c^Tx-\lambda^T(Ax-b)
+        +\sum_{i\in M_1}\lambda_i s_i
+        -\sum_{i\in M_2}\lambda_i s_i\\
+ &=b^T\lambda+\sum_j(c_j-\lambda^TA_j)x_j
+        +\sum_{i\in M_1}\lambda_i s_i
+        -\sum_{i\in M_2}\lambda_i s_i.
+ \end{aligned}
+\]
+Minimise over $s_i\ge0$ and each $x_j$ with its given sign.
+Boundedness below of the slack terms gives the first table.
+For the $x_j$ terms, a linear function $rx_j$ is bounded below
+on $x_j\ge0$ exactly when $r\ge0$, on $x_j\le0$ exactly when
+$r\le0$, and on $\mathbb R$ exactly when $r=0$. These are the
+conditions in the second table. Under all these conditions the
+minimum of the variable terms is zero, giving $g(\lambda)=b^T\lambda$.
+\end{proof}
+
+We use the strong duality theorem for linear programming (stated
+without proof): if a linear program is feasible and bounded in its
+optimising direction, its optimum is attained, the dual optimum is
+also attained, and the two values coincide. Thus if both problems
+are feasible, weak duality bounds both and strong duality applies.
+If either problem is unbounded, the other is infeasible; if a problem
+is infeasible, its dual may be either infeasible or unbounded.
+
+\subsection{Optimality conditions}
+
+\begin{thm}
+Let $x$ and $\lambda$ be primal and dual feasible. They are optimal
+if and only if
+\[
+ \boxed{\lambda_i(a_i^Tx-b_i)=0\quad\text{for all }i,\qquad
+ (c_j-\lambda^TA_j)x_j=0\quad\text{for all }j.}
+\]
+\end{thm}
+\begin{proof}
+The duality gap at this pair can be decomposed as
+\[
+ \begin{aligned}
+ c^Tx-b^T\lambda
+ &=\lambda^T(Ax-b)+(c-A^T\lambda)^Tx\\
+ &=\sum_i\lambda_i(a_i^Tx-b_i)+
+   \sum_j(c_j-\lambda^TA_j)x_j.
+ \end{aligned}
+\]
+Every summand is non-negative by the respective feasibility
+conditions. For equality rows and free variables it is zero
+automatically. Consequently the gap is zero if and only if
+every product vanishes. Weak duality gives sufficiency;
+strong LP duality gives necessity.
+\end{proof}
+
+These complementary slackness equations link the support of
+one solution to the tight constraints of the other.
+
+\subsection{Standard form}
+
+Any LP can be put in general form
+$\min c^Tx$ subject to $Ax\le b$ with free $x$:
+reverse inequalities by multiplying by $-1$, replace an equality
+by two inequalities, and encode sign restrictions as inequalities.
+To turn this into \emph{standard form}, split each free variable
+as $x_j=x_j^+-x_j^-$ and add a slack to each inequality:
+\[
+ \begin{aligned}
+ \text{minimise}\quad &c^Tx^+-c^Tx^-\\
+ \text{subject to}\quad &Ax^+-Ax^-+s=b,\\
+ &x^+,x^-,s\ge0.
+ \end{aligned}
+\]
+Thus the standard form, with the new variables and coefficients
+relabeled, is
+\[
+ \boxed{\min c^Tx\quad\text{subject to}\quad Ax=b,\quad x\ge0.}
+\]
+The two common forms and their duals are
+\[
+ \begin{array}{c|c}
+ \text{Primal (min)}&\text{Dual (max)}\\ \hline
+ Ax\le b,\; x\text{ free}& A^T\lambda=c,\;\lambda\le0\\
+ Ax=b,\; x\ge0&A^T\lambda\le c,\;\lambda\text{ free}
+ \end{array}
+\]
+with objectives $c^Tx$ and $b^T\lambda$, respectively.
+Applying the dual construction again (or negating the maximisation
+objective first) recovers the primal.
+
+\subsection{Extreme points and basic feasible solutions}
+
+The feasible set of an LP is a polyhedron, an intersection of
+finitely many affine half-spaces and hyperplanes. A bounded
+polyhedron is a polytope.
+
+\begin{defi}
+A point $x\in C$ of a convex set is an extreme point if
+\[
+ x=(1-t)y+tz,\quad y,z\in C,\quad 0<t<1
+ \quad\Longrightarrow\quad x=y=z.
+\]
+\end{defi}
+
+A boundary point need not be extreme: an interior point of a
+polygon edge lies on a segment in the boundary.
+
+\begin{center}
+\begin{tikzpicture}[scale=.85,font=\small]
+ \fill[black!10] (0,0)--(3,0)--(3.9,1.35)--(1.9,2.4)--(0,1.5)--cycle;
+ \draw[thick] (0,0)--(3,0)--(3.9,1.35)--(1.9,2.4)--(0,1.5)--cycle;
+ \foreach \x/\y in {0/0,3/0,3.9/1.35,1.9/2.4,0/1.5}
+  \fill (\x,\y) circle (1.8pt);
+ \fill (1.5,0) circle (1.4pt) node[below] {Not extreme};
+ \node[above right] at (3.9,1.35) {Extreme};
+ \draw[dashed] (-.1,2.35)--(4.1,1.25);
+ \draw[->] (2.6,1.65)--(2.85,2.55) node[above] {$-c$};
+\end{tikzpicture}
+\end{center}
+
+\begin{prop}
+If $C$ is the convex hull of finitely many extreme points
+$v_1,\ldots,v_k$ and $f$ is convex on $C$, its maximum on $C$
+is attained at an extreme point.
+\end{prop}
+\begin{proof}
+Write $x=\sum_i t_i v_i$ with $t_i\ge0$, $\sum_i t_i=1$.
+Repeated convexity gives
+\[
+ f(x)\le\sum_i t_i f(v_i)\le\max_i f(v_i).
+\]
+The largest value among the vertices is itself attained in $C$.
+\end{proof}
+
+In particular a linear objective on a nonempty polytope has
+both a maximum and minimum at vertices. For an unbounded
+polyhedron, boundedness of the objective alone does not imply
+the feasible set is a polytope.
+
+\subsubsection{Bases}
+
+Consider the standard form with $A\in\mathbb R^{m\times n}$,
+$m\le n$. Assume $A$ has full row rank (redundant consistent
+equations may be removed). Choose $m$ independent columns with
+indices $B(1),\ldots,B(m)$, and write
+\[
+ B=(A_{B(1)}\ \cdots\ A_{B(m)}),\qquad
+ x_B=(x_{B(1)},\ldots,x_{B(m)})^T.
+\]
+The associated \emph{basic solution} is obtained by setting all
+nonbasic coordinates to zero:
+\[
+ Ax=b\iff Bx_B=b,\qquad \boxed{x_B=B^{-1}b,\quad x_N=0.}
+\]
+It is \emph{basic feasible} if $x_B\ge0$ and \emph{nondegenerate}
+if all $m$ basic coordinates are strictly positive.
+
+The lecture adopts the simplifying assumptions that every $m$
+columns are independent and every basic feasible solution is
+nondegenerate. Under the first assumption any solution with at most
+$m$ nonzero coordinates is basic. We use the independent-basis
+definition, which remains valid without that assumption.
+
+\begin{thm}
+The basic feasible solutions of $\{x:Ax=b,\ x\ge0\}$ are
+exactly its extreme points.
+\end{thm}
+\begin{proof}
+Let $x$ be basic feasible and $x=(1-t)y+tz$ for feasible
+$y,z$ and $0<t<1$. If $x_j=0$, non-negativity forces
+$y_j=z_j=0$. In particular the nonbasic coordinates of both
+vanish. Hence $By_B=Bz_B=b$, and invertibility gives
+$y_B=z_B=x_B$.
+
+Conversely, suppose the columns corresponding to positive
+entries of a feasible $x$ are dependent. There is a nonzero
+vector $w$ supported on those indices with $Aw=0$. For sufficiently
+small $\epsilon>0$, both $x+\epsilon w$ and $x-\epsilon w$
+are non-negative and satisfy $Ay=b$. Since
+\[
+ x=\tfrac12(x+\epsilon w)+\tfrac12(x-\epsilon w),
+\]
+$x$ is not extreme. Thus at an extreme point the positive
+columns are independent; extend them to $m$ independent columns
+using full row rank. The other coordinates are zero, so $x$
+is a basic feasible solution.
+\end{proof}
+
+Even for an unbounded standard-form feasible set, a finite
+attained optimum can be chosen basic feasible. Indeed, among
+optimal points choose one with the fewest positive entries.
+If their columns are dependent, the vector $w$ constructed in
+the proof allows both small positive and negative steps, so
+optimality forces $c^Tw=0$. Choose its sign to make some
+coordinate negative, and increase the step until the first
+positive coordinate vanishes. This preserves the optimal value
+but reduces the support, a contradiction.
+
+A direct search would examine at most $\binom nm$ bases, reject
+infeasible ones and compare objectives. The simplex algorithm
+instead moves from one feasible basis to another, decreasing
+the objective.
+
+\subsection{Reduced costs and the simplex algorithm}
+
+For a basic feasible solution, the standard-form optimality
+conditions are
+\[
+ Ax=b,\quad x\ge0,\qquad A^T\lambda\le c,\qquad
+ x_j(c_j-A_j^T\lambda)=0.
+\]
+If $x_B>0$, complementary slackness forces
+\[
+ B^T\lambda=c_B,\qquad \lambda^T=c_B^TB^{-1}.
+\]
+This identifies the only possible optimal multiplier associated
+with that nondegenerate basis.
+
+\begin{defi}
+The vector of reduced costs for a basis $B$ is
+\[
+ \boxed{\bar c^T=c^T-c_B^TB^{-1}A.}
+\]
+All basic reduced costs vanish. If $\bar c\ge0$, the multiplier
+$\lambda=B^{-T}c_B$ is dual feasible and the basic feasible
+solution is optimal (also for a degenerate basis).
+\end{defi}
+
+This criterion also follows directly: for any feasible $y$,
+\[
+ c^Ty=c_B^TB^{-1}Ay+\bar c^Ty
+ =c_B^TB^{-1}b+\bar c^Ty.
+\]
+The first term equals the current basic cost. If all reduced
+costs are non-negative no feasible point can improve it.
+
+\subsubsection{Entering and leaving variables}
+
+Suppose $\bar c_j<0$ for a nonbasic index $j$. Increase $x_j$
+from zero by $t\ge0$ while keeping all other nonbasic coordinates
+zero. To preserve $Ax=b$, the changes in the basic variables must
+satisfy
+\[
+ Bd_B+A_j=0,\qquad d_B=-B^{-1}A_j.
+\]
+The new point is $x+td$, where $d_j=1$, with other nonbasic
+components zero. Its cost is
+\[
+ c^T(x+td)=c^Tx+t(c_B^Td_B+c_j)
+          =c^Tx+t\bar c_j.
+\]
+Thus the reduced cost is exactly the rate of change of the
+objective along this feasible direction.
+
+Put $u=B^{-1}A_j$. The new basic coordinates are
+$x_B-tu$. For every $i$ with $u_i>0$ we require
+$t\le (x_B)_i/u_i$; coordinates with $u_i\le0$ do not
+restrict $t$. If no $u_i>0$, then the ray is feasible for every
+$t\ge0$ and the objective is unbounded below.
+
+Otherwise choose the maximal feasible step
+\[
+ \boxed{t^*=\min_{i:u_i>0}\frac{(x_B)_i}{u_i}.}
+\]
+If $r$ attains this minimum, the basic variable with index $B(r)$
+becomes zero and leaves the basis, while $x_j$ enters.
+The new column set is independent: in coordinates relative to
+$B$ it is the identity with its $r$th column replaced by $u$,
+whose determinant is $u_r\ne0$. Hence the new point is basic
+feasible.
+
+For a nondegenerate problem the step is positive and exactly one
+basic coordinate vanishes. The cost strictly decreases and there
+are finitely many bases, so simplex terminates at an optimum or
+detects unboundedness. In degenerate problems $t^*$ can be zero;
+the basis can change without changing the point. Cycling requires
+an anti-cycling rule (e.g.\ Bland's smallest-index rule for both
+entering and eligible leaving variables).
+
+\subsubsection{Simplex tableau}
+
+The equations of a basic solution, allowing nonbasic variables
+to vary, may be written
+\[
+ B^{-1}Ax=B^{-1}b,\qquad
+ -c^Tx+\bar c^Tx=-c_B^TB^{-1}b.
+\]
+Store the right-hand sides in the first column and the transformed
+coefficients in the remaining columns:
+\[
+ \left[
+ \begin{array}{c|ccc}
+ -c_B^TB^{-1}b&\bar c_1&\cdots&\bar c_n\\ \hline
+ & & &\\[-8pt]
+ B^{-1}b&&B^{-1}A&
+ \end{array}\right].
+\]
+The basic columns below the cost row form the identity. Setting
+nonbasic variables to zero reads off the current solution and the
+negative of its cost from the first column.
+
+\paragraph{Pivot operation.}
+Choose a negative reduced cost in column $j$; among strictly
+positive entries in that column below the cost row, apply the
+minimum ratio test. Divide the leaving row by its pivot entry,
+then subtract multiples of that row from all other rows,
+including the cost row, to turn column $j$ into a unit column.
+This is precisely the change of basis above: the transformed
+constraint rows are $B_{\rm new}^{-1}A$, and the zero basic
+entries in the cost row uniquely determine the new reduced costs.
+
+\begin{eg}
+Minimise $-x_1-x_2-x_3$ subject to
+\[
+ x_1+2x_2+2x_3\le10,\quad
+ 2x_1+x_2+2x_3\le10,\quad
+ 2x_1+2x_2+x_3\le20,\quad x_1,x_2,x_3\ge0.
+\]
+Adding slacks $x_4,x_5,x_6$ gives the initial basis $(4,5,6)$
+and basic values $(10,10,20)$. The tableau is
+\[
+ \begin{array}{c|r|rrrrrr}
+ &-z&x_1&x_2&x_3&x_4&x_5&x_6\\\hline
+ &0&-1&-1&-1&0&0&0\\\hline
+ x_4&10&1&2&2&1&0&0\\
+ x_5&10&2&1&2&0&1&0\\
+ x_6&20&2&2&1&0&0&1
+ \end{array}
+\]
+(here $z=c^Tx$). Enter $x_1$. The positive-column ratios
+are $10,5,10$, hence $x_5$ leaves. Divide its row by $2$ and
+eliminate the other entries of column $1$:
+\[
+ \begin{array}{c|r|rrrrrr}
+ &-z&x_1&x_2&x_3&x_4&x_5&x_6\\\hline
+ &5&0&-1/2&0&0&1/2&0\\\hline
+ x_4&5&0&3/2&1&1&-1/2&0\\
+ x_1&5&1&1/2&1&0&1/2&0\\
+ x_6&10&0&1&-1&0&-1&1
+ \end{array}
+\]
+The only negative reduced cost is that of $x_2$. The ratios
+are $10/3,10,10$, so $x_4$ leaves. Pivoting at $3/2$ gives
+\[
+ \begin{array}{c|r|rrrrrr}
+ &-z&x_1&x_2&x_3&x_4&x_5&x_6\\\hline
+ &20/3&0&0&1/3&1/3&1/3&0\\\hline
+ x_2&10/3&0&1&2/3&2/3&-1/3&0\\
+ x_1&10/3&1&0&2/3&-1/3&2/3&0\\
+ x_6&20/3&0&0&-5/3&-2/3&-2/3&1
+ \end{array}
+\]
+All reduced costs are non-negative. Setting the nonbasic
+variables to zero gives
+\[
+ \boxed{(x_1,x_2,x_3)=(10/3,10/3,0),\qquad z=-20/3.}
+\]
+The first two inequalities are tight; the third has slack $20/3$.
+The original inequality dual certificate is
+$\lambda=(-1/3,-1/3,0)^T$, giving $b^T\lambda=-20/3$.
+\end{eg}
+
+\paragraph{Initial basic feasible solution.}
+For $Ax\le b$, $x\ge0$, $b\ge0$, the added slack columns form
+the identity and $(x,s)=(0,b)$ is basic feasible. For general
+standard form this need not be possible. A phase-I auxiliary
+linear program can find a feasible basis or prove infeasibility;
+the two-phase simplex method is outside the present course.
