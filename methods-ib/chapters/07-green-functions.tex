@@ -1,0 +1,139 @@
+\section{Green's functions}
+\subsection{Static string and superposition}
+For a light string with fixed ends $0,1$, a downward concentrated load $mg$ at $\xi$ produces a piecewise straight shape (small slope). The displacement $y(\xi)$ satisfies
+\[
+-Ty(\xi)\left(\frac1\xi+\frac1{1-\xi}\right)=mg.
+\]
+Therefore $y(x)=-(mg/T)G(x,\xi)$, where
+\[
+G(x,\xi)=\begin{cases}x(1-\xi),&x\leq\xi,\\
+\xi(1-x),&x\geq\xi.\end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[x=6cm,y=3cm]
+\draw (0,0)--(1,0);
+\draw[thick,blue] (0,0)--(.4,-.24)--(1,0);
+\draw[dashed] (.4,0) node[above]{$\xi$}--(.4,-.24);
+\draw[->,thick] (.4,-.24)--(.4,-.4) node[below]{$mg$};
+\fill (0,0) circle(1.2pt) (1,0) circle(1.2pt);
+\node[above] at (0,0){$0$};\node[above] at (1,0){$1$};
+\end{tikzpicture}
+\end{center}
+The kernel is the displacement per unit source for the equation $-y''=f$. For a continuous load, decompose it into small point loads $f(\xi)\,d\xi$ and superpose their responses:
+\[
+y(x)=\int_0^1G(x,\xi)f(\xi)\,d\xi.
+\]
+For a massive string of uniform density $\mu$, $f=-\mu g/T$ is constant, and
+\[
+y(x)=-\frac{\mu g}{T}\left((1-x)\int_0^x\xi\,d\xi+x\int_x^1(1-\xi)\,d\xi\right)
+=-\frac{\mu g}{2T}x(1-x).
+\]
+This agrees with directly integrating the static equation.
+
+\subsection{Definition and construction for BVPs}
+Let $\mathcal L=\alpha(x)d^2/dx^2+\beta(x)d/dx+\gamma(x)$, $\alpha\ne0$, with smooth coefficients. Fix homogeneous boundary conditions at $a,b$ and assume the associated homogeneous problem has only the zero solution.
+\begin{defi}
+The Green's function is the solution of
+\[
+\boxed{\mathcal L_xG(x,\xi)=\delta(x-\xi)}
+\]
+satisfying the homogeneous boundary conditions in its first variable.
+\end{defi}
+Then the solution of $\mathcal L y=f$ is
+\[
+\boxed{y(x)=\int_a^b G(x,\xi)f(\xi)\,d\xi.}
+\]
+Applying $\mathcal L_x$ under the integral and sampling gives $f(x)$; the boundary conditions hold by construction.
+
+For fixed $\xi$ in the interior, write $G=G_-$ on the left and $G_+$ on the right. Four conditions determine the kernel:
+\begin{enumerate}
+\item $\mathcal L G_\pm=0$ away from $\xi$.
+\item $G_-$ satisfies the left boundary condition, $G_+$ the right.
+\item $[G]_\xi=0$. A nonzero jump would produce $\alpha(\xi)[G]_\xi\delta'$ in $\mathcal L G$, absent from the forcing.
+\item $[G_x]_\xi=1/\alpha(\xi)$. After imposing continuity, the singular term is $\alpha(\xi)[G_x]_\xi\delta$. Equivalently, integrate across the source and shrink the interval.
+\end{enumerate}
+
+\subsubsection{Wronskian formula}
+Let $y_-$ and $y_+$ be nonzero homogeneous solutions satisfying the left and right boundary conditions respectively. They are independent by the uniqueness assumption. Seek $G_-=Cy_-$, $G_+=Dy_+$. Matching gives
+\[
+Cy_-(\xi)=Dy_+(\xi),\qquad
+Dy_+'(\xi)-Cy_-'(\xi)=\frac1{\alpha(\xi)}.
+\]
+Solving this two-by-two system, with
+$W=y_-y_+'-y_-'y_+$, yields
+\[
+\boxed{G(x,\xi)=
+\frac1{\alpha(\xi)W(\xi)}
+\begin{cases}y_-(x)y_+(\xi),&x\leq\xi,\\
+y_-(\xi)y_+(x),&x\geq\xi.\end{cases}}
+\]
+Thus
+\[
+y(x)=y_+(x)\int_a^x\frac{y_-(\xi)f(\xi)}{\alpha W}\,d\xi
++y_-(x)\int_x^b\frac{y_+(\xi)f(\xi)}{\alpha W}\,d\xi.
+\]
+In the denominators $\alpha,W$ are evaluated at $\xi$. The split occurs at the observation point $x$.
+
+Abel's identity follows directly from the homogeneous ODE:
+\[
+W'=y_-y_+''-y_-''y_+=-\frac{\beta}{\alpha}W.
+\]
+If the operator is in self-adjoint form ($\beta=\alpha'$), then $(\alpha W)'=0$, so $G(x,\xi)=G(\xi,x)$.
+
+\begin{eg}
+For $-y''=f$, $y(0)=y(1)=0$, choose $y_-=x$, $y_+=1-x$. Then $W=-1$ and $\alpha=-1$, recovering the triangular kernel of Section 7.1.
+\end{eg}
+\begin{eg}
+For $y''-y=f$, $y(0)=y(1)=0$, choose $y_-=\sinh x$, $y_+=\sinh(1-x)$. Then
+\[
+W=-\sinh x\cosh(1-x)-\cosh x\sinh(1-x)=-\sinh1.
+\]
+Hence
+\[
+G(x,\xi)=-\frac{\sinh(\min(x,\xi))\sinh(1-\max(x,\xi))}{\sinh1}.
+\]
+The solution is
+\[
+y=-\frac{\sinh(1-x)}{\sinh1}\int_0^x\sinh\xi f(\xi)\,d\xi
+-\frac{\sinh x}{\sinh1}\int_x^1\sinh(1-\xi)f(\xi)\,d\xi.
+\]
+\end{eg}
+
+\subsubsection{Inhomogeneous boundary conditions and higher order}
+If the boundary conditions are inhomogeneous, first find a homogeneous-equation solution $y_b$ satisfying them. Then $v=y-y_b$ has homogeneous conditions and $\mathcal L v=f$. For the preceding example with $y(1)=1$ instead, add $\sinh x/\sinh1$.
+
+For an $n$th-order operator with leading coefficient $\alpha$, the matching conditions are continuity of $G,G',\ldots,G^{(n-2)}$, and $[G^{(n-1)}]=1/\alpha(\xi)$ (the first-order case requires only the jump). This eliminates all derivatives of the delta except the required delta itself.
+
+\subsection{Eigenfunction representation}
+For $\mathcal L y_n=\lambda_n\omega y_n$ with $\lambda_n\ne0$, expand $G(x,\xi)=\sum A_n(\xi)y_n(x)$. Applying $\mathcal L$,
+\[
+\sum_n A_n\lambda_n\omega(x)y_n(x)
+=\delta(x-\xi)=\omega(x)\sum_n\frac{y_n(x)y_n(\xi)}{N_n}.
+\]
+Matching modes gives
+\[
+\boxed{G(x,\xi)=\sum_n\frac{y_n(x)y_n(\xi)}{\lambda_n N_n}
+=\sum_n\frac{Y_n(x)Y_n(\xi)}{\lambda_n}.}
+\]
+This is the same inverse kernel obtained in Section 2 without introducing the delta.
+
+\subsection{Initial value problems}
+Now solve $\mathcal Ly=f(t)$ for $t\geq a$, $y(a)=y'(a)=0$. For an impulse at $\tau>a$, the Green's function satisfies both initial conditions. By IVP uniqueness, $G=0$ for $t<\tau$. For $t>\tau$ solve the homogeneous equation with
+\[
+G(\tau^+,\tau)=0,\qquad G_t(\tau^+,\tau)=1/\alpha(\tau).
+\]
+If $y_+(t;\tau)$ is a homogeneous solution with $y_+(\tau;\tau)=0$ and nonzero derivative there,
+\[
+G(t,\tau)=H(t-\tau)\frac{y_+(t;\tau)}{\alpha(\tau)y_+'(\tau;\tau)}.
+\]
+Equivalently, for independent $y_1,y_2$,
+\[
+G(t,\tau)=H(t-\tau)\frac{y_1(\tau)y_2(t)-y_2(\tau)y_1(t)}
+{\alpha(\tau)W(\tau)}.
+\]
+The solution $y(t)=\int_a^tG(t,\tau)f(\tau)\,d\tau$ involves only past forcing. Unlike the BVP kernel, this causal kernel is generally not symmetric.
+\begin{eg}
+For $y''-y=f(t)$ with zero initial data, $G(t,\tau)=H(t-\tau)\sinh(t-\tau)$. Hence
+$y(t)=\int_0^t\sinh(t-\tau)f(\tau)\,d\tau$.
+\end{eg}
+

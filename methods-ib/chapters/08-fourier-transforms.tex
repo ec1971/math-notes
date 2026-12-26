@@ -1,0 +1,254 @@
+\section{Fourier transforms}
+\subsection{Definition and examples}
+For a function on the whole real line we use the transform convention
+\[
+\boxed{\widetilde f(k)=\int_{\mathbb R} f(x)e^{-ikx}\,dx,\qquad
+f(x)=\frac1{2\pi}\int_{\mathbb R}\widetilde f(k)e^{ikx}\,dk.}
+\]
+The second equation is Fourier inversion. A sufficient condition is $f,\widetilde f\in L^1$, with equality at continuity points (and almost everywhere). For piecewise smooth functions, inversion with symmetric frequency cutoffs gives the midpoint at jumps under the usual Dirichlet conditions. We use generalized transforms when the ordinary integrals do not converge.
+
+\begin{eg}[Gaussian]
+Let $f(x)=e^{-x^2/\sigma^2}/(\sigma\sqrt\pi)$. Differentiate under the integral and integrate by parts, using $xf=-(\sigma^2/2)f'$:
+\[
+\widetilde f'(k)=-i\int xf(x)e^{-ikx}\,dx
+=\frac{i\sigma^2}{2}\int f'(x)e^{-ikx}\,dx
+=-\frac{\sigma^2k}{2}\widetilde f(k).
+\]
+Since $\widetilde f(0)=1$, solving gives
+\[
+\boxed{\widetilde f(k)=e^{-\sigma^2k^2/4}.}
+\]
+A narrow Gaussian in space has a broad Gaussian transform and vice versa.
+\end{eg}
+\begin{eg}[Exponentials]
+For $a>0$,
+\[
+\mathcal F(H(x)e^{-ax})=\int_0^\infty e^{-(a+ik)x}\,dx
+=\frac1{a+ik}.
+\]
+Splitting the integral at zero yields
+\[
+\mathcal F(e^{-a|x|})=\frac1{a+ik}+\frac1{a-ik}
+=\frac{2a}{a^2+k^2}.
+\]
+\end{eg}
+
+\subsection{From Fourier series to Fourier integrals}
+On $[-L,L]$, put $k_n=n\pi/L$ and $\Delta k=\pi/L$. The complex Fourier series reads
+\[
+f(x)=\frac1{2\pi}\sum_{n\in\mathbb Z}\Delta k\,e^{ik_nx}
+\int_{-L}^L f(u)e^{-ik_nu}\,du.
+\]
+As $L\to\infty$, the frequency spacing tends to zero and the sum formally becomes a Riemann integral, yielding the inversion formula. The discrete harmonic index is replaced by a continuum of frequencies.
+
+\subsection{Transform rules}
+Under suitable integrability and decay assumptions,
+\[
+\begin{array}{c|c}
+\text{Function of }x&\text{Transform at }k\\ \hline
+af+bg&a\widetilde f+b\widetilde g\\
+f(x-a)&e^{-ika}\widetilde f(k)\\
+e^{iax}f(x)&\widetilde f(k-a)\\
+f(ax),\ a\ne0&|a|^{-1}\widetilde f(k/a)\\
+xf(x)&i\widetilde f'(k)\\
+f'(x)&ik\widetilde f(k)\\
+\widetilde f(x)&2\pi f(-k)
+\end{array}
+\]
+Translation, modulation and scaling follow by substitution in the defining integral; the absolute value in scaling accounts for reversed limits when $a<0$. Multiplication by $x$ follows by differentiating in $k$. For differentiation,
+\[
+\mathcal F(f')=[f(x)e^{-ikx}]_{-\infty}^\infty+ik\widetilde f=ik\widetilde f.
+\]
+The last identity (duality) follows by evaluating inversion at $-k$; it implies $\mathcal F^2f=2\pi f(-x)$ and $\mathcal F^4 f=4\pi^2f$.
+
+\begin{eg}[Top hat]
+For $f=1$ on $|x|<a$ and zero elsewhere,
+\[
+\widetilde f(k)=\int_{-a}^a e^{-ikx}\,dx=\frac{2\sin ka}{k},
+\]
+with value $2a$ at $k=0$. Evaluating the inverse transform at $x=0$ gives the Dirichlet integral
+\[
+\boxed{\int_0^\infty\frac{\sin ak}{k}\,dk
+=\frac\pi2\operatorname{sgn}(a).}
+\]
+For $a=0$ the integral is zero; for negative $a$ use oddness in $a$.
+\end{eg}
+
+\subsection{Convolution and Parseval's theorem}
+\begin{defi}
+The convolution of two functions is
+\[
+(f*g)(x)=\int_{\mathbb R}f(u)g(x-u)\,du.
+\]
+\end{defi}
+It is commutative by the substitution $v=x-u$.
+\begin{thm}[Convolution]
+\[
+\boxed{\mathcal F(f*g)=\widetilde f\,\widetilde g,\qquad
+\mathcal F(fg)=\frac1{2\pi}(\widetilde f*\widetilde g).}
+\]
+\end{thm}
+\begin{proof}
+Integrating in $x$ first after interchanging the integrals,
+\[
+\mathcal F(f*g)=
+\int f(u)e^{-iku}\left(\int g(x-u)e^{-ik(x-u)}\,dx\right)du
+=\widetilde f(k)\widetilde g(k).
+\]
+Duality gives the product rule, including the factor $1/(2\pi)$.
+\end{proof}
+
+\begin{thm}[Parseval]
+For functions for which the formulas apply (extended to $L^2$ by density),
+\[
+\int_{\mathbb R}f(x)g(x)^*\,dx
+=\frac1{2\pi}\int_{\mathbb R}\widetilde f(k)\widetilde g(k)^*\,dk.
+\]
+In particular $\int|f|^2dx=\frac1{2\pi}\int|\widetilde f|^2dk$.
+\end{thm}
+\begin{proof}
+The transform of $h(x)=g(-x)^*$ is $\widetilde g(k)^*$. By the convolution theorem, $(f*h)(0)=\frac1{2\pi}\int\widetilde f\widetilde g^*\,dk$. But $(f*h)(0)=\int f(u)g(u)^*\,du$.
+\end{proof}
+
+\subsection{Generalized functions}
+Sampling and inversion yield
+\[
+\delta(x-u)=\frac1{2\pi}\int_{\mathbb R}e^{ik(x-u)}\,dk
+\]
+in the distributional sense. Consequently
+\[
+\begin{array}{c|c}
+f(x)&\widetilde f(k)\\ \hline
+\delta(x-a)&e^{-ika}\\
+1&2\pi\delta(k)\\
+e^{i\omega x}&2\pi\delta(k-\omega)\\
+\cos\omega x&\pi(\delta(k-\omega)+\delta(k+\omega))\\
+\sin\omega x&i\pi(\delta(k+\omega)-\delta(k-\omega))
+\end{array}
+\]
+The trigonometric identities follow by Euler's formula.
+
+For the step function, $H'=\delta$ gives $ik\widetilde H=1$. Division by $ik$ does not fix a possible multiple of $\delta(k)$ because $k\delta(k)=0$. Using $H(x)+H(-x)=1$ fixes the even part, giving
+\[
+\boxed{\widetilde H(k)=\pi\delta(k)+\operatorname{pv}\frac1{ik}.}
+\]
+Here $\operatorname{pv}$ denotes symmetric principal value at zero. Equivalently,
+$\mathcal F(\frac12\operatorname{sgn}x)=\operatorname{pv}(1/(ik))$, which also follows from the Dirichlet integral.
+
+\subsection{Applications to ODEs}
+\subsubsection{Boundary value problem on the line}
+Solve $y''-y=f$ with $y(\pm\infty)=0$. The derivative rule gives
+\[
+-(k^2+1)\widetilde y=\widetilde f\quad\Longrightarrow\quad
+\widetilde y=-\frac{\widetilde f}{k^2+1}.
+\]
+Since $\mathcal F(e^{-|x|})=2/(1+k^2)$, convolution gives
+\[
+y(x)=-\tfrac12\int_{\mathbb R}e^{-|x-u|}f(u)\,du.
+\]
+This is the Green's function for the whole line: $G(x,u)=-\frac12 e^{-|x-u|}$. It is continuous with derivative jump $1$ at $x=u$ and decays at infinity.
+
+\subsubsection{Transfer and response functions}
+For a linear time-invariant system with input $J(t)$ and zero-state output $\theta(t)$, a convolution representation $\theta=R*J$ becomes $\widetilde\theta=\widetilde R\,\widetilde J$. The transfer function $\widetilde R$ describes multiplication of each frequency; the response function $R$ is the output to a unit impulse. Causality requires $R(t)=0$ for $t<0$. If the input starts at zero time,
+\[
+\theta(t)=\int_0^tR(t-\tau)J(\tau)\,d\tau.
+\]
+
+For the constant-coefficient differential equation
+$P(d/dt)\theta=J$, with $P(z)=\sum_{r=0}^n a_r z^r$, the zero-state transfer function is
+\[
+\widetilde R(\omega)=\frac1{P(i\omega)}.
+\]
+Suppose all characteristic roots $c_j$ have negative real part, with multiplicities $k_j$. Partial fractions give
+\[
+\frac1{P(i\omega)}=\sum_j\sum_{m=1}^{k_j}
+\frac{\Gamma_{jm}}{(i\omega-c_j)^m}.
+\]
+Starting from $\mathcal F(H(t)e^{ct})=(i\omega-c)^{-1}$ and repeatedly applying the multiplication-by-$t$ rule,
+\[
+\mathcal F^{-1}\left(\frac1{(i\omega-c)^m}\right)
+=H(t)\frac{t^{m-1}e^{ct}}{(m-1)!}.
+\]
+Thus the response is the causal sum of exponential-polynomial terms associated with the characteristic roots. The stability assumption ensures that the ordinary Fourier transform of the response exists.
+\begin{eg}[Damped oscillator]
+Let $y''+2py'+(p^2+q^2)y=f(t)$, with $p,q>0$ and zero initial data. The transform denominator is $(i\omega+p)^2+q^2$. Since
+\[
+\frac1{(i\omega+p)^2+q^2}
+=\frac1{2iq}\left(\frac1{i\omega+p-iq}-\frac1{i\omega+p+iq}\right),
+\]
+the response is $R(t)=H(t)e^{-pt}\sin(qt)/q$. Hence
+\[
+y(t)=\frac1q\int_0^t e^{-p(t-\tau)}\sin(q(t-\tau))f(\tau)\,d\tau.
+\]
+This matches the IVP Green's function because $R(0^+)=0$ and $R'(0^+)=1$.
+\end{eg}
+
+\subsection{Sampling and discrete Fourier transforms}
+\subsubsection{Aliasing}
+Sample a signal at $t_n=n\Delta$, with sampling frequency $f_s=1/\Delta$. Complex exponentials of frequencies $f$ and $f+mf_s$ have identical samples because $e^{2\pi imf_st_n}=1$. Hence frequencies can be represented in $[-f_s/2,f_s/2)$, and the Nyquist frequency is $f_c=1/(2\Delta)$.
+
+At $f=f_c$, a cosine with phase $\phi$ has samples $A(-1)^n\cos\phi$; amplitude and phase are not separately recoverable. Similarly a cosine at $f_c+\delta f$ is indistinguishable from one at $f_c-\delta f$ with phase reversed:
+\[
+\cos(2\pi(f_c+\delta f)n\Delta+\phi)
+=\cos(2\pi(f_c-\delta f)n\Delta-\phi).
+\]
+This appearance of a different frequency is aliasing.
+\begin{center}
+\begin{tikzpicture}[x=.95cm,y=.8cm]
+\draw[->] (0,0)--(7.7,0) node[right]{$t/\Delta$};
+\draw[blue,domain=0:7,samples=190,smooth] plot(\x,{cos(360*.75*\x)});
+\draw[red,dashed,domain=0:7,samples=100,smooth] plot(\x,{cos(360*.25*\x)});
+\foreach \n in {0,...,7}{\fill (\n,{cos(90*\n)}) circle(2pt);}
+\node[blue] at (1.3,1.45){$3f_s/4$};
+\node[red] at (5.6,1.45){$f_s/4$};
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Sampling theorem}
+Suppose $\widetilde g(\omega)$ vanishes outside $[-\Omega,\Omega]$ and is square integrable there. Choose $\Delta=\pi/\Omega$, and let $g_n=g(n\Delta)$.
+Fourier inversion gives
+\[
+g_n=\frac1{2\pi}\int_{-\Omega}^{\Omega}
+\widetilde g(\omega)e^{in\pi\omega/\Omega}\,d\omega.
+\]
+These are, up to a factor $\Omega/\pi$, the complex Fourier coefficients of the spectrum on this interval (with negative exponential modes). Thus on the band,
+\[
+\widetilde g(\omega)=\frac{\pi}{\Omega}\sum_{n\in\mathbb Z}g_n e^{-in\pi\omega/\Omega}.
+\]
+Outside the band the actual transform is zero, not the periodic extension. Inverting on the band gives
+\[
+\boxed{g(t)=\sum_{n\in\mathbb Z}g_n
+\frac{\sin(\Omega t-n\pi)}{\Omega t-n\pi}.}
+\]
+Each sinc term equals one at its own sample and zero at the others. This reconstructs a band-limited signal from samples at the Nyquist rate (or faster), in the appropriate convergence sense. An isolated sinusoid exactly at the Nyquist frequency has the phase ambiguity noted above; such a spectral delta is not an $L^2$ spectrum.
+
+\subsubsection{Discrete Fourier transform}
+For $N$ equally spaced samples $h_m=h(m\Delta)$, approximate the continuous transform at $f_n=n/(N\Delta)$ by
+\[
+\widetilde h(2\pi f_n)\simeq\Delta\sum_{m=0}^{N-1}h_m e^{-2\pi imn/N}.
+\]
+The finite sum itself defines an exact transform of the sample vector:
+\[
+\boxed{H_n=\sum_{m=0}^{N-1}h_m e^{-2\pi imn/N},\qquad
+h_m=\frac1N\sum_{n=0}^{N-1}H_ne^{2\pi imn/N}.}
+\]
+Modes $n>N/2$ represent negative frequencies $(n-N)/(N\Delta)$; $n=N/2$ when even is the single Nyquist bin.
+
+To prove the inverse, use the root-of-unity identity
+\[
+\sum_{n=0}^{N-1}e^{2\pi i(m-l)n/N}=N\delta_{ml}\quad(0\leq m,l<N).
+\]
+It is a geometric series unless $m=l$. Thus for the DFT matrix $D$, $D^\dagger D=NI$ and $D^{-1}=D^\dagger/N$. For $N=4$,
+\[
+D=\begin{pmatrix}
+1&1&1&1\\1&-i&-1&i\\1&-1&1&-1\\1&i&-1&-i
+\end{pmatrix}.
+\]
+The DFT gives the exact values of a trigonometric interpolant at the sample points. For example, $\frac1N\sum H_ne^{2\pi int/(N\Delta)}$ interpolates them, though alternative aliased frequencies give the same samples.
+
+The matrix norm identity gives discrete Parseval:
+\[
+\sum_{m=0}^{N-1}|h_m|^2=\frac1N\sum_{n=0}^{N-1}|H_n|^2.
+\]
+For circular convolution $c_k=\sum_{m=0}^{N-1}g_mh_{(k-m)\bmod N}$, the DFT is $C_n=G_nH_n$; this follows by substituting the sum and reindexing modulo $N$.
+

@@ -1,0 +1,216 @@
+\section{Fourier series}
+\subsection{Orthogonality of trigonometric functions}
+A function is periodic with period $2L$ if $f(x+2L)=f(x)$. The functions
+\[
+1,\quad \cos\frac{n\pi x}{L},\quad \sin\frac{n\pi x}{L}
+\qquad (n=1,2,\ldots)
+\]
+are all periodic with period $2L$. More importantly, they are mutually orthogonal under integration over a period. For $m,n\geq1$,
+\begin{align*}
+\int_{-L}^L\cos\frac{m\pi x}{L}\cos\frac{n\pi x}{L}\,dx
+ &=L\delta_{mn},\\
+\int_{-L}^L\sin\frac{m\pi x}{L}\sin\frac{n\pi x}{L}\,dx
+ &=L\delta_{mn},\\
+\int_{-L}^L\sin\frac{m\pi x}{L}\cos\frac{n\pi x}{L}\,dx&=0.
+\end{align*}
+The integral of each nonconstant mode is zero; the squared norm of the constant function is $2L$.
+
+For instance, the first identity follows from
+\[
+2\cos A\cos B=\cos(A-B)+\cos(A+B).
+\]
+If $m\ne n$, both terms integrate to zero. If $m=n$, the difference term is $1$, giving $L$ after integration.
+
+\subsection{Fourier coefficients}
+Seek an expansion
+\[
+f(x)=\frac{a_0}{2}+\sum_{n=1}^{\infty}
+\left(a_n\cos\frac{n\pi x}{L}+b_n\sin\frac{n\pi x}{L}\right).
+\]
+Multiplying by $\cos(m\pi x/L)$ and integrating eliminates every term except $La_m$. The sine coefficients follow in the same way.
+\[
+\boxed{\begin{aligned}
+a_n&=\frac1L\int_{-L}^L f(x)\cos\frac{n\pi x}{L}\,dx,
+&&n\geq0,\\
+b_n&=\frac1L\int_{-L}^L f(x)\sin\frac{n\pi x}{L}\,dx,
+&&n\geq1.
+\end{aligned}}
+\]
+In particular, $a_0/2$ is the mean of $f$ over one period. Any interval of length $2L$ may replace $[-L,L]$.
+
+If $f$ is even, $b_n=0$; if $f$ is odd, $a_n=0$. In either case the remaining integrals reduce to twice the integral over $[0,L]$.
+
+\begin{eg}[Sawtooth]
+Extend $f(x)=x$ on $(-L,L)$ periodically. Since it is odd,
+\begin{align*}
+b_n&=\frac2L\int_0^L x\sin\frac{n\pi x}{L}\,dx\\
+&=\frac2L\left[-\frac{Lx}{n\pi}\cos\frac{n\pi x}{L}
+ +\frac{L^2}{n^2\pi^2}\sin\frac{n\pi x}{L}\right]_0^L
+=\frac{2L(-1)^{n+1}}{n\pi}.
+\end{align*}
+Thus for $-L<x<L$,
+\[
+x=\frac{2L}{\pi}\sum_{n=1}^{\infty}
+\frac{(-1)^{n+1}}n\sin\frac{n\pi x}{L}.
+\]
+At the discontinuity the series converges to zero.
+\begin{center}
+\begin{tikzpicture}[x=2.2cm,y=1.05cm]
+\draw[->] (-1.6,0)--(1.65,0) node[right]{$x/L$};
+\draw[->] (0,-1.35)--(0,1.35);
+\draw[thick] (-1.5,.5)--(-1,1) (-1,-1)--(1,1) (1,-1)--(1.5,-.5);
+\draw[dashed] (-1,-1)--(-1,1) (1,-1)--(1,1);
+\draw[blue,domain=-1.5:1.5,samples=210,smooth] plot (\x,{2/pi*(sin(180*\x)-sin(360*\x)/2+sin(540*\x)/3-sin(720*\x)/4+sin(900*\x)/5)});
+\node[below] at (1,0){$1$}; \node[above] at (-1,0){$-1$};
+\node[blue] at (.58,-1.1){$S_5/L$};
+\end{tikzpicture}
+\end{center}
+\end{eg}
+
+\subsection{Convergence and smoothness}
+\begin{thm}[Dirichlet conditions]
+Suppose $f$ is periodic, piecewise smooth, with finitely many finite jumps and extrema in a period. Its Fourier series converges at each $x$ to
+\[
+\frac{f(x^-)+f(x^+)}2.
+\]
+In particular it converges to $f(x)$ at points of continuity.
+\end{thm}
+These are sufficient rather than necessary conditions. At a jump, the partial sums oscillate near the discontinuity. The region of oscillation narrows with increasing order, but the relative overshoot does not vanish (the Gibbs phenomenon).
+
+\begin{eg}[Square wave]
+Let $L=1$ and $f(x)=\operatorname{sgn}(x)$ for $-1<x<1$. Then
+\[
+b_n=2\int_0^1\sin(n\pi x)\,dx
+=\frac{2(1-(-1)^n)}{n\pi}.
+\]
+Hence
+\[
+f(x)=\frac4\pi\sum_{m=1}^{\infty}
+\frac{\sin((2m-1)\pi x)}{2m-1}.
+\]
+Only odd harmonics occur.
+\end{eg}
+
+\begin{eg}[Triangular profile]
+For $0<\xi<1$, take the odd periodic extension of
+\[
+f(x)=\begin{cases}
+x(1-\xi),&0\leq x\leq\xi,\\
+\xi(1-x),&\xi\leq x\leq1.
+\end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=5cm]
+\draw[->] (-.05,0)--(1.08,0) node[right]{$x$};
+\draw[->] (0,-.025)--(0,.31) node[above]{$f$};
+\draw[thick,blue] (0,0)--(.4,.24)--(1,0);
+\draw[dashed] (.4,0) node[below]{$\xi$}--(.4,.24)--(0,.24) node[left]{$\xi(1-\xi)$};
+\node[below] at (1,0){$1$};
+\end{tikzpicture}
+\end{center}
+Integration by parts, using $f(0)=f(1)=0$, gives
+\begin{align*}
+b_n&=\frac{2}{n\pi}\left((1-\xi)\int_0^\xi\cos(n\pi x)\,dx
+-\xi\int_\xi^1\cos(n\pi x)\,dx\right)\\
+&=\frac{2\sin(n\pi\xi)}{(n\pi)^2}.
+\end{align*}
+For $\xi=1/2$, only odd modes remain and their signs alternate.
+\end{eg}
+
+\begin{eg}[Piecewise quadratic]
+The odd periodic extension of $f(x)=x(1-x)/2$ on $[0,1]$ has $f''=-1$ on $(0,1)$. Integrating twice by parts gives
+\[
+b_n=-\frac{2}{(n\pi)^2}\int_0^1 f''(x)\sin(n\pi x)\,dx
+=\frac{2(1-(-1)^n)}{(n\pi)^3}.
+\]
+The function and its first derivative are continuous across the joins, unlike its second derivative.
+\end{eg}
+More generally, if $f,f',\ldots,f^{(p-1)}$ are continuous and periodic while $f^{(p)}$ has finite jumps (with adequate piecewise smoothness), integration by parts across the pieces gives coefficients $O(n^{-p-1})$. Cancellations can make individual coefficients vanish. For example, the periodic extension of $(1-x^2)^2$ on $[-1,1]$ has its first jump in the third derivative, so its coefficients are $O(n^{-4})$.
+
+\subsection{Integration and differentiation}
+Fourier series of square-integrable periodic functions converge in mean square. Consequently they may be integrated over a finite interval: if $S_N$ is a partial sum,
+\[
+\left|\int_a^x(f-S_N)\,ds\right|
+\leq\sqrt{|x-a|}\left(\int_a^x|f-S_N|^2\,ds\right)^{1/2}\to0.
+\]
+Integration divides the $n$th coefficient by $n\pi/L$ (apart from the constant term), improving its decay.
+
+Differentiation multiplies coefficients by $n\pi/L$. If $f$ is continuous, periodic and piecewise $C^1$, integration by parts shows that the differentiated series is the Fourier series of $f'$. It converges wherever $f'$ satisfies the Dirichlet conditions, with midpoint values at jumps. Continuity of the original function is important: differentiating the square wave produces impulses at its jumps rather than an ordinary function.
+
+\subsection{Parseval's identity}
+\begin{thm}
+For a real square-integrable $2L$-periodic function,
+\[
+\boxed{\frac1L\int_{-L}^L f(x)^2\,dx
+=\frac{a_0^2}{2}+\sum_{n=1}^{\infty}(a_n^2+b_n^2).}
+\]
+\end{thm}
+\begin{proof}
+Orthogonality makes the squared norm of the partial sum equal to the corresponding finite sum on the right. Mean-square convergence implies $\|S_N\|\to\|f\|$, yielding the identity.
+\end{proof}
+\begin{eg}
+Apply the result to $f(x)=x$ on $[-L,L]$:
+\[
+\frac{2L^2}{3}=\frac{4L^2}{\pi^2}\sum_{n=1}^{\infty}\frac1{n^2}
+\quad\Longrightarrow\quad
+\sum_{n=1}^{\infty}\frac1{n^2}=\frac{\pi^2}{6}.
+\]
+\end{eg}
+
+\subsection{Half-range expansions}
+Given $f$ only on $[0,L]$, one may extend it to $[-L,L]$ either evenly or oddly, and then periodically. This gives two expansions on the original interval:
+\[
+\begin{array}{ll}
+\text{Cosine:}&f(x)=a_0/2+\sum_{n\geq1}a_n\cos(n\pi x/L),\\
+&a_n=\frac2L\int_0^L f(x)\cos(n\pi x/L)\,dx;\\[3pt]
+\text{Sine:}&f(x)=\sum_{n\geq1}b_n\sin(n\pi x/L),\\
+&b_n=\frac2L\int_0^L f(x)\sin(n\pi x/L)\,dx.
+\end{array}
+\]
+The choice will often be dictated by boundary conditions, rather than by the parity of the original function.
+
+\subsection{Complex form}
+Euler's formula combines the sine and cosine terms:
+\[
+\boxed{f(x)=\sum_{n\in\mathbb Z}c_ne^{in\pi x/L},
+\qquad c_n=\frac1{2L}\int_{-L}^L f(x)e^{-in\pi x/L}\,dx.}
+\]
+Here $c_0=a_0/2$ and $c_{\pm n}=(a_n\mp ib_n)/2$ for $n>0$. For real $f$, $c_{-n}=c_n^*$.
+
+With the complex inner product $\langle f,g\rangle=\int_{-L}^L f^*g\,dx$,
+\[
+\langle e^{im\pi x/L},e^{in\pi x/L}\rangle=2L\delta_{mn}.
+\]
+Consequently $\frac1{2L}\int_{-L}^L|f|^2dx=\sum_n|c_n|^2$.
+
+\newpage
+\subsection{Solving an equation by expansion in modes}
+Recall that a Hermitian matrix has an orthonormal eigenbasis $\{\mathbf v_n\}$ with real eigenvalues $\lambda_n$. To solve $A\mathbf x=\mathbf b$, write
+\[
+\mathbf b=\sum_n b_n\mathbf v_n,\quad
+\mathbf x=\sum_n x_n\mathbf v_n,\qquad x_n=\frac{b_n}{\lambda_n}
+\]
+if all eigenvalues are nonzero. If $\lambda_n=0$, solvability instead requires $b_n=0$, and $x_n$ is arbitrary.
+
+In matrix notation, if $P$ has the eigenvectors as its columns and $D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$, then $AP=PD$. Thus
+\[
+A\mathbf x=\mathbf b
+\quad\Longleftrightarrow\quad
+D(P^\dagger\mathbf x)=P^\dagger\mathbf b.
+\]
+The change of basis is what decouples the equation into independent scalar equations.
+
+The same approach applies to differential operators.
+\begin{eg}
+Solve $-y''=f(x)$ on $(0,L)$ with $y(0)=y(L)=0$.
+The eigenfunctions of $-d^2/dx^2$ satisfying these conditions are $\sin(n\pi x/L)$, with eigenvalues $(n\pi/L)^2$. With $f=\sum b_n\sin(n\pi x/L)$,
+\[
+y(x)=\sum_{n\geq1}\frac{L^2 b_n}{n^2\pi^2}\sin\frac{n\pi x}{L}.
+\]
+When $L=1$ and $f=1$, the sine coefficients are $4/(n\pi)$ for odd $n$, zero otherwise. Hence
+\[
+y(x)=\sum_{n\text{ odd}}\frac4{(n\pi)^3}\sin(n\pi x)=\frac{x(1-x)}2.
+\]
+This is precisely the piecewise quadratic expansion above. The two differentiations are inverted by division by the eigenvalue.
+\end{eg}
+

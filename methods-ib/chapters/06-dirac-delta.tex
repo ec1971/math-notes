@@ -1,0 +1,118 @@
+\section{The Dirac delta function}
+\subsection{Definition and approximations}
+A point source of unit strength located at $x=\xi$ is represented by $\delta(x-\xi)$. It is a distribution, not an ordinary function.
+\begin{defi}
+The delta distribution is specified by its action on a test function:
+\[
+\boxed{\int_{\mathbb R}\delta(x-\xi)f(x)\,dx=f(\xi).}
+\]
+It vanishes away from $\xi$ and has unit integral. The sampling identity also extends to suitable continuous functions.
+\end{defi}
+A useful construction is to concentrate a unit integral into a progressively narrower interval. For example,
+\[
+\delta_\epsilon(x)=\begin{cases}
+1/(2\epsilon),&|x|<\epsilon,\\
+0,&|x|>\epsilon.
+\end{cases}
+\]
+Then $\int\delta_\epsilon f$ is the average of $f$ on $(-\epsilon,\epsilon)$, which tends to $f(0)$ by continuity.
+A smooth alternative is
+\[
+\delta_\epsilon(x)=\frac1{\epsilon\sqrt\pi}e^{-x^2/\epsilon^2}.
+\]
+Substitute $x=\epsilon y$:
+\[
+\int_{\mathbb R}\delta_\epsilon(x)f(x)\,dx
+=\frac1{\sqrt\pi}\int_{\mathbb R}e^{-y^2}f(\epsilon y)\,dy
+\longrightarrow f(0).
+\]
+For bounded continuous $f$, dominated convergence justifies the limit. Other approximations include $\frac n2\operatorname{sech}^2(nx)$ and $\sin(nx)/(\pi x)$ (the latter interpreted distributionally, or under suitable regularity of $f$).
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=.6cm]
+\draw[->] (-2,0)--(2,0) node[right]{$x$};
+\draw[->] (0,0)--(0,3.7);
+\foreach \s in {.8,.4,.2}{
+\draw[blue,domain=-1.8:1.8,samples=120,smooth] plot(\x,{exp(-(\x/\s)^2)/(\s*sqrt(pi))});}
+\node[right] at (.65,2.4){area $=1$};
+\end{tikzpicture}
+\end{center}
+The limit here is convergence of integrals against test functions, not pointwise convergence to an integrable function.
+
+\subsection{Heaviside function and derivatives}
+Let $H(x)=0$ for $x<0$, $H(x)=1$ for $x>0$. Its value at zero is immaterial as a distribution; a symmetric approximation assigns $1/2$. Distributionally,
+\[
+\boxed{H'=\delta.}
+\]
+Indeed, for a compactly supported smooth $f$,
+$\langle H',f\rangle=-\int_0^\infty f'(x)\,dx=f(0)$.
+The smooth approximation $H_n(x)=(1+\tanh nx)/2$ has derivative $\frac n2\operatorname{sech}^2 nx$.
+
+The derivative of a distribution is defined by transferring the derivative to the test function:
+\[
+\boxed{\int\delta^{(m)}(x-\xi)f(x)\,dx=(-1)^mf^{(m)}(\xi).}
+\]
+For instance the derivative of the Gaussian approximation is $-2x e^{-x^2/\epsilon^2}/(\epsilon^3\sqrt\pi)$, an odd pair of peaks whose integral vanishes but whose action against $f$ tends to $-f'(0)$.
+
+If $u$ is piecewise smooth with a jump $[u]_\xi=u(\xi^+)-u(\xi^-)$, then
+\[
+u'=u'_{\rm pw}+[u]_\xi\delta(x-\xi),\quad
+u''=u''_{\rm pw}+[u']_\xi\delta(x-\xi)+[u]_\xi\delta'(x-\xi).
+\]
+This follows by integrating by parts on the two intervals separately. It explains which derivatives must remain continuous in the presence of an impulse.
+
+\subsection{Sampling and changes of variable}
+For $a<\xi<b$, $\int_a^b f(x)\delta(x-\xi)\,dx=f(\xi)$; it is zero if $\xi$ is strictly outside. If the source lies exactly at an endpoint, a convention or distributional interpretation is needed.
+
+\begin{prop}
+For a real nonzero $a$,
+\[
+\delta(ax)=\frac1{|a|}\delta(x).
+\]
+In particular $\delta(-x)=\delta(x)$.
+\end{prop}
+\begin{proof}
+Test against $f$ and substitute $u=ax$. For negative $a$ the limits reverse, so the Jacobian factor is $1/|a|$. The resulting integral is $f(0)/|a|$.
+\end{proof}
+\begin{prop}
+If $g$ has isolated simple roots $x_1,\ldots,x_n$,
+\[
+\boxed{\delta(g(x))=\sum_{i=1}^n\frac{\delta(x-x_i)}{|g'(x_i)|}.}
+\]
+\end{prop}
+\begin{proof}
+Localise around each root; away from them the distribution contributes zero. On a small interval about $x_i$, $u=g(x)$ is invertible, with absolute Jacobian $1/|g'(x)|$. Sampling at $u=0$ gives $f(x_i)/|g'(x_i)|$. Sum the contributions.
+\end{proof}
+\begin{eg}
+$\delta(x^2-1)=\frac12(\delta(x-1)+\delta(x+1))$, since the roots are $\pm1$ and the magnitude of the derivative is $2$ at both.
+\end{eg}
+A further immediate consequence of sampling is the isolation property $g(x)\delta(x-\xi)=g(\xi)\delta(x-\xi)$ for $g$ continuous at $\xi$.
+\begin{eg}
+In $\int_0^\infty x^2\delta'(x^2-1)\,dx$, put $u=x^2-1$:
+\[
+\frac12\int_{-1}^\infty\sqrt{1+u}\,\delta'(u)\,du=-\frac14.
+\]
+The prime refers to the derivative of the delta with respect to its argument.
+\end{eg}
+
+\subsection{Eigenfunction expansions}
+On a period $[-L,L]$ with the source at zero, the complex Fourier coefficients of $\delta$ are all $1/(2L)$. Thus
+\[
+\delta(x)=\frac1{2L}\sum_{n\in\mathbb Z}e^{in\pi x/L}
+\]
+on the period, interpreted distributionally. Its periodic extension is the Dirac comb $\sum_{m\in\mathbb Z}\delta(x-2mL)$.
+
+For a complete real Sturm--Liouville basis $Y_n$ orthonormal with weight $\omega$, the coefficient of $\delta(x-\xi)$ is $\omega(\xi)Y_n(\xi)$. Hence
+\[
+\boxed{\delta(x-\xi)=\omega(\xi)\sum_nY_n(x)Y_n(\xi)
+=\omega(x)\sum_n\frac{y_n(x)y_n(\xi)}{N_n}.}
+\]
+The two weight factors are interchangeable by the isolation property. This identity expresses completeness: integrating against $f(\xi)$ recovers the expansion of $f$.
+\begin{eg}
+For Dirichlet sine modes on $(0,1)$,
+\[
+\delta(x-\xi)=2\sum_{n\geq1}\sin(n\pi x)\sin(n\pi\xi).
+\]
+Integrating over $x$ and choosing $\xi=1/2$ yields
+$1=\frac4\pi\sum_{m\geq1}(-1)^{m-1}/(2m-1)$, i.e. the alternating odd reciprocal sum is $\pi/4$.
+\end{eg}
+

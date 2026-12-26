@@ -1,0 +1,167 @@
+\section{Characteristics}
+\subsection{Cauchy data and well-posedness}
+A Cauchy problem specifies a PDE together with data for the unknown function (and possibly its derivatives) on a curve or surface. It is well-posed if a solution exists, is unique, and depends continuously on the data.
+
+\subsection{Characteristics of first-order PDEs}
+Consider the equation
+\[
+\alpha(x,y)\phi_x+\beta(x,y)\phi_y=\gamma(x,y),
+\qquad \phi(x_0(t),y_0(t))=f(t).
+\]
+The left-hand side is a directional derivative along the vector field $(\alpha,\beta)$. Introduce curves $(x(s,t),y(s,t))$ satisfying
+\[
+x_s=\alpha(x,y),\quad y_s=\beta(x,y),\qquad
+x(0,t)=x_0(t),\quad y(0,t)=y_0(t).
+\]
+The parameter $t$ labels the curve by its intersection with the initial curve; $s$ measures progress along it.
+\begin{center}
+\begin{tikzpicture}[scale=.93]
+\draw[->] (-.35,0)--(5,0) node[right]{$x$};
+\draw[->] (0,-.2)--(0,3.2) node[above]{$y$};
+\draw[thick] (.45,.2)--(1.4,2.7) node[above]{$B$};
+\foreach \x/\y in {.64/.7,.83/1.2,1.02/1.7,1.21/2.2}{
+\draw[blue,->] (\x,\y) .. controls ({\x+1.0},{\y-.4}) and ({\x+2},{\y-.25}) .. ({\x+3},{\y+.15});
+\fill (\x,\y) circle(1.4pt);
+}
+\node[blue] at (3.1,2.65){$t=\text{constant}$};
+\node at (2.1,.25){$s$ increases};
+\end{tikzpicture}
+\end{center}
+The initial curve must be transverse to the vector field:
+\[
+\det\begin{pmatrix}\alpha&x_0'\\\beta&y_0'\end{pmatrix}\ne0.
+\]
+Then the map $(s,t)\mapsto(x,y)$ is locally invertible near $s=0$ by the inverse function theorem. Along a characteristic,
+\[
+\frac{d}{ds}\phi(x(s,t),y(s,t))
+=\alpha\phi_x+\beta\phi_y=\gamma(x(s,t),y(s,t)).
+\]
+Thus the PDE reduces to an ODE for each fixed label $t$:
+\[
+\boxed{\phi(x(s,t),y(s,t))=f(t)+\int_0^s\gamma(x(u,t),y(u,t))\,du.}
+\]
+In the homogeneous case the values are simply constant along the characteristics. The final step is to invert the coordinate map. A global solution may require restricting the domain to the region reached by the characteristics.
+
+\begin{eg}
+Solve $e^x\phi_x+\phi_y=0$, $\phi(x,0)=\cosh x$.
+The characteristic equations and data are
+\[
+x_s=e^x,\quad y_s=1,\qquad x(0,t)=t,\quad y(0,t)=0.
+\]
+Integrating $d(e^{-x})/ds=-1$ yields
+$e^{-x}=e^{-t}-s$, $y=s$. Along each curve $\phi=\cosh t$. Inverting,
+\[
+s=y,\qquad t=-\log(y+e^{-x}),\qquad
+\phi(x,y)=\cosh(\log(y+e^{-x})).
+\]
+This solution is determined by the data on the region $y+e^{-x}>0$.
+\end{eg}
+\begin{eg}
+Solve $\phi_x+2\phi_y=ye^x$ with $\phi=\sin x$ on $y=x$.
+The characteristic equations $x_s=1$, $y_s=2$ with initial point $(t,t)$ give
+$x=s+t$, $y=2s+t$.
+Along them
+\[
+\phi_s=(2s+t)e^{s+t},\qquad \phi(0,t)=\sin t.
+\]
+Integration gives
+\[
+\phi(s,t)=\sin t+(2s+t-2)e^{s+t}-(t-2)e^t.
+\]
+As $s=y-x$, $t=2x-y$, the solution is
+\[
+\phi(x,y)=(y-2)e^x+(y-2x+2)e^{2x-y}+\sin(2x-y).
+\]
+\end{eg}
+
+\subsection{Classification of second-order PDEs}
+Write a linear second-order PDE in the form
+\[
+a\phi_{xx}+2b\phi_{xy}+c\phi_{yy}+d\phi_x+e\phi_y+f\phi=g.
+\]
+Only its principal part (second derivatives) determines the type. Its associated quadratic form has matrix
+\[
+A=\begin{pmatrix}a&b\\b&c\end{pmatrix},\qquad
+\sigma(k_x,k_y)=ak_x^2+2bk_xk_y+ck_y^2.
+\]
+Since $A$ is real symmetric, its eigenvalues are real; their product is $ac-b^2$. Assuming the principal part is nonzero:
+\[
+\begin{array}{c|c|c}
+b^2-ac&\text{Type}&\text{Eigenvalues of }A\\\hline
+<0&\text{elliptic}&\text{same sign, nonzero}\\
+>0&\text{hyperbolic}&\text{opposite signs}\\
+=0&\text{parabolic}&\text{one zero}
+\end{array}
+\]
+Laplace's equation is elliptic, the wave equation hyperbolic, and the heat equation parabolic. If the coefficients vary with position, the type can change across the domain.
+
+\subsubsection{Characteristic curves and canonical form}
+Let $u(x,y)$ be a new coordinate. Under change of variables to $(u,v)$, the coefficient of $\phi_{uu}$ is
+\[
+a u_x^2+2b u_xu_y+c u_y^2.
+\]
+A characteristic family $u=\text{constant}$ makes this coefficient vanish. Along a graph $y(x)$ in such a family, $u_x+u_y y'=0$, so
+\[
+a(y')^2-2by'+c=0,\qquad
+\boxed{\frac{dy}{dx}=\frac{b\pm\sqrt{b^2-ac}}{a}}
+\]
+when $a\ne0$ (use the implicit quadratic or reverse coordinates for vertical characteristics).
+
+There are two distinct real families in the hyperbolic case. Choose $u$ and $v$ constant along the two families respectively; locally the canonical principal part is then proportional to $\phi_{uv}$. The parabolic case has only one real family and a single pure second derivative in canonical coordinates. The elliptic case has no real characteristic families.
+
+\begin{eg}
+Reduce $-y\phi_{xx}+\phi_{yy}=0$ to canonical form for $y>0$.
+The discriminant is $y$, so the equation is hyperbolic above the axis, elliptic below and parabolic on it. For $y>0$,
+$dy/dx=\pm y^{-1/2}$, giving
+\[
+u=\tfrac23 y^{3/2}+x,\qquad v=\tfrac23 y^{3/2}-x.
+\]
+The chain rule gives
+\begin{align*}
+\phi_x&=\phi_u-\phi_v,\qquad \phi_y=\sqrt y(\phi_u+\phi_v),\\
+\phi_{xx}&=\phi_{uu}-2\phi_{uv}+\phi_{vv},\\
+\phi_{yy}&=y(\phi_{uu}+2\phi_{uv}+\phi_{vv})+
+\frac1{2\sqrt y}(\phi_u+\phi_v).
+\end{align*}
+Substitute and divide by $4y$:
+\[
+\phi_{uv}+\frac1{8y^{3/2}}(\phi_u+\phi_v)=0.
+\]
+Since $u+v=\frac43 y^{3/2}$, this is
+$\phi_{uv}+\frac1{6(u+v)}(\phi_u+\phi_v)=0$.
+\end{eg}
+
+\newpage
+\subsection{D'Alembert's solution}
+Consider the whole-line wave equation $\phi_{tt}-c^2\phi_{xx}=0$, with $\phi(x,0)=f(x)$, $\phi_t(x,0)=g(x)$.
+The characteristic slopes are $dx/dt=\pm c$. Put $u=x-ct$, $v=x+ct$. Since $\partial_t=-c\partial_u+c\partial_v$ and $\partial_x=\partial_u+\partial_v$,
+\[
+\phi_{tt}-c^2\phi_{xx}=-4c^2\phi_{uv}=0.
+\]
+Integrating in both variables gives $\phi=F(u)+G(v)$.
+The initial data imply
+\[
+F(x)+G(x)=f(x),\qquad -cF'(x)+cG'(x)=g(x).
+\]
+Differentiate the first equation and solve for the two derivatives:
+$F'=(f'-g/c)/2$, $G'=(f'+g/c)/2$. Integrating and combining with the initial displacement gives
+\[
+\boxed{\phi(x,t)=\tfrac12[f(x-ct)+f(x+ct)]
++\frac1{2c}\int_{x-ct}^{x+ct}g(\xi)\,d\xi.}
+\]
+The integration constants are chosen so that $F+G=f$ at $t=0$; they cancel from the final expression.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=1cm]
+\draw[->] (-3.1,0)--(3.3,0) node[right]{$x$};
+\draw[->] (-3.1,0)--(-3.1,2.6) node[above]{$t$};
+\fill[blue!9] (-2,0)--(2,0)--(0,2)--cycle;
+\draw[blue,thick] (-2,0)--(0,2)--(2,0);
+\draw[very thick] (-2,0)--(2,0);
+\fill (0,2) circle(2pt) node[above]{$(x,t)$};
+\node[below] at (-2,0){$x-ct$};\node[below] at (2,0){$x+ct$};
+\node at (0,.65){domain of dependence};
+\end{tikzpicture}
+\end{center}
+Only initial data in $[x-ct,x+ct]$ affect the solution at $(x,t)$. This finite propagation speed contrasts with diffusion.
+

@@ -1,0 +1,282 @@
+\section{The wave equation}
+\subsection{Transverse motion of a string}
+Let $y(x,t)$ be the vertical displacement of a string with constant tension $T$ and mass per unit length $\mu$. For small slopes, $\sin\theta\simeq\tan\theta=y_x$. The resultant vertical tension on a short element $[x,x+\Delta x]$ is
+\[
+T(y_x(x+\Delta x,t)-y_x(x,t))\simeq T y_{xx}\Delta x.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[thick] (-1,-.2) .. controls (0,0) and (1,.3) .. (2,1.1);
+\draw[dashed] (0,0)--(0,-.65) node[below]{$x$} (1,.4)--(1,-.65) node[below]{$x+\Delta x$};
+\draw[->,thick] (0,0)--(-.85,-.19) node[left]{$T$};
+\draw[->,thick] (1,.4)--(1.85,.91) node[right]{$T$};
+\draw[<->] (0,-.48)--(1,-.48);
+\end{tikzpicture}
+\end{center}
+Newton's law, neglecting gravity or measuring displacement from static equilibrium, gives
+\[
+\mu\Delta x\,y_{tt}=Ty_{xx}\Delta x,\qquad
+\boxed{y_{tt}=c^2y_{xx},\quad c=\sqrt{T/\mu}.}
+\]
+For fixed ends the conditions are
+\[
+y(0,t)=y(L,t)=0,\qquad y(x,0)=p(x),\quad y_t(x,0)=q(x).
+\]
+Two initial conditions are needed because the equation is second order in time.
+
+\subsection{Separation of variables}
+Try $y=XT$ (here $T(t)$ denotes the temporal factor).
+\[
+XT''=c^2X''T\quad\Longrightarrow\quad
+\frac{T''}{c^2T}=\frac{X''}{X}=-\lambda.
+\]
+Both sides must be constant since they depend on independent variables. Thus
+\[
+X''+\lambda X=0,\qquad T''+c^2\lambda T=0.
+\]
+The spatial boundary conditions determine the admissible $\lambda$:
+\begin{itemize}
+\item $\lambda=-k^2<0$: $X=A\cosh kx+B\sinh kx$; imposing $X(0)=X(L)=0$ gives only zero.
+\item $\lambda=0$: $X=A+Bx$; again only zero.
+\item $\lambda=k^2>0$: $X=A\cos kx+B\sin kx$. The first condition gives $A=0$, the second $\sin kL=0$ for a nonzero solution.
+\end{itemize}
+Hence $\lambda_n=(n\pi/L)^2$, $X_n=\sin(n\pi x/L)$, $n\geq1$. Each mode has fixed spatial shape and oscillates with angular frequency $\omega_n=cn\pi/L$.
+\begin{center}
+\begin{tikzpicture}[x=4cm,y=.48cm]
+\foreach \n in {1,2,3}{
+\begin{scope}[yshift={-30*(\n-1)}]
+\draw[gray] (0,0)--(1,0);
+\draw[blue,thick,domain=0:1,samples=80] plot (\x,{sin(180*\n*\x)});
+\fill (0,0) circle (1.3pt) (1,0) circle (1.3pt);
+\node[left] at (0,0){$n=\n$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Initial conditions}
+The time equation gives $T_n=C_n\cos\omega_nt+D_n\sin\omega_nt$. By linearity,
+\[
+\boxed{y(x,t)=\sum_{n\geq1}(C_n\cos\omega_nt+D_n\sin\omega_nt)
+\sin\frac{n\pi x}{L}.}
+\]
+Setting $t=0$ gives the sine expansion of $p$ with coefficients $C_n$. Differentiating in time and setting $t=0$ gives the sine expansion of $q$ with coefficients $\omega_n D_n$. Hence
+\[
+\begin{aligned}
+C_n&=\frac2L\int_0^L p(x)\sin\frac{n\pi x}{L}\,dx,\\
+D_n&=\frac2{n\pi c}\int_0^L q(x)\sin\frac{n\pi x}{L}\,dx.
+\end{aligned}
+\]
+\begin{eg}[Plucked string]
+For $L=1$, release the triangular profile of Section 1 from rest. Since $q=0$, all $D_n=0$. The previously computed Fourier coefficients immediately give
+\[
+y(x,t)=\sum_{n=1}^\infty
+\frac{2\sin(n\pi\xi)}{(n\pi)^2}\sin(n\pi x)\cos(n\pi ct).
+\]
+Plucking at the midpoint suppresses even harmonics; moving the plucking point changes the relative amplitudes.
+\end{eg}
+
+\subsection{Travelling waves}
+The product-to-sum identities express standing waves as sums of two travelling waves:
+\[
+\begin{aligned}
+2\sin kx\cos kct&=\sin k(x-ct)+\sin k(x+ct),\\
+2\sin kx\sin kct&=\cos k(x-ct)-\cos k(x+ct).
+\end{aligned}
+\]
+Thus solutions can be written as $F(x-ct)+G(x+ct)$. The first profile moves right at speed $c$ and the second moves left. For a fixed string the profiles must satisfy the reflection conditions at the ends. For release from rest they are equal to half the odd periodic extension of the initial shape.
+
+\subsection{Oscillation energy}
+The kinetic energy is $\frac{\mu}{2}\int_0^L y_t^2dx$. The extension of a small element is $(\sqrt{1+y_x^2}-1)dx\simeq\frac12y_x^2dx$, giving elastic energy $\frac T2\int y_x^2dx$. Hence
+\[
+E=\frac\mu2\int_0^L(y_t^2+c^2y_x^2)\,dx.
+\]
+Using the PDE and integrating by parts,
+\[
+\frac{dE}{dt}=\mu\int_0^L(y_ty_{tt}+c^2y_xy_{xt})\,dx
+=\mu c^2[y_ty_x]_0^L=0,
+\]
+since fixed ends imply $y_t=0$ there.
+
+Alternatively substitute the normal modes and use sine and cosine orthogonality:
+\[
+\boxed{E=\frac{\mu L}{4}\sum_{n\geq1}\omega_n^2(C_n^2+D_n^2).}
+\]
+Each mode carries a constant energy; the cross terms between distinct modes disappear.
+
+\subsection{Reflection and transmission}
+Consider a string with the same tension on both sides of $x=0$ but differing densities $\mu_-,\mu_+$. Write $c_\pm=\sqrt{T/\mu_\pm}$. A harmonic wave incident from the left is accompanied by a reflected wave and a transmitted wave. In complex notation,
+\[
+y=\begin{cases}
+Ae^{i\omega(t-x/c_-)}+Be^{i\omega(t+x/c_-)},&x<0,\\
+De^{i\omega(t-x/c_+)},&x>0.
+\end{cases}
+\]
+The physical displacement is the real part; the wavelength on each side is $2\pi c_\pm/\omega$.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (-3,0)--(0,0); \draw[line width=1.5pt] (0,0)--(3,0);
+\draw[dashed] (0,-.6)--(0,1.2) node[above]{$x=0$};
+\draw[->,blue,thick] (-2.7,.65)--(-.4,.65) node[midway,above]{$A$};
+\draw[<-,blue,thick] (-2.7,-.4)--(-.4,-.4) node[midway,below]{$B$};
+\draw[->,blue,thick] (.4,.65)--(2.7,.65) node[midway,above]{$D$};
+\node at (-2,-.95){$c_-$}; \node at (2,-.95){$c_+$};
+\end{tikzpicture}
+\end{center}
+Continuity of displacement and balance of transverse tension require $[y]=[Ty_x]=0$. Cancelling the common factors at $x=0$,
+\[
+A+B=D,\qquad \frac{A-B}{c_-}=\frac{D}{c_+}.
+\]
+Solving gives
+\[
+\boxed{\frac BA=\frac{c_+-c_-}{c_++c_-},\qquad
+\frac DA=\frac{2c_+}{c_++c_-}.}
+\]
+\begin{itemize}
+\item $c_+=c_-$: no reflection.
+\item $c_+/c_-\to0$: $B=-A$, $D=0$; the junction behaves as a fixed end, with a phase reversal.
+\item $c_+/c_-\to\infty$: $B=A$, $D=2A$; the junction behaves as a free end ($y_x=0$), with reflection in phase.
+\end{itemize}
+The displacement amplitude $D$ is not an energy transmission fraction. The time-averaged flux of a travelling mode of amplitude $A$ has magnitude $T\omega^2|A|^2/(2c)$, so $|B/A|^2+(c_-/c_+)|D/A|^2=1$.
+
+\subsection{Wave equation on a circular membrane}
+Consider the unit disc,
+\[
+u_{tt}=c^2\nabla^2u,\qquad u(1,\theta,t)=0,\qquad
+u(r,\theta,0)=\phi,\quad u_t(r,\theta,0)=\psi.
+\]
+Writing $u=T(t)V(r,\theta)$ gives
+$T''+c^2\lambda T=0$, $\nabla^2V+\lambda V=0$. Separating $V=R(r)H(\theta)$ in polar coordinates,
+\[
+H''+\mu H=0,\qquad r^2R''+rR'+(\lambda r^2-\mu)R=0.
+\]
+Periodicity of $H,H'$ permits $\mu=m^2$, $m=0,1,\ldots$, with angular modes $\cos m\theta,\sin m\theta$ (only the constant for $m=0$).
+
+The radial equation is Sturm--Liouville:
+\[
+-(rR')'+\frac{m^2}{r}R=\lambda rR,\quad R(1)=0,\quad R(0)\text{ bounded}.
+\]
+Its weight is $r$, consistent with the area element. Multiplication by $R^*$ and integration gives $\lambda>0$ for nonzero regular modes, since the numerator is $\int(r|R'|^2+m^2|R|^2/r)\,dr$.
+
+\subsubsection{Bessel's equation}
+Set $z=\sqrt\lambda\,r$. Then
+\[
+z^2R''+zR'+(z^2-m^2)R=0,
+\]
+where primes now denote differentiation in $z$. The origin is a regular singular point. Substituting $R=z^p\sum_{n\geq0}a_nz^n$ gives
+\[
+(p^2-m^2)a_0=0,\qquad
+((n+p)^2-m^2)a_n+a_{n-2}=0.
+\]
+For the regular branch $p=m$, $a_1=0$ and
+\[
+a_{2n}=-\frac{a_{2n-2}}{4n(n+m)}.
+\]
+Choosing $a_0=1/(2^m m!)$ leads to the Bessel function of the first kind:
+\[
+\boxed{J_m(z)=\sum_{n=0}^\infty
+\frac{(-1)^n}{n!(n+m)!}\left(\frac z2\right)^{2n+m}.}
+\]
+For noninteger order $\nu$, replace $(n+\nu)!$ by $\Gamma(n+\nu+1)$. The independent singular solution for integer order is the Bessel function of the second kind,
+\[
+Y_m(z)=\lim_{\nu\to m}
+\frac{J_\nu(z)\cos\pi\nu-J_{-\nu}(z)}{\sin\pi\nu}.
+\]
+Differentiating the series term by term gives $(z^mJ_m)'=z^mJ_{m-1}$ and $(z^{-m}J_m)'=-z^{-m}J_{m+1}$, so
+\[
+J_{m-1}+J_{m+1}=\frac{2m}{z}J_m,\qquad
+J_{m-1}-J_{m+1}=2J_m'.
+\]
+Near zero,
+\[
+J_m(z)\sim\frac{(z/2)^m}{m!},\quad
+Y_0(z)\sim\frac2\pi\log z,\quad
+Y_m(z)\sim-\frac{(m-1)!}{\pi}(2/z)^m\quad(m\geq1).
+\]
+At large $z$, substituting $w=\sqrt zR$ gives
+$w''+[1+(1/4-m^2)/z^2]w=0$, explaining the oscillatory decay $R=O(z^{-1/2})$. More precisely,
+\[
+\begin{aligned}
+J_m(z)&\sim\sqrt{\frac2{\pi z}}\cos(z-m\pi/2-\pi/4),\\
+Y_m(z)&\sim\sqrt{\frac2{\pi z}}\sin(z-m\pi/2-\pi/4)
+\end{aligned}
+\]
+in the sense of leading oscillatory asymptotics.
+Let $j_{mn}$ denote the $n$th positive zero of $J_m$. For fixed $m$ and large $n$,
+$j_{mn}\simeq(n+m/2-1/4)\pi$. For $m=0$, the first three zeros are $2.405,5.520,8.654$.
+
+
+\begin{center}
+\begin{tikzpicture}[x=.6cm,y=2.0cm]
+\draw[->] (0,0)--(11,0) node[right]{$z$};
+\draw[->] (0,-.55)--(0,1.12);
+\draw[blue,thick,smooth] plot coordinates {(0.000,1.000000) (0.050,0.999375) (0.100,0.997502) (0.150,0.994383) (0.200,0.990025) (0.250,0.984436) (0.300,0.977626) (0.350,0.969609) (0.400,0.960398) (0.450,0.950012) (0.500,0.938470) (0.550,0.925793) (0.600,0.912005) (0.650,0.897132) (0.700,0.881201) (0.750,0.864242) (0.800,0.846287) (0.850,0.827369) (0.900,0.807524) (0.950,0.786787) (1.000,0.765198) (1.050,0.742796) (1.100,0.719622) (1.150,0.695720) (1.200,0.671133) (1.250,0.645906) (1.300,0.620086) (1.350,0.593720) (1.400,0.566855) (1.450,0.539541) (1.500,0.511828) (1.550,0.483764) (1.600,0.455402) (1.650,0.426792) (1.700,0.397985) (1.750,0.369033) (1.800,0.339986) (1.850,0.310898) (1.900,0.281819) (1.950,0.252799) (2.000,0.223891) (2.050,0.195143) (2.100,0.166607) (2.150,0.138330) (2.200,0.110362) (2.250,0.082750) (2.300,0.055540) (2.350,0.028778) (2.400,0.002508) (2.450,-0.023227) (2.500,-0.048384) (2.550,-0.072923) (2.600,-0.096805) (2.650,-0.119992) (2.700,-0.142449) (2.750,-0.164141) (2.800,-0.185036) (2.850,-0.205102) (2.900,-0.224312) (2.950,-0.242636) (3.000,-0.260052) (3.050,-0.276535) (3.100,-0.292064) (3.150,-0.306621) (3.200,-0.320188) (3.250,-0.332751) (3.300,-0.344296) (3.350,-0.354814) (3.400,-0.364296) (3.450,-0.372735) (3.500,-0.380128) (3.550,-0.386472) (3.600,-0.391769) (3.650,-0.396020) (3.700,-0.399230) (3.750,-0.401406) (3.800,-0.402556) (3.850,-0.402692) (3.900,-0.401826) (3.950,-0.399973) (4.000,-0.397150) (4.050,-0.393375) (4.100,-0.388670) (4.150,-0.383056) (4.200,-0.376557) (4.250,-0.369200) (4.300,-0.361011) (4.350,-0.352020) (4.400,-0.342257) (4.450,-0.331753) (4.500,-0.320543) (4.550,-0.308659) (4.600,-0.296138) (4.650,-0.283016) (4.700,-0.269331) (4.750,-0.255121) (4.800,-0.240425) (4.850,-0.225284) (4.900,-0.209738) (4.950,-0.193829) (5.000,-0.177597) (5.050,-0.161085) (5.100,-0.144335) (5.150,-0.127389) (5.200,-0.110290) (5.250,-0.093081) (5.300,-0.075803) (5.350,-0.058499) (5.400,-0.041210) (5.450,-0.023978) (5.500,-0.006844) (5.550,0.010152) (5.600,0.026971) (5.650,0.043573) (5.700,0.059920) (5.750,0.075975) (5.800,0.091703) (5.850,0.107067) (5.900,0.122033) (5.950,0.136570) (6.000,0.150645) (6.050,0.164229) (6.100,0.177291) (6.150,0.189806) (6.200,0.201747) (6.250,0.213090) (6.300,0.223812) (6.350,0.233892) (6.400,0.243311) (6.450,0.252050) (6.500,0.260095) (6.550,0.267430) (6.600,0.274043) (6.650,0.279925) (6.700,0.285065) (6.750,0.289457) (6.800,0.293096) (6.850,0.295978) (6.900,0.298102) (6.950,0.299468) (7.000,0.300079) (7.050,0.299938) (7.100,0.299051) (7.150,0.297426) (7.200,0.295071) (7.250,0.291997) (7.300,0.288217) (7.350,0.283745) (7.400,0.278596) (7.450,0.272788) (7.500,0.266340) (7.550,0.259270) (7.600,0.251602) (7.650,0.243357) (7.700,0.234559) (7.750,0.225234) (7.800,0.215408) (7.850,0.205108) (7.900,0.194362) (7.950,0.183200) (8.000,0.171651) (8.050,0.159746) (8.100,0.147517) (8.150,0.134996) (8.200,0.122215) (8.250,0.109207) (8.300,0.096006) (8.350,0.082645) (8.400,0.069157) (8.450,0.055577) (8.500,0.041939) (8.550,0.028277) (8.600,0.014623) (8.650,0.001012) (8.700,-0.012523) (8.750,-0.025949) (8.800,-0.039234) (8.850,-0.052346) (8.900,-0.065253) (8.950,-0.077926) (9.000,-0.090334) (9.050,-0.102447) (9.100,-0.114239) (9.150,-0.125682) (9.200,-0.136748) (9.250,-0.147414) (9.300,-0.157655) (9.350,-0.167448) (9.400,-0.176772) (9.450,-0.185605) (9.500,-0.193929) (9.550,-0.201726) (9.600,-0.208979) (9.650,-0.215673) (9.700,-0.221795) (9.750,-0.227333) (9.800,-0.232276) (9.850,-0.236615) (9.900,-0.240341) (9.950,-0.243450) (10.000,-0.245936) (10.050,-0.247796) (10.100,-0.249030) (10.150,-0.249636) (10.200,-0.249617) (10.250,-0.248976) (10.300,-0.247717) (10.350,-0.245846) (10.400,-0.243372) (10.450,-0.240302) (10.500,-0.236648)};
+\draw[red!75!black,thick,smooth] plot coordinates {(0.000,0.000000) (0.050,0.024992) (0.100,0.049938) (0.150,0.074789) (0.200,0.099501) (0.250,0.124026) (0.300,0.148319) (0.350,0.172334) (0.400,0.196027) (0.450,0.219353) (0.500,0.242268) (0.550,0.264732) (0.600,0.286701) (0.650,0.308135) (0.700,0.328996) (0.750,0.349244) (0.800,0.368842) (0.850,0.387755) (0.900,0.405950) (0.950,0.423392) (1.000,0.440051) (1.050,0.455897) (1.100,0.470902) (1.150,0.485041) (1.200,0.498289) (1.250,0.510623) (1.300,0.522023) (1.350,0.532470) (1.400,0.541948) (1.450,0.550441) (1.500,0.557937) (1.550,0.564424) (1.600,0.569896) (1.650,0.574344) (1.700,0.577765) (1.750,0.580156) (1.800,0.581517) (1.850,0.581849) (1.900,0.581157) (1.950,0.579446) (2.000,0.576725) (2.050,0.573003) (2.100,0.568292) (2.150,0.562607) (2.200,0.555963) (2.250,0.548378) (2.300,0.539873) (2.350,0.530467) (2.400,0.520185) (2.450,0.509052) (2.500,0.497094) (2.550,0.484340) (2.600,0.470818) (2.650,0.456561) (2.700,0.441601) (2.750,0.425972) (2.800,0.409709) (2.850,0.392849) (2.900,0.375427) (2.950,0.357485) (3.000,0.339059) (3.050,0.320191) (3.100,0.300921) (3.150,0.281291) (3.200,0.261343) (3.250,0.241120) (3.300,0.220663) (3.350,0.200018) (3.400,0.179226) (3.450,0.158331) (3.500,0.137378) (3.550,0.116408) (3.600,0.095466) (3.650,0.074593) (3.700,0.053834) (3.750,0.033229) (3.800,0.012821) (3.850,-0.007350) (3.900,-0.027244) (3.950,-0.046821) (4.000,-0.066043) (4.050,-0.084873) (4.100,-0.103273) (4.150,-0.121209) (4.200,-0.138647) (4.250,-0.155553) (4.300,-0.171897) (4.350,-0.187647) (4.400,-0.202776) (4.450,-0.217255) (4.500,-0.231060) (4.550,-0.244167) (4.600,-0.256553) (4.650,-0.268197) (4.700,-0.279081) (4.750,-0.289187) (4.800,-0.298500) (4.850,-0.307006) (4.900,-0.314695) (4.950,-0.321555) (5.000,-0.327579) (5.050,-0.332761) (5.100,-0.337097) (5.150,-0.340585) (5.200,-0.343223) (5.250,-0.345014) (5.300,-0.345961) (5.350,-0.346069) (5.400,-0.345345) (5.450,-0.343798) (5.500,-0.341438) (5.550,-0.338279) (5.600,-0.334333) (5.650,-0.329617) (5.700,-0.324148) (5.750,-0.317945) (5.800,-0.311028) (5.850,-0.303419) (5.900,-0.295142) (5.950,-0.286222) (6.000,-0.276684) (6.050,-0.266555) (6.100,-0.255865) (6.150,-0.244642) (6.200,-0.232917) (6.250,-0.220721) (6.300,-0.208087) (6.350,-0.195048) (6.400,-0.181638) (6.450,-0.167890) (6.500,-0.153841) (6.550,-0.139526) (6.600,-0.124980) (6.650,-0.110240) (6.700,-0.095342) (6.750,-0.080323) (6.800,-0.065219) (6.850,-0.050066) (6.900,-0.034902) (6.950,-0.019762) (7.000,-0.004683) (7.050,0.010301) (7.100,0.025153) (7.150,0.039840) (7.200,0.054327) (7.250,0.068582) (7.300,0.082570) (7.350,0.096262) (7.400,0.109625) (7.450,0.122630) (7.500,0.135248) (7.550,0.147452) (7.600,0.159214) (7.650,0.170509) (7.700,0.181313) (7.750,0.191603) (7.800,0.201357) (7.850,0.210555) (7.900,0.219179) (7.950,0.227212) (8.000,0.234636) (8.050,0.241439) (8.100,0.247608) (8.150,0.253131) (8.200,0.257999) (8.250,0.262204) (8.300,0.265739) (8.350,0.268601) (8.400,0.270786) (8.450,0.272293) (8.500,0.273122) (8.550,0.273275) (8.600,0.272755) (8.650,0.271567) (8.700,0.269719) (8.750,0.267218) (8.800,0.264074) (8.850,0.260298) (8.900,0.255902) (8.950,0.250902) (9.000,0.245312) (9.050,0.239149) (9.100,0.232431) (9.150,0.225177) (9.200,0.217409) (9.250,0.209147) (9.300,0.200414) (9.350,0.191234) (9.400,0.181632) (9.450,0.171633) (9.500,0.161264) (9.550,0.150552) (9.600,0.139525) (9.650,0.128211) (9.700,0.116639) (9.750,0.104839) (9.800,0.092840) (9.850,0.080674) (9.900,0.068370) (9.950,0.055959) (10.000,0.043473) (10.050,0.030941) (10.100,0.018396) (10.150,0.005866) (10.200,-0.006616) (10.250,-0.019020) (10.300,-0.031318) (10.350,-0.043478) (10.400,-0.055473) (10.450,-0.067273) (10.500,-0.078850)};
+\draw[black!65,thick,smooth] plot coordinates {(0.000,0.000000) (0.050,0.000312) (0.100,0.001249) (0.150,0.002807) (0.200,0.004983) (0.250,0.007772) (0.300,0.011166) (0.350,0.015157) (0.400,0.019735) (0.450,0.024888) (0.500,0.030604) (0.550,0.036868) (0.600,0.043665) (0.650,0.050977) (0.700,0.058787) (0.750,0.067074) (0.800,0.075818) (0.850,0.084996) (0.900,0.094586) (0.950,0.104564) (1.000,0.114903) (1.050,0.125579) (1.100,0.136564) (1.150,0.147830) (1.200,0.159349) (1.250,0.171091) (1.300,0.183027) (1.350,0.195125) (1.400,0.207356) (1.450,0.219687) (1.500,0.232088) (1.550,0.244525) (1.600,0.256968) (1.650,0.269383) (1.700,0.281739) (1.750,0.294003) (1.800,0.306144) (1.850,0.318128) (1.900,0.329926) (1.950,0.341505) (2.000,0.352834) (2.050,0.363884) (2.100,0.374624) (2.150,0.385025) (2.200,0.395059) (2.250,0.404698) (2.300,0.413915) (2.350,0.422684) (2.400,0.430980) (2.450,0.438779) (2.500,0.446059) (2.550,0.452797) (2.600,0.458973) (2.650,0.464567) (2.700,0.469562) (2.750,0.473939) (2.800,0.477685) (2.850,0.480786) (2.900,0.483227) (2.950,0.484999) (3.000,0.486091) (3.050,0.486496) (3.100,0.486207) (3.150,0.485219) (3.200,0.483528) (3.250,0.481132) (3.300,0.478032) (3.350,0.474228) (3.400,0.469723) (3.450,0.464521) (3.500,0.458629) (3.550,0.452054) (3.600,0.444805) (3.650,0.436893) (3.700,0.428330) (3.750,0.419128) (3.800,0.409304) (3.850,0.398874) (3.900,0.387855) (3.950,0.376266) (4.000,0.364128) (4.050,0.351463) (4.100,0.338292) (4.150,0.324641) (4.200,0.310535) (4.250,0.295998) (4.300,0.281059) (4.350,0.265746) (4.400,0.250086) (4.450,0.234110) (4.500,0.217849) (4.550,0.201333) (4.600,0.184593) (4.650,0.167662) (4.700,0.150573) (4.750,0.133358) (4.800,0.116050) (4.850,0.098684) (4.900,0.081292) (4.950,0.063907) (5.000,0.046565) (5.050,0.029298) (5.100,0.012140) (5.150,-0.004877) (5.200,-0.021718) (5.250,-0.038353) (5.300,-0.054748) (5.350,-0.070873) (5.400,-0.086695) (5.450,-0.102186) (5.500,-0.117315) (5.550,-0.132055) (5.600,-0.146375) (5.650,-0.160251) (5.700,-0.173656) (5.750,-0.186565) (5.800,-0.198954) (5.850,-0.210800) (5.900,-0.222082) (5.950,-0.232779) (6.000,-0.242873) (6.050,-0.252346) (6.100,-0.261182) (6.150,-0.269365) (6.200,-0.276882) (6.250,-0.283721) (6.300,-0.289871) (6.350,-0.295324) (6.400,-0.300072) (6.450,-0.304109) (6.500,-0.307430) (6.550,-0.310033) (6.600,-0.311916) (6.650,-0.313080) (6.700,-0.313525) (6.750,-0.313256) (6.800,-0.312278) (6.850,-0.310596) (6.900,-0.308219) (6.950,-0.305155) (7.000,-0.301417) (7.050,-0.297016) (7.100,-0.291966) (7.150,-0.286282) (7.200,-0.279980) (7.250,-0.273078) (7.300,-0.265595) (7.350,-0.257551) (7.400,-0.248968) (7.450,-0.239867) (7.500,-0.230273) (7.550,-0.220210) (7.600,-0.209703) (7.650,-0.198779) (7.700,-0.187465) (7.750,-0.175788) (7.800,-0.163778) (7.850,-0.151463) (7.900,-0.138873) (7.950,-0.126039) (8.000,-0.112992) (8.050,-0.099761) (8.100,-0.086380) (8.150,-0.072878) (8.200,-0.059289) (8.250,-0.045643) (8.300,-0.031973) (8.350,-0.018309) (8.400,-0.004684) (8.450,0.008871) (8.500,0.022325) (8.550,0.035647) (8.600,0.048808) (8.650,0.061778) (8.700,0.074527) (8.750,0.087027) (8.800,0.099251) (8.850,0.111170) (8.900,0.122759) (8.950,0.133993) (9.000,0.144847) (9.050,0.155298) (9.100,0.165323) (9.150,0.174901) (9.200,0.184011) (9.250,0.192635) (9.300,0.200755) (9.350,0.208354) (9.400,0.215417) (9.450,0.221929) (9.500,0.227879) (9.550,0.233255) (9.600,0.238046) (9.650,0.242245) (9.700,0.245845) (9.750,0.248839) (9.800,0.251223) (9.850,0.252995) (9.900,0.254153) (9.950,0.254698) (10.000,0.254630) (10.050,0.253954) (10.100,0.252672) (10.150,0.250792) (10.200,0.248320) (10.250,0.245264) (10.300,0.241636) (10.350,0.237445) (10.400,0.232704) (10.450,0.227427) (10.500,0.221629)};
+
+\node[blue] at (1,1){$J_0$};
+\node[red!75!black] at (2.1,.67){$J_1$};
+\node[black!65] at (4.2,.57){$J_2$};
+\foreach \x in {2.405,5.520,8.654}{\fill[blue] (\x,0) circle(1.5pt);}
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Drum modes and Fourier--Bessel coefficients}
+Boundedness eliminates $Y_m$; the rim condition gives $\sqrt\lambda=j_{mn}$. Define the real spatial modes
+\[
+V_{mn}^{c}=J_m(j_{mn}r)\cos m\theta,\qquad
+V_{mn}^{s}=J_m(j_{mn}r)\sin m\theta.
+\]
+Omit $V^s_{0n}=0$. Their frequencies are $\Omega_{mn}=cj_{mn}$.
+\begin{center}
+\begin{tikzpicture}[scale=.76]
+\begin{scope}
+\fill[blue!12] (0,0) circle(1.1);
+\draw[thick] (0,0) circle(1.1);
+\node[below] at (0,-1.15){$(m,n)=(0,1)$};
+\end{scope}
+\begin{scope}[xshift=3.3cm]
+\fill[blue!12] (0,0) circle(1.1);
+\fill[red!12] (0,0) circle(.479);
+\draw[thick] (0,0) circle(1.1);
+\draw[dashed,thick] (0,0) circle(.479);
+\node[below] at (0,-1.15){$(0,2)$};
+\end{scope}
+\begin{scope}[xshift=6.6cm]
+\fill[blue!12] (0,-1.1) arc(-90:90:1.1)--cycle;
+\fill[red!12] (0,1.1) arc(90:270:1.1)--cycle;
+\draw[thick] (0,0) circle(1.1);
+\draw[dashed,thick] (0,-1.1)--(0,1.1);
+\node[below] at (0,-1.15){$(1,1)$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Dashed curves are interior nodes of the indicated modes; the two colours distinguish opposite signs of the spatial profile.
+Write $V_\alpha$ for these modes, using $\alpha$ to include angular type. The general expansion is
+\[
+u=\sum_\alpha V_\alpha
+\big(A_\alpha\cos\Omega_\alpha t+B_\alpha\sin\Omega_\alpha t\big),
+\quad
+A_\alpha=\frac{\langle V_\alpha,\phi\rangle}{\|V_\alpha\|^2},
+\quad B_\alpha=\frac{\langle V_\alpha,\psi\rangle}{\Omega_\alpha\|V_\alpha\|^2},
+\]
+where the inner product integrates with $r\,dr\,d\theta$. Radial orthogonality and norm are
+\[
+\int_0^1 rJ_m(j_{mn}r)J_m(j_{mk}r)\,dr
+=\tfrac12J_{m+1}(j_{mn})^2\delta_{nk}.
+\]
+For the norm, differentiate
+$\frac{z^2}{2}(J_m'^2+(1-m^2/z^2)J_m^2)$ using Bessel's equation to obtain $zJ_m^2$. Evaluate at a zero and use $J_m'=-J_{m+1}$ there. Angular norms are $\pi$ for $m\geq1$ and $2\pi$ for the constant mode.
+
+\begin{eg}
+Release the membrane from $\phi=1-r^2$ with zero velocity. Only the axisymmetric cosine-time modes remain:
+\[
+u=\sum_{n\geq1}A_nJ_0(j_{0n}r)\cos(cj_{0n}t).
+\]
+Writing $j=j_{0n}$, the recurrence $(rJ_1(jr))'=jrJ_0(jr)$ gives
+\[
+\int_0^1r(1-r^2)J_0(jr)\,dr
+=\frac2j\int_0^1r^2J_1(jr)\,dr=\frac{2J_2(j)}{j^2}.
+\]
+Thus $A_n=4J_2(j)/(j^2J_1(j)^2)=8/(j^3J_1(j))$.
+\end{eg}
+

@@ -1,0 +1,136 @@
+\section{Laplace's equation}
+\subsection{Boundary value problems}
+A harmonic function satisfies $\nabla^2\phi=0$. Examples include steady temperatures, source-free potentials and the velocity potential of incompressible irrotational flow. The equation is supplemented by boundary conditions:
+\begin{itemize}
+\item Dirichlet: specify $\phi$ on the boundary.
+\item Neumann: specify $\partial\phi/\partial n$ on the boundary.
+\end{itemize}
+Neumann data must satisfy $\int_{\partial V}\partial_n\phi\,dS=0$ by the divergence theorem, and the solution is determined only up to an additive constant.
+
+\subsection{Cartesian coordinates}
+Substitute $\phi=XYZ$ in $\phi_{xx}+\phi_{yy}+\phi_{zz}=0$. Then
+\[
+\frac{X''}{X}+\frac{Y''}{Y}+\frac{Z''}{Z}=0.
+\]
+Choose $X''=-\lambda X$, $Y''=-\mu Y$, so $Z''=(\lambda+\mu)Z$. The separation constants are not three independent numbers.
+
+\begin{eg}[Semi-infinite rectangular bar]
+Let $0<x<a$, $0<y<b$, $z>0$. Hold the four long faces at zero temperature, the base $z=0$ at unit temperature, and impose decay as $z\to\infty$.
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\draw[fill=blue!8] (0,0)--(2,0)--(2.8,.7)--(.8,.7)--cycle;
+\draw (0,0)--(0,2.25)--(2,2.25)--(2,0);
+\draw (2,2.25)--(2.8,2.95)--(2.8,.7) (0,2.25)--(.8,2.95)--(2.8,2.95);
+\draw[dashed] (.8,.7)--(.8,2.95);
+\draw[->] (3.1,.25)--(3.1,3) node[above]{$z$};
+\node[below] at (1,0){$a$};\node[right] at (2.45,.32){$b$};
+\node at (1,1.1){$\phi=0$};
+\node[below] at (1,-.35){base: $\phi=1$};
+\end{tikzpicture}
+\end{center}
+The transverse boundary conditions give $X_l=\sin(l\pi x/a)$, $Y_m=\sin(m\pi y/b)$, and $Z_{lm}=e^{-k_{lm}z}$, where
+$k_{lm}=\pi\sqrt{l^2/a^2+m^2/b^2}$. The growing exponential is excluded.
+At the base, expand the constant function in the double sine series:
+\[
+a_{lm}=\frac4{ab}\int_0^a\int_0^b
+\sin(l\pi x/a)\sin(m\pi y/b)\,dy\,dx
+=\begin{cases}16/(\pi^2lm),&l,m\text{ odd},\\0,&\text{otherwise}.\end{cases}
+\]
+Therefore
+\[
+\phi=\sum_{l,m\text{ odd}}\frac{16}{\pi^2lm}
+\sin\frac{l\pi x}{a}\sin\frac{m\pi y}{b}\,e^{-k_{lm}z}.
+\]
+High spatial harmonics decay faster away from the base.
+\end{eg}
+
+\subsection{Plane polar coordinates}
+For $\phi(r,\theta)=R(r)H(\theta)$,
+\[
+\frac1r(r\phi_r)_r+\frac1{r^2}\phi_{\theta\theta}=0
+\quad\Longrightarrow\quad H''+m^2H=0,\quad r(rR')'-m^2R=0.
+\]
+Periodicity gives $m\in\mathbb Z_{\geq0}$. The radial equation is equidimensional: $R=r^\beta$ gives $\beta^2=m^2$. For $m=0$, integrate $(rR')'=0$ to get $1,\log r$. Thus
+\[
+\begin{aligned}
+\phi(r,\theta)={}&\frac{a_0}{2}+c_0\log r\\
+&+\sum_{m\geq1}r^m(a_m\cos m\theta+b_m\sin m\theta)\\
+&+\sum_{m\geq1}r^{-m}(c_m\cos m\theta+d_m\sin m\theta).
+\end{aligned}
+\]
+Inside a disc containing the origin, boundedness removes $\log r$ and negative powers. For an exterior domain with decay, the growing and constant terms are excluded.
+
+\begin{eg}[Soap film over a circular frame]
+Solve on the unit disc with $\phi(1,\theta)=f(\theta)$. By regularity,
+\[
+\phi(r,\theta)=\frac{a_0}{2}+
+\sum_{m\geq1}r^m(a_m\cos m\theta+b_m\sin m\theta).
+\]
+At $r=1$ this is precisely the Fourier series of $f$, with $a_m=\pi^{-1}\int_0^{2\pi} f\cos m\theta\,d\theta$ and the analogous $b_m$.
+The factor $r^m$ suppresses high angular frequencies toward the centre, not toward the boundary. For instance, a boundary profile $\cos(4\theta)$ extends as $r^4\cos(4\theta)$.
+\end{eg}
+
+\subsection{Cylindrical polar coordinates}
+Now let $\phi=R(r)H(\theta)Z(z)$ in $\nabla^2\phi=0$. The equations are
+\[
+H''+m^2H=0,\quad Z''=k^2Z,\quad
+r(rR')'+(k^2r^2-m^2)R=0.
+\]
+For a cylinder of radius $a$ with zero lateral boundary and regularity at the axis, the radial modes are $J_m(j_{mn}r/a)$. Requiring decay in the positive $z$ direction gives
+\[
+\phi=\sum_{m\geq0,n\geq1}
+(a_{mn}\cos m\theta+b_{mn}\sin m\theta)
+J_m(j_{mn}r/a)e^{-j_{mn}z/a}.
+\]
+The end data at $z=0$ determine the coefficients by the Fourier--Bessel projection from Section 3.
+\begin{eg}
+For a constant end temperature $T_0$, only $m=0$ occurs. With $j=j_{0n}$ and $s=r/a$,
+\[
+a_{0n}=\frac{2T_0}{J_1(j)^2}\int_0^1sJ_0(js)\,ds
+=\frac{2T_0}{jJ_1(j)}.
+\]
+Summing the axisymmetric modes yields the steady temperature.
+\end{eg}
+
+\subsection{Spherical polar coordinates}
+Use $x=r\sin\theta\cos\varphi$, $y=r\sin\theta\sin\varphi$, $z=r\cos\theta$. Then
+\[
+\nabla^2\Phi=\frac1{r^2}(r^2\Phi_r)_r+
+\frac1{r^2\sin\theta}(\sin\theta\,\Phi_\theta)_\theta+
+\frac{\Phi_{\varphi\varphi}}{r^2\sin^2\theta}.
+\]
+In the axisymmetric case there is no $\varphi$ dependence. For $\Phi=RH$,
+\[
+(\sin\theta H')'+\lambda\sin\theta H=0,\qquad
+(r^2R')'-\lambda R=0.
+\]
+Put $x=\cos\theta$; since $\partial_\theta=-\sin\theta\,\partial_x$, the angular equation reduces to
+\[
+((1-x^2)H_x)_x+\lambda H=0.
+\]
+Regularity at the poles therefore gives $\lambda=\ell(\ell+1)$ and angular modes $P_\ell(\cos\theta)$. The radial trial $r^\beta$ gives $\beta(\beta+1)=\ell(\ell+1)$, hence
+\[
+\boxed{\Phi(r,\theta)=\sum_{\ell\geq0}
+(a_\ell r^\ell+b_\ell r^{-\ell-1})P_\ell(\cos\theta).}
+\]
+For the unit ball regularity eliminates $b_\ell$. Boundary data $f(\theta)=F(\cos\theta)$ give $a_\ell=(2\ell+1)\int_{-1}^1F(x)P_\ell(x)\,dx/2$.
+\begin{eg}
+If $f=\sin^2\theta=1-x^2=\frac23(1-P_2(x))$, then
+$\Phi=\frac23(1-r^2P_2(\cos\theta))$.
+\end{eg}
+
+\subsubsection{Generating function and multipoles}
+Place a point source at $\mathbf r_0=(0,0,1)$. Its potential (up to a constant factor) is
+\[
+\frac1{|\mathbf r-\mathbf r_0|}=\frac1{\sqrt{1-2r\cos\theta+r^2}}.
+\]
+It is harmonic and axisymmetric for $r<1$. The regular spherical expansion is therefore $\sum_\ell a_\ell r^\ell P_\ell(\cos\theta)$. At $\theta=0$, $P_\ell(1)=1$, and comparison with
+$(1-r)^{-1}=\sum_\ell r^\ell$ gives $a_\ell=1$. This proves the Legendre generating function.
+
+More generally a source at distance $a$ along the axis has expansion
+\[
+\frac1{|\mathbf r-a\mathbf e_z|}=
+\sum_{\ell\geq0}\frac{a^\ell}{r^{\ell+1}}P_\ell(\cos\theta),\quad r>a.
+\]
+Superposing sources gives the multipole expansion: $\ell=0$ is the monopole term, $\ell=1$ the dipole term, $\ell=2$ the quadrupole, and higher terms decay faster with distance.
+
