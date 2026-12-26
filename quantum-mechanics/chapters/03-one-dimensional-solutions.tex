@@ -1,0 +1,385 @@
+% !TeX root = ../main.tex
+\section{One-dimensional solutions of the Schr\"odinger equation}
+The time-independent problem is
+\[
+ -\frac{\hbar^2}{2m}\chi''+U(x)\chi=E\chi.
+\]
+Bound states are normalizable eigenfunctions; scattering states are described using generalized eigenfunctions or wave packets. The boundary conditions are part of the eigenvalue problem, not additional equations to impose after choosing the energy.
+
+\subsection{Bound states}
+\subsubsection{Infinite potential well}
+Consider $U=0$ for $|x|<a$ and infinite outside. The wave function vanishes outside and obeys $\chi(\pm a)=0$.
+By integration by parts,
+\[
+ E\int_{-a}^a|\chi|^2\,dx
+ =\frac{\hbar^2}{2m}\int_{-a}^a|\chi'|^2\,dx>0
+\]
+for any nonzero eigenfunction. Thus $k=\sqrt{2mE}/\hbar>0$ and inside the well $\chi=A\sin kx+B\cos kx$. The two boundary conditions give
+\[
+ A\sin ka+B\cos ka=0,\qquad -A\sin ka+B\cos ka=0.
+\]
+Adding and subtracting gives $A\sin ka=B\cos ka=0$. Since sine and cosine cannot both vanish at the same point, there are two families:
+\[
+ \begin{array}{c|c|c}
+ & \text{Condition}&\text{Wave function}\\ \hline
+ \text{Even}&\cos ka=0 & B\cos kx\\
+ \text{Odd}&\sin ka=0 & A\sin kx
+ \end{array}
+\]
+In either case the integral of the squared sine or cosine over $[-a,a]$ is $a$. Hence
+\[
+ \boxed{
+ E_n=\frac{\pi^2\hbar^2n^2}{8ma^2},\qquad
+ \chi_n(x)=\frac1{\sqrt a}
+ \begin{cases}
+ \cos(n\pi x/(2a)),&n=1,3,\ldots,\\
+ \sin(n\pi x/(2a)),&n=2,4,\ldots
+ \end{cases}}
+\]
+inside the well, with zero extension outside.
+\begin{center}
+\begin{tikzpicture}[x=1.8cm,y=.75cm,font=\small]
+ \draw[thick] (-1,-.25)--(-1,4.7) (1,-.25)--(1,4.7);
+ \foreach \n/\yy in {1/.6,2/1.65,3/3.05}{
+ \draw[dashed] (-1,\yy)--(1,\yy);
+ \node[right] at (1.08,\yy) {$E_{\n}$};
+ }
+ \draw[thick,domain=-1:1,samples=80] plot (\x,{.6+.45*cos(90*\x)});
+ \draw[thick,domain=-1:1,samples=80] plot (\x,{1.65+.45*sin(180*\x)});
+ \draw[thick,domain=-1:1,samples=80] plot (\x,{3.05+.45*cos(270*\x)});
+ \draw[->] (-1.35,0)--(1.4,0) node[right] {$x$};
+ \node[below] at (-1,0) {$-a$};\node[below] at (1,0) {$a$};
+\end{tikzpicture}
+\end{center}
+The ground state energy is positive, unlike the classical minimum energy $0$. A classical particle of fixed nonzero energy moves at constant speed inside the well, giving a uniform position density. As $n$ increases, $|\chi_n|^2$ oscillates ever more rapidly; its average over a fixed interval approaches the uniform density $1/(2a)$ (not pointwise convergence).
+
+\begin{prop}[Parity of eigenfunctions]
+If $U(-x)=U(x)$ and $E$ is a nondegenerate eigenvalue, its eigenfunction has definite parity.
+\end{prop}
+\begin{proof}
+Reflecting the TISE shows that $\chi(-x)$ is an eigenfunction with the same eigenvalue as $\chi(x)$. By nondegeneracy, $\chi(-x)=c\chi(x)$. Reflecting again gives $\chi(x)=c^2\chi(x)$; hence $c=\pm1$.
+\end{proof}
+In fact the bound eigenvalues for the regular one-dimensional wells used here are nondegenerate: two eigenfunctions at the same energy have constant Wronskian, since $\chi''=(2m/\hbar^2)(U-E)\chi$. Decay of both functions and their derivatives at infinity (or a fixed-wall condition) makes this Wronskian zero; uniqueness for the ODE then gives linear dependence.
+
+\subsubsection{Finite potential well}
+Let
+\[
+ U(x)=\begin{cases}0,&|x|\le a,\\ U_0,&|x|>a,\end{cases}
+ \qquad U_0>0.
+\]
+For bound states $0<E<U_0$: positivity follows from the quadratic form of $\hat H$, and for $E\ge U_0$ the exterior solution is oscillatory or affine, hence not square-integrable unless identically zero.
+Set
+\[
+ k=\frac{\sqrt{2mE}}{\hbar},\qquad
+ \bar k=\frac{\sqrt{2m(U_0-E)}}{\hbar}.
+\]
+The interior equation is $\chi''+k^2\chi=0$, whereas the exterior equation is $\chi''-\bar k^2\chi=0$. Normalizability eliminates growing exponentials. For an even state,
+\[
+ \chi(x)=
+ \begin{cases}
+ B\cos kx,& |x|\le a,\\
+ C e^{-\bar k |x|},& |x|>a.
+ \end{cases}
+\]
+Both $\chi$ and $\chi'$ are continuous at a finite jump of $U$: a jump in $\chi$ would introduce a delta derivative in $\chi''$, and integrating the TISE across the jump then shows $\chi'$ is continuous.
+At $a$,
+\[
+ B\cos ka=Ce^{-\bar k a},\qquad
+ kB\sin ka=\bar kCe^{-\bar k a}.
+\]
+Dividing the second by the first gives $k\tan ka=\bar k$. The odd states follow in the same way with $B\sin kx$ inside and $\operatorname{sgn}(x)Ce^{-\bar k|x|}$ outside, giving $-k\cot ka=\bar k$.
+
+In dimensionless variables $\xi=ka$, $\eta=\bar k a$ and $r_0^2=2mU_0a^2/\hbar^2$, the matching conditions are
+\[
+ \boxed{\xi^2+\eta^2=r_0^2,\quad
+ \begin{cases}
+ \eta=\xi\tan\xi&\text{(even)},\\
+ \eta=-\xi\cot\xi&\text{(odd)}.
+ \end{cases}}
+\]
+Only intersections with $\xi,\eta>0$ are admissible. Each determines an energy $E=\hbar^2\xi^2/(2ma^2)$.
+\begin{center}
+\begin{tikzpicture}[x=.85cm,y=.85cm,font=\small]
+ \draw[->] (0,0)--(5.7,0) node[right] {$\xi$};
+ \draw[->] (0,0)--(0,4.8) node[above] {$\eta$};
+ \draw[thick,domain=0:90,samples=80] plot ({4.4*cos(\x)},{4.4*sin(\x)});
+ \draw[domain=0:1.30,samples=55] plot (\x,{\x*tan(deg(\x))});
+ \draw[domain=3.1416:3.97,samples=55] plot (\x,{\x*tan(deg(\x))});
+ \draw[dashed,domain=1.571:2.57,samples=55] plot (\x,{-\x/tan(deg(\x))});
+ \foreach \x/\lab in {1.571/{\pi/2},3.142/{\pi},4.712/{3\pi/2}}
+ {\draw (\x,.07)--(\x,-.07) node[below] {$\lab$};}
+ \node at (1.05,4.3) {\small even};
+ \node at (3.1,4.35) {\small odd};
+ \node[right] at (4.05,1.7) {$r_0$};
+\end{tikzpicture}
+\end{center}
+The first even branch always intersects the quarter circle; the first odd branch does so only for $r_0>\pi/2$. Thus any positive one-dimensional well of this form has a bound state, but only finitely many. As $U_0\to\infty$ with $a$ fixed, roots on successive positive branches approach their vertical asymptotes, recovering the infinite-well spectrum.
+
+For example, the even-state normalization uses $C=B\cos(ka)e^{\bar k a}$:
+\[
+ 1=|B|^2\left(a+\frac{\sin 2ka}{2k}
+                      +\frac{\cos^2 ka}{\bar k}\right).
+\]
+The exterior density is nonzero even though $E<U_0$; this is penetration into the classically forbidden region.
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=.85cm,font=\small]
+ \draw[->] (-3,0)--(3.3,0) node[right] {$x$};
+ \draw[thick] (-2.9,2.3)--(-1,2.3)--(-1,0)--(1,0)--(1,2.3)--(2.9,2.3);
+ \node[right] at (2.9,2.3) {$U_0$};
+ \draw[dashed] (-2.9,.8)--(2.9,.8) node[right] {$E$};
+ \draw[thick,domain=-1:1,samples=50] plot (\x,{.8+cos(deg(1.1*\x))});
+ \draw[thick,domain=1:2.9,samples=50] plot (\x,{.8+cos(deg(1.1))*exp(-2.16*(\x-1))});
+ \draw[thick,domain=-2.9:-1,samples=50] plot (\x,{.8+cos(deg(1.1))*exp(2.16*(\x+1))});
+ \node[below] at (-1,0) {$-a$};\node[below] at (1,0) {$a$};
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Harmonic oscillator}
+The potential $U=\frac12m\omega^2x^2$ leads classically to $\ddot x=-\omega^2x$ and oscillation period $2\pi/\omega$. In quantum mechanics,
+\[
+ -\frac{\hbar^2}{2m}\chi''+\frac12m\omega^2x^2\chi=E\chi.
+\]
+Introduce $\xi=\sqrt{m\omega/\hbar}\,x$ and $\varepsilon=2E/(\hbar\omega)$, giving the dimensionless equation
+\[
+ -\chi_{\xi\xi}+\xi^2\chi=\varepsilon\chi.
+\]
+The Gaussian $\chi=e^{-\xi^2/2}$ satisfies this equation for $\varepsilon=1$ because $\chi''=(\xi^2-1)\chi$. For higher states seek $\chi=f(\xi)e^{-\xi^2/2}$. The derivatives are
+\[
+ \chi'=e^{-\xi^2/2}(f'-\xi f),\qquad
+ \chi''=e^{-\xi^2/2}(f''-2\xi f'+(\xi^2-1)f).
+\]
+The $\xi^2$ terms cancel, leaving
+\[
+ f''-2\xi f'+(\varepsilon-1)f=0.
+\]
+Since $\xi=0$ is an ordinary point, put $f=\sum_{n=0}^\infty a_n\xi^n$. Equating coefficients gives
+\[
+ \sum_{n\ge0}\bigl[(n+2)(n+1)a_{n+2}
+           +(\varepsilon-1-2n)a_n\bigr]\xi^n=0,
+ \qquad
+ \boxed{a_{n+2}=\frac{2n+1-\varepsilon}{(n+1)(n+2)}a_n.}
+\]
+The even and odd coefficient sequences are independent. A bound eigenfunction has definite parity.
+
+\begin{prop}
+Normalizability requires the nonzero series for $f$ to terminate.
+\end{prop}
+\begin{proof}
+For a nonterminating parity series the ratio $a_{n+2}/a_n\sim 2/n$, as for the corresponding parity of $e^{\xi^2}$ at large order. More precisely, write $n=2j+s$, $s=0$ or $1$, and choose $q$ with $1/2<q<1$. Eventually the coefficients have a common phase and $|a_{2(j+1)+s}/a_{2j+s}|\ge q/(j+1)$. Thus their tail bounds below a constant multiple of the tail of $\xi^s e^{q\xi^2}$ for $\xi>0$. A finite polynomial cannot cancel that growth. Multiplying by $e^{-\xi^2/2}$ still gives exponential growth, incompatible with square-integrability.
+\end{proof}
+
+If $a_N\ne0$ and $a_{N+2}=0$, the recurrence gives $\varepsilon=2N+1$. Hence
+\[
+ \boxed{E_N=\left(N+\frac12\right)\hbar\omega,\qquad
+ N=0,1,2,\ldots.}
+\]
+The eigenfunctions are proportional to $H_N(\xi)e^{-\xi^2/2}$, with $H_N$ the physicists' Hermite polynomials,
+\[
+ H_N(\xi)=(-1)^N e^{\xi^2}\frac{d^N}{d\xi^N}e^{-\xi^2}.
+\]
+They have degree $N$ and parity $(-1)^N$. The first few (up to a constant) are
+\[
+ \begin{array}{c|c|l}
+ N&E_N/\hbar\omega&f_N(\xi)\\\hline
+ 0&1/2&1\\
+ 1&3/2&\xi\\
+ 2&5/2&1-2\xi^2\\
+ 3&7/2&\xi-\frac23\xi^3
+ \end{array}
+\]
+The ground state has zero-point energy $\hbar\omega/2$ and the spectrum is equally spaced.
+\begin{center}
+\begin{tikzpicture}[x=.8cm,y=.64cm,font=\small]
+ \draw[->] (-3.2,0)--(3.6,0) node[right] {$\xi$};
+ \draw[->] (0,-.2)--(0,6.7) node[above] {$2E/\hbar\omega$};
+ \draw[gray,thick,domain=-2.5:2.5,samples=90] plot (\x,{\x*\x});
+ \foreach \y/\n in {1/0,3/1,5/2}
+ {\draw[dashed] (-2.8,\y)--(2.8,\y) node[right] {$E_{\n}$};}
+ \draw[thick,domain=-3:3,samples=90] plot (\x,{1+.7*exp(-\x*\x/2)});
+ \draw[thick,domain=-3:3,samples=90] plot (\x,{3+1.1*\x*exp(-\x*\x/2)});
+ \draw[thick,domain=-3:3,samples=90] plot (\x,{5+.45*(1-2*\x*\x)*exp(-\x*\x/2)});
+\end{tikzpicture}
+\end{center}
+
+\subsection{The free particle}
+For $U=0$, generalized eigenfunctions and energies are
+\[
+ \chi_k(x)=e^{ikx},\qquad E_k=\frac{\hbar^2 k^2}{2m},
+ \qquad \psi_k(x,t)=e^{i(kx-\hbar k^2t/(2m))}.
+\]
+They are momentum eigenfunctions ($p=\hbar k$), but $\int_{\mathbb R}|\psi_k|^2\,dx=\infty$. There are two ways to use them: form a normalizable superposition, or interpret each plane wave as a beam of fixed density and flux.
+
+\subsubsection{Gaussian wave packet}
+Superpose free-particle solutions:
+\[
+ \psi(x,t)=\int_{-\infty}^\infty A(k)e^{ikx-i\hbar k^2t/(2m)}\,dk.
+\]
+Choose $A(k)=e^{-\sigma(k-k_0)^2/2}$, $\sigma>0$. Completing the square with
+\[
+ \alpha=\sigma+i\hbar t/m,\quad
+ b=\sigma k_0+ix,\quad d=-\sigma k_0^2/2
+\]
+gives the exponent
+\[
+ -\frac{\alpha k^2}{2}+bk+d
+ =-\frac{\alpha}{2}(k-b/\alpha)^2+\frac{b^2}{2\alpha}+d.
+\]
+Because $\operatorname{Re}\alpha>0$, the Gaussian integral extends to complex $\alpha$ and $b$ (by analytic continuation, or shifting the contour, with the end integrals vanishing), giving
+\[
+ \psi(x,t)=\sqrt{\frac{2\pi}{\alpha}}\exp(b^2/(2\alpha)+d).
+\]
+Equivalently, set $k=k_0+q$, $X=x-\hbar k_0t/m$. The exponent then becomes $ik_0x-i\hbar k_0^2t/(2m)-\alpha q^2/2+iXq$. After normalization,
+\[
+ \boxed{\psi(x,t)=\frac{(\sigma/\pi)^{1/4}}{\sqrt{\alpha}}\,
+        e^{i(k_0x-\hbar k_0^2t/(2m))}
+        \exp\left(-\frac{X^2}{2\alpha}\right).}
+\]
+The square root is chosen continuously from $t=0$. In particular,
+\[
+ \rho(x,t)=\sqrt{\frac{\sigma}{\pi(\sigma^2+\hbar^2t^2/m^2)}}
+  \exp\left[-\frac{\sigma(x-\hbar k_0t/m)^2}{\sigma^2+\hbar^2t^2/m^2}\right].
+\]
+This is a normal density with
+\[
+ \boxed{\langle x\rangle=\frac{\hbar k_0t}{m},\qquad
+ \Delta x=\sqrt{\frac12\left(\sigma+\frac{\hbar^2t^2}{m^2\sigma}\right)}.}
+\]
+The centre travels at the group velocity $d\omega/dk|_{k_0}=\hbar k_0/m$, while the packet spreads because the dispersion relation is quadratic.
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=1.5cm,font=\small]
+ \draw[->] (-2.2,0)--(5.8,0) node[right] {$x$};
+ \draw[->] (0,0)--(0,1.35) node[above] {$\rho$};
+ \draw[thick,domain=-2:2.2,samples=90] plot (\x,{1.1*exp(-1.7*\x*\x)});
+ \draw[dashed,thick,domain=-1:5.5,samples=90] plot (\x,{.52*exp(-.38*(\x-2.5)^2)});
+ \node[above] at (.55,1.1) {$t=0$};
+ \node[above] at (3,.58) {$t>0$};
+ \draw[->] (.2,.17)--(2.3,.17) node[midway,below] {$\langle x\rangle$};
+\end{tikzpicture}
+\end{center}
+
+To compute the momentum moments, use the Fourier representation with basis $e^{ikx}/\sqrt{2\pi}$. By Parseval, the normalized momentum wave-number density is
+\[
+ |a(k,t)|^2=\sqrt{\sigma/\pi}\,e^{-\sigma(k-k_0)^2}.
+\]
+Time evolution multiplies each coefficient by the phase $e^{-iE_kt/\hbar}$, so the density is constant in time. Since $p=\hbar k$,
+\[
+ \boxed{\langle p\rangle=\hbar k_0,\qquad
+ \Delta p=\frac{\hbar}{\sqrt{2\sigma}},\qquad
+ \Delta x\,\Delta p
+ =\frac{\hbar}{2}\sqrt{1+\frac{\hbar^2t^2}{m^2\sigma^2}}.}
+\]
+The initial Gaussian saturates the uncertainty inequality. Spreading changes $\Delta x$, but not $\Delta p$; equality is lost for $t\ne0$. A single plane wave has precisely specified momentum formally, but does not define a normalized position distribution.
+
+\subsubsection{Beam interpretation}
+The generalized state $Ae^{i(kx-\omega t)}$ describes a beam of constant density $|A|^2$. Substituting in the probability current gives
+\[
+ J=\frac{\hbar k}{m}|A|^2.
+\]
+For a sum $\chi=Ae^{ikx}+Be^{-ikx}$ at one energy, the interference terms cancel in the current:
+\[
+ J=\frac{\hbar k}{m}(|A|^2-|B|^2).
+\]
+The reflected beam carries negative signed flux for $k>0$. When incident particles scatter from a localized potential, reflection and transmission probabilities are obtained by the ratios of outgoing flux magnitudes to incident flux. This is the monochromatic limit of a sufficiently narrow incident wave packet.
+
+\subsection{Scattering states}
+For an incident packet initially on the left, after separation of the outgoing packets the probabilities of reflection and transmission are the integrals of the density over the respective outgoing regions. In elastic scattering with no trapped component, $R+T=1$. In the beam calculation,
+\[
+ R=-J_{\rm reflected}/J_{\rm incident},\qquad
+ T=J_{\rm transmitted}/J_{\rm incident}.
+\]
+
+\subsubsection{Potential step}
+Let $U=0$ for $x\le0$, $U=U_0>0$ for $x>0$. For incident energy $E>0$, define
+\[
+ k=\sqrt{2mE}/\hbar,\qquad \bar k=\sqrt{2m(E-U_0)}/\hbar.
+\]
+For $E>U_0$ choose $\bar k>0$. The scattering solution, with no incident wave from the right, is
+\[
+ \chi=\begin{cases}
+ Ae^{ikx}+Be^{-ikx},&x\le0,\\
+ Ce^{i\bar kx},&x>0.
+ \end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[x=.95cm,y=.85cm,font=\small]
+ \draw[->] (-3,0)--(3.5,0) node[right] {$x$};
+ \draw[thick] (-3,0)--(0,0)--(0,1.4)--(3.2,1.4) node[right] {$U_0$};
+ \draw[dashed] (-3,2.4)--(3.2,2.4) node[right] {$E$};
+ \draw[->,thick] (-2.75,1.9)--(-.35,1.9) node[midway,above] {$A$};
+ \draw[->,thick] (-.35,.65)--(-2.75,.65) node[midway,above] {$B$};
+ \draw[->,thick] (.35,1.9)--(2.8,1.9) node[midway,above] {$C$};
+ \node[below] at (0,0) {$0$};
+\end{tikzpicture}
+\end{center}
+Continuity of $\chi$ and $\chi'$ at zero gives
+\[
+ A+B=C,\qquad k(A-B)=\bar k C,
+ \qquad \frac BA=\frac{k-\bar k}{k+\bar k},\quad
+ \frac CA=\frac{2k}{k+\bar k}.
+\]
+Hence
+\[
+ \boxed{R=\left(\frac{k-\bar k}{k+\bar k}\right)^2,\qquad
+ T=\frac{4k\bar k}{(k+\bar k)^2}.}
+\]
+The factor $\bar k/k$ in $T=(\bar k/k)|C/A|^2$ is essential because the two beams have different velocities. These coefficients sum to one. As $E\downarrow U_0$, $T\to0$; as $E\to\infty$, $T\to1$. Even above the barrier some particles are reflected.
+
+If $0<E<U_0$, put $\bar k=i\eta$, $\eta=\sqrt{2m(U_0-E)}/\hbar>0$. The transmitted solution is $Ce^{-\eta x}$; the growing exponential is excluded. The same amplitude formulas hold, but $|B/A|=1$ and the current on the right vanishes. Thus $R=1$, $T=0$, although the wave function penetrates the step. At $E=U_0$ the bounded right-hand solution is constant, also with zero current.
+
+\subsubsection{Potential barrier and tunnelling}
+Consider $U=U_0$ for $0<x<a$ and $U=0$ otherwise, with $0<E<U_0$. Retain $k,\eta$ above and choose the incident amplitude to be one:
+\[
+ \chi(x)=\begin{cases}
+ e^{ikx}+Ae^{-ikx},&x\le0,\\
+ Be^{-\eta x}+Ce^{\eta x},&0<x<a,\\
+ De^{ikx},&x\ge a.
+ \end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.9cm,font=\small]
+ \draw[->] (-2.6,0)--(5,0) node[right] {$x$};
+ \draw[fill=black!8,thick] (0,0) rectangle (2.3,2.2);
+ \node[above] at (1.15,2.2) {$U_0$};
+ \draw[dashed] (-2.5,1.1)--(4.5,1.1) node[right] {$E$};
+ \draw[->,thick] (-2.4,1.6)--(-.2,1.6) node[midway,above] {incident};
+ \draw[->,thick] (-.2,.55)--(-2.4,.55) node[midway,below] {reflected};
+ \draw[->,thick] (2.55,1.6)--(4.55,1.6) node[midway,above] {transmitted};
+ \node[below] at (0,0) {$0$};\node[below] at (2.3,0) {$a$};
+\end{tikzpicture}
+\end{center}
+Matching the values and first derivatives gives four equations:
+\[
+ \begin{aligned}
+ 1+A&=B+C,& ik(1-A)&=\eta(C-B),\\
+ Be^{-\eta a}+Ce^{\eta a}&=De^{ika},&
+ -\eta Be^{-\eta a}+\eta Ce^{\eta a}&=ikDe^{ika}.
+ \end{aligned}
+\]
+A useful way to eliminate the middle coefficients is to propagate the value and derivative backwards from $a$:
+\[
+ \begin{pmatrix}\chi(0)\\\chi'(0)\end{pmatrix}
+ =\begin{pmatrix}
+ \cosh\eta a&-\eta^{-1}\sinh\eta a\\
+ -\eta\sinh\eta a&\cosh\eta a
+ \end{pmatrix}\begin{pmatrix}D e^{ika}\\ikD e^{ika}\end{pmatrix}.
+\]
+Adding the first component to the second divided by $ik$ eliminates $A$. Hence
+\[
+ D=\frac{e^{-ika}}{\cosh\eta a+
+                  i(\eta^2-k^2)(2k\eta)^{-1}\sinh\eta a}.
+\]
+The wave number is the same on either side of the barrier, so
+\[
+ \boxed{T=|D|^2
+ =\left[1+\frac{(k^2+\eta^2)^2}{4k^2\eta^2}\sinh^2(\eta a)\right]^{-1}.}
+\]
+In energy variables this is
+$T=[1+U_0^2\sinh^2(\eta a)/(4E(U_0-E))]^{-1}$. A finite barrier can be crossed with nonzero probability even when the particle has insufficient classical energy.
+
+For a thick barrier $\eta a\gg1$,
+\[
+ T\sim\frac{16k^2\eta^2}{(k^2+\eta^2)^2}e^{-2\eta a},
+ \qquad 2\eta a=\frac{2a}{\hbar}\sqrt{2m(U_0-E)}.
+\]
+The exponential suppression depends on both height and width; it is not enough merely that $E<U_0$.
+

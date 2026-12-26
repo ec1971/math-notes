@@ -1,0 +1,436 @@
+% !TeX root = ../main.tex
+\section{Three-dimensional solutions of the Schr\"odinger equation}
+\subsection{Spherically symmetric potentials}
+The three-dimensional TISE is
+\[
+ -\frac{\hbar^2}{2m}\nabla^2\chi(\mathbf x)+U(\mathbf x)\chi(\mathbf x)
+ =E\chi(\mathbf x).
+\]
+For a central potential $U(\mathbf x)=U(r)$, spherical coordinates are natural:
+\[
+ x=r\sin\theta\cos\phi,\quad y=r\sin\theta\sin\phi,\quad
+ z=r\cos\theta,
+ \qquad dV=r^2\sin\theta\,dr\,d\theta\,d\phi.
+\]
+Here $r\ge0$, $0\le\theta\le\pi$, $0\le\phi<2\pi$. Recall from Vector Calculus that
+\[
+ \nabla^2=
+ \frac1r\frac{\partial^2}{\partial r^2}r+
+ \frac1{r^2}\left[
+ \frac1{\sin\theta}\frac{\partial}{\partial\theta}
+ \left(\sin\theta\frac{\partial}{\partial\theta}\right)
+ +\frac1{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\right].
+\]
+The first summand means $f\mapsto r^{-1}\partial_r^2(rf)$. Spherical symmetry of the potential does not require every eigenfunction to be spherical; we first study the radial subclass.
+
+\subsubsection{Radial solutions}
+For $\chi=\chi(r)$, all angular derivatives vanish and the TISE becomes
+\[
+ -\frac{\hbar^2}{2m}\left(\chi''+\frac2r\chi'\right)+U(r)\chi=E\chi.
+\]
+Set $\sigma(r)=r\chi(r)$. Since $\sigma''=r\chi''+2\chi'$, the equation reduces to
+\[
+ \boxed{-\frac{\hbar^2}{2m}\sigma''+U(r)\sigma=E\sigma,
+ \qquad r>0,\qquad \sigma(0)=0.}
+\]
+This is a one-dimensional Schr\"odinger equation on the half-line. The normalization condition is
+\[
+ \|\chi\|^2=4\pi\int_0^\infty r^2|\chi|^2\,dr
+ =4\pi\int_0^\infty|\sigma|^2\,dr<\infty.
+\]
+
+The boundary condition at $r=0$ is not implied by integrability alone: $\chi\sim A/r$ would make $r^2|\chi|^2$ integrable near zero. For the usual three-dimensional Hamiltonian without a point interaction, however, such a singularity is inadmissible. To see the role of the boundary condition, integrate by parts:
+\[
+ \begin{aligned}
+ \langle\phi,\hat H\chi\rangle-\langle\hat H\phi,\chi\rangle
+ =-\frac{4\pi\hbar^2}{2m}
+ [r^2(\phi^*\chi'-\phi'^*\chi)]_0^\infty.
+ \end{aligned}
+\]
+For regular $\phi\sim B\ne0$, admitting $\chi\sim A/r$ would leave a nonzero contribution at zero. Equivalently, $\nabla^2(1/r)=-4\pi\delta^{(3)}(\mathbf x)$ distributionally, introducing an undesired point source. We use the regular boundary condition $\sigma(0)=0$.
+
+When $U$ is a regular radial potential, one can extend it evenly to the full line and seek odd solutions of the one-dimensional equation. Such solutions automatically obey $\sigma(0)=0$.
+
+\begin{eg}[Spherical potential well]
+Consider $U=0$ for $r\le a$, $U=U_0>0$ for $r>a$. For $0<E<U_0$ let $k^2=2mE/\hbar^2$, $\bar k^2=2m(U_0-E)/\hbar^2$. The half-line solution is
+\[
+ \sigma(r)=\begin{cases}
+ A\sin kr,&0\le r\le a,\\
+ B e^{-\bar k r},&r>a.
+ \end{cases}
+\]
+Continuity of value and derivative at $r=a$ gives
+\[
+ A\sin ka=Be^{-\bar k a},\qquad
+ kA\cos ka=-\bar k Be^{-\bar k a}.
+\]
+Hence
+\[
+ -k\cot ka=\bar k,\qquad
+ \xi^2+\eta^2=r_0^2,\quad \eta=-\xi\cot\xi,
+ \qquad r_0^2=\frac{2mU_0a^2}{\hbar^2},
+\]
+where $\xi=ka$ and $\eta=\bar k a$. This is the odd-state equation of the finite one-dimensional well.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \draw[->] (0,0)--(4.3,0) node[right] {$\xi$};
+ \draw[->] (0,0)--(0,4.1) node[above] {$\eta$};
+ \draw[dashed,domain=0:90,samples=65] plot ({1.25*cos(\x)},{1.25*sin(\x)});
+ \draw[thick,domain=0:90,samples=65] plot ({3.3*cos(\x)},{3.3*sin(\x)});
+ \draw[thick,domain=1.571:2.56,samples=70] plot (\x,{-\x/tan(deg(\x))});
+ \node[below] at (1.571,0) {$\pi/2$};\node[below] at (3.142,0) {$\pi$};
+ \node[above right] at (.85,1) {too shallow};
+\end{tikzpicture}
+\end{center}
+There is no radial bound state unless $r_0>\pi/2$, equivalently $U_0>\pi^2\hbar^2/(8ma^2)$. At equality the exterior is not normalizable. In contrast to one dimension, the three-dimensional well has a threshold depth. The centrifugal term for higher angular momentum (derived below) is nonnegative, so it does not create a bound state below this threshold.
+
+Finally $\chi=\sigma/r$, i.e.
+\[
+ \chi(r)=\begin{cases}A\sin(kr)/r,&r\le a,\\
+ Be^{-\bar k r}/r,&r>a,\end{cases}
+\]
+with the regular limiting value $\chi(0)=Ak$.
+\end{eg}
+
+\subsection{Angular momentum}
+Classically, $\mathbf L=\mathbf x\times\mathbf p$ is conserved under a central force because $\dot{\mathbf L}=\dot{\mathbf x}\times\mathbf p+\mathbf x\times\dot{\mathbf p}=0$. In quantum mechanics the angular momentum operators are
+\[
+ \boxed{\hat{\mathbf L}=\hat{\mathbf x}\times\hat{\mathbf p}
+ =-i\hbar\,\mathbf x\times\nabla,\qquad
+ \hat L_i=\varepsilon_{ijk}\hat x_j\hat p_k.}
+\]
+Each component is Hermitian on the usual angular domains; indeed for $j\ne k$, $\hat x_j$ commutes with $\hat p_k$.
+
+\subsubsection{Commutation relations}
+\begin{prop}
+The angular momentum components satisfy
+\[
+ [\hat L_i,\hat L_j]=i\hbar\varepsilon_{ijk}\hat L_k.
+\]
+\end{prop}
+\begin{proof}
+It suffices by cyclic permutation to compute $[\hat L_1,\hat L_2]$. Using the coordinate differential expressions,
+\[
+ \begin{aligned}
+ [\hat L_1,\hat L_2]\chi
+ &=-\hbar^2[x_2\partial_3-x_3\partial_2,
+                  x_3\partial_1-x_1\partial_3]\chi\\
+ &=-\hbar^2(x_2\partial_1-x_1\partial_2)\chi
+ =i\hbar\hat L_3\chi.
+ \end{aligned}
+\]
+The mixed second derivatives cancel; the surviving terms arise when the first operator differentiates a coordinate coefficient of the second.
+\end{proof}
+Thus the three angular momentum components generally cannot be simultaneously diagonalized. Define the squared angular momentum
+\[
+ \hat L^2=\sum_j\hat L_j^2.
+\]
+Using the commutator product rule,
+\[
+ [\hat L_i,\hat L^2]
+ =i\hbar\sum_{jk}\varepsilon_{ijk}
+               (\hat L_k\hat L_j+\hat L_j\hat L_k)=0
+\]
+by antisymmetry in $j,k$. Hence any one angular component can be diagonalized simultaneously with $\hat L^2$.
+
+\begin{prop}
+For a central Hamiltonian $\hat H=\hat{\mathbf p}^2/(2m)+U(r)$,
+\[
+ [\hat L_i,\hat H]=0,\qquad [\hat L^2,\hat H]=0.
+\]
+\end{prop}
+\begin{proof}
+The canonical commutation relations give
+\[
+ \begin{aligned}
+ [\hat L_i,\hat x_j]
+ &=\varepsilon_{imn}\hat x_m[\hat p_n,\hat x_j]
+ =i\hbar\varepsilon_{ijm}\hat x_m,\\
+ [\hat L_i,\hat p_j]
+ &=\varepsilon_{imn}[\hat x_m,\hat p_j]\hat p_n
+ =i\hbar\varepsilon_{ijn}\hat p_n.
+ \end{aligned}
+\]
+Consequently $[\hat L_i,r^2]=i\hbar\varepsilon_{ijk}
+(\hat x_k\hat x_j+\hat x_j\hat x_k)=0$ and similarly
+$[\hat L_i,\hat{\mathbf p}^2]=0$. More directly, for differentiable radial $U$,
+\[
+ [\hat L_i,U]\psi=-i\hbar\varepsilon_{ijk}x_j\partial_k U\,\psi=0,
+\]
+since $\nabla U$ is parallel to $\mathbf x$. Both terms of $\hat H$ therefore commute with $\hat L_i$, and summing the product rules gives $[\hat L^2,\hat H]=0$.
+\end{proof}
+We may thus choose joint eigenfunctions of $\hat H,\hat L^2,\hat L_3$. Energy, squared angular momentum and its $z$ component can have simultaneously definite values. A general energy eigenfunction in a degenerate eigenspace need not itself be an eigenfunction of the other two operators.
+
+\subsubsection{Spherical harmonics}
+In spherical coordinates the angular operators are
+\[
+ \begin{aligned}
+ \hat L_3&=-i\hbar\partial_\phi,\\
+ \hat L^2&=-\hbar^2\left[
+ \frac1{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta)
+ +\frac1{\sin^2\theta}\partial_\phi^2\right].
+ \end{aligned}
+\]
+For example $\partial_\phi=-y\partial_x+x\partial_y$ gives the first identity. The second follows by substituting the spherical derivatives into $\sum_i\hat L_i^2$, and is equivalently
+\[
+ -\hbar^2\nabla^2=-\frac{\hbar^2}{r}\partial_r^2r+
+                   \frac{\hat L^2}{r^2}.
+\]
+
+Seek simultaneous angular eigenfunctions $Y(\theta,\phi)=y(\theta)X(\phi)$ such that $\hat L^2Y=\lambda Y$ and $\hat L_3Y=\hbar m_\ell Y$. The second equation reduces to
+$-i X'=m_\ell X$, so $X=e^{im_\ell\phi}$. Single-valuedness under $\phi\mapsto\phi+2\pi$ requires $m_\ell\in\mathbb Z$.
+
+The first eigenvalue equation then becomes
+\[
+ \frac1{\sin\theta}\frac{d}{d\theta}\left(\sin\theta\frac{dy}{d\theta}\right)
+ -\frac{m_\ell^2}{\sin^2\theta}y=-\frac{\lambda}{\hbar^2}y.
+\]
+With $z=\cos\theta$, this is the associated Legendre equation
+\[
+ \frac{d}{dz}\bigl((1-z^2)y_z\bigr)
+ +\left(\frac{\lambda}{\hbar^2}
+           -\frac{m_\ell^2}{1-z^2}\right)y=0.
+\]
+The regular solutions at both poles are supplied by the theory of Legendre polynomials (Methods):
+\[
+ \lambda=\hbar^2\ell(\ell+1),\quad
+ \ell=0,1,2,\ldots,\quad -\ell\le m_\ell\le\ell.
+\]
+Indeed the angular functions are proportional to
+$(1-z^2)^{|m_\ell|/2}d^{|m_\ell|}P_\ell/dz^{|m_\ell|}$, where $P_\ell$ has degree $\ell$. The resulting spherical harmonics are
+\[
+ \boxed{Y_{\ell m_\ell}(\theta,\phi)
+ \propto P_\ell^{|m_\ell|}(\cos\theta)e^{im_\ell\phi},
+ \quad
+ \begin{aligned}
+ \hat L^2Y_{\ell m_\ell}&=\hbar^2\ell(\ell+1)Y_{\ell m_\ell},\\
+ \hat L_3Y_{\ell m_\ell}&=\hbar m_\ell Y_{\ell m_\ell}.
+ \end{aligned}}
+\]
+The total angular momentum magnitude is $\hbar\sqrt{\ell(\ell+1)}$, not $\hbar\ell$, and its $z$ component is restricted to $2\ell+1$ values.
+
+Choosing phases and normalizations consistently, the first examples are
+\[
+ Y_{00}=\frac{1}{\sqrt{4\pi}},\qquad
+ Y_{10}=\sqrt{\frac3{4\pi}}\cos\theta,\qquad
+ Y_{1,\pm1}=\mp\sqrt{\frac3{8\pi}}\sin\theta e^{\pm i\phi}.
+\]
+The inner product is now on the unit sphere:
+\[
+ \int_0^{2\pi}\int_0^\pi Y_{\ell m}^*Y_{\ell' m'}
+              \sin\theta\,d\theta\,d\phi=\delta_{\ell\ell'}\delta_{mm'}.
+\]
+This orthonormal basis of angular functions separates the direction dependence of the wave function from its radial dependence.
+\begin{center}
+\begin{tikzpicture}[x=.85cm,y=.85cm,font=\small]
+ \foreach \u/\lab/\pow in {0/{Y_{00}}/0,3.7/{Y_{10}}/1,7.4/{Y_{1,\pm1}}/2}{
+ \begin{scope}[xshift=\u cm]
+ \draw[->,gray] (0,-1.25)--(0,1.35) node[above] {$z$};
+ \draw[->,gray] (-1.2,0)--(1.3,0);
+ \ifnum\pow=0
+ \draw[thick] (0,0) circle (.85);
+ \else
+ \ifnum\pow=1
+ \draw[thick,domain=0:360,samples=120] plot ({sin(\x)*cos(\x)^2},{cos(\x)*cos(\x)^2});
+ \else
+ \draw[thick,domain=0:360,samples=120] plot ({sin(\x)*sin(\x)^2},{cos(\x)*sin(\x)^2});
+ \fi\fi
+ \node at (0,-1.55) {$|\lab|^2$};
+ \end{scope}}
+\end{tikzpicture}
+
+\small Meridional sections of angular probability densities (each rescaled to unit maximum).
+\end{center}
+
+
+\subsection{The hydrogen atom}
+Approximate the proton by a fixed nucleus at the origin ($m_p\gg m_e$). The attraction $-\kappa/r^2$, $\kappa=e^2/(4\pi\varepsilon_0)$, corresponds to $U(r)=-\kappa/r$. For the bound states $E<0$,
+\[
+ -\frac{\hbar^2}{2m_e}\nabla^2\chi-\frac{\kappa}{r}\chi=E\chi.
+\]
+Use the common eigenbasis of $\hat H,\hat L^2,\hat L_3$ and write
+$\chi(r,\theta,\phi)=R(r)Y_{\ell m}(\theta,\phi)$. The angular eigenvalue equation and decomposition of $\nabla^2$ yield
+\[
+ \boxed{-\frac{\hbar^2}{2m_e}\left(R''+\frac2rR'\right)
+ +\left(-\frac{\kappa}{r}+
+ \frac{\hbar^2\ell(\ell+1)}{2m_er^2}\right)R=ER.}
+\]
+The expression in parentheses is the effective potential. The centrifugal term is analogous to the angular momentum term in classical central-force motion. With $u=rR$ it becomes the ordinary half-line TISE
+\[
+ -\frac{\hbar^2}{2m_e}u''+
+ \left(-\frac{\kappa}{r}+\frac{\hbar^2\ell(\ell+1)}{2m_er^2}\right)u=Eu.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=.8cm,font=\small]
+ \draw[->] (0,0)--(5.8,0) node[right] {$r/a_0$};
+ \draw[->] (0,-3.15)--(0,3.0) node[above] {$U_{\rm eff}$};
+ \draw[thick,domain=.33:5.4,samples=100] plot (\x,{-1/\x});
+ \draw[dashed,thick,domain=.45:5.4,samples=100] plot (\x,{1/(\x*\x)-1/\x});
+ \node[below] at (1.55,-.95) {$\ell=0$};
+ \node[above] at (.75,1.3) {$\ell=1$};
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Radial equation for \texorpdfstring{$\ell=0$}{l=0}}
+Define
+\[
+ \nu^2=-\frac{2m_eE}{\hbar^2}>0,\qquad
+ \beta=\frac{2m_e\kappa}{\hbar^2}=\frac2{a_0}.
+\]
+For $\ell=0$ the equation is $R''+2R'/r+(\beta/r-\nu^2)R=0$.
+At large $r$, the dominant exponential behaviour is $e^{\pm\nu r}$. Normalizability selects the decaying exponential, motivating $R=e^{-\nu r}f(r)$. Substituting
+\[
+ R'=e^{-\nu r}(f'-\nu f),\qquad
+ R''=e^{-\nu r}(f''-2\nu f'+\nu^2f)
+\]
+gives
+\[
+ f''+\frac2r(1-\nu r)f'+\frac{\beta-2\nu}{r}f=0.
+\]
+The $\nu^2$ terms cancel, and $r=0$ is a regular singular point. Use the Frobenius method (Differential Equations):
+\[
+ f(r)=r^s\sum_{n=0}^\infty b_nr^n,\qquad b_0\ne0.
+\]
+The lowest power $r^{s-2}$ has coefficient $b_0s(s+1)$, giving $s=0,-1$. The singular branch $\sim1/r$ is excluded by the regular boundary condition. For $s=0$, multiply the equation by $r$ and equate the coefficient of $r^{n-1}$:
+\[
+ n(n+1)b_n+(\beta-2\nu n)b_{n-1}=0,\qquad
+ \boxed{b_n=\frac{2\nu n-\beta}{n(n+1)}b_{n-1},\quad n\ge1.}
+\]
+
+As in the oscillator problem, the series must terminate. If it does not, the coefficient ratio is asymptotic to $2\nu/n$. More precisely for any $\nu<b<2\nu$, the ratios eventually have positive sign and magnitude at least $b/n$. Thus the nonterminating tail grows at least as a constant times the tail of $e^{br}$, with common phase, so $e^{-\nu r}f(r)$ cannot be square-integrable with weight $r^2$. (This bound is sufficient; an asymptotic coefficient ratio alone does not establish equality of asymptotic functions.)
+
+Termination at $b_N=0$, $b_{N-1}\ne0$, gives $2\nu N=\beta$. Since $E=-\hbar^2\nu^2/(2m_e)$,
+\[
+ \boxed{E_N=-\frac{m_e\kappa^2}{2\hbar^2N^2}
+ =-\frac{m_e e^4}{32\pi^2\varepsilon_0^2\hbar^2N^2},\quad N\ge1.}
+\]
+This is precisely Bohr's energy spectrum; $\nu=1/(Na_0)$.
+
+For each $N$ the radial functions follow from
+\[
+ \frac{b_n}{b_{n-1}}=-\frac{2\nu(N-n)}{n(n+1)}.
+\]
+Taking the constant term to be one, the first radial functions up to normalization are
+\[
+ \begin{array}{c|l}
+ N&R_{N0}(r)\\\hline
+ 1&e^{-\nu r}\\
+ 2&(1-\nu r)e^{-\nu r}\\
+ 3&(1-2\nu r+\frac23\nu^2r^2)e^{-\nu r}
+ \end{array}
+\]
+where $\nu$ depends on $N$. The polynomial factor is proportional to an associated Laguerre polynomial $L_{N-1}^{1}(2\nu r)$.
+
+\begin{eg}[Ground-state radial probability]
+For normalized $Y_{00}=1/\sqrt{4\pi}$, take $R_{10}=Ae^{-r/a_0}$. Since
+\[
+ 1=A^2\int_0^\infty r^2e^{-2r/a_0}\,dr=A^2\frac{a_0^3}{4},
+\]
+we obtain
+\[
+ \chi_{100}=\frac{e^{-r/a_0}}{\sqrt{\pi a_0^3}},\qquad
+ P(r)=r^2|R_{10}|^2=\frac{4r^2}{a_0^3}e^{-2r/a_0}.
+\]
+Here $P(r)\,dr$ is the probability of being in a spherical shell of thickness $dr$, not the probability density per unit volume. Differentiating gives
+$P'(r)\propto r(1-r/a_0)e^{-2r/a_0}$, so the most probable radius is $a_0$. The expectation is
+\[
+ \langle r\rangle=\frac4{a_0^3}\int_0^\infty r^3e^{-2r/a_0}\,dr
+ =\frac32a_0.
+\]
+\begin{center}
+\begin{tikzpicture}[x=.95cm,y=2.7cm,font=\small]
+ \draw[->] (0,0)--(6,0) node[right] {$r/a_0$};
+ \draw[->] (0,0)--(0,1.1) node[above] {scaled density};
+ \draw[thick,domain=0:5.6,samples=100] plot (\x,{4*\x*\x*exp(-2*\x)});
+ \draw[dashed,domain=0:5.6,samples=100] plot (\x,{exp(-2*\x)});
+ \draw[dotted] (1,0) node[below] {$1$}--(1,{4*exp(-2)});
+ \node[right] at (2,.32) {$a_0P(r)$};
+ \node[above right] at (.15,.7) {$|\chi|^2/|\chi(0)|^2$};
+\end{tikzpicture}
+\end{center}
+The volume density has its maximum at the nucleus, whereas the radial density peaks away from it because of the increasing shell volume.
+\end{eg}
+
+\subsubsection{Radial equation for general \texorpdfstring{$\ell$}{l}}
+Including the angular momentum term, the radial equation is
+\[
+ R''+\frac2rR'+\left(\frac{\beta}{r}-\nu^2
+                         -\frac{\ell(\ell+1)}{r^2}\right)R=0.
+\]
+Again put $R=e^{-\nu r}f$. Then
+\[
+ f''+\frac2r(1-\nu r)f'+
+ \left(\frac{\beta-2\nu}{r}-\frac{\ell(\ell+1)}{r^2}\right)f=0.
+\]
+Write $f=r^s\sum_{n\ge0}b_nr^n$. Multiplying by $r^2$ and grouping gives
+\[
+ \begin{aligned}
+ 0={}&\sum_{n\ge0}[(n+s)(n+s+1)-\ell(\ell+1)]b_nr^{n+s}\\
+ &+\sum_{n\ge0}[\beta-2\nu(n+s+1)]b_nr^{n+s+1}.
+ \end{aligned}
+\]
+The lowest power gives $s(s+1)=\ell(\ell+1)$, hence $s=\ell$ or $s=-\ell-1$. For $\ell>0$ the second gives $r^2|R|^2\sim r^{-2\ell}$, not integrable near zero. The $\ell=0$ singular branch was already excluded by the boundary condition. Choose $s=\ell$.
+
+The coefficient of $r^{n+\ell}$ then gives
+\[
+ \boxed{b_n=\frac{2\nu(n+\ell)-\beta}{n(n+2\ell+1)}
+ b_{n-1},\qquad n\ge1.}
+\]
+The denominator comes from $(n+\ell)(n+\ell+1)-\ell(\ell+1)=n(n+2\ell+1)$. Again a nonterminating tail grows too rapidly. If $b_{n_{\max}}=0$ with $b_{n_{\max}-1}\ne0$,
+\[
+ 2\nu(n_{\max}+\ell)=\beta,\qquad N=n_{\max}+\ell.
+\]
+The energies therefore remain $E_N$ above, with $n_{\max}=N-\ell\ge1$. The full bound eigenfunctions have the form
+\[
+ \boxed{\chi_{N\ell m}(r,\theta,\phi)=
+ r^\ell g_{N\ell}(r)e^{-r/(Na_0)}Y_{\ell m}(\theta,\phi),}
+\]
+where $g_{N\ell}$ is proportional to $L_{N-\ell-1}^{2\ell+1}(2r/(Na_0))$ and has degree $N-\ell-1$. Its coefficients can be generated using
+\[
+ b_n=\frac{2\nu(n+\ell-N)}{n(n+2\ell+1)}b_{n-1}.
+\]
+The quantum numbers have ranges
+\[
+ \begin{array}{c|c|l}
+ N &1,2,\ldots&\text{principal (energy)}\\
+ \ell&0,\ldots,N-1&\text{orbital angular momentum}\\
+ m&-\ell,\ldots,\ell&\text{azimuthal (component)}
+ \end{array}
+\]
+For fixed $N$ the energy degeneracy, ignoring spin and relativistic effects, is
+\[
+ \boxed{D_N=\sum_{\ell=0}^{N-1}(2\ell+1)=N^2.}
+\]
+
+\begin{eg}
+For $N=4$, put $z=r/(4a_0)$. The radial factors, up to normalization, are
+\[
+ \begin{array}{c|l|c}
+ \ell&R_{4\ell} & \text{radial nodes in }r>0\\\hline
+ 0&(1-3z+2z^2-z^3/3)e^{-z}&3\\
+ 1&z(1-z+z^2/5)e^{-z}&2\\
+ 2&z^2(1-z/3)e^{-z}&1\\
+ 3&z^3e^{-z}&0
+ \end{array}
+\]
+\begin{center}
+\begin{tikzpicture}[x=.53cm,y=.73cm,font=\small]
+ \foreach \j in {0,1,2,3}{
+ \draw[->,gray] (0,{-1.8*\j})--(12.2,{-1.8*\j}) node[right] {$z$};
+ \node[left] at (0,{-1.8*\j}) {$\ell=\j$};
+ }
+ \draw[thick,domain=0:12,samples=140] plot (\x,{(1-3*\x+2*\x*\x-\x^3/3)*exp(-\x)});
+ \draw[thick,domain=0:12,samples=140] plot (\x,{-1.8+1.5*\x*(1-\x+\x*\x/5)*exp(-\x)});
+ \draw[thick,domain=0:12,samples=140] plot (\x,{-3.6+1.4*\x*\x*(1-\x/3)*exp(-\x)});
+ \draw[thick,domain=0:12,samples=140] plot (\x,{-5.4+.55*\x^3*exp(-\x)});
+\end{tikzpicture}
+
+\small Radial amplitudes for $N=4$ (arbitrary vertical scales).
+\end{center}
+The corresponding angular factors run over all $Y_{\ell m}$ with $-\ell\le m\le\ell$. These states have different spatial distributions but identical energy. Each increase of $\ell$ replaces a radial node by angular structure.
+\end{eg}
+Bohr's energies and characteristic length scale were correct; its discrete circular trajectories, angular momentum $N\hbar$, and absence of the above orbital degeneracy do not follow from quantum mechanics.
+
+\subsection{The periodic table}
+For an atom of nuclear charge $Ze$ with $Z$ electrons, the simplest independent-particle approximation neglects electron correlations and writes a product of one-electron orbitals with energy approximately the sum of the single-particle energies. Actual electrons are indistinguishable fermions: spin and antisymmetrization are essential, and electron--electron repulsion changes orbital energies. The product model is therefore only a starting point for an account of atomic structure, not an exact solution of the many-body Schr\"odinger equation.
+

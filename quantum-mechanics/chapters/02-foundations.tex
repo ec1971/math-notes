@@ -1,0 +1,243 @@
+% !TeX root = ../main.tex
+\section{Foundations of quantum mechanics}
+\subsection{Wave functions and the probabilistic interpretation}
+In contrast with a classical trajectory, a single spinless particle is described by a complex wave function $\psi(\mathbf x,t)$. At fixed $t$, it represents the state in position coordinates. Born's rule gives the probability of finding the particle in a region $D$:
+\[
+ \boxed{\mathbb P(\mathbf x\in D)=\int_D|\psi(\mathbf x,t)|^2\,d^3x,}
+ \qquad \int_{\mathbb R^3}|\psi|^2\,d^3x=1.
+\]
+Any nonzero square-integrable wave function can be normalized by dividing by $\sqrt{\mathcal N}$, where $\mathcal N=\int|\psi|^2$. Multiplication by a constant phase $e^{i\alpha}$ leaves the state unchanged. A relative phase between parts of a superposition, however, generally affects interference.
+
+\begin{defi}
+The space $\mathcal H=L^2(\mathbb R^3)$ consists of complex square-integrable functions, identified when equal almost everywhere. It is a Hilbert space with the inner product below. Physical normalized states correspond to rays rather than individual unit vectors.
+\end{defi}
+It is a complex vector space: for $\psi_1,\psi_2\in\mathcal H$ and $a_1,a_2\in\mathbb C$,
+\[
+ \int|a_1\psi_1+a_2\psi_2|^2
+ \le 2|a_1|^2\int|\psi_1|^2+2|a_2|^2\int|\psi_2|^2<\infty.
+\]
+A nonzero superposition can therefore be normalized.
+
+\subsection{Inner products}
+The analogue of the complex Euclidean inner product is
+\[
+ \boxed{\langle\psi,\phi\rangle
+ =\int_{\mathbb R^3}\psi^*(\mathbf x)\phi(\mathbf x)\,d^3x.}
+\]
+By Cauchy--Schwarz, $\int|\psi^*\phi|\le\|\psi\|\|\phi\|<\infty$.
+This product is conjugate-symmetric, antilinear in its first argument and linear in its second:
+\[
+ \begin{aligned}
+ \langle\psi,\phi\rangle&=\langle\phi,\psi\rangle^*,\\
+ \langle a\psi+b\phi,\chi\rangle
+ &=a^*\langle\psi,\chi\rangle+b^*\langle\phi,\chi\rangle,\\
+ \|\psi\|^2&=\langle\psi,\psi\rangle\ge0.
+ \end{aligned}
+\]
+Equality in the last relation holds precisely for the zero vector. Orthogonality means $\langle\psi,\phi\rangle=0$; an orthonormal family satisfies $\langle\psi_m,\psi_n\rangle=\delta_{mn}$.
+
+\begin{prop}
+If $(\psi_n)$ is a complete orthonormal basis, every $\phi\in\mathcal H$ has an expansion (converging in norm)
+\[
+ \phi=\sum_n c_n\psi_n,\qquad c_n=\langle\psi_n,\phi\rangle,
+ \qquad \|\phi\|^2=\sum_n|c_n|^2.
+\]
+\end{prop}
+\begin{proof}
+Take the inner product with $\psi_m$. Orthonormality gives
+$\langle\psi_m,\phi\rangle=\sum_n c_n\delta_{mn}=c_m$.
+Taking the inner product of each partial sum with itself gives the norm identity by passing to the limit.
+\end{proof}
+The analogy with Vectors and Matrices is:
+\[
+ \begin{array}{c|c}
+ \mathbb C^n & L^2(\mathbb R^3)\\ \hline
+ v=(v_1,\ldots,v_n) & \psi(\mathbf x)\\
+ v^\dagger w & \int\psi^*\phi\,d^3x\\
+ Av & \hat A\psi\\
+ \text{orthonormal eigenvectors} & \text{orthonormal eigenfunctions}
+ \end{array}
+\]
+
+\subsection{Time-dependent Schr\"odinger equation}
+The evolution of a nonrelativistic particle in a real potential $U$ is postulated to satisfy
+\[
+ \boxed{i\hbar\frac{\partial\psi}{\partial t}
+ =-\frac{\hbar^2}{2m}\nabla^2\psi+U(\mathbf x)\psi.}
+\]
+It is linear in $\psi$ and first order in $t$, so an initial wave function specifies the subsequent evolution (for the Hamiltonians considered here). The unequal orders in time and space reflect its nonrelativistic nature.
+
+\paragraph{Motivation.}
+For a free particle, $E=p^2/(2m)$ and the de Broglie relations give $\omega=\hbar|\mathbf k|^2/(2m)$. Applying $i\hbar\partial_t$ and $-\hbar^2\nabla^2/(2m)$ to $e^{i(\mathbf k\cdot\mathbf x-\omega t)}$ gives the same factor $E$. This suggests the free Schr\"odinger equation; adding the potential energy gives the postulate above.
+
+\subsubsection{Conservation of probability}
+\begin{prop}
+For smooth solutions with real $U$, the probability density $\rho=|\psi|^2$ and current $\mathbf J$ satisfy
+\[
+ \boxed{\frac{\partial\rho}{\partial t}+\nabla\cdot\mathbf J=0,\qquad
+ \mathbf J=\frac{\hbar}{2mi}(\psi^*\nabla\psi-\psi\nabla\psi^*).}
+\]
+\end{prop}
+\begin{proof}
+The equation and its conjugate give
+\[
+ \psi_t=\frac{i\hbar}{2m}\nabla^2\psi-\frac{i}{\hbar}U\psi,
+ \qquad
+ \psi_t^*=-\frac{i\hbar}{2m}\nabla^2\psi^*+\frac{i}{\hbar}U\psi^*.
+\]
+Therefore
+\[
+ \begin{aligned}
+ \rho_t&=\psi^*\psi_t+\psi\psi_t^*\\
+ &=\frac{i\hbar}{2m}(\psi^*\nabla^2\psi-\psi\nabla^2\psi^*)\\
+ &=\nabla\cdot\left[\frac{i\hbar}{2m}
+          (\psi^*\nabla\psi-\psi\nabla\psi^*)\right].
+ \end{aligned}
+\]
+The potential terms cancel because $U$ is real, and the cross-gradient terms cancel by the product rule.
+\end{proof}
+Integrating over a fixed region $D$ and using the divergence theorem,
+\[
+ \frac{d}{dt}\int_D\rho\,dV=-\int_{\partial D}\mathbf J\cdot\mathbf n\,dS.
+\]
+For a localized state with vanishing net flux at infinity this proves conservation of $\|\psi\|^2$; normalization at one time suffices. The current is real since the difference in parentheses is purely imaginary.
+
+\subsection{Observables and Hermitian operators}
+An observable is a measurable physical quantity. In quantum mechanics it is represented by a self-adjoint linear operator; at this level we refer to such operators as Hermitian. Operators such as differentiation and multiplication by $x$ are not defined on all of $L^2$; we work on appropriate domains with sufficient differentiability, decay and boundary conditions. Formal symmetry is verified by integration by parts; the self-adjoint domain is assumed where spectral results are used.
+
+\subsubsection{Position and momentum}
+In one dimension the mean of repeated position measurements follows directly from Born's rule:
+\[
+ \langle x\rangle=\int x|\psi|^2\,dx=\langle\psi,x\psi\rangle.
+\]
+To motivate the momentum operator, use the classical relation $p=m\dot x$ at the level of expectation values. From the continuity equation,
+\[
+ \begin{aligned}
+ m\frac{d\langle x\rangle}{dt}
+ &=-m\int x\,\partial_x J\,dx=m\int J\,dx\\
+ &=\frac{\hbar}{2i}\int(\psi^*\psi'-\psi(\psi^*)')\,dx
+ =-i\hbar\int\psi^*\psi'\,dx.
+ \end{aligned}
+\]
+The boundary terms vanish for the states under consideration. This motivates
+\[
+ \boxed{\hat x=x,\qquad \hat p=-i\hbar\partial_x,\qquad
+ \hat{\mathbf p}=-i\hbar\nabla.}
+\]
+Multiplication by $x$ and differentiation act on the wave function, rather than returning ordinary scalar values.
+
+\subsubsection{Adjoints and examples}
+\begin{defi}
+A linear operator $\hat A$ satisfies $\hat A(a\psi+b\phi)=a\hat A\psi+b\hat A\phi$. Its adjoint $\hat A^\dagger$ is characterized by
+\[
+ \langle\hat A^\dagger\psi,\phi\rangle=\langle\psi,\hat A\phi\rangle.
+\]
+An operator is Hermitian if $\hat A^\dagger=\hat A$ (including its domain).
+\end{defi}
+From the inner product properties,
+\[
+ (a\hat A+b\hat B)^\dagger=a^*\hat A^\dagger+b^*\hat B^\dagger,
+ \qquad (\hat A\hat B)^\dagger=\hat B^\dagger\hat A^\dagger
+\]
+formally on common domains. Other examples of linear operators are differential expressions $\sum_{j=0}^N p_j(x)\partial_x^j$, translations $\hat S_a\psi(x)=\psi(x-a)$ and parity $\hat P\psi(x)=\psi(-x)$.
+
+\begin{eg}
+The position operator is Hermitian since $x$ is real. For momentum, integrating by parts yields
+\[
+ \begin{aligned}
+ \langle\hat p\psi,\phi\rangle
+ &=i\hbar\int(\psi^*)'\phi\,dx\\
+ &=i\hbar[\psi^*\phi]_{-\infty}^{\infty}
+      -i\hbar\int\psi^*\phi'\,dx
+ =\langle\psi,\hat p\phi\rangle.
+ \end{aligned}
+\]
+The boundary term vanishes on the chosen domain. Similarly,
+\[
+ \hat T=\frac{\hat p^2}{2m},\qquad
+ \hat U=U(\hat x),\qquad
+ \boxed{\hat H=\hat T+\hat U=-\frac{\hbar^2}{2m}\partial_x^2+U(x).}
+\]
+Kinetic, potential and total energy are represented by these operators. The TDSE is $i\hbar\psi_t=\hat H\psi$.
+\end{eg}
+
+\begin{prop}
+The eigenvalues of a Hermitian operator are real; eigenfunctions for distinct eigenvalues are orthogonal.
+\end{prop}
+\begin{proof}
+If $\hat A\psi=a\psi$ with $\psi\ne0$, then
+\[
+ a\langle\psi,\psi\rangle=\langle\psi,\hat A\psi\rangle
+ =\langle\hat A\psi,\psi\rangle=a^*\langle\psi,\psi\rangle,
+\]
+so $a=a^*$. For $\hat A\psi_j=a_j\psi_j$ ($j=1,2$), similarly
+\[
+ a_1\langle\psi_1,\psi_2\rangle
+ =\langle\hat A\psi_1,\psi_2\rangle
+ =\langle\psi_1,\hat A\psi_2\rangle
+ =a_2\langle\psi_1,\psi_2\rangle.
+\]
+If $a_1\ne a_2$, orthogonality follows.
+\end{proof}
+The spectral theorem for self-adjoint operators underlies the course. For the discrete spectra considered, we use a complete orthonormal eigenbasis; for continuous spectra the corresponding expansion uses generalized eigenfunctions and integrals. An arbitrary self-adjoint operator need not have a basis of ordinary square-integrable eigenfunctions.
+
+\subsubsection{Measurement postulates}
+Suppose $\hat O\psi_i=\lambda_i\psi_i$ with $(\psi_i)$ a complete orthonormal eigenbasis. For a normalized state $\psi=\sum_i a_i\psi_i$, the possible outcomes of measuring $O$ are the eigenvalues $\lambda_i$, with
+\[
+ \mathbb P(O=\lambda)=\sum_{i:\lambda_i=\lambda}|a_i|^2
+ =\|\hat P_\lambda\psi\|^2,\qquad
+ \hat P_\lambda\psi=\sum_{i:\lambda_i=\lambda}
+         \langle\psi_i,\psi\rangle\psi_i.
+\]
+Here $\hat P_\lambda$ is the orthogonal projection onto the eigenspace of $\lambda$. The sum of all outcome probabilities is $\|\psi\|^2=1$.
+
+After an ideal measurement yielding $\lambda$ with nonzero probability, the state is
+\[
+ \boxed{\psi_{\rm after}=\frac{\hat P_\lambda\psi}
+                               {\|\hat P_\lambda\psi\|}.}
+\]
+For a nondegenerate eigenvalue this is $\psi_i$ up to phase. A second immediate measurement of the same observable gives the same outcome with certainty (no intervening evolution). If the desired outcome is represented by a normalized vector $\phi$, its probability is $|\langle\phi,\psi\rangle|^2$.
+
+The expectation of $O$ is the mean over identically prepared states:
+\[
+ \begin{aligned}
+ \langle O\rangle_\psi&=\sum_i\lambda_i|a_i|^2\\
+ &=\left\langle\sum_i a_i\psi_i,\sum_j\lambda_j a_j\psi_j\right\rangle
+ =\boxed{\langle\psi,\hat O\psi\rangle}.
+ \end{aligned}
+\]
+For real $a,b$, $\langle a\hat A+b\hat B\rangle=a\langle\hat A\rangle+b\langle\hat B\rangle$, whether or not the operators commute. An expectation value need not itself be a possible measurement outcome.
+
+\subsection{Time-independent Schr\"odinger equation}
+For a time-independent potential, seek separated solutions $\psi(x,t)=T(t)\chi(x)$. Substitution in the TDSE gives
+\[
+ i\hbar T'\chi=T\hat H\chi,\qquad
+ \frac{i\hbar T'}{T}=\frac{\hat H\chi}{\chi}=E.
+\]
+The left side depends only on $t$, the right only on $x$, so both equal a constant. The spatial equation is the eigenvalue equation for the Hamiltonian:
+\[
+ \boxed{\hat H\chi=E\chi,\qquad -\frac{\hbar^2}{2m}\chi''+U\chi=E\chi.}
+\]
+Hermiticity makes $E$ real. Solving $i\hbar T'=ET$ gives $T=e^{-iEt/\hbar}$, absorbing its constant factor into $\chi$.
+
+\subsection{Stationary states}
+A separated state $\psi(x,t)=\chi(x)e^{-iEt/\hbar}$ is stationary since its probability density $|\chi(x)|^2$ is independent of time. It has definite energy $E$.
+
+For a complete discrete eigenbasis $(\chi_n)$, the initial data $\psi(x,0)=\sum_n a_n\chi_n(x)$ determine the solution
+\[
+ \boxed{\psi(x,t)=\sum_n a_n\chi_n(x)e^{-iE_nt/\hbar},\qquad
+ a_n=\langle\chi_n,\psi(\cdot,0)\rangle.}
+\]
+For a continuous spectrum, the corresponding representation is an integral
+$\int A(\alpha)\chi_\alpha(x)e^{-iE(\alpha)t/\hbar}\,d\alpha$, with the measure and eigenfunction normalization chosen consistently. The energy probabilities are time-independent (sum over any degeneracy).
+
+A superposition of two different energies is generally not stationary:
+\[
+ \begin{aligned}
+ |\psi|^2={}&|a_1\chi_1|^2+|a_2\chi_2|^2\\
+ &+2\operatorname{Re}\left(a_1^*a_2\chi_1^*\chi_2
+                  e^{i(E_1-E_2)t/\hbar}\right).
+ \end{aligned}
+\]
+The oscillating cross term arises from relative phase, in contrast with the physically irrelevant common phase.
+
