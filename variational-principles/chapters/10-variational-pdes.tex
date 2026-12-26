@@ -1,0 +1,107 @@
+% !TeX root = ../main.tex
+\section{Variational problems and partial differential equations}
+\subsection{Euler--Lagrange equations for fields}
+Let $y:\Omega\subseteq\mathbb R^n\to\mathbb R$ have prescribed boundary values, and consider
+\[
+ I[y]=\int_\Omega f(y,\partial_1 y,\ldots,\partial_n y,x)\,d^nx.
+\]
+For $y_\epsilon=y+\epsilon\eta$ with $\eta=0$ on $\partial\Omega$, the first variation is
+\[
+ \begin{aligned}
+ \delta I&=\int_\Omega(f_y\eta+f_{\partial_i y}\partial_i\eta)\,d^nx\\
+ &=\int_{\partial\Omega}\eta f_{\partial_i y}n_i\,dS+
+ \int_\Omega(f_y-\partial_i f_{\partial_i y})\eta\,d^nx.
+ \end{aligned}
+\]
+Repeated spatial indices are summed. The first term vanishes, and the multidimensional fundamental lemma gives
+\[
+ \boxed{\sum_i\partial_i\frac{\partial f}{\partial(\partial_i y)}
+ =\frac{\partial f}{\partial y}.}
+\]
+For multiple fields $y_a$, one equation holds for each $a$. If the boundary value is free on a portion of $\partial\Omega$, the natural condition there is $n_i f_{\partial_i y}=0$.
+
+\subsection{Minimal surfaces}
+A graph $z=h(x,y)$ over a plane region $D$ has tangent vectors $(1,0,h_x)$ and $(0,1,h_y)$. Their cross product has norm $\sqrt{1+h_x^2+h_y^2}$, hence its area is
+\[
+ A[h]=\int_D\sqrt{1+h_x^2+h_y^2}\,dx\,dy.
+\]
+The Euler--Lagrange equation for a fixed boundary is
+\[
+ \partial_x\left(\frac{h_x}{\sqrt{1+h_x^2+h_y^2}}\right)
+ +\partial_y\left(\frac{h_y}{\sqrt{1+h_x^2+h_y^2}}\right)=0.
+\]
+Expanding and multiplying by $(1+h_x^2+h_y^2)^{3/2}$,
+\[
+ \boxed{(1+h_y^2)h_{xx}+(1+h_x^2)h_{yy}-2h_xh_yh_{xy}=0.}
+\]
+For small slopes, neglect the terms quadratic in $h_x,h_y$; the equation reduces to Laplace's equation $h_{xx}+h_{yy}=0$. A planar graph is a solution of the exact equation.
+
+\begin{eg}[Surface of revolution]
+For $z=z(r)$ between two circles, a radial strip has area $2\pi r\sqrt{1+z'^2}\,dr$. Thus
+\[
+ A[z]=2\pi\int_{r_1}^{r_2}r\sqrt{1+z'^2}\,dr.
+\]
+Since $z$ is cyclic, $rz'/\sqrt{1+z'^2}=a$. Equivalently
+\[
+ rz''+z'+z'^3=0,\qquad
+ z'=\frac{a}{\sqrt{r^2-a^2}}.
+\]
+For $a\ne0$ integration gives $z=c+a\,\operatorname{arcosh}(r/|a|)$. Inverting and continuing through the neck gives the catenoid $r=|a|\cosh((z-c)/a)$. For $a=0$ the graph is planar.
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\draw[dashed] (0,-2)--(0,2);
+\draw[thick,domain=-1.35:1.35,samples=70] plot ({.65*cosh(\x)},\x);
+\draw[thick,domain=-1.35:1.35,samples=70] plot ({-.65*cosh(\x)},\x);
+\draw (0,1.35) ellipse ({.65*cosh(1.35)} and .23);
+\draw (0,-1.35) ellipse ({.65*cosh(1.35)} and .23);
+\draw[dotted] (0,0) ellipse (.65 and .13);
+\draw[->] (1.75,-.15)--(.66,0) node[pos=0,right] {neck};
+\end{tikzpicture}
+\end{center}
+\end{eg}
+
+\subsection{The vibrating string}
+A string of length $\ell$, mass density per unit length $\rho$ and constant tension $T$ undergoes small transverse displacement $y(x,t)$, with $y(0,t)=y(\ell,t)=0$. Its kinetic energy is
+$\frac12\int_0^\ell\rho y_t^2\,dx$. To leading order in slope, its increase in length is
+$\int_0^\ell(\sqrt{1+y_x^2}-1)\,dx\simeq\frac12\int_0^\ell y_x^2\,dx$, so its potential energy is $\frac12\int_0^\ell T y_x^2\,dx$. Hamilton's principle gives
+\[
+ S[y]=\frac12\int_{t_1}^{t_2}\int_0^\ell(\rho y_t^2-Ty_x^2)\,dx\,dt.
+\]
+The field equation is
+\[
+ \boxed{\rho y_{tt}=Ty_{xx},\qquad c=\sqrt{T/\rho}.}
+\]
+With $u=x-ct$, $v=x+ct$, the wave equation becomes $y_{uv}=0$. Therefore $y=F(x-ct)+G(x+ct)$, a sum of right- and left-moving waves. The endpoint conditions determine the relation between $F$ and $G$.
+
+\subsection{Maxwell's equations from an action}
+In terms of scalar and vector potentials $\phi,\mathbf A$,
+\[
+ \mathbf E=-\nabla\phi-\partial_t\mathbf A,\qquad
+ \mathbf B=\nabla\times\mathbf A.
+\]
+The equations $\nabla\cdot\mathbf B=0$ and $\nabla\times\mathbf E=-\partial_t\mathbf B$ hold identically. The remaining two equations follow from stationarity of
+\[
+ S=\int dt\int d^3x\left(
+ \tfrac{\varepsilon_0}{2}|\mathbf E|^2
+ -\tfrac1{2\mu_0}|\mathbf B|^2+\mathbf j\cdot\mathbf A-\rho\phi
+ \right),
+\]
+where $\rho,\mathbf j$ are prescribed charge and current densities.
+Take variations vanishing at the space-time boundary. For $\delta\phi$, $\delta\mathbf E=-\nabla\delta\phi$, so
+\[
+ \delta_\phi S=\int(\varepsilon_0\nabla\cdot\mathbf E-\rho)\delta\phi\,d^3x\,dt.
+\]
+For $\delta\mathbf A$, $\delta\mathbf E=-\partial_t\delta\mathbf A$ and
+$\delta\mathbf B=\nabla\times\delta\mathbf A$. Integrate by parts in time and use $\nabla\cdot(\delta\mathbf A\times\mathbf B)=\mathbf B\cdot\nabla\times\delta\mathbf A-\delta\mathbf A\cdot\nabla\times\mathbf B$:
+\[
+ \delta_{\mathbf A}S=\int\left(
+ \varepsilon_0\partial_t\mathbf E-\frac1{\mu_0}\nabla\times\mathbf B+\mathbf j
+ \right)\cdot\delta\mathbf A\,d^3x\,dt.
+\]
+The variations are independent; hence
+\[
+ \boxed{\nabla\cdot\mathbf E=\frac{\rho}{\varepsilon_0},\qquad
+ \nabla\times\mathbf B=\mu_0\mathbf j+\mu_0\varepsilon_0\partial_t\mathbf E.}
+\]
+Taking the divergence of the latter and using the former gives charge conservation $\partial_t\rho+\nabla\cdot\mathbf j=0$.
+

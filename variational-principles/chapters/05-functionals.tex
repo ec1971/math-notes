@@ -1,0 +1,86 @@
+% !TeX root = ../main.tex
+\section{Functionals and the Euler--Lagrange equation}
+\subsection{First variation}
+A functional assigns a real number to a function. Consider
+\[
+ I[y]=\int_a^b f(y(x),y'(x),x)\,dx,
+ \qquad y(a)=A,\quad y(b)=B,
+\]
+with sufficiently smooth $f$ and admissible $y\in C^1([a,b])$. To investigate stationarity at $y$, vary it along a direction $\eta$:
+\[
+ y_\epsilon=y+\epsilon\eta,\qquad \eta(a)=\eta(b)=0.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\draw[->] (-.4,0)--(5.4,0) node[right] {$x$};
+\draw[->] (0,-.2)--(0,2.8) node[above] {$y$};
+\draw[thick] (1,.7) .. controls (2,2.5) and (3,1.1) .. (4.7,1.55);
+\draw[dashed] (1,.7) .. controls (2,3.2) and (3,2.4) .. (4.7,1.55);
+\fill (1,.7) circle (1.5pt) (4.7,1.55) circle (1.5pt);
+\draw[dotted] (1,0) node[below] {$a$}--(1,.7) (4.7,0) node[below] {$b$}--(4.7,1.55);
+\node at (3.35,1.25) {$y$};\node at (3.2,2.45) {$y+\epsilon\eta$};
+\end{tikzpicture}
+\end{center}
+We distinguish the exact change $I[y+\epsilon\eta]-I[y]$ from its linear coefficient, the \emph{first variation}:
+\[
+ \delta I[y;\eta]=\left.\frac{d}{d\epsilon}I[y+\epsilon\eta]\right|_{\epsilon=0}
+ =\int_a^b(f_y\eta+f_{y'}\eta')\,dx.
+\]
+At a local minimum or maximum this linear functional of $\eta$ vanishes for every admissible direction. A function with this property is called stationary.
+
+Integrating by parts,
+\[
+ \delta I[y;\eta]=[f_{y'}\eta]_a^b+
+ \int_a^b\left(f_y-\frac{d}{dx}f_{y'}\right)\eta\,dx.
+\]
+All partial derivatives of $f$ are evaluated along $(y(x),y'(x),x)$. The derivative $d/dx$ is a total derivative.
+
+\begin{lemma}[Fundamental lemma of the calculus of variations]
+If $g$ is continuous on $[a,b]$ and $\int_a^b g\eta\,dx=0$ for every smooth $\eta$ supported in $(a,b)$, then $g=0$.
+\end{lemma}
+\begin{proof}
+If $g(x_0)>0$ at an interior point, it is positive throughout a small interval about $x_0$. Choose a nonnegative smooth bump $\eta$ supported in that interval and not identically zero. Then the integral is positive, a contradiction. Apply the same argument to $-g$ and use continuity at the endpoints.
+\end{proof}
+
+\begin{thm}[Euler--Lagrange equation]
+For $y\in C^2$ with fixed endpoints and sufficiently smooth $f$, $y$ is stationary if and only if
+\[
+ \boxed{\frac{d}{dx}\frac{\partial f}{\partial y'}
+ =\frac{\partial f}{\partial y}.}
+\]
+\end{thm}
+\begin{proof}
+The boundary term vanishes by the endpoint conditions. Apply the fundamental lemma to the remaining integral. Conversely, the differential equation makes this integral vanish for every variation.
+\end{proof}
+If an endpoint value is free, the corresponding $\eta$ need not vanish there. The boundary term then gives the natural boundary condition $f_{y'}=0$ at that endpoint. Prescribing an endpoint derivative instead does not force $\eta$ itself to vanish.
+
+For a vector-valued function $y=(y_1,\ldots,y_n)$, vary each component independently. This gives $n$ equations
+\[
+ \frac{d}{dx}f_{y_i'}=f_{y_i},\qquad i=1,\ldots,n.
+\]
+
+\subsection{Example: shortest path in the plane}
+Given two distinct points with different $x$-coordinates, a graph joining them has length
+\[
+ I[y]=\int_a^b\sqrt{1+y'^2}\,dx.
+\]
+Since the integrand is independent of $y$, the Euler--Lagrange equation becomes
+\[
+ \frac{d}{dx}\frac{y'}{\sqrt{1+y'^2}}=0.
+\]
+The expression in the derivative is a strictly increasing function of $y'$, hence $y'$ is constant and $y=mx+c$.
+
+More generally, use a regular parametrised curve $\mathbf r(t)$ joining the two points. The length is
+\[
+ I[\mathbf r]=\int_0^1|\dot{\mathbf r}|\,dt,\qquad
+ \frac{d}{dt}\left(\frac{\dot{\mathbf r}}{|\dot{\mathbf r}|}\right)=0.
+\]
+The unit tangent is constant. After deriving the equation, one may choose arc length $s$ as parameter, giving $\mathbf r''(s)=0$. Choosing arc length before varying would obscure the dependence of the interval on the curve.
+
+The straight segment is indeed globally shortest, since
+\[
+ \int_0^1|\dot{\mathbf r}|\,dt\ge
+ \left|\int_0^1\dot{\mathbf r}\,dt\right|
+ =|\mathbf r(1)-\mathbf r(0)|.
+\]
+

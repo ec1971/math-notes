@@ -1,0 +1,99 @@
+% !TeX root = ../main.tex
+\section{The Legendre transform}
+\subsection{Definition and computation}
+The Legendre transform replaces a variable $x$ by its conjugate slope $p$. Let $f$ be real-valued on $U\subseteq\mathbb R^n$.
+\begin{defi}
+The Legendre transform is
+\[
+ \boxed{f^*(p)=\sup_{x\in U}\{p\cdot x-f(x)\}.}
+\]
+Its effective domain consists of the $p$ for which this supremum is finite.
+\end{defi}
+If $f$ is differentiable and convex on an open convex domain, any solution $x$ of $\nabla f(x)=p$ maximises $p\cdot x-f(x)$ by the tangent inequality. If $f$ is strictly convex, this $x$ is unique. For a given $p$, such a solution need not exist.
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\draw[->] (-.3,0)--(4.6,0) node[right] {$x$};
+\draw[->] (0,-1.4)--(0,3) node[above] {$f$};
+\draw[thick,domain=.1:4.1,samples=60] plot (\x,{.4*\x*\x-.8*\x+.65});
+\draw[domain=0:3.8] plot (\x,{1.04*\x-1.466});
+\draw[dashed] (2.3,0) node[below] {$x(p)$}--(2.3,.926);
+\fill (2.3,.926) circle (1.5pt);
+\node[left] at (0,-1.466) {$-f^*(p)$};
+\node[right] at (3.8,2.486) {$px-f^*(p)$};
+\end{tikzpicture}
+\end{center}
+The tangent of slope $p$ has intercept $-f^*(p)$.
+
+\begin{eg}
+For $f(x)=ax^2/2$, $a>0$, the equation $p=ax$ gives
+\[
+ f^*(p)=p\frac pa-\frac a2\left(\frac pa\right)^2=\frac{p^2}{2a}.
+\]
+For $f(v)=-\sqrt{1-v^2}$ on $(-1,1)$,
+\[
+ p=\frac{v}{\sqrt{1-v^2}},\qquad v=\frac p{\sqrt{1+p^2}},
+ \qquad f^*(p)=\sqrt{1+p^2}.
+\]
+For the affine function $f(x)=cx$ on $\mathbb R$, the supremum of $(p-c)x$ is zero if $p=c$ and infinite otherwise.
+\end{eg}
+
+\subsection{Properties}
+\begin{prop}
+The Legendre transform is convex on its effective domain, even if $f$ is not convex. For differentiable convex $f$ on $\mathbb R^n$, $(f^*)^*=f$ (taking the second transform over the effective domain).
+\end{prop}
+\begin{proof}
+For every $x$,
+\[
+ ((1-t)p+tq)\cdot x-f(x)
+ \le (1-t)f^*(p)+tf^*(q).
+\]
+Taking the supremum proves convexity.
+By definition $f^*(p)\ge p\cdot x-f(x)$, so
+\[
+ (f^*)^*(x)=\sup_p(p\cdot x-f^*(p))\le f(x).
+\]
+Choose $p=\nabla f(x)$. The tangent inequality gives $f^*(p)=p\cdot x-f(x)$; hence equality holds.
+\end{proof}
+
+Suppose $x=x(p)$ varies differentiably with $p$, with $\nabla f(x)=p$. Then
+\[
+ df^*=x\cdot dp+p\cdot dx-df=x\cdot dp,
+ \qquad \boxed{\nabla f^*(p)=x(p).}
+\]
+When $H_f$ is invertible, differentiating $p=\nabla f(x)$ gives $H_{f^*}(p)=H_f(x)^{-1}$.
+
+\subsection{Thermodynamic potentials}
+For a system with $\Omega$ accessible microstates, entropy is $S=k_B\log\Omega$. Let internal energy be $E(S,V)$, where $V$ is volume. The thermodynamic differential is
+\[
+ dE=T\,dS-P\,dV.
+\]
+Temperature $T$ and negative pressure $-P$ are the conjugate variables. Depending on which quantities are controlled, it is useful to exchange $S$ for $T$, or $V$ for $P$, or both. Using the sign convention customary in thermodynamics (subtract the conjugate product rather than negate the whole energy), define
+\[
+\begin{array}{c|c|c}
+ \text{Potential}&\text{Definition}&\text{Differential}\\ \hline
+ E(S,V)&E&T\,dS-P\,dV\\
+ F(T,V)&E-TS&-S\,dT-P\,dV\\
+ H(S,P)&E+PV&T\,dS+V\,dP\\
+ G(T,P)&E-TS+PV&-S\,dT+V\,dP
+\end{array}
+\]
+These are the internal energy, Helmholtz free energy, enthalpy and Gibbs free energy. The transformations require that the corresponding equations of state can be solved for the eliminated variables; a nondegenerate stable convex energy makes the local change of variables possible.
+
+For example,
+\[
+ dF=dE-T\,dS-S\,dT=-S\,dT-P\,dV.
+\]
+Thus $S=-F_T$ and $P=-F_V$. Equality of mixed partials yields the Maxwell relations:
+\[
+ \begin{aligned}
+ \left(\frac{\partial T}{\partial V}\right)_S
+ &=-\left(\frac{\partial P}{\partial S}\right)_V,
+ & \left(\frac{\partial S}{\partial V}\right)_T
+ &=\left(\frac{\partial P}{\partial T}\right)_V,\\
+ \left(\frac{\partial T}{\partial P}\right)_S
+ &=\left(\frac{\partial V}{\partial S}\right)_P,
+ & \left(\frac{\partial S}{\partial P}\right)_T
+ &=-\left(\frac{\partial V}{\partial T}\right)_P.
+ \end{aligned}
+\]
+

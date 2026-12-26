@@ -1,0 +1,84 @@
+% !TeX root = ../main.tex
+\section{Convex functions}
+\begin{defi}
+A set $U\subseteq\mathbb R^n$ is convex if $(1-t)x+ty\in U$ for all $x,y\in U$ and $t\in[0,1]$. A function $f:U\to\mathbb R$ is convex if
+\[
+ f((1-t)x+ty)\le (1-t)f(x)+tf(y).
+\]
+It is strictly convex if the inequality is strict for $x\ne y$ and $0<t<1$.
+\end{defi}
+Examples include $x^2$, $e^x$, $e^{-x}$ (strictly convex) and $|x|$ (convex but not strictly convex). Convexity concerns the graph relative to its chords, not the sign of the function.
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\draw[->] (-.2,0)--(4.4,0) node[right] {$x$};
+\draw[->] (0,-.2)--(0,2.7) node[above] {$f$};
+\draw[thick,domain=.2:4,samples=50] plot (\x,{.25*(\x-1.4)^2+.3});
+\draw (.5,.5025)--(3.7,1.6225);
+\draw[dashed] (2.1,0) node[below] {$z$}--(2.1,1.0625);
+\draw[gray] (.4,-.1725)--(3.8,1.0175);
+\fill (.5,.5025) circle (1.5pt) (3.7,1.6225) circle (1.5pt) (2.1,.4225) circle (1.5pt);
+\node[above left] at (.5,.5025) {$x$};\node[above] at (3.7,1.6225) {$y$};
+\node[right] at (3.8,.98) {\small tangent};
+\end{tikzpicture}
+\end{center}
+
+\subsection{First-order characterisations}
+\begin{thm}
+Let $U$ be open and convex, and $f:U\to\mathbb R$ differentiable. The following are equivalent:
+\begin{enumerate}
+\item $f$ is convex.
+\item $f(y)\ge f(x)+\nabla f(x)\cdot(y-x)$ for every $x,y\in U$.
+\item $(\nabla f(y)-\nabla f(x))\cdot(y-x)\ge0$ for every $x,y\in U$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(i)$\Rightarrow$(ii): Convexity gives, for $t>0$,
+\[
+ \frac{f(x+t(y-x))-f(x)}{t}\le f(y)-f(x).
+\]
+Let $t\to0^+$.
+
+(ii)$\Rightarrow$(i): Put $z=(1-t)x+ty$. Apply (ii) with base point $z$ to both $x$ and $y$:
+\[
+ \begin{aligned}
+ f(x)&\ge f(z)+\nabla f(z)\cdot(x-z),\\
+ f(y)&\ge f(z)+\nabla f(z)\cdot(y-z).
+ \end{aligned}
+\]
+Multiply by $1-t$ and $t$ respectively and add. The gradient terms cancel.
+
+(ii)$\Rightarrow$(iii): Add the two tangent inequalities, interchanging $x$ and $y$ in the second.
+
+(iii)$\Rightarrow$(ii): Write $g(t)=f(x+t(y-x))$. Applying (iii) at two points of the segment shows that $g'$ is nondecreasing. The mean value theorem gives
+\[
+ f(y)-f(x)=g'(s)\ge g'(0)=\nabla f(x)\cdot(y-x)
+\]
+for some $s\in(0,1)$.
+\end{proof}
+
+Consequently, any stationary point of a differentiable convex function is a global minimum. Strict convexity makes it unique (two different minima would have a midpoint of smaller value). Existence is a separate question.
+
+\subsection{Second-order characterisation}
+\begin{thm}
+For $f\in C^2(U)$ on an open convex set, $f$ is convex if and only if its Hessian is positive semidefinite everywhere. If the Hessian is positive definite everywhere, $f$ is strictly convex.
+\end{thm}
+\begin{proof}
+If $f$ is convex, its restriction $g(t)=f(x+th)$ to any line is convex. Hence $g'$ is nondecreasing and $g''(0)=h^TH(x)h\ge0$.
+Conversely, if $H$ is positive semidefinite, then along the segment between $x$ and $y$,
+\[
+ g''(t)=(y-x)^TH(x+t(y-x))(y-x)\ge0.
+\]
+Thus $g'$ is nondecreasing and $g$ lies below its chords. If $H$ is positive definite and $x\ne y$, $g''>0$, giving strict convexity.
+\end{proof}
+Positive definiteness is sufficient, not necessary, for strict convexity: $f(x)=x^4$ is strictly convex although $f''(0)=0$.
+
+\begin{eg}
+On $x,y>0$, let $f(x,y)=1/(xy)$. Its Hessian is
+\[
+ H=\frac1{xy}
+ \begin{pmatrix}2/x^2&1/(xy)\\1/(xy)&2/y^2\end{pmatrix},
+ \qquad \det H=\frac3{x^4y^4}>0.
+\]
+The trace is positive, hence $H$ is positive definite and $f$ is strictly convex. The domain $xy>0$ as a whole is not convex, so this conclusion applies separately on its two components.
+\end{eg}
+

@@ -1,0 +1,92 @@
+% !TeX root = ../main.tex
+\section{Constrained variation of functionals}
+\subsection{Integral constraints}
+Suppose $I[y]$ is to be made stationary subject to $J[y]=c$, with fixed endpoint conditions. If $\delta J[y;\cdot]$ is not the zero functional, then at a constrained stationary point there is a constant $\lambda$ such that
+\[
+ \delta I[y;\eta]=\lambda\delta J[y;\eta]\quad\text{for every }\eta.
+\]
+Choose $\zeta$ with $\delta J[y;\zeta]\ne0$ and consider $y+\epsilon\eta+s\zeta$. By the implicit function theorem there is a function $s(\epsilon)$ giving feasible curves. Differentiating $J=c$ yields $s'(0)=-\delta J[y;\eta]/\delta J[y;\zeta]$. Stationarity of $I$ then gives the result, with $\lambda=\delta I[y;\zeta]/\delta J[y;\zeta]$.
+
+Thus if $I=\int f\,dx$ and $J=\int g\,dx$, solve the Euler--Lagrange equation for $f-\lambda g$, together with the original constraint.
+\begin{eg}
+Minimise $\frac12\int_0^1 y'^2\,dx$ subject to $y(0)=y(1)=0$ and $\int_0^1 y\,dx=1$. The augmented integrand $\frac12 y'^2-\lambda y$ gives
+\[
+ y''=-\lambda,\quad y=\frac{\lambda}{2}x(1-x).
+\]
+The integral constraint gives $\lambda=12$, hence $y=6x(1-x)$. For any feasible perturbation $\eta$,
+\[
+ I[y+\eta]-I[y]=\int_0^1 y'\eta'\,dx+\frac12\int_0^1\eta'^2\,dx
+ =\frac12\int_0^1\eta'^2\,dx,
+\]
+since the cross term is $\lambda\int_0^1\eta=0$. Thus this is the unique global minimiser.
+\end{eg}
+\begin{eg}[Isoperimetric problems]
+In Dido's problem, a curve above a straight coastline encloses maximal area with the coast for fixed length. In a graph representation,
+\[
+ I[y]=\int_a^b y\,dx,\qquad J[y]=\int_a^b\sqrt{1+y'^2}\,dx.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.75]
+\fill[black!8] (-2,0) .. controls (-1.8,1.65) and (1.8,1.65) .. (2,0)--cycle;
+\draw[thick] (-2,0) .. controls (-1.8,1.65) and (1.8,1.65) .. (2,0);
+\draw (-2.6,0)--(2.6,0) node[right] {wall};
+\node at (0,.5) {$A$};\node at (0,1.6) {$L$};
+\end{tikzpicture}
+\end{center}
+For a closed simple plane curve the analogous area is $\frac12\oint(x\,dy-y\,dx)$ (positive orientation), with perimeter $\oint ds$. These are integral, not pointwise, constraints.
+\end{eg}
+\subsection{Sturm--Liouville problems}
+Let $\rho,w>0$ on $[a,b]$, and consider
+\[
+ I[y]=\int_a^b(\rho y'^2+\sigma y^2)\,dx,\qquad
+ J[y]=\int_a^b w y^2\,dx=1,\qquad y(a)=y(b)=0.
+\]
+Assume regular coefficients ($\rho\in C^1$, $\sigma,w$ continuous). The augmented Euler--Lagrange equation is
+\[
+ \boxed{Ly:=-(\rho y')'+\sigma y=\lambda w y.}
+\]
+Multiplying by $y$ and integrating by parts,
+\[
+ \lambda\int_a^b w y^2\,dx=\int_a^b(\rho y'^2+\sigma y^2)\,dx.
+\]
+The eigenvalue is the constrained stationary value of $I$. The Rayleigh quotient for a nonzero function is
+\[
+ R[y]=\frac{\int_a^b(\rho y'^2+\sigma y^2)\,dx}{\int_a^b w y^2\,dx}.
+\]
+Its stationary points give the same equation: $\delta R=0$ is equivalent to $\delta I-R\,\delta J=0$. By the variational characterisation of the lowest eigenvalue (from Sturm--Liouville theory), $\min R=\lambda_1$.
+
+Distinct eigenvalues have orthogonal eigenfunctions with respect to weight $w$. Indeed,
+\[
+ \begin{aligned}
+ (\lambda_i-\lambda_j)\int_a^b w y_i y_j\,dx
+ &=\int_a^b(y_j Ly_i-y_i Ly_j)\,dx\\
+ &=[-\rho(y_j y_i'-y_i y_j')]_a^b=0.
+ \end{aligned}
+\]
+The boundary term also vanishes for homogeneous Neumann or separated mixed conditions; for a free endpoint the natural condition is $\rho y'=0$.
+\subsection{Pointwise constraints: geodesics on surfaces}
+Let $\mathbf r(t)$ be restricted to a smooth surface $g(\mathbf r)=0$, with $\nabla g\ne0$. This is a constraint at every $t$, so the multiplier is a function $\lambda(t)$, rather than a constant. For length,
+\[
+ I[\mathbf r,\lambda]=\int\bigl(|\dot{\mathbf r}|-\lambda(t)g(\mathbf r)\bigr)\,dt.
+\]
+Write $v=|\dot{\mathbf r}|>0$. Variation in $\lambda$ enforces $g=0$, while variation in $\mathbf r$ gives
+\[
+ \frac{d}{dt}\left(\frac{\dot{\mathbf r}}v\right)=-\lambda\nabla g.
+\]
+The rate of change of the unit tangent is normal to the surface. Differentiating $(\dot{\mathbf r}/v)\cdot\nabla g=0$ gives
+\[
+ -\lambda|\nabla g|^2+\frac{\dot{\mathbf r}^TH_g\dot{\mathbf r}}v=0.
+\]
+Using arc length $s$ afterwards, we obtain
+\[
+ \boxed{\mathbf r''=-\frac{\mathbf r'^TH_g\mathbf r'}{|\nabla g|^2}\nabla g.}
+\]
+\begin{eg}
+For $g=z$, $H_g=0$, so geodesics are straight lines. For the sphere $g=|\mathbf r|^2-R^2$, $\nabla g=2\mathbf r$, $H_g=2I$ and $|\mathbf r'|=1$. Hence
+\[
+ \mathbf r''=-\frac{\mathbf r}{R^2},\qquad
+ \mathbf r(s)=\mathbf a\cos(s/R)+\mathbf b\sin(s/R).
+\]
+The initial conditions require $\mathbf a,\mathbf b$ to be orthogonal and of length $R$. The geodesic therefore lies on a great circle. Both short and long arcs are stationary; their minimality is investigated later.
+\end{eg}
+
