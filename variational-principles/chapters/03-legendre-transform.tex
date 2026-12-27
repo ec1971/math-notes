@@ -1,161 +1,521 @@
 % !TeX root = ../main.tex
+% Primary: Zixuan Zhang, Variational Principles, chapter 3 (lectures 2--4).
 \section{The Legendre transform}
+
 \subsection{Definition and computation}
-The Legendre transform replaces a variable $x$ by its conjugate slope $p$. Let $f$ be real-valued on $U\subseteq\mathbb R^n$.
-\begin{defi}
-The Legendre transform is
+
+The Legendre transform exchanges an independent variable $x$
+for its conjugate slope $p$. In one dimension we seek to describe
+a convex graph by the slopes and intercepts of its supporting lines,
+rather than by the coordinates of its points. In several dimensions
+the lines are replaced by affine hyperplanes.
+
+\begin{defi}[Legendre transform]
+Let $f:U\to\mathbb R$ where $\varnothing\ne U\subseteq\mathbb R^n$.
+Its Legendre transform is
 \[
  \boxed{f^*(p)=\sup_{x\in U}\{p\cdot x-f(x)\}.}
 \]
-Its effective domain consists of the $p$ for which this supremum is finite.
+We allow the value $+\infty$; the \emph{effective domain}
+is $\operatorname{dom} f^*=\{p\in\mathbb R^n:f^*(p)<\infty\}$.
 \end{defi}
-For fixed $p$, write $F_p(x)=f(x)-p\cdot x$. Then $f^*(p)=-\inf_x F_p(x)$. Adding a linear function does not change convexity, since
+For fixed $p$, the expression $p\cdot x-f(x)$ is a function of $x$;
+only after optimizing over $x$ is the result a function of $p$.
+
+Equivalently put $F_p(x)=f(x)-p\cdot x$. Then
+$f^*(p)=-\inf_{x\in U}F_p(x)$. By Chapter 2, subtracting a linear
+function preserves convexity and strict convexity. Thus the
+computation of $f^*(p)$ for convex $f$ is a convex minimization
+problem.
+
+\begin{prop}[Computing the transform by stationarity]
+Suppose $f$ is differentiable and convex on an open convex domain.
+If there is a solution $x=x(p)$ of
 \[
- F_p((1-t)x+ty)\le (1-t)F_p(x)+tF_p(y).
+ \boxed{\nabla f(x)=p,}
 \]
-\begin{prop}[Computing the Legendre transform]
-If $f$ is differentiable and convex on an open convex domain, any solution $x=x(p)$ of
+then the supremum is attained and
 \[
- \boxed{\nabla f(x)=p}
+ \boxed{f^*(p)=p\cdot x(p)-f(x(p)).}
 \]
-maximises $p\cdot x-f(x)$, and $f^*(p)=p\cdot x(p)-f(x(p))$. If $f$ is strictly convex, such a solution is unique.
+If $f$ is strictly convex, the solution $x(p)$ is unique.
+Conversely, every maximizer in the open domain satisfies
+the gradient equation.
 \end{prop}
 \begin{proof}
-The stationarity condition for $F_p$ is $\nabla F_p=\nabla f-p=0$. By convexity a stationary point is a global minimum. Strict convexity gives uniqueness whenever the minimum exists.
+Since $\nabla F_p(x)=\nabla f(x)-p$, the gradient equation
+is exactly stationarity of $F_p$.
+By the tangent inequality for $f$ at $x=x(p)$,
+\[
+ \begin{aligned}
+ f(y)&\ge f(x)+p\cdot(y-x),\\
+ p\cdot y-f(y)&\le p\cdot x-f(x)\quad(y\in U).
+ \end{aligned}
+\]
+Thus $x$ attains the global supremum. Strict convexity makes
+the tangent inequality strict for $y\ne x$, giving uniqueness.
+For the converse, an interior extremum of a differentiable
+function is stationary.
 \end{proof}
-For a given $p$, the gradient equation need not have a solution, even when the supremum is finite. The supremum definition remains valid in this case.
-\begin{center}
-\begin{tikzpicture}[scale=.8]
-\draw[->] (-.3,0)--(4.6,0) node[right] {$x$};
-\draw[->] (0,-1.4)--(0,3) node[above] {$f$};
-\draw[thick,domain=.1:4.1,samples=60] plot (\x,{.4*\x*\x-.8*\x+.65});
-\draw[domain=0:3.8] plot (\x,{1.04*\x-1.466});
-\draw[dashed] (2.3,0) node[below] {$x(p)$}--(2.3,.926);
-\fill (2.3,.926) circle (1.5pt);
-\node[left] at (0,-1.466) {$-f^*(p)$};
-\node[right] at (3.8,2.486) {$px-f^*(p)$};
-\end{tikzpicture}
-\end{center}
-The tangent of slope $p$ has intercept $-f^*(p)$.
 
-\begin{eg}
-For $f(x)=ax^2/2$, $a>0$, the equation $p=ax$ gives
+\subsubsection{Geometric interpretation}
+
+A line of slope $p$ in one dimension is $z=px+b$.
+It lies below the entire graph if and only if
 \[
- f^*(p)=p\frac pa-\frac a2\left(\frac pa\right)^2=\frac{p^2}{2a}.
+ px+b\le f(x)\quad\forall x\in U
+ \quad\Longleftrightarrow\quad
+ b\le -f^*(p).
 \]
-For $f(v)=-\sqrt{1-v^2}$ on $(-1,1)$,
+If $f^*(p)$ is finite, $-f^*(p)$ is the highest possible intercept
+for a line of this slope below the graph. If $f^*(p)=+\infty$,
+no such affine minorant with slope $p$ exists. When the supremum is attained at
+a differentiable interior point $x(p)$, the highest line is tangent
+to the graph there. Its equation is
 \[
- p=\frac{v}{\sqrt{1-v^2}},\qquad v=\frac p{\sqrt{1+p^2}}.
+ z=px-f^*(p)=f(x(p))+p(x-x(p)).
 \]
-The square root has positive sign, so $v$ has the same sign as $p$. Substitution gives
+
+\begin{center}
+\begin{tikzpicture}[scale=.92,>=stealth]
+ \draw[->] (-.3,0)--(4.9,0) node[right]{$x$};
+ \draw[->] (0,-1.75)--(0,3.25) node[above]{$z$};
+ \draw[thick,domain=.1:4.1,samples=60]
+  plot (\x,{.4*\x*\x-.8*\x+.65});
+ \draw[thick,gray,domain=0:3.85]
+  plot (\x,{1.04*\x-1.466});
+ \draw[gray,dashed,domain=0:3.85]
+  plot (\x,{1.04*\x-1.90});
+ \draw[dotted] (2.3,0) node[below]{$x(p)$}--(2.3,.926);
+ \fill (2.3,.926) circle(1.5pt);
+ \node[anchor=south east] at (2.15,1.10){\small $(x(p),f(x(p)))$};
+ \fill (0,-1.466) circle(1.3pt) node[left]{$-f^*(p)$};
+ \node[anchor=west] at (4.08,2.4){$f(x)$};
+ \node[anchor=west] at (3.02,1.64){\small slope $p$};
+ \draw[->] (.65,-1.15)--(.65,-.81);
+\end{tikzpicture}
+
+\small Raising a line of prescribed slope until it supports the graph
+determines its intercept, hence the Legendre transform.
+\end{center}
+The same reasoning holds in $\mathbb R^n$ with the hyperplane
+$z=p\cdot x-f^*(p)$. The vector $p$ is its horizontal slope.
+
+\subsubsection{Examples and the effective domain}
+
+\begin{eg}[Positive quadratic]
+For $f(x)=\tfrac12 ax^2$ on $\mathbb R$, $a>0$,
+the equation $f'(x)=p$ gives $x(p)=p/a$. Therefore
 \[
- f^*(p)=pv+\sqrt{1-v^2}
- =\frac{p^2+1}{\sqrt{1+p^2}}=\sqrt{1+p^2}.
+ f^*(p)=p\frac pa-\frac a2\left(\frac pa\right)^2
+       =\frac{p^2}{2a},\qquad p\in\mathbb R.
 \]
-For the affine function $f(x)=cx$ on $\mathbb R$, the supremum of $(p-c)x$ is zero if $p=c$ and infinite otherwise.
+Equivalently, completing the square shows directly that
+\[
+ px-\tfrac12ax^2
+ =\frac{p^2}{2a}-\frac a2\left(x-\frac pa\right)^2.
+\]
+The last term is nonpositive and vanishes at $x=p/a$.
+Thus the transform interchanges the two curvatures $a$ and $1/a$.
 \end{eg}
 
-\subsection{Properties}
-\begin{prop}
-The Legendre transform is convex on its effective domain, even if $f$ is not convex. For differentiable convex $f$ on $\mathbb R^n$, $(f^*)^*=f$ (taking the second transform over the effective domain).
+\begin{eg}[Lower semicircle]
+For $f(v)=-\sqrt{1-v^2}$ on $(-1,1)$,
+\[
+ f'(v)=\frac{v}{\sqrt{1-v^2}},\qquad
+ f''(v)=(1-v^2)^{-3/2}>0.
+\]
+The slope goes from $-\infty$ to $+\infty$ and is strictly
+increasing, so for every real $p$ there is a unique maximizer.
+The equation $p=v/\sqrt{1-v^2}$ gives
+\[
+ p^2(1-v^2)=v^2,\qquad
+ v=\frac p{\sqrt{1+p^2}}.
+\]
+The sign is determined by the original unsquared equation.
+Consequently
+\[
+ \sqrt{1-v(p)^2}=\frac1{\sqrt{1+p^2}},\qquad
+ f^*(p)=\frac{p^2+1}{\sqrt{1+p^2}}
+       =\sqrt{1+p^2}.
+\]
+The transform is again strictly convex on $\mathbb R$.
+\end{eg}
+
+\begin{eg}[Affine function]
+For $f(x)=cx$ on $\mathbb R$,
+\[
+ f^*(p)=\sup_{x\in\mathbb R}(p-c)x
+ =\begin{cases}0,&p=c,\\+\infty,&p\ne c.\end{cases}
+\]
+For $p=c$ every $x$ is a maximizer; for $p\ne c$ the expression
+is unbounded above in one direction. Thus the effective domain
+is the singleton $\{c\}$.
+\end{eg}
+
+\begin{remark}[Existence versus uniqueness]
+Strict convexity guarantees at most one maximizer, not existence.
+For example, take $f(x)=e^x$ on $\mathbb R$. The slope equation
+$p=e^x$ has solution $x=\log p$ precisely when $p>0$, giving
+\[
+ f^*(p)=p\log p-p\quad(p>0).
+\]
+At $p=0$, the supremum of $-e^x$ is $0$, approached as
+$x\to-\infty$ but never attained. If $p<0$, $px-e^x\to+\infty$
+as $x\to-\infty$. Hence
+\[
+ f^*(p)=\begin{cases}
+ p\log p-p,&p>0,\\
+ 0,&p=0,\\
+ +\infty,&p<0.
+ \end{cases}
+\]
+Here $\operatorname{dom}f^*=[0,\infty)$, whereas the range of
+$f'$ is $(0,\infty)$. The supremum definition remains valid
+where the slope equation has no solution.
+\end{remark}
+
+\subsection{Properties and inverse transformation}
+
+\begin{prop}[Convexity of the transform]
+If $\operatorname{dom}f^*$ is nonempty, it is a convex set
+and $f^*$ is convex on it, even when $f$ is not convex.
 \end{prop}
 \begin{proof}
-For every $x$,
+For $p,q\in\operatorname{dom}f^*$, $t\in[0,1]$, and any $x\in U$,
 \[
+ \begin{aligned}
  ((1-t)p+tq)\cdot x-f(x)
- \le (1-t)f^*(p)+tf^*(q).
+ &=(1-t)(p\cdot x-f(x))+t(q\cdot x-f(x))\\
+ &\le(1-t)f^*(p)+tf^*(q).
+ \end{aligned}
 \]
-Taking the supremum proves convexity.
-By definition $f^*(p)\ge p\cdot x-f(x)$, so
+The right-hand side is finite and independent of $x$.
+Taking the supremum over $x$ gives
 \[
- (f^*)^*(x)=\sup_p(p\cdot x-f^*(p))\le f(x).
+ f^*((1-t)p+tq)\le(1-t)f^*(p)+tf^*(q).
 \]
-Choose $p=\nabla f(x)$. The tangent inequality gives $f^*(p)=p\cdot x-f(x)$; hence equality holds.
+Finiteness shows that the effective domain contains the segment;
+the inequality proves convexity.
 \end{proof}
+Thus the operation turns a family of affine functions of $p$
+into a convex function by taking their pointwise supremum.
 
-Suppose $x=x(p)$ varies differentiably with $p$, with $\nabla f(x)=p$. Then
+\subsubsection{The double transform}
+
+The definition implies the inequality, valid for any $x\in U$
+and $p\in\operatorname{dom}f^*$,
 \[
- df^*=x\cdot dp+p\cdot dx-df=x\cdot dp,
- \qquad \boxed{\nabla f^*(p)=x(p).}
+ \boxed{p\cdot x\le f(x)+f^*(p).}
 \]
-When $H_f$ is invertible, differentiating $p=\nabla f(x)$ gives $H_{f^*}(p)=H_f(x)^{-1}$.
+This is the Fenchel--Young inequality. Equality means precisely
+that $x$ attains the supremum defining $f^*(p)$; for differentiable
+convex $f$ on an open convex set it holds if and only if
+$p=\nabla f(x)$.
 
-Thus $p=\nabla f(x)$ and $x=\nabla f^*(p)$ are inverse relations wherever the gradient change of variables is invertible. In components the cancellation is
+\begin{thm}[Involutivity]
+If $f:\mathbb R^n\to\mathbb R$ is differentiable and convex,
+then
+\[
+ \boxed{(f^*)^*(x)=f(x).}
+\]
+The second transform is taken over the effective domain of $f^*$.
+\end{thm}
+\begin{proof}
+The preceding inequality implies $p\cdot x-f^*(p)\le f(x)$
+for every admissible $p$. Therefore
+\[
+ f^{**}(x)=\sup_{p\in\operatorname{dom}f^*}
+       \{p\cdot x-f^*(p)\}\le f(x).
+\]
+Choose $p=\nabla f(x)$. By the stationarity proposition this
+$p$ belongs to the effective domain, and
+$f^*(p)=p\cdot x-f(x)$. Thus the supremum in the second
+transform is at least $f(x)$, proving equality.
+\end{proof}
+The same proof gives equality for $x$ in an open convex domain
+when $f$ is differentiable and convex there. In particular the
+identity needs neither strict convexity nor an invertible Hessian.
+For $f(x)=cx$ the second transform is over the singleton $\{c\}$,
+so $f^{**}(x)=cx-0=f(x)$, even though there is no inverse slope map.
+
+In general $f^{**}$, when proper, is a lower semicontinuous
+convex function no greater than $f$ on its original domain.
+It represents the closed convex envelope (extending $f$ by
+$+\infty$ outside that domain); this more general result is
+stated here without proof. If $f$ is nonconvex, one cannot expect
+to recover its nonconvex portions by the double transform.
+
+\subsubsection{Derivatives of the transform}
+
+The stronger hypotheses in the lecture---strict convexity,
+$C^2$ regularity, positive definite Hessian and a gradient map
+onto the effective domain---permit the transform to be treated
+as a differentiable change of variables. To see the mechanism,
+suppose the maximizing point $x=x(p)$ is differentiable in an
+open region of $p$-space. Then
+\[
+ f^*(p)=p\cdot x(p)-f(x(p)).
+\]
+Taking the total differential, including the change in $x$,
+\[
+ \begin{aligned}
+ df^*&=x\cdot dp+p\cdot dx-\nabla f(x)\cdot dx\\
+     &=x\cdot dp+(p-\nabla f(x))\cdot dx=x\cdot dp.
+ \end{aligned}
+\]
+The last cancellation is the stationarity equation used to choose
+$x(p)$. In components it reads
 \[
  \frac{\partial f^*}{\partial p_i}
- =x_i+\left(p_j-\frac{\partial f}{\partial x_j}\right)
-       \frac{\partial x_j}{\partial p_i}=x_i.
+ =x_i+\underbrace{\left(p_j-\frac{\partial f}{\partial x_j}\right)}_{=0}
+                    \frac{\partial x_j}{\partial p_i}=x_i.
 \]
-The inverse function theorem gives a local inverse where $H_f$ is nonsingular; a positive definite Hessian on a convex domain also makes the gradient globally injective there. Surjectivity onto the effective domain is a separate issue.
+Consequently
+\[
+ \boxed{p=\nabla f(x),\qquad x=\nabla f^*(p).}
+\]
+The two gradient maps are inverse to one another on the regions
+where this change of variables is defined. In particular
+transforming twice recovers $x\cdot p-f^*(p)=f(x)$, in
+agreement with the supremum proof.
 
-For the affine example above, $f^*$ has the one-point domain $\{c\}$, so $(f^*)^*(x)=cx$ even though no inverse gradient exists. Involutivity does not require a nonsingular Hessian.
+If $H_f(x)$ is nonsingular, the inverse function theorem supplies
+a local differentiable inverse of $p=\nabla f(x)$. Differentiating
+the inverse relation gives
+\[
+ dp=H_f(x)\,dx,\qquad dx=H_{f^*}(p)\,dp .
+\]
+Hence $H_f(x)H_{f^*}(p)=I$, or
+\[
+ \boxed{H_{f^*}(p)=H_f(x)^{-1}.}
+\]
+In particular $f^*{}''(p)=1/f''(x(p))$ in one dimension.
+Positive definite Hessians imply strict convexity and global
+injectivity of the gradient on a convex domain. Surjectivity
+onto the effective domain remains a separate hypothesis.
+
+\begin{eg}[Multivariate quadratic]
+Let $A$ be real symmetric positive definite and
+$f(x)=\tfrac12 x^TAx$, $x\in\mathbb R^n$.
+Then $\nabla f(x)=Ax$, so the maximizer exists uniquely
+for all $p$ and is $x=A^{-1}p$. Thus
+\[
+ \begin{aligned}
+ f^*(p)&=p^TA^{-1}p-\tfrac12(A^{-1}p)^TA(A^{-1}p)\\
+       &=\tfrac12 p^TA^{-1}p .
+ \end{aligned}
+\]
+The equality uses the symmetry of $A^{-1}$. The gradient
+of $f^*$ sends $p$ back to $A^{-1}p$ and its Hessian is
+$A^{-1}$, illustrating the matrix inverse formula.
+\end{eg}
 
 \subsection{Thermodynamic potentials}
-In thermal equilibrium a macroscopic state can correspond to many microscopic configurations. For an isolated system with energy $E$, volume $V$ and $\Omega(E,V)$ accessible microstates, the entropy is
-\[
- S(E,V)=k_B\log\Omega(E,V).
-\]
-In the usual positive-temperature regime, $S$ increases with $E$ at fixed $V$, so we may instead regard the energy as a function $E(S,V)$. The conjugate quantities are defined by
-\[
- T=\left(\frac{\partial E}{\partial S}\right)_V,
- \qquad P=-\left(\frac{\partial E}{\partial V}\right)_S.
-\]
-The thermodynamic differential is
-\[
- dE=T\,dS-P\,dV.
-\]
-Temperature $T$ and negative pressure $-P$ are the conjugate variables. Depending on which quantities are controlled, it is useful to exchange $S$ for $T$, or $V$ for $P$, or both. Using the sign convention customary in thermodynamics, the potentials are the negatives of the appropriate Legendre transforms.
 
-\paragraph*{Helmholtz free energy.} With $V$ held fixed, transform in $S$:
+\subsubsection{Internal energy and conjugate variables}
+
+Consider a macroscopic system in thermal equilibrium, with a
+fixed number of particles and no other work coordinates. Its
+macroscopic state can correspond to many microscopic arrangements.
+For an isolated system with energy $E$, volume $V$ and
+$\Omega(E,V)$ accessible microstates, its entropy is
+\[
+ S(E,V)=k_B\log\Omega(E,V),
+\]
+where $k_B$ is Boltzmann's constant. In the usual
+positive-temperature regime the entropy increases with energy
+at fixed $V$, allowing the relation to be inverted:
+$E=E(S,V)$.
+The conjugate quantities are
+\[
+ T=\left(\frac{\partial E}{\partial S}\right)_V,\qquad
+ P=-\left(\frac{\partial E}{\partial V}\right)_S.
+\]
+Here $T$ is temperature and $P$ pressure. The fundamental
+thermodynamic differential for the internal energy is therefore
+\[
+ \boxed{dE=T\,dS-P\,dV.}
+\]
+Notice the sign: the slope conjugate to $S$ is $T$,
+whereas the slope conjugate to $V$ is $-P$.
+
+The natural variables of $E$ are $(S,V)$: their variation
+determines $dE$ directly. If instead temperature or pressure is
+controlled, one uses a Legendre transform to replace an independent
+variable by the corresponding conjugate slope. The conventional
+thermodynamic potentials are the \emph{negatives} of these
+transforms, so their signs are opposite to the mathematical
+definition of $f^*$.
+
+The calculations below assume a smooth stable regime where the
+required convex minimization problems have interior solutions.
+For differentiable identities in the new variables we also assume
+that the corresponding equations of state are locally invertible;
+at phase coexistence or other degeneracies a single smooth branch
+need not exist.
+
+\subsubsection{Helmholtz free energy}
+
+Hold $V$ fixed and regard $E(S,V)$ as a function of $S$.
+Transform in $S$ using conjugate slope $T$:
 \[
  -F(T,V)=\sup_S\{TS-E(S,V)\}.
 \]
-In the stable convex regime the maximizing $S$ solves $T=E_S$. Thus $F=E-TS$, and
+The optimized function is equivalent to minimizing $E(S,V)-TS$.
+Stationarity gives
 \[
- dF=dE-T\,dS-S\,dT=-S\,dT-P\,dV.
+ T=\left(\frac{\partial E}{\partial S}\right)_V .
 \]
-The natural variables are now $(T,V)$ rather than $(S,V)$. This is useful for a system in equilibrium with a heat reservoir at fixed temperature.
-
-\paragraph*{Enthalpy.} With $S$ fixed, the conjugate variable to $V$ is $-P$. Hence
+In the stable strictly convex regime in $S$, a solution is the
+unique optimum. Substitute the resulting $S=S(T,V)$:
 \[
- -H(S,P)=\sup_V\{-PV-E(S,V)\},\qquad H=E+PV,
+ \boxed{F(T,V)=E(S,V)-TS.}
 \]
-where $-P=E_V$. Differentiating yields $dH=T\,dS+V\,dP$.
+This is a function of $(T,V)$, not of three independent variables.
+By the product rule,
+\[
+ \begin{aligned}
+ dF&=dE-T\,dS-S\,dT\\
+   &=(T\,dS-P\,dV)-T\,dS-S\,dT\\
+   &=-S\,dT-P\,dV.
+ \end{aligned}
+\]
+The cancellation of $T\,dS$ is the partial-transform version
+of the cancellation in $df^*=x\cdot dp$.
+The natural variables are now $T,V$, and
+\[
+ \boxed{S=-\left(\frac{\partial F}{\partial T}\right)_V,\qquad
+ P=-\left(\frac{\partial F}{\partial V}\right)_T.}
+\]
+This potential is useful for systems exchanging heat with an
+environment held at fixed temperature.
 
-\paragraph*{Gibbs free energy.} Transform both coordinates:
+\subsubsection{Enthalpy}
+
+Hold $S$ fixed and transform in $V$. The conjugate slope is
+$-P$, not $P$:
+\[
+ -H(S,P)=\sup_V\{-PV-E(S,V)\}.
+\]
+Stationarity gives $-P=E_V|_S$. When the optimum is attained,
+\[
+ \boxed{H(S,P)=E(S,V)+PV.}
+\]
+Here $V=V(S,P)$. Differentiating,
+\[
+ \begin{aligned}
+ dH&=dE+P\,dV+V\,dP\\
+   &=T\,dS+V\,dP.
+ \end{aligned}
+\]
+Consequently
+\[
+ \boxed{T=\left(\frac{\partial H}{\partial S}\right)_P,\qquad
+ V=\left(\frac{\partial H}{\partial P}\right)_S.}
+\]
+Enthalpy is particularly useful for processes at constant pressure,
+as commonly encountered in chemistry.
+
+\subsubsection{Gibbs free energy}
+
+Transform both variables with slopes $T,-P$:
 \[
  -G(T,P)=\sup_{S,V}\{TS-PV-E(S,V)\}.
 \]
-Under joint convexity and solvability of the gradient equations, $G=E-TS+PV$ and $dG=-S\,dT+V\,dP$. It has natural variables $(T,P)$.
+Under joint convexity and solvability of the gradient equations
+$E_S=T$, $E_V=-P$, the result is
+\[
+ \boxed{G(T,P)=E-TS+PV.}
+\]
+Taking the differential,
+\[
+ dG=dE-T\,dS-S\,dT+P\,dV+V\,dP=-S\,dT+V\,dP.
+\]
+Thus
+\[
+ \boxed{S=-\left(\frac{\partial G}{\partial T}\right)_P,\qquad
+ V=\left(\frac{\partial G}{\partial P}\right)_T.}
+\]
+The transform of both variables can also be done successively.
+For instance,
+\[
+ \begin{aligned}
+ G(T,P)
+ &=\inf_{S,V}\{E(S,V)-TS+PV\}\\
+ &=\inf_V\left\{\inf_S[E(S,V)-TS]+PV\right\}\\
+ &=\inf_V\{F(T,V)+PV\}.
+ \end{aligned}
+\]
+Reversing the order of the two infima gives
+$G=\inf_S\{H(S,P)-TS\}$. In a smooth regime these agree with
+the expressions obtained by solving the equations of state.
+Gibbs free energy is thus adapted to fixed temperature and pressure.
 
-The four potentials and their differentials are
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=.93]
+ \node[draw,minimum width=2.55cm,minimum height=.85cm] (E) at (0,2.7)
+   {$E(S,V)$};
+ \node[draw,minimum width=2.55cm,minimum height=.85cm] (F) at (5.8,2.7)
+   {$F(T,V)$};
+ \node[draw,minimum width=2.55cm,minimum height=.85cm] (H) at (0,0)
+   {$H(S,P)$};
+ \node[draw,minimum width=2.55cm,minimum height=.85cm] (G) at (5.8,0)
+   {$G(T,P)$};
+ \draw[->] (E)--(F) node[midway,above]{$-TS$}
+                    node[midway,below]{\scriptsize $S\mapsto T$};
+ \draw[->] (E)--(H) node[midway,left]{$+PV$}
+                    node[midway,right]{\scriptsize $V\mapsto P$};
+ \draw[->] (F)--(G) node[midway,left]{$+PV$}
+                    node[midway,right]{\scriptsize $V\mapsto P$};
+ \draw[->] (H)--(G) node[midway,above]{$-TS$}
+                    node[midway,below]{\scriptsize $S\mapsto T$};
+\end{tikzpicture}
+
+\small Exchanging natural variables by partial Legendre transforms.
+The signs refer to changes in the thermodynamic potentials.
+\end{center}
+
+\subsubsection{Maxwell relations}
+
+Collecting the four potentials gives
 \[
 \begin{array}{c|c|c}
- \text{Potential}&\text{Definition}&\text{Differential}\\ \hline
+ \text{Potential}&\text{Definition}&\text{Differential}\\\hline
  E(S,V)&E&T\,dS-P\,dV\\
  F(T,V)&E-TS&-S\,dT-P\,dV\\
  H(S,P)&E+PV&T\,dS+V\,dP\\
- G(T,P)&E-TS+PV&-S\,dT+V\,dP
+ G(T,P)&E-TS+PV&-S\,dT+V\,dP .
 \end{array}
 \]
-These are the internal energy, Helmholtz free energy, enthalpy and Gibbs free energy. The transformations require that the corresponding equations of state can be solved for the eliminated variables; a nondegenerate stable convex energy makes the local change of variables possible.
+These are the internal energy, Helmholtz free energy, enthalpy
+and Gibbs free energy.
 
-For example, $S=-F_T$ and $P=-F_V$. With the variables held fixed as indicated, equality of mixed partials gives
+For any $C^2$ potential $\Phi(a,b)$ with
+$d\Phi=A\,da+B\,db$, the equality of mixed partial derivatives
+implies
 \[
- -\left(\frac{\partial S}{\partial V}\right)_T
- =F_{TV}=F_{VT}=-\left(\frac{\partial P}{\partial T}\right)_V.
+ \left(\frac{\partial A}{\partial b}\right)_a
+ =\Phi_{ab}=\Phi_{ba}
+ =\left(\frac{\partial B}{\partial a}\right)_b .
 \]
-Applying the same identity to each potential yields the four Maxwell relations:
+For internal energy take $A=T$, $B=-P$; for $F$ take
+$A=-S$, $B=-P$, and similarly for the other potentials.
+This yields the four Maxwell relations:
 \[
- \begin{aligned}
+ \boxed{\begin{aligned}
  \left(\frac{\partial T}{\partial V}\right)_S
- &=-\left(\frac{\partial P}{\partial S}\right)_V,
- & \left(\frac{\partial S}{\partial V}\right)_T
+ &=-\left(\frac{\partial P}{\partial S}\right)_V,\\
+ \left(\frac{\partial S}{\partial V}\right)_T
  &=\left(\frac{\partial P}{\partial T}\right)_V,\\
  \left(\frac{\partial T}{\partial P}\right)_S
- &=\left(\frac{\partial V}{\partial S}\right)_P,
- & \left(\frac{\partial S}{\partial P}\right)_T
- &=-\left(\frac{\partial V}{\partial T}\right)_P.
- \end{aligned}
+ &=\left(\frac{\partial V}{\partial S}\right)_P,\\
+ \left(\frac{\partial S}{\partial P}\right)_T
+ &=-\left(\frac{\partial V}{\partial T}\right)_P .
+ \end{aligned}}
 \]
-
+Each identity follows from the corresponding potential's natural
+variables; the subscripts indicate which variable is held fixed.
+The Legendre transform thus gives different coordinate descriptions
+of the same thermodynamic state and exposes relations between
+measurable derivatives.

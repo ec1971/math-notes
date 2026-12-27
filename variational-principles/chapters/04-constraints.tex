@@ -1,117 +1,558 @@
 % !TeX root = ../main.tex
+% Primary: Zixuan Zhang, Variational Principles, chapter 4 (lectures 4--5).
 \section{Stationary points with constraints}
-\subsection{Lagrange multipliers}
-Suppose we seek a stationary point of $f$ on a smooth surface $S$. If $S$ has a regular parametrization $x=x(u,v)$, then stationary points of the restricted function satisfy
-\[
- \frac{\partial}{\partial u}f(x(u,v))=\nabla f\cdot x_u=0,
- \qquad
- \frac{\partial}{\partial v}f(x(u,v))=\nabla f\cdot x_v=0.
-\]
-The vectors $x_u,x_v$ span the tangent plane. Hence $\nabla f$ is normal to $S$ at a stationary point, even when it is nonzero.
 
-An explicit parametrization may be difficult to find. Instead suppose $S$ is defined implicitly by $g(x)=c$. If $\nabla g(x)\ne0$, the constraint surface has tangent space
-\[
- T_x=\{h:\nabla g(x)\cdot h=0\}.
-\]
-At a constrained stationary point, $\nabla f(x)\cdot h=0$ for every tangent direction $h$. Thus $\nabla f(x)$ is normal to this surface.
+\subsection{Stationarity on a surface}
 
-\begin{center}
-\begin{tikzpicture}[scale=.85]
-\draw[thick] (0,0) ellipse (2 and 1.1);
-\coordinate (P) at (1.414,.778);
-\fill (P) circle (1.7pt) node[below left] {$x$};
-\draw[->,thick] (P)--++(.85,1.55) node[right] {$\nabla f$};
-\draw[->,thick] (P)--++(.55,1) node[left] {$\nabla g$};
-\draw[thick] (.414,1.328)--(2.414,.228) node[right] {$T_x S$};
-\node at (-1.05,-.77) {$g=c$};
-\end{tikzpicture}
-\end{center}
-At a regular constrained stationary point the two gradients lie on the same normal line (or $\nabla f=0$). The condition is not that $f$ be stationary in every ambient direction.
-\begin{thm}[Lagrange multipliers]
-Let $f,g_1,\ldots,g_m$ be continuously differentiable. At a constrained stationary point of $f$, if $\nabla g_1,\ldots,\nabla g_m$ are linearly independent, there are multipliers $\lambda_i$ such that
-\[
- \boxed{\nabla f(x)=\sum_{i=1}^m\lambda_i\nabla g_i(x).}
-\]
-Equivalently, $(x,\lambda)$ is a stationary point of
-$\Phi(x,\lambda)=f(x)-\sum_i\lambda_i(g_i(x)-c_i)$.
-\end{thm}
-\begin{proof}
-By the implicit function theorem, the tangent space of the constraint manifold is the common kernel of the covectors $dg_i$. Differentiating $f$ along curves in this manifold shows that $\nabla f$ belongs to its orthogonal complement, namely the span of the $\nabla g_i$.
-\end{proof}
-Stationarity of $\Phi$ in all its variables is not a minimum test: the multipliers enforce feasibility. To classify a candidate, consider the restriction to the constraint surface. Assume now that the functions are $C^2$. Let $x(t)$ be a twice differentiable feasible curve with $x(0)=x$, $x'(0)=h$ and $x''(0)=k$. Differentiating the constraints twice gives
-\[
- \nabla g_i\cdot h=0,\qquad h^TH_{g_i}h+\nabla g_i\cdot k=0.
-\]
-At a stationary point, $\nabla f=\sum_i\lambda_i\nabla g_i$. Hence
+In Chapter 1 an interior stationary point of $f:\mathbb R^n\to
+\mathbb R$ satisfied $\nabla f=0$, because every direction of
+displacement was allowed. We now seek extrema of $f$ only among
+points satisfying one or more constraints. The gradient need
+not vanish: only its component in a feasible tangent direction
+must vanish.
+
+Suppose first that the constraint is a smooth surface $S$ in
+$\mathbb R^3$ with a regular parametrization $\mathbf x(u,v)$.
+The problem is to find stationary points of
+$\widetilde f(u,v)=f(\mathbf x(u,v))$. The chain rule gives
 \[
  \begin{aligned}
- \left.\frac{d^2}{dt^2}f(x(t))\right|_{0}
- &=h^TH_fh+\nabla f\cdot k\\
- &=h^T\left(H_f-\sum_i\lambda_iH_{g_i}\right)h.
+ \frac{\partial\widetilde f}{\partial u}
+ &=\nabla f(\mathbf x)\cdot\mathbf x_u,\\
+ \frac{\partial\widetilde f}{\partial v}
+ &=\nabla f(\mathbf x)\cdot\mathbf x_v.
  \end{aligned}
 \]
-The quadratic form of the augmented function is therefore tested on the tangent space, not on arbitrary $(x,\lambda)$ increments. Positive definiteness on that space gives a strict constrained local minimum by applying the ordinary Hessian test in local coordinates on the constraint manifold.
+Since $\mathbf x_u,\mathbf x_v$ are independent and span
+the tangent plane, both partial derivatives vanish if and only
+if $\nabla f$ is orthogonal to the tangent plane. More generally,
+for a smooth constraint manifold $S$, stationarity of the
+restriction $f|_S$ at an interior point $\mathbf a$ means
+\[
+ \boxed{\nabla f(\mathbf a)\cdot h=0
+             \quad\text{for every } h\in T_{\mathbf a}S.}
+\]
+Here $T_{\mathbf a}S$ consists of the velocities
+$\mathbf x'(0)$ of differentiable curves in $S$ through
+$\mathbf x(0)=\mathbf a$. Thus $f|_S$ may have an extremum
+even though moving off the surface increases or decreases $f$.
 
-\begin{eg}[Open box]
-Find the rectangular open box of volume $L^3/2$ with least surface area. For side lengths $x,y,z>0$,
+In practice a parametrization may be hard to find.
+Suppose instead that
 \[
- A=xy+2xz+2yz,\qquad xyz=L^3/2.
+ S=\{x\in U:g(x)=c\},
 \]
-Eliminate $z$ to obtain $A=xy+L^3(1/x+1/y)$. The stationary equations give $x^2y=xy^2=L^3$, hence $x=y=L$, $z=L/2$. At this point the Hessian of the reduced function is
-$\begin{pmatrix}2&1\\1&2\end{pmatrix}$.
-Alternatively the multiplier equations are
+where $U\subseteq\mathbb R^n$ is open and $g\in C^1(U)$.
+If $\nabla g(\mathbf a)\ne0$, the implicit function theorem
+makes $S$ locally a smooth level surface. Differentiating
+$g(\mathbf x(t))=c$ at zero gives
 \[
- y+2z=\lambda yz,\quad x+2z=\lambda xz,\quad
- 2(x+y)=\lambda xy.
+ \nabla g(\mathbf a)\cdot h=0 .
 \]
-Eliminating $\lambda=2(x+y)/(xy)$ gives
+Conversely every vector satisfying this linear equation lies
+in the tangent space (by a local parametrization given by the
+implicit function theorem). Hence
 \[
- 0=y+2z-\frac{2(x+y)z}{x}=\frac yx(x-2z),
- \qquad 0=\frac xy(y-2z).
+ T_{\mathbf a}S=\ker dg(\mathbf a)
+   =\{h:\nabla g(\mathbf a)\cdot h=0\}.
 \]
-Hence $x=y=2z$ and the volume constraint recovers $(L,L,L/2)$. Global minimality follows from AM--GM:
-$xy+L^3/x+L^3/y\ge3L^2$, with equality at the candidate.
+Its dimension is $n-1$ and its normal space is the line
+spanned by $\nabla g(\mathbf a)$.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[scale=.79,>=stealth]
+ \draw[thick] (0,0) ellipse (2 and 1.1);
+ \draw[dashed,gray,domain=-1.8:2,samples=50]
+   plot (\x,{.778-.55*(\x-1.414)+.08*(\x-1.414)^2});
+ \coordinate (P) at (1.414,.778);
+ \draw[thick] (.25,1.418)--(2.65,.098) node[right]{$T_{\mathbf a}S$};
+ \fill (P) circle(1.5pt) node[below left]{$\mathbf a$};
+ \draw[very thick,->] (P)--++(.74,1.344) node[above right]{$\nabla f$};
+ \draw[thick,gray,->] (P)--++(.43,.782) node[above left]{$\nabla g$};
+ \node at (-1,-.76){$g=c$};
+ \node[gray] at (-.65,2.04){\small level of $f$};
+\end{tikzpicture}
+
+\small At a regular constrained stationary point, the two level
+sets have a common tangent and their gradients lie on the same
+normal line (or $\nabla f=0$).
+\end{minipage}
+\end{center}
+
+\subsection{Lagrange multipliers}
+
+At stationarity on a single regular constraint,
+$\nabla f$ must belong to the one-dimensional normal space:
+there exists $\lambda\in\mathbb R$ such that
+\[
+ \boxed{\nabla f(x)=\lambda\nabla g(x),\qquad g(x)=c.}
+\]
+To encode both equations in a single function, introduce
+the \emph{Lagrangian} (augmented function)
+\[
+ \Phi(x,\lambda)=f(x)-\lambda(g(x)-c).
+\]
+Treat $x$ and $\lambda$ as independent variables. Then
+\[
+ \nabla_x\Phi=\nabla f-\lambda\nabla g,\qquad
+ \frac{\partial\Phi}{\partial\lambda}=-(g(x)-c).
+\]
+Thus the constrained stationary equations are exactly the
+unconstrained stationary equations for $\Phi(x,\lambda)$.
+The additional variable $\lambda$ is the \emph{Lagrange multiplier}.
+It is not an additional physical coordinate: varying it imposes
+the original constraint.
+
+\subsubsection{Several constraints}
+
+\begin{thm}[Lagrange multipliers]
+Let $f,g_1,\ldots,g_m\in C^1(U)$, with $U$ open in
+$\mathbb R^n$, and let
+\[
+ S=\{x\in U:g_i(x)=c_i,\ i=1,\ldots,m\}.
+\]
+At a feasible point $a$ suppose $\nabla g_1(a),\ldots,\nabla g_m(a)$
+are linearly independent. Then $a$ is a stationary point of $f|_S$
+if and only if there exist multipliers $\lambda_1,\ldots,\lambda_m$
+satisfying
+\[
+ \boxed{\nabla f(a)=\sum_{i=1}^m\lambda_i\nabla g_i(a).}
+\]
+The multipliers are unique at a regular stationary point.
+\end{thm}
+\begin{proof}
+Write $g=(g_1,\ldots,g_m)^T$ and
+\[
+ J=Dg(a)=
+ \begin{pmatrix}(\nabla g_1(a))^T\\ \vdots\\(\nabla g_m(a))^T\end{pmatrix}.
+\]
+Independence of the gradients gives $\operatorname{rank}J=m$.
+The implicit function theorem identifies the local constraint
+manifold, of dimension $n-m$, whose tangent space is
+$\ker J$. In particular every $h\in\ker J$ can be realized
+as the velocity of a feasible curve.
+
+Stationarity is equivalent to
+$\nabla f(a)\in(\ker J)^\perp$.
+But for any $\lambda\in\mathbb R^m$ and $h\in\ker J$,
+\[
+ (J^T\lambda)\cdot h=\lambda\cdot Jh=0,
+\]
+so $\operatorname{im}J^T\subseteq(\ker J)^\perp$.
+Both spaces have dimension $m$ by rank--nullity; hence
+they are equal. Thus $\nabla f(a)=J^T\lambda$, as claimed.
+Conversely, this equation annihilates every tangent direction.
+Uniqueness follows from independence of the gradients,
+equivalently $\ker J^T=\{0\}$.
+\end{proof}
+
+The corresponding augmented function is
+\[
+ \boxed{\Phi(x,\lambda)=
+      f(x)-\sum_{i=1}^m\lambda_i(g_i(x)-c_i).}
+\]
+Its $n+m$ stationary equations consist of
+$n$ equations for the $x$-gradient and $m$ equations
+restoring the constraints. The unknowns are the $n$ coordinates
+of $x$ and the $m$ multipliers.
+
+\begin{remark}[Regularity is essential]
+If the constraint gradients are dependent, the multiplier
+equation need not capture every extremum. For instance,
+minimize $f(x)=x$ subject to $g(x)=x^2=0$.
+The only feasible point is $x=0$, so it is a global minimum
+(and maximum) on the feasible set. But $f'(0)=1$ and
+$g'(0)=0$, so no multiplier can satisfy $f'(0)=\lambda g'(0)$.
+Singular constraint points and boundary points must be
+examined separately.
+\end{remark}
+
+\subsubsection{Classification of candidates}
+
+Stationarity of $\Phi$ in all its variables is not a minimum test.
+For regular constraints with $m\ge1$, its full Hessian is
+indefinite at every stationary pair. To see why, assume the
+functions are $C^2$ and put
+\[
+ B=H_f-\sum_i\lambda_iH_{g_i}
+\]
+at the candidate. With variables ordered as $(x,\lambda)$,
+\[
+ H_\Phi=\begin{pmatrix}B&-J^T\\-J&0\end{pmatrix}.
+\]
+The quadratic form on a displacement $(h,\mu)$ is
+$h^TBh-2\mu^TJh$. Choose $h$ with $Jh\ne0$ and let
+$\mu=kJh$. As $k$ ranges over real numbers, the form
+$h^TBh-2k|Jh|^2$ takes both signs. Thus the full augmented
+stationary point is a saddle. The zero multiplier block
+alone would not suffice to prove indefiniteness; it is the
+mixed term that produces both signs.
+
+The correct second-order test uses only feasible directions.
+Let $x(t)$ be a twice differentiable feasible curve with
+$x(0)=a$, $x'(0)=h$ and $x''(0)=k$. Differentiating the
+constraints once and twice gives, for every $i$,
+\[
+ \nabla g_i(a)\cdot h=0,\qquad
+ h^TH_{g_i}(a)h+\nabla g_i(a)\cdot k=0.
+\]
+Although $h$ is tangent, $k$ need not be tangent: it describes
+the curvature of the curve needed to remain on the surface.
+Using $\nabla f=\sum_i\lambda_i\nabla g_i$ at a stationary point,
+\[
+ \begin{aligned}
+ \left.\frac{d^2}{dt^2} f(x(t))\right|_{t=0}
+ &=h^TH_f h+\nabla f\cdot k\\
+ &=h^TH_fh+\sum_i\lambda_i\nabla g_i\cdot k\\
+ &=h^T\left(H_f-\sum_i\lambda_i H_{g_i}\right)h.
+ \end{aligned}
+\]
+The multiplier term corrects for the curvature of the constraint.
+
+\begin{prop}[Second-order test on the constraint manifold]
+Under the regularity assumptions above, let $(a,\lambda)$
+satisfy the stationary equations. Test the symmetric quadratic
+form
+\[
+ Q(h)=h^TBh,\qquad B=H_f(a)-\sum_i\lambda_iH_{g_i}(a)
+\]
+on $T_aS=\ker J$, not on the entire ambient space.
+Positive definiteness on nonzero tangent vectors gives a
+strict constrained local minimum; negative definiteness gives
+a strict constrained local maximum; if the form has both signs
+on tangent vectors the point is a constrained saddle. A
+semidefinite but nondefinite restriction is generally inconclusive.
+\end{prop}
+\begin{proof}
+Take a $C^2$ local parametrization $x=\psi(u)$, where
+$u\in\mathbb R^{n-m}$, $\psi(0)=a$, and
+$P=D\psi(0)$ has columns spanning $T_aS$.
+The derivative of $\widetilde f=f\circ\psi$ vanishes at zero.
+By the preceding curve calculation applied to $x(t)=\psi(tw)$,
+\[
+ w^TH_{\widetilde f}(0)w=(Pw)^TB(Pw)
+ \quad\forall w\in\mathbb R^{n-m}.
+\]
+Thus $H_{\widetilde f}=P^TBP$, and $P$ maps nonzero
+coordinate displacements to nonzero tangent vectors.
+Apply the ordinary second-order test of Chapter 1 to
+$\widetilde f$ in its local coordinates.
+\end{proof}
+
+The first-order multiplier theorem is the principal method in
+the lecture. The restricted-Hessian test above is a useful
+supplement when the nature of the stationary point is not
+apparent by direct comparison. It is a local test; global
+classification requires a separate argument (compactness and
+comparing candidates, convexity, an inequality, etc.).
+
+\subsection{Examples}
+
+\subsubsection{Minimizing the area of an open box}
+
+\begin{eg}
+Find the dimensions of an open rectangular box of fixed volume
+$L^3/2$, $L>0$, with least surface area. Let $x,y>0$ be the
+base lengths and $z>0$ the height. The box has no lid, so
+\[
+ A=xy+2xz+2yz,\qquad g=xyz=L^3/2.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.85,>=stealth]
+ \coordinate (A) at (0,0); \coordinate (B) at (3.6,0);
+ \coordinate (C) at (4.9,1.15); \coordinate (D) at (1.3,1.15);
+ \coordinate (Ap) at (0,2.1); \coordinate (Bp) at (3.6,2.1);
+ \coordinate (Cp) at (4.9,3.25); \coordinate (Dp) at (1.3,3.25);
+ \fill[gray!12] (A)--(B)--(Bp)--(Ap)--cycle;
+ \fill[gray!20] (B)--(C)--(Cp)--(Bp)--cycle;
+ \draw[thick] (Ap)--(A)--(B)--(C)--(Cp)--(Bp)--(Ap)--(Dp)--(Cp);
+ \draw[thick] (B)--(Bp);
+ \draw[dashed] (D)--(A) (D)--(C) (D)--(Dp);
+ \draw[<->] (0,-.37)--(3.6,-.37) node[midway,below]{$x$};
+ \draw[<->] (3.92,-.33)--(5.22,.82) node[midway,below right]{$y$};
+ \draw[<->] (5.25,1.15)--(5.25,3.25) node[midway,right]{$z$};
+\end{tikzpicture}
+\end{center}
+
+\textit{Direct elimination.}
+Since $x,y>0$, the constraint gives
+$z=L^3/(2xy)$. Substituting into the area,
+\[
+ A(x,y)=xy+\frac{L^3}{x}+\frac{L^3}{y}.
+\]
+Its stationarity equations are
+\[
+ A_x=y-\frac{L^3}{x^2}=0,\qquad
+ A_y=x-\frac{L^3}{y^2}=0 .
+\]
+Equivalently $x^2y=xy^2=L^3$. Divide by $xy>0$ to
+obtain $x=y$, then $x^3=L^3$; thus
+\[
+ (x,y,z)=(L,L,L/2).
+\]
+The Hessian of the reduced two-variable function is
+\[
+ H_A(x,y)=
+ \begin{pmatrix}2L^3/x^3&1\\1&2L^3/y^3\end{pmatrix}.
+\]
+At $(L,L)$ it is $\begin{pmatrix}2&1\\1&2\end{pmatrix}$,
+with eigenvalues $1,3$, so the point is a strict local minimum.
+
+\textit{Lagrange multiplier method.}
+Instead form
+$\Phi=A-\lambda(xyz-L^3/2)$. Its equations are
+\[
+ \begin{aligned}
+ \Phi_x&=y+2z-\lambda yz=0,\\
+ \Phi_y&=x+2z-\lambda xz=0,\\
+ \Phi_z&=2(x+y)-\lambda xy=0,\\
+ \Phi_\lambda&=-(xyz-L^3/2)=0.
+ \end{aligned}
+\]
+The third yields $\lambda=2(x+y)/(xy)$. Substituting it
+into the first two gives
+\[
+ \begin{aligned}
+ y+2z-\frac{2(x+y)z}{x}&=\frac yx(x-2z)=0,\\
+ x+2z-\frac{2(x+y)z}{y}&=\frac xy(y-2z)=0 .
+ \end{aligned}
+\]
+Since $x,y>0$, $x=y=2z$. The volume equation becomes
+$4z^3=L^3/2$, giving $z=L/2$, $x=y=L$ as before and
+$\lambda=4/L$.
+
+\textit{Global minimum.}
+The stationary equations alone establish neither local nor
+global minimality. Here the reduced function gives a direct
+inequality. By AM--GM, for every feasible positive triple,
+\[
+ A=xy+\frac{L^3}{x}+\frac{L^3}{y}
+ \ge 3\left(xy\frac{L^3}{x}\frac{L^3}{y}\right)^{1/3}=3L^2.
+\]
+Equality holds exactly when $xy=L^3/x=L^3/y$, which uniquely
+gives $x=y=L$. Therefore the global minimizer is
+$(L,L,L/2)$ and its area is $3L^2$.
+\end{eg}
+Explicit elimination is particularly convenient for this
+problem. The multiplier method becomes more valuable when
+expressing one coordinate in terms of the others is difficult
+or requires several local parametrizations.
+
+\subsubsection{Quadratic forms and eigenvalues}
+
+\begin{eg}
+Let $A$ be a real symmetric $n\times n$ matrix.
+Extremize $f(x)=x^TAx$ subject to $x^Tx=1$.
+
+\textit{Lagrange multipliers.} In index notation the augmented
+function is $\Phi=x_iA_{ij}x_j-\lambda(x_ix_i-1)$.
+Using symmetry,
+\[
+ \frac{\partial}{\partial x_k}(x_i A_{ij}x_j)
+ =A_{kj}x_j+x_iA_{ik}=2A_{kj}x_j.
+\]
+Hence
+\[
+ \nabla_x\Phi=2Ax-2\lambda x=0,\qquad x^Tx=1.
+\]
+The stationary points are exactly the unit eigenvectors of $A$.
+Multiplying the eigenvalue equation by $x^T$ gives
+\[
+ f(x)=x^TAx=\lambda x^Tx=\lambda.
+\]
+Thus the eigenvalues are the stationary values of the quadratic
+form on the unit sphere; an entire eigenspace can contain
+stationary points when the eigenvalue is repeated.
+
+\textit{Principal-axis method.} Let $\lambda_1\le\cdots\le\lambda_n$,
+and write $x=Pu$ in the orthonormal eigenbasis. Then
+\[
+ x^TAx=\sum_i\lambda_i u_i^2,\qquad \sum_i u_i^2=1.
+\]
+The value is a weighted average of the eigenvalues with
+nonnegative weights $u_i^2$. Therefore
+\[
+ \boxed{\lambda_1\le x^TAx\le\lambda_n\quad (|x|=1).}
+\]
+The minimum is attained exactly by unit vectors in the lowest
+eigenspace and the maximum by unit vectors in the highest.
+In particular a repeated extremal eigenvalue need not give
+a strict extremum on the sphere.
+
+\textit{Rayleigh quotient.} For $x\ne0$, define the quotient
+\[
+ R(x)=\frac{x^TAx}{x^Tx}
+     =\widehat x^TA\widehat x,\qquad
+ \widehat x=\frac{x}{|x|}.
+\]
+Normalization leaves the value unchanged. By the quotient rule,
+\[
+ \begin{aligned}
+ \nabla R(x)
+ &=\frac{(x^Tx)(2Ax)-(x^TAx)(2x)}{(x^Tx)^2}\\
+ &=\frac{2}{x^Tx}\bigl(Ax-R(x)x\bigr).
+ \end{aligned}
+\]
+So $\nabla R=0$ if and only if $Ax=R(x)x$,
+the same eigenvalue problem with $\lambda=R(x)$.
+The quotient formulation will be reused for differential
+operators in Section~7.
 \end{eg}
 
-\begin{eg}[Quadratic forms]
-For real symmetric $A$, extremise $x^TAx$ subject to $x^Tx=1$. The multiplier equation is $2Ax=2\lambda x$. Thus the stationary points are unit eigenvectors, and the stationary values are the eigenvalues. In an orthonormal eigenbasis,
+\paragraph{Classification on the sphere.}
+At a unit eigenvector $a$ with $Aa=\lambda a$, the constraint
+gradient is $2a$, the tangent space is $a^\perp$, and
+$B=2(A-\lambda I)$. In particular, if $h$ is a unit eigenvector
+for another eigenvalue $\mu\ne\lambda$, it lies in $a^\perp$,
+and the feasible curve $x(t)=a\cos t+h\sin t$ gives
 \[
- x^TAx=\sum_i\lambda_i u_i^2,\qquad \sum_i u_i^2=1,
+ \begin{aligned}
+ f(x(t))&=\lambda\cos^2 t+\mu\sin^2 t\\
+        &=\lambda+(\mu-\lambda)\sin^2 t.
+ \end{aligned}
 \]
-so the least and greatest eigenvalues are the global extrema. The equivalent unconstrained expression (for $x\ne0$) is the Rayleigh quotient $x^TAx/(x^Tx)$.
+Thus moving along a direction belonging to a larger eigenvalue
+increases $f$; a smaller one decreases it. Intermediate
+eigenvalues are saddles. This agrees with the restricted
+Hessian $h^TBh=2(\mu-\lambda)$ in such a direction.
 
-Indeed, normalizing $x$ leaves the quotient unchanged. Alternatively, differentiating the quotient directly,
+\subsubsection{Maximum information entropy}
+
+\begin{eg}
+Let $p=(p_1,\ldots,p_n)$ be a probability distribution:
+$p_i\ge0$ and $\sum_i p_i=1$. The information entropy is
 \[
- \nabla R(x)=\frac{2}{x^Tx}(Ax-R(x)x).
+ H(p)=-\sum_{i=1}^n p_i\log_2p_i,\qquad 0\log_2 0:=0.
 \]
-Thus a stationary quotient again solves $Ax=R(x)x$. This equivalence is important for the analogous eigenvalue problem for differential operators in Section~7.
+This convention makes $H$ continuous on the closed simplex,
+since $s\log s\to0$ as $s\to0^+$. To find the maximizer
+in the interior, use
+\[
+ \Phi(p,\lambda)=-\sum_i p_i\log_2p_i
+                    -\lambda\left(\sum_i p_i-1\right).
+\]
+Writing $\log$ for the natural logarithm,
+\[
+ 0=\frac{\partial\Phi}{\partial p_i}
+   =-\frac{\log p_i+1}{\log 2}-\lambda .
+\]
+Thus $\log p_i=-1-\lambda\log2$ is independent of $i$:
+all probabilities are equal. The constraint then gives
+\[
+ \boxed{p_i=\frac1n,\qquad H_{\max}=\log_2 n.}
+\]
+
+To justify the global maximum, the Hessian of $H$ on the
+positive orthant is diagonal,
+\[
+ H_H(p)=\operatorname{diag}
+   \left(-\frac1{p_1\log2},\ldots,-\frac1{p_n\log2}\right),
+\]
+and is negative definite. Thus $H$ is strictly concave on the
+interior. Put $u=(1/n,\ldots,1/n)$.
+For any positive normalized $p$, the concave tangent inequality gives
+\[
+ H(p)\le H(u)+\nabla H(u)\cdot(p-u)=H(u),
+\]
+since $\nabla H(u)=\lambda(1,\ldots,1)^T$
+and $\sum_i(p_i-u_i)=0$.
+For boundary $p$, approximate it by positive normalized
+$(1-t)p+tu$ as $t\to0^+$; continuity gives the same bound.
+
+For uniqueness even at the boundary, note that $-s\log_2s$ is
+strictly concave on $[0,1]$: the interior claim follows from
+its second derivative, and for $b>0$, $0<t<1$,
+\[
+ -(tb)\log_2(tb)
+ =-tb\log_2b-tb\log_2t>-tb\log_2b.
+\]
+Thus strict concavity extends to the endpoints. Its sum is
+strictly concave on the simplex, so only the uniform distribution
+can attain the maximum.
 \end{eg}
 
-\begin{eg}[Maximum entropy]
-For a probability distribution $p=(p_1,\ldots,p_n)$, define
-$H(p)=-\sum_i p_i\log_2 p_i$, with $0\log 0=0$. Subject to $\sum_i p_i=1$, the interior multiplier equations are
-\[
- -\frac{\log p_i+1}{\log 2}=\lambda,
-\]
-where $\log$ denotes natural logarithm. All $p_i$ are equal, hence $p_i=1/n$. Each summand is strictly concave on $[0,1]$; the tangent inequality at the uniform distribution (extended to the boundary by continuity) proves it is the unique global maximiser, with $H=\log_2 n$.
-\end{eg}
-
-For two outcomes, putting $p_1=p$, $p_2=1-p$ gives
+For two outcomes, write $p_1=p$, $p_2=1-p$:
 \[
  \begin{aligned}
  H(p)&=-p\log_2p-(1-p)\log_2(1-p),\\
- H'(p)&=\log_2\frac{1-p}{p},\qquad
- H''(p)=-\frac{1}{p(1-p)\log 2}<0.
+ H'(p)&=\log_2\frac{1-p}{p},\\
+ H''(p)&=-\frac1{p(1-p)\log2}<0\quad(0<p<1).
  \end{aligned}
 \]
-Consequently $p=1/2$ is the unique maximum, with one bit of entropy, while either deterministic endpoint has zero entropy.
+The curve is symmetric about $p=1/2$ and strictly concave.
+Its maximum there is $H(1/2)=1$ bit; either deterministic
+endpoint has entropy zero.
+
 \begin{center}
-\begin{tikzpicture}[x=5cm,y=2.1cm]
-\draw[->] (-.05,0)--(1.12,0) node[right] {$p$};
-\draw[->] (0,-.06)--(0,1.2) node[above] {$H$};
-\draw[thick,domain=.001:.999,samples=120] plot (\x,{-(\x*ln(\x)+(1-\x)*ln(1-\x))/ln(2)});
-\draw[dashed] (.5,0) node[below] {$1/2$}--(.5,1)--(0,1) node[left] {$1$};
-\fill (.5,1) circle (1.4pt) (0,0) circle (1.4pt) (1,0) circle (1.4pt) node[below] {$1$};
+\begin{tikzpicture}[x=5cm,y=2.55cm,>=stealth]
+ \draw[->] (-.05,0)--(1.12,0) node[right]{$p$};
+ \draw[->] (0,-.06)--(0,1.23) node[above]{$H$};
+ \draw[thick,domain=.0005:.9995,samples=120]
+   plot (\x,{-(\x*ln(\x)+(1-\x)*ln(1-\x))/ln(2)});
+ \draw[dashed] (.5,0) node[below]{$1/2$}--(.5,1)--(0,1) node[left]{$1$};
+ \fill (.5,1) circle(1.4pt) (0,0) circle(1.4pt)
+       node[below left]{$0$} (1,0) circle(1.4pt) node[below]{$1$};
+ \node[above] at (.5,1.04){\small uniform};
 \end{tikzpicture}
+
+\small Binary entropy. The uniform distribution has the
+largest uncertainty; deterministic distributions have none.
 \end{center}
 
+\subsubsection{Two independent constraints}
+
+\begin{eg}
+As a simple illustration of multiple multipliers, minimize
+$f(x,y,z)=x^2+y^2+z^2$ subject to
+$x+y=1$ and $y+z=1$. The gradient vectors $(1,1,0)$ and
+$(0,1,1)$ are independent. The multiplier equations are
+\[
+ 2x=\lambda_1,\qquad
+ 2y=\lambda_1+\lambda_2,\qquad
+ 2z=\lambda_2.
+\]
+Hence $y=x+z$. The constraints imply $x=z=1-y$, so
+$y=2(1-y)$, giving the candidate
+\[
+ a=(1/3,2/3,1/3),\qquad \lambda_1=\lambda_2=2/3.
+\]
+The tangent line is the common kernel of the constraints:
+$h_1+h_2=0$, $h_2+h_3=0$, so $h=s(1,-1,1)$.
+Because the constraints are affine their Hessians vanish.
+The test matrix is simply $B=2I$ and
+$Q(h)=6s^2>0$ for $s\ne0$.
+Indeed every feasible point is $a+h$, where $a\cdot h=0$,
+and $|a+h|^2=|a|^2+|h|^2$. This proves the unique global
+minimum, with value $2/3$.
+\end{eg}
+
+\subsection{Interpretation of the multiplier}
+
+As a supplementary connection to the preceding chapter,
+suppose the constraint constants $c_i$ vary and a smooth
+family of regular stationary points $x(c)$ exists. Let
+$V(c)=f(x(c))$ be the stationary value on that branch.
+Differentiating $g_i(x(c))=c_i$ gives
+\[
+ \nabla g_i\cdot\frac{\partial x}{\partial c_j}=\delta_{ij}.
+\]
+Using the multiplier equation in the derivative of $V$,
+\[
+ \frac{\partial V}{\partial c_j}
+ =\nabla f\cdot\frac{\partial x}{\partial c_j}
+ =\lambda_i\nabla g_i\cdot\frac{\partial x}{\partial c_j}
+ =\lambda_j.
+\]
+Thus with the convention $\Phi=f-\lambda_i(g_i-c_i)$,
+$\lambda_j$ measures the rate of change of the optimized value
+as the $j$th constraint is relaxed along that branch.
+
+For the box with arbitrary volume $v>0$, the result above has
+$L=(2v)^{1/3}$, so $A_{\min}(v)=3(2v)^{2/3}$ and
+$A_{\min}'(v)=4/(2v)^{1/3}=4/L$, agreeing with the multiplier.
+
+The geometric idea underlying the chapter is that the first
+variation need vanish only on admissible directions. In the
+calculus of variations the same principle is applied to an
+entire function and its admissible perturbations.
