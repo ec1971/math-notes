@@ -1,5 +1,12 @@
 % !TeX root = ../main.tex
 \section{Simultaneous measurements}
+In Chapter 2 a single observable was represented by a
+Hermitian operator. Its eigenvalues are the possible
+outcomes, and its eigenspaces determine the probabilities
+and projected states. We now ask when two observables
+can have definite values in the same state, and how their
+expectations evolve under the Hamiltonian.
+
 \subsection{Commutators}
 \begin{defi}
 The commutator of two operators $\hat A,\hat B$ is
@@ -7,7 +14,24 @@ The commutator of two operators $\hat A,\hat B$ is
  [\hat A,\hat B]=\hat A\hat B-\hat B\hat A.
 \]
 \end{defi}
-It measures the failure of the two operators to commute. Direct expansion proves
+It measures the failure of the two operators to commute:
+\(\hat A\hat B=\hat B\hat A\) precisely when
+\([\hat A,\hat B]=0\) on their common product domain.
+For differential operators the order of application
+is essential. In the following algebraic identities,
+assume all the relevant compositions are defined.
+
+\begin{prop}[Commutator identities]
+The commutator is bilinear:
+\[
+ \begin{aligned}
+ [\alpha\hat A+\beta\hat B,\hat C]
+   &=\alpha[\hat A,\hat C]+\beta[\hat B,\hat C],\\
+ [\hat A,\alpha\hat B+\beta\hat C]
+   &=\alpha[\hat A,\hat B]+\beta[\hat A,\hat C].
+ \end{aligned}
+\]
+Moreover,
 \[
  \begin{aligned}
  [\hat A,\hat B]&=-[\hat B,\hat A],\qquad [\hat A,\hat A]=0,\\
@@ -15,7 +39,35 @@ It measures the failure of the two operators to commute. Direct expansion proves
  [\hat A\hat B,\hat C]&=\hat A[\hat B,\hat C]+[\hat A,\hat C]\hat B.
  \end{aligned}
 \]
-The product rules are analogous to those for differentiation, but the order of factors matters.
+\end{prop}
+\begin{proof}
+Bilinearity and antisymmetry follow directly by expansion.
+For the first product rule, insert and subtract
+\(\hat B\hat A\hat C\):
+\[
+ \begin{aligned}
+ [\hat A,\hat B\hat C]
+ &=\hat A\hat B\hat C-\hat B\hat A\hat C
+   +\hat B\hat A\hat C-\hat B\hat C\hat A\\
+ &=[\hat A,\hat B]\hat C+\hat B[\hat A,\hat C].
+ \end{aligned}
+\]
+The second follows from the first and antisymmetry.
+\end{proof}
+The product rules are analogous to differentiation, but
+the order of factors matters. In particular,
+\([\hat A,\hat I]=0\) and
+\[
+ [\hat A,\hat B^2]=[\hat A,\hat B]\hat B+
+                      \hat B[\hat A,\hat B].
+\]
+If \([\hat A,\hat B]\) itself commutes with \(\hat B\),
+the product rule iterates to
+\[
+ [\hat A,\hat B^n]=n[\hat A,\hat B]\hat B^{n-1}.
+\]
+This special simplification is useful when the commutator
+is a scalar multiple of the identity.
 
 \begin{eg}[Canonical commutation relation]
 Acting on a sufficiently smooth $\psi$,
@@ -29,12 +81,55 @@ Subtracting gives
 \[
  \boxed{[\hat x,\hat p]=i\hbar\hat I.}
 \]
-It is important to apply differential operators to a test function rather than treating them as ordinary algebraic factors. In three dimensions the corresponding relations are
-$[\hat x_i,\hat p_j]=i\hbar\delta_{ij}\hat I$, $[\hat x_i,\hat x_j]=[\hat p_i,\hat p_j]=0$.
+The derivative acts on everything to its right; the
+extra term from differentiating \(x\) is exactly the
+commutator. In three dimensions,
+\[
+ \begin{aligned}
+ [\hat x_i,\hat p_j]\psi
+ &=-i\hbar x_i\partial_j\psi
+      +i\hbar\partial_j(x_i\psi)\\
+ &=i\hbar\delta_{ij}\psi.
+ \end{aligned}
+\]
+Hence the canonical relations are
+\[
+ \boxed{[\hat x_i,\hat p_j]=i\hbar\delta_{ij}\hat I,\quad
+ [\hat x_i,\hat x_j]=[\hat p_i,\hat p_j]=0.}
+\]
+The second equality follows because multiplication by
+coordinates commutes, and partial derivatives commute
+on sufficiently smooth functions. Thus different
+Cartesian components can commute even though the
+corresponding position and momentum do not.
 \end{eg}
 
+\subsubsection{Simultaneous diagonalization}
+\begin{defi}
+Two Hermitian operators are simultaneously diagonalizable
+if there exists a complete orthonormal basis
+\((\psi_i)\) of joint eigenfunctions:
+\[
+ \hat A\psi_i=a_i\psi_i,\qquad
+ \hat B\psi_i=b_i\psi_i,
+ \qquad a_i,b_i\in\mathbb R.
+\]
+\end{defi}
+In a finite-dimensional space the matrix whose columns
+are these eigenvectors diagonalizes both operators in
+the same basis. The eigenvalues need not be distinct.
+
 \begin{thm}[Simultaneous diagonalization]
-For Hermitian operators with discrete complete eigenbases, with the requisite invariant domains, simultaneous diagonalizability is equivalent to commutation. In particular the result holds for finite-dimensional Hermitian matrices.
+Two finite-dimensional Hermitian operators are
+simultaneously diagonalizable if and only if
+\[
+ \boxed{[\hat A,\hat B]=0.}
+\]
+The same argument applies in the discrete spectral
+setting of this course when all eigenspaces are invariant
+under the other operator and the restrictions have complete
+orthonormal eigenbases; the operator identities are
+understood on their compatible spectral domains.
 \end{thm}
 \begin{proof}
 Suppose $(\psi_i)$ is a complete common eigenbasis, with
@@ -42,37 +137,173 @@ $\hat A\psi_i=a_i\psi_i$, $\hat B\psi_i=b_i\psi_i$. Then
 \[
  [\hat A,\hat B]\psi_i=(a_ib_i-b_ia_i)\psi_i=0.
 \]
-Consequently the commutator vanishes on their span, and on the relevant common domain.
+By linearity it vanishes on the span of the basis.
+In finite dimensions this is the whole space.
+For a discrete common eigenbasis, the same diagonal
+action agrees on the common product domain.
 
-Conversely suppose $[\hat A,\hat B]=0$. Let $E_a=\ker(\hat A-a\hat I)$, and $\psi\in E_a$. Then
+Conversely suppose \([\hat A,\hat B]=0\). Let
+\(E_a=\ker(\hat A-a\hat I)\), the eigenspace associated
+with \(a\), and \(\psi\in E_a\). Then
 \[
  \hat A(\hat B\psi)=\hat B(\hat A\psi)=a\hat B\psi.
 \]
-Thus $\hat B$ preserves $E_a$. Its restriction to this eigenspace is Hermitian and has an orthonormal eigenbasis (in the discrete setting in question). Each vector in this basis is also an eigenvector of $\hat A$. Taking the union over all $a$ gives a complete common eigenbasis.
+Thus \(\hat B\) maps \(E_a\) into itself. The restriction
+\(\hat B|_{E_a}\) is Hermitian: for \(\phi,\psi\in E_a\),
+the inner product relation
+\(\langle\hat B\phi,\psi\rangle
+=\langle\phi,\hat B\psi\rangle\)
+is inherited from the full space. By the spectral theorem
+we may choose an orthonormal eigenbasis of this
+restriction. All its vectors belong to \(E_a\), so they
+are still eigenvectors of \(\hat A\). Repeat for every
+eigenvalue \(a\). Distinct \(E_a\)'s are orthogonal and
+their direct sum spans the full space, so the union of
+the chosen bases is a complete common eigenbasis.
 \end{proof}
-This is the operator version of the simultaneous-diagonalization result from linear algebra. With general unbounded operators and continuous spectra, the appropriate condition is commuting spectral projections, rather than merely a formal zero commutator.
+The decisive step is invariance of each eigenspace, not
+the assertion that every eigenvector of \(\hat A\) is
+already an eigenvector of \(\hat B\). If \(E_a\) has
+dimension one this is automatic, but a degenerate space
+may require a different basis. For general unbounded
+operators and continuous spectra the appropriate
+notion is commuting spectral projections, not merely a
+formal zero commutator on a dense domain.
 
-In a common eigenstate, both measurements have definite outcomes. Commuting observables can therefore be simultaneously diagonalized in a manner compatible with measurement. This does not mean that an arbitrary superposition has zero uncertainty in either observable.
+\begin{eg}[Resolving degeneracy]
+Consider the Hermitian matrices
+\[
+ A=\begin{pmatrix}1&0&0\\0&1&0\\0&0&2\end{pmatrix},
+ \qquad B=\begin{pmatrix}0&1&0\\1&0&0\\0&0&3\end{pmatrix}.
+\]
+They commute, since \(A\) is the identity on
+\(E_1=\operatorname{span}\{e_1,e_2\}\) and \(B\)
+preserves both eigenspaces. Yet \(e_1,e_2\) are not
+eigenvectors of \(B\). Diagonalizing \(B|_{E_1}\) gives
+\[
+ v_+=\frac{e_1+e_2}{\sqrt2},\qquad
+ v_-=\frac{e_1-e_2}{\sqrt2}.
+\]
+Relative to the basis \((v_+,v_-,e_3)\), the two
+matrices are respectively
+\(\operatorname{diag}(1,1,2)\) and
+\(\operatorname{diag}(1,-1,3)\).
+This is exactly the construction in the proof.
+\end{eg}
+
+\paragraph{Measurement interpretation.}
+In a common eigenstate both measurement outcomes are
+definite. More generally, expand a normalized state in
+a joint basis as \(\psi=\sum_i c_i\psi_i\).
+For a pair of outcomes \(a,b\), the probability is
+\[
+ \mathbb P(A=a,B=b)
+ =\sum_{i:a_i=a,\ b_i=b}|c_i|^2.
+\]
+The corresponding eigenspace projections \(P_a,Q_b\)
+are diagonal in this basis, so
+\[
+ P_aQ_b=Q_bP_a.
+\]
+Measuring \(A\) then \(B\) (or in reverse order) projects
+onto the same joint eigenspace and gives the same
+joint probabilities. In an arbitrary superposition
+the outcomes are not necessarily definite; compatibility
+does not mean zero uncertainty in every state.
+
+Conversely, noncommuting observables cannot have a
+complete common eigenbasis. They may still share a
+particular eigenstate; absence of any common eigenstate
+is stronger than noncommutation.
 
 \subsection{Heisenberg's uncertainty principle}
 \begin{defi}
-For a normalized state $\psi$, the uncertainty $\Delta_\psi A$ is the standard deviation of the outcome of a measurement of $A$:
+For a normalized state \(\psi\), the uncertainty
+\(\Delta_\psi A\) is the standard deviation of the
+distribution of outcomes of a measurement of \(A\).
+Assuming a finite second moment,
 \[
- (\Delta_\psi A)^2=\langle\hat A^2\rangle_\psi
-                    -\langle\hat A\rangle_\psi^2.
+ \boxed{(\Delta_\psi A)^2=\langle\hat A^2\rangle_\psi
+                    -\langle\hat A\rangle_\psi^2,
+        \qquad\Delta_\psi A\ge0.}
 \]
 \end{defi}
-The same expression can be written as a norm. Let
-$\hat A'=\hat A-\langle\hat A\rangle_\psi\hat I$. Then
+Indeed, for a discrete eigenbasis \((\psi_i)\), the
+probabilities are \(|c_i|^2\) with \(c_i=\langle\psi_i,\psi\rangle\).
+Writing \(\mu=\langle\hat A\rangle_\psi\), the variance
+is \(\sum_i |c_i|^2(a_i-\mu)^2\). Expanding gives exactly
+the above difference of moments. Equivalently, centre
+the operator by putting
+\[
+ \hat A'=\hat A-\mu\hat I.
+\]
+Since \(\langle\hat I\rangle_\psi=1\) and \(\mu\) is real,
 \[
  \begin{aligned}
- (\Delta_\psi A)^2&=\langle(\hat A')^2\rangle_\psi\\
- &=\langle\hat A'\psi,\hat A'\psi\rangle
- =\|\hat A'\psi\|^2.
+ \langle(\hat A')^2\rangle_\psi
+ &=\langle\hat A^2-2\mu\hat A+\mu^2\hat I\rangle_\psi\\
+ &=\langle\hat A^2\rangle_\psi-\mu^2.
  \end{aligned}
 \]
-The first equality follows by expanding the square and using $\|\psi\|^2=1$; the second uses Hermiticity.
-Thus $\Delta_\psi A\ge0$, with equality if and only if $\hat A\psi=\langle\hat A\rangle_\psi\psi$, i.e. $\psi$ is an eigenstate of $\hat A$.
+
+\begin{lemma}[Uncertainty as a norm]
+For a normalized state in the requisite domain,
+\[
+ \boxed{(\Delta_\psi A)^2
+     =\|(\hat A-\langle\hat A\rangle_\psi\hat I)\psi\|^2.}
+\]
+Consequently \(\Delta_\psi A=0\) if and only if
+\(\psi\) is an eigenfunction of \(\hat A\).
+\end{lemma}
+\begin{proof}
+The centred operator is Hermitian; hence
+\[
+ \langle\psi,(\hat A')^2\psi\rangle
+ =\langle\hat A'\psi,\hat A'\psi\rangle
+ =\|\hat A'\psi\|^2.
+\]
+The norm is zero precisely when \(\hat A'\psi=0\),
+i.e. \(\hat A\psi=\mu\psi\).
+Conversely an eigenstate of eigenvalue \(a\) has
+\(\mu=a\) and \(\hat A'\psi=0\).
+\end{proof}
+For an unbounded observable it is enough to have finite
+second spectral moment and use the norm expression;
+the literal operator product \(\hat A^2\psi\) requires
+its own domain.
+
+\begin{eg}
+For a normalized state \(\psi=c_1\psi_1+c_2\psi_2\)
+with distinct outcomes \(a_1,a_2\), put
+\(w=|c_1|^2\), \(1-w=|c_2|^2\). Then
+\[
+ \begin{aligned}
+ (\Delta_\psi A)^2
+ &=wa_1^2+(1-w)a_2^2-(wa_1+(1-w)a_2)^2\\
+ &=w(1-w)(a_1-a_2)^2.
+ \end{aligned}
+\]
+It vanishes exactly for \(w=0\) or \(1\), and is
+maximal for equal probabilities. It measures spread,
+not the magnitude of the expectation.
+\end{eg}
+
+\begin{lemma}[Cauchy--Schwarz]
+For vectors \(u,v\) in an inner-product space,
+\[
+ |\langle u,v\rangle|^2\le\|u\|^2\|v\|^2,
+\]
+with equality precisely when \(u,v\) are linearly dependent.
+\end{lemma}
+\begin{proof}
+If \(v=0\) the result is immediate. Otherwise, subtract
+the orthogonal projection of \(u\) onto \(v\):
+\[
+ 0\le\left\|u-\frac{\langle v,u\rangle}{\|v\|^2}v\right\|^2
+ =\|u\|^2-\frac{|\langle v,u\rangle|^2}{\|v\|^2}.
+\]
+Equality holds when this residual is zero.
+\end{proof}
 
 \begin{thm}[Generalized uncertainty inequality]
 For observables $\hat A,\hat B$ and a normalized state for which the products and expectations exist,
@@ -91,43 +322,152 @@ Use the centred operators $\hat A',\hat B'$ above. Cauchy--Schwarz gives
  =|\langle\hat A'\hat B'\rangle_\psi|^2.
  \end{aligned}
 \]
-Introduce the anticommutator $\{\hat A',\hat B'\}=\hat A'\hat B'+\hat B'\hat A'$.
+Introduce the anticommutator
+\(\{\hat A',\hat B'\}=\hat A'\hat B'+\hat B'\hat A'\).
 Then
 \[
  \hat A'\hat B'=\tfrac12[\hat A',\hat B']+
                \tfrac12\{\hat A',\hat B'\}.
 \]
-The commutator is anti-Hermitian and the anticommutator Hermitian, since taking adjoints reverses operator order. Their expectations are respectively imaginary and real. It follows that
+Since taking the adjoint reverses the order of a product,
+on the domains in question we have
+\[
+ \begin{aligned}
+ ([\hat A',\hat B'])^\dagger
+   &=\hat B'\hat A'-\hat A'\hat B'
+    =-[\hat A',\hat B'],\\
+ (\{\hat A',\hat B'\})^\dagger
+   &=\hat B'\hat A'+\hat A'\hat B'
+    =\{\hat A',\hat B'\}.
+ \end{aligned}
+\]
+If \(z=\langle\psi,\hat A'\hat B'\psi\rangle\),
+Hermiticity gives
+\(z^*=\langle\psi,\hat B'\hat A'\psi\rangle\).
+Therefore the two expectations are \(z-z^*\) (purely
+imaginary) and \(z+z^*\) (real). They are perpendicular
+in the complex plane, so the squared modulus of their
+sum is the sum of their squared moduli. It follows that
 \[
  |\langle\hat A'\hat B'\rangle|^2
  =\frac14|\langle[\hat A',\hat B']\rangle|^2+
   \frac14|\langle\{\hat A',\hat B'\}\rangle|^2.
 \]
-Discard the nonnegative second term and note that centring does not change the commutator: $[\hat A',\hat B']=[\hat A,\hat B]$. Taking square roots proves the result.
+Discard the nonnegative second term. Centring does not
+change the commutator, since any scalar multiple of the
+identity commutes with both operators:
+\[
+ [\hat A',\hat B']
+  =[\hat A-\langle A\rangle_\psi\hat I,
+    \hat B-\langle B\rangle_\psi\hat I]
+  =[\hat A,\hat B].
+\]
+Taking square roots proves the result.
 \end{proof}
+The previous proof in fact gives the stronger lower bound
+\[
+ (\Delta_\psi A)^2(\Delta_\psi B)^2
+ \ge\frac14|\langle[\hat A,\hat B]\rangle_\psi|^2
+    +\frac14|\langle\{\hat A',\hat B'\}\rangle_\psi|^2.
+\]
+The second term is the square of the symmetrized
+covariance. Retaining it will clarify the equality
+conditions for minimum uncertainty.
 
 In particular, from $[\hat x,\hat p]=i\hbar\hat I$,
 \[
  \boxed{\Delta_\psi x\,\Delta_\psi p\ge\hbar/2.}
 \]
-This is an intrinsic spread of measurement outcomes in a state, not an assertion about imperfections in experimental apparatus. A vanishing commutator expectation in a particular state does not imply that the operators commute.
+The lower bound is independent of \(\psi\), because
+\(\langle\hat I\rangle_\psi=1\).
+This is an intrinsic spread of measurement outcomes
+over repeated preparations of a state, not a statement
+about imperfections of the apparatus. It rules out a
+normalized common eigenstate of position and momentum
+with finite variances. A vanishing commutator expectation
+in one state does not imply that the operators commute;
+it merely makes this lower bound trivial for that state.
+
+For a plane wave, \(\hat p\psi=\hbar k\psi\) formally,
+but \(\psi\notin L^2(\mathbb R)\). Thus it is not a
+counterexample to the inequality, which assumes a
+normalized state.
 
 \subsubsection{Minimum uncertainty states}
-Equality in the generalized inequality requires equality in Cauchy--Schwarz and zero expectation of the centred anticommutator. For position and momentum the product cannot be zero. Thus equality holds precisely when
+\begin{prop}[Characterization of equality]
+A normalized state with the required finite moments
+saturates the position--momentum inequality precisely
+when
 \[
- (\hat x-x_0)\psi=i a(\hat p-p_0)\psi,\qquad a\in\mathbb R,
- \qquad x_0=\langle x\rangle,\quad p_0=\langle p\rangle.
+ (\hat x-x_0)\psi=ia(\hat p-p_0)\psi,
+ \qquad a\in\mathbb R,
 \]
-Substituting $\hat p=-i\hbar\partial_x$ gives
+where \(x_0=\langle x\rangle_\psi\),
+\(p_0=\langle p\rangle_\psi\).
+\end{prop}
+\begin{proof}
+Two inequalities were used in the proof: Cauchy--Schwarz
+and dropping the nonnegative anticommutator term.
+For equality both must be equalities. Put
+\[
+ u=(\hat x-x_0)\psi,\qquad v=(\hat p-p_0)\psi.
+\]
+Neither vector is zero by the uncertainty inequality.
+Equality in Cauchy--Schwarz is equivalent to \(u=cv\)
+for some complex \(c\). The anticommutator expectation
+is \(2\operatorname{Re}\langle u,v\rangle\).
+Since \(\langle u,v\rangle=c^*\|v\|^2\), its real
+part vanishes precisely when \(c\) is purely imaginary.
+Writing \(c=ia\), \(a\in\mathbb R\), gives the condition.
+Conversely it gives equality in both steps.
+\end{proof}
+
+\begin{prop}[Minimum uncertainty wave functions]
+The normalized minimum uncertainty states on the real line
+are Gaussians with a linear phase.
+\end{prop}
+\begin{proof}
+Substituting \(\hat p=-i\hbar\partial_x\) into the
+preceding equality condition gives
 \[
  (x-x_0)\psi=a\hbar\psi'-ia p_0\psi,\qquad
  \frac{\psi'}{\psi}=\frac{x-x_0}{a\hbar}+\frac{ip_0}{\hbar}.
 \]
-Integrating and imposing square-integrability requires $a<0$. Hence the minimum uncertainty states have the form
+The first-order linear ODE has solution
 \[
- \boxed{\psi(x)=C e^{-b(x-x_0)^2+ip_0x/\hbar},\qquad b>0.}
+ \psi(x)=C\exp\left(\frac{(x-x_0)^2}{2a\hbar}
+                           +\frac{ip_0x}{\hbar}\right).
 \]
-For $x_0=p_0=0$ these reduce to the centred real Gaussians up to a constant phase. This explains why the Gaussian packet in Chapter 3 saturates the position--momentum inequality initially; its later spreading introduces a position--momentum covariance.
+Square-integrability requires \(a<0\).
+Set \(b=-1/(2a\hbar)>0\). Hence
+\[
+ \boxed{\psi(x)=C e^{-b(x-x_0)^2+ip_0x/\hbar},\qquad b>0,}
+\]
+with \(|C|=(2b/\pi)^{1/4}\), from the Gaussian integral.
+Conversely this normalized function has
+\(\langle x\rangle=x_0\), \(\langle p\rangle=p_0\), and
+\[
+ (\hat p-p_0)\psi=2i\hbar b(x-x_0)\psi.
+\]
+It satisfies the equality condition with
+\(a=-1/(2\hbar b)\), proving sufficiency.
+\end{proof}
+For \(x_0=p_0=0\) these reduce to the centred real
+Gaussians (up to an overall phase), the form given in
+the lectures. Directly, the position density has variance
+\(1/(4b)\), and the last identity gives
+\[
+ \Delta x=\frac1{2\sqrt b},\qquad
+ \Delta p=\hbar\sqrt b,\qquad
+ \Delta x\,\Delta p=\frac{\hbar}{2}.
+\]
+This explains why the free Gaussian packet in Chapter 3
+saturates the inequality initially, with \(b=1/(2\sigma)\).
+A spatial Gaussian density alone is not sufficient:
+the evolving packet has a quadratic phase, so it no longer
+saturates the position--momentum inequality at \(t\ne0\).
+Its centred operators remain proportional but their
+proportionality constant is no longer purely imaginary.
 
 \subsection{Ehrenfest's theorem}
 \begin{thm}
@@ -146,17 +486,47 @@ Differentiate the inner product, including the possible explicit dependence of t
   \langle\psi,\hat A_t\psi\rangle+
   \langle\psi,\hat A\psi_t\rangle.
 \]
-The TDSE gives $\psi_t=-i\hat H\psi/\hbar$. By antilinearity in the first argument and Hermiticity of $\hat H$,
+The TDSE gives \(\psi_t=-i\hat H\psi/\hbar\).
+By antilinearity in the first argument and linearity in
+the second,
 \[
- \langle\psi_t,\hat A\psi\rangle+
+ \begin{aligned}
+ \langle\psi_t,\hat A\psi\rangle
+ &=\frac{i}{\hbar}\langle\hat H\psi,\hat A\psi\rangle
+ =\frac{i}{\hbar}\langle\psi,\hat H\hat A\psi\rangle,\\
  \langle\psi,\hat A\psi_t\rangle
- =\frac{i}{\hbar}\langle\psi,(\hat H\hat A-\hat A\hat H)\psi\rangle.
+ &=-\frac{i}{\hbar}\langle\psi,\hat A\hat H\psi\rangle.
+ \end{aligned}
 \]
-This is the claimed identity.
+In the first line we have used Hermiticity of \(\hat H\);
+the opposite signs are essential.
+Combining the terms produces \(\langle[\hat H,\hat A]\rangle\)
+and the explicit time derivative of \(\hat A\), as required.
 \end{proof}
-If $\hat A$ has no explicit time dependence and commutes with $\hat H$, its expectation is conserved. In particular, if $\hat H$ is time-independent, $\langle H\rangle$ is conserved.
+There are two sources of time dependence: evolution of
+the state and explicit evolution of the observable.
+Even if \(\partial_t\hat A=0\), its expectation may
+change because the state changes.
 
-For $\hat H=\hat p^2/(2m)+U(\hat x)$, the commutator product rules give
+\begin{cor}[Conserved expectations]
+If \(\hat A\) has no explicit time dependence and
+\([\hat H,\hat A]=0\), then \(\langle\hat A\rangle\)
+is constant in time.
+\end{cor}
+In particular, for \(\hat A=\hat H\),
+\[
+ \frac d{dt}\langle\hat H\rangle
+       =\left\langle\frac{\partial\hat H}{\partial t}\right\rangle.
+\]
+Thus a time-independent Hamiltonian conserves mean energy,
+as found earlier from the energy expansion.
+
+\subsubsection{Equations of motion for the means}
+For \(\hat H=\hat p^2/(2m)+U(\hat x)\), with differentiable
+\(U\) and compatible domains, \(\hat x\) and \(\hat p\) have
+no explicit time dependence. Multiplication operators
+\(U(\hat x)\) and \(\hat x\) commute, so the commutator
+product rules give
 \[
  \begin{aligned}
  [\hat H,\hat x]&=\frac{1}{2m}[\hat p^2,\hat x]\\
@@ -164,7 +534,8 @@ For $\hat H=\hat p^2/(2m)+U(\hat x)$, the commutator product rules give
  =-\frac{i\hbar}{m}\hat p.
  \end{aligned}
 \]
-Also, acting on $\psi$,
+Similarly the kinetic term commutes with \(\hat p\).
+To compute the potential term, act on a test function:
 \[
  [U(\hat x),\hat p]\psi
  =-i\hbar U\psi'+i\hbar(U\psi)'=i\hbar U'\psi.
@@ -174,10 +545,68 @@ Thus
  \boxed{\frac{d\langle x\rangle}{dt}=\frac{\langle p\rangle}{m},
  \qquad \frac{d\langle p\rangle}{dt}=-\langle U'(\hat x)\rangle.}
 \]
-These resemble Hamilton's classical equations. However $\langle U'(x)\rangle$ need not equal $U'(\langle x\rangle)$, so the mean position does not in general obey a closed classical equation. For a harmonic potential it does, since the force is linear.
+Compare with Newton's equation in one dimension:
+\[
+ \dot x=\frac pm,\qquad \dot p=-U'(x).
+\]
+The quantum equations look similar, but
+\(\langle U'(\hat x)\rangle\) need not equal
+\(U'(\langle x\rangle)\). In general the mean position
+does not obey a closed classical equation; the whole
+distribution matters.
+
+\begin{eg}[Free particle]
+For \(U=0\), we have \(d\langle p\rangle/dt=0\).
+Integrating the position equation yields
+\[
+ \langle x\rangle(t)=\langle x\rangle(0)
+                         +\frac{\langle p\rangle(0)}m t.
+\]
+For the free Gaussian wave packet,
+\(\langle x\rangle(0)=0\),
+\(\langle p\rangle(0)=\hbar k_0\), which recovers the
+explicit calculation of Chapter 3 without solving the TDSE.
+The theorem determines the centre, not the spreading.
+\end{eg}
+
+\begin{eg}[Harmonic oscillator]
+For \(U(x)=m\omega^2x^2/2\) the force is linear:
+\(\langle U'(\hat x)\rangle=m\omega^2\langle x\rangle\).
+Hence
+\[
+ \frac{d^2}{dt^2}\langle x\rangle
+             +\omega^2\langle x\rangle=0,
+\]
+and
+\[
+ \langle x\rangle(t)=x_0\cos\omega t
+                      +\frac{p_0}{m\omega}\sin\omega t
+\]
+where \(x_0,p_0\) are the initial means. The mean
+moves exactly as a classical oscillator even when the
+state is not a localized classical particle.
+\end{eg}
+For comparison, a quartic potential \(U(x)=\gamma x^4\)
+gives
+\[
+ m\frac{d^2\langle x\rangle}{dt^2}=-4\gamma\langle x^3\rangle,
+\]
+which is not generally \(-4\gamma\langle x\rangle^3\).
 
 \subsection{Harmonic oscillator revisited (non-examinable)}
-Instead of solving the oscillator ODE by a series, factorize the Hamiltonian. Define
+The series method in Chapter 3 quantized the oscillator
+by imposing normalizability. An alternative algebraic
+method replaces the differential equation by operator
+relations. We retain Naylor's energy-scaled convention
+for the ladder operators.
+
+\subsubsection{Factorization and commutation relations}
+Consider
+\[
+ \hat H=\frac{\hat p^2}{2m}+\frac12m\omega^2\hat x^2.
+\]
+The two terms are positive squares. Motivated by a
+factorization of their sum, define
 \[
  \hat a=\frac{\hat p-im\omega\hat x}{\sqrt{2m}},\qquad
  \hat a^\dagger=\frac{\hat p+im\omega\hat x}{\sqrt{2m}}.
@@ -191,21 +620,80 @@ These have units of the square root of energy. Multiplying in the indicated orde
  &=\hat H-\frac{\hbar\omega}{2}\hat I.
  \end{aligned}
 \]
-The canonical commutator also gives
+Consequently the Hamiltonian has the factorization
 \[
- [\hat a,\hat a^\dagger]=\hbar\omega\hat I,\qquad
- [\hat H,\hat a]=-\hbar\omega\hat a,\quad
- [\hat H,\hat a^\dagger]=\hbar\omega\hat a^\dagger.
+ \boxed{\hat H=\hat a^\dagger\hat a
+                      +\frac12\hbar\omega\hat I.}
 \]
-For example the second follows from
-$[\hat a^\dagger\hat a,\hat a]=[\hat a^\dagger,\hat a]\hat a$.
+The constant term results from the noncommutativity of
+position and momentum. To find the ladder commutator,
+expand by bilinearity:
+\[
+ \begin{aligned}
+ [\hat a,\hat a^\dagger]
+ &=\frac{im\omega}{2m}
+       ([\hat p,\hat x]-[\hat x,\hat p])\\
+ &=\frac{i\omega}{2}(-2i\hbar\hat I)
+ =\hbar\omega\hat I.
+ \end{aligned}
+\]
+Then the product rules give
+\[
+ \begin{aligned}
+ [\hat H,\hat a]
+ &=[\hat a^\dagger\hat a,\hat a]
+ =[\hat a^\dagger,\hat a]\hat a=-\hbar\omega\hat a,\\
+ [\hat H,\hat a^\dagger]
+ &=[\hat a^\dagger\hat a,\hat a^\dagger]
+ =\hat a^\dagger[\hat a,\hat a^\dagger]
+ =\hbar\omega\hat a^\dagger.
+ \end{aligned}
+\]
+Summarizing,
+\[
+ \boxed{\begin{aligned}
+ [\hat a,\hat a^\dagger]&=\hbar\omega\hat I,\\
+ [\hat H,\hat a]&=-\hbar\omega\hat a,\qquad
+ [\hat H,\hat a^\dagger]=\hbar\omega\hat a^\dagger.
+ \end{aligned}}
+\]
 
-If $\hat H\chi=E\chi$, then
+\subsubsection{Raising and lowering the energy}
+If \(\hat H\chi=E\chi\), then
 \[
  \hat H(\hat a\chi)=\hat a\hat H\chi+[\hat H,\hat a]\chi
  =(E-\hbar\omega)\hat a\chi.
 \]
-Similarly $\hat a^\dagger\chi$ has energy $E+\hbar\omega$, provided the resulting vector is nonzero. Hence these are lowering and raising operators.
+Similarly,
+\[
+ \hat H(\hat a^\dagger\chi)
+   =(E+\hbar\omega)\hat a^\dagger\chi.
+\]
+Thus, provided the resulting vector is nonzero,
+\(\hat a\chi\) and \(\hat a^\dagger\chi\) are eigenfunctions
+with energy shifted by \(-\hbar\omega\) and
+\(+\hbar\omega\) respectively. These are called
+\emph{lowering} and \emph{raising} operators. Repeated
+application gives levels \(E\mp n\hbar\omega\) by
+induction.
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=.78cm]
+ \foreach \y/\n in {0/0,1/1,2/2,3/3}{
+  \draw[thick] (-1.3,\y)--(1.3,\y);
+  \node[right] at (1.3,\y){\(E_{\n}\)};
+ }
+ \draw[blue,->,thick] (-.65,.1)--(-.65,.9) node[midway,left]{\(\hat a^\dagger\)};
+ \draw[blue,->,thick] (-.65,1.1)--(-.65,1.9);
+ \draw[blue,->,thick] (-.65,2.1)--(-.65,2.9);
+ \draw[red,->,thick] (.65,2.9)--(.65,2.1) node[midway,right]{\(\hat a\)};
+ \draw[red,->,thick] (.65,1.9)--(.65,1.1);
+ \draw[red,->,thick] (.65,.9)--(.65,.1);
+ \node[below] at (0,-.14){\(\hat a\chi_0=0\)};
+ \node at (0,3.65){\(\vdots\)};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Lower bound and the bottom state.}
 
 Moreover
 \[
@@ -213,17 +701,84 @@ Moreover
  =\|\hat a\chi\|^2+\frac{\hbar\omega}{2}
  \ge\frac{\hbar\omega}{2}\qquad(\|\chi\|=1).
 \]
-Repeated lowering must eventually give zero, since otherwise the resulting eigenvalues would violate this lower bound. The bottom eigenstate obeys
+Since every normalized eigenstate has energy at least
+\(\hbar\omega/2\), repeated lowering must eventually
+stop. Otherwise we obtain nonzero eigenfunctions of
+energies \(E-n\hbar\omega\) for arbitrarily large \(n\),
+contradicting the lower bound. Choose the last nonzero
+state \(\chi_0\) in such a chain. It obeys
 \[
  \hat a\chi_0=0\quad\Longrightarrow\quad
  \hbar\chi_0'+m\omega x\chi_0=0,\qquad
  \chi_0=C e^{-m\omega x^2/(2\hbar)}.
 \]
-Its eigenvalue is $\hbar\omega/2$. Raising generates the excited eigenfunctions
+The ground-state energy follows directly from the
+factorization:
 \[
- \chi_n=\frac{(\hat a^\dagger)^n\chi_0}{\sqrt{(\hbar\omega)^n n!}},
- \qquad E_n=(n+\tfrac12)\hbar\omega.
+ \hat H\chi_0=(\hat a^\dagger\hat a
+             +\tfrac12\hbar\omega\hat I)\chi_0
+             =\tfrac12\hbar\omega\chi_0.
 \]
-Indeed, $\|\hat a^\dagger\chi_n\|^2
-=\langle\chi_n,\hat a\hat a^\dagger\chi_n\rangle=(n+1)\hbar\omega$ for normalized $\chi_n$, giving the stated factor inductively. Since every bound eigenvalue lowers to the bottom, this recovers the complete spectrum previously found by the power series method.
+This agrees with the Gaussian and zero-point energy found
+by the series method. The first-order ODE fixes the
+bottom state up to a constant. Every eigenvalue must
+therefore differ from \(\hbar\omega/2\) by a nonnegative
+integer multiple of \(\hbar\omega\).
+
+\paragraph{Generating and normalizing the ladder.}
+Starting from the normalized bottom state, the repeated
+raising states have energies \(E_n=(n+1/2)\hbar\omega\).
+None is zero: for a normalized eigenfunction of energy
+\(E_n\),
+\[
+ \begin{aligned}
+ \|\hat a^\dagger\chi_n\|^2
+ &=\langle\chi_n,\hat a\hat a^\dagger\chi_n\rangle\\
+ &=\langle\chi_n,(\hat H+\tfrac12\hbar\omega\hat I)\chi_n\rangle\\
+ &=(n+1)\hbar\omega.
+ \end{aligned}
+\]
+Similarly,
+\(\|\hat a\chi_n\|^2=n\hbar\omega\).
+Thus the normalized raising recurrence is
+\[
+ \chi_{n+1}=\frac{\hat a^\dagger\chi_n}
+                       {\sqrt{(n+1)\hbar\omega}},
+\]
+with a consistent phase convention. Iteration yields
+\[
+ \boxed{\chi_n=
+  \frac{(\hat a^\dagger)^n\chi_0}{\sqrt{(\hbar\omega)^n n!}},
+  \qquad E_n=\left(n+\tfrac12\right)\hbar\omega.}
+\]
+For \(n\ge1\), acting with \(\hat a\) on the normalized
+raising recurrence gives
+\[
+ \hat a\chi_n=\sqrt{n\hbar\omega}\,\chi_{n-1},
+ \qquad \hat a\chi_0=0.
+\]
+Every listed eigenvalue exists by raising, while the
+lowering argument leaves no other bound eigenvalues.
+Nondegeneracy (Chapter 3) gives one eigenfunction per
+level, up to normalization and phase.
+
+\begin{eg}[First excited state]
+Using \(\chi_0'=-(m\omega/\hbar)x\chi_0\),
+\[
+ \begin{aligned}
+ \hat a^\dagger\chi_0
+ &=\frac1{\sqrt{2m}}(-i\hbar\chi_0'+im\omega x\chi_0)\\
+ &=i\sqrt{2m}\,\omega x\chi_0.
+ \end{aligned}
+\]
+Dividing by \(\sqrt{\hbar\omega}\) gives
+\(\chi_1=i\sqrt2\,\xi\chi_0\). The phase \(i\) is
+irrelevant to the corresponding stationary state, and
+the spatial dependence agrees with the degree-one
+Hermite polynomial.
+\end{eg}
+The two methods find the same spectrum by different
+mechanisms: the series solution imposes decay at infinity,
+whereas the operator method uses positivity and the
+fixed energy shift under the ladder commutators.
 
