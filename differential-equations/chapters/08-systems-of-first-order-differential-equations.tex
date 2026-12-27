@@ -21,6 +21,11 @@ can be expressed as
 There are two methods: eliminate a component to obtain a higher-order
 scalar ODE, or solve the system directly by matrix methods.
 
+Unlike an equation for a single scalar variable, the initial
+condition now consists of the entire vector $Y(t_0)$. Coupling
+means that the initial value of one component alone is not enough
+to determine its later values.
+
 \subsubsection{Reduction to a scalar equation}
 
 \begin{prop}[Eliminating the second component]
@@ -65,6 +70,17 @@ Since $b\ne0$, this gives the second system equation.
 If $b=0$, it is simpler to solve the first equation on its own
 and then use $y_1$ as known forcing in the second. The differentiated
 equation alone need not capture the original system in this case.
+
+For the homogeneous system the scalar characteristic polynomial is
+\[
+ P(\lambda)=\lambda^2-(a+d)\lambda+ad-bc
+            =\det(\lambda I-M).
+\]
+Thus the characteristic roots of the scalar equation are precisely
+the eigenvalues of $M$. The scalar initial data corresponding to
+$Y(0)=(u,v)^\top$ are $y_1(0)=u$ and
+$\dot y_1(0)=au+bv+f_1(0)$. The second initial condition encodes
+the eliminated component, rather than imposing additional data.
 
 \begin{eg}[Converting a scalar equation into a system]
 For $\ddot y+\alpha\dot y+\beta y=f(t)$, put $y_1=y$
@@ -124,6 +140,24 @@ solution. For real $M$, conjugation takes an eigenmode to its
 conjugate eigenmode.
 \end{proof}
 
+The same argument works whenever there is an eigenbasis, even
+if some eigenvalues coincide. In matrix notation set
+$P=(v_1\ \cdots\ v_n)$ and set
+$D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$.
+Since $MP=PD$, the change of variables $Y=PZ$ gives
+\[
+ P\dot Z=MPZ+F=PDZ+F,\qquad
+ \dot Z=DZ+P^{-1}F.
+\]
+Thus the original coupled system becomes $n$ independent forced
+first-order ODEs. In particular, if $Y(0)=Y_0$ and $F=0$,
+\[
+ Y(t)=P\operatorname{diag}(e^{\lambda_1t},\ldots,e^{\lambda_nt})
+             P^{-1}Y_0.
+\]
+The constants of the complementary solution are therefore precisely
+the coordinates of the initial vector in the eigenbasis.
+
 \begin{eg}[Exponential forcing]
 Consider
 \[
@@ -179,6 +213,42 @@ Hence
 Only the resonant component needs the factor $t$.
 \end{remark}
 
+\begin{eg}[Resonant and nonresonant components]
+For the preceding matrix, suppose instead that
+$F(t)=(1,0)^\top e^{2t}$. Resolving the forcing vector in its
+eigenbasis,
+\[
+ \binom10=\frac1{10}\binom41-\frac1{10}\binom{-6}1
+           =\frac1{10}v_+-\frac1{10}v_-.
+\]
+The first component is resonant, whereas the second is not.
+The preceding formula gives
+\[
+ Y_p=e^{2t}\left(\frac{t}{10}v_+-\frac1{100}v_-\right).
+\]
+Trying only $Y_p=ut e^{2t}$ would fail to capture the nonresonant
+component: $(D_t-M)(ut e^{2t})=e^{2t}[u+t(2I-M)u]$ would
+require both $u=(1,0)^\top$ and $(2I-M)u=0$.
+\end{eg}
+
+\paragraph{Supplement: general time-dependent forcing.}
+For a diagonalizable constant matrix define
+$E(t)=P\operatorname{diag}(e^{\lambda_jt})P^{-1}$.
+It satisfies $E(0)=I$, $\dot E=ME$ and $E(-t)=E(t)^{-1}$.
+It is the matrix counterpart of the scalar exponential integrating
+factor. In fact,
+\[
+ \frac{d}{dt}\bigl(E(-t)Y(t)\bigr)=E(-t)F(t).
+\]
+Integrating with $Y(0)=Y_0$, then multiplying by $E(t)$, gives
+\[
+ \boxed{Y(t)=E(t)Y_0+\int_0^t E(t-s)F(s)\,ds.}
+\]
+Here $E(t-s)=E(t)E(-s)$ follows by multiplying the two diagonal
+exponentials. The formula extends to all constant matrices using
+the matrix exponential, but an eigenbasis suffices for the derivation
+above.
+
 \subsection{Non-degenerate phase portraits}
 \label{sec:de-linear-phase-portraits}
 
@@ -200,6 +270,19 @@ use the eigenvectors as coordinate axes:
 \]
 An eigenvector line is invariant. On that line, arrows point away
 from the origin for $\lambda_j>0$ and towards it for $\lambda_j<0$.
+
+In the eigenbasis, an analytic equation for the trajectories can be
+obtained by eliminating $t$. For $z_1z_2\ne0$ and $\lambda_1\ne0$,
+\[
+ \frac{dz_2}{dz_1}=\frac{\lambda_2z_2}{\lambda_1z_1}
+ \quad\Longrightarrow\quad
+ \ln|z_2|=\frac{\lambda_2}{\lambda_1}\ln|z_1|+C.
+\]
+Equivalently $|z_2|=K|z_1|^{\lambda_2/\lambda_1}$, $K>0$.
+The signs of the two components are fixed on each trajectory; the
+eigenvector lines themselves must be added separately. The equation
+describes the curve, whereas the signs of $\dot z_j=\lambda_jz_j$
+determine its orientation.
 
 \subsubsection{Real eigenvalues}
 
@@ -349,6 +432,69 @@ of rotation.
 and centre drawings use one possible rotation sense.
 \end{center}
 
+\subsubsection{Classification using trace and determinant}
+For a real planar matrix let $T=\operatorname{tr}M$ and
+$D=\det M$. Its characteristic equation gives
+\[
+ \lambda^2-T\lambda+D=0,\qquad
+ \lambda_{\pm}=\frac{T\pm\sqrt{T^2-4D}}2.
+\]
+It is often unnecessary to compute the eigenvalues explicitly.
+If $D<0$ the roots are real and of opposite signs. If $D>0$ and
+$T^2-4D>0$, both roots are real of the same sign, which is the
+sign of their sum $T$. If $T^2-4D<0$, the real part is $T/2$.
+
+\begin{center}
+\begin{tikzpicture}[x=.59cm,y=.61cm,>=stealth]
+ \draw[->] (-4.8,0)--(4.8,0) node[right]{$T$};
+ \draw[->] (0,-1.9)--(0,5.6) node[above]{$D$};
+ \draw[thick,domain=-4.5:4.5,samples=80,variable=\u]
+   plot ({\u},{\u*\u/4});
+ \node[align=center] at (-3.25,.65){\small stable\\[-2pt]\small node};
+ \node[align=center] at (3.25,.65){\small unstable\\[-2pt]\small node};
+ \node at (-2,3.65){\small stable spiral};
+ \node at (2,3.65){\small unstable spiral};
+ \node at (0,-1.1){\small saddle};
+ \draw[very thick] (0,.1)--(0,5.2);
+ \node[rotate=90,fill=white,inner sep=2pt] at (0,2.05){\small centres};
+ \node[anchor=east] at (4.7,5.3){\small $D=T^2/4$};
+\end{tikzpicture}
+
+\small Classification away from the parabola of repeated roots
+and the line $D=0$ of zero roots.
+\end{center}
+
+\begin{eg}[Damped oscillator and phase portrait]
+For $\ddot y+\alpha\dot y+\beta y=0$ with $\alpha,\beta>0$,
+the state matrix given above has $T=-\alpha$, $D=\beta$.
+Thus $\alpha^2>4\beta$ gives a stable node (overdamping);
+$\alpha^2<4\beta$ gives a stable spiral (underdamping).
+For the spiral, $\dot Y=M(1,0)^\top=(0,-\beta)^\top$ at
+$(1,0)$, so motion is clockwise in the $(y,\dot y)$ plane.
+This recovers the scalar classification from Chapter 3 as a
+geometric classification of trajectories.
+\end{eg}
+
+\paragraph{Supplement: repeated and zero eigenvalues.}
+The non-degenerate classification excludes $\lambda_1=\lambda_2$
+and $\lambda_i=0$. If both roots coincide at $\lambda$ and there
+are two independent eigenvectors, $M=\lambda I$ and all
+trajectories are radial ($\lambda\ne0$). If there is only one
+eigenvector, choose a Jordan chain $v,w$ with
+$(M-\lambda I)v=0$, $(M-\lambda I)w=v$. Then
+\[
+ \frac{d}{dt}\{e^{\lambda t}(w+tv)\}
+ =M\{e^{\lambda t}(w+tv)\}.
+\]
+The general solution is $e^{\lambda t}[Av+B(w+tv)]$;
+independence follows by evaluating at $t=0$.
+The factor $t$ has the same origin as for a repeated scalar
+characteristic root. For $\lambda<0$ both components decay,
+and for $\lambda>0$ both grow along nonzero trajectories.
+In a basis of distinct eigenvectors with one zero root,
+the corresponding coordinate remains constant and the entire
+zero-eigenvector line consists of equilibria.
+
 \subsection{Nonlinear dynamical systems}
 
 Consider the autonomous planar system
@@ -409,7 +555,31 @@ $\mathbf F$ is $C^2$ locally, the remainder is
 $O(\|\boldsymbol\varepsilon\|^2)$.
 \end{proof}
 
+The linear approximation is a statement about small perturbations,
+not an identity between the exact and approximate trajectories.
+For example, with a $C^2$ vector field and a fixed finite time interval
+$[0,T]$, subtracting the linearised equation gives
+\[
+ e=\boldsymbol\varepsilon-\tilde{\boldsymbol\varepsilon},
+ \qquad \dot e=Me+\mathbf r(\boldsymbol\varepsilon),
+ \qquad e(0)=0.
+\]
+When $M$ has an eigenbasis, the integrating-factor formula yields
+\[
+ e(t)=\int_0^t E(t-s)\mathbf r(\boldsymbol\varepsilon(s))\,ds.
+\]
+If $|\boldsymbol\varepsilon(s)|\le C_T|\boldsymbol\varepsilon(0)|$
+on this interval, then $e(t)=O(|\boldsymbol\varepsilon(0)|^2)$
+uniformly on the interval. The assumed bound holds for sufficiently
+small initial data by local Lipschitz continuity: near the equilibrium
+$|\dot{\boldsymbol\varepsilon}|\le L|\boldsymbol\varepsilon|$,
+and integration gives $|\boldsymbol\varepsilon(s)|\le
+e^{Ls}|\boldsymbol\varepsilon(0)|$ as long as the solution stays
+in that neighbourhood. The bound need not be uniform for all time.
+
 The linearised system is classified by the eigenvalues of $M$.
+The following nonlinear stability implications are standard local
+linearisation results (stated here without their general proof).
 For the nonlinear equilibrium the local stability criteria are
 \[
   \begin{array}{ll}
@@ -422,6 +592,23 @@ For the nonlinear equilibrium the local stability criteria are
 Real eigenvalues of opposite signs give a saddle. A purely imaginary
 pair gives a centre of the linearised system, not necessarily of the
 nonlinear system.
+
+\begin{eg}[Why purely imaginary roots are inconclusive]
+Consider the two nonlinear systems
+\[
+ \dot x=-y\pm x(x^2+y^2),\qquad
+ \dot y=x\pm y(x^2+y^2).
+\]
+Both have the same Jacobian $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$
+at the origin, with eigenvalues $\pm i$. However, writing
+$r^2=x^2+y^2$ gives
+\[
+ r\dot r=x\dot x+y\dot y=\pm r^4,\qquad
+ \dot r=\pm r^3 \quad(r>0).
+\]
+The minus sign gives asymptotic stability, whereas the plus sign
+gives instability. The linear centre alone distinguishes neither.
+\end{eg}
 
 \begin{eg}[Predator--prey dynamics]
 Let $x(t)$ be the prey population and $y(t)$ the predator population.
@@ -493,7 +680,9 @@ displacement $(s,0)^\top$ with $s>0$. Then
 Both velocities have positive vertical component, so the spiral
 rotates anticlockwise locally.
 
-\textit{Phase portrait.} In the interior of the positive quadrant,
+\textit{Phase portrait.} A nullcline is a locus on which one
+component of the velocity vanishes, not necessarily both. In the
+interior of the positive quadrant,
 \[
  \operatorname{sgn}\dot x=\operatorname{sgn}(4-x-y),\qquad
  \operatorname{sgn}\dot y=\operatorname{sgn}(x-1).
@@ -530,6 +719,12 @@ The Jacobian and its two invariants are
  \det M=\gamma\eta x_0y_0>0,\qquad
  \operatorname{tr}M=-\beta x_0<0.
 \]
-Thus a centre cannot occur for $\beta>0$; if the roots are complex,
+A positive coexistence point exists exactly when
+$\alpha>\beta\delta/\eta$, and then
+$x_0=\delta/\eta$, $y_0=(\alpha-\beta\delta/\eta)/\gamma$.
+In that case both eigenvalues have negative real part, whether
+they are real or complex, and the coexistence point is locally
+asymptotically stable. Thus a centre cannot occur for $\beta>0$;
+if the roots are complex,
 their common real part is $\tfrac12\operatorname{tr}M<0$.
 \end{eg}
