@@ -1,7 +1,7 @@
 % !TeX root = ../main.tex
 \section{The second variation}
 \subsection{Expansion about a stationary curve}
-The Euler--Lagrange equation identifies stationary curves, but does not classify them. Suppose $f$ is sufficiently smooth and $y$ is a stationary curve for $I=\int_a^b f(y,y',x)\,dx$ with fixed endpoints. Write
+The Euler--Lagrange equation identifies stationary curves, but does not classify them. Recall that at a stationary point of a function on $\mathbb R^n$ the quadratic term is $\frac12h^THh$. In finite dimension a positive definite Hessian has a strictly positive least eigenvalue, which gives a uniform bound proportional to $|h|^2$. We seek the analogue for functionals. Suppose $f$ is sufficiently smooth and $y$ is a stationary curve for $I=\int_a^b f(y,y',x)\,dx$ with fixed endpoints. Write
 \[
  I[y+\epsilon\eta]=I[y]+\epsilon\delta I[y;\eta]
  +\epsilon^2\delta^2 I[y;\eta]+o(\epsilon^2),
@@ -12,6 +12,11 @@ where $\delta^2 I$ denotes the quadratic coefficient (one half of the second der
  \bigl(f_{yy}\eta^2+2f_{yy'}\eta\eta'+f_{y'y'}\eta'^2\bigr)\,dx.
 \]
 Using $2\eta\eta'=(\eta^2)'$ and $\eta(a)=\eta(b)=0$,
+\[
+ \int_a^b 2 f_{yy'}\eta\eta'\,dx
+ =[f_{yy'}\eta^2]_a^b-\int_a^b\frac{d}{dx}f_{yy'}\eta^2\,dx.
+\]
+Thus the mixed term can be absorbed into the coefficient of $\eta^2$.
 \[
  \boxed{\delta^2 I=\frac12\int_a^b(\rho\eta'^2+\sigma\eta^2)\,dx,\quad
  \rho=f_{y'y'},\quad \sigma=f_{yy}-\frac{d}{dx}f_{yy'}.}
@@ -25,7 +30,14 @@ A useful sufficient condition (for a $C^1$ local minimum) is the coercive estima
  \int_a^b(\rho\eta'^2+\sigma\eta^2)\,dx
  \ge c\int_a^b(\eta'^2+\eta^2)\,dx,\qquad c>0.
 \]
-Indeed, continuity of the second derivatives of $f$ gives a Taylor remainder bounded by $o(1)\int(\eta'^2+\eta^2)\,dx$ as $\|\eta\|_{C^1}\to0$. The estimate dominates this remainder. Also, if the second variation is nonnegative along every straight segment in a convex class of admissible curves, $I$ is convex on that class; a stationary curve is then a global minimum, by the one-variable tangent inequality along each segment.
+Indeed, continuity of the second derivatives of $f$ gives a Taylor remainder bounded by $o(1)\int(\eta'^2+\eta^2)\,dx$ as $\|\eta\|_{C^1}\to0$. The estimate dominates this remainder. 
+\begin{prop}[Global minimality by convexity]
+If the admissible class is convex and $\delta^2 I[y;\eta]\ge0$ at every admissible curve for all admissible straight-line variations, a stationary curve $y_0$ is a global minimiser.
+\end{prop}
+\begin{proof}
+For any admissible $y_1$, set $g(t)=I[y_0+t(y_1-y_0)]$. The entire segment is admissible and $g''(t)=2\delta^2 I[y_0+t(y_1-y_0);y_1-y_0]\ge0$. Since $g'(0)=0$, the tangent inequality gives $g(1)\ge g(0)$.
+\end{proof}
+The global criterion concerns the second variation at \emph{all} curves, whereas the coercive local criterion requires it only at the candidate stationary curve.
 
 \begin{eg}[Plane geodesics]
 For $f=\sqrt{1+y'^2}$, $\sigma=0$ and $\rho=(1+y'^2)^{-3/2}$. Thus
@@ -47,7 +59,22 @@ Suppose $\rho(x_0)<0$ at an interior point. On a sufficiently small neighbourhoo
 \]
 Since $\sigma$ is bounded, the negative derivative term dominates as $h\to0^+$, contradicting $\delta^2 I\ge0$. The conclusion extends to endpoints by continuity.
 \end{proof}
-Conversely, if $\rho$ is uniformly positive and $\sigma\ge0$, the second variation is coercive: $\int\eta^2\le (b-a)^2\int\eta'^2$ by Cauchy--Schwarz and the endpoint condition. Thus this is a sufficient condition for strict local minimality.
+\begin{prop}[A sufficient condition]
+Suppose $\rho\ge c_0>0$ and $\sigma\ge0$ throughout the closed interval. Then a regular stationary curve is a strict local minimum.
+\end{prop}
+\begin{proof}
+Since $\eta(a)=0$, Cauchy--Schwarz gives
+\[
+ |\eta(x)|^2=\left|\int_a^x\eta'(t)\,dt\right|^2
+ \le(b-a)\int_a^b\eta'^2\,dt.
+\]
+Integrate in $x$ to obtain $\int\eta^2\le(b-a)^2\int\eta'^2$. Thus
+\[
+ 2\delta^2 I\ge c_0\int\eta'^2\ge
+ \frac{c_0}{1+(b-a)^2}\int(\eta'^2+\eta^2).
+\]
+This is the coercive estimate required above.
+\end{proof}
 
 \begin{eg}
 For $I[y]=\int_{-1}^1 x\sqrt{1+y'^2}\,dx$, we have
@@ -63,11 +90,18 @@ Writing $v=y'$, the remaining derivatives are
 \[
  f_{yy}=\frac34(-y)^{-5/2}\sqrt{1+v^2},\qquad
  f_{yv}=\frac{v}{2(-y)^{3/2}\sqrt{1+v^2}}.
-\] The first integral gives $v'= (1+v^2)/(2(-y))$ on the cycloid, hence
-\[
- \sigma=f_{yy}-\frac{d}{dx}f_{yv}
- =\frac1{2y^2\sqrt{(-y)(1+y'^2)}}>0.
 \]
+A shorter computation of $\sigma$ uses the Euler--Lagrange equation rather than differentiating the entire quotient. Since $f_{yv}=-(2y)^{-1}f_v$, we have
+\[
+ \begin{aligned}
+ \sigma&=f_{yy}-\frac{d}{dx}\left(-\frac{f_v}{2y}\right)\\
+ &=f_{yy}-\frac{y'f_v}{2y^2}+\frac1{2y}\frac{df_v}{dx}\\
+ &=\frac{3f}{4y^2}-\frac{y'f_v}{2y^2}-\frac{f}{4y^2}\\
+ &=\frac{f-y'f_v}{2y^2}
+ =\frac{1}{2y^2\sqrt{(-y)(1+y'^2)}}>0.
+ \end{aligned}
+\]
+Here the third equality uses $df_v/dx=f_y=-f/(2y)$; the final expression is the first integral from Section~6.
 The second variation is positive for nonzero compactly supported variations on the interior; on a closed regular subinterval this gives strict local minimality with fixed endpoints. At the starting point $y=0$ the integrand is singular, so the regular theorem does not by itself settle minimality for perturbations extending to that point.
 \end{eg}
 
@@ -76,7 +110,15 @@ Assume $\rho>0$ and regular coefficients on the closed interval. Introduce
 \[
  L\eta=-(\rho\eta')'+\sigma\eta,\qquad \eta(a)=\eta(b)=0.
 \]
-Then $2\delta^2 I=\int\eta L\eta\,dx$. A negative eigenvalue gives a direction of negative second variation. If the lowest eigenvalue $\lambda_1>0$, the Rayleigh quotient bound gives $2\delta^2 I\ge\lambda_1\int\eta^2$. Together with $\rho\ge c_0>0$ and bounded $\sigma$, this controls $\int\eta'^2$ as well: $c_0\int\eta'^2\le 2\delta^2 I+\|\sigma\|_\infty\int\eta^2$. Thus a positive lowest eigenvalue gives coercivity. A zero eigenvalue makes the quadratic test inconclusive in general.
+Integration by parts gives
+\[
+ 2\delta^2 I=\int_a^b\eta L\eta\,dx+[\rho\eta\eta']_a^b=\int_a^b\eta L\eta\,dx.
+\]
+Consider $L u=\lambda w u$ with homogeneous endpoint values, for a continuous weight $w>0$ on the closed interval. For an eigenfunction $u$, choosing $\eta=u$ gives
+\[
+ 2\delta^2 I[y;u]=\lambda\int_a^b wu^2\,dx.
+\]
+A negative eigenvalue therefore supplies an explicit direction in which the action decreases to second order. For the sufficient condition it is convenient to choose $w=1$. If the lowest eigenvalue $\lambda_1>0$, the Rayleigh quotient bound gives $2\delta^2 I\ge\lambda_1\int\eta^2$. Together with $\rho\ge c_0>0$ and bounded $\sigma$, this controls $\int\eta'^2$ as well: $c_0\int\eta'^2\le 2\delta^2 I+\|\sigma\|_\infty\int\eta^2$. Thus a positive lowest eigenvalue gives coercivity. A zero eigenvalue makes the quadratic test inconclusive in general.
 
 \begin{eg}
 Consider
@@ -92,15 +134,36 @@ Multiplication by $\eta$ and integration shows $\lambda+1>0$ for a nonzero eigen
  \eta_n(x)=\sin(n\pi x/\ell),\qquad
  \lambda_n=(n\pi/\ell)^2-1,\quad n=1,2,\ldots.
 \]
-If $\ell<\pi$, all eigenvalues are positive, giving a strict minimum. If $\ell>\pi$, there is a negative direction. If $\ell=\pi$, the first eigenvalue vanishes; a stationary curve exists only if $y(\ell)=-y(0)$. In that case there is a flat direction $\sin x$ and the minimum is non-strict. These conclusions are global when a minimum exists because the functional is quadratic and its exact change about a stationary curve is the second variation.
+If $\ell<\pi$, all eigenvalues are positive, giving a strict minimum.
+
+Equivalently the Poincar\'e inequality of Section~7 yields
+\[
+ 2\delta^2 I\ge\left(1-\frac{\ell^2}{\pi^2}\right)\int_0^\ell\eta'^2\,dx.
+\]
+The coefficient is positive exactly for $\ell<\pi$. If $\ell>\pi$, there is a negative direction. If $\ell=\pi$, the first eigenvalue vanishes; a stationary curve exists only if $y(\ell)=-y(0)$. In that case there is a flat direction $\sin x$ and the minimum is non-strict. These conclusions are global when a minimum exists because the functional is quadratic and its exact change about a stationary curve is the second variation.
 \end{eg}
 
 \begin{eg}[Geodesics on the sphere]
-On a unit sphere, perturb an equatorial arc of angular length $\ell$ by a latitude $\epsilon\eta(x)$, with longitude $x\in[0,\ell]$. The length is
+On a unit sphere, perturb an equatorial arc of angular length $\ell$ by a latitude $\epsilon\eta(x)$, with longitude $x\in[0,\ell]$. The parametrization is
+\[
+ \mathbf r(x)=(\cos\phi\cos x,\cos\phi\sin x,\sin\phi),\quad \phi=\epsilon\eta(x).
+\]
+The longitude and latitude tangent vectors are orthogonal, with lengths $\cos\phi$ and $1$. Hence $|\mathbf r'|^2=\cos^2\phi+\phi'^2$. Since $\cos^2(\epsilon\eta)=1-\epsilon^2\eta^2+O(\epsilon^4)$, the length is
 \[
  I[\epsilon\eta]=\int_0^\ell\sqrt{\cos^2(\epsilon\eta)+\epsilon^2\eta'^2}\,dx
  =\ell+\frac{\epsilon^2}{2}\int_0^\ell(\eta'^2-\eta^2)\,dx+O(\epsilon^4).
 \]
 The preceding eigenvalues therefore apply: for $\ell<\pi$ the arc is locally shortest, while for $\ell>\pi$ it is not. At $\ell=\pi$, the endpoints are antipodal and the zero mode corresponds to rotating the great circle about their common axis. Each semicircle is a shortest path, but not uniquely so.
+
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\draw (0,0) circle (1.55);\draw[dashed] (-1.55,0) arc (180:0:1.55 and .5);
+\draw[thick] (-1.55,0) arc (180:360:1.55 and .5);
+\draw[thick] (-1.55,0) .. controls (-.8,.95) and (.8,.95).. (1.55,0);
+\fill (-1.55,0) circle (1.6pt) node[left] {$A$};\fill (1.55,0) circle (1.6pt) node[right] {$B$};
+\node at (0,-.9) {equator};\node at (0,1.02) {rotated semicircle};
+\end{tikzpicture}
+\end{center}
+For $\ell>\pi$, the perturbation $\eta(x)=\sin(\pi x/\ell)$ has negative second variation; for $\ell=\pi$ the same mode has zero second variation. The distinction is therefore between a strictly minimizing short arc, a non-minimizing long arc and a nonunique minimum at antipodal endpoints.
 \end{eg}
 

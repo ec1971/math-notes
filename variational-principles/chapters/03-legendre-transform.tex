@@ -9,7 +9,21 @@ The Legendre transform is
 \]
 Its effective domain consists of the $p$ for which this supremum is finite.
 \end{defi}
-If $f$ is differentiable and convex on an open convex domain, any solution $x$ of $\nabla f(x)=p$ maximises $p\cdot x-f(x)$ by the tangent inequality. If $f$ is strictly convex, this $x$ is unique. For a given $p$, such a solution need not exist.
+For fixed $p$, write $F_p(x)=f(x)-p\cdot x$. Then $f^*(p)=-\inf_x F_p(x)$. Adding a linear function does not change convexity, since
+\[
+ F_p((1-t)x+ty)\le (1-t)F_p(x)+tF_p(y).
+\]
+\begin{prop}[Computing the Legendre transform]
+If $f$ is differentiable and convex on an open convex domain, any solution $x=x(p)$ of
+\[
+ \boxed{\nabla f(x)=p}
+\]
+maximises $p\cdot x-f(x)$, and $f^*(p)=p\cdot x(p)-f(x(p))$. If $f$ is strictly convex, such a solution is unique.
+\end{prop}
+\begin{proof}
+The stationarity condition for $F_p$ is $\nabla F_p=\nabla f-p=0$. By convexity a stationary point is a global minimum. Strict convexity gives uniqueness whenever the minimum exists.
+\end{proof}
+For a given $p$, the gradient equation need not have a solution, even when the supremum is finite. The supremum definition remains valid in this case.
 \begin{center}
 \begin{tikzpicture}[scale=.8]
 \draw[->] (-.3,0)--(4.6,0) node[right] {$x$};
@@ -31,8 +45,12 @@ For $f(x)=ax^2/2$, $a>0$, the equation $p=ax$ gives
 \]
 For $f(v)=-\sqrt{1-v^2}$ on $(-1,1)$,
 \[
- p=\frac{v}{\sqrt{1-v^2}},\qquad v=\frac p{\sqrt{1+p^2}},
- \qquad f^*(p)=\sqrt{1+p^2}.
+ p=\frac{v}{\sqrt{1-v^2}},\qquad v=\frac p{\sqrt{1+p^2}}.
+\]
+The square root has positive sign, so $v$ has the same sign as $p$. Substitution gives
+\[
+ f^*(p)=pv+\sqrt{1-v^2}
+ =\frac{p^2+1}{\sqrt{1+p^2}}=\sqrt{1+p^2}.
 \]
 For the affine function $f(x)=cx$ on $\mathbb R$, the supremum of $(p-c)x$ is zero if $p=c$ and infinite otherwise.
 \end{eg}
@@ -62,12 +80,55 @@ Suppose $x=x(p)$ varies differentiably with $p$, with $\nabla f(x)=p$. Then
 \]
 When $H_f$ is invertible, differentiating $p=\nabla f(x)$ gives $H_{f^*}(p)=H_f(x)^{-1}$.
 
+Thus $p=\nabla f(x)$ and $x=\nabla f^*(p)$ are inverse relations wherever the gradient change of variables is invertible. In components the cancellation is
+\[
+ \frac{\partial f^*}{\partial p_i}
+ =x_i+\left(p_j-\frac{\partial f}{\partial x_j}\right)
+       \frac{\partial x_j}{\partial p_i}=x_i.
+\]
+The inverse function theorem gives a local inverse where $H_f$ is nonsingular; a positive definite Hessian on a convex domain also makes the gradient globally injective there. Surjectivity onto the effective domain is a separate issue.
+
+For the affine example above, $f^*$ has the one-point domain $\{c\}$, so $(f^*)^*(x)=cx$ even though no inverse gradient exists. Involutivity does not require a nonsingular Hessian.
+
 \subsection{Thermodynamic potentials}
-For a system with $\Omega$ accessible microstates, entropy is $S=k_B\log\Omega$. Let internal energy be $E(S,V)$, where $V$ is volume. The thermodynamic differential is
+In thermal equilibrium a macroscopic state can correspond to many microscopic configurations. For an isolated system with energy $E$, volume $V$ and $\Omega(E,V)$ accessible microstates, the entropy is
+\[
+ S(E,V)=k_B\log\Omega(E,V).
+\]
+In the usual positive-temperature regime, $S$ increases with $E$ at fixed $V$, so we may instead regard the energy as a function $E(S,V)$. The conjugate quantities are defined by
+\[
+ T=\left(\frac{\partial E}{\partial S}\right)_V,
+ \qquad P=-\left(\frac{\partial E}{\partial V}\right)_S.
+\]
+The thermodynamic differential is
 \[
  dE=T\,dS-P\,dV.
 \]
-Temperature $T$ and negative pressure $-P$ are the conjugate variables. Depending on which quantities are controlled, it is useful to exchange $S$ for $T$, or $V$ for $P$, or both. Using the sign convention customary in thermodynamics (subtract the conjugate product rather than negate the whole energy), define
+Temperature $T$ and negative pressure $-P$ are the conjugate variables. Depending on which quantities are controlled, it is useful to exchange $S$ for $T$, or $V$ for $P$, or both. Using the sign convention customary in thermodynamics, the potentials are the negatives of the appropriate Legendre transforms.
+
+\paragraph*{Helmholtz free energy.} With $V$ held fixed, transform in $S$:
+\[
+ -F(T,V)=\sup_S\{TS-E(S,V)\}.
+\]
+In the stable convex regime the maximizing $S$ solves $T=E_S$. Thus $F=E-TS$, and
+\[
+ dF=dE-T\,dS-S\,dT=-S\,dT-P\,dV.
+\]
+The natural variables are now $(T,V)$ rather than $(S,V)$. This is useful for a system in equilibrium with a heat reservoir at fixed temperature.
+
+\paragraph*{Enthalpy.} With $S$ fixed, the conjugate variable to $V$ is $-P$. Hence
+\[
+ -H(S,P)=\sup_V\{-PV-E(S,V)\},\qquad H=E+PV,
+\]
+where $-P=E_V$. Differentiating yields $dH=T\,dS+V\,dP$.
+
+\paragraph*{Gibbs free energy.} Transform both coordinates:
+\[
+ -G(T,P)=\sup_{S,V}\{TS-PV-E(S,V)\}.
+\]
+Under joint convexity and solvability of the gradient equations, $G=E-TS+PV$ and $dG=-S\,dT+V\,dP$. It has natural variables $(T,P)$.
+
+The four potentials and their differentials are
 \[
 \begin{array}{c|c|c}
  \text{Potential}&\text{Definition}&\text{Differential}\\ \hline
@@ -79,11 +140,12 @@ Temperature $T$ and negative pressure $-P$ are the conjugate variables. Dependin
 \]
 These are the internal energy, Helmholtz free energy, enthalpy and Gibbs free energy. The transformations require that the corresponding equations of state can be solved for the eliminated variables; a nondegenerate stable convex energy makes the local change of variables possible.
 
-For example,
+For example, $S=-F_T$ and $P=-F_V$. With the variables held fixed as indicated, equality of mixed partials gives
 \[
- dF=dE-T\,dS-S\,dT=-S\,dT-P\,dV.
+ -\left(\frac{\partial S}{\partial V}\right)_T
+ =F_{TV}=F_{VT}=-\left(\frac{\partial P}{\partial T}\right)_V.
 \]
-Thus $S=-F_T$ and $P=-F_V$. Equality of mixed partials yields the Maxwell relations:
+Applying the same identity to each potential yields the four Maxwell relations:
 \[
  \begin{aligned}
  \left(\frac{\partial T}{\partial V}\right)_S

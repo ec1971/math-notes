@@ -1,11 +1,17 @@
 % !TeX root = ../main.tex
-\section{Variational problems and partial differential equations}
+\section[Variational PDEs]{Variational problems and partial differential equations}
 \subsection{Euler--Lagrange equations for fields}
 Let $y:\Omega\subseteq\mathbb R^n\to\mathbb R$ have prescribed boundary values, and consider
 \[
  I[y]=\int_\Omega f(y,\partial_1 y,\ldots,\partial_n y,x)\,d^nx.
 \]
-For $y_\epsilon=y+\epsilon\eta$ with $\eta=0$ on $\partial\Omega$, the first variation is
+For $y_\epsilon=y+\epsilon\eta$ with $\eta=0$ on $\partial\Omega$, Taylor expansion gives the linear coefficient $f_y\eta+f_{\partial_i y}\partial_i\eta$. Set $F_i=f_{\partial_i y}$. The multidimensional integration by parts is the identity
+\[
+ F_i\partial_i\eta=\partial_i(F_i\eta)-\eta\partial_iF_i,
+\qquad
+ \int_\Omega\partial_i(F_i\eta)\,d^nx=\int_{\partial\Omega}F_i\eta n_i\,dS,
+\]
+by the divergence theorem. Hence the first variation is
 \[
  \begin{aligned}
  \delta I&=\int_\Omega(f_y\eta+f_{\partial_i y}\partial_i\eta)\,d^nx\\
@@ -18,23 +24,47 @@ Repeated spatial indices are summed. The first term vanishes, and the multidimen
  \boxed{\sum_i\partial_i\frac{\partial f}{\partial(\partial_i y)}
  =\frac{\partial f}{\partial y}.}
 \]
-For multiple fields $y_a$, one equation holds for each $a$. If the boundary value is free on a portion of $\partial\Omega$, the natural condition there is $n_i f_{\partial_i y}=0$.
+For multiple fields $y_a$, one equation holds for each $a$.
+
+For $\mathbf y:\Omega\subseteq\mathbb R^m\to\mathbb R^n$, the integrand depends on the Jacobian $J_{ai}=\partial_i y_a$. Independent variations of each $y_a$ give
+\[
+ f_{y_a}-\sum_{i=1}^m\partial_i f_{J_{ai}}=0,
+ \qquad a=1,\ldots,n.
+\]
+These are generally second-order PDEs. If the boundary value is free on a portion of $\partial\Omega$, the natural condition there is $n_i f_{\partial_i y}=0$.
 
 \subsection{Minimal surfaces}
-A graph $z=h(x,y)$ over a plane region $D$ has tangent vectors $(1,0,h_x)$ and $(0,1,h_y)$. Their cross product has norm $\sqrt{1+h_x^2+h_y^2}$, hence its area is
+A minimal surface problem seeks a surface spanning a prescribed closed space curve. For a graph $z=h(x,y)$ over $D$, fixing the boundary curve fixes $h$ on $\partial D$. The parametrization $\mathbf r(x,y)=(x,y,h)$ has tangent vectors $(1,0,h_x)$ and $(0,1,h_y)$. Their cross product has norm $\sqrt{1+h_x^2+h_y^2}$, hence its area is
 \[
  A[h]=\int_D\sqrt{1+h_x^2+h_y^2}\,dx\,dy.
 \]
+
+\begin{center}
+\begin{tikzpicture}[scale=.88]
+\draw[fill=gray!10] (-1.8,-.6)--(.9,-.6)--(1.7,.3)--(-1,.3)--cycle;
+\draw[dotted] (-1.8,-.6)--(-1.8,.8) (.9,-.6)--(.9,1.18) (1.7,.3)--(1.7,1.3) (-1,.3)--(-1,1.8);
+\draw[fill=gray!20] (-1.8,.8) .. controls (-.8,1.5) and (.1,.5).. (.9,1.18) .. controls (1.2,1.2) and (1.5,1.5).. (1.7,1.3) .. controls (.8,1.2) and (.3,2)..(-1,1.8) .. controls (-1.3,1.4) and (-1.6,1.25)..(-1.8,.8);
+\node at (0,-.26) {$D$};\node[right] at (1.1,1.55) {$C$};\node at (-.35,1.15) {$z=h(x,y)$};
+\end{tikzpicture}
+\end{center}
+With $D_h=\sqrt{1+h_x^2+h_y^2}$, variation of the area gives
+\[
+ \delta A=\int_D\frac{h_x\eta_x+h_y\eta_y}{D_h}\,dx\,dy
+ =-\int_D\eta\left[\partial_x\left(\frac{h_x}{D_h}\right)+\partial_y\left(\frac{h_y}{D_h}\right)\right]dx\,dy,
+\]
+where the boundary flux vanishes because $\eta=0$ on $\partial D$.
 The Euler--Lagrange equation for a fixed boundary is
 \[
  \partial_x\left(\frac{h_x}{\sqrt{1+h_x^2+h_y^2}}\right)
  +\partial_y\left(\frac{h_y}{\sqrt{1+h_x^2+h_y^2}}\right)=0.
 \]
-Expanding and multiplying by $(1+h_x^2+h_y^2)^{3/2}$,
+For example, $\partial_x(h_x/D_h)=h_{xx}/D_h-h_x(h_xh_{xx}+h_yh_{xy})/D_h^3$. Adding the analogous $y$ derivative and multiplying by $D_h^3$,
 \[
  \boxed{(1+h_y^2)h_{xx}+(1+h_x^2)h_{yy}-2h_xh_yh_{xy}=0.}
 \]
 For small slopes, neglect the terms quadratic in $h_x,h_y$; the equation reduces to Laplace's equation $h_{xx}+h_{yy}=0$. A planar graph is a solution of the exact equation.
+
+It satisfies the boundary conditions only when the boundary curve lies in that plane. In the small-slope regime the approximately linear equation is the same Laplace equation studied in Vector Calculus.
 
 \begin{eg}[Surface of revolution]
 For $z=z(r)$ between two circles, a radial strip has area $2\pi r\sqrt{1+z'^2}\,dr$. Thus
@@ -61,20 +91,44 @@ For $a\ne0$ integration gives $z=c+a\,\operatorname{arcosh}(r/|a|)$. Inverting a
 \end{eg}
 
 \subsection{The vibrating string}
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\draw[->] (-.3,0)--(5.8,0) node[right] {$x$};
+\draw[->] (0,-.24)--(0,2.2) node[above] {$y$};
+\draw[thick,domain=0:5,samples=60] plot (\x,{1.2*sin(36*\x)});
+\fill (0,0) circle (1.6pt) (5,0) circle (1.6pt);
+\draw[dashed] (1.5,0) node[below left] {$x$}--(1.5,{1.2*sin(54)});
+\draw[dashed] (2.1,0) node[below right] {$x+dx$}--(2.1,{1.2*sin(75.6)});
+\draw[<->] (1.5,.15)--(1.5,{1.2*sin(54)}) node[midway,left] {$y(x,t)$};
+\node[below] at (5,0) {$\ell$};
+\end{tikzpicture}
+\end{center}
 A string of length $\ell$, mass density per unit length $\rho$ and constant tension $T$ undergoes small transverse displacement $y(x,t)$, with $y(0,t)=y(\ell,t)=0$. Its kinetic energy is
 $\frac12\int_0^\ell\rho y_t^2\,dx$. To leading order in slope, its increase in length is
 $\int_0^\ell(\sqrt{1+y_x^2}-1)\,dx\simeq\frac12\int_0^\ell y_x^2\,dx$, so its potential energy is $\frac12\int_0^\ell T y_x^2\,dx$. Hamilton's principle gives
 \[
  S[y]=\frac12\int_{t_1}^{t_2}\int_0^\ell(\rho y_t^2-Ty_x^2)\,dx\,dt.
 \]
-The field equation is
+The field equation is obtained by varying the action with fixed spatial endpoints and fixed configurations at the initial and final times. Explicitly,
+\[
+ \begin{aligned}
+ \delta S&=\int_{t_1}^{t_2}\int_0^\ell(\rho y_t\eta_t-Ty_x\eta_x)\,dx\,dt\\
+ &=\int_{t_1}^{t_2}\int_0^\ell(-\rho y_{tt}+Ty_{xx})\eta\,dx\,dt,
+ \end{aligned}
+\]
+with the temporal and spatial boundary terms zero. Thus stationarity gives
 \[
  \boxed{\rho y_{tt}=Ty_{xx},\qquad c=\sqrt{T/\rho}.}
 \]
-With $u=x-ct$, $v=x+ct$, the wave equation becomes $y_{uv}=0$. Therefore $y=F(x-ct)+G(x+ct)$, a sum of right- and left-moving waves. The endpoint conditions determine the relation between $F$ and $G$.
+With $u=x-ct$, $v=x+ct$, the chain rule gives $\partial_t=-c\partial_u+c\partial_v$ and $\partial_x=\partial_u+\partial_v$. Thus
+\[
+ \partial_t^2-c^2\partial_x^2=-4c^2\partial_u\partial_v.
+\]
+The wave equation is $y_{uv}=0$, giving $y=F(x-ct)+G(x+ct)$, a sum of right- and left-moving waves. The endpoint conditions impose $F(-ct)+G(ct)=0$ and $F(\ell-ct)+G(\ell+ct)=0$. For instance the standing waves $\sin(n\pi x/\ell)\cos(n\pi ct/\ell)$ satisfy both conditions; the general mode expansion is developed in IB Methods.
 
 \subsection{Maxwell's equations from an action}
-In terms of scalar and vector potentials $\phi,\mathbf A$,
+Two Maxwell equations are $\nabla\cdot\mathbf B=0$ and $\nabla\times\mathbf E=-\partial_t\mathbf B$. On $\mathbb R^3$ (with suitable regularity), the first allows a vector potential $\mathbf B=\nabla\times\mathbf A$. The second then gives
+$\nabla\times(\mathbf E+\partial_t\mathbf A)=0$, so the bracket is a negative gradient. Thus in terms of scalar and vector potentials $\phi,\mathbf A$,
 \[
  \mathbf E=-\nabla\phi-\partial_t\mathbf A,\qquad
  \mathbf B=\nabla\times\mathbf A.
@@ -87,12 +141,25 @@ The equations $\nabla\cdot\mathbf B=0$ and $\nabla\times\mathbf E=-\partial_t\ma
  \right),
 \]
 where $\rho,\mathbf j$ are prescribed charge and current densities.
-Take variations vanishing at the space-time boundary. For $\delta\phi$, $\delta\mathbf E=-\nabla\delta\phi$, so
+Take smooth variations vanishing at the space-time boundary (or compactly supported in space). The variations of the fields are
+\[
+ \delta\mathbf E=-\nabla\delta\phi-\partial_t\delta\mathbf A,
+ \qquad \delta\mathbf B=\nabla\times\delta\mathbf A.
+\]
+Varying the full action therefore gives
+\[
+ \delta S=\int\!\left[\varepsilon_0\mathbf E\cdot\delta\mathbf E
+ -\frac1{\mu_0}\mathbf B\cdot\delta\mathbf B+\mathbf j\cdot\delta\mathbf A-\rho\delta\phi\right]d^3x\,dt.
+\]
+For the scalar variation, use $-\mathbf E\cdot\nabla\delta\phi=-\nabla\cdot(\mathbf E\delta\phi)+(\nabla\cdot\mathbf E)\delta\phi$. The flux vanishes and
 \[
  \delta_\phi S=\int(\varepsilon_0\nabla\cdot\mathbf E-\rho)\delta\phi\,d^3x\,dt.
 \]
 For $\delta\mathbf A$, $\delta\mathbf E=-\partial_t\delta\mathbf A$ and
-$\delta\mathbf B=\nabla\times\delta\mathbf A$. Integrate by parts in time and use $\nabla\cdot(\delta\mathbf A\times\mathbf B)=\mathbf B\cdot\nabla\times\delta\mathbf A-\delta\mathbf A\cdot\nabla\times\mathbf B$:
+$\delta\mathbf B=\nabla\times\delta\mathbf A$.
+
+The electric term is
+$-\mathbf E\cdot\partial_t\delta\mathbf A=-\partial_t(\mathbf E\cdot\delta\mathbf A)+\partial_t\mathbf E\cdot\delta\mathbf A$. The first term integrates to zero at the time boundaries. Integrate by parts in time and use $\nabla\cdot(\delta\mathbf A\times\mathbf B)=\mathbf B\cdot\nabla\times\delta\mathbf A-\delta\mathbf A\cdot\nabla\times\mathbf B$:
 \[
  \delta_{\mathbf A}S=\int\left(
  \varepsilon_0\partial_t\mathbf E-\frac1{\mu_0}\nabla\times\mathbf B+\mathbf j

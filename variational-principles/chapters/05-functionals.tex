@@ -1,7 +1,10 @@
 % !TeX root = ../main.tex
 \section{Functionals and the Euler--Lagrange equation}
 \subsection{First variation}
-A functional assigns a real number to a function. Consider
+\begin{defi}
+A functional $I:\mathcal C\to\mathbb R$ assigns a real number to each function in an admissible class $\mathcal C$. We write $I[y]$ to distinguish its argument (an entire function) from the argument of an ordinary function. It may also depend on several functions, as in $I[y_1,\ldots,y_n]$.
+\end{defi}
+A principal example is an integral depending on the value and derivative of the unknown function. Consider
 \[
  I[y]=\int_a^b f(y(x),y'(x),x)\,dx,
  \qquad y(a)=A,\quad y(b)=B,
@@ -21,7 +24,15 @@ with sufficiently smooth $f$ and admissible $y\in C^1([a,b])$. To investigate st
 \node at (3.35,1.25) {$y$};\node at (3.2,2.45) {$y+\epsilon\eta$};
 \end{tikzpicture}
 \end{center}
-We distinguish the exact change $I[y+\epsilon\eta]-I[y]$ from its linear coefficient, the \emph{first variation}:
+The perturbation changes both $y$ and its derivative: $y_\epsilon'=y'+\epsilon\eta'$. Taylor's theorem in the first two arguments of $f$ gives, for fixed smooth $y,\eta$,
+\[
+ \begin{aligned}
+ I[y+\epsilon\eta]-I[y]
+ &=\int_a^b\{f(y+\epsilon\eta,y'+\epsilon\eta',x)-f(y,y',x)\}\,dx\\
+ &=\epsilon\int_a^b(f_y\eta+f_{y'}\eta')\,dx+O(\epsilon^2),
+ \end{aligned}
+\]
+assuming bounded second derivatives on a neighbourhood of the curve. The derivatives of $f$ are evaluated at $(y,y',x)$. We distinguish the exact change from its linear coefficient, the \emph{first variation}:
 \[
  \delta I[y;\eta]=\left.\frac{d}{d\epsilon}I[y+\epsilon\eta]\right|_{\epsilon=0}
  =\int_a^b(f_y\eta+f_{y'}\eta')\,dx.
@@ -34,6 +45,14 @@ Integrating by parts,
  \int_a^b\left(f_y-\frac{d}{dx}f_{y'}\right)\eta\,dx.
 \]
 All partial derivatives of $f$ are evaluated along $(y(x),y'(x),x)$. The derivative $d/dx$ is a total derivative.
+
+With fixed endpoint values, the boundary term vanishes. The resulting function multiplying $\eta$ is the \emph{functional derivative}:
+\[
+ \boxed{\frac{\delta I}{\delta y(x)}=f_y-\frac{d}{dx}f_{y'}.}
+\]
+The first variation is the pairing of this function with the perturbation,
+$\delta I[y;\eta]=\int_a^b (\delta I/\delta y)\eta\,dx$.
+Unlike $\delta I[y;\eta]$, the functional derivative itself is a function of $x$, not a number. In general $d f_{y'}/dx=f_{y'y}y'+f_{y'y'}y''+f_{y'x}$, so the equation is generally second order.
 
 \begin{lemma}[Fundamental lemma of the calculus of variations]
 If $g$ is continuous on $[a,b]$ and $\int_a^b g\eta\,dx=0$ for every smooth $\eta$ supported in $(a,b)$, then $g=0$.
@@ -54,7 +73,12 @@ The boundary term vanishes by the endpoint conditions. Apply the fundamental lem
 \end{proof}
 If an endpoint value is free, the corresponding $\eta$ need not vanish there. The boundary term then gives the natural boundary condition $f_{y'}=0$ at that endpoint. Prescribing an endpoint derivative instead does not force $\eta$ itself to vanish.
 
-For a vector-valued function $y=(y_1,\ldots,y_n)$, vary each component independently. This gives $n$ equations
+For a vector-valued function $y=(y_1,\ldots,y_n)$, the first variation is
+\[
+ \delta I=[\textstyle\sum_i f_{y_i'}\eta_i]_a^b+
+ \int_a^b\sum_i\left(f_{y_i}-\frac{d}{dx}f_{y_i'}\right)\eta_i\,dx.
+\]
+By choosing one component of $\eta$ arbitrarily with all the others zero, the fundamental lemma applies to each coefficient separately. With fixed endpoints this gives $n$ equations
 \[
  \frac{d}{dx}f_{y_i'}=f_{y_i},\qquad i=1,\ldots,n.
 \]
@@ -68,14 +92,25 @@ Since the integrand is independent of $y$, the Euler--Lagrange equation becomes
 \[
  \frac{d}{dx}\frac{y'}{\sqrt{1+y'^2}}=0.
 \]
-The expression in the derivative is a strictly increasing function of $y'$, hence $y'$ is constant and $y=mx+c$.
+Integrating once,
+\[
+ \frac{y'}{\sqrt{1+y'^2}}=k,\qquad
+ y'=\frac{k}{\sqrt{1-k^2}},\quad |k|<1.
+\]
+Hence $y=mx+c$, with $m=(B-A)/(b-a)$ and $c=A-ma$.
+The graph parametrization excludes paths that turn back in $x$ or have a vertical segment; it is not a proof for all plane curves.
 
 More generally, use a regular parametrised curve $\mathbf r(t)$ joining the two points. The length is
 \[
  I[\mathbf r]=\int_0^1|\dot{\mathbf r}|\,dt,\qquad
  \frac{d}{dt}\left(\frac{\dot{\mathbf r}}{|\dot{\mathbf r}|}\right)=0.
 \]
-The unit tangent is constant. After deriving the equation, one may choose arc length $s$ as parameter, giving $\mathbf r''(s)=0$. Choosing arc length before varying would obscure the dependence of the interval on the curve.
+Writing $\mathbf r=(x,y)$ and $v=\sqrt{\dot x^2+\dot y^2}$, the two equations are $\dot x/v=c_1$ and $\dot y/v=c_2$, with $c_1^2+c_2^2=1$. Thus the unit tangent is constant. For arc length $s(t)=\int_0^t v\,dt$, we have
+\[
+ \frac{d\mathbf r}{ds}=\frac{\dot{\mathbf r}}{v}=(c_1,c_2),\qquad
+ \mathbf r(s)=\mathbf r(0)+s(c_1,c_2).
+\]
+After deriving the equation, one may choose arc length as parameter, giving $\mathbf r''(s)=0$. Choosing arc length before varying would obscure the dependence of the interval on the curve.
 
 The straight segment is indeed globally shortest, since
 \[

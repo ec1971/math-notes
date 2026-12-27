@@ -1,13 +1,20 @@
 % !TeX root = ../main.tex
 \section{Symmetries and Noether's theorem}
 \subsection{Continuous symmetries}
-Write a differentiable one-parameter transformation of configuration as
+The first integrals of Section~6 arose when the integrand did not depend on one of its arguments. Noether's theorem generalizes this observation: a continuous symmetry of the action gives a conserved quantity.
+
+Write a smooth one-parameter transformation along a curve as
 \[
- Q(q,t;s),\quad Q(q,t;0)=q,\qquad
- \xi(q,t)=\left.\frac{\partial Q}{\partial s}\right|_{s=0}.
+ q^*(t)=Q(q(t),\dot q(t),t;s),\qquad Q(q,\dot q,t;0)=q.
 \]
-Along a curve, $Q=q+s\xi+O(s^2)$ and $\dot Q=\dot q+s\dot\xi+O(s^2)$.
+We allow dependence on velocity as well as position and time, with paths sufficiently differentiable. The infinitesimal change is
+\[
+ \xi(q,\dot q,t)=\left.\frac{\partial Q}{\partial s}\right|_{s=0}.
+\]
+Along a curve, $q^*=q+s\xi+O(s^2)$ and $\dot q^*=\dot q+s\dot\xi+O(s^2)$, where $\dot\xi$ is the total time derivative, including the derivative through $\dot q$ if present.
 A symmetry of the action means that $S[Q]=S[q]$ for arbitrary paths on arbitrary time intervals (not merely solutions of the equations of motion).
+
+In particular, if $L(q^*,\dot q^*,t)=L(q,\dot q,t)$ pointwise, the action is invariant. Action invariance is the condition used in the theorem; it will later be relaxed to invariance up to a boundary term.
 \begin{thm}[Noether's theorem, fixed time]
 If a continuous transformation is a symmetry of the action, then, along every solution of the Euler--Lagrange equations,
 \[
@@ -34,7 +41,9 @@ For particles $\mathbf r_a$ with translation-invariant potential, translate all 
  \mathbf n\cdot\sum_a m_a\dot{\mathbf r}_a.
 \]
 Since $\mathbf n$ is arbitrary, total momentum $\mathbf P$ is conserved.
-If the potential is rotationally invariant, use a rotation through angle $s$ about the unit axis $\mathbf n$. Infinitesimally,
+For translations, $\mathbf r_a^*-\mathbf r_b^*=\mathbf r_a-\mathbf r_b$ and velocities are unchanged. Thus the action is invariant for a potential depending only on relative positions.
+
+If the potential is rotationally invariant, use a rotation through angle $s$ about the unit axis $\mathbf n$. The infinitesimal rotation matrix satisfies $R(s)\mathbf r=\mathbf r+s(\mathbf n\times\mathbf r)+O(s^2)$, by the usual axis-angle formula. Since rotations preserve lengths, the kinetic energy and potential are unchanged. Infinitesimally,
 \[
  \xi_a=\mathbf n\times\mathbf r_a,\quad
  \sum_a\mathbf p_a\cdot\xi_a
@@ -45,9 +54,13 @@ Hence total angular momentum is conserved.
 \subsection{Symmetries up to a boundary term}
 The equations of motion do not change on adding a total time derivative to $L$. More generally if
 \[
- S[Q]-S[q]=s[K(q,t)]_a^b+O(s^2),
+ S[Q]-S[q]=s[K(q,\dot q,t)]_a^b+O(s^2),
 \]
-the same proof gives $p\cdot\xi-K$ constant.
+the first-order change is a boundary difference. Along a solution the proof of Noether's theorem gives
+\[
+ [p\cdot\xi]_a^b=\left.\frac{d}{ds}(S[Q]-S[q])\right|_{s=0}=[K]_a^b.
+\]
+Since the interval is arbitrary, $\boxed{p\cdot\xi-K=\text{constant}}$.
 \begin{eg}[Galilean boosts]
 For particles whose potential depends only on relative positions, transform $\mathbf r_a\mapsto\mathbf r_a-s\mathbf n t$. The velocity transforms by $-s\mathbf n$, so
 \[
@@ -55,7 +68,11 @@ For particles whose potential depends only on relative positions, transform $\ma
  =-s\mathbf n\cdot\sum_a m_a\dot{\mathbf r}_a
  +\tfrac12s^2\sum_a m_a|\mathbf n|^2.
 \]
-To first order this is $s\,dK/dt$, with $K=-\mathbf n\cdot\sum_a m_a\mathbf r_a$.
+In fact this is the exact total derivative of
+\[
+ -s\mathbf n\cdot\sum_a m_a\mathbf r_a+\frac12s^2 M|\mathbf n|^2t.
+\]
+At first order $K=-\mathbf n\cdot\sum_a m_a\mathbf r_a$ and $\xi_a=-t\mathbf n$.
 Noether's quantity is
 \[
  \mathbf n\cdot(M\mathbf R-t\mathbf P),\quad
@@ -69,7 +86,22 @@ Transform $t$ to $t^*=t+s\tau(t)+O(s^2)$ while keeping the configuration at corr
  dt^*=(1+s\dot\tau)\,dt+O(s^2),\qquad
  \frac{dq^*}{dt^*}=(1-s\dot\tau)\dot q+O(s^2).
 \]
-The first-order change in action (including transformed time limits) is
+Assume $T(t;s)=t^*$ is increasing and invertible for small $s$. A time symmetry means that the transformed action, including transformed integration limits, equals the original for arbitrary curves and intervals. Change variables back to $t$:
+\[
+ S^*=\int_a^b L\left(q,\frac{\dot q}{\partial T/\partial t},T\right)\frac{\partial T}{\partial t}\,dt.
+\]
+Taylor expansion of the integrand yields
+\[
+ L(q,\dot q,t)+s\bigl(\tau L_t-\dot\tau\,p\cdot\dot q+\dot\tau L\bigr)+O(s^2).
+\]
+\begin{thm}[Noether's theorem, time transformations]
+For a one-parameter time symmetry as above, along a solution
+\[
+ \boxed{\tau(L-p\cdot\dot q)=\text{constant}.}
+\]
+\end{thm}
+\begin{proof}
+The first-order change in action is
 \[
  \delta S=\int_a^b\left[\tau L_t+\dot\tau(L-p\cdot\dot q)\right]\,dt.
 \]
@@ -77,6 +109,19 @@ On solutions, $d(L-p\cdot\dot q)/dt=L_t$, hence
 \[
  \delta S=[\tau(L-p\cdot\dot q)]_a^b.
 \]
-If the transformation is a symmetry, the boundary difference vanishes on arbitrary intervals, and $\tau(L-p\cdot\dot q)$ is conserved.
+If the transformation is a symmetry, the boundary difference vanishes on arbitrary intervals. Hence $\tau(L-p\cdot\dot q)$ is constant.
+\end{proof}
 For time translations $\tau=1$, action invariance follows from $L_t=0$ and the conserved quantity is the negative of energy $H$.
+
+\[
+\begin{array}{c|c}
+ \text{Symmetry of a mechanical action} & \text{Conserved quantity}\\\hline
+ \text{Cyclic coordinate }q_i & p_i\\
+ \text{Spatial translations} & \mathbf P\\
+ \text{Spatial rotations} & \mathbf L\\
+ \text{Galilean boosts (boundary term)} & M\mathbf R-t\mathbf P\\
+ \text{Time translations} & H
+\end{array}
+\]
+The table records the consequences of the symmetry proofs; invariance of the particular Lagrangian must be checked before applying them.
 

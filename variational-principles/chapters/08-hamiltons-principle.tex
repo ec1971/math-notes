@@ -1,26 +1,40 @@
 % !TeX root = ../main.tex
 \section{Hamilton's principle}
 \subsection{The action}
-Let $q=(q_1,\ldots,q_n)$ be generalised coordinates describing a mechanical system, with Lagrangian $L(q,\dot q,t)$. Hamilton's principle states that the physical path between prescribed configurations at times $t_1,t_2$ makes the action
+For $N$ particles with positions $\mathbf r_1,\ldots,\mathbf r_N$, a configuration is a point in $\mathbb R^{3N}$. Instead of Cartesian coordinates we may use generalised coordinates $q=(q_1,\ldots,q_n)$ which describe the same configurations (or the allowed configurations of a constrained system). The velocity of each particle follows from the chain rule, so the kinetic and potential energies can be expressed in terms of $(q,\dot q,t)$.
+
+\begin{defi}
+For ordinary mechanical systems the Lagrangian is $L=T-V$, the difference of kinetic and potential energies. The action of a path $q(t)$ is
 \[
- S[q]=\int_{t_1}^{t_2}L(q,\dot q,t)\,dt
+ S[q]=\int_{t_1}^{t_2}L(q,\dot q,t)\,dt.
 \]
-stationary. In ordinary conservative mechanics $L=T-V$, where $T$ is kinetic energy and $V$ potential energy. The equations of motion are
+It has dimensions of energy times time, the same as Planck's constant.
+\end{defi}
+Hamilton's principle states that the physical path between prescribed configurations at times $t_1,t_2$ makes the action stationary. The endpoint configurations are fixed, so the boundary term of the first variation vanishes. The equations of motion are
 \[
  \boxed{\frac{d}{dt}\frac{\partial L}{\partial\dot q_i}
  =\frac{\partial L}{\partial q_i}.}
 \]
 The name principle of least action is somewhat misleading: the action need not be minimised.
 
-For a particle at $\mathbf r$,
-$L=\frac12m|\dot{\mathbf r}|^2-V(\mathbf r,t)$, so the equations give $m\ddot{\mathbf r}=-\nabla V$, Newton's second law.
+\begin{eg}[Newton's second law]
+For a particle at $\mathbf r$, $L=\frac12m|\dot{\mathbf r}|^2-V(\mathbf r,t)$. In Cartesian coordinates,
+\[
+ L_{r_i}=-\partial_i V,\qquad L_{\dot r_i}=m\dot r_i.
+\]
+Thus the Euler--Lagrange equations give $m\ddot{\mathbf r}=-\nabla V$. The variational principle reproduces Newton's law without needing a separate force equation in each generalized coordinate.
+\end{eg}
 
 If $q_i$ is cyclic (absent explicitly from $L$), then its conjugate momentum
 $p_i=L_{\dot q_i}$ is conserved. If $L$ has no explicit time dependence, the Beltrami identity gives the conserved quantity
 \[
  E=\sum_i p_i\dot q_i-L.
 \]
-For a time-independent coordinate system with kinetic energy homogeneous of degree two in velocities, $\sum_i\dot q_i T_{\dot q_i}=2T$ and $E=T+V$.
+The identity follows directly by differentiating the energy expression:
+\[
+ \frac{dE}{dt}=\sum_i\bigl(\dot p_i-L_{q_i}\bigr)\dot q_i-L_t=-L_t.
+\]
+In a time-independent coordinate system, $T=\frac12M_{ij}(q)\dot q_i\dot q_j$ is quadratic in velocities. If $V$ is velocity-independent then $p_i=T_{\dot q_i}$ and $\dot q_i p_i=2T$, giving $E=T+V$. In more general Lagrangians the expression $p\cdot\dot q-L$ need not have this form.
 \begin{eg}[Central force]
 For planar motion in a central potential $V(r)$,
 \[
@@ -30,19 +44,39 @@ Since $\theta$ is cyclic, $p_\theta=mr^2\dot\theta=mh$ is constant. The energy i
 \[
  E=\tfrac12m\dot r^2+\underbrace{\frac{mh^2}{2r^2}+V(r)}_{V_{\mathrm{eff}}(r)}.
 \]
-The angular equation expresses conservation of angular momentum; the radial equation reduces to $m\ddot r=-V_{\mathrm{eff}}'(r)$. Radial motion is motion in the effective potential, not $V$ alone.
+The angular equation expresses conservation of angular momentum. For the radial coordinate,
+\[
+ L_r=mr\dot\theta^2-V'(r),\qquad L_{\dot r}=m\dot r,
+\]
+so
+\[
+ m\ddot r=mr\dot\theta^2-V'(r)=\frac{mh^2}{r^3}-V'(r)=-V_{\mathrm{eff}}'(r).
+\]
+This agrees with the energy reduction, including at a radial turning point where dividing by $\dot r$ would be invalid. Radial motion is motion in the effective potential, not $V$ alone.
 \end{eg}
 \subsection{The Hamiltonian}
-For fixed $q,t$, perform a Legendre transform of $L$ with respect to $\dot q$. Assume that the velocity Hessian is positive definite and $p=L_{\dot q}$ can be solved in the region considered. Define
+The Euler--Lagrange equations use positions and velocities. The alternative formulation uses positions and conjugate momenta as independent variables. For fixed $q,t$, perform the partial Legendre transform
+\[
+ H(q,p,t)=\sup_v\{p\cdot v-L(q,v,t)\}.
+\]
+Assume a convex velocity domain, positive definite velocity Hessian, and an interior solution of $p=L_{\dot q}$. Under these conditions the stationary velocity uniquely attains the supremum. Locally the inverse function theorem makes $v=\dot q(q,p,t)$ a smooth function. Thus
 \[
  H(q,p,t)=p\cdot\dot q-L(q,\dot q,t),\qquad
  p_i=\frac{\partial L}{\partial\dot q_i},
 \]
 where $\dot q$ on the right is expressed in terms of $(q,p,t)$.
 \begin{eg}
-For a particle $L=\frac12m|\dot{\mathbf r}|^2-V$, we have $\mathbf p=m\dot{\mathbf r}$ and $H=|\mathbf p|^2/(2m)+V$. For the central force example,
+For a particle $L=\frac12m|\dot{\mathbf r}|^2-V$, we have $\mathbf p=m\dot{\mathbf r}$ and $H=|\mathbf p|^2/(2m)+V$. For the central force example, conjugate momenta are not both Cartesian momentum components:
 \[
- H=\frac{p_r^2}{2m}+\frac{p_\theta^2}{2mr^2}+V(r).
+ p_r=m\dot r,\qquad p_\theta=mr^2\dot\theta,
+ \quad\Longrightarrow\quad \dot r=p_r/m,\quad \dot\theta=p_\theta/(mr^2).
+\]
+Substitution gives
+\[
+ \begin{aligned}
+ H&=p_r\dot r+p_\theta\dot\theta-L\\
+ &=\frac{p_r^2}{2m}+\frac{p_\theta^2}{2mr^2}+V(r).
+ \end{aligned}
 \]
 \end{eg}
 \begin{thm}[Hamilton's equations]
@@ -68,6 +102,15 @@ The $d\dot q$ terms cancel by definition of momentum. Comparing coefficients and
 \]
 \end{proof}
 The $n$ second-order Lagrangian equations are replaced by $2n$ first-order equations on phase space, with independent coordinates $(q,p)$.
+
+\begin{eg}[Hamiltonian central-force equations]
+For the preceding Hamiltonian, differentiation at fixed $p$ or fixed $q$ as appropriate gives
+\[
+ \dot r=\frac{p_r}{m},\qquad \dot\theta=\frac{p_\theta}{mr^2},\qquad
+ \dot p_r=\frac{p_\theta^2}{mr^3}-V'(r),\qquad \dot p_\theta=0.
+\]
+Thus the four first-order equations reproduce the radial equation and angular momentum conservation. The absence of $\theta$ from $H$ makes its conjugate momentum constant directly.
+\end{eg}
 
 Equivalently, vary the canonical action
 \[

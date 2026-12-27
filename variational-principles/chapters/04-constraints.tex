@@ -1,11 +1,32 @@
 % !TeX root = ../main.tex
 \section{Stationary points with constraints}
 \subsection{Lagrange multipliers}
-Suppose we seek a stationary point of $f(x)$ subject to $g(x)=c$. If $\nabla g(x)\ne0$, the constraint surface has tangent space
+Suppose we seek a stationary point of $f$ on a smooth surface $S$. If $S$ has a regular parametrization $x=x(u,v)$, then stationary points of the restricted function satisfy
+\[
+ \frac{\partial}{\partial u}f(x(u,v))=\nabla f\cdot x_u=0,
+ \qquad
+ \frac{\partial}{\partial v}f(x(u,v))=\nabla f\cdot x_v=0.
+\]
+The vectors $x_u,x_v$ span the tangent plane. Hence $\nabla f$ is normal to $S$ at a stationary point, even when it is nonzero.
+
+An explicit parametrization may be difficult to find. Instead suppose $S$ is defined implicitly by $g(x)=c$. If $\nabla g(x)\ne0$, the constraint surface has tangent space
 \[
  T_x=\{h:\nabla g(x)\cdot h=0\}.
 \]
 At a constrained stationary point, $\nabla f(x)\cdot h=0$ for every tangent direction $h$. Thus $\nabla f(x)$ is normal to this surface.
+
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\draw[thick] (0,0) ellipse (2 and 1.1);
+\coordinate (P) at (1.414,.778);
+\fill (P) circle (1.7pt) node[below left] {$x$};
+\draw[->,thick] (P)--++(.85,1.55) node[right] {$\nabla f$};
+\draw[->,thick] (P)--++(.55,1) node[left] {$\nabla g$};
+\draw[thick] (.414,1.328)--(2.414,.228) node[right] {$T_x S$};
+\node at (-1.05,-.77) {$g=c$};
+\end{tikzpicture}
+\end{center}
+At a regular constrained stationary point the two gradients lie on the same normal line (or $\nabla f=0$). The condition is not that $f$ be stationary in every ambient direction.
 \begin{thm}[Lagrange multipliers]
 Let $f,g_1,\ldots,g_m$ be continuously differentiable. At a constrained stationary point of $f$, if $\nabla g_1,\ldots,\nabla g_m$ are linearly independent, there are multipliers $\lambda_i$ such that
 \[
@@ -17,7 +38,19 @@ $\Phi(x,\lambda)=f(x)-\sum_i\lambda_i(g_i(x)-c_i)$.
 \begin{proof}
 By the implicit function theorem, the tangent space of the constraint manifold is the common kernel of the covectors $dg_i$. Differentiating $f$ along curves in this manifold shows that $\nabla f$ belongs to its orthogonal complement, namely the span of the $\nabla g_i$.
 \end{proof}
-Stationarity of $\Phi$ in all its variables is not a minimum test: the multipliers enforce feasibility. To classify a candidate, consider the restriction to the constraint surface. In particular its second derivative along a feasible curve with tangent $h$ is $h^T(H_f-\sum_i\lambda_i H_{g_i})h$ at the stationary point, by differentiating the constraints twice.
+Stationarity of $\Phi$ in all its variables is not a minimum test: the multipliers enforce feasibility. To classify a candidate, consider the restriction to the constraint surface. Assume now that the functions are $C^2$. Let $x(t)$ be a twice differentiable feasible curve with $x(0)=x$, $x'(0)=h$ and $x''(0)=k$. Differentiating the constraints twice gives
+\[
+ \nabla g_i\cdot h=0,\qquad h^TH_{g_i}h+\nabla g_i\cdot k=0.
+\]
+At a stationary point, $\nabla f=\sum_i\lambda_i\nabla g_i$. Hence
+\[
+ \begin{aligned}
+ \left.\frac{d^2}{dt^2}f(x(t))\right|_{0}
+ &=h^TH_fh+\nabla f\cdot k\\
+ &=h^T\left(H_f-\sum_i\lambda_iH_{g_i}\right)h.
+ \end{aligned}
+\]
+The quadratic form of the augmented function is therefore tested on the tangent space, not on arbitrary $(x,\lambda)$ increments. Positive definiteness on that space gives a strict constrained local minimum by applying the ordinary Hessian test in local coordinates on the constraint manifold.
 
 \begin{eg}[Open box]
 Find the rectangular open box of volume $L^3/2$ with least surface area. For side lengths $x,y,z>0$,
@@ -31,7 +64,12 @@ Alternatively the multiplier equations are
  y+2z=\lambda yz,\quad x+2z=\lambda xz,\quad
  2(x+y)=\lambda xy.
 \]
-Substitution of $\lambda$ from the last equation gives $y=2z=x$. Global minimality follows from AM--GM:
+Eliminating $\lambda=2(x+y)/(xy)$ gives
+\[
+ 0=y+2z-\frac{2(x+y)z}{x}=\frac yx(x-2z),
+ \qquad 0=\frac xy(y-2z).
+\]
+Hence $x=y=2z$ and the volume constraint recovers $(L,L,L/2)$. Global minimality follows from AM--GM:
 $xy+L^3/x+L^3/y\ge3L^2$, with equality at the candidate.
 \end{eg}
 
@@ -41,6 +79,12 @@ For real symmetric $A$, extremise $x^TAx$ subject to $x^Tx=1$. The multiplier eq
  x^TAx=\sum_i\lambda_i u_i^2,\qquad \sum_i u_i^2=1,
 \]
 so the least and greatest eigenvalues are the global extrema. The equivalent unconstrained expression (for $x\ne0$) is the Rayleigh quotient $x^TAx/(x^Tx)$.
+
+Indeed, normalizing $x$ leaves the quotient unchanged. Alternatively, differentiating the quotient directly,
+\[
+ \nabla R(x)=\frac{2}{x^Tx}(Ax-R(x)x).
+\]
+Thus a stationary quotient again solves $Ax=R(x)x$. This equivalence is important for the analogous eigenvalue problem for differential operators in Section~7.
 \end{eg}
 
 \begin{eg}[Maximum entropy]
@@ -51,4 +95,23 @@ $H(p)=-\sum_i p_i\log_2 p_i$, with $0\log 0=0$. Subject to $\sum_i p_i=1$, the i
 \]
 where $\log$ denotes natural logarithm. All $p_i$ are equal, hence $p_i=1/n$. Each summand is strictly concave on $[0,1]$; the tangent inequality at the uniform distribution (extended to the boundary by continuity) proves it is the unique global maximiser, with $H=\log_2 n$.
 \end{eg}
+
+For two outcomes, putting $p_1=p$, $p_2=1-p$ gives
+\[
+ \begin{aligned}
+ H(p)&=-p\log_2p-(1-p)\log_2(1-p),\\
+ H'(p)&=\log_2\frac{1-p}{p},\qquad
+ H''(p)=-\frac{1}{p(1-p)\log 2}<0.
+ \end{aligned}
+\]
+Consequently $p=1/2$ is the unique maximum, with one bit of entropy, while either deterministic endpoint has zero entropy.
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=2.1cm]
+\draw[->] (-.05,0)--(1.12,0) node[right] {$p$};
+\draw[->] (0,-.06)--(0,1.2) node[above] {$H$};
+\draw[thick,domain=.001:.999,samples=120] plot (\x,{-(\x*ln(\x)+(1-\x)*ln(1-\x))/ln(2)});
+\draw[dashed] (.5,0) node[below] {$1/2$}--(.5,1)--(0,1) node[left] {$1$};
+\fill (.5,1) circle (1.4pt) (0,0) circle (1.4pt) (1,0) circle (1.4pt) node[below] {$1$};
+\end{tikzpicture}
+\end{center}
 
