@@ -1,8 +1,58 @@
 \section{Sturm--Liouville theory}
 \subsection{Linear differential operators and boundary conditions}
-Consider $\mathcal L y=\alpha(x)y''+\beta(x)y'+\gamma(x)y=f(x)$ on $[a,b]$, with $\alpha\ne0$. The complementary function is a linear combination of two independent solutions of $\mathcal L y=0$; adding one particular solution gives the general solution.
+Consider $\mathcal L y=\alpha(x)y''+\beta(x)y'+\gamma(x)y=f(x)$ on $[a,b]$, with $\alpha\ne0$. If $y_1,y_2$ are independent solutions of the homogeneous equation $\mathcal Ly=0$, the complementary function is $Ay_1+By_2$. Given one particular solution $y_p$ of $\mathcal Ly=f$, the general solution is
+\[
+y=y_p+Ay_1+By_2.
+\]
+Two conditions are required to determine $A,B$.
+\begin{itemize}
+\item Initial conditions: specify $y(a)$ and $y'(a)$.
+\item Boundary conditions: specify $y(a),y(b)$ (Dirichlet), $y'(a),y'(b)$ (Neumann), or linear combinations of $y$ and $y'$ at the endpoints (Robin).
+\end{itemize}
+Homogeneous boundary conditions have zero right-hand sides. The admissible functions then form a vector space.
 
-An initial value problem specifies $y,y'$ at one point. A boundary value problem instead imposes two conditions at the endpoints. These may prescribe the value (Dirichlet), derivative (Neumann), or a linear combination of the two (Robin). Homogeneous conditions are linear conditions with zero right-hand side, so the admissible functions form a vector space. Unlike an IVP, a BVP need not have a unique solution: the homogeneous equation may admit a nonzero solution satisfying both homogeneous boundary conditions. The eigenfunction approach exploits precisely this possibility.
+\paragraph{Homogenising boundary conditions.}
+If the conditions are $y(a)=u$, $y(b)=v$, choose any sufficiently smooth $h$ with $h(a)=u,h(b)=v$, for instance
+\[
+h(x)=u\frac{b-x}{b-a}+v\frac{x-a}{b-a}.
+\]
+Then $z=y-h$ satisfies
+\[
+\mathcal Lz=f-\mathcal Lh,\qquad z(a)=z(b)=0.
+\]
+Thus we can reduce to homogeneous conditions, at the cost of modifying the forcing. If $h$ can be chosen from the complementary solutions, the forcing is unchanged.
+
+\subsubsection{Existence and uniqueness}
+For boundary operators $B_1,B_2$, imposing $B_i y=g_i$ on the general solution amounts to solving
+\[
+\begin{pmatrix}
+B_1y_1&B_1y_2\\
+B_2y_1&B_2y_2
+\end{pmatrix}
+\binom AB=\binom{g_1-B_1y_p}{g_2-B_2y_p}.
+\]
+Unlike an initial value problem, this matrix may be singular. If so, the homogeneous problem with homogeneous boundary conditions has a nonzero solution. The inhomogeneous problem may then have no solution or infinitely many solutions.
+
+\begin{eg}[Neumann conditions]
+Solve $-y''=f$ on $[0,1]$ with $y'(0)=y'(1)=0$.
+Integrating over the interval,
+\[
+\int_0^1f(x)\,dx=-[y']_0^1=0.
+\]
+This is a necessary compatibility condition. Conversely, if the integral vanishes,
+\[
+y'(x)=-\int_0^x f(s)\,ds,\qquad
+y(x)=C-\int_0^x\int_0^t f(s)\,ds\,dt
+\]
+satisfies both conditions. The constant $C$ is undetermined. In particular, $f=1$ is not solvable, while $f=0$ has all constant functions as solutions.
+\end{eg}
+
+\subsubsection{The associated eigenvalue problem}
+To extend the Fourier method to variable-coefficient equations, we seek nonzero solutions of
+\[
+\alpha(x)y''+\beta(x)y'+\gamma(x)y=-\lambda\rho(x)y
+\]
+with the prescribed homogeneous boundary conditions. A suitable form of this equation gives real eigenvalues and an orthogonal system of eigenfunctions, just as for a Hermitian matrix.
 
 \subsection{Sturm--Liouville form}
 \begin{defi}
@@ -35,8 +85,15 @@ Hermite's equation $y''-2xy'+2ny=0$ becomes
 \[
 -(e^{-x^2}y')'=2n e^{-x^2}y.
 \]
-The Gaussian multiplying factor is simultaneously $p$ and the weight.
+Here $\alpha=1$, $\beta=-2x$, $\gamma=0$, $\rho=1$, and
+\[
+F(x)=\exp\left(\int-2x\,dx\right)=e^{-x^2}.
+\]
+Thus $p=\omega=e^{-x^2}$, $q=0$ and $\lambda=2n$. Hermite polynomials of different degree are orthogonal with the Gaussian weight on the whole real line (for the appropriate decay conditions).
+
 \end{eg}
+
+A problem on a finite interval with positive $p,\omega$ also at the endpoints and sufficiently regular coefficients is called \emph{regular}. Problems with infinite endpoints or degenerating coefficients may be singular; Legendre's equation below has $p(\pm1)=0$.
 
 \subsection{Self-adjointness}
 For complex-valued functions define
@@ -79,6 +136,23 @@ The boundary form vanishes under the following conditions (imposed on both $u$ a
 \end{itemize}
 For separated conditions the choice at $a$ need not be the same as at $b$.
 
+For example, if $B\ne0$ in the Robin condition at an endpoint, then
+\[
+pu'=-\frac ABu,\qquad pv'=-\frac ABv
+\quad\Longrightarrow\quad
+p(u'^*v-u^*v')=-\frac ABu^*v+\frac ABu^*v=0.
+\]
+If $B=0$, the condition reduces to Dirichlet. In the periodic case the bracket need not vanish at either endpoint separately; its values at the two endpoints are equal.
+
+\begin{eg}
+Let $A=-d^2/dx^2$ on $[0,L]$, with weight one. Green's identity reduces to
+\[
+\langle u,Av\rangle-\langle Au,v\rangle=[u'^*v-u^*v']_0^L.
+\]
+With $y(0)=0$ and $y'(L)=0$ the expression vanishes at each endpoint. But if we impose only $y(0)=0$, it need not vanish: take $u=x$, $v=x^2$, giving $[x^2-2x^2]_0^L=-L^2$.
+\end{eg}
+The same differential expression can therefore define different operators, depending on the boundary conditions.
+
 \subsection{Eigenvalues and orthogonality}
 \begin{thm}
 For a self-adjoint Sturm--Liouville problem, eigenvalues are real and eigenfunctions belonging to distinct eigenvalues are orthogonal in the weighted inner product.
@@ -99,23 +173,77 @@ For $Ay_m=\lambda_m y_m$, the same argument with two functions gives
 \]
 If $\lambda_n\ne\lambda_m$, the inner product vanishes.
 \end{proof}
-For a regular problem on a finite interval (with standard self-adjoint boundary conditions), the eigenfunctions form a complete orthogonal system in the weighted $L^2$ space. We use this completeness result without proof. The standard singular problems below also have such expansions.
+\paragraph{Repeated eigenvalues.}
+The proof only gives orthogonality for \emph{distinct} eigenvalues. If an eigenspace has dimension greater than one, we may orthogonalise a basis within it. Every linear combination in the same eigenspace remains an eigenfunction.
+
+\begin{eg}[Fourier modes as eigenfunctions]
+For $A=-d^2/dx^2$ on $[-L,L]$, impose periodic conditions $y(-L)=y(L)$ and $y'(-L)=y'(L)$. With $k_n=n\pi/L$,
+\[
+A\cos k_nx=k_n^2\cos k_nx,\qquad
+A\sin k_nx=k_n^2\sin k_nx.
+\]
+Each $k_n^2$, $n\geq1$, has two independent modes, which are already orthogonal. There is also the constant eigenfunction with eigenvalue zero. In contrast, under Dirichlet conditions on $[0,L]$, only the sine modes occur and there is no zero eigenvalue.
+\end{eg}
+
+\paragraph{Sign of the eigenvalues.}
+Multiplying $\mathcal Ly=\lambda\omega y$ by $y^*$ and integrating once by parts gives the Rayleigh quotient
+\[
+\lambda=\frac{\int_a^b(p|y'|^2+q|y|^2)\,dx-[py^*y']_a^b}
+ {\int_a^b\omega|y|^2\,dx}.
+\]
+For Dirichlet or Neumann conditions the endpoint term is zero; for periodic conditions its endpoint values cancel. If in addition $q\geq0$, then $\lambda\geq0$. For $q=0$, equality requires $y'=0$, so a zero mode exists for Neumann or periodic conditions but not for Dirichlet conditions.
+
+\begin{thm}[Completeness]
+For a regular Sturm--Liouville problem on a finite interval with standard self-adjoint boundary conditions, its eigenfunctions may be chosen to form a complete orthonormal system in the weighted $L^2$ space.
+\end{thm}
+We use completeness without proof. It is a separate assertion from reality and orthogonality: without completeness, some functions could have a component perpendicular to all the eigenfunctions. The standard singular problems considered below also admit complete expansions.
 
 \subsection{Eigenfunction expansions}
 Choose real eigenfunctions $y_n$ and put
 \[
 N_n=\int_a^b\omega y_n^2\,dx,\qquad Y_n=y_n/\sqrt{N_n}.
 \]
-Then $\langle Y_m,Y_n\rangle_\omega=\delta_{mn}$. Completeness gives
+Then $\langle Y_m,Y_n\rangle_\omega=\delta_{mn}$. To find the coefficient in an expansion $f=\sum_n a_ny_n$, multiply by $\omega y_m$ and integrate:
+\[
+\int_a^b\omega f y_m\,dx
+=\sum_n a_n\int_a^b\omega y_ny_m\,dx=a_m N_m.
+\]
+Completeness ensures the expansion recovers $f$ in mean square. Thus
 \[
 \boxed{f=\sum_n a_n y_n,\qquad
 a_n=\frac1{N_n}\int_a^b\omega f y_n\,dx.}
 \]
-For complex eigenfunctions insert the conjugate of $y_n$ in the numerator.
+For complex eigenfunctions insert the conjugate of $y_n$ in the numerator. In the normalised basis the formula is simply
+\[
+f=\sum_n \langle Y_n,f\rangle_\omega Y_n.
+\]
+For example on $[0,L]$, $y_n=\sin(n\pi x/L)$ has $N_n=L/2$. Thus
+\[
+a_n=\frac{2}{L}\int_0^L f(x)y_n(x)\,dx,
+\]
+as before.
 
-The partial sum $S_N=\sum_{n=1}^N a_n y_n$ is the best mean-square approximation from their span.
+\subsubsection{Best mean-square approximation}
+Suppose $f,y_n$ are real, and approximate $f$ by $\sum_{n=1}^N b_ny_n$. Consider the error
+\begin{align*}
+\varepsilon_N(b_1,\ldots,b_N)
+&=\int_a^b\omega\left(f-\sum_{n=1}^N b_ny_n\right)^2\,dx\\
+&=\|f\|_\omega^2-2\sum_{n=1}^N b_n\langle y_n,f\rangle_\omega
++\sum_{n=1}^N b_n^2N_n.
+\end{align*}
+Orthogonality eliminates the cross terms in the square. Thus
+\[
+\frac{\partial\varepsilon_N}{\partial b_m}
+=-2\langle y_m,f\rangle_\omega+2b_mN_m=0
+\quad\Longrightarrow\quad b_m=a_m.
+\]
+The quadratic is strictly convex since every $N_m>0$. Hence the Fourier-type projection coefficients give the unique minimum, not merely one possible approximation.
 
- $\langle y_m,f-S_N\rangle_\omega=\langle y_m,f\rangle_\omega-a_m N_m=0$ for $1\leq m\leq N$. The residual is therefore perpendicular to every vector in the finite-dimensional span. For any $v$ in that span, $f-S_N$ is orthogonal to $S_N-v$, so
+\paragraph{Geometric interpretation.}
+Let $S_N=\sum_{n=1}^N a_ny_n$. For $1\leq m\leq N$,
+\[
+\langle y_m,f-S_N\rangle_\omega=\langle y_m,f\rangle_\omega-a_mN_m=0.
+\] The residual is therefore perpendicular to every vector in the finite-dimensional span. For any $v$ in that span, $f-S_N$ is orthogonal to $S_N-v$, so
 \[
 \|f-v\|_\omega^2=\|f-S_N\|_\omega^2+\|S_N-v\|_\omega^2.
 \]
@@ -123,27 +251,81 @@ In particular
 \[
 \|f-S_N\|_\omega^2=\|f\|_\omega^2-\sum_{n=1}^N|a_n|^2N_n.
 \]
-Nonnegativity gives Bessel's inequality. Completeness makes the error tend to zero and yields Parseval's identity
-$\|f\|_\omega^2=\sum_n|a_n|^2N_n$.
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.85cm]
+\draw[->] (0,0)--(5.1,0) node[right]{$\operatorname{span}\{y_1,\ldots,y_N\}$};
+\fill (2.8,0) circle (1.3pt) node[below]{$S_N$};
+\fill (1.05,0) circle (1.3pt) node[below]{$v$};
+\fill (2.8,2.3) circle (1.3pt) node[above]{$f$};
+\draw[thick,blue] (1.05,0)--(2.8,2.3) node[midway,above left]{$f-v$};
+\draw[thick] (2.8,0)--(2.8,2.3) node[midway,right]{$f-S_N$};
+\draw (2.55,0)--(2.55,.25)--(2.8,.25);
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Bessel's inequality and Parseval's identity}
+Nonnegativity of the squared error gives
+\[
+\sum_{n=1}^N |a_n|^2N_n\leq\|f\|_\omega^2.
+\]
+Letting $N\to\infty$ yields Bessel's inequality, whether or not the system is complete. For a complete system the error tends to zero, hence
+\[
+\boxed{\int_a^b\omega|f|^2\,dx=\sum_n|a_n|^2N_n.}
+\]
+This is Parseval's identity in the weighted inner product. Completeness here means convergence in norm, not necessarily pointwise convergence.
+
+\begin{eg}
+For $f=1$ on $[0,1]$, the sine basis gives $a_n=4/(n\pi)$ for odd $n$ and zero otherwise, with $N_n=1/2$. The best approximation by the first sine alone is $S_1=(4/\pi)\sin\pi x$, with squared error
+\[
+\int_0^1 (1-S_1)^2\,dx=1-\frac{8}{\pi^2}.
+\]
+Adding more modes cannot increase the minimum error. Parseval's identity in the complete sine basis gives $\sum_{n\,\text{odd}}n^{-2}=\pi^2/8$.
+\end{eg}
 
 \subsection{Legendre's equation}
 Consider
 \[
 (1-x^2)y''-2xy'+\lambda y=0,\qquad -1<x<1,
 \]
-with $y$ bounded at $x=\pm1$. Here $p=1-x^2$, $q=0$, $\omega=1$. The regular endpoint solutions make the boundary form vanish.
+with $y$ bounded at $x=\pm1$. This equation arises by separation of variables in spherical coordinates. In Sturm--Liouville form,
+\[
+-\big((1-x^2)y'\big)'=\lambda y,
+\qquad p=1-x^2,\quad q=0,\quad \omega=1.
+\]
+Both endpoints are singular because $p(\pm1)=0$. Boundedness plays the role of the boundary condition. In fact, $(py')'=-\lambda y$ is bounded near each endpoint for a bounded solution, so $py'$ has a finite one-sided limit there. If the limit were nonzero, $y'$ would behave like a nonzero multiple of $(1-|x|)^{-1}$ and $y$ would have a logarithmic divergence. Thus $py'\to0$ at both endpoints. For any two bounded eigenfunctions the boundary expression is therefore zero.
 
 \subsubsection{Power series and eigenvalues}
-Substituting $y=\sum_{n\geq0}c_nx^n$ gives
+The ordinary point $x=0$ admits power series solutions. Write
 \[
-\sum_{n\geq0}\left((n+2)(n+1)c_{n+2}
+y=\sum_{n=0}^\infty c_nx^n,\qquad
+y'=\sum_{n=1}^\infty nc_nx^{n-1},\qquad
+y''=\sum_{n=2}^\infty n(n-1)c_nx^{n-2}.
+\]
+Substitution gives
+\begin{align*}
+0={}&\sum_{n=2}^\infty n(n-1)c_nx^{n-2}
+-\sum_{n=2}^\infty n(n-1)c_nx^n\\
+&-2\sum_{n=1}^\infty nc_nx^n
++\lambda\sum_{n=0}^\infty c_nx^n.
+\end{align*}
+Shift the index in the first sum by two; the remaining sums begin at zero since their missing coefficients vanish. Thus
+\[
+\sum_{n=0}^\infty\left((n+2)(n+1)c_{n+2}
 +(\lambda-n(n+1))c_n\right)x^n=0.
 \]
+Equate the coefficients of each power of $x$.
 Thus
 \[
 c_{n+2}=\frac{n(n+1)-\lambda}{(n+1)(n+2)}c_n.
 \]
-The recurrence advances by two indices. Thus $c_0$ determines the even solution and $c_1$ the odd solution:
+The recurrence advances by two indices; it does not determine $c_1$ from $c_0$. The two sequences of coefficients are independent:
+\[
+\begin{array}{ccccc}
+c_0&\longrightarrow c_2&\longrightarrow c_4&\longrightarrow c_6&\cdots\\
+c_1&\longrightarrow c_3&\longrightarrow c_5&\longrightarrow c_7&\cdots
+\end{array}
+\]
+Thus $c_0$ determines the even solution and $c_1$ the odd solution:
 \[
 \begin{aligned}
 y_{\rm even}&=c_0\left(1-\frac{\lambda}{2!}x^2
@@ -164,13 +346,41 @@ Bounded solutions require termination, i.e.
 \[
 \boxed{\lambda_\ell=\ell(\ell+1),\qquad \ell=0,1,2,\ldots.}
 \]
+For $\lambda=\ell(\ell+1)$, the numerator vanishes at $n=\ell$, forcing $c_{\ell+2}=c_{\ell+4}=\cdots=0$. Only the sequence of the same parity as $\ell$ terminates; set the other initial coefficient to zero to eliminate its divergent solution.
+
 The eigenfunction is a polynomial $P_\ell(x)$ of degree $\ell$, normalised by $P_\ell(1)=1$; it has parity $(-1)^\ell$.
+
+\begin{eg}[First polynomials from the recurrence]
+\begin{itemize}
+\item $\ell=0$, $\lambda=0$: $c_2=0$, giving $P_0=1$.
+\item $\ell=1$, $\lambda=2$: $c_3=0$, giving $P_1=x$.
+\item $\ell=2$, $\lambda=6$: $c_2=-3c_0$ and $c_4=0$, so $y=c_0(1-3x^2)$. Normalising at one gives $c_0=-1/2$, hence $P_2=(3x^2-1)/2$.
+\item $\ell=3$, $\lambda=12$: $c_3=-5c_1/3$ and $c_5=0$, so $y=c_1(x-5x^3/3)$. Normalising gives $c_1=-3/2$, hence $P_3=(5x^3-3x)/2$.
+\end{itemize}
+\end{eg}
 
 There are exactly $\ell$ simple zeros in $(-1,1)$. To see this, let $r_1,\ldots,r_k$ be the zeros at which $P_\ell$ changes sign. If $k<\ell$, multiplying $P_\ell$ by $\prod_{j=1}^k(x-r_j)$ gives a nonzero function of constant sign on the interval. Its integral cannot vanish, contradicting orthogonality to every polynomial of degree below $\ell$ (spanned by $P_0,\ldots,P_{\ell-1}$).
 \[
 \begin{gathered}P_0=1,\quad P_1=x,\quad P_2=\tfrac12(3x^2-1),\\
 P_3=\tfrac12(5x^3-3x),\quad P_4=\tfrac18(35x^4-30x^2+3).\end{gathered}
 \]
+
+\begin{center}
+\begin{tikzpicture}[x=3cm,y=1.25cm]
+\draw[->] (-1.15,0)--(1.2,0) node[right]{$x$};
+\draw[->] (0,-1.15)--(0,1.28);
+\draw[densely dashed] (-1,-1)--(-1,1) (1,-1)--(1,1);
+\draw[thick,black] (-1,1)--(1,1);
+\draw[thick,blue] (-1,-1)--(1,1);
+\draw[thick,teal,domain=-1:1,samples=80,smooth] plot (\x,{(3*\x*\x-1)/2});
+\draw[thick,red,domain=-1:1,samples=80,smooth] plot (\x,{(5*\x^3-3*\x)/2});
+\node[above] at (-.7,1){$P_0$};
+\node[blue,below right] at (.55,.55){$P_1$};
+\node[teal,below] at (0,-.5){$P_2$};
+\node[red,above left] at (-.45,.45){$P_3$};
+\node[below] at (-1,0){$-1$};\node[below] at (1,0){$1$};
+\end{tikzpicture}
+\end{center}
 
 \subsubsection{Useful identities}
 \[
@@ -192,17 +402,50 @@ Let $w=(x^2-1)^\ell$. It satisfies $(x^2-1)w'=2\ell xw$. Differentiate this iden
 Thus $w^{(\ell)}$ satisfies Legendre's equation. Since
 $w=(x-1)^\ell(x+1)^\ell$, its $\ell$th derivative at $1$ is $2^\ell\ell!$; the factor in Rodrigues' formula normalises it to one.
 
+\paragraph{Generating function.}
+The identity
+\[
+S(x,t)=(1-2xt+t^2)^{-1/2}=\sum_{\ell\geq0} P_\ell(x)t^\ell
+\]
+provides another way to compute the polynomials. Apply the binomial expansion to $u=2xt-t^2$:
+\[
+(1-u)^{-1/2}=1+\frac u2+\frac{3u^2}8+\frac{5u^3}{16}
++\frac{35u^4}{128}+O(u^5).
+\]
+Collect powers of $t$ rather than $u$:
+\begin{align*}
+S(x,t)={}&1+xt+\left(-\tfrac12+\tfrac32x^2\right)t^2\\
+&+\left(-\tfrac32x+\tfrac52x^3\right)t^3\\
+&+\left(\tfrac38-\tfrac{15}4x^2+\tfrac{35}8x^4\right)t^4+O(t^5).
+\end{align*}
+The coefficient of $t^\ell$ is $P_\ell(x)$, recovering $P_0$ through $P_4$ in a single calculation.
+
 \paragraph{Recurrences from the generating function.}
 Write $S=(1-2xt+t^2)^{-1/2}=\sum P_\ell(x)t^\ell$.
 The generating function is derived geometrically in the Laplace equation chapter. Differentiating with respect to $t$ gives
 \[
  (1-2xt+t^2)S_t=(x-t)S.
 \]
-Comparing the coefficients of $t^\ell$ yields the three-term recurrence. For the derivative recurrence, $S_x=t(1-2xt+t^2)^{-3/2}$ gives
+Expand both sides:
+\[
+\begin{aligned}
+\sum_{j\geq1}jP_jt^{j-1}
+-2x\sum_{j\geq1}jP_jt^j
++\sum_{j\geq1}jP_jt^{j+1}
+&=x\sum_{j\geq0}P_jt^j
+-\sum_{j\geq0}P_jt^{j+1}.
+\end{aligned}
+\]
+For $\ell\geq1$, equating coefficients of $t^\ell$,
+\[
+(\ell+1)P_{\ell+1}-2x\ell P_\ell+(\ell-1)P_{\ell-1}
+=xP_\ell-P_{\ell-1}.
+\]
+Rearranging yields the three-term recurrence. For the derivative recurrence, $S_x=t(1-2xt+t^2)^{-3/2}$ gives
 \[
  (t^{-1}-t)S_x=2tS_t+S.
 \]
-Comparing coefficients of $t^\ell$ gives the stated identity for $\ell\geq1$. In particular the polynomials can be generated successively from $P_0=1$ and $P_1=x$.
+On the left the coefficient of $t^\ell$ is $P'_{\ell+1}-P'_{\ell-1}$; on the right it is $(2\ell+1)P_\ell$. This proves the derivative recurrence for $\ell\geq1$. In particular the polynomials can be generated successively from $P_0=1$ and $P_1=x$.
 
 \subsubsection{Norm and expansion}
 Orthogonality follows from Sturm--Liouville theory. To compute the norm, Rodrigues' formula gives the leading coefficient $(2\ell)!/(2^\ell(\ell!)^2)$. Integrating by parts $\ell$ times,
@@ -224,7 +467,14 @@ Thus
 a_\ell=\frac{2\ell+1}{2}\int_{-1}^1 f(x)P_\ell(x)\,dx.}
 \]
 \begin{eg}
-Since $x^2=(1+2P_2)/3$, the polynomial $15x^2/2-3/2$ is simply $1+5P_2(x)$.
+Expand $f(x)=\frac{15}{2}x^2-\frac32$ in Legendre polynomials. Since $f$ is even, the odd coefficients vanish. Since the polynomials $P_0,P_1,P_2$ span the space of polynomials of degree at most two, $a_\ell=0$ for $\ell>2$. The remaining coefficients are
+\begin{align*}
+a_0&=\frac12\int_{-1}^1\left(\frac{15}2x^2-\frac32\right)dx=1,\\
+a_2&=\frac52\int_{-1}^1\left(\frac{15}2x^2-\frac32\right)
+\frac{3x^2-1}{2}\,dx\\
+&=\frac58\int_{-1}^1(45x^4-24x^2+3)\,dx=5.
+\end{align*}
+Hence $f=P_0+5P_2$. For this polynomial we could alternatively recognise $x^2=(1+2P_2)/3$ directly.
 \end{eg}
 
 \newpage
@@ -235,9 +485,45 @@ Suppose $\mathcal L y=f$ with homogeneous boundary conditions, and $\mathcal L y
 c_n=\frac{a_n}{\lambda_n}
 =\frac{\int_a^b f(\xi)y_n(\xi)\,d\xi}{\lambda_n N_n}.
 \]
-This requires nonzero eigenvalues. If $\lambda_n=0$, the corresponding numerator must vanish for solvability, and the solution is nonunique in the zero eigenspace.
+Notice the cancellation of the weight in the numerator: it is $f/\omega$, not $f$, that is being expanded in the weighted space. For nonzero eigenvalues the resulting solution is
+\[
+\boxed{y(x)=\sum_n\frac{y_n(x)}{\lambda_nN_n}
+\int_a^b f(\xi)y_n(\xi)\,d\xi.}
+\]
+The same qualifications about convergence and termwise differentiation as in the Fourier case apply.
 
-For $(\mathcal L-\mu\omega)y=f$, simply replace $\lambda_n$ in the denominator by $\lambda_n-\mu$.
+\subsubsection{Zero eigenvalues and shifted operators}
+If $\lambda_n=0$, projection of the equation onto $y_n$ gives
+\[
+0=\int_a^b f(x)y_n(x)\,dx.
+\]
+This is the compatibility condition; whenever a solution exists, its component along $y_n$ is arbitrary.
+
+For $(\mathcal L-\mu\omega)y=f$, the eigenfunctions are unchanged, and the projected equations become
+\[
+(\lambda_n-\mu)c_n=a_n.
+\]
+Thus the denominator in the solution formula becomes $\lambda_n-\mu$. If $\mu$ is an eigenvalue, the forcing must be orthogonal (in the sense above) to its entire eigenspace.
+
+\begin{eg}[Inhomogeneous Legendre equation]
+Let $\mathcal L y=-((1-x^2)y')'$, with boundedness at both endpoints. Solve
+\[
+(\mathcal L-1)y=\frac{15}2x^2-\frac32=P_0+5P_2.
+\]
+Since $\lambda_0=0$ and $\lambda_2=6$,
+\[
+c_0=\frac1{0-1}=-1,\qquad c_2=\frac5{6-1}=1.
+\]
+All other coefficients are zero, and
+\[
+y=-P_0+P_2=\frac32(x^2-1).
+\]
+If the shift were $\mu=6$, the same forcing would not admit a bounded solution: the equation for the $P_2$ coefficient would read $0\cdot c_2=5$.
+
+For the unshifted operator, $\mathcal Ly=1$ is also incompatible (the $P_0$ component is nonzero). But $\mathcal Ly=P_2$ has the family $y=P_2/6+C$, because $\mathcal L P_0=0$.
+\end{eg}
+
+\subsubsection{Integral representation}
 
 Substitution of the projection coefficients gives, formally,
 \[
@@ -253,5 +539,21 @@ Under conditions justifying this interchange, we obtain
 \boxed{y(x)=\int_a^bG(x,\xi)f(\xi)\,d\xi,\quad
 G(x,\xi)=\sum_n\frac{y_n(x)y_n(\xi)}{\lambda_n N_n}.}
 \]
-The kernel $G$ represents the inverse of $\mathcal L$ with the specified boundary conditions. It is symmetric for a real self-adjoint problem. We return to this Green's function construction in Section 7.
+The kernel $G$ represents the inverse of $\mathcal L$ with the specified boundary conditions. It depends on the operator and boundary conditions, not on the source $f$. For a real self-adjoint problem $G(x,\xi)=G(\xi,x)$, immediately from its eigenfunction expansion. In the complex case the second eigenfunction in the numerator is conjugated.
+
+\begin{eg}[The Dirichlet problem revisited]
+For $-y''=f$ on $[0,L]$ with $y(0)=y(L)=0$, we have $y_n=\sin(n\pi x/L)$, $N_n=L/2$ and $\lambda_n=(n\pi/L)^2$. Therefore
+\[
+G(x,\xi)=\frac{2L}{\pi^2}\sum_{n=1}^\infty
+\frac{\sin(n\pi x/L)\sin(n\pi\xi/L)}{n^2}.
+\]
+This series is absolutely and uniformly convergent. Inserting $f=1$ recovers the quadratic solution from Chapter 1. We will derive the same kernel directly in Section 7:
+\[
+G(x,\xi)=\begin{cases}
+x(L-\xi)/L,&x\leq\xi,\\
+\xi(L-x)/L,&x\geq\xi.
+\end{cases}
+\]
+For fixed $\xi$, this is a piecewise linear function vanishing at both endpoints. The eigenfunction representation and the piecewise expression describe the same inverse operator.
+\end{eg}
 
