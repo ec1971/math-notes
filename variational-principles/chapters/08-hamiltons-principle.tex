@@ -1,7 +1,17 @@
 % !TeX root = ../main.tex
 \section{Hamilton's principle}
 \subsection{The action}
-For $N$ particles with positions $\mathbf r_1,\ldots,\mathbf r_N$, a configuration is a point in $\mathbb R^{3N}$. Instead of Cartesian coordinates we may use generalised coordinates $q=(q_1,\ldots,q_n)$ which describe the same configurations (or the allowed configurations of a constrained system). The velocity of each particle follows from the chain rule, so the kinetic and potential energies can be expressed in terms of $(q,\dot q,t)$.
+For $N$ particles, a configuration consists of the positions $\mathbf r_1,\ldots,\mathbf r_N$ and is a point in $\mathbb R^{3N}$. Instead of Cartesian coordinates, use generalised coordinates $q=(q_1,\ldots,q_n)$ to describe the configurations allowed by the constraints. The chain rule expresses each particle velocity, and hence the energies, in terms of $(q,\dot q,t)$.
+
+For a time-independent coordinate map $\mathbf r_a=\mathbf r_a(q)$,
+\[
+ \dot{\mathbf r}_a=\sum_i\frac{\partial\mathbf r_a}{\partial q_i}\dot q_i,
+ \qquad
+ T=\frac12\sum_{i,j}M_{ij}(q)\dot q_i\dot q_j,
+ \quad M_{ij}=\sum_a m_a\frac{\partial\mathbf r_a}{\partial q_i}
+ \cdot\frac{\partial\mathbf r_a}{\partial q_j}.
+\]
+The mass matrix is symmetric and positive definite for independent regular coordinates. If the system has fewer degrees of freedom than $3N$, the coordinates can incorporate ideal holonomic constraints directly.
 
 \begin{defi}
 For ordinary mechanical systems the Lagrangian is $L=T-V$, the difference of kinetic and potential energies. The action of a path $q(t)$ is
@@ -25,6 +35,43 @@ For a particle at $\mathbf r$, $L=\frac12m|\dot{\mathbf r}|^2-V(\mathbf r,t)$. I
 Thus the Euler--Lagrange equations give $m\ddot{\mathbf r}=-\nabla V$. The variational principle reproduces Newton's law without needing a separate force equation in each generalized coordinate.
 \end{eg}
 
+\paragraph{Why generalised coordinates work.}
+For a velocity-independent potential and a time-independent regular coordinate map, write $\mathbf R_{ai}=\partial\mathbf r_a/\partial q_i$. The chain rule implies
+\[
+ \frac{\partial\dot{\mathbf r}_a}{\partial\dot q_i}=\mathbf R_{ai},
+ \qquad
+ \frac{\partial\dot{\mathbf r}_a}{\partial q_i}
+ =\frac{d}{dt}\mathbf R_{ai}.
+\]
+Consequently,
+\[
+ \begin{aligned}
+ \frac{\partial T}{\partial\dot q_i}&=\sum_a m_a\dot{\mathbf r}_a\cdot\mathbf R_{ai},\\
+ \frac{d}{dt}\frac{\partial T}{\partial\dot q_i}
+ -\frac{\partial T}{\partial q_i}
+ &=\sum_a m_a\ddot{\mathbf r}_a\cdot\mathbf R_{ai}.
+ \end{aligned}
+\]
+Also $\partial V/\partial q_i=\sum_a\nabla_a V\cdot\mathbf R_{ai}$. Hence the Euler--Lagrange equations are the projections
+\[
+ \sum_a(m_a\ddot{\mathbf r}_a+\nabla_a V)\cdot\mathbf R_{ai}=0.
+\]
+For unconstrained coordinates these are equivalent to Newton's equations. For ideal constraints the constraint forces do no virtual work on admissible displacements $\delta\mathbf r_a=\sum_i\mathbf R_{ai}\delta q_i$, so their contribution vanishes from these projections.
+
+\begin{eg}[Simple pendulum]
+For a bob of mass $m$ on a rigid rod of length $\ell$, take $\phi$ measured from the downward vertical. Then
+\[
+ \mathbf r=(\ell\sin\phi,-\ell\cos\phi),\quad
+ T=\tfrac12m\ell^2\dot\phi^2,\quad V=-mg\ell\cos\phi.
+\]
+The Lagrangian equation gives
+\[
+ m\ell^2\ddot\phi+mg\ell\sin\phi=0.
+\]
+No tension variable is needed: the length constraint is already built into the coordinate. For small angles, $\sin\phi\approx\phi$, giving $\ddot\phi+(g/\ell)\phi=0$.
+\end{eg}
+
+\subsection{First integrals and the energy}
 If $q_i$ is cyclic (absent explicitly from $L$), then its conjugate momentum
 $p_i=L_{\dot q_i}$ is conserved. If $L$ has no explicit time dependence, the Beltrami identity gives the conserved quantity
 \[
@@ -36,7 +83,13 @@ The identity follows directly by differentiating the energy expression:
 \]
 In a time-independent coordinate system, $T=\frac12M_{ij}(q)\dot q_i\dot q_j$ is quadratic in velocities. If $V$ is velocity-independent then $p_i=T_{\dot q_i}$ and $\dot q_i p_i=2T$, giving $E=T+V$. In more general Lagrangians the expression $p\cdot\dot q-L$ need not have this form.
 \begin{eg}[Central force]
-For planar motion in a central potential $V(r)$,
+For planar motion in a central potential $V(r)$, take
+$\mathbf r=(r\cos\theta,r\sin\theta)$. Differentiating,
+\[
+ \dot{\mathbf r}=\dot r(\cos\theta,\sin\theta)+
+ r\dot\theta(-\sin\theta,\cos\theta).
+\]
+The two unit vectors are orthogonal, so $|\dot{\mathbf r}|^2=\dot r^2+r^2\dot\theta^2$. Thus
 \[
  L=\tfrac12m(\dot r^2+r^2\dot\theta^2)-V(r).
 \]
@@ -52,19 +105,33 @@ so
 \[
  m\ddot r=mr\dot\theta^2-V'(r)=\frac{mh^2}{r^3}-V'(r)=-V_{\mathrm{eff}}'(r).
 \]
-This agrees with the energy reduction, including at a radial turning point where dividing by $\dot r$ would be invalid. Radial motion is motion in the effective potential, not $V$ alone.
+This agrees with the energy reduction, including at a radial turning point where dividing by $\dot r$ would be invalid. Radial motion is motion in the effective potential, not $V$ alone. In particular the energy equation restricts motion to $V_{\mathrm{eff}}(r)\le E$. On a monotonic radial segment,
+\[
+ \dot r=\pm\sqrt{2(E-V_{\mathrm{eff}}(r))/m},
+ \qquad \dot\theta=h/r^2.
+\]
+The sign changes at ordinary radial turning points. A circular orbit instead requires $\dot r=\ddot r=0$, hence $V'_{\mathrm{eff}}(r)=0$ as well as $E=V_{\mathrm{eff}}(r)$.
 \end{eg}
-\subsection{The Hamiltonian}
+\subsection{The Hamiltonian and conjugate momenta}
 The Euler--Lagrange equations use positions and velocities. The alternative formulation uses positions and conjugate momenta as independent variables. For fixed $q,t$, perform the partial Legendre transform
 \[
  H(q,p,t)=\sup_v\{p\cdot v-L(q,v,t)\}.
 \]
+This is a Legendre transform in the velocity variables only: the coordinates and time are parameters. In particular the ordinary energy expression $p\cdot\dot q-L$ is not yet a function of $(q,p,t)$ until the velocities have been eliminated.
+
 Assume a convex velocity domain, positive definite velocity Hessian, and an interior solution of $p=L_{\dot q}$. Under these conditions the stationary velocity uniquely attains the supremum. Locally the inverse function theorem makes $v=\dot q(q,p,t)$ a smooth function. Thus
 \[
  H(q,p,t)=p\cdot\dot q-L(q,\dot q,t),\qquad
  p_i=\frac{\partial L}{\partial\dot q_i},
 \]
 where $\dot q$ on the right is expressed in terms of $(q,p,t)$.
+For the quadratic kinetic energy above with velocity-independent potential,
+\[
+ p=M(q)\dot q,\qquad \dot q=M(q)^{-1}p,
+ \qquad H(q,p,t)=\tfrac12 p^TM(q)^{-1}p+V(q,t).
+\]
+This formula follows by substituting into both terms of the transform, not by replacing each $\dot q_i$ directly by $p_i$.
+
 \begin{eg}
 For a particle $L=\frac12m|\dot{\mathbf r}|^2-V$, we have $\mathbf p=m\dot{\mathbf r}$ and $H=|\mathbf p|^2/(2m)+V$. For the central force example, conjugate momenta are not both Cartesian momentum components:
 \[
@@ -96,11 +163,17 @@ Taking the total differential,
  &=\dot q\cdot dp-L_q\cdot dq-L_t\,dt.
  \end{aligned}
 \]
-The $d\dot q$ terms cancel by definition of momentum. Comparing coefficients and using $\dot p=L_q$ proves the equations. Finally,
+The $d\dot q$ terms cancel by definition of momentum. Since $(q,p,t)$ are independent variables, comparing coefficients gives the three identities
+\[
+ H_{p_i}=\dot q_i,\qquad H_{q_i}=-L_{q_i},\qquad H_t=-L_t.
+\]
+In particular $H_{q_i}$ is taken with $p$ fixed, whereas $L_{q_i}$ is taken with $\dot q$ fixed. The velocity-derivative cancellation is why these are nevertheless equal up to sign. Together with $\dot p_i=L_{q_i}$ they give Hamilton's equations. Conversely, the first Hamilton equation reconstructs the velocity by the inverse Legendre map, and the second then gives $dL_{\dot q_i}/dt=L_{q_i}$; hence the equivalence. Finally,
 \[
  \frac{dH}{dt}=\sum_i(H_{q_i}H_{p_i}-H_{p_i}H_{q_i})+H_t=H_t.
 \]
 \end{proof}
+The identity $H_t=-L_t$ also shows that the two statements of energy conservation agree. A Hamiltonian may depend explicitly on time; Hamilton's equations then still hold, but $H$ need not be conserved.
+
 The $n$ second-order Lagrangian equations are replaced by $2n$ first-order equations on phase space, with independent coordinates $(q,p)$.
 
 \begin{eg}[Hamiltonian central-force equations]
@@ -112,11 +185,42 @@ For the preceding Hamiltonian, differentiation at fixed $p$ or fixed $q$ as appr
 Thus the four first-order equations reproduce the radial equation and angular momentum conservation. The absence of $\theta$ from $H$ makes its conjugate momentum constant directly.
 \end{eg}
 
+\newpage
+\begin{eg}[A harmonic oscillator in phase space]
+For $L=\tfrac12m\dot q^2-\tfrac12 kq^2$,
+\[
+ p=m\dot q,\quad H=\frac{p^2}{2m}+\frac12kq^2,
+ \qquad \dot q=\frac pm,\quad \dot p=-kq.
+\]
+Eliminating $p$ gives $m\ddot q=-kq$. On a fixed energy level $E>0$, the phase-space trajectory is the ellipse
+\[
+ \frac{q^2}{2E/k}+\frac{p^2}{2mE}=1.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\draw[->] (-2.6,0)--(2.6,0) node[right]{$q$};
+\draw[->] (0,-1.65)--(0,1.65) node[above]{$p$};
+\draw[thick] (0,0) ellipse (2 and 1.2);
+\draw[->,thick] (1.414,.849) arc[start angle=45,end angle=22,x radius=2,y radius=1.2];
+\draw[->,thick] (-1.414,-.849) arc[start angle=225,end angle=202,x radius=2,y radius=1.2];
+\node[above right] at (1.35,.95){$H=E$};
+\end{tikzpicture}
+\end{center}
+The flow is clockwise: at $q>0,p=0$, $\dot p<0$, and at $q=0,p>0$, $\dot q>0$. A point of the phase plane specifies both the position and the velocity.
+\end{eg}
+
+\subsection{The canonical action}
 Equivalently, vary the canonical action
 \[
  \mathcal S[q,p]=\int_{t_1}^{t_2}(p\cdot\dot q-H(q,p,t))\,dt
 \]
-with $q$ fixed at the endpoints but $p$ free. Integration by parts gives
+with $q$ fixed at the endpoints but $p$ free. Before integration by parts the variation is
+\[
+ \delta\mathcal S=\int_{t_1}^{t_2}
+ \bigl(\delta p\cdot\dot q+p\cdot\delta\dot q
+ -H_p\cdot\delta p-H_q\cdot\delta q\bigr)\,dt.
+\]
+The term $p\cdot\delta\dot q$ gives $[p\cdot\delta q]_{t_1}^{t_2}=0$ and $-\dot p\cdot\delta q$; there is no analogous boundary term in $p$ because the integrand contains no $\dot p$. Integration by parts gives
 \[
  \delta\mathcal S=\int_{t_1}^{t_2}
  \bigl((\dot q-H_p)\cdot\delta p-(\dot p+H_q)\cdot\delta q\bigr)\,dt,

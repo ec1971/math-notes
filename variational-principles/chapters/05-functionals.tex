@@ -4,6 +4,8 @@
 \begin{defi}
 A functional $I:\mathcal C\to\mathbb R$ assigns a real number to each function in an admissible class $\mathcal C$. We write $I[y]$ to distinguish its argument (an entire function) from the argument of an ordinary function. It may also depend on several functions, as in $I[y_1,\ldots,y_n]$.
 \end{defi}
+We use $C^k([a,b])$ for functions with $k$ continuous derivatives, and $C^\infty$ for smooth functions.
+
 A principal example is an integral depending on the value and derivative of the unknown function. Consider
 \[
  I[y]=\int_a^b f(y(x),y'(x),x)\,dx,
@@ -24,6 +26,13 @@ with sufficiently smooth $f$ and admissible $y\in C^1([a,b])$. To investigate st
 \node at (3.35,1.25) {$y$};\node at (3.2,2.45) {$y+\epsilon\eta$};
 \end{tikzpicture}
 \end{center}
+\paragraph{Admissible functions and directions.}
+The endpoint conditions define an affine space, not a vector space (unless $A=B=0$). The difference of two admissible functions belongs to the vector space
+\[
+ \mathcal V=\{\eta\in C^1([a,b]):\eta(a)=\eta(b)=0\}.
+\]
+Thus choosing $\eta\in\mathcal V$ makes $y+\epsilon\eta$ admissible for both signs of $\epsilon$. We hold $a,b$ fixed throughout.
+
 The perturbation changes both $y$ and its derivative: $y_\epsilon'=y'+\epsilon\eta'$. Taylor's theorem in the first two arguments of $f$ gives, for fixed smooth $y,\eta$,
 \[
  \begin{aligned}
@@ -43,6 +52,12 @@ Integrating by parts,
 \[
  \delta I[y;\eta]=[f_{y'}\eta]_a^b+
  \int_a^b\left(f_y-\frac{d}{dx}f_{y'}\right)\eta\,dx.
+\]
+\paragraph{Partial and total derivatives.}
+Temporarily write the integrand as $f(u,v,x)$, with three independent arguments. Substitution of $u=y(x)$ and $v=y'(x)$ takes place \emph{after} taking the partial derivatives. For example, if $f=xyy'^2$ then
+\[
+ f_y=xy'^2,\qquad f_{y'}=2xyy',\qquad
+ \frac{d}{dx}f_{y'}=2yy'+2xy'^2+2xyy''.
 \]
 All partial derivatives of $f$ are evaluated along $(y(x),y'(x),x)$. The derivative $d/dx$ is a total derivative.
 
@@ -71,8 +86,30 @@ For $y\in C^2$ with fixed endpoints and sufficiently smooth $f$, $y$ is stationa
 \begin{proof}
 The boundary term vanishes by the endpoint conditions. Apply the fundamental lemma to the remaining integral. Conversely, the differential equation makes this integral vanish for every variation.
 \end{proof}
+\paragraph{Stationarity and extrema.}
+The Euler--Lagrange equation characterises stationarity, not minimality. For instance, on functions with zero endpoint values,
+\[
+ I_+[y]=\int_a^b y'^2\,dx,\qquad I_-[y]=-\int_a^b y'^2\,dx
+\]
+both give $y''=0$, hence $y=0$. But the first has a global minimum there, while the second has a global maximum. The question of classification is separate from obtaining the candidates.
+
+\paragraph{Free endpoint values.}
 If an endpoint value is free, the corresponding $\eta$ need not vanish there. The boundary term then gives the natural boundary condition $f_{y'}=0$ at that endpoint. Prescribing an endpoint derivative instead does not force $\eta$ itself to vanish.
 
+\begin{eg}[A natural endpoint condition]
+Minimise $I[y]=\frac12\int_0^1(y'^2+2y)\,dx$ with $y(0)=0$ but $y(1)$ free. Then
+\[
+ \delta I=[y'\eta]_0^1+\int_0^1(1-y'')\eta\,dx.
+\]
+First choose variations supported in $(0,1)$, giving $y''=1$. Next vary $\eta(1)$ independently: $y'(1)=0$. Thus
+\[
+ y=\tfrac12 x^2-x.
+\]
+The two boundary conditions come from different sources: $y(0)=0$ is imposed on the class; $y'(1)=0$ follows from stationarity. Indeed, for any admissible $\eta$, the exact change is $\delta I+\frac12\int\eta'^2=\frac12\int\eta'^2$, so this candidate is the unique minimiser.
+\end{eg}
+If instead $y'(1)$ is prescribed, then $\eta'(1)=0$ but $\eta(1)$ can still be arbitrary; for a first-derivative functional this still yields the natural condition at a free endpoint value. For example, if $f=\sqrt{1+y'^2}$ and prescribed endpoint slopes are zero, then $f_{y'}=0$ there for every admissible curve, so the boundary term vanishes. Additional endpoint conditions may overdetermine the differential equation.
+
+\subsection{Several dependent variables}
 For a vector-valued function $y=(y_1,\ldots,y_n)$, the first variation is
 \[
  \delta I=[\textstyle\sum_i f_{y_i'}\eta_i]_a^b+
@@ -98,6 +135,16 @@ Integrating once,
  y'=\frac{k}{\sqrt{1-k^2}},\quad |k|<1.
 \]
 Hence $y=mx+c$, with $m=(B-A)/(b-a)$ and $c=A-ma$.
+There is also a direct sufficiency argument in the graph class. The function $F(v)=\sqrt{1+v^2}$ is strictly convex:
+\[
+ F''(v)=(1+v^2)^{-3/2}>0.
+\]
+Its supporting tangent at the constant slope $m$ gives
+\[
+ F(y')\ge F(m)+F'(m)(y'-m).
+\]
+Integrating, the last term vanishes because $\int_a^b y'\,dx=B-A=m(b-a)$. Equality requires $y'=m$ everywhere. This is the same convexity argument as for ordinary functions in Section~2, applied under the integral.
+
 The graph parametrization excludes paths that turn back in $x$ or have a vertical segment; it is not a proof for all plane curves.
 
 More generally, use a regular parametrised curve $\mathbf r(t)$ joining the two points. The length is
@@ -110,6 +157,15 @@ Writing $\mathbf r=(x,y)$ and $v=\sqrt{\dot x^2+\dot y^2}$, the two equations ar
  \frac{d\mathbf r}{ds}=\frac{\dot{\mathbf r}}{v}=(c_1,c_2),\qquad
  \mathbf r(s)=\mathbf r(0)+s(c_1,c_2).
 \]
+\paragraph{Reparametrisation.}
+If $t=\phi(u)$ is a smooth increasing change of parameter, then
+\[
+ \int\left|\frac{d\mathbf r}{du}\right|du
+ =\int|\dot{\mathbf r}(\phi(u))|\phi'(u)\,du
+ =\int|\dot{\mathbf r}(t)|\,dt.
+\]
+The geometric length does not depend on how quickly the curve is traversed. In particular the Euler--Lagrange equation determines the direction of motion, not the speed. The unit tangent equation is equivalent to zero curvature, not necessarily to $\ddot{\mathbf r}(t)=0$.
+
 After deriving the equation, one may choose arc length as parameter, giving $\mathbf r''(s)=0$. Choosing arc length before varying would obscure the dependence of the interval on the curve.
 
 The straight segment is indeed globally shortest, since
