@@ -1,73 +1,309 @@
 % !TeX root = ../main.tex
-\section{Stationary points and the calculus of variations}
+% Primary: Zixuan Zhang, Variational Principles, chapter 1 (lecture 1).
+\section[Stationary points and the calculus of variations]{Stationary points and the\texorpdfstring{\\}{ }calculus of variations}
+
 \subsection{Motivation: shortest paths}
-The shortest path between two points in the plane is a straight line; on a sphere it is an arc of a great circle. On a general surface the corresponding problem is to determine a curve of least length. Even in the plane, if the curve is given by $y=y(x)$, its length is
+
+The shortest path between two points in the plane is a straight line;
+on a sphere it is a shorter arc of a great circle (not unique for
+antipodal points). On a general surface the corresponding problem is
+to determine a curve of least length among curves lying on the surface.
+
+For a differentiable parametrized curve $\mathbf r(t)$, $a\le t\le b$,
+the local displacement is $\mathbf r'(t)\,dt$. Thus its length is
 \[
- I[y]=\int_a^b\sqrt{1+y'(x)^2}\,dx.
+ L[\mathbf r]=\int_a^b|\mathbf r'(t)|\,dt.
 \]
-The unknown is now a function rather than a finite collection of numbers. The calculus of variations extends the usual conditions for stationary points to such problems.
+In the plane, a curve which is a graph can be parametrized by its
+horizontal coordinate, $\mathbf r(x)=(x,y(x))$. Then
+\[
+ \boxed{L[y]=\int_a^b\sqrt{1+y'(x)^2}\,dx.}
+\]
+The endpoint conditions are $y(a)=A$ and $y(b)=B$ for the two
+prescribed endpoints. Each choice of the entire function $y$ produces
+one real number $L[y]$.
+
+\begin{defi}
+A \emph{functional} is a map from a class of functions to the real
+numbers. In an extremum problem the admissible class incorporates
+the required regularity and boundary or other constraints.
+\end{defi}
+The unknown in the shortest-path problem is not a finite collection
+of numbers but a function. The calculus of variations extends
+the stationary-point methods of ordinary calculus to such problems.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.85cm,>=stealth]
+ \draw[->] (-.25,0)--(5.6,0) node[right]{$x$};
+ \draw[->] (0,-.1)--(0,3.3) node[above]{$y$};
+ \coordinate (A) at (.65,.75); \coordinate (B) at (4.9,2.4);
+ \draw[dotted] (A)--(.65,0) node[below]{$a$};
+ \draw[dotted] (B)--(4.9,0) node[below]{$b$};
+ \draw[thick] (A)--(B);
+ \draw[gray,thick] (A)..controls (1.8,3.3) and (3.2,3.25)..(B);
+ \draw[gray,thick] (A)..controls (2.4,.15) and (3.35,1.05)..(B);
+ \fill (A) circle(1.5pt) node[left]{$(a,A)$};
+ \fill (B) circle(1.5pt) node[right]{$(b,B)$};
+ \node[above] at (2.85,2.8){$y(x)$};
+ \node[above left] at (3.6,1.95){$y_0(x)$};
+\end{tikzpicture}
+
+\small Admissible curves with fixed endpoints. The straight segment
+$y_0$ minimizes length among them.
+\end{center}
+
+In fact, writing $\mathbf r(b)-\mathbf r(a)=\int_a^b\mathbf r'(t)\,dt$,
+the triangle inequality yields
+\[
+ |\mathbf r(b)-\mathbf r(a)|\le\int_a^b|\mathbf r'(t)|\,dt.
+\]
+The straight segment attains equality, proving its minimality.
+The task for a general functional is to obtain such a conclusion
+even when an elementary inequality is unavailable.
 
 \subsection{Review of stationary points}
-Let $f:U\subseteq\mathbb R^n\to\mathbb R$ be twice continuously differentiable on an open set. Taylor's theorem gives
+
+Let $f:U\subseteq\mathbb R^n\to\mathbb R$, with $U$ open.
+The first-order information at $\mathbf a$ is encoded by the
+gradient. In a direction $h\in\mathbb R^n$, the chain rule gives
 \[
- f(x+h)=f(x)+\nabla f(x)\cdot h+
- \frac12 h^TH(x)h+o(|h|^2),
- \qquad H_{ij}=\frac{\partial^2 f}{\partial x_i\partial x_j}.
+ \left.\frac{d}{dt}f(\mathbf a+th)\right|_{t=0}
+ =\nabla f(\mathbf a)\cdot h.
 \]
+At a local extremum in the interior of $U$, the one-variable
+restriction $t\mapsto f(\mathbf a+th)$ has an extremum at $0$,
+so its derivative vanishes for every $h$. Taking the coordinate
+directions (or $h=\nabla f(\mathbf a)$) gives $\nabla f(\mathbf a)=0$.
+
 \begin{defi}
-A stationary point is an interior point $x$ with $\nabla f(x)=0$.
+A point $\mathbf a\in U$ is \emph{stationary} if
+$\nabla f(\mathbf a)=0$.
+A strict local minimum satisfies $f(\mathbf a+h)>f(\mathbf a)$ for
+every sufficiently small nonzero $h$; a strict local maximum
+satisfies the reverse inequality. A saddle point here is a stationary
+point with both larger and smaller values arbitrarily near it.
 \end{defi}
-At an interior local extremum every directional derivative vanishes. In particular,
+The stationarity condition is necessary for an interior extremum,
+not sufficient. To discriminate between the cases, examine the
+first remaining terms of the Taylor expansion.
+
+\subsection{Classification by the Hessian}
+
+Suppose $f\in C^2(U)$. The Hessian matrix is
 \[
- \left.\frac{d}{dt}f(x+th)\right|_{t=0}=\nabla f(x)\cdot h=0
- \qquad(h\in\mathbb R^n),
+ H(\mathbf a)_{ij}=\frac{\partial^2f}
+ {\partial x_i\partial x_j}(\mathbf a).
 \]
-so $\nabla f(x)=0$. The converse is false; classification depends on the first nonvanishing term of the Taylor expansion.
+It is real symmetric by equality of mixed partial derivatives.
+To see why it occurs, for a fixed displacement $h$ set
+$g(t)=f(\mathbf a+th)$, $0\le t\le1$. Then
+\[
+ g'(t)=h_i\partial_i f(\mathbf a+th),\qquad
+ g''(t)=h_i H_{ij}(\mathbf a+th)h_j.
+\]
+The one-variable integral remainder gives
+\[
+ g(1)=g(0)+g'(0)+\int_0^1(1-t)g''(t)\,dt.
+\]
+Separating $H(\mathbf a)$ from the Hessian in the integral,
+\[
+ \boxed{\begin{aligned}
+ f(\mathbf a+h)={}&f(\mathbf a)+\nabla f(\mathbf a)\cdot h\\
+ &+\tfrac12 h^TH(\mathbf a)h+o(|h|^2).
+ \end{aligned}}
+\]
+Indeed the remaining integral is bounded in magnitude by
+\[
+ \tfrac12 |h|^2\sup_{0\le t\le1}
+ \|H(\mathbf a+th)-H(\mathbf a)\|=o(|h|^2)
+\]
+by continuity. In particular the estimate is uniform over the
+direction of $h$. With $f\in C^3$ the remainder is $O(|h|^3)$,
+as in the lecture's Taylor expansion.
+
+At a stationary point, translate the coordinate origin to $\mathbf a$.
+Then with $h=\mathbf x-\mathbf a$ the quadratic term is
+$\tfrac12 h_iH_{ij}h_j$. By the spectral theorem (Vectors and
+Matrices), take an orthogonal matrix $R$ whose columns are
+orthonormal eigenvectors of $H(\mathbf a)$:
+\[
+ H'=R^THR=\operatorname{diag}(\lambda_1,\ldots,\lambda_n).
+\]
+If desired, changing the sign of one eigenvector ensures $\det R=1$.
+Writing $h=Rh'$ in components gives
+\[
+ \begin{aligned}
+ h_iH_{ij}h_j
+ &=R_{ik}h'_k H_{ij}R_{j\ell}h'_\ell\\
+ &=h'_k (R^THR)_{k\ell}h'_\ell
+ =\lambda_k(h'_k)^2 .
+ \end{aligned}
+\]
+Since $|h|=|h'|$, the local increment in principal-axis coordinates is
+\[
+ f(\mathbf a+Rh')-f(\mathbf a)
+ =\tfrac12\sum_{k=1}^n\lambda_k(h'_k)^2+o(|h'|^2).
+\]
+The eigenvectors give the independent directions of curvature
+and the eigenvalues give the curvature along those directions.
 
 \begin{prop}[Classification of stationary points]
-At a stationary point $x$, let $\lambda_1,\ldots,\lambda_n$ be the eigenvalues of $H(x)$.
-\begin{itemize}
-\item If all $\lambda_i>0$, $x$ is a strict local minimum.
-\item If all $\lambda_i<0$, $x$ is a strict local maximum.
-\item If there are both positive and negative eigenvalues, $x$ is a saddle point.
-\end{itemize}
-If there is a zero eigenvalue and no eigenvalues of opposite signs, the test is generally inconclusive.
+At a stationary point $\mathbf a$, let $\lambda_1,\ldots,\lambda_n$
+be the eigenvalues of $H(\mathbf a)$.
+\begin{enumerate}
+ \item If all $\lambda_i>0$, then $\mathbf a$ is a strict local minimum.
+ \item If all $\lambda_i<0$, then $\mathbf a$ is a strict local maximum.
+ \item If there are eigenvalues of both signs, then $\mathbf a$ is a saddle.
+\end{enumerate}
+If there is a zero eigenvalue and no eigenvalues of opposite signs,
+the test is in general inconclusive.
 \end{prop}
 \begin{proof}
-By symmetry of $H$, choose an orthonormal eigenbasis $e_i$. Writing $h=\sum_i u_i e_i$,
+In case (i), let $m=\min_i\lambda_i>0$. For $h\ne0$ sufficiently small,
 \[
- f(x+h)-f(x)=\frac12\sum_i\lambda_i u_i^2+o(|h|^2).
+ f(\mathbf a+h)-f(\mathbf a)
+ \ge\tfrac12 m|h|^2+o(|h|^2)>0,
 \]
-In the positive definite case the quadratic term is at least
-$\frac12(\min_i\lambda_i)|h|^2$, which dominates the remainder. The negative case is analogous. In the mixed case take $h$ along eigenvectors of opposite signs.
+because the ratio of the remainder to $|h|^2$ tends to zero.
+Case (ii) follows by applying (i) to $-f$.
+
+In case (iii), choose unit eigenvectors $e_+,e_-$ for eigenvalues
+$\lambda_+>0$ and $\lambda_-<0$. The restrictions satisfy
+\[
+ f(\mathbf a+te_\pm)-f(\mathbf a)
+ =\tfrac12\lambda_\pm t^2+o(t^2),
+\]
+so for sufficiently small nonzero $t$ they have opposite signs.
 \end{proof}
 
-For a real symmetric $2\times2$ Hessian, the determinant is $\lambda_1\lambda_2$ and the trace is $\lambda_1+\lambda_2$. Thus a negative determinant gives a saddle, while a positive determinant gives a minimum or maximum according to the sign of the trace.
+\begin{center}
+\begin{tikzpicture}[scale=.76,>=stealth]
+ \foreach \cx/\lab in {0/minimum,4/maximum,8/saddle}{
+  \begin{scope}[shift={(\cx,0)}]
+   \draw[gray,->] (-1.5,0)--(1.55,0) node[right]{$h'_1$};
+   \draw[gray,->] (0,-1.45)--(0,1.5) node[above]{$h'_2$};
+   \fill (0,0) circle(1.4pt);
+   \node at (0,-1.85){\lab};
+  \end{scope}}
+ \foreach \r in {.4,.8,1.2}{
+   \draw (0,0) ellipse [x radius=\r,y radius={.68*\r}];
+   \draw (4,0) ellipse [x radius=\r,y radius={.68*\r}];}
+ \draw[thick,->] (.25,0)--(1.25,0);
+ \draw[thick,->] (5.25,0)--(4.25,0);
+ \begin{scope}[shift={(8,0)}]
+  \draw[dashed] (-1.32,-1.32)--(1.32,1.32);
+  \draw[dashed] (-1.32,1.32)--(1.32,-1.32);
+  \foreach \r in {.35,.65}{
+   \foreach \sgn in {-1,1}{
+    \draw[domain=-1:1,samples=32,variable=\u]
+     plot ({\sgn*sqrt(\r*\r+\u*\u)},{\u});
+    \draw[domain=-1:1,samples=32,variable=\u]
+     plot ({\u},{\sgn*sqrt(\r*\r+\u*\u)});
+   }}
+  \node at (1.2,.25){$+$}; \node at (.24,1.28){$-$};
+ \end{scope}
+\end{tikzpicture}
 
+\small Level curves of nondegenerate quadratic models in two
+dimensions. Arrows show increasing function values for the extrema.
+For the saddle the signs distinguish regions of increase and decrease.
+\end{center}
+
+\subsubsection{The two-dimensional test}
+
+For a symmetric $2\times2$ Hessian, the characteristic equation is
+\[
+ \det(\lambda I-H)=\lambda^2-(\operatorname{tr}H)\lambda+\det H=0.
+\]
+Hence $\det H=\lambda_1\lambda_2$ and
+$\operatorname{tr}H=\lambda_1+\lambda_2$. The sign of the product
+decides whether the eigenvalues have the same or opposite signs;
+if they have the same nonzero sign, their sum has that sign.
+Thus no explicit diagonalization is needed for classification:
 \[
 \begin{array}{c|c|l}
-\det H & \operatorname{tr}H & \text{Classification at a stationary point}\\\hline
->0 & >0 & \text{strict local minimum}\\
->0 & <0 & \text{strict local maximum}\\
-<0 & \text{any} & \text{saddle}\\
-=0 & \text{any} & \text{second-order test may be inconclusive}
+ \det H & \operatorname{tr}H & \text{Stationary point}\\\hline
+ >0 & >0 & \text{strict local minimum}\\
+ >0 & <0 & \text{strict local maximum}\\
+ <0 & \text{any} & \text{saddle}\\
+ =0 & \text{any} & \text{second-order test inconclusive}
 \end{array}
 \]
-A degenerate Hessian alone does not determine the answer: $x^4$, $-x^4$ and $x^3$ have the same first and second derivatives at zero but different local behaviour. A local minimum need not be global. A global minimum, when it exists, may occur at another stationary point or on the boundary of the domain. On a noncompact or nonclosed domain the infimum need not be attained.
+The directions of increase and decrease, however, are
+particularly transparent in the eigenbasis.
 
-\begin{eg}
-Classify the stationary points of $f(x,y)=x^3+y^3-3xy$. The equations are
+\subsubsection{Degenerate stationary points}
+At an interior local minimum the Hessian must be positive
+semidefinite (apply the second derivative test to every line).
+For a local maximum it must be negative semidefinite.
+Neither weak inequality suffices to prove an extremum.
+
+For example the functions $x^4$, $-x^4$ and $x^3$ have the same
+vanishing first and second derivatives at zero but give a minimum,
+maximum and neither respectively. In two dimensions,
 \[
- 3x^2-3y=0,\qquad 3y^2-3x=0,
+ x^2+y^4,\qquad x^2-y^4,\qquad x^2
 \]
-so $(x,y)=(0,0)$ or $(1,1)$. The Hessian is
+all have Hessian $\operatorname{diag}(2,0)$ at the origin, but
+give a strict minimum, saddle and non-strict minimum respectively.
+
+\begin{remark}
+When the quadratic term is semidefinite, checking only fixed
+straight-line directions may not be enough. For
+$f(x,y)=(y-x^2)(y-2x^2)$, every straight line through the
+origin has positive values sufficiently close to zero:
+for $y=kx$, $k\ne0$, the leading term is $k^2x^2$,
+and along the axes the values are $2x^4$ and $y^2$.
+Yet on $y=\tfrac32 x^2$ the value is $-x^4/4$.
+The origin is a saddle. The neighbourhood condition for an
+extremum must be uniform over all displacements.
+\end{remark}
+
+\begin{eg}[Classifying all stationary points]
+Let $f(x,y)=x^3+y^3-3xy$. The stationarity equations are
 \[
- H=\begin{pmatrix}6x&-3\\-3&6y\end{pmatrix}.
+ f_x=3(x^2-y)=0,\qquad f_y=3(y^2-x)=0.
 \]
-At $(0,0)$, its eigenvalues are $-3,3$ with eigenvectors $(1,1)$ and $(1,-1)$, respectively. Along the two eigenvector directions the restriction is
+Substituting $y=x^2$ into $x=y^2$ gives $x=x^4$.
+The only real solutions are $x=0,1$ and hence
+$(x,y)=(0,0),(1,1)$. The Hessian and its invariants are
+\[
+ H=\begin{pmatrix}6x&-3\\-3&6y\end{pmatrix},\qquad
+ \det H=9(4xy-1),\quad \operatorname{tr}H=6(x+y).
+\]
+
+At $(0,0)$ the determinant is $-9$, giving a saddle.
+The eigenvectors for $\lambda=-3,3$ are $(1,1)$ and $(1,-1)$
+respectively: the Hessian maps the first to its negative multiple
+and the second to its positive multiple. On these lines,
 \[
  f(t,t)=2t^3-3t^2,\qquad f(t,-t)=3t^2.
 \]
-For small nonzero $t$, the first is negative and the second positive. Thus the origin is a saddle. At $(1,1)$ the eigenvalues are $3,9$, giving a strict local minimum of value $-1$. This is not a global minimum: along $y=0$, $f=x^3$ is unbounded in both directions.
+The first is negative and the second positive for small nonzero $t$.
+At $(1,1)$, $\det H=27$ and $\operatorname{tr}H=12$;
+equivalently the eigenvalues are $3,9$. Thus it is a strict local
+minimum of value $f(1,1)=-1$.
+
+Nevertheless along $y=0$ the function is $x^3$, which is
+unbounded both above and below. There is neither a global minimum
+nor a global maximum.
 \end{eg}
 
+\subsection{Local versus global extrema}
+
+A local minimum compares the values of $f$ only in some neighbourhood
+of $\mathbf a$, whereas a global minimum compares them throughout the
+domain. The global minimum, if attained, lies either at an interior
+stationary point or on the boundary (if included). On a compact
+domain continuity ensures existence of both global extrema, but
+the derivative condition need not hold at a boundary extremum.
+
+\begin{eg}
+For $f(x)=x$ on $[0,1]$, the minimum occurs at $0$ and the maximum
+at $1$, although $f'=1$. On $(0,1)$, neither extremum is attained:
+the infimum is $0$ and the supremum is $1$.
+\end{eg}
+Stationarity and even positive definiteness at one point provide
+only local information. The next chapter introduces convexity,
+a property of the whole function which allows local minimization
+to become global.

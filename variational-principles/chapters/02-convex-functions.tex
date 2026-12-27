@@ -1,103 +1,443 @@
 % !TeX root = ../main.tex
+% Primary: Zixuan Zhang, Variational Principles, chapter 2 (lectures 1--2).
 \section{Convex functions}
-\begin{defi}
-A set $U\subseteq\mathbb R^n$ is convex if $(1-t)x+ty\in U$ for all $x,y\in U$ and $t\in[0,1]$. A function $f:U\to\mathbb R$ is convex if
+
+Convexity is stronger than positive curvature at a single stationary
+point. It controls the function along every segment of its domain,
+and thereby turns the local stationarity condition into a global
+minimization criterion.
+
+\subsection{Convex domains and chord inequalities}
+
+\begin{defi}[Convex set]
+A set $U\subseteq\mathbb R^n$ is convex if
 \[
- f((1-t)x+ty)\le (1-t)f(x)+tf(y).
+ (1-t)x+ty\in U\qquad
+ \text{for all }x,y\in U,\quad t\in[0,1].
 \]
-It is strictly convex if the inequality is strict for $x\ne y$ and $0<t<1$.
+Thus the entire segment joining any two points of $U$ lies in $U$.
 \end{defi}
-A function is concave if $-f$ is convex. Geometrically, convexity requires that the domain contain the entire segment between any two of its points and that the graph lie on or below the corresponding chord. It is not a condition on the sign of $f$.
+The requirement concerns segments, not the existence of some
+continuous path between the points. For example a ball, an affine
+subspace and a half-space are convex, whereas an annulus is not.
+
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+ \fill[gray!15] (0,0) ellipse (1.65 and 1.05);
+ \draw (0,0) ellipse (1.65 and 1.05);
+ \draw[thick] (-1,-.4)--(1,.6);
+ \fill (-1,-.4) circle(1.4pt) node[below]{$x$};
+ \fill (1,.6) circle(1.4pt) node[above]{$y$};
+ \fill (0,.1) circle(1.3pt) node[above left]{$z$};
+ \node at (0,-1.45){convex set};
+ \begin{scope}[shift={(4.5,0)}]
+  \fill[gray!15,even odd rule] (0,0) circle(1.3) (0,0) circle(.53);
+  \draw (0,0) circle(1.3) (0,0) circle(.53);
+  \draw[thick] (-1,0)--(-.53,0) (.53,0)--(1,0);
+  \draw[thick,dashed] (-.53,0)--(.53,0);
+  \fill (-1,0) circle(1.4pt) node[above]{$x$};
+  \fill (1,0) circle(1.4pt) node[above]{$y$};
+  \node at (0,-1.65){nonconvex set};
+ \end{scope}
+\end{tikzpicture}
+
+\small For the first set $z=(1-t)x+ty$ remains in the domain.
+For the annulus the dashed part of the segment is outside.
+\end{center}
+
+\begin{defi}[Convex function]
+A function $f:U\to\mathbb R$ is convex if $U$ is convex and
+\[
+ \boxed{f((1-t)x+ty)\le (1-t)f(x)+tf(y)}
+ \qquad (x,y\in U,\ 0\le t\le1).
+\]
+It is strictly convex if the inequality is strict whenever
+$x\ne y$ and $0<t<1$. A function is (strictly) concave if $-f$
+is (strictly) convex.
+\end{defi}
+A chord is the segment connecting the graph points $(x,f(x))$
+and $(y,f(y))$ in $\mathbb R^{n+1}$. At
+$z=(1-t)x+ty$, the height of this chord is
+$(1-t)f(x)+tf(y)$. Convexity says that the graph point $(z,f(z))$
+lies on or below the chord. It says nothing about the sign of $f$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.02,>=stealth]
+ \draw[->] (-.15,0)--(5.1,0) node[right]{$x$};
+ \draw[->] (0,-.1)--(0,3.1) node[above]{$f$};
+ \draw[thick,domain=.2:4.55,samples=70]
+   plot (\x,{.20*(\x-1.2)^2+.54});
+ \coordinate (A) at (.5,.638); \coordinate (B) at (4,2.108);
+ \coordinate (Z) at (2.25,.7605); \coordinate (C) at (2.25,1.373);
+ \draw (A)--(B) node[midway,above left]{chord};
+ \draw[dotted] (A)--(.5,0) node[below]{$x$};
+ \draw[dotted] (B)--(4,0) node[below]{$y$};
+ \draw[dotted] (2.25,0) node[below]{$z$}--(C);
+ \draw[thick,gray] (C)--(Z);
+ \fill (A) circle(1.4pt) (B) circle(1.4pt) (Z) circle(1.4pt)
+       (C) circle(1.4pt);
+ \node[left] at (2.25,.75){$f(z)$};
+ \node[right,fill=white,inner sep=1pt] at (2.3,1.35)
+   {\scriptsize $(1-t)f(x)+tf(y)$};
+\end{tikzpicture}
+\end{center}
+A useful equivalent point of view is to restrict $f$ to segments:
+for every $x,y\in U$, the one-variable function
+$g(t)=f(x+t(y-x))$ is convex on $[0,1]$ if and only if $f$ is convex
+on $U$. To see the forward implication, apply the chord inequality
+to the two points on the same segment corresponding to arbitrary
+parameters $t_1,t_2$. Conversely, the chord inequality for $g$
+between $0$ and $1$ is the defining inequality for $f$.
+
 \begin{eg}
 For $f(x)=x^2$,
 \[
  (1-t)x^2+ty^2-((1-t)x+ty)^2=t(1-t)(x-y)^2.
 \]
-The right-hand side is positive for distinct $x,y$ and $0<t<1$, proving strict convexity. Other strictly convex functions include $e^x$ and $e^{-x}$. The function $|x|$ is convex by the triangle inequality but not strictly convex, since its graph is linear on each half-line.
+The right-hand side is positive when $x\ne y$ and $0<t<1$,
+proving strict convexity. The exponential functions $e^x$ and
+$e^{-x}$ are also strictly convex, by the second derivative
+criterion below.
+
+For $f(x)=|x|$, the triangle inequality gives
+\[
+ |(1-t)x+ty|\le (1-t)|x|+t|y|.
+\]
+Thus $|x|$ is convex although not differentiable at zero.
+It is not strictly convex: for two points on the positive
+half-line the chord lies on the graph.
 \end{eg}
-\begin{center}
-\begin{tikzpicture}[scale=.85]
-\draw[->] (-.2,0)--(4.4,0) node[right] {$x$};
-\draw[->] (0,-.2)--(0,2.7) node[above] {$f$};
-\draw[thick,domain=.2:4,samples=50] plot (\x,{.25*(\x-1.4)^2+.3});
-\draw (.5,.5025)--(3.7,1.6225);
-\draw[dashed] (2.1,0) node[below] {$z$}--(2.1,1.0625);
-\draw[gray] (.4,-.1725)--(3.8,1.0175);
-\fill (.5,.5025) circle (1.5pt) (3.7,1.6225) circle (1.5pt) (2.1,.4225) circle (1.5pt);
-\node[above left] at (.5,.5025) {$x$};\node[above] at (3.7,1.6225) {$y$};
-\node[right] at (3.8,.98) {\small tangent};
-\end{tikzpicture}
-\end{center}
 
 \subsection{First-order characterisations}
-\begin{thm}
-Let $U$ be open and convex, and $f:U\to\mathbb R$ differentiable. The following are equivalent:
+
+Suppose now $U$ is open and convex, and $f$ is differentiable.
+The tangent hyperplane to the graph at $(x,f(x))$ has equation
+\[
+ z=f(x)+\nabla f(x)\cdot(y-x),
+\]
+where $y$ is the horizontal coordinate in $\mathbb R^n$.
+Convexity implies that this affine approximation is a lower
+bound for $f$ throughout $U$, not just near $x$.
+
+\begin{thm}[First-order conditions for convexity]
+The following are equivalent:
 \begin{enumerate}
-\item $f$ is convex.
-\item $f(y)\ge f(x)+\nabla f(x)\cdot(y-x)$ for every $x,y\in U$.
-\item $(\nabla f(y)-\nabla f(x))\cdot(y-x)\ge0$ for every $x,y\in U$.
+ \item $f$ is convex.
+ \item The tangent inequality holds: for all $x,y\in U$,
+ \[
+  \boxed{f(y)\ge f(x)+\nabla f(x)\cdot(y-x).}
+ \]
+ \item The gradient is monotone: for all $x,y\in U$,
+ \[
+  \boxed{(\nabla f(y)-\nabla f(x))\cdot(y-x)\ge0.}
+ \]
 \end{enumerate}
 \end{thm}
 \begin{proof}
-(i)$\Rightarrow$(ii): Convexity gives, for $t>0$,
+(i)$\Rightarrow$(ii).
+Fix $x,y$ and define the difference between the chord height and
+the graph height,
 \[
- \frac{f(x+t(y-x))-f(x)}{t}\le f(y)-f(x).
+ q(t)=(1-t)f(x)+tf(y)-f(x+t(y-x)).
 \]
-Let $t\to0^+$.
+By convexity $q(t)\ge0$ on $[0,1]$ and $q(0)=0$.
+Hence
+\[
+ q'(0)=\lim_{t\to0^+}\frac{q(t)}t\ge0.
+\]
+By the chain rule,
+\[
+ q'(0)=f(y)-f(x)-\nabla f(x)\cdot(y-x),
+\]
+giving the tangent inequality. Geometrically, the initial slope
+along a chord cannot exceed its average slope.
 
-(ii)$\Rightarrow$(i): Put $z=(1-t)x+ty$. Apply (ii) with base point $z$ to both $x$ and $y$:
+(ii)$\Rightarrow$(i).
+Take $z=(1-t)x+ty$ and use the tangent plane based at $z$
+to bound both endpoint values:
 \[
  \begin{aligned}
  f(x)&\ge f(z)+\nabla f(z)\cdot(x-z),\\
  f(y)&\ge f(z)+\nabla f(z)\cdot(y-z).
  \end{aligned}
 \]
-Multiply by $1-t$ and $t$ respectively and add. The gradient terms cancel.
-
-(ii)$\Rightarrow$(iii): Add the two tangent inequalities, interchanging $x$ and $y$ in the second.
-
-(iii)$\Rightarrow$(ii): Write $g(t)=f(x+t(y-x))$. Applying (iii) at two points of the segment shows that $g'$ is nondecreasing. The mean value theorem gives
-\[
- f(y)-f(x)=g'(s)\ge g'(0)=\nabla f(x)\cdot(y-x)
-\]
-for some $s\in(0,1)$.
-
-Equivalently, for $f\in C^1$, the tangent remainder has the integral representation
+Multiplying by $1-t$ and $t$ and adding gives
 \[
  \begin{aligned}
- f(y)-f(x)-\nabla f(x)\cdot(y-x)
- &=\int_0^1 (y-x)\cdot(\nabla f(x+t(y-x))-\nabla f(x))\,dt\\
- &\ge 0.
+ (1-t)f(x)+tf(y)
+ &\ge f(z)+\nabla f(z)\cdot[(1-t)x+ty-z]\\
+ &=f(z).
  \end{aligned}
 \]
-Indeed, (iii) applied at $x$ and $x+t(y-x)$ gives $t$ times the integrand nonnegative for $t>0$.
+The choice of base point makes the weighted displacement
+vanish; what remains is exactly the chord inequality.
+
+(ii)$\Rightarrow$(iii).
+Apply the tangent inequality in both directions:
+\[
+ \begin{aligned}
+ f(y)-f(x)&\ge\nabla f(x)\cdot(y-x),\\
+ f(x)-f(y)&\ge-\nabla f(y)\cdot(y-x).
+ \end{aligned}
+\]
+Adding and rearranging yields (iii).
+
+(iii)$\Rightarrow$(ii).
+Write $d=y-x$ and $g(t)=f(x+td)$.
+For $0\le s<t\le1$, (iii) gives
+\[
+ [\nabla f(x+td)-\nabla f(x+sd)]\cdot(t-s)d\ge0 .
+\]
+Dividing by $t-s>0$ and using $g'(t)=d\cdot\nabla f(x+td)$
+shows $g'(t)\ge g'(s)$. By the mean value theorem, for some
+$\theta\in(0,1)$,
+\[
+ f(y)-f(x)=g(1)-g(0)=g'(\theta)
+ \ge g'(0)=\nabla f(x)\cdot(y-x).
+\]
 \end{proof}
 
-Consequently, any stationary point of a differentiable convex function is a global minimum. Strict convexity makes it unique (two different minima would have a midpoint of smaller value). Existence is a separate question.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+ \draw[->] (-.2,0)--(4.9,0) node[right]{$y$};
+ \draw[->] (0,-.12)--(0,3) node[above]{$f$};
+ \draw[thick,domain=.2:4.35,samples=65]
+   plot (\x,{.24*(\x-1)^2+.55});
+ \draw[thick,gray,domain=.25:4.35]
+   plot (\x,{.48*(\x-2)+.79});
+ \draw[dotted] (2,0) node[below]{$x$}--(2,.79);
+ \draw[dotted] (3.9,0) node[below]{$y$}--(3.9,2.5684);
+ \fill (2,.79) circle(1.5pt);
+ \fill (3.9,2.5684) circle(1.5pt);
+ \draw[<->] (3.9,1.702)--(3.9,2.5684)
+   node[midway,right]{\scriptsize gap};
+ \node[gray,rotate=25] at (2.9,1.05){\small tangent};
+\end{tikzpicture}
 
-For a differentiable convex function the tangent hyperplane at each point supports the graph from below. Condition (iii) means that the gradient is a monotone map; in one dimension it is exactly the condition that $f'$ be nondecreasing. These conditions will be used to identify the maximizer in the Legendre transform.
+\small The difference $f(y)-f(x)-\nabla f(x)\cdot(y-x)$
+is nonnegative for a differentiable convex function.
+\end{center}
+
+\paragraph{Alternative proof of (iii) $\Rightarrow$ (ii).}
+For $f\in C^1$, the fundamental theorem of calculus along a segment
+gives the integral form of the tangent remainder:
+\[
+ \begin{aligned}
+ f(y)-f(x)-\nabla f(x)\cdot d
+ &=\int_0^1\frac{d}{dt}f(x+td)\,dt-\nabla f(x)\cdot d\\
+ &=\int_0^1 d\cdot[\nabla f(x+td)-\nabla f(x)]\,dt .
+ \end{aligned}
+\]
+For $t>0$, condition (iii) at $x$ and $x+td$ reads
+\[
+ t\,d\cdot[\nabla f(x+td)-\nabla f(x)]\ge0.
+\]
+The integrand is therefore nonnegative, proving the tangent inequality.
+This is the integral argument in the lecture; the mean value argument
+above does not require continuity of the derivative.
+
+In one dimension the monotonicity condition reduces to
+$(y-x)(f'(y)-f'(x))\ge0$, i.e. $f'$ is nondecreasing.
+In higher dimensions it is a condition on the projection of the
+gradient change along the displacement, not a separate monotonicity
+condition on each component.
+
+\subsubsection{Global minimization and uniqueness}
+
+\begin{cor}[Global minima of differentiable convex functions]
+On an open convex domain, a stationary point of a differentiable
+convex function is a global minimum. If $f$ is strictly convex,
+the minimum is unique whenever it exists.
+\end{cor}
+\begin{proof}
+At a stationary point $a$, the first-order inequality becomes
+\[
+ f(y)\ge f(a)+\underbrace{\nabla f(a)}_{=0}\cdot(y-a)=f(a)
+ \qquad(y\in U).
+\]
+If two distinct points $a,b$ achieved the same minimum $m$,
+strict convexity would give
+\[
+ f\bigl(\tfrac12(a+b)\bigr)<\tfrac12 f(a)+\tfrac12 f(b)=m,
+\]
+a contradiction.
+\end{proof}
+The converse to the first statement follows from ordinary calculus:
+an interior global minimum is stationary for a differentiable
+function. Thus on such a domain, for convex functions the
+stationarity equation is both necessary and sufficient.
+Existence is separate: $e^x$ on $\mathbb R$ is strictly convex
+but has only an unattained infimum $0$.
+
+Even without differentiability, a local minimum of a convex function
+on a convex domain is global. Indeed, if $f(y)<f(a)$ at some $y$,
+then all points $a+t(y-a)$ with sufficiently small $t>0$ satisfy
+\[
+ f(a+t(y-a))\le (1-t)f(a)+tf(y)<f(a),
+\]
+contradicting local minimality. This argument also applies at
+included boundary points.
+
+\paragraph{Strict convexity.}
+For a differentiable strictly convex $f$, the tangent inequality
+is strict for $x\ne y$. Otherwise, if equality held at $y$,
+the chord would coincide with the tangent plane along the segment.
+At an interior point $z$ of that segment, strict convexity would
+put $f(z)$ below the tangent plane, a contradiction.
+Adding the two strict tangent inequalities gives
+\[
+ (\nabla f(y)-\nabla f(x))\cdot(y-x)>0\qquad(x\ne y).
+\]
+In particular $\nabla f(y)\ne\nabla f(x)$ for distinct points:
+the gradient of a differentiable strictly convex function is
+injective. This fact will be useful in the Legendre transform,
+where a conjugate variable is defined by $p=\nabla f(x)$.
+The result does not say that every $p$ occurs.
 
 \subsection{Second-order characterisation}
-\begin{thm}
-For $f\in C^2(U)$ on an open convex set, $f$ is convex if and only if its Hessian is positive semidefinite everywhere. If the Hessian is positive definite everywhere, $f$ is strictly convex.
+
+Recall the notation $H\succeq0$ for a positive semidefinite
+symmetric matrix, meaning $h^THh\ge0$ for every $h$,
+or equivalently that all its eigenvalues are nonnegative.
+Unlike the stationary-point test, the convexity criterion places
+this requirement at \emph{every point} of the domain.
+
+\begin{thm}[Second-order condition for convexity]
+Let $U$ be open and convex and $f\in C^2(U)$. Then
+\[
+ \boxed{f\text{ is convex}\quad\Longleftrightarrow\quad
+           H_f(x)\succeq0\text{ for all }x\in U.}
+\]
+If $H_f(x)$ is positive definite for every $x$, then $f$ is
+strictly convex.
 \end{thm}
 \begin{proof}
-If $f$ is convex, its restriction $g(t)=f(x+th)$ to any line is convex. Hence $g'$ is nondecreasing and $g''(0)=h^TH(x)h\ge0$.
-Conversely, if $H$ is positive semidefinite, then along the segment between $x$ and $y$,
+$(\Rightarrow)$ By gradient monotonicity, taking $y=x+th$,
 \[
- g''(t)=(y-x)^TH(x+t(y-x))(y-x)\ge0.
+ th\cdot[\nabla f(x+th)-\nabla f(x)]\ge0.
 \]
-Thus $g'$ is nondecreasing and $g$ lies below its chords. If $H$ is positive definite and $x\ne y$, $g''>0$, giving strict convexity.
-\end{proof}
-Positive definiteness is sufficient, not necessary, for strict convexity: $f(x)=x^4$ is strictly convex although $f''(0)=0$.
+Expand the gradient at $x$:
+\[
+ \nabla f(x+th)=\nabla f(x)+tH_f(x)h+o(|t|)
+ \quad\text{for fixed }h.
+\]
+Substitution, division by $t^2$ and passage to the limit give
+$h^TH_f(x)h\ge0$ for arbitrary $h$. The openness of $U$
+allows sufficiently small displacements in any direction.
+Equivalently, if $h$ were an eigenvector of negative eigenvalue,
+the leading term would be negative and dominate the remainder.
 
-\begin{eg}
-On $x,y>0$, let $f(x,y)=1/(xy)$. Its Hessian is
+$(\Leftarrow)$ Take $x,y\in U$, put $d=y-x$, and differentiate
+the gradient along the segment:
 \[
- H=\frac1{xy}
- \begin{pmatrix}2/x^2&1/(xy)\\1/(xy)&2/y^2\end{pmatrix},
- \qquad \det H=\frac3{x^4y^4}>0.
+ \frac{d}{dt}\nabla f(x+td)=H_f(x+td)d.
 \]
-The trace is positive, hence $H$ is positive definite and $f$ is strictly convex. The domain $xy>0$ as a whole is not convex, so this conclusion applies separately on its two components.
+Integrating gives
+\[
+ \begin{aligned}
+ d\cdot[\nabla f(y)-\nabla f(x)]
+ &=\int_0^1d^TH_f(x+td)d\,dt\ge0.
+ \end{aligned}
+\]
+Thus the gradient is monotone and the first-order theorem yields
+convexity. This proves the implication in arbitrary dimension,
+extending the lecture's one-dimensional argument.
+
+If $H_f$ is positive definite everywhere, then for distinct
+$x,y$ the restriction $g(t)=f(x+td)$ satisfies
+\[
+ g''(t)=d^TH_f(x+td)d>0.
+\]
+For $0<t<1$, the mean value theorem applied to $[0,t]$ and
+$[t,1]$ gives
+\[
+ \frac{g(t)-g(0)}{t}<\frac{g(1)-g(t)}{1-t}
+\]
+since $g'$ is strictly increasing. Rearranging gives the strict
+chord inequality.
+\end{proof}
+
+The second-order tangent remainder can also be written exactly:
+\[
+ \boxed{\begin{aligned}
+ f(y)-f(x)-\nabla f(x)\cdot d
+ =\int_0^1(1-t)d^TH_f(x+td)d\,dt .
+ \end{aligned}}
+\]
+This is the integral Taylor formula from Chapter 1 along the
+segment $d=y-x$. Unlike the approximation using $H_f(x)$
+at one endpoint, it captures the curvature along the entire segment.
+
+\begin{eg}[Positive curvature and strict convexity]
+For $f(x)=e^{\pm x}$, the second derivative is $e^{\pm x}>0$.
+For $f(x)=x^4$, the second derivative $12x^2$ vanishes at zero,
+but the derivative $4x^3$ is strictly increasing. The mean value
+argument above still yields strict convexity. Positive definiteness
+everywhere is sufficient, not necessary, for strict convexity.
+
+For $f(x,y)=x^2$, the Hessian is positive semidefinite everywhere,
+so $f$ is convex, but not strictly convex: it is constant on every
+vertical line. All points with $x=0$ minimize $f$.
 \end{eg}
 
+\begin{eg}[Checking the domain as well as the Hessian]
+On the convex domain $U=\{(x,y):x>0,\ y>0\}$, let
+$f(x,y)=1/(xy)$. Direct differentiation gives
+\[
+ \nabla f=\binom{-1/(x^2y)}{-1/(xy^2)},\qquad
+ H_f=\frac1{xy}
+ \begin{pmatrix}
+  2/x^2&1/(xy)\\
+  1/(xy)&2/y^2
+ \end{pmatrix}.
+\]
+The determinant and trace are
+\[
+ \det H_f=\frac3{x^4y^4}>0,\qquad
+ \operatorname{tr}H_f=\frac2{x^3y}+\frac2{xy^3}>0.
+\]
+Both eigenvalues are therefore positive throughout $U$, proving
+strict convexity. Alternatively, the quadratic form is
+\[
+ h^TH_fh=\frac1{xy}
+ \left[\left(\frac{h_1}{x}+\frac{h_2}{y}\right)^2
+       +\frac{h_1^2}{x^2}+\frac{h_2^2}{y^2}\right]>0
+ \qquad(h\ne0).
+\]
+The larger set $\{(x,y):xy>0\}$ is not convex: the segment
+between $(1,1)$ and $(-1,-1)$ passes through the excluded origin.
+Although the Hessian is positive definite on each of its two
+components, the convexity theorem applies separately to the
+components, not to their union.
+\end{eg}
+
+\subsection{Summary and transition to the Legendre transform}
+
+On an open convex domain, the equivalent ways of expressing
+convexity for a sufficiently smooth function are
+\[
+\begin{array}{c|l}
+ \text{Geometric}&\text{graph below every chord}\\
+ \text{First order}&\text{graph above every tangent plane}\\
+ \text{Gradient}&(\nabla f(y)-\nabla f(x))\cdot(y-x)\ge0\\
+ \text{Second order}&H_f(x)\succeq0\text{ everywhere}.
+\end{array}
+\]
+The first description does not require differentiability.
+The second and third do; the Hessian test assumes $C^2$.
+
+For any constant $p$, subtraction of the affine function $p\cdot x$
+does not change the Hessian or the chord gap:
+\[
+ \begin{aligned}
+ &(1-t)[f(x)-p\cdot x]+t[f(y)-p\cdot y]\\
+ &\hspace{1cm}-[f((1-t)x+ty)-p\cdot((1-t)x+ty)]\\
+ &\qquad=(1-t)f(x)+tf(y)-f((1-t)x+ty).
+ \end{aligned}
+\]
+Consequently $f(x)-p\cdot x$ is convex whenever $f$ is convex.
+An interior solution of $\nabla f(x)=p$ minimizes this tilted
+function globally, and strict convexity guarantees uniqueness
+if such a solution exists. This provides the mathematical
+basis for exchanging a variable with its conjugate slope in
+the next chapter.
