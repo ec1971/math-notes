@@ -55,7 +55,17 @@ f'(x)&ik\widetilde f(k)\\
 \widetilde f(x)&2\pi f(-k)
 \end{array}
 \]
-Translation, modulation and scaling follow by substitution in the defining integral; the absolute value in scaling accounts for reversed limits when $a<0$. Multiplication by $x$ follows by differentiating in $k$. For differentiation,
+\paragraph{Changes of argument.}
+For a translation, set $u=x-a$:
+\[
+ \mathcal F[f(x-a)](k)=\int f(u)e^{-ik(u+a)}\,du
+ =e^{-ika}\widetilde f(k).
+\]
+Multiplying by $e^{iax}$ shifts the frequency by $a$, since the exponential becomes $e^{-i(k-a)x}$. Similarly, $u=ax$ in the scaling rule gives $|a|^{-1}\widetilde f(k/a)$, with reversed limits when $a<0$.
+
+\paragraph{Multiplication and differentiation.}
+Differentiating $\widetilde f$ under the integral gives
+$\widetilde f'(k)=-i\int xf(x)e^{-ikx}\,dx$, so multiplication by $x$ becomes $i\partial_k$. Conversely a derivative in $x$ becomes multiplication by $ik$. For differentiation,
 \[
 \mathcal F(f')=[f(x)e^{-ikx}]_{-\infty}^\infty+ik\widetilde f=ik\widetilde f.
 \]
@@ -95,7 +105,16 @@ Integrating in $x$ first after interchanging the integrals,
 \int f(u)e^{-iku}\left(\int g(x-u)e^{-ik(x-u)}\,dx\right)du
 =\widetilde f(k)\widetilde g(k).
 \]
-Duality gives the product rule, including the factor $1/(2\pi)$.
+For the product rule, insert the inverse formula for $g$:
+\[
+\begin{aligned}
+ \mathcal F(fg)(k)
+ &=\frac1{2\pi}\int \widetilde g(q)
+   \left(\int f(x)e^{-i(k-q)x}\,dx\right)dq\\
+ &=\frac1{2\pi}\int \widetilde g(q)\widetilde f(k-q)\,dq .
+\end{aligned}
+\]
+This displays the factor $1/(2\pi)$ explicitly. The derivations hold, for instance, for smooth rapidly decaying functions, and extend under the usual integrability hypotheses.
 \end{proof}
 
 \begin{thm}[Parseval]
@@ -126,14 +145,22 @@ e^{i\omega x}&2\pi\delta(k-\omega)\\
 \sin\omega x&i\pi(\delta(k+\omega)-\delta(k-\omega))
 \end{array}
 \]
-The trigonometric identities follow by Euler's formula.
+The first identity follows by sampling. Inversion applied to the delta gives $\int e^{ikx}\,dx=2\pi\delta(k)$ distributionally, hence modulation of the constant gives the exponential transform. Euler's formula then yields the two trigonometric pairs.
+The exponential $e^{i\omega x}$ is therefore concentrated at a single frequency, whereas a cosine has contributions at both $\omega$ and $-\omega$.
 
 For the step function, $H'=\delta$ gives $ik\widetilde H=1$. Division by $ik$ does not fix a possible multiple of $\delta(k)$ because $k\delta(k)=0$. Using $H(x)+H(-x)=1$ fixes the even part, giving
 \[
 \boxed{\widetilde H(k)=\pi\delta(k)+\operatorname{pv}\frac1{ik}.}
 \]
 Here $\operatorname{pv}$ denotes symmetric principal value at zero. Equivalently,
-$\mathcal F(\frac12\operatorname{sgn}x)=\operatorname{pv}(1/(ik))$, which also follows from the Dirichlet integral.
+$\mathcal F(\frac12\operatorname{sgn}x)=\operatorname{pv}(1/(ik))$. One can see the two terms by damping the step:
+\[
+ \mathcal F[H(x)e^{-\epsilon x}]
+ =\frac1{\epsilon+ik}
+ =\frac{\epsilon}{\epsilon^2+k^2}
+ -i\frac{k}{\epsilon^2+k^2}.
+\]
+The even part tends to $\pi\delta(k)$ (substitute $k=\epsilon u$; the integral of $(1+u^2)^{-1}$ is $\pi$). The odd part tends to $-i\operatorname{pv}(1/k)$: testing against $f(k)$, subtract its reflected value near zero to cancel the singularity. This shows why taking $\epsilon\to0$ pointwise for nonzero $k$ would miss the delta term.
 
 \subsection{Applications to ODEs}
 \subsubsection{Boundary value problem on the line}
@@ -155,7 +182,7 @@ For a linear time-invariant system with input $J(t)$ and zero-state output $\the
 \]
 
 For the constant-coefficient differential equation
-$P(d/dt)\theta=J$, with $P(z)=\sum_{r=0}^n a_r z^r$, the zero-state transfer function is
+$P(d/dt)\theta=J$, with $P(z)=\sum_{r=0}^n a_r z^r$, extend input and zero-state response by zero before the initial time. Homogeneous initial values through order $n-1$ ensure differentiation introduces no additional impulse terms at that time. Fourier transformation reduces the equation to $P(i\omega)\widetilde\theta=\widetilde J$. The zero-state transfer function is therefore
 \[
 \widetilde R(\omega)=\frac1{P(i\omega)}.
 \]
@@ -164,7 +191,12 @@ Suppose all characteristic roots $c_j$ have negative real part, with multiplicit
 \frac1{P(i\omega)}=\sum_j\sum_{m=1}^{k_j}
 \frac{\Gamma_{jm}}{(i\omega-c_j)^m}.
 \]
-Starting from $\mathcal F(H(t)e^{ct})=(i\omega-c)^{-1}$ and repeatedly applying the multiplication-by-$t$ rule,
+Starting from $\mathcal F(H(t)e^{ct})=(i\omega-c)^{-1}$, observe that
+\[
+ i\frac{d}{d\omega}(i\omega-c)^{-m}
+ =m(i\omega-c)^{-m-1}.
+\]
+Thus multiplication by $t$ increases the pole order by one and introduces a factor $m$. Iterating, or integrating the resulting time-domain function against $e^{-i\omega t}$, gives
 \[
 \mathcal F^{-1}\left(\frac1{(i\omega-c)^m}\right)
 =H(t)\frac{t^{m-1}e^{ct}}{(m-1)!}.
@@ -215,13 +247,41 @@ These are, up to a factor $\Omega/\pi$, the complex Fourier coefficients of the 
 \[
 \widetilde g(\omega)=\frac{\pi}{\Omega}\sum_{n\in\mathbb Z}g_n e^{-in\pi\omega/\Omega}.
 \]
-Outside the band the actual transform is zero, not the periodic extension. Inverting on the band gives
+Outside the band the actual transform is zero, not the periodic extension. Inverting on the band and substituting the Fourier expansion of the spectrum,
+\[
+\begin{aligned}
+ g(t)&=\frac1{2\pi}\int_{-\Omega}^{\Omega}
+ \widetilde g(\omega)e^{i\omega t}\,d\omega\\
+ &=\sum_{n\in\mathbb Z}\frac{g_n}{2\Omega}
+ \int_{-\Omega}^{\Omega}e^{i\omega(t-n\Delta)}\,d\omega.
+\end{aligned}
+\]
+The integral divided by $2\Omega$ is
+$\sin(\Omega(t-n\Delta))/(\Omega(t-n\Delta))$. Thus
 \[
 \boxed{g(t)=\sum_{n\in\mathbb Z}g_n
 \frac{\sin(\Omega t-n\pi)}{\Omega t-n\pi}.}
 \]
+For square-integrable spectra on the finite band, passing from the partial Fourier series to the inversion integral is justified by Cauchy--Schwarz. No information outside the band is needed.
 Each sinc term equals one at its own sample and zero at the others. This reconstructs a band-limited signal from samples at the Nyquist rate (or faster), in the appropriate convergence sense. An isolated sinusoid exactly at the Nyquist frequency has the phase ambiguity noted above; such a spectral delta is not an $L^2$ spectrum.
 
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=.7cm]
+\draw[->] (-3.9,0)--(4,0) node[right]{$\omega/\Omega$};
+\foreach \x in {-3,-1,1,3}{\draw[dashed] (\x,0)--(\x,1.45);}
+\foreach \a in {-2,0,2}{
+\draw[thick,domain=-1:1,samples=60] plot ({\a+\x},{.3+.9*cos(90*\x)^2});
+\draw[thin] ({\a-1},0)--({\a-1},.3);
+\draw[thin] ({\a+1},.3)--({\a+1},0);}
+\node at (0,1.72){$\widetilde g$};
+\node at (-2,1.72){copy};
+\node at (2,1.72){copy};
+\node[below] at (-1,0){$-1$};\node[below] at (1,0){$1$};
+\end{tikzpicture}
+\end{center}
+The Fourier series of the spectrum represents its periodic extension. Restricting to $[-\Omega,\Omega]$ before inversion selects the actual spectrum (central band); the other copies are not part of the original transform.
+
+\newpage
 \subsubsection{Discrete Fourier transform}
 For $N$ equally spaced samples $h_m=h(m\Delta)$, approximate the continuous transform at $f_n=n/(N\Delta)$ by
 \[
@@ -238,7 +298,12 @@ To prove the inverse, use the root-of-unity identity
 \[
 \sum_{n=0}^{N-1}e^{2\pi i(m-l)n/N}=N\delta_{ml}\quad(0\leq m,l<N).
 \]
-It is a geometric series unless $m=l$. Thus for the DFT matrix $D$, $D^\dagger D=NI$ and $D^{-1}=D^\dagger/N$. For $N=4$,
+For $m=l$, all $N$ terms equal $1$. Otherwise their ratio $z=e^{2\pi i(m-l)/N}$ obeys $z\ne1$, $z^N=1$, so the sum $(1-z^N)/(1-z)$ vanishes. With $D_{nm}=e^{-2\pi inm/N}$ this identity is precisely
+\[
+ (D^\dagger D)_{ml}=\sum_{n=0}^{N-1}D_{nm}^*D_{nl}
+ =N\delta_{ml}.
+\]
+Thus $D^{-1}=D^\dagger/N$, which proves the inverse formula. For $N=4$,
 \[
 D=\begin{pmatrix}
 1&1&1&1\\1&-i&-1&i\\1&-1&1&-1\\1&i&-1&-i

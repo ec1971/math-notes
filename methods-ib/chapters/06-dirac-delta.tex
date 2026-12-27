@@ -1,8 +1,8 @@
 \section{The Dirac delta function}
 \subsection{Definition and approximations}
-A point source of unit strength located at $x=\xi$ is represented by $\delta(x-\xi)$. It is a distribution, not an ordinary function.
+A point source of unit strength located at $x=\xi$ is represented by $\delta(x-\xi)$. For example, a unit mass concentrated at a point should have total mass one but zero mass in any interval missing that point. No ordinary integrable density can have these properties: changing its value at a single point cannot change its integral. The delta describes such a source by its action under integration.
 \begin{defi}
-The delta distribution is specified by its action on a test function:
+The delta distribution is specified by its action on a smooth test function $f$ of compact support:
 \[
 \boxed{\int_{\mathbb R}\delta(x-\xi)f(x)\,dx=f(\xi).}
 \]
@@ -26,7 +26,20 @@ Substitute $x=\epsilon y$:
 =\frac1{\sqrt\pi}\int_{\mathbb R}e^{-y^2}f(\epsilon y)\,dy
 \longrightarrow f(0).
 \]
-For bounded continuous $f$, dominated convergence justifies the limit. Other approximations include $\frac n2\operatorname{sech}^2(nx)$ and $\sin(nx)/(\pi x)$ (the latter interpreted distributionally, or under suitable regularity of $f$).
+For bounded continuous $f$, dominated convergence justifies the limit. This distinguishes convergence of distributions from pointwise convergence. More generally, suppose $D_\epsilon\geq0$ has unit integral and
+$\int_{|x|\geq r}D_\epsilon(x)\,dx\to0$ for each $r>0$. For bounded $f$ continuous at $0$, normalization gives
+\[
+ \left|\int D_\epsilon(x)f(x)\,dx-f(0)\right|
+ \leq \sup_{|x|<r}|f(x)-f(0)|
+ +2\|f\|_\infty\int_{|x|\geq r}D_\epsilon\,dx.
+\]
+Choose $r$ small by continuity, then let $\epsilon\to0$. The first term is arbitrarily small and the second tends to zero. Thus it is concentration of area, not merely pointwise decay away from zero, that gives the sampling law.
+
+Nonnegative approximations include $\frac n2\operatorname{sech}^2(nx)$. One may also use the oscillatory approximation
+\[
+ \frac{\sin(nx)}{\pi x},
+\]
+whose tails cancel in the distributional limit (rather than using the nonnegative concentration argument).
 \begin{center}
 \begin{tikzpicture}[x=1.6cm,y=.6cm]
 \draw[->] (-2,0)--(2,0) node[right]{$x$};
@@ -45,7 +58,12 @@ Let $H(x)=0$ for $x<0$, $H(x)=1$ for $x>0$. Its value at zero is immaterial as a
 \]
 Indeed, for a compactly supported smooth $f$,
 $\langle H',f\rangle=-\int_0^\infty f'(x)\,dx=f(0)$.
-The smooth approximation $H_n(x)=(1+\tanh nx)/2$ has derivative $\frac n2\operatorname{sech}^2 nx$.
+The smooth approximation $H_n(x)=(1+\tanh nx)/2$ has derivative $D_n(x)=\frac n2\operatorname{sech}^2 nx$. In fact
+\[
+ \int_{\mathbb R}D_n=H_n(\infty)-H_n(-\infty)=1,
+ \qquad \int_{|x|\geq r}D_n=1-\tanh(nr)\to0.
+\]
+Thus these derivatives converge to $\delta$. Conversely $H(x)=\int_{-\infty}^x\delta(s)\,ds$ away from the endpoint, with the value at $x=0$ irrelevant distributionally.
 
 The derivative of a distribution is defined by transferring the derivative to the test function:
 \[
@@ -53,12 +71,32 @@ The derivative of a distribution is defined by transferring the derivative to th
 \]
 For instance the derivative of the Gaussian approximation is $-2x e^{-x^2/\epsilon^2}/(\epsilon^3\sqrt\pi)$, an odd pair of peaks whose integral vanishes but whose action against $f$ tends to $-f'(0)$.
 
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=.6cm]
+\draw[->] (-2,0)--(2.1,0) node[right]{$x$};
+\draw[->] (0,-2.15)--(0,2.15) node[above]{$\delta_\epsilon'$};
+\draw[thick,domain=-1.9:1.9,samples=150] plot(\x,{-2*\x*exp(-4*(\x)*(\x))/(.5^3*sqrt(pi))});
+\node[above] at (-.8,1.3){$+$};
+\node[below] at (.8,-1.3){$-$};
+\end{tikzpicture}
+\end{center}
+The two lobes of the derivative of a Gaussian pulse have opposite signed areas. Although its integral is zero, its action against a function need not vanish: the asymmetry of the test function near the source detects $f'(0)$.
+
 If $u$ is piecewise smooth with a jump $[u]_\xi=u(\xi^+)-u(\xi^-)$, then
 \[
 u'=u'_{\rm pw}+[u]_\xi\delta(x-\xi),\quad
 u''=u''_{\rm pw}+[u']_\xi\delta(x-\xi)+[u]_\xi\delta'(x-\xi).
 \]
-This follows by integrating by parts on the two intervals separately. It explains which derivatives must remain continuous in the presence of an impulse.
+For the first identity, test against $f$ of compact support and integrate on each side of $\xi$:
+\[
+\begin{aligned}
+ \langle u',f\rangle
+ &=-\int_{-\infty}^{\xi}uf'\,dx-\int_{\xi}^{\infty}uf'\,dx\\
+ &=\int_{\mathbb R}u'_{\rm pw}f\,dx
+ +(u(\xi^+)-u(\xi^-))f(\xi).
+\end{aligned}
+\]
+This is exactly the action of $u'_{\rm pw}+[u]_\xi\delta(x-\xi)$. Differentiate again to obtain the second identity. In a second-order ODE with a delta source and no derivative of a delta, the solution itself is continuous while its first derivative may jump. The size of the jump is fixed by the leading coefficient of the ODE.
 
 \subsection{Sampling and changes of variable}
 For $a<\xi<b$, $\int_a^b f(x)\delta(x-\xi)\,dx=f(\xi)$; it is zero if $\xi$ is strictly outside. If the source lies exactly at an endpoint, a convention or distributional interpretation is needed.
@@ -91,7 +129,7 @@ In $\int_0^\infty x^2\delta'(x^2-1)\,dx$, put $u=x^2-1$:
 \[
 \frac12\int_{-1}^\infty\sqrt{1+u}\,\delta'(u)\,du=-\frac14.
 \]
-The prime refers to the derivative of the delta with respect to its argument.
+Indeed, the smooth factor multiplying $\delta'$ is $\sqrt{1+u}/2$ near $u=0$. Its derivative there is $1/4$, and the distributional derivative samples the negative of that derivative. The prime refers to the derivative of the delta with respect to its argument, not differentiation in $x$.
 \end{eg}
 
 \subsection{Eigenfunction expansions}
@@ -106,7 +144,12 @@ For a complete real Sturm--Liouville basis $Y_n$ orthonormal with weight $\omega
 \boxed{\delta(x-\xi)=\omega(\xi)\sum_nY_n(x)Y_n(\xi)
 =\omega(x)\sum_n\frac{y_n(x)y_n(\xi)}{N_n}.}
 \]
-The two weight factors are interchangeable by the isolation property. This identity expresses completeness: integrating against $f(\xi)$ recovers the expansion of $f$.
+The two weight factors are interchangeable by the isolation property. This identity expresses completeness: multiplying by $f(\xi)$ and integrating in $\xi$ gives
+\[
+ \int_a^b \delta(x-\xi)f(\xi)\,d\xi
+ =\sum_nY_n(x)\int_a^b\omega(\xi)Y_n(\xi)f(\xi)\,d\xi=f(x).
+\]
+The weight belongs to the integration variable because the coefficients are weighted projections. In particular the unweighted sum $\sum Y_n(x)Y_n(\xi)$ is not itself the ordinary delta unless $\omega=1$.
 \begin{eg}
 For Dirichlet sine modes on $(0,1)$,
 \[

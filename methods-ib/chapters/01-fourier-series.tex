@@ -1,6 +1,6 @@
 \section{Fourier series}
 \subsection{Orthogonality of trigonometric functions}
-A function is periodic with period $2L$ if $f(x+2L)=f(x)$. The functions
+A function is periodic with period $2L$ if $f(x+2L)=f(x)$ for every $x$. A harmonic oscillation $A\sin\omega t$ has period $2\pi/\omega$ for $\omega>0$. Fourier analysis represents a more general periodic profile as a superposition of oscillations whose frequencies are integer multiples of a fundamental frequency. The functions
 \[
 1,\quad \cos\frac{n\pi x}{L},\quad \sin\frac{n\pi x}{L}
 \qquad (n=1,2,\ldots)
@@ -27,7 +27,16 @@ Seek an expansion
 f(x)=\frac{a_0}{2}+\sum_{n=1}^{\infty}
 \left(a_n\cos\frac{n\pi x}{L}+b_n\sin\frac{n\pi x}{L}\right).
 \]
-Multiplying by $\cos(m\pi x/L)$ and integrating eliminates every term except $La_m$. The sine coefficients follow in the same way.
+Multiplying by $\cos(m\pi x/L)$ and integrating eliminates every term except $La_m$. More explicitly, for $m\geq1$,
+\[
+\begin{aligned}
+\int_{-L}^L f(x)\cos\frac{m\pi x}{L}\,dx
+&=\sum_{n\geq1}a_n
+\int_{-L}^L\cos\frac{n\pi x}{L}\cos\frac{m\pi x}{L}\,dx\\
+&=La_m.
+\end{aligned}
+\]
+The constant and sine terms vanish by orthogonality. Projection onto a sine gives $Lb_m$; integrating against $1$ gives $La_0$. These calculations identify the coefficients whenever termwise integration is valid; the convergence theorem below explains when the associated series recovers the function.
 \[
 \boxed{\begin{aligned}
 a_n&=\frac1L\int_{-L}^L f(x)\cos\frac{n\pi x}{L}\,dx,
@@ -75,7 +84,7 @@ Suppose $f$ is periodic, piecewise smooth, with finitely many finite jumps and e
 \]
 In particular it converges to $f(x)$ at points of continuity.
 \end{thm}
-These are sufficient rather than necessary conditions. At a jump, the partial sums oscillate near the discontinuity. The region of oscillation narrows with increasing order, but the relative overshoot does not vanish (the Gibbs phenomenon).
+These are sufficient rather than necessary conditions; we use the convergence theorem without proof. Values assigned to $f$ at isolated jumps have no effect on the coefficient integrals. At a jump the partial sums oscillate near the discontinuity: the oscillating region narrows, but the relative overshoot does not vanish (the Gibbs phenomenon). In particular convergence cannot be uniform across a jump, since each partial sum is continuous.
 
 \begin{eg}[Square wave]
 Let $L=1$ and $f(x)=\operatorname{sgn}(x)$ for $-1<x<1$. Then
@@ -125,7 +134,17 @@ b_n=-\frac{2}{(n\pi)^2}\int_0^1 f''(x)\sin(n\pi x)\,dx
 \]
 The function and its first derivative are continuous across the joins, unlike its second derivative.
 \end{eg}
-More generally, if $f,f',\ldots,f^{(p-1)}$ are continuous and periodic while $f^{(p)}$ has finite jumps (with adequate piecewise smoothness), integration by parts across the pieces gives coefficients $O(n^{-p-1})$. Cancellations can make individual coefficients vanish. For example, the periodic extension of $(1-x^2)^2$ on $[-1,1]$ has its first jump in the third derivative, so its coefficients are $O(n^{-4})$.
+\begin{prop}[Smoothness and coefficient decay]
+Suppose that $f$ is piecewise $C^{p+1}$ on a period, with finite one-sided derivatives, and that $f,f',\ldots,f^{(p-1)}$ are continuous and periodic. If $f^{(p)}$ has finitely many jumps, the Fourier coefficients are $O(n^{-p-1})$.
+\end{prop}
+\begin{proof}
+For $k=n\pi/L\ne0$, consider $I_n=\int_{-L}^L f(x)e^{-ikx}\,dx$. Integrate by parts on each smooth piece. The endpoint terms cancel between adjacent pieces and across the periodic join whenever the derivative being integrated is continuous. After $p$ integrations,
+\[
+I_n=(ik)^{-p}\int_{-L}^L f^{(p)}(x)e^{-ikx}\,dx.
+\]
+One further integration by parts gives a factor $(ik)^{-1}$ multiplying a sum of finitely many jump contributions and an integral of $f^{(p+1)}$. Both are bounded independently of $k$, proving the estimate.
+\end{proof}
+The rate reflects the first derivative at which there is a discontinuity; cancellations can make individual coefficients vanish. For example, the periodic extension of $(1-x^2)^2$ on $[-1,1]$ has its first jump in the third derivative, so its coefficients are $O(n^{-4})$.
 
 \subsection{Integration and differentiation}
 Fourier series of square-integrable periodic functions converge in mean square. Consequently they may be integrated over a finite interval: if $S_N$ is a partial sum,
@@ -137,6 +156,8 @@ Integration divides the $n$th coefficient by $n\pi/L$ (apart from the constant t
 
 Differentiation multiplies coefficients by $n\pi/L$. If $f$ is continuous, periodic and piecewise $C^1$, integration by parts shows that the differentiated series is the Fourier series of $f'$. It converges wherever $f'$ satisfies the Dirichlet conditions, with midpoint values at jumps. Continuity of the original function is important: differentiating the square wave produces impulses at its jumps rather than an ordinary function.
 
+For the square wave the formally differentiated sine series is $4\sum_{m\geq1}\cos((2m-1)\pi x)$ on a period of length $2$. At $x=0$ each term equals $4$, so the differentiated partial sums diverge there. In contrast, $f'=0$ on every open interval of continuity. The missing contribution is concentrated at the jumps; this motivates the distributional derivative in Section 6.
+
 \subsection{Parseval's identity}
 \begin{thm}
 For a real square-integrable $2L$-periodic function,
@@ -146,7 +167,13 @@ For a real square-integrable $2L$-periodic function,
 \]
 \end{thm}
 \begin{proof}
-Orthogonality makes the squared norm of the partial sum equal to the corresponding finite sum on the right. Mean-square convergence implies $\|S_N\|\to\|f\|$, yielding the identity.
+Writing $S_N=a_0/2+\sum_{n=1}^N(a_n\cos(n\pi x/L)+b_n\sin(n\pi x/L))$ and squaring,
+\[
+\int_{-L}^L S_N^2\,dx
+=2L\left(\frac{a_0}{2}\right)^2
++L\sum_{n=1}^N(a_n^2+b_n^2).
+\]
+Every cross term is zero by orthogonality. Mean-square convergence gives $\|f-S_N\|\to0$, hence $\|S_N\|\to\|f\|$ by the triangle inequality. Divide by $L$ and let $N\to\infty$.
 \end{proof}
 \begin{eg}
 Apply the result to $f(x)=x$ on $[-L,L]$:
@@ -157,6 +184,7 @@ Apply the result to $f(x)=x$ on $[-L,L]$:
 \]
 \end{eg}
 
+\newpage
 \subsection{Half-range expansions}
 Given $f$ only on $[0,L]$, one may extend it to $[-L,L]$ either evenly or oddly, and then periodically. This gives two expansions on the original interval:
 \[
@@ -168,6 +196,8 @@ Given $f$ only on $[0,L]$, one may extend it to $[-L,L]$ either evenly or oddly,
 \end{array}
 \]
 The choice will often be dictated by boundary conditions, rather than by the parity of the original function.
+
+For example, the sine basis vanishes at $x=0,L$, whereas each cosine mode has zero derivative there. The corresponding endpoint values for the extensions need not agree with arbitrarily assigned data at discontinuities. It is the expansion on the open interval, together with convergence and the desired boundary conditions, that matters.
 
 \subsection{Complex form}
 Euler's formula combines the sine and cosine terms:
@@ -203,7 +233,18 @@ The change of basis is what decouples the equation into independent scalar equat
 The same approach applies to differential operators.
 \begin{eg}
 Solve $-y''=f(x)$ on $(0,L)$ with $y(0)=y(L)=0$.
-The eigenfunctions of $-d^2/dx^2$ satisfying these conditions are $\sin(n\pi x/L)$, with eigenvalues $(n\pi/L)^2$. With $f=\sum b_n\sin(n\pi x/L)$,
+The eigenfunctions of $-d^2/dx^2$ satisfying these conditions are $\sin(n\pi x/L)$, with eigenvalues $(n\pi/L)^2$. Indeed, two differentiations return a multiple of the same function. Write
+\[
+ f=\sum_{n\geq1} b_n\sin\frac{n\pi x}{L},\qquad
+ y=\sum_{n\geq1} d_n\sin\frac{n\pi x}{L}.
+\]
+The proposed expansion for $y$ satisfies the endpoint conditions term by term. The equation becomes
+\[
+ \sum_{n\geq1}\left(\frac{n\pi}{L}\right)^2 d_n
+ \sin\frac{n\pi x}{L}
+ =\sum_{n\geq1} b_n\sin\frac{n\pi x}{L}.
+\]
+By orthogonality, $(n\pi/L)^2d_n=b_n$ for each $n$. Thus
 \[
 y(x)=\sum_{n\geq1}\frac{L^2 b_n}{n^2\pi^2}\sin\frac{n\pi x}{L}.
 \]

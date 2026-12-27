@@ -1,6 +1,6 @@
 \section{Characteristics}
 \subsection{Cauchy data and well-posedness}
-A Cauchy problem specifies a PDE together with data for the unknown function (and possibly its derivatives) on a curve or surface. It is well-posed if a solution exists, is unique, and depends continuously on the data.
+A Cauchy problem specifies a PDE together with data for the unknown function (and possibly its derivatives) on a curve or surface. It is well-posed if a solution exists, is unique, and depends continuously on the data (in appropriate function spaces). The curve on which the data are given plays the role of the initial time for an ODE. Not every curve is suitable: for a first-order equation the data should determine one value on each characteristic, rather than prescribing many values on the same characteristic and none on neighbouring ones.
 
 \subsection{Characteristics of first-order PDEs}
 Consider the equation
@@ -31,7 +31,7 @@ The initial curve must be transverse to the vector field:
 \[
 \det\begin{pmatrix}\alpha&x_0'\\\beta&y_0'\end{pmatrix}\ne0.
 \]
-Then the map $(s,t)\mapsto(x,y)$ is locally invertible near $s=0$ by the inverse function theorem. Along a characteristic,
+Indeed, at $s=0$ the two columns of the Jacobian of $(s,t)\mapsto(x,y)$ are the characteristic vector $(\alpha,\beta)$ and the tangent $(x_0',y_0')$ to the data curve. If they are independent, the map is locally invertible near $s=0$ by the inverse function theorem (assuming smooth coefficients and data). If the data curve is itself a characteristic, differentiating its prescribed value forces $f'$ to satisfy the PDE along that curve; even compatible data need not determine a solution away from it. Along a characteristic,
 \[
 \frac{d}{ds}\phi(x(s,t),y(s,t))
 =\alpha\phi_x+\beta\phi_y=\gamma(x(s,t),y(s,t)).
@@ -54,7 +54,7 @@ $e^{-x}=e^{-t}-s$, $y=s$. Along each curve $\phi=\cosh t$. Inverting,
 s=y,\qquad t=-\log(y+e^{-x}),\qquad
 \phi(x,y)=\cosh(\log(y+e^{-x})).
 \]
-This solution is determined by the data on the region $y+e^{-x}>0$.
+The region $y+e^{-x}>0$ is precisely the region in which a real label $t$ on the initial line can be recovered. As a check, set $y=0$ to obtain $\cosh(-x)=\cosh x$; moreover $e^x\partial_x(y+e^{-x})+\partial_y(y+e^{-x})=0$, so every differentiable function of this characteristic invariant satisfies the PDE.
 \end{eg}
 \begin{eg}
 Solve $\phi_x+2\phi_y=ye^x$ with $\phi=\sin x$ on $y=x$.
@@ -72,6 +72,10 @@ As $s=y-x$, $t=2x-y$, the solution is
 \[
 \phi(x,y)=(y-2)e^x+(y-2x+2)e^{2x-y}+\sin(2x-y).
 \]
+\end{eg}
+
+\begin{eg}[Characteristic data]
+For $\phi_x+\phi_y=0$, the invariant is $y-x$ and any $\phi=F(y-x)$ is a solution. Data given on $y=x$ require $\phi(x,x)=F(0)$ to be constant. Nonconstant data there are incompatible; constant data fix only $F(0)$, leaving $F$ elsewhere arbitrary. In contrast, data on $y=0$ intersect each characteristic once and determine $F$.
 \end{eg}
 
 \subsection{Classification of second-order PDEs}
@@ -96,10 +100,24 @@ b^2-ac&\text{Type}&\text{Eigenvalues of }A\\\hline
 Laplace's equation is elliptic, the wave equation hyperbolic, and the heat equation parabolic. If the coefficients vary with position, the type can change across the domain.
 
 \subsubsection{Characteristic curves and canonical form}
-Let $u(x,y)$ be a new coordinate. Under change of variables to $(u,v)$, the coefficient of $\phi_{uu}$ is
+Write $\phi(x,y)=\Phi(u(x,y),v(x,y))$ with a nonsingular coordinate map. To display the principal terms, the chain rule gives
 \[
-a u_x^2+2b u_xu_y+c u_y^2.
+\begin{aligned}
+\phi_{xx}&=u_x^2\Phi_{uu}+2u_xv_x\Phi_{uv}+v_x^2\Phi_{vv}
+ +u_{xx}\Phi_u+v_{xx}\Phi_v,\\
+\phi_{xy}&=u_xu_y\Phi_{uu}+(u_xv_y+u_yv_x)\Phi_{uv}
+ +v_xv_y\Phi_{vv}+u_{xy}\Phi_u+v_{xy}\Phi_v,\\
+\phi_{yy}&=u_y^2\Phi_{uu}+2u_yv_y\Phi_{uv}+v_y^2\Phi_{vv}
+ +u_{yy}\Phi_u+v_{yy}\Phi_v.
+\end{aligned}
 \]
+Consequently the principal matrix in the new coordinates is
+\[
+ \begin{pmatrix}\widetilde a&\widetilde b\\\widetilde b&\widetilde c\end{pmatrix}
+ =J A J^T,\qquad
+ J=\begin{pmatrix}u_x&u_y\\v_x&v_y\end{pmatrix}.
+\]
+In particular $\widetilde a=a u_x^2+2b u_xu_y+c u_y^2$ and $\widetilde b^2-\widetilde a\widetilde c=(\det J)^2(b^2-ac)$. Thus the PDE type is invariant under nonsingular changes of coordinates. To simplify a hyperbolic principal part we seek coordinates for which the coefficients of both pure second derivatives vanish.
 A characteristic family $u=\text{constant}$ makes this coefficient vanish. Along a graph $y(x)$ in such a family, $u_x+u_y y'=0$, so
 \[
 a(y')^2-2by'+c=0,\qquad
@@ -107,7 +125,11 @@ a(y')^2-2by'+c=0,\qquad
 \]
 when $a\ne0$ (use the implicit quadratic or reverse coordinates for vertical characteristics).
 
-There are two distinct real families in the hyperbolic case. Choose $u$ and $v$ constant along the two families respectively; locally the canonical principal part is then proportional to $\phi_{uv}$. The parabolic case has only one real family and a single pure second derivative in canonical coordinates. The elliptic case has no real characteristic families.
+There are two distinct real families in the hyperbolic case. Choose $u$ and $v$ constant along the two families respectively; then $\widetilde a=\widetilde c=0$. Since the principal matrix is nonsingular, $\widetilde b\ne0$, giving the canonical principal part $2\widetilde b\Phi_{uv}$.
+
+In the parabolic case, choose $u$ constant along the sole real characteristic family and any independent second coordinate $v$. Then $\widetilde a=0$; the principal matrix has determinant zero, so $\widetilde b=0$ and $\widetilde c\ne0$. Only $\Phi_{vv}$ remains.
+
+The elliptic case has no real characteristic families, since its principal form is definite. For constant coefficients, rotate to its orthogonal principal axes and rescale the coordinates to obtain a multiple of $\Phi_{uu}+\Phi_{vv}$. For variable coefficients this pointwise matrix observation is not by itself a construction of global canonical coordinates.
 
 \begin{eg}
 Reduce $-y\phi_{xx}+\phi_{yy}=0$ to canonical form for $y>0$.
@@ -131,7 +153,6 @@ Since $u+v=\frac43 y^{3/2}$, this is
 $\phi_{uv}+\frac1{6(u+v)}(\phi_u+\phi_v)=0$.
 \end{eg}
 
-\newpage
 \subsection{D'Alembert's solution}
 Consider the whole-line wave equation $\phi_{tt}-c^2\phi_{xx}=0$, with $\phi(x,0)=f(x)$, $\phi_t(x,0)=g(x)$.
 The characteristic slopes are $dx/dt=\pm c$. Put $u=x-ct$, $v=x+ct$. Since $\partial_t=-c\partial_u+c\partial_v$ and $\partial_x=\partial_u+\partial_v$,

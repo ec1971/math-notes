@@ -1,6 +1,6 @@
 \section{The wave equation}
 \subsection{Transverse motion of a string}
-Let $y(x,t)$ be the vertical displacement of a string with constant tension $T$ and mass per unit length $\mu$. For small slopes, $\sin\theta\simeq\tan\theta=y_x$. The resultant vertical tension on a short element $[x,x+\Delta x]$ is
+Let $y(x,t)$ be the vertical displacement of a string with constant tension $T$ and mass per unit length $\mu$. Assume the motion is transverse and the slopes are small, so the length of an element differs from its horizontal length only at second order. If $\theta$ is the inclination to the horizontal, $\sin\theta\simeq\tan\theta=\partial y/\partial x$. The forces at the ends of the element pull outwards along the two tangents. The resultant vertical tension on a short element $[x,x+\Delta x]$ is
 \[
 T(y_x(x+\Delta x,t)-y_x(x,t))\simeq T y_{xx}\Delta x.
 \]
@@ -59,7 +59,14 @@ The time equation gives $T_n=C_n\cos\omega_nt+D_n\sin\omega_nt$. By linearity,
 \boxed{y(x,t)=\sum_{n\geq1}(C_n\cos\omega_nt+D_n\sin\omega_nt)
 \sin\frac{n\pi x}{L}.}
 \]
-Setting $t=0$ gives the sine expansion of $p$ with coefficients $C_n$. Differentiating in time and setting $t=0$ gives the sine expansion of $q$ with coefficients $\omega_n D_n$. Hence
+The boundary conditions have selected the frequencies but not the amplitude or phase of each mode. The two functions specified initially determine these independently:
+\[
+\begin{aligned}
+p(x)&=\sum_{n\geq1}C_n\sin\frac{n\pi x}{L},\\
+q(x)&=\sum_{n\geq1}\omega_nD_n\sin\frac{n\pi x}{L}.
+\end{aligned}
+\]
+Project each equation onto $X_m=\sin(m\pi x/L)$; its squared norm is $L/2$, and every other mode is orthogonal to it. Hence
 \[
 \begin{aligned}
 C_n&=\frac2L\int_0^L p(x)\sin\frac{n\pi x}{L}\,dx,\\
@@ -83,7 +90,17 @@ The product-to-sum identities express standing waves as sums of two travelling w
 2\sin kx\sin kct&=\cos k(x-ct)-\cos k(x+ct).
 \end{aligned}
 \]
-Thus solutions can be written as $F(x-ct)+G(x+ct)$. The first profile moves right at speed $c$ and the second moves left. For a fixed string the profiles must satisfy the reflection conditions at the ends. For release from rest they are equal to half the odd periodic extension of the initial shape.
+Thus solutions can be written as $F(x-ct)+G(x+ct)$. The first profile moves right at speed $c$ and the second moves left. For the separated expansion above, the two profiles are explicitly
+\[
+\begin{aligned}
+F(s)&=\frac12\sum_{n\geq1}
+ (C_n\sin k_ns+D_n\cos k_ns),\\
+G(s)&=\frac12\sum_{n\geq1}
+ (C_n\sin k_ns-D_n\cos k_ns),
+\qquad k_n=n\pi/L.
+\end{aligned}
+\]
+They obey $F(-s)+G(s)=0$ and $F(s+2L)=F(s)$, which also give $F(L-ct)+G(L+ct)=0$. This is how fixed-end reflection is encoded in the standing-wave expansion. For release from rest the profiles are equal to half the odd periodic extension of the initial shape.
 
 \subsection{Oscillation energy}
 The kinetic energy is $\frac{\mu}{2}\int_0^L y_t^2dx$. The extension of a small element is $(\sqrt{1+y_x^2}-1)dx\simeq\frac12y_x^2dx$, giving elastic energy $\frac T2\int y_x^2dx$. Hence
@@ -97,7 +114,20 @@ Using the PDE and integrating by parts,
 \]
 since fixed ends imply $y_t=0$ there.
 
-Alternatively substitute the normal modes and use sine and cosine orthogonality:
+Alternatively write $y=\sum T_n(t)\sin k_nx$. Orthogonality of the sines and, separately, of the cosines gives
+\[
+ E=\frac{\mu L}{4}\sum_n\bigl((T_n')^2+\omega_n^2T_n^2\bigr).
+\]
+With $T_n=C_n\cos\omega_nt+D_n\sin\omega_nt$,
+\[
+\begin{aligned}
+ (T_n'/\omega_n)^2+T_n^2
+ &=(-C_n\sin\omega_nt+D_n\cos\omega_nt)^2\\
+ &\quad +(C_n\cos\omega_nt+D_n\sin\omega_nt)^2\\
+ &=C_n^2+D_n^2.
+\end{aligned}
+\]
+Consequently
 \[
 \boxed{E=\frac{\mu L}{4}\sum_{n\geq1}\omega_n^2(C_n^2+D_n^2).}
 \]
@@ -136,7 +166,20 @@ Solving gives
 \item $c_+/c_-\to0$: $B=-A$, $D=0$; the junction behaves as a fixed end, with a phase reversal.
 \item $c_+/c_-\to\infty$: $B=A$, $D=2A$; the junction behaves as a free end ($y_x=0$), with reflection in phase.
 \end{itemize}
-The displacement amplitude $D$ is not an energy transmission fraction. The time-averaged flux of a travelling mode of amplitude $A$ has magnitude $T\omega^2|A|^2/(2c)$, so $|B/A|^2+(c_-/c_+)|D/A|^2=1$.
+The displacement amplitude $D$ is not an energy transmission fraction. Locally,
+\[
+ \partial_t\left(\frac\mu2 y_t^2+\frac T2 y_x^2\right)
+ =T\partial_x(y_ty_x).
+\]
+Thus the flux to the right is $-Ty_ty_x$. A right-moving mode
+$y=\Re(Ae^{i\omega(t-x/c)})$ satisfies $y_x=-y_t/c$. Averaging over a period gives
+$\langle -Ty_ty_x\rangle=T\omega^2|A|^2/(2c)$.
+For a left-moving mode the flux has the opposite sign. Substituting the reflection and transmission coefficients verifies
+\[
+ \left|\frac BA\right|^2
+ +\frac{c_-}{c_+}\left|\frac DA\right|^2
+ =\frac{(c_+-c_-)^2+4c_-c_+}{(c_++c_-)^2}=1.
+\]
 
 \subsection{Wave equation on a circular membrane}
 Consider the unit disc,
@@ -145,7 +188,16 @@ u_{tt}=c^2\nabla^2u,\qquad u(1,\theta,t)=0,\qquad
 u(r,\theta,0)=\phi,\quad u_t(r,\theta,0)=\psi.
 \]
 Writing $u=T(t)V(r,\theta)$ gives
-$T''+c^2\lambda T=0$, $\nabla^2V+\lambda V=0$. Separating $V=R(r)H(\theta)$ in polar coordinates,
+$T''+c^2\lambda T=0$, $\nabla^2V+\lambda V=0$. In polar coordinates the spatial equation is
+\[
+ V_{rr}+\frac1rV_r+\frac1{r^2}V_{\theta\theta}+\lambda V=0.
+\]
+Separating once more, $V=R(r)H(\theta)$, gives
+\[
+ \frac{r^2R''+rR'+\lambda r^2R}{R}
+ =-\frac{H''}{H}=\mu.
+\]
+Hence
 \[
 H''+\mu H=0,\qquad r^2R''+rR'+(\lambda r^2-\mu)R=0.
 \]
@@ -155,21 +207,37 @@ The radial equation is Sturm--Liouville:
 \[
 -(rR')'+\frac{m^2}{r}R=\lambda rR,\quad R(1)=0,\quad R(0)\text{ bounded}.
 \]
-Its weight is $r$, consistent with the area element. Multiplication by $R^*$ and integration gives $\lambda>0$ for nonzero regular modes, since the numerator is $\int(r|R'|^2+m^2|R|^2/r)\,dr$.
+Its weight is $r$, consistent with the area element. To establish the sign of $\lambda$, multiply by $R^*$ and integrate over $(0,1)$:
+\[
+ \lambda\int_0^1 r|R|^2\,dr
+ =-[rR^*R']_0^1
+ +\int_0^1\left(r|R'|^2+\frac{m^2}{r}|R|^2\right)dr.
+\]
+The term at $r=1$ is zero by the rim condition, and the term at zero vanishes for regular modes. The integral on the right is nonnegative; if zero then $R$ is constant, which together with $R(1)=0$ implies $R=0$. Thus $\lambda>0$ for every nonzero mode.
 
 \subsubsection{Bessel's equation}
 Set $z=\sqrt\lambda\,r$. Then
 \[
 z^2R''+zR'+(z^2-m^2)R=0,
 \]
-where primes now denote differentiation in $z$. The origin is a regular singular point. Substituting $R=z^p\sum_{n\geq0}a_nz^n$ gives
+where primes now denote differentiation in $z$. The origin is a regular singular point. Seek a Frobenius solution $R=z^p\sum_{n\geq0}a_nz^n$, $a_0\ne0$. The three terms in the differential equation combine as
 \[
-(p^2-m^2)a_0=0,\qquad
-((n+p)^2-m^2)a_n+a_{n-2}=0.
+ \sum_{n\geq0}\bigl((n+p)^2-m^2\bigr)a_nz^{n+p}
+ +\sum_{n\geq0}a_nz^{n+p+2}=0.
 \]
+The lowest power $z^p$ determines $p=\pm m$. Shifting the second sum by two yields
+\[
+ ((n+p)^2-m^2)a_n+a_{n-2}=0\qquad(n\geq1),
+\]
+where $a_{-1}=0$.
 For the regular branch $p=m$, $a_1=0$ and
 \[
 a_{2n}=-\frac{a_{2n-2}}{4n(n+m)}.
+\]
+Iterating the recurrence,
+\[
+ a_{2n}=\frac{(-1)^n a_0}{4^n n!(m+1)(m+2)\cdots(m+n)}
+ =\frac{(-1)^n m!a_0}{4^n n!(m+n)!}.
 \]
 Choosing $a_0=1/(2^m m!)$ leads to the Bessel function of the first kind:
 \[
@@ -181,7 +249,14 @@ For noninteger order $\nu$, replace $(n+\nu)!$ by $\Gamma(n+\nu+1)$. The indepen
 Y_m(z)=\lim_{\nu\to m}
 \frac{J_\nu(z)\cos\pi\nu-J_{-\nu}(z)}{\sin\pi\nu}.
 \]
-Differentiating the series term by term gives $(z^mJ_m)'=z^mJ_{m-1}$ and $(z^{-m}J_m)'=-z^{-m}J_{m+1}$, so
+\paragraph{Derivative identities.}
+For $m\geq1$, differentiating $z^mJ_m$ termwise multiplies the term of power $2n+2m$ by $2(n+m)$, cancelling the corresponding factorial:
+\[
+ (z^mJ_m)'=\sum_{n\geq0}
+ \frac{(-1)^nz^{2n+2m-1}}{2^{2n+m-1}n!(n+m-1)!}
+ =z^mJ_{m-1}.
+\]
+Differentiating $z^{-m}J_m$ instead removes the constant term; shifting $n$ down by one gives $(z^{-m}J_m)'=-z^{-m}J_{m+1}$. Dividing these two identities by $z^m$ and $z^{-m}$ gives $J_m'+mJ_m/z=J_{m-1}$ and $J_m'-mJ_m/z=-J_{m+1}$, so
 \[
 J_{m-1}+J_{m+1}=\frac{2m}{z}J_m,\qquad
 J_{m-1}-J_{m+1}=2J_m'.
@@ -193,7 +268,7 @@ Y_0(z)\sim\frac2\pi\log z,\quad
 Y_m(z)\sim-\frac{(m-1)!}{\pi}(2/z)^m\quad(m\geq1).
 \]
 At large $z$, substituting $w=\sqrt zR$ gives
-$w''+[1+(1/4-m^2)/z^2]w=0$, explaining the oscillatory decay $R=O(z^{-1/2})$. More precisely,
+$w''+[1+(1/4-m^2)/z^2]w=0$, explaining the oscillatory decay $R=O(z^{-1/2})$. The precise asymptotic forms (stated without proof) are
 \[
 \begin{aligned}
 J_m(z)&\sim\sqrt{\frac2{\pi z}}\cos(z-m\pi/2-\pi/4),\\
@@ -219,6 +294,8 @@ $j_{mn}\simeq(n+m/2-1/4)\pi$. For $m=0$, the first three zeros are $2.405,5.520,
 \foreach \x in {2.405,5.520,8.654}{\fill[blue] (\x,0) circle(1.5pt);}
 \end{tikzpicture}
 \end{center}
+
+For integer $m$, the second Frobenius exponent $-m$ differs from $m$ by an integer; the second solution cannot in general be generated as another regular power series. The logarithmic behaviour of $Y_0$ and the singular powers of $Y_m$ for $m\geq1$ exclude these solutions at the centre of the membrane.
 
 \subsubsection{Drum modes and Fourier--Bessel coefficients}
 Boundedness eliminates $Y_m$; the rim condition gives $\sqrt\lambda=j_{mn}$. Define the real spatial modes
@@ -264,8 +341,20 @@ where the inner product integrates with $r\,dr\,d\theta$. Radial orthogonality a
 \int_0^1 rJ_m(j_{mn}r)J_m(j_{mk}r)\,dr
 =\tfrac12J_{m+1}(j_{mn})^2\delta_{nk}.
 \]
-For the norm, differentiate
-$\frac{z^2}{2}(J_m'^2+(1-m^2/z^2)J_m^2)$ using Bessel's equation to obtain $zJ_m^2$. Evaluate at a zero and use $J_m'=-J_{m+1}$ there. Angular norms are $\pi$ for $m\geq1$ and $2\pi$ for the constant mode.
+For the norm, abbreviate $J=J_m$ and put
+\[
+ Q(z)=\frac12\left(z^2J'^2+(z^2-m^2)J^2\right).
+\]
+Then
+\[
+ Q'=zJ^2+J'\bigl(z^2J''+zJ'+(z^2-m^2)J\bigr)=zJ^2
+\]
+by Bessel's equation. Regularity implies $Q(0)=0$. At $j=j_{mn}$, $J(j)=0$ and $J'(j)=-J_{m+1}(j)$, so
+\[
+ \int_0^1 rJ_m(jr)^2\,dr
+ =\frac{Q(j)-Q(0)}{j^2}=\frac12J_{m+1}(j)^2.
+\]
+For distinct roots the orthogonality is the weighted Sturm--Liouville orthogonality, with weight $r$. Angular norms are $\pi$ for $m\geq1$ and $2\pi$ for the constant mode.
 
 \begin{eg}
 Release the membrane from $\phi=1-r^2$ with zero velocity. Only the axisymmetric cosine-time modes remain:

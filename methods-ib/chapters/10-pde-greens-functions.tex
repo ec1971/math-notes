@@ -11,7 +11,13 @@ Thus $\widetilde\theta=\widetilde h(k)e^{-Dk^2t}$. The second factor is the tran
 \qquad
 \theta(x,t)=\int_{\mathbb R}S_d(x-\xi,t)h(\xi)\,d\xi.
 \]
-The kernel $S_d$ solves the homogeneous equation and approaches $\delta(x)$ as $t\downarrow0$. Its integral is one, variance $2Dt$, and height decreases like $t^{-1/2}$.
+The kernel $S_d$ solves the homogeneous equation for $t>0$. Its integral is one (substitute $x=2\sqrt{Dt}\,s$), its variance is $2Dt$, and its height decreases like $t^{-1/2}$. For a continuous bounded $h$,
+\[
+ \int_{\mathbb R} S_d(x-\xi,t)h(\xi)\,d\xi
+ =\frac1{\sqrt\pi}\int_{\mathbb R}
+ e^{-s^2}h(x-2\sqrt{Dt}\,s)\,ds \longrightarrow h(x).
+\]
+This is the Gaussian approximation to the delta as $t\downarrow0$, so the convolution recovers the required initial profile. In particular $S_d$ is the solution with initial data $\delta(x)$, not a homogeneous solution on all spacetime including $t=0$.
 \begin{eg}[Gaussian initial data]
 Let $h(x)=\theta_0\sqrt{a/\pi}e^{-ax^2}$, $a>0$. Its transform is $\theta_0 e^{-k^2/(4a)}$. Multiplication by $e^{-Dk^2t}$ yields another Gaussian, so
 \[
@@ -20,6 +26,20 @@ e^{-ax^2/(1+4aDt)}.
 \]
 Its variance increases from $1/(2a)$ to $1/(2a)+2Dt$, while the area stays $\theta_0$.
 \end{eg}
+
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=1.35cm]
+\draw[->] (-3.1,0)--(3.2,0) node[right]{$x$};
+\draw[->] (0,0)--(0,1.8) node[above]{$S_d$};
+\draw[thick,domain=-3:3,samples=100] plot(\x,{exp(-(\x)*(\x)/.36)/(.6*sqrt(pi))});
+\draw[dashed,domain=-3:3,samples=100] plot(\x,{exp(-(\x)*(\x)/1.44)/(1.2*sqrt(pi))});
+\draw[dotted,thick,domain=-3:3,samples=100] plot(\x,{exp(-(\x)*(\x)/4)/(2*sqrt(pi))});
+\node[right] at (.35,.85){$t_1$};
+\node[right] at (1,.37){$t_2$};
+\node[right] at (1.7,.16){$t_3$};
+\end{tikzpicture}
+\end{center}
+The heat kernel for $t_1<t_2<t_3$ becomes wider and lower while its area remains one.
 
 \subsection{Forced diffusion equation}
 For $\theta_t-D\theta_{xx}=f(x,t)$ with zero initial data, an impulse at $(\xi,\tau)$ satisfies
@@ -43,7 +63,9 @@ understood as zero for $t<\tau$. The forced solution is
 \theta(x,t)=\int_0^t\int_{\mathbb R}
 S_d(x-\xi,t-\tau)f(\xi,\tau)\,d\xi\,d\tau.
 \]
-The kernel is positive for all spatial separations as soon as $t>\tau$; diffusion has no finite propagation front.
+The kernel is positive for all spatial separations as soon as $t>\tau$; diffusion has no finite propagation front. At the source time, $G$ is zero just before $\tau$ and has the distributional spatial profile $\delta(x-\xi)$ just after it. This jump in $G$ accounts for the term $\delta(x-\xi)\delta(t-\tau)$ when differentiating in time.
+
+For general initial data $h$, linearity gives the sum of the homogeneous convolution with $h$ and the forced response above. Sources are integrated only over earlier times, while the initial profile is integrated over the whole line.
 
 \subsubsection{Duhamel's principle}
 For a linear evolution $u_t-\mathcal Lu=f$ with homogeneous spatial boundary conditions and zero initial data, let $v(x,t;s)$ solve
@@ -83,7 +105,18 @@ The response is constant inside the future characteristic cone and zero outside 
 \boxed{\phi(x,t)=\frac1{2c}\int_0^t
 \int_{x-c(t-\tau)}^{x+c(t-\tau)} f(\xi,\tau)\,d\xi\,d\tau.}
 \]
-This is Duhamel's principle for a second-order time equation: the force acts as an increment in initial velocity, not initial displacement. Applying D'Alembert's solution with zero displacement and velocity $f(\cdot,\tau)$ at time $\tau$ and integrating over $\tau$ gives the same formula.
+This is Duhamel's principle for a second-order time equation: the force acts as an increment in initial velocity, not initial displacement. To verify it without Fourier transforms, let $v(x,t;s)$ solve the homogeneous wave equation for $t\geq s$, with
+$v(x,s;s)=0$ and $v_t(x,s;s)=f(x,s)$. D'Alembert's formula gives
+\[
+ v(x,t;s)=\frac1{2c}\int_{x-c(t-s)}^{x+c(t-s)} f(\xi,s)\,d\xi.
+\]
+If $\phi=\int_0^t v(x,t;s)\,ds$, then
+\[
+ \phi_t=\int_0^t v_t\,ds,\qquad
+ \phi_{tt}=f(x,t)+\int_0^t v_{tt}\,ds
+ =f(x,t)+c^2\phi_{xx}.
+\]
+The first boundary term is zero because $v(x,t;t)=0$; the second is the prescribed initial velocity. Both initial data for $\phi$ are zero. This gives the same double integral.
 \begin{center}
 \begin{tikzpicture}[x=.95cm,y=.85cm]
 \draw[->] (-3,0)--(3,0) node[right]{$\xi$};
@@ -110,10 +143,11 @@ We use the sign convention $\nabla^2G=\delta^3$, so $-\nabla^2$ has the opposite
 1=\int_B\nabla^2G\,dV=\int_{\partial B}\partial_nG\,dS
 =4\pi r^2G'(r).
 \]
-Integrate and impose decay at infinity:
+For $r>0$, the homogeneous radial equation is $(r^2G')'=0$, so $r^2G'$ is constant. The flux calculation fixes it to $1/(4\pi)$, giving $G=-1/(4\pi r)+C$. Imposing decay at infinity fixes $C=0$:
 \[
 \boxed{G_{\rm free}(\mathbf x,\mathbf x')=-\frac1{4\pi|\mathbf x-\mathbf x'|}.}
 \]
+Although $\nabla^2G_{\rm free}=0$ pointwise off the source, its outward flux across every enclosing sphere is one. This is the distributional delta contribution.
 For $\nabla^2\phi=-\rho$ the solution decaying at infinity (for suitable localized $\rho$) is
 \[
 \phi(\mathbf x)=\frac1{4\pi}\int_{\mathbb R^3}
@@ -148,7 +182,13 @@ Apply the second identity to $\phi$ satisfying Poisson's equation and $\psi=G_{\
 \end{tikzpicture}
 \end{center}
 On the inner sphere, the outward normal points toward the source. Thus $\partial_n G=-1/(4\pi\epsilon^2)$ and $G=-1/(4\pi\epsilon)$. The integral of $\phi\partial_nG$ tends to $-\phi(\mathbf x')$, whereas the integral of $G\partial_n\phi$ is $O(\epsilon)$ and tends to zero. Away from the source $\nabla^2G=0$.
-It follows that
+On $\mathcal D_\epsilon=\mathcal D\setminus B_\epsilon$, the left side of Green's identity is $\int_{\mathcal D_\epsilon}G_{\rm free}\rho\,dV$, because $\nabla^2G_{\rm free}=0$ on this punctured domain. Taking the limit of both boundary components,
+\[
+ \int_{\mathcal D}G_{\rm free}\rho\,dV=
+ \int_{\partial\mathcal D}(\phi\partial_nG_{\rm free}
+ -G_{\rm free}\partial_n\phi)\,dS-\phi(\mathbf x').
+\]
+Rearranging gives
 \[
 \boxed{\begin{aligned}
 \phi(\mathbf x')={}&-\int_{\mathcal D}G_{\rm free}(\mathbf x,\mathbf x')\rho(\mathbf x)\,dV\\
@@ -166,7 +206,17 @@ Construct $G=G_{\rm free}+H$, where $H$ is harmonic throughout $\mathcal D$ and 
 \]
 The unknown normal derivative of $\phi$ has disappeared.
 
-Symmetry $G(\mathbf x,\mathbf x')=G(\mathbf x',\mathbf x)$ follows by applying Green's second identity to two kernels with distinct source points. The boundary integral vanishes since both kernels vanish there; sampling the two Laplacians leaves their values at the opposite source points.
+\begin{prop}[Reciprocity]
+The Dirichlet Green's function is symmetric in its two arguments.
+\end{prop}
+\begin{proof}
+For distinct interior points $\mathbf a,\mathbf b$, let $G_a(\mathbf x)=G(\mathbf x,\mathbf a)$ and $G_b(\mathbf x)=G(\mathbf x,\mathbf b)$. Apply Green's second identity, interpreting the singular terms by excising small spheres as above:
+\[
+ \int_{\mathcal D}(G_a\delta^3(\mathbf x-\mathbf b)
+ -G_b\delta^3(\mathbf x-\mathbf a))\,dV=0.
+\]
+The boundary term is zero because both kernels vanish on $\partial\mathcal D$. Sampling gives $G_a(\mathbf b)=G_b(\mathbf a)$. Each sampled kernel is regular at the other source.
+\end{proof}
 
 \subsubsection{Neumann conditions}
 If $\partial_n\phi=K$ on a bounded connected domain, the compatibility condition is
@@ -176,10 +226,16 @@ A kernel with $\nabla^2G=\delta^3$ and $\partial_nG=0$ cannot exist: integrating
 \nabla_x^2G_N=\delta^3(\mathbf x-\mathbf x')-\frac1{|\mathcal D|},
 \quad \partial_nG_N=0,\quad \int_{\mathcal D}G_N\,dV=0.
 \]
-Green's identity then gives
+Green's second identity now has left-hand side
 \[
-\phi(\mathbf x')-\overline\phi=-\int_{\mathcal D}G_N\rho\,dV
--\int_{\partial\mathcal D}G_NK\,dS.
+ \int_{\mathcal D}(\phi\nabla_x^2G_N-G_N\nabla^2\phi)\,dV
+ =\phi(\mathbf x')-\overline\phi+\int_{\mathcal D}G_N\rho\,dV,
+\]
+where $\overline\phi=|\mathcal D|^{-1}\int_{\mathcal D}\phi\,dV$.
+The boundary integral is $-\int_{\partial\mathcal D}G_N K\,dS$ because $\partial_nG_N=0$. Hence
+\[
+\boxed{\phi(\mathbf x')-\overline\phi=-\int_{\mathcal D}G_N\rho\,dV
+-\int_{\partial\mathcal D}G_NK\,dS.}
 \]
 The mean $\overline\phi$ is arbitrary; this reflects the constant zero mode. A Dirichlet kernel cannot be used to discard the unknown boundary value in a Neumann problem.
 
@@ -205,7 +261,11 @@ On $z=0$ the distances are equal, so $G=0$.
 \draw[->] (-1.5,0)--(-1.5,-.55) node[below]{$\mathbf n$};
 \end{tikzpicture}
 \end{center}
-Since $\partial_n=-\partial_z$ at the plane, differentiation gives
+Since $\partial_n=-\partial_z$ at the plane, differentiate the two inverse distances with respect to $z$. Writing $d_1=|\mathbf x-\mathbf x'|$, $d_2=|\mathbf x-\mathbf x''|$,
+\[
+ \partial_z G=\frac1{4\pi}\left(\frac{z-z'}{d_1^3}-\frac{z+z'}{d_2^3}\right).
+\]
+At $z=0$ the two denominators coincide, so reversing the sign to take the outward normal derivative gives
 \[
 \partial_nG\big|_{z=0}
 =\frac{z'}{2\pi[(x-x')^2+(y-y')^2+z'^2]^{3/2}}.
@@ -215,7 +275,11 @@ There is no volume source for Laplace's equation. The Dirichlet representation g
 \phi(x',y',z')=\frac{z'}{2\pi}\int_{\mathbb R^2}
 \frac{h(x,y)\,dx\,dy}{[(x-x')^2+(y-y')^2+z'^2]^{3/2}}.
 \]
-The kernel integrates to one on the plane and concentrates around $(x',y')$ as $z'\downarrow0$, consistent with the boundary data.
+To check the normalization, integrate the kernel over the plane in polar coordinates centred at $(x',y')$:
+\[
+ \int_0^\infty\frac{z' r}{(r^2+z'^2)^{3/2}}\,dr=1.
+\]
+The same integral from $r=R>0$ to infinity is $z'/\sqrt{R^2+z'^2}\to0$ as $z'\downarrow0$. Thus the normalized Poisson kernel concentrates at the boundary point, so the integral tends to $h(x',y')$ for continuous bounded boundary data.
 
 \subsubsection{Wave equation on a half-line}
 Let $S(x,t;\xi,\tau)=H(c(t-\tau)-|x-\xi|)/(2c)$ denote the free-space causal wave kernel. For $x,\xi>0$ choose
@@ -225,7 +289,12 @@ G_D(x,t;\xi,\tau)&=S(x,t;\xi,\tau)-S(x,t;-\xi,\tau),\\
 G_N(x,t;\xi,\tau)&=S(x,t;\xi,\tau)+S(x,t;-\xi,\tau).
 \end{aligned}
 \]
-At $x=0$ the two values agree, so the difference satisfies homogeneous Dirichlet conditions. Their spatial derivatives are opposite at $x=0$, so the sum satisfies homogeneous Neumann conditions. The source image lies outside the physical domain; both kernels retain the original impulse inside. This reproduces the reflection with opposite phase at a fixed end and equal phase at a free end.
+At $x=0$ the two values agree, so the difference satisfies homogeneous Dirichlet conditions. Their spatial derivatives are opposite at $x=0$: near the boundary, $|x-\xi|=\xi-x$ and $|x+\xi|=x+\xi$. Differentiating the two Heaviside factors,
+\[
+ \left.\partial_x S(x,t;\pm\xi,\tau)\right|_{x=0}
+ =\pm\frac1{2c}\delta(c(t-\tau)-\xi).
+\]
+Hence the sum satisfies homogeneous Neumann conditions. The source image lies outside the physical domain; both kernels retain the original impulse inside. This reproduces the reflection with opposite phase at a fixed end and equal phase at a free end.
 
 The same construction applies to the heat kernel for a half-line, using an opposite image for a fixed zero temperature and a same-sign image for an insulated endpoint.
 

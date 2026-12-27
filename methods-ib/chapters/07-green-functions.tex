@@ -1,6 +1,6 @@
 \section{Green's functions}
 \subsection{Static string and superposition}
-For a light string with fixed ends $0,1$, a downward concentrated load $mg$ at $\xi$ produces a piecewise straight shape (small slope). The displacement $y(\xi)$ satisfies
+For a light string with fixed ends $0,1$, a downward concentrated load $mg$ at $\xi$ produces a piecewise straight shape (small slope). Let $h=y(\xi)<0$. The slopes are $h/\xi$ to the left and $-h/(1-\xi)$ to the right. At the load, the vertical components of the tensions are $-Th/\xi$ and $-Th/(1-\xi)$, both upwards. Balancing their sum with the weight,
 \[
 -Ty(\xi)\left(\frac1\xi+\frac1{1-\xi}\right)=mg.
 \]
@@ -19,7 +19,7 @@ G(x,\xi)=\begin{cases}x(1-\xi),&x\leq\xi,\\
 \node[above] at (0,0){$0$};\node[above] at (1,0){$1$};
 \end{tikzpicture}
 \end{center}
-The kernel is the displacement per unit source for the equation $-y''=f$. For a continuous load, decompose it into small point loads $f(\xi)\,d\xi$ and superpose their responses:
+The kernel satisfies $-G_{xx}=\delta(x-\xi)$: its slopes are $1-\xi$ and $-\xi$, with jump $-1$. In the sign convention $-y''=f$, a downward point load has source $f=-(mg/T)\delta(x-\xi)$. For a distributed load, divide the string into small intervals of length $\Delta\xi_i$. The interval about $\xi_i$ contributes approximately $f(\xi_i)G(x,\xi_i)\Delta\xi_i$. By linearity, summing the displacements and passing to the integral gives
 \[
 y(x)=\int_0^1G(x,\xi)f(\xi)\,d\xi.
 \]
@@ -59,8 +59,18 @@ Let $y_-$ and $y_+$ be nonzero homogeneous solutions satisfying the left and rig
 Cy_-(\xi)=Dy_+(\xi),\qquad
 Dy_+'(\xi)-Cy_-'(\xi)=\frac1{\alpha(\xi)}.
 \]
-Solving this two-by-two system, with
-$W=y_-y_+'-y_-'y_+$, yields
+The unknown coefficients appear linearly:
+\[
+ \begin{pmatrix}y_-&-y_+\\-y_-'&y_+'\end{pmatrix}_{x=\xi}
+ \begin{pmatrix}C\\D\end{pmatrix}
+ =\begin{pmatrix}0\\1/\alpha(\xi)\end{pmatrix}.
+\]
+The determinant is the Wronskian $W=y_-y_+'-y_-'y_+$. It does not vanish on the interval by independence and Abel's identity. Inverting the matrix gives
+\[
+ C=\frac{y_+(\xi)}{\alpha(\xi)W(\xi)},\qquad
+ D=\frac{y_-(\xi)}{\alpha(\xi)W(\xi)}.
+\]
+This derivation does not divide by either homogeneous solution, which may individually vanish at $\xi$. Hence
 \[
 \boxed{G(x,\xi)=
 \frac1{\alpha(\xi)W(\xi)}
@@ -74,11 +84,20 @@ y(x)=y_+(x)\int_a^x\frac{y_-(\xi)f(\xi)}{\alpha W}\,d\xi
 \]
 In the denominators $\alpha,W$ are evaluated at $\xi$. The split occurs at the observation point $x$.
 
+Differentiating this expression illustrates the matching mechanism. If the two integrals are denoted $I_-(x),I_+(x)$, the terms from differentiating their limits in $y'=y_+'I_-+y_-'I_++y_+I_-'+y_-I_+'$ cancel by continuity of $G$. On differentiating again the extra term is
+\[
+ y_+' I_-'+y_-' I_+'=\frac{(y_+'y_--y_-'y_+)f}{\alpha W}=\frac f\alpha.
+\]
+All remaining terms in $\mathcal Ly$ vanish because $\mathcal Ly_\pm=0$. Thus $\mathcal Ly=f$ also follows directly from the ordinary integral expression.
+
 Abel's identity follows directly from the homogeneous ODE:
 \[
 W'=y_-y_+''-y_-''y_+=-\frac{\beta}{\alpha}W.
 \]
-If the operator is in self-adjoint form ($\beta=\alpha'$), then $(\alpha W)'=0$, so $G(x,\xi)=G(\xi,x)$.
+If the operator is in self-adjoint form ($\beta=\alpha'$), then
+$(\alpha W)'=\alpha'W+\alpha W'=0$. Consequently the denominator in the Wronskian formula is constant and its numerator is $y_-(\min(x,\xi))y_+(\max(x,\xi))$. Both are unchanged by interchanging $x$ and $\xi$, proving reciprocity $G(x,\xi)=G(\xi,x)$.
+
+For a general operator one instead has $\alpha(\xi)W(\xi)G(x,\xi)=\alpha(x)W(x)G(\xi,x)$. Transforming to self-adjoint form introduces the corresponding integrating factor; the kernel for the original differential equation need not itself be symmetric.
 
 \begin{eg}
 For $-y''=f$, $y(0)=y(1)=0$, choose $y_-=x$, $y_+=1-x$. Then $W=-1$ and $\alpha=-1$, recovering the triangular kernel of Section 7.1.
@@ -122,11 +141,12 @@ Now solve $\mathcal Ly=f(t)$ for $t\geq a$, $y(a)=y'(a)=0$. For an impulse at $\
 \[
 G(\tau^+,\tau)=0,\qquad G_t(\tau^+,\tau)=1/\alpha(\tau).
 \]
-If $y_+(t;\tau)$ is a homogeneous solution with $y_+(\tau;\tau)=0$ and nonzero derivative there,
+The source time acts as a new initial time. Unlike a BVP, both conditions are imposed on the same side of the source; there is no condition at the far end of the interval. If $y_+(t;\tau)$ is a homogeneous solution with $y_+(\tau;\tau)=0$ and nonzero derivative there,
 \[
 G(t,\tau)=H(t-\tau)\frac{y_+(t;\tau)}{\alpha(\tau)y_+'(\tau;\tau)}.
 \]
-Equivalently, for independent $y_1,y_2$,
+Equivalently, for independent $y_1,y_2$, the combination
+$y_1(\tau)y_2(t)-y_2(\tau)y_1(t)$ vanishes at $t=\tau$ and its derivative there is $W(\tau)=y_1(\tau)y_2'(\tau)-y_2(\tau)y_1'(\tau)$. Hence
 \[
 G(t,\tau)=H(t-\tau)\frac{y_1(\tau)y_2(t)-y_2(\tau)y_1(t)}
 {\alpha(\tau)W(\tau)}.

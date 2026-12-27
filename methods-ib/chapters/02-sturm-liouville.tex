@@ -2,7 +2,7 @@
 \subsection{Linear differential operators and boundary conditions}
 Consider $\mathcal L y=\alpha(x)y''+\beta(x)y'+\gamma(x)y=f(x)$ on $[a,b]$, with $\alpha\ne0$. The complementary function is a linear combination of two independent solutions of $\mathcal L y=0$; adding one particular solution gives the general solution.
 
-An initial value problem specifies $y,y'$ at one point. A boundary value problem instead imposes two conditions at the endpoints. Unlike an IVP, a BVP need not have a unique solution: the homogeneous equation may admit a nonzero solution satisfying both homogeneous boundary conditions. The eigenfunction approach exploits precisely this possibility.
+An initial value problem specifies $y,y'$ at one point. A boundary value problem instead imposes two conditions at the endpoints. These may prescribe the value (Dirichlet), derivative (Neumann), or a linear combination of the two (Robin). Homogeneous conditions are linear conditions with zero right-hand side, so the admissible functions form a vector space. Unlike an IVP, a BVP need not have a unique solution: the homogeneous equation may admit a nonzero solution satisfying both homogeneous boundary conditions. The eigenfunction approach exploits precisely this possibility.
 
 \subsection{Sturm--Liouville form}
 \begin{defi}
@@ -12,7 +12,18 @@ A Sturm--Liouville eigenvalue problem has the form
 \]
 where $p,q,\omega$ are real, $p,\omega>0$ in the interior, together with suitable homogeneous boundary conditions. The function $\omega$ is the weight.
 \end{defi}
-To convert $\alpha y''+\beta y'+\gamma y=-\lambda\rho y$ into this form, multiply by $F$ so that $F\beta=(F\alpha)'$. Hence
+To convert $\alpha y''+\beta y'+\gamma y=-\lambda\rho y$ into this form, multiply by an integrating factor $F(x)$. The first two terms can be grouped into a total derivative:
+\[
+ F\alpha y''+F\beta y'
+ =(F\alpha y')'+\bigl(F\beta-(F\alpha)'\bigr)y'.
+\]
+To eliminate the extra first derivative, require
+\[
+ F\beta=(F\alpha)'=F'\alpha+F\alpha'
+ \quad\Longrightarrow\quad
+ \frac{F'}{F}=\frac{\beta-\alpha'}{\alpha}.
+\]
+Hence
 \[
 F=\exp\left(\int\frac{\beta-\alpha'}{\alpha}\,dx\right),\qquad
 p=F\alpha,\quad q=-F\gamma,\quad \omega=F\rho.
@@ -32,7 +43,15 @@ For complex-valued functions define
 \[
 \langle u,v\rangle_\omega=\int_a^b u^*v\,\omega\,dx.
 \]
-The operator $A=\omega^{-1}\mathcal L$ is self-adjoint with respect to this inner product under appropriate boundary conditions.
+The norm is $\|u\|_\omega^2=\langle u,u\rangle_\omega$. In particular the weight must be positive in the interior for this to define an inner product.
+\begin{defi}[Self-adjoint operator]
+In the course terminology, an operator $A$ with specified homogeneous boundary conditions is self-adjoint if
+\[
+\langle u,Av\rangle_\omega=\langle Au,v\rangle_\omega
+\]
+for every admissible pair $u,v$. (For unbounded operators the full functional-analytic definition also compares domains.)
+\end{defi}
+For a Sturm--Liouville problem it is $A=\omega^{-1}\mathcal L$ that acts diagonally on the weighted space. Equivalently $\mathcal L$ is symmetric in the unweighted inner product, since $\langle u,Av\rangle_\omega=\int_a^b u^*\mathcal Lv\,dx$. The boundary conditions are part of the assertion, not a consequence of the differential expression alone.
 
 \begin{prop}[Boundary form]
 For sufficiently smooth $u,v$,
@@ -47,7 +66,7 @@ The terms involving $q$ cancel. Integration by parts gives
 \int_a^b\left(-u^*(pv')'+(pu'^*)'v\right)dx
 =[-u^*pv'+pu'^*v]_a^b.
 \]
-The remaining integrals cancel as well.
+Indeed, after the first integration by parts the two interior terms are $\int p u'^*v'\,dx$ and $-\int p u'^*v'\,dx$. This leaves only the endpoint expression.
 \end{proof}
 
 The boundary form vanishes under the following conditions (imposed on both $u$ and $v$):
@@ -94,7 +113,9 @@ a_n=\frac1{N_n}\int_a^b\omega f y_n\,dx.}
 \]
 For complex eigenfunctions insert the conjugate of $y_n$ in the numerator.
 
-The partial sum $S_N=\sum_{n=1}^N a_n y_n$ is the best mean-square approximation from their span. Indeed, for any $v$ in that span, $f-S_N$ is orthogonal to $S_N-v$, so
+The partial sum $S_N=\sum_{n=1}^N a_n y_n$ is the best mean-square approximation from their span.
+
+ $\langle y_m,f-S_N\rangle_\omega=\langle y_m,f\rangle_\omega-a_m N_m=0$ for $1\leq m\leq N$. The residual is therefore perpendicular to every vector in the finite-dimensional span. For any $v$ in that span, $f-S_N$ is orthogonal to $S_N-v$, so
 \[
 \|f-v\|_\omega^2=\|f-S_N\|_\omega^2+\|S_N-v\|_\omega^2.
 \]
@@ -122,13 +143,30 @@ Thus
 \[
 c_{n+2}=\frac{n(n+1)-\lambda}{(n+1)(n+2)}c_n.
 \]
-The even and odd subsequences are independent. Unless a subsequence terminates, the ratio of successive coefficients is $1-2/n+O(n^{-2})$, so its coefficients are asymptotic to a nonzero constant times $1/n$. It therefore has logarithmic divergence at an endpoint. Combining even and odd solutions cannot cancel the divergence at both endpoints: the odd contribution reverses sign at $-1$.
+The recurrence advances by two indices. Thus $c_0$ determines the even solution and $c_1$ the odd solution:
+\[
+\begin{aligned}
+y_{\rm even}&=c_0\left(1-\frac{\lambda}{2!}x^2
+ +\frac{(-\lambda)(6-\lambda)}{4!}x^4+\cdots\right),\\
+y_{\rm odd}&=c_1\left(x+\frac{2-\lambda}{3!}x^3+\cdots\right).
+\end{aligned}
+\]
+A nonterminating subsequence has eventual coefficient ratio
+\[
+ \frac{c_{n+2}}{c_n}
+ =1-\frac{2}{n}+O(n^{-2}),\qquad
+ \frac{(n+2)c_{n+2}}{nc_n}
+ =1-\frac{\lambda}{n(n+1)}.
+\]
+Along either parity the product of the latter factors converges to a nonzero limit (the sum of their deviations from $1$ converges). Thus $nc_n$ tends to a nonzero constant and the terms have an eventual fixed sign for real initial coefficients. The series behaves like a harmonic series at $x=1$ and diverges logarithmically. The odd solution reverses sign at $-1$, so cancellation between even and odd divergences cannot make the solution bounded at both endpoints.
 
 Bounded solutions require termination, i.e.
 \[
 \boxed{\lambda_\ell=\ell(\ell+1),\qquad \ell=0,1,2,\ldots.}
 \]
 The eigenfunction is a polynomial $P_\ell(x)$ of degree $\ell$, normalised by $P_\ell(1)=1$; it has parity $(-1)^\ell$.
+
+There are exactly $\ell$ simple zeros in $(-1,1)$. To see this, let $r_1,\ldots,r_k$ be the zeros at which $P_\ell$ changes sign. If $k<\ell$, multiplying $P_\ell$ by $\prod_{j=1}^k(x-r_j)$ gives a nonzero function of constant sign on the interval. Its integral cannot vanish, contradicting orthogonality to every polynomial of degree below $\ell$ (spanned by $P_0,\ldots,P_{\ell-1}$).
 \[
 \begin{gathered}P_0=1,\quad P_1=x,\quad P_2=\tfrac12(3x^2-1),\\
 P_3=\tfrac12(5x^3-3x),\quad P_4=\tfrac18(35x^4-30x^2+3).\end{gathered}
@@ -145,7 +183,26 @@ P_\ell(x)&=\frac1{2^\ell\ell!}\frac{d^\ell}{dx^\ell}(x^2-1)^\ell
 (2\ell+1)P_\ell&=P_{\ell+1}'-P_{\ell-1}'\qquad(\ell\geq1).
 \end{aligned}
 \]
-For the first formula, differentiating $(x^2-1)^\ell$ $\ell$ times gives a polynomial satisfying Legendre's equation and value $1$ at $x=1$. The two recurrences follow by differentiating the generating function with respect to $t$ and $x$ and comparing coefficients. We derive the generating function geometrically in the Laplace equation chapter.
+\paragraph{Rodrigues' formula.}
+Let $w=(x^2-1)^\ell$. It satisfies $(x^2-1)w'=2\ell xw$. Differentiate this identity $\ell+1$ times, using Leibniz's rule:
+\[
+ (x^2-1)w^{(\ell+2)}+2xw^{(\ell+1)}
+ -\ell(\ell+1)w^{(\ell)}=0.
+\]
+Thus $w^{(\ell)}$ satisfies Legendre's equation. Since
+$w=(x-1)^\ell(x+1)^\ell$, its $\ell$th derivative at $1$ is $2^\ell\ell!$; the factor in Rodrigues' formula normalises it to one.
+
+\paragraph{Recurrences from the generating function.}
+Write $S=(1-2xt+t^2)^{-1/2}=\sum P_\ell(x)t^\ell$.
+The generating function is derived geometrically in the Laplace equation chapter. Differentiating with respect to $t$ gives
+\[
+ (1-2xt+t^2)S_t=(x-t)S.
+\]
+Comparing the coefficients of $t^\ell$ yields the three-term recurrence. For the derivative recurrence, $S_x=t(1-2xt+t^2)^{-3/2}$ gives
+\[
+ (t^{-1}-t)S_x=2tS_t+S.
+\]
+Comparing coefficients of $t^\ell$ gives the stated identity for $\ell\geq1$. In particular the polynomials can be generated successively from $P_0=1$ and $P_1=x$.
 
 \subsubsection{Norm and expansion}
 Orthogonality follows from Sturm--Liouville theory. To compute the norm, Rodrigues' formula gives the leading coefficient $(2\ell)!/(2^\ell(\ell!)^2)$. Integrating by parts $\ell$ times,
@@ -154,7 +211,13 @@ Orthogonality follows from Sturm--Liouville theory. To compute the norm, Rodrigu
 =\frac{(2\ell)!}{2^{2\ell}(\ell!)^2}
 \int_{-1}^1(1-x^2)^\ell\,dx=\frac2{2\ell+1}.
 \]
-The endpoint terms vanish because $(x^2-1)^\ell$ has zeros of order $\ell$ there. The last integral follows by the recurrence $I_\ell=2\ell I_{\ell-1}/(2\ell+1)$, $I_0=2$.
+The endpoint terms vanish because $(x^2-1)^\ell$ has zeros of order $\ell$ there. For $I_\ell=\int_{-1}^1(1-x^2)^\ell\,dx$, integrate by parts for $\ell\geq1$:
+\[
+ I_\ell=2\ell\int_{-1}^1 x^2(1-x^2)^{\ell-1}\,dx
+ =2\ell(I_{\ell-1}-I_\ell).
+\]
+Hence $I_\ell=2\ell I_{\ell-1}/(2\ell+1)$ and $I_0=2$, giving
+$I_\ell=2^{2\ell+1}(\ell!)^2/(2\ell+1)!$. This proves the claimed norm.
 Thus
 \[
 \boxed{f(x)=\sum_{\ell\geq0}a_\ell P_\ell(x),\quad
@@ -164,6 +227,7 @@ a_\ell=\frac{2\ell+1}{2}\int_{-1}^1 f(x)P_\ell(x)\,dx.}
 Since $x^2=(1+2P_2)/3$, the polynomial $15x^2/2-3/2$ is simply $1+5P_2(x)$.
 \end{eg}
 
+\newpage
 \subsection{Inhomogeneous equations}
 Suppose $\mathcal L y=f$ with homogeneous boundary conditions, and $\mathcal L y_n=\lambda_n\omega y_n$. The eigenfunctions diagonalise $\omega^{-1}\mathcal L$, not $\mathcal L$ itself. Expand $f/\omega=\sum a_n y_n$, $y=\sum c_n y_n$. Then
 \[
@@ -175,7 +239,16 @@ This requires nonzero eigenvalues. If $\lambda_n=0$, the corresponding numerator
 
 For $(\mathcal L-\mu\omega)y=f$, simply replace $\lambda_n$ in the denominator by $\lambda_n-\mu$.
 
-Interchanging sum and integral in the expression for $y$ suggests
+Substitution of the projection coefficients gives, formally,
+\[
+\begin{aligned}
+ y(x)&=\sum_n \frac{y_n(x)}{\lambda_n N_n}
+ \int_a^b f(\xi)y_n(\xi)\,d\xi\\
+ &=\int_a^b\left(\sum_n
+ \frac{y_n(x)y_n(\xi)}{\lambda_n N_n}\right) f(\xi)\,d\xi.
+\end{aligned}
+\]
+Under conditions justifying this interchange, we obtain
 \[
 \boxed{y(x)=\int_a^bG(x,\xi)f(\xi)\,d\xi,\quad
 G(x,\xi)=\sum_n\frac{y_n(x)y_n(\xi)}{\lambda_n N_n}.}
