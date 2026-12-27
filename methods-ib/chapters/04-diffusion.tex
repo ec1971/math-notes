@@ -1,47 +1,175 @@
 \section{The diffusion equation}
 \subsection{Heat conduction}
-Fourier's law relates the heat flux $\mathbf q$ to temperature $\theta$ by $\mathbf q=-k\nabla\theta$, where $k$ is conductivity. For a region $V$ with constant density $\rho$ and specific heat $c_v$,
+Diffusion describes transport driven by spatial gradients. For example, if $C$ is the concentration of a substance, Fick's law states that its flux is $\mathbf J=-D\nabla C$. Heat conduction satisfies an analogous law.
+
+\begin{defi}[Fourier's law of heat conduction]
+The heat flux $\mathbf q$ (thermal energy per unit area per unit time) is related to the temperature $\theta$ by
 \[
-Q=\int_V c_v\rho\theta\,dV.
+\boxed{\mathbf q=-k\nabla\theta,}
 \]
-Conservation of heat and the divergence theorem give
+where $k>0$ is the thermal conductivity. The minus sign indicates transport from hotter to colder regions.
+\end{defi}
+
+Consider a stationary region $V$ of material with density $\rho$ and specific heat capacity $c_v$, both constant. Relative to a reference temperature, its thermal energy is
 \[
-\frac{dQ}{dt}=-\int_{\partial V}\mathbf q\cdot\mathbf n\,dS
-=k\int_V\nabla^2\theta\,dV.
+Q(t)=\int_V c_v\rho\theta(\mathbf x,t)\,dV.
 \]
-Since $\frac{dQ}{dt}=c_v\rho\int_V\theta_t\,dV$, we have $\int_V(c_v\rho\theta_t-k\nabla^2\theta)\,dV=0$ for every fixed $V$. For continuous fields this forces the integrand to vanish pointwise. Thus
+Here $c_v\rho$ is the heat capacity per unit volume. If $\mathbf n$ is the outward unit normal on $\partial V$, the outward heat flow through the boundary is $\int_{\partial V}\mathbf q\cdot\mathbf n\,dS$.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\fill[blue!7] (0,0) .. controls (-.5,1) and (1.1,1.9) .. (2.2,1.3) .. controls (3.6,.7) and (3.3,-.8) .. (1.5,-.8) .. controls (.5,-.8) and (-.4,-.5) .. (0,0);
+\draw[thick] (0,0) .. controls (-.5,1) and (1.1,1.9) .. (2.2,1.3) .. controls (3.6,.7) and (3.3,-.8) .. (1.5,-.8) .. controls (.5,-.8) and (-.4,-.5) .. (0,0);
+\node at (1.3,.35){$V$};
+\node[below right] at (2.6,-.55){$\partial V$};
+\draw[->,thick] (2.2,1.3)--(2.75,2.05) node[above]{$\mathbf n$};
+\draw[->,thick,blue] (2.2,1.3)--(3.2,1.55) node[right]{$\mathbf q$};
+\draw[->,thick,blue] (-.1,.45)--(.8,.45);
+\end{tikzpicture}
+\end{center}
+Assuming no internal heat sources, conservation and the divergence theorem give
+\begin{align*}
+\frac{dQ}{dt}
+&=-\int_{\partial V}\mathbf q\cdot\mathbf n\,dS\\
+&=-\int_V\nabla\cdot\mathbf q\,dV
+=\int_V\nabla\cdot(k\nabla\theta)\,dV.
+\end{align*}
+On the other hand,
 \[
-\boxed{\theta_t=D\nabla^2\theta,\quad D=\frac{k}{c_v\rho}.}
+\frac{dQ}{dt}=\int_V c_v\rho\,\theta_t\,dV.
 \]
+Equating the two expressions gives
+\[
+\int_V\left(c_v\rho\,\theta_t-\nabla\cdot(k\nabla\theta)\right)dV=0.
+\]
+This holds for every fixed region $V$; if the continuous integrand were nonzero at a point, it would have a fixed nonzero sign in a sufficiently small ball about that point, a contradiction. Thus $c_v\rho\,\theta_t=\nabla\cdot(k\nabla\theta)$. If $k$ is also constant,
+\[
+\boxed{\theta_t=D\nabla^2\theta,\qquad D=\frac{k}{c_v\rho}.}
+\]
+The thermal diffusivity $D$ has units of length squared per time. Likewise Fick's law and conservation of concentration give $C_t=D\nabla^2 C$ for constant $D$.
+
+\paragraph{Data for the heat equation.}
+The equation is first order in time, so only one initial temperature profile is needed. Common boundary conditions are prescribed temperature (Dirichlet) and insulation (Neumann: $\mathbf q\cdot\mathbf n=-k\partial_n\theta=0$). For an insulated region, $dQ/dt=0$ by the conservation law even though the temperature may change locally.
 
 \subsection{Random walks}
-The same equation governs the density of a particle undergoing many independent small random displacements. Let $p(\xi)$ be the density of a single displacement with $\mathbb E\xi=0$ and $\mathbb E\xi^2=2D\Delta t$. If $P(x,t)$ is the position density after time $t$, conditioning on the next increment gives
-\begin{align*}
-P(x,t+\Delta t)&=\int_{\mathbb R}p(\xi)P(x-\xi,t)\,d\xi\\
-&\simeq P(x,t)-\mathbb E\xi\,P_x+\tfrac12\mathbb E\xi^2\,P_{xx}.
-\end{align*}
-On the left, $P(x,t+\Delta t)=P(x,t)+\Delta t P_t+o(\Delta t)$. Substituting the first two moments on the right and dividing by $\Delta t$ gives $P_t=DP_{xx}$ in the small-step limit, assuming the remaining terms are $o(\Delta t)$. This is a continuum approximation, not an exact equation for a finite jump distribution.
-
-For $N=t/\Delta t$ independent steps the variance of their sum is $N\cdot 2D\Delta t=2Dt$. Hence the typical displacement is proportional to $\sqrt{Dt}$; diffusion has no characteristic constant propagation speed.
-
-\newpage
-\subsection{Similarity solutions}
-Diffusion spreads over distances of order $\sqrt{Dt}$. The heat equation is invariant under $(x,t)\mapsto (ax,a^2t)$, and step initial data on the whole line are invariant under the corresponding positive spatial rescaling. This suggests a profile with a fixed shape when measured in units of $\sqrt{Dt}$. Seek $\theta(x,t)=F(\eta)$, where
+The same equation governs the density of a particle undergoing many independent small random displacements. Let $\xi$ denote a displacement during a time step $\Delta t$, with density $p(\xi)$ and moments
 \[
-\eta=\frac{x}{2\sqrt{Dt}},\qquad
-\eta_t=-\frac{\eta}{2t},\quad \eta_x=\frac1{2\sqrt{Dt}}.
+\int_{\mathbb R}p(\xi)\,d\xi=1,\quad
+\mathbb E\xi=0,\quad
+\mathbb E\xi^2=2D\Delta t.
 \]
-The heat equation becomes
+The last condition ensures a finite nonzero variance per unit time as $\Delta t\to0$.
+
+If $P(x,t)$ is the density of the particle's position at time $t$, a particle at $x$ after the next step must previously have been at $x-\xi$. Independence of the next displacement gives the convolution
 \[
--\frac{\eta}{2t}F'=\frac{1}{4t}F''
+P(x,t+\Delta t)=\int_{\mathbb R}p(\xi)P(x-\xi,t)\,d\xi.
+\]
+Taylor expand in the small displacement $\xi$:
+\begin{align*}
+P(x-\xi,t)&=P(x,t)-\xi P_x(x,t)+\frac{\xi^2}{2}P_{xx}(x,t)+\cdots,\\
+P(x,t+\Delta t)&=P(x,t)-\mathbb E\xi\,P_x(x,t)
++\tfrac12\mathbb E\xi^2\,P_{xx}(x,t)+o(\Delta t).
+\end{align*}
+Here the zeroth term uses normalisation of $p$; the first term vanishes by the zero-mean assumption. Substituting the variance,
+\[
+\frac{P(x,t+\Delta t)-P(x,t)}{\Delta t}
+=D P_{xx}(x,t)+o(1).
+\]
+Taking the small-step limit yields
+\[
+\boxed{P_t=DP_{xx}.}
+\]
+The approximation requires the integrated Taylor remainder to be $o(\Delta t)$, as occurs for bounded suitably scaled increments and smooth densities. It is not an exact PDE for a fixed finite-step process.
+
+\begin{eg}[Symmetric lattice walk]
+A particle takes steps $+h,-h$ with probability $1/2$ each. If $P(x,t)$ denotes the probability mass at lattice site $x$, the exact update is
+\[
+P(x,t+\Delta t)=\frac12 P(x-h,t)+\frac12 P(x+h,t).
+\]
+Subtract $P(x,t)$ and divide by $\Delta t$:
+\[
+\frac{P(x,t+\Delta t)-P(x,t)}{\Delta t}
+=\frac{h^2}{2\Delta t}
+\frac{P(x-h,t)-2P(x,t)+P(x+h,t)}{h^2}.
+\]
+Under diffusive scaling $h^2/(2\Delta t)=D$, the rightmost quotient approximates $P_{xx}$. After interpreting the mass per lattice spacing as a density in the continuum limit, the same heat equation results.
+\end{eg}
+
+\paragraph{Characteristic diffusion length.}
+For $N$ independent steps $\xi_1,\ldots,\xi_N$ starting at zero, the position is $X_N=\sum_i\xi_i$. Since the cross terms have zero expectation,
+\[
+\mathbb E X_N^2=\sum_{i=1}^N\mathbb E\xi_i^2
+=N\cdot2D\Delta t=2Dt.
+\]
+Thus the root mean square displacement is $\sqrt{2Dt}$. Diffusion spreads over distances of order $\sqrt{Dt}$, in contrast to wave propagation over distances of order $ct$. This suggests a different change of variables from the travelling waves of Chapter 3.
+
+\subsection{Similarity solutions}
+Consider the heat equation on the whole line,
+\[
+\theta_t=D\theta_{xx}.
+\]
+If $\theta(x,t)$ solves the equation, so does $\tilde\theta(x,t)=\theta(ax,a^2t)$ for any $a>0$, since
+\[
+\tilde\theta_t=a^2\theta_t(ax,a^2t),\qquad
+\tilde\theta_{xx}=a^2\theta_{xx}(ax,a^2t).
+\]
+Step initial data on the whole line are invariant under positive spatial rescaling. This suggests a profile with a fixed shape when measured in units of $\sqrt{Dt}$. The ratio $x/\sqrt{Dt}$ is dimensionless and invariant under this rescaling.
+
+\subsubsection{Reduction to an ODE}
+Seek a solution $\theta(x,t)=F(\eta)$ for $t>0$, where
+\[
+\boxed{\eta=\frac{x}{2\sqrt{Dt}}.}
+\]
+The factor $2$ simplifies the resulting equation. By the chain rule,
+\begin{align*}
+\eta_t&=-\frac{x}{4\sqrt D\,t^{3/2}}=-\frac{\eta}{2t},
+&\eta_x&=\frac1{2\sqrt{Dt}},\\
+\theta_t&=F'(\eta)\eta_t=-\frac{\eta}{2t}F',
+&\theta_x&=\frac{F'}{2\sqrt{Dt}},\\
+\theta_{xx}&=\frac1{2\sqrt{Dt}}F''\eta_x=\frac{F''}{4Dt}.
+\end{align*}
+Thus the heat equation becomes
+\[
+-\frac{\eta}{2t}F'=\frac1{4t}F''
 \quad\Longrightarrow\quad F''+2\eta F'=0.
 \]
-Hence $F'=Ce^{-\eta^2}$, so
+Set $G=F'$. Then $G'+2\eta G=0$, and multiplication by $e^{\eta^2}$ gives $(e^{\eta^2}G)'=0$. Hence
 \[
-F=A+B\operatorname{erf}\eta,\qquad
-\operatorname{erf}z=\frac2{\sqrt\pi}\int_0^z e^{-s^2}\,ds.
+F'=Ce^{-\eta^2},\qquad
+F(\eta)=A+C\int_0^\eta e^{-s^2}\,ds.
 \]
-For initial data $H(x)$ on the whole line (zero for $x<0$, one for $x>0$), the limits $F(-\infty)=0$, $F(+\infty)=1$ fix $A=B=1/2$.
+
+\begin{defi}[Error function]
+The error function is
+\[
+\boxed{\operatorname{erf}z=\frac2{\sqrt\pi}\int_0^z e^{-s^2}\,ds.}
+\]
+Since the integrand is even and the Gaussian integral on $\mathbb R$ is $\sqrt\pi$, the function is odd and increasing with
+\[
+\operatorname{erf}0=0,\qquad
+\operatorname{erf}(+\infty)=1,\qquad
+\operatorname{erf}(-\infty)=-1.
+\]
+\end{defi}
+The similarity solutions of the assumed form are thus $F=A+B\operatorname{erf}\eta$.
+
+\subsubsection{Diffusion of an initial step}
+Suppose the initial profile is
+\[
+\theta(x,0)=\begin{cases}
+\theta_-,&x<0,\\
+\theta_+,&x>0.
+\end{cases}
+\]
+For fixed $x\ne0$, as $t\downarrow0$, $\eta\to\pm\infty$ according to the sign of $x$. The initial values therefore require
+\[
+A-B=\theta_-,\qquad A+B=\theta_+.
+\]
+Solving determines the full similarity solution:
+\[
+\boxed{\theta(x,t)=\frac{\theta_-+\theta_+}{2}
++\frac{\theta_+-\theta_-}{2}\operatorname{erf}\left(\frac{x}{2\sqrt{Dt}}\right).}
+\]
+For the unit step $H$ ($\theta_-=0$, $\theta_+=1$), this is
 \[
 \boxed{\theta(x,t)=\frac12\left(1+\operatorname{erf}\frac{x}{2\sqrt{Dt}}\right).}
 \]
@@ -56,41 +184,194 @@ For initial data $H(x)$ on the whole line (zero for $x<0$, one for $x>0$), the l
 \node[left] at (0,1){$1$};
 \end{tikzpicture}
 \end{center}
-The curves illustrate the broadening transition as time grows (solid, dashed, then dotted). The initial step is shown by the vertical join.
+The curves illustrate the broadening transition as time grows (solid, dashed, then dotted). The initial step is shown by the vertical join. At $x=0$ the temperature is the midpoint of the two initial levels for every $t>0$. The limiting initial value away from $0$ is recovered as $t\downarrow0$; at the jump we obtain the midpoint.
 
-\newpage
+Differentiating the unit-step solution gives
+\[
+\theta_x(x,t)=\frac1{2\sqrt{\pi Dt}}e^{-x^2/(4Dt)}.
+\]
+The transition becomes less steep, with slope at the origin proportional to $t^{-1/2}$ and width proportional to $\sqrt t$. Unlike a travelling-wave front, the level sets $\theta=\mathrm{constant}$ move with $x\propto\sqrt t$.
+
+\begin{eg}[Gaussian density]
+The derivative of the step solution is itself a heat-equation solution, since differentiating $\theta_t=D\theta_{xx}$ in $x$ gives the same equation for $P=\theta_x$. Thus
+\[
+P(x,t)=\frac1{\sqrt{4\pi Dt}}e^{-x^2/(4Dt)}
+\]
+has unit integral, is even, and has variance $2Dt$, in agreement with the random-walk calculation. As $t\downarrow0$ it concentrates at the origin; this is the fundamental solution for a point source, developed further later in the course.
+\end{eg}
+
 \subsection{Finite bar: inhomogeneous boundary conditions}
-Consider $-L<x<L$ with $\theta(-L,t)=0$, $\theta(L,t)=1$, and $\theta(x,0)=H(x)$.
-The separated eigenfunctions should satisfy homogeneous conditions. First subtract a steady solution $\theta_s$:
+Consider a bar of length $2L$ with initial temperature $\theta(x,0)=H(x)$ and its ends maintained at different temperatures:
 \[
-\theta_s''=0,\quad \theta_s(-L)=0,\quad\theta_s(L)=1
-\quad\Longrightarrow\quad \theta_s=\frac{x+L}{2L}.
+\theta_t=D\theta_{xx},\quad -L<x<L,
+\qquad\theta(-L,t)=0,\quad\theta(L,t)=1.
 \]
-Set $v=\theta-\theta_s$. Then
+The spatial eigenfunctions cannot directly satisfy these inhomogeneous boundary conditions: a linear combination of such functions need not have endpoint value one.
+
+\subsubsection{Subtracting the steady state}
+Seek a time-independent solution $\theta_s$ of the PDE with the required endpoint values. Then
 \[
-v_t=Dv_{xx},\quad v(\pm L,t)=0,\quad v(x,0)=H(x)-\frac{x+L}{2L}.
+\theta_s''=0,\qquad \theta_s(x)=Ax+B.
 \]
-Separating $v=XT$ gives $X''+\lambda X=0$, $T'=-D\lambda T$. The spatial modes are
+The boundary values give $-AL+B=0$ and $AL+B=1$, hence
 \[
-\sin(n\pi x/L)\quad(n\geq1),\qquad
-\cos(m\pi x/(2L))\quad(m=1,3,\ldots).
+\boxed{\theta_s(x)=\frac{x+L}{2L}.}
 \]
-These are the two alternating parity families of the Dirichlet spectrum on $[-L,L]$: for $X=A\cos kx+B\sin kx$, the equations at $\pm L$ give $A\cos kL=B\sin kL=0$. Only sine modes appear because the initial profile is odd (apart from its irrelevant value at zero). Its coefficients are
+Set $v(x,t)=\theta(x,t)-\theta_s(x)$. Since $\theta_s$ satisfies the PDE, linearity gives
 \[
-\begin{aligned}
-b_n&=\frac2L\int_0^L\left(\frac12-\frac{x}{2L}\right)
-\sin\frac{n\pi x}{L}\,dx=\frac1{n\pi}.
-\end{aligned}
+v_t=Dv_{xx},\qquad v(-L,t)=v(L,t)=0.
 \]
-Consequently
+The new initial condition is
+\[
+v(x,0)=H(x)-\frac{x+L}{2L}
+=\begin{cases}
+-\tfrac12-\tfrac{x}{2L},&-L<x<0,\\
+\tfrac12-\tfrac{x}{2L},&0<x<L.
+\end{cases}
+\]
+Notice that the original step is not odd, whereas the residual profile is odd away from the jump.
+\begin{center}
+\begin{tikzpicture}[x=2.7cm,y=1.8cm]
+\begin{scope}
+\draw[->] (-1.13,0)--(1.16,0) node[right]{$x/L$};
+\draw[->] (0,-.2)--(0,1.2);
+\draw[thick,blue] (-1,0)--(0,0) (0,1)--(1,1);
+\draw[dashed] (0,0)--(0,1);
+\draw[thick,red!75!black] (-1,0)--(1,1);
+\node[above left] at (0,1){$1$};
+\node[above] at (.62,1){$H$};
+\node[right] at (.27,.635){$\theta_s$};
+\node[below] at (-1,0){$-1$};\node[below] at (1,0){$1$};
+\end{scope}
+\end{tikzpicture}
+
+\begin{tikzpicture}[x=2.7cm,y=1.8cm]
+\draw[->] (-1.13,0)--(1.16,0) node[right]{$x/L$};
+\draw[->] (0,-.68)--(0,.68);
+\draw[thick,blue] (-1,0)--(0,-.5) (0,.5)--(1,0);
+\draw[dashed] (0,-.5)--(0,.5);
+\node[above left] at (0,.5){$1/2$};
+\node[below right] at (0,-.5){$-1/2$};
+\node[above] at (.53,.235){$v(x,0)$};
+\node[below] at (-1,0){$-1$};\node[below] at (1,0){$1$};
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Separation and parity of the modes}
+Write $v=X(x)T(t)$ and substitute:
+\[
+XT'=DX''T\quad\Longrightarrow\quad
+\frac{T'}{DT}=\frac{X''}{X}=-\lambda.
+\]
+Thus
+\[
+X''+\lambda X=0,\quad X(\pm L)=0,
+\qquad T'+D\lambda T=0.
+\]
+As for the fixed string, $\lambda\leq0$ gives only the trivial spatial solution; for $\lambda=k^2>0$,
+\[
+X=A\cos kx+B\sin kx.
+\]
+The two endpoint conditions give
+\[
+A\cos kL+B\sin kL=0,\qquad A\cos kL-B\sin kL=0.
+\]
+Adding and subtracting yield $A\cos kL=0$, $B\sin kL=0$. Consequently the spectral families are
+\[
+\begin{array}{c|c|c}
+&\text{spatial mode}&\lambda\\ \hline
+\text{odd}&\sin(n\pi x/L)&(n\pi/L)^2,\ n\geq1\\
+\text{even}&\cos(m\pi x/(2L))&(m\pi/(2L))^2,\ m=1,3,5,\ldots
+\end{array}
+\]
+Both are needed for general initial data. Here $v(x,0)$ is odd, so orthogonality to all even modes leaves only the sine family. The time ODE gives
+\[
+T_n(t)=b_n\exp(-D\lambda_n t)
+=b_n e^{-Dn^2\pi^2t/L^2}.
+\]
+The separated expansion satisfying the homogeneous boundary conditions is
+\[
+v(x,t)=\sum_{n\geq1}b_n\sin\frac{n\pi x}{L}
+\,e^{-Dn^2\pi^2t/L^2}.
+\]
+
+\subsubsection{Imposing the initial condition}
+At $t=0$ this is a Fourier sine series on $[-L,L]$, with squared norm $L$ for each mode. Since the data and sine are both odd,
+\begin{align*}
+b_n&=\frac1L\int_{-L}^L\left(H(x)-\frac{x+L}{2L}\right)
+\sin\frac{n\pi x}{L}\,dx\\
+&=\frac2L\int_0^L\left(\frac12-\frac{x}{2L}\right)
+\sin\frac{n\pi x}{L}\,dx\\
+&=\frac1L\int_0^L\sin\frac{n\pi x}{L}\,dx
+-\frac1{L^2}\int_0^L x\sin\frac{n\pi x}{L}\,dx.
+\end{align*}
+The two elementary integrals give
+\[
+b_n=\frac{1-(-1)^n}{n\pi}
++\frac{(-1)^n}{n\pi}=\frac1{n\pi}.
+\]
+Both odd and even values of $n$ occur: every sine mode is an odd \emph{function} of $x$, independently of the parity of its index.
+
+Adding back the steady state gives the required temperature:
 \[
 \boxed{\theta(x,t)=\frac{x+L}{2L}+
 \sum_{n=1}^\infty\frac1{n\pi}\sin\frac{n\pi x}{L}
 \,e^{-Dn^2\pi^2t/L^2}.}
 \]
-At early times near the middle of the bar the infinite-line similarity solution is a good approximation. At late times all modes decay, leaving the linear steady profile. The slowest mode has decay time $L^2/(D\pi^2)$.
+For $t>0$, the exponential decay in $n^2$ permits termwise differentiation on intervals bounded away from $t=0$. The series satisfies the original boundary conditions since each sine vanishes at $\pm L$, and as $t\downarrow0$ the Fourier expansion recovers the step away from the jump.
 
-\begin{remark}
-Compare separation for the wave and heat equations: both give the same spatial eigenproblem for fixed endpoints. The temporal factors are respectively $\cos(c\sqrt\lambda t),\sin(c\sqrt\lambda t)$ and $e^{-D\lambda t}$. The distinction is a result of the order of the time derivative.
+\paragraph{Early and late times.}
+The natural diffusion time for a distance $L$ is $L^2/D$. If $t\ll L^2/D$, diffusion near the central jump has not appreciably been affected by the endpoints, and the infinite-line error-function profile is a good approximation near the middle. At late times all transient modes decay and the steady linear profile remains. The slowest mode present here is $n=1$, so
+\[
+\theta(x,t)\simeq\frac{x+L}{2L}
++\frac1\pi\sin\frac{\pi x}{L}\,e^{-D\pi^2t/L^2}.
+\]
+Its decay time is $L^2/(D\pi^2)$; higher modes decay $n^2$ times as fast. In a general (not odd) residual the even mode with wavenumber $\pi/(2L)$ could instead dominate.
+
+\begin{center}
+\begin{tikzpicture}[x=3cm,y=3.1cm]
+\draw[->] (-1.12,0)--(1.18,0) node[right]{$x$};
+\draw[->] (0,-.1)--(0,1.18) node[above]{$\theta$};
+\draw[gray,densely dotted,thick] (-1,0)--(1,1);
+\draw[gray,dashed] (-1,0)--(0,0)--(0,1)--(1,1);
+\draw[blue,thick,smooth] plot coordinates {(-1.00000,-0.000000) (-0.98333,0.000000) (-0.96667,0.000000) (-0.95000,0.000000) (-0.93333,0.000000) (-0.91667,0.000000) (-0.90000,0.000000) (-0.88333,0.000000) (-0.86667,0.000000) (-0.85000,0.000000) (-0.83333,0.000001) (-0.81667,0.000001) (-0.80000,0.000002) (-0.78333,0.000003) (-0.76667,0.000005) (-0.75000,0.000007) (-0.73333,0.000011) (-0.71667,0.000018) (-0.70000,0.000027) (-0.68333,0.000040) (-0.66667,0.000059) (-0.65000,0.000087) (-0.63333,0.000128) (-0.61667,0.000185) (-0.60000,0.000266) (-0.58333,0.000379) (-0.56667,0.000535) (-0.55000,0.000748) (-0.53333,0.001038) (-0.51667,0.001427) (-0.50000,0.001946) (-0.48333,0.002631) (-0.46667,0.003527) (-0.45000,0.004687) (-0.43333,0.006177) (-0.41667,0.008072) (-0.40000,0.010461) (-0.38333,0.013443) (-0.36667,0.017132) (-0.35000,0.021654) (-0.33333,0.027146) (-0.31667,0.033754) (-0.30000,0.041632) (-0.28333,0.050938) (-0.26667,0.061829) (-0.25000,0.074457) (-0.23333,0.088966) (-0.21667,0.105481) (-0.20000,0.124107) (-0.18333,0.144919) (-0.16667,0.167962) (-0.15000,0.193238) (-0.13333,0.220709) (-0.11667,0.250291) (-0.10000,0.281851) (-0.08333,0.315214) (-0.06667,0.350156) (-0.05000,0.386415) (-0.03333,0.423695) (-0.01667,0.461671) (0.00000,0.500000) (0.01667,0.538329) (0.03333,0.576305) (0.05000,0.613585) (0.06667,0.649844) (0.08333,0.684786) (0.10000,0.718149) (0.11667,0.749709) (0.13333,0.779291) (0.15000,0.806762) (0.16667,0.832038) (0.18333,0.855081) (0.20000,0.875893) (0.21667,0.894519) (0.23333,0.911034) (0.25000,0.925543) (0.26667,0.938171) (0.28333,0.949062) (0.30000,0.958368) (0.31667,0.966246) (0.33333,0.972854) (0.35000,0.978346) (0.36667,0.982868) (0.38333,0.986557) (0.40000,0.989539) (0.41667,0.991928) (0.43333,0.993823) (0.45000,0.995313) (0.46667,0.996473) (0.48333,0.997369) (0.50000,0.998054) (0.51667,0.998573) (0.53333,0.998962) (0.55000,0.999252) (0.56667,0.999465) (0.58333,0.999621) (0.60000,0.999734) (0.61667,0.999815) (0.63333,0.999872) (0.65000,0.999913) (0.66667,0.999941) (0.68333,0.999960) (0.70000,0.999973) (0.71667,0.999982) (0.73333,0.999989) (0.75000,0.999993) (0.76667,0.999995) (0.78333,0.999997) (0.80000,0.999998) (0.81667,0.999999) (0.83333,0.999999) (0.85000,1.000000) (0.86667,1.000000) (0.88333,1.000000) (0.90000,1.000000) (0.91667,1.000000) (0.93333,1.000000) (0.95000,1.000000) (0.96667,1.000000) (0.98333,1.000000) (1.00000,1.000000)};
+\draw[red!75!black,thick,smooth] plot coordinates {(-1.00000,-0.000000) (-0.98333,0.001463) (-0.96667,0.002939) (-0.95000,0.004442) (-0.93333,0.005985) (-0.91667,0.007581) (-0.90000,0.009245) (-0.88333,0.010989) (-0.86667,0.012827) (-0.85000,0.014773) (-0.83333,0.016841) (-0.81667,0.019046) (-0.80000,0.021400) (-0.78333,0.023919) (-0.76667,0.026617) (-0.75000,0.029507) (-0.73333,0.032606) (-0.71667,0.035926) (-0.70000,0.039482) (-0.68333,0.043289) (-0.66667,0.047361) (-0.65000,0.051712) (-0.63333,0.056356) (-0.61667,0.061306) (-0.60000,0.066575) (-0.58333,0.072176) (-0.56667,0.078121) (-0.55000,0.084421) (-0.53333,0.091088) (-0.51667,0.098132) (-0.50000,0.105561) (-0.48333,0.113385) (-0.46667,0.121609) (-0.45000,0.130241) (-0.43333,0.139285) (-0.41667,0.148745) (-0.40000,0.158624) (-0.38333,0.168921) (-0.36667,0.179636) (-0.35000,0.190768) (-0.33333,0.202313) (-0.31667,0.214265) (-0.30000,0.226617) (-0.28333,0.239360) (-0.26667,0.252485) (-0.25000,0.265979) (-0.23333,0.279829) (-0.21667,0.294020) (-0.20000,0.308534) (-0.18333,0.323354) (-0.16667,0.338459) (-0.15000,0.353828) (-0.13333,0.369440) (-0.11667,0.385270) (-0.10000,0.401293) (-0.08333,0.417484) (-0.06667,0.433816) (-0.05000,0.450261) (-0.03333,0.466793) (-0.01667,0.483382) (0.00000,0.500000) (0.01667,0.516618) (0.03333,0.533207) (0.05000,0.549739) (0.06667,0.566184) (0.08333,0.582516) (0.10000,0.598707) (0.11667,0.614730) (0.13333,0.630560) (0.15000,0.646172) (0.16667,0.661541) (0.18333,0.676646) (0.20000,0.691466) (0.21667,0.705980) (0.23333,0.720171) (0.25000,0.734021) (0.26667,0.747515) (0.28333,0.760640) (0.30000,0.773383) (0.31667,0.785735) (0.33333,0.797687) (0.35000,0.809232) (0.36667,0.820364) (0.38333,0.831079) (0.40000,0.841376) (0.41667,0.851255) (0.43333,0.860715) (0.45000,0.869759) (0.46667,0.878391) (0.48333,0.886615) (0.50000,0.894439) (0.51667,0.901868) (0.53333,0.908912) (0.55000,0.915579) (0.56667,0.921879) (0.58333,0.927824) (0.60000,0.933425) (0.61667,0.938694) (0.63333,0.943644) (0.65000,0.948288) (0.66667,0.952639) (0.68333,0.956711) (0.70000,0.960518) (0.71667,0.964074) (0.73333,0.967394) (0.75000,0.970493) (0.76667,0.973383) (0.78333,0.976081) (0.80000,0.978600) (0.81667,0.980954) (0.83333,0.983159) (0.85000,0.985227) (0.86667,0.987173) (0.88333,0.989011) (0.90000,0.990755) (0.91667,0.992419) (0.93333,0.994015) (0.95000,0.995558) (0.96667,0.997061) (0.98333,0.998537) (1.00000,1.000000)};
+\draw[black!70,thick,smooth] plot coordinates {(-1.00000,-0.000000) (-0.98333,0.007471) (-0.96667,0.014944) (-0.95000,0.022422) (-0.93333,0.029907) (-0.91667,0.037402) (-0.90000,0.044908) (-0.88333,0.052428) (-0.86667,0.059965) (-0.85000,0.067519) (-0.83333,0.075094) (-0.81667,0.082692) (-0.80000,0.090314) (-0.78333,0.097963) (-0.76667,0.105641) (-0.75000,0.113348) (-0.73333,0.121087) (-0.71667,0.128860) (-0.70000,0.136669) (-0.68333,0.144513) (-0.66667,0.152396) (-0.65000,0.160317) (-0.63333,0.168279) (-0.61667,0.176282) (-0.60000,0.184327) (-0.58333,0.192416) (-0.56667,0.200547) (-0.55000,0.208723) (-0.53333,0.216944) (-0.51667,0.225209) (-0.50000,0.233520) (-0.48333,0.241876) (-0.46667,0.250277) (-0.45000,0.258723) (-0.43333,0.267213) (-0.41667,0.275748) (-0.40000,0.284326) (-0.38333,0.292947) (-0.36667,0.301611) (-0.35000,0.310315) (-0.33333,0.319060) (-0.31667,0.327844) (-0.30000,0.336666) (-0.28333,0.345525) (-0.26667,0.354419) (-0.25000,0.363346) (-0.23333,0.372305) (-0.21667,0.381294) (-0.20000,0.390312) (-0.18333,0.399357) (-0.16667,0.408426) (-0.15000,0.417517) (-0.13333,0.426629) (-0.11667,0.435760) (-0.10000,0.444907) (-0.08333,0.454067) (-0.06667,0.463240) (-0.05000,0.472422) (-0.03333,0.481610) (-0.01667,0.490804) (0.00000,0.500000) (0.01667,0.509196) (0.03333,0.518390) (0.05000,0.527578) (0.06667,0.536760) (0.08333,0.545933) (0.10000,0.555093) (0.11667,0.564240) (0.13333,0.573371) (0.15000,0.582483) (0.16667,0.591574) (0.18333,0.600643) (0.20000,0.609688) (0.21667,0.618706) (0.23333,0.627695) (0.25000,0.636654) (0.26667,0.645581) (0.28333,0.654475) (0.30000,0.663334) (0.31667,0.672156) (0.33333,0.680940) (0.35000,0.689685) (0.36667,0.698389) (0.38333,0.707053) (0.40000,0.715674) (0.41667,0.724252) (0.43333,0.732787) (0.45000,0.741277) (0.46667,0.749723) (0.48333,0.758124) (0.50000,0.766480) (0.51667,0.774791) (0.53333,0.783056) (0.55000,0.791277) (0.56667,0.799453) (0.58333,0.807584) (0.60000,0.815673) (0.61667,0.823718) (0.63333,0.831721) (0.65000,0.839683) (0.66667,0.847604) (0.68333,0.855487) (0.70000,0.863331) (0.71667,0.871140) (0.73333,0.878913) (0.75000,0.886652) (0.76667,0.894359) (0.78333,0.902037) (0.80000,0.909686) (0.81667,0.917308) (0.83333,0.924906) (0.85000,0.932481) (0.86667,0.940035) (0.88333,0.947572) (0.90000,0.955092) (0.91667,0.962598) (0.93333,0.970093) (0.95000,0.977578) (0.96667,0.985056) (0.98333,0.992529) (1.00000,1.000000)};
+\draw[red!75!black,densely dashed,smooth] plot coordinates {(-1.00000,0.006210) (-0.98333,0.006979) (-0.96667,0.007832) (-0.95000,0.008774) (-0.93333,0.009815) (-0.91667,0.010962) (-0.90000,0.012224) (-0.88333,0.013611) (-0.86667,0.015130) (-0.85000,0.016793) (-0.83333,0.018610) (-0.81667,0.020592) (-0.80000,0.022750) (-0.78333,0.025095) (-0.76667,0.027640) (-0.75000,0.030396) (-0.73333,0.033377) (-0.71667,0.036593) (-0.70000,0.040059) (-0.68333,0.043787) (-0.66667,0.047790) (-0.65000,0.052081) (-0.63333,0.056673) (-0.61667,0.061577) (-0.60000,0.066807) (-0.58333,0.072374) (-0.56667,0.078290) (-0.55000,0.084566) (-0.53333,0.091211) (-0.51667,0.098236) (-0.50000,0.105650) (-0.48333,0.113460) (-0.46667,0.121673) (-0.45000,0.130295) (-0.43333,0.139330) (-0.41667,0.148783) (-0.40000,0.158655) (-0.38333,0.168947) (-0.36667,0.179659) (-0.35000,0.190787) (-0.33333,0.202328) (-0.31667,0.214278) (-0.30000,0.226627) (-0.28333,0.239369) (-0.26667,0.252493) (-0.25000,0.265986) (-0.23333,0.279834) (-0.21667,0.294024) (-0.20000,0.308538) (-0.18333,0.323356) (-0.16667,0.338461) (-0.15000,0.353830) (-0.13333,0.369441) (-0.11667,0.385271) (-0.10000,0.401294) (-0.08333,0.417484) (-0.06667,0.433816) (-0.05000,0.450262) (-0.03333,0.466793) (-0.01667,0.483382) (0.00000,0.500000) (0.01667,0.516618) (0.03333,0.533207) (0.05000,0.549738) (0.06667,0.566184) (0.08333,0.582516) (0.10000,0.598706) (0.11667,0.614729) (0.13333,0.630559) (0.15000,0.646170) (0.16667,0.661539) (0.18333,0.676644) (0.20000,0.691462) (0.21667,0.705976) (0.23333,0.720166) (0.25000,0.734014) (0.26667,0.747507) (0.28333,0.760631) (0.30000,0.773373) (0.31667,0.785722) (0.33333,0.797672) (0.35000,0.809213) (0.36667,0.820341) (0.38333,0.831053) (0.40000,0.841345) (0.41667,0.851217) (0.43333,0.860670) (0.45000,0.869705) (0.46667,0.878327) (0.48333,0.886540) (0.50000,0.894350) (0.51667,0.901764) (0.53333,0.908789) (0.55000,0.915434) (0.56667,0.921710) (0.58333,0.927626) (0.60000,0.933193) (0.61667,0.938423) (0.63333,0.943327) (0.65000,0.947919) (0.66667,0.952210) (0.68333,0.956213) (0.70000,0.959941) (0.71667,0.963407) (0.73333,0.966623) (0.75000,0.969604) (0.76667,0.972360) (0.78333,0.974905) (0.80000,0.977250) (0.81667,0.979408) (0.83333,0.981390) (0.85000,0.983207) (0.86667,0.984870) (0.88333,0.986389) (0.90000,0.987776) (0.91667,0.989038) (0.93333,0.990185) (0.95000,0.991226) (0.96667,0.992168) (0.98333,0.993021) (1.00000,0.993790)};
+\node[below] at (-1,0){$-1$}; \node[below] at (1,0){$1$};
+\node[left] at (0,1){$1$};
+\begin{scope}[yshift=-1.2cm,xshift=-2.7cm]
+\draw[blue,thick] (0,0)--(.18,0) node[right,black]{$t=.015$};
+\draw[red!75!black,thick] (.65,0)--(.83,0) node[right,black]{$t=.08$};
+\draw[black!70,thick] (1.3,0)--(1.48,0) node[right,black]{$t=.3$};
+\draw[red!75!black,densely dashed] (0,-.12)--(.18,-.12) node[right,black]{similarity at $t=.08$};
+\draw[gray,densely dotted,thick] (1.42,-.12)--(1.60,-.12) node[right,black]{steady state};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+For $D=L=1$, the finite-bar solution is shown from early to late times. The early infinite-line approximation agrees closely near the centre; the linear steady profile is approached as $t$ grows.
+
+\subsection{Decay of the temperature perturbation}
+For a solution $v$ of the heat equation with homogeneous Dirichlet conditions, multiply by $v$ and integrate:
+\begin{align*}
+\frac{d}{dt}\frac12\int_{-L}^L v^2\,dx
+&=D\int_{-L}^L v v_{xx}\,dx\\
+&=D[vv_x]_{-L}^L-D\int_{-L}^L v_x^2\,dx
+=-D\int_{-L}^L v_x^2\,dx\leq0.
+\end{align*}
+This is decay of the squared $L^2$ norm of the temperature perturbation, not decay of the total thermal energy of an insulated body. For two solutions with the same initial and boundary conditions, the difference has zero initial norm; the inequality shows that it stays zero, proving uniqueness for sufficiently regular solutions.
+
+\begin{remark}[Comparison with the wave equation]
+For homogeneous fixed-end data, the two equations lead to the same spatial eigenproblem $-X''=\lambda X$, but different temporal equations:
+\[
+\begin{array}{c|c|c}
+&\text{time equation}&\text{temporal factors}\\ \hline
+\text{wave}&T''+c^2\lambda T=0&
+\cos(c\sqrt\lambda t),\ \sin(c\sqrt\lambda t)\\
+\text{heat}&T'+D\lambda T=0&e^{-D\lambda t}
+\end{array}
+\]
+The wave equation requires both displacement and velocity and conserves energy; the heat equation requires only the initial temperature, and modes with $\lambda>0$ decay. In an insulated bar the constant mode has $\lambda=0$ and is preserved, in agreement with conservation of total heat.
 \end{remark}
 
