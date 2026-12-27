@@ -1,137 +1,536 @@
 % !TeX root = ../main.tex
 \section{Quantum mechanics}
-\subsection{Particles and waves in classical mechanics}
-A classical point particle of mass $m$ is specified by its position $\mathbf x$ and velocity $\dot{\mathbf x}$. Newton's equation
-\[
- m\ddot{\mathbf x}=\mathbf F(\mathbf x,\dot{\mathbf x},t)
-\]
-determines the subsequent trajectory from these initial data, subject to the usual existence and uniqueness conditions.
 
-For a periodic wave, the period $T$ and wavelength $\lambda$ are related to the frequency $\nu$, angular frequency $\omega$ and wave number $k$ by
+\subsection{Particles and waves in classical mechanics}
+
+\subsubsection{Particles}
+
+A classical point particle carries energy and momentum
+at a single point of space. Its state at time \(t\) is
+specified by its position \(\mathbf x(t)\) and velocity
+\(\dot{\mathbf x}(t)\) (or momentum \(\mathbf p=m\dot{\mathbf x}\)
+in nonrelativistic mechanics). Newton's second law,
 \[
- \nu=\frac1T,\qquad \omega=2\pi\nu,\qquad k=\frac{2\pi}{\lambda}.
+ m\ddot{\mathbf x}
+       =\mathbf F(\mathbf x,\dot{\mathbf x},t),
 \]
-In one dimension the wave equation is $f_{tt}=c^2f_{xx}$. Substituting $f=Ae^{i(kx-\omega t)}$ gives $\omega^2=c^2k^2$. In three dimensions,
+is a system of second-order ODEs. Subject to the usual
+existence and uniqueness conditions, specifying
+\(\mathbf x(t_0)\) and \(\dot{\mathbf x}(t_0)\)
+determines the subsequent trajectory.
+
+\subsubsection{Waves}
+
+For a wave periodic in time with period \(T>0\),
 \[
- f_{tt}=c^2\nabla^2f,\qquad f=Ae^{i(\mathbf k\cdot\mathbf x-\omega t)},
- \qquad \omega=c|\mathbf k|.
+ f(t+T)=f(t),\qquad
+ \nu=\frac1T,\qquad \omega=2\pi\nu=\frac{2\pi}{T}.
 \]
-The dispersion relation specifies how frequency depends on wave number. For light in vacuum, $\lambda=c/\nu$. Linearity of the wave equation permits superpositions of waves, and hence interference. Not every wave is periodic: a localized wave packet is a superposition of plane waves.
+Here \(\nu\) is frequency in cycles per unit time and
+\(\omega\) angular frequency. Similarly for a periodic
+spatial profile with wavelength \(\lambda>0\),
+\[
+ f(x+\lambda)=f(x),\qquad k=\frac{2\pi}{\lambda}.
+\]
+The wave number \(k\) is the magnitude of spatial angular
+frequency. A signed wave number in one dimension
+additionally encodes the direction of propagation.
+
+\begin{eg}[The classical wave equation]
+In one dimension, consider
+\[
+ f_{tt}-c^2f_{xx}=0,\qquad c>0.
+\]
+Try a complex travelling wave \(f=Ae^{i(kx-\omega t)}\).
+Since
+\[
+ f_{tt}=-\omega^2 f,\qquad f_{xx}=-k^2 f,
+\]
+substitution gives
+\[
+ \omega^2=c^2 k^2.
+\]
+For \(k>0,\ \omega=ck\), the two waves
+\[
+ f_\pm(x,t)=A_\pm e^{i(\pm kx-\omega t)}
+\]
+travel in opposite directions. For \(f_+\), surfaces of
+constant phase satisfy \(kx-\omega t=\text{constant}\),
+hence move with \(dx/dt=\omega/k=c\). The real part
+is a real solution, because the wave equation has real
+coefficients. For light in vacuum, the magnitude of the
+wave speed is \(c\), so \(\lambda=c/\nu\).
+\begin{center}
+\begin{tikzpicture}[x=.95cm,y=.9cm,font=\small]
+\draw[->] (-.2,0)--(8.4,0) node[right]{$x$};
+\draw[->] (0,-1.25)--(0,1.6) node[above]{$f$};
+\draw[blue,thick,domain=0:8,samples=120] plot(\x,{cos(90*\x)});
+\draw[red,dashed,thick,domain=0:8,samples=120] plot(\x,{cos(90*(\x-.9))});
+\draw[<->] (0,1.35)--(4,1.35) node[midway,above]{$\lambda$};
+\draw[->,thick] (4,1.02)--(4.9,1.02);
+\node[blue] at (1.3,-1.35){earlier};
+\node[red] at (5.6,-1.35){later};
+\end{tikzpicture}
+\end{center}
+In three dimensions the equation is
+\(f_{tt}-c^2\nabla^2 f=0\). Try the plane wave
+\[
+ f(\mathbf x,t)=Ae^{i(\mathbf k\cdot\mathbf x-\omega t)}.
+\]
+Since \(\nabla^2f=-|\mathbf k|^2 f\), the positive-frequency
+dispersion relation is
+\[
+ \boxed{\omega=c|\mathbf k|.}
+\]
+The surfaces \(\mathbf k\cdot\mathbf x-\omega t=\mathrm{const.}\)
+are planes perpendicular to \(\mathbf k\).
+As in the one-dimensional case, the equation is second order
+in time, so both \(f(\mathbf x,t_0)\) and \(f_t(\mathbf x,t_0)\)
+are needed to determine its evolution.
+\end{eg}
+
+The relation \(\omega=\omega(\mathbf k)\) is called a
+\emph{dispersion relation}. Other governing equations
+give different dispersion relations. The principle of
+superposition holds for homogeneous linear equations:
+if \(f_1,f_2\) solve such an equation, so does
+\(a_1f_1+a_2f_2\).
+In particular a localized wave packet need not be periodic;
+it is a superposition of waves with different wave numbers.
 
 \subsection{Particle-like behaviour of waves}
+
+Classical electromagnetism describes light as a wave.
+Three phenomena expose limitations of this description:
+black-body radiation, the photoelectric effect and Compton
+scattering.
+
 \subsubsection{Black-body radiation}
-A body at temperature $T$ emits electromagnetic radiation over a range of frequencies. The classical equipartition result gives energy $k_BT$ per mode. Since the density of electromagnetic modes per unit angular frequency is $\omega^2/(\pi^2c^3)$, the classical spectral energy density is
+
+A black body in thermal equilibrium at temperature \(T\)
+emits electromagnetic radiation over a range of frequencies.
+Let \(u(\omega)\,d\omega\) be the energy per unit volume
+in modes with angular frequencies between \(\omega\)
+and \(\omega+d\omega\).
+
+Classically, equipartition assigns each electromagnetic
+normal mode mean energy \(k_BT\) (two quadratic terms,
+each contributing \(k_BT/2\)). The number of modes per
+unit volume and per unit angular frequency in three
+dimensions is \(\omega^2/(\pi^2c^3)\). To see the origin
+of this factor, consider a large periodic cube of side \(L\).
+Allowed wave vectors are spaced by \(2\pi/L\) in each
+direction, so the shell of radius \(k\) and thickness \(dk\)
+contains approximately
 \[
- u_{\rm RJ}(\omega)=\frac{\omega^2}{\pi^2c^3}k_BT.
+ 2\frac{4\pi k^2\,dk}{(2\pi/L)^3}
 \]
-Its integral diverges at high frequencies. Planck's hypothesis that energy is exchanged in discrete quanta $\hbar\omega$, where $\hbar=h/(2\pi)$, gives instead
+modes, with the factor two for the transverse polarizations.
+Dividing by \(L^3\) and using \(\omega=ck\) gives
 \[
- \boxed{u(\omega)=\frac{\omega^2}{\pi^2 c^3}
-             \frac{\hbar\omega}{e^{\hbar\omega/(k_BT)}-1}.}
+ \frac{dN}{V\,d\omega}
+  =\frac{k^2}{\pi^2}\frac{dk}{d\omega}
+  =\frac{\omega^2}{\pi^2c^3}.
 \]
-The classical expression is recovered when $\hbar\omega\ll k_BT$, by $e^x-1\sim x$. For large $\omega$, exponential decay suppresses the ultraviolet divergence.
+This leads to the Rayleigh--Jeans spectrum
+\[
+ \boxed{u_{\rm RJ}(\omega)=
+                       \frac{\omega^2}{\pi^2c^3}k_BT.}
+\]
+But its integral over all positive frequencies diverges:
+the classical theory gives infinite total energy density
+(the \emph{ultraviolet catastrophe}).
+
+Planck's hypothesis (1900) is that the energy of a mode
+is exchanged in discrete quanta of size \(\hbar\omega\),
+where \(\hbar=h/(2\pi)\) is the reduced Planck constant.
+The allowed excitation energies are
+\(E_n=n\hbar\omega,\ n=0,1,\ldots\).
+At thermal equilibrium, the Boltzmann weight for level
+\(n\) is proportional to \(e^{-n\hbar\omega/(k_BT)}\).
+Writing \(q=e^{-\hbar\omega/(k_BT)}\), with \(0<q<1\),
+the mean energy is
+\[
+\begin{aligned}
+ \overline E
+ &=\hbar\omega\,\frac{\sum_{n=0}^\infty n q^n}
+                           {\sum_{n=0}^\infty q^n}\\
+ &=\hbar\omega\,\frac{q/(1-q)^2}{1/(1-q)}
+   =\frac{\hbar\omega}{e^{\hbar\omega/(k_BT)}-1}.
+\end{aligned}
+\]
+The sum in the numerator follows by differentiating the
+geometric series and multiplying by \(q\).
+Multiplying by the density of modes gives Planck's law:
+\[
+ \boxed{u(\omega)=\frac{\omega^2}{\pi^2c^3}
+          \frac{\hbar\omega}{e^{\hbar\omega/(k_BT)}-1}.}
+\]
+
+For \(\hbar\omega\ll k_BT\), use \(e^x-1\sim x\):
+\(\overline E\sim k_BT\), and the classical formula is
+recovered. For \(\hbar\omega\gg k_BT\),
+\[
+ u(\omega)\sim \frac{\hbar\omega^3}{\pi^2 c^3}
+                          e^{-\hbar\omega/(k_BT)}.
+\]
+High-frequency excitations are too costly to be appreciably
+populated. The exponential decay makes the integral finite.
+
 \begin{center}
-\begin{tikzpicture}[x=.95cm,y=.85cm,font=\small]
- \draw[->] (0,0)--(7,0) node[right] {$\hbar\omega/k_BT$};
- \draw[->] (0,0)--(0,3.25) node[above] {$u$};
- \draw[thick,domain=.04:6.5,samples=100] plot (\x,{1.4*\x^3/(exp(\x)-1)});
- \draw[dashed,domain=0:1.49,samples=40] plot (\x,{1.4*\x^2});
- \node[right] at (1.5,2.95) {Rayleigh--Jeans};
- \node[above] at (3.8,2.05) {Planck};
+\begin{tikzpicture}[x=.97cm,y=.84cm,font=\small]
+\draw[->] (0,0)--(7,0) node[right]{$z$};
+\draw[->] (0,0)--(0,3.65) node[above]{$u/u_0$};
+\draw[blue,thick,domain=.025:6.8,samples=135] plot(\x,{\x^3/(exp(\x)-1)});
+\draw[red,dashed,thick,domain=0:1.8,samples=65] plot(\x,{\x*\x});
+\node[red,right] at (1.87,3.12){Rayleigh--Jeans};
+\node[blue,above] at (3.2,1.35){Planck};
+\node[below] at (3.6,-.15){$z=\hbar\omega/(k_BT)$};
 \end{tikzpicture}
 \end{center}
+Here \(u_0=(k_BT)^3/(\pi^2c^3\hbar^2)\), so the
+dimensionless curves are \(z^2\) and \(z^3/(e^z-1)\).
+The two agree to leading order at small \(z\), but only
+the quantum formula falls at high frequency.
 
 \subsubsection{Photoelectric effect}
-Incident light can eject electrons from a metal. Experimentally, there is a threshold frequency below which no electrons are emitted, however intense the light. Above threshold the maximum kinetic energy depends on frequency, whereas intensity controls the emission rate.
-Einstein's photon model assigns
+
+Light incident on a metal can eject electrons.
+A classical wave carries energy spread continuously
+over space, with energy flux proportional to intensity.
+This suggests that sufficiently intense light should
+eventually eject electrons regardless of its frequency,
+and that increasing intensity should increase the energy
+available to an electron.
+
+The experiments instead distinguish the roles of
+frequency and intensity:
+\begin{itemize}
+ \item Below a threshold frequency no electrons are emitted
+       in the ordinary single-photon regime.
+ \item Above threshold, the maximum kinetic energy depends
+       on the frequency, not the intensity.
+ \item Increasing intensity at a fixed frequency above
+       threshold increases the emission rate.
+\end{itemize}
+Einstein (1905) explained this by treating light as
+individual quanta (photons) with energy and momentum
 \[
- E_\gamma=\hbar\omega,\qquad \mathbf p_\gamma=\hbar\mathbf k.
+ \boxed{E_\gamma=\hbar\omega,\qquad
+                    \mathbf p_\gamma=\hbar\mathbf k.}
 \]
-If $\Phi$ is the work function of the metal, energy conservation in a single photon absorption gives
+The latter is consistent with \(E_\gamma=c|\mathbf p_\gamma|\)
+and \(\omega=c|\mathbf k|\).
+
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\fill[black!12] (-2,-.55) rectangle (2,0);
+\draw[thick] (-2,0)--(2,0);
+\node at (0,-.31){metal};
+\foreach \a in {-1.6,-.65,.3}{
+ \draw[blue,thick,->] (\a-1,1.7)--(\a,0);
+}
+\node[blue] at (-1.45,1.95){incident photons};
+\draw[red,thick,->] (.35,0)--(1.5,1.35)
+ node[above right]{$e^-$};
+\draw[red,thick,->] (1.3,0)--(2.25,.95);
+\node[right] at (2.1,-.32){surface};
+\end{tikzpicture}
+\end{center}
+Let \(\Phi>0\) be the work function, the minimum energy
+required to remove an electron from the metal. For a
+single photon absorption, conservation of energy requires
+\[
+ \hbar\omega\geq \Phi+K,
+\]
+where \(K\) is the kinetic energy of the emitted electron.
+An electron escaping with the minimum energy cost has
+the maximum kinetic energy. Thus
 \[
  \boxed{K_{\max}=\hbar\omega-\Phi,\qquad
- \omega_{\min}=\Phi/\hbar.}
+                 \omega_{\min}=\frac{\Phi}{\hbar}.}
 \]
-Increasing intensity at fixed frequency increases the number of incident photons rather than the energy of an individual photon.
+This explains the threshold: a photon with energy below
+\(\Phi\) cannot eject an electron by a single absorption.
+At fixed frequency, increasing intensity adds more photons
+per unit time rather than increasing the energy carried
+by any one photon.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,scale=.93]
+\begin{scope}
+\draw[->] (0,0)--(4.4,0) node[right]{$\omega$};
+\draw[->] (0,-1.0)--(0,2.55) node[above]{$K_{\max}$};
+\draw[dashed,black!65] (0,-.95)--(1.2,0);
+\draw[blue,thick] (1.2,0)--(3.9,2.14);
+\node[below] at (1.2,0){$\omega_{\min}$};
+\node[left] at (0,-.95){$-\Phi$};
+\node[blue,above left] at (3.6,1.9){slope $\hbar$};
+\end{scope}
+\begin{scope}[xshift=6.0cm]
+\draw[->] (0,0)--(3.5,0) node[right]{$I$};
+\draw[->] (0,0)--(0,2.55) node[above] {rate};
+\draw[blue,thick] (0,0)--(2.9,2.2);
+\node[blue,right] at (1.25,1.65){$\omega>\omega_{\min}$};
+\node[below] at (1.8,-.25){fixed frequency};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+The left graph gives the observable maximum kinetic
+energy only above threshold (the dashed line is its
+extrapolation). The right is the ideal emission rate
+proportional to intensity for fixed frequency and
+constant emission efficiency.
 
 \subsubsection{Compton scattering}
-A photon of frequency $\omega$ scatters through angle $\theta$ from a stationary electron of mass $m_e$. The outgoing photon has frequency $\omega'$ and momentum $\mathbf q$; the initial photon momentum is $\mathbf p$.
+
+When an X-ray photon is scattered by an approximately free
+electron initially at rest, its outgoing wavelength depends
+on its scattering angle. Treat both photon and electron as
+particles, using relativistic energy and momentum conservation.
+
+Let the incoming and outgoing photon momenta be
+\(\mathbf p,\mathbf q\) respectively, with
+\(\theta\) the angle between them. The final electron
+momentum is \(\mathbf p-\mathbf q\).
 \begin{center}
-\begin{tikzpicture}[font=\small]
- \draw[->,thick] (-2.5,0)--(0,0) node[midway,above] {$\mathbf p$};
- \draw[->,thick] (0,0)--(1.35,.9) node[right] {$\mathbf q$};
- \draw[->,thick] (0,0)--(1.15,-.9) node[right] {$\mathbf p-\mathbf q$};
- \draw[dashed] (0,0)--(2.2,0);
- \draw (.65,0) arc (0:33.69:.65);
- \node at (.9,.27) {$\theta$};\fill (0,0) circle (2pt);
+\begin{tikzpicture}[font=\small,scale=1.1]
+\draw[blue,thick,->] (-2.5,0)--(0,0)
+ node[midway,above] {$\mathbf p$};
+\draw[dashed] (0,0)--(2.25,0);
+\draw[blue,thick,->] (0,0)--(1.35,.9) node[right]{$\mathbf q$};
+\draw[red,thick,->] (0,0)--(1.15,-.9)
+ node[right]{$\mathbf p-\mathbf q$};
+\draw (.7,0) arc(0:33.69:.7);
+\node at (.95,.26){$\theta$};
+\fill (0,0) circle(1.6pt);
+\node[below left] at (0,0){electron};
 \end{tikzpicture}
 \end{center}
-By relativistic energy and momentum conservation,
+Put \(p=|\mathbf p|,\ q=|\mathbf q|\). Before the
+collision the energy is \(cp+m_ec^2\). Afterwards it is
+\(cq+\sqrt{m_e^2c^4+c^2|\mathbf p-\mathbf q|^2}\).
+Conservation therefore gives
 \[
- c|\mathbf p|+m_ec^2=c|\mathbf q|+
- \sqrt{m_e^2c^4+c^2|\mathbf p-\mathbf q|^2}.
+ c(p-q)+m_ec^2
+       =\sqrt{m_e^2c^4+c^2|\mathbf p-\mathbf q|^2}.
 \]
-Squaring after isolating the square root and using
-$|\mathbf p-\mathbf q|^2=|\mathbf p|^2+|\mathbf q|^2-2|\mathbf p||\mathbf q|\cos\theta$ gives
+Squaring both sides and cancelling the electron rest-energy
+term,
 \[
- m_ec(|\mathbf p|-|\mathbf q|)
- =|\mathbf p||\mathbf q|(1-\cos\theta).
+ c^2(p-q)^2+2m_ec^3(p-q)
+       =c^2(p^2+q^2-2pq\cos\theta).
 \]
-Since $|\mathbf p|=\hbar\omega/c$ and $|\mathbf q|=\hbar\omega'/c$,
+Cancel \(c^2\) and expand the square:
+\[
+ m_ec(p-q)=pq(1-\cos\theta).
+\]
+Hence
+\[
+ \frac1q-\frac1p
+       =\frac{1-\cos\theta}{m_ec}.
+\]
+By the photon relations,
+\(p=\hbar\omega/c\) and \(q=\hbar\omega'/c\), giving
 \[
  \boxed{\frac1{\omega'}-\frac1{\omega}
- =\frac{\hbar}{m_ec^2}(1-\cos\theta).}
+        =\frac{\hbar}{m_ec^2}(1-\cos\theta).}
 \]
-Equivalently $\lambda'-\lambda=h(1-\cos\theta)/(m_ec)$. Thus the frequency shift follows from treating the photon as a particle carrying momentum.
+Equivalently, using \(\lambda=2\pi c/\omega\),
+\[
+ \boxed{\lambda'-\lambda
+        =\frac{h}{m_ec}(1-\cos\theta).}
+\]
+The quantity \(h/(m_ec)\) is the electron's Compton
+wavelength. The shift is zero in forward scattering
+and maximal for backscattering, \(\theta=\pi\). For
+nonzero scattering angle the outgoing photon loses energy
+to the recoiling electron and therefore has lower frequency.
+This angle-dependent shift is explained by the momentum
+of an individual photon. Formally as \(\hbar\to0\) at
+fixed incoming frequency, \(\omega'\to\omega\).
 
 \subsection{Atomic spectra and the Bohr model}
-Rutherford's scattering experiment established a compact positively charged nucleus. A classical electron in a circular orbit would radiate and lose energy, ultimately falling towards the nucleus. Classical mechanics also fails to explain the discrete emission frequencies of atoms.
 
-In Bohr's model of hydrogen, the electron moves in a circular orbit about a fixed proton, with restricted angular momentum $L=n\hbar$, $n=1,2,\ldots$.
-Put $\kappa=e^2/(4\pi\varepsilon_0)$. The centripetal force and angular momentum equations are
-\[
- \frac{m_ev_n^2}{r_n}=\frac{\kappa}{r_n^2},
- \qquad m_ev_nr_n=n\hbar.
-\]
-Eliminating $v_n$ gives
-\[
- \boxed{r_n=n^2a_0,\qquad a_0=\frac{\hbar^2}{m_e\kappa}
- =\frac{4\pi\varepsilon_0\hbar^2}{m_ee^2}.}
-\]
-Here $a_0$ is the Bohr radius. Further,
-\[
- v_n=\frac{\kappa}{n\hbar},\qquad E_n
- =\frac12m_ev_n^2-\frac{\kappa}{r_n}
- =-\frac{\kappa}{2r_n}
- =-\frac{m_e\kappa^2}{2\hbar^2n^2}.
-\]
-The ground state has $E_1\simeq-13.6\,\mathrm{eV}$. A transition from $m$ to $n<m$ emits a photon whose energy is $E_m-E_n$. Thus
-\[
- \omega=\frac{m_e\kappa^2}{2\hbar^3}
-        \left(\frac1{n^2}-\frac1{m^2}\right)
- =2\pi cR_\infty\left(\frac1{n^2}-\frac1{m^2}\right),
-\]
-where $R_\infty=m_e\kappa^2/(4\pi c\hbar^3)$ is the Rydberg constant for an infinitely heavy nucleus.
+\subsubsection{Experimental motivation}
+
+The Thomson model pictured the positive charge in an
+atom as spread throughout its volume, with electrons
+embedded in it. Rutherford scattering
+experiments showed that most incident alpha particles pass
+through a thin foil with little deflection but a small
+fraction scatter through large angles. This is consistent
+with a small, massive, positively charged nucleus surrounded
+by electrons, rather than diffuse positive charge.
+
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1.15cm,font=\small]
- \draw[->] (0,-3.15)--(0,.25) node[above] {$E$};
- \draw[dashed] (.1,0)--(4.0,0) node[right] {$0$};
- \foreach \n in {1,2,3,4,5}
- {\draw[thick] (.35,{-3/(\n*\n)})--(2.4,{-3/(\n*\n)});}
- \node[left] at (0,-3) {$E_1$};\node[right] at (2.4,-.75) {$n=2$};
- \node[right] at (2.4,-.3333) {$n=3$};
- \draw[->,thick] (1.1,-.3333)--(1.1,-.75);
- \draw[->,thick] (1.85,-.75)--(1.85,-3);
- \node[right] at (1.85,-1.85) {$\hbar\omega$};
+\begin{tikzpicture}[font=\small,scale=.95]
+\begin{scope}
+\draw[fill=black!8] (0,0) circle(1.15);
+\foreach \a in {15,80,145,210,290}{
+ \fill[blue] ({.78*cos(\a)},{.78*sin(\a)}) circle(2pt);}
+\foreach \a in {45,135,225,315}{
+ \node[black!60] at ({.4*cos(\a)},{.4*sin(\a)}) {$+$};}
+\node at (0,-1.55){diffuse positive charge};
+\end{scope}
+\begin{scope}[xshift=5cm]
+\draw[dashed] (0,0) circle(1.15);
+\fill[red] (0,0) circle(3pt);
+\node[below right,red] at (0,0){nucleus};
+\foreach \a in {15,110,205,295}{
+ \fill[blue] ({1.02*cos(\a)},{1.02*sin(\a)}) circle(2pt);}
+\node at (0,-1.55){concentrated positive charge};
+\end{scope}
 \end{tikzpicture}
 \end{center}
-The model correctly predicts the hydrogen energies but does not provide a general dynamics or the correct angular momentum spectrum.
+The nuclear model alone leaves two problems. First,
+a classical electron in a circular orbit is accelerating,
+so it radiates electromagnetic energy and would spiral
+towards the nucleus. Secondly, observed atomic emission
+spectra contain discrete lines rather than an arbitrary
+continuum of frequencies.
+
+For hydrogen these frequencies satisfy the empirical
+Rydberg formula
+\[
+ \omega=2\pi cR_0\left(\frac1{n^2}-\frac1{m^2}\right),
+ \qquad m>n\geq1,
+\]
+where \(R_0\) denotes the hydrogen Rydberg constant.
+The integers suggest an underlying discrete set of
+atomic energies.
+
+\subsubsection{Bohr's quantization condition}
+
+Bohr's model (1913) assumes that an electron of mass
+\(m_e\) moves on a circular orbit around a fixed proton,
+but only orbits with angular momentum
+\[
+ \boxed{L_n=n\hbar,\qquad n=1,2,\ldots}
+\]
+are permitted. This condition is a postulate, not a
+consequence of classical mechanics.
+
+\begin{prop}[Allowed orbits in the Bohr model]
+Put \(\kappa=e^2/(4\pi\varepsilon_0)\).
+The permitted radii, speeds and total energies are
+\[
+ \boxed{\begin{aligned}
+ r_n&=n^2a_0,\qquad a_0=\frac{\hbar^2}{m_e\kappa},\\
+ v_n&=\frac{\kappa}{n\hbar},\\
+ E_n&=-\frac{m_e\kappa^2}{2\hbar^2 n^2}.
+ \end{aligned}}
+\]
+Here \(a_0=4\pi\varepsilon_0\hbar^2/(m_e e^2)\)
+is the Bohr radius.
+\end{prop}
+\begin{proof}
+The attractive Coulomb force is
+\(\mathbf F=-\kappa\mathbf e_r/r^2\).
+On a circular orbit its magnitude provides the centripetal
+force, so
+\[
+ \frac{m_e v^2}{r}=\frac{\kappa}{r^2},
+ \qquad L=m_evr.
+\]
+Combining the two equations gives
+\[
+ L^2=m_e^2v^2r^2=m_e\kappa r.
+\]
+Thus \(L=n\hbar\) fixes \(r_n=n^2\hbar^2/(m_e\kappa)\);
+then \(v_n=n\hbar/(m_e r_n)=\kappa/(n\hbar)\).
+Since the Coulomb potential energy with zero at infinity
+is \(-\kappa/r\), the total energy on a circular orbit is
+\[
+ E=\frac12m_ev^2-\frac{\kappa}{r}
+   =\frac{\kappa}{2r}-\frac{\kappa}{r}
+   =-\frac{\kappa}{2r}.
+\]
+Substituting \(r_n\) gives the energy formula.
+\end{proof}
+
+The ground state \(n=1\) has the lowest energy,
+\(E_1\simeq-13.6\,\mathrm{eV}\). As \(n\) increases,
+the levels approach zero from below, corresponding to
+the ionization threshold.
+
+\paragraph{Emission and absorption.}
+An electron is assumed not to radiate while remaining in
+an allowed orbit. Instead, emission occurs when the atom
+passes from a higher-energy orbit \(m\) to a lower-energy
+orbit \(n\). The photon carries their energy difference:
+\[
+ \hbar\omega=E_m-E_n
+  =\frac{m_e\kappa^2}{2\hbar^2}
+            \left(\frac1{n^2}-\frac1{m^2}\right).
+\]
+Hence the predicted emission frequency is
+\[
+ \boxed{\omega=2\pi cR_\infty
+      \left(\frac1{n^2}-\frac1{m^2}\right),\qquad
+ R_\infty=\frac{m_e\kappa^2}{4\pi c\hbar^3}.}
+\]
+This reproduces the Rydberg formula in the fixed-nucleus
+approximation. For a finite-mass nucleus, the reduced mass
+replaces \(m_e\), giving a small correction to \(R_\infty\).
+The sign reverses for an upward transition: energy must
+be absorbed rather than emitted.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,x=1.1cm,y=1.35cm]
+\draw[->] (0,-3.15)--(0,.3) node[above]{$E$};
+\draw[dashed] (.15,0)--(4.2,0) node[right]{$0$};
+\foreach \n in {1,2,3,4,5}{
+ \draw[thick] (.4,{-3/(\n*\n)})--(2.6,{-3/(\n*\n)});}
+\node[left] at (0,-3){$E_1$};
+\node[right] at (2.6,-.75){$n=2$};
+\node[right] at (2.6,-.3333){$n=3$};
+\draw[blue,thick,->] (1.05,-.3333)--(1.05,-.75);
+\draw[blue,thick,->] (1.9,-.75)--(1.9,-3);
+\node[blue,right] at (1.9,-1.84){$\hbar\omega$};
+\draw[red,thick,->] (.65,-3)--(.65,-.75);
+\node[red,left] at (.65,-1.84){absorb};
+\end{tikzpicture}
+\end{center}
+The discrete frequencies arise from differences of
+energies, not directly from the values \(E_n/\hbar\).
+Bohr's model successfully predicts hydrogen's principal
+energy levels but is not a general theory of quantum
+dynamics. In particular its circular trajectories and
+angular momentum quantization do not give the correct
+description of hydrogen eigenstates.
 
 \subsection{Wave-like behaviour of particles}
-De Broglie's hypothesis associates a wave with a particle of energy $E$ and momentum $\mathbf p$:
-\[
- \boxed{\omega=E/\hbar,\qquad \mathbf k=\mathbf p/\hbar,
- \qquad \lambda=h/|\mathbf p|.}
-\]
-Electron diffraction confirms the wavelength prediction. A quantum description must account for both localization in a measurement and interference during evolution.
 
+In the same way that light exhibits particle properties,
+de Broglie's hypothesis (1923--24) associates waves with
+material particles. A particle of energy \(E\) and
+momentum \(\mathbf p\) has the relations
+\[
+ \boxed{\omega=\frac E\hbar,\qquad
+        \mathbf k=\frac{\mathbf p}{\hbar},\qquad
+        \lambda=\frac h{|\mathbf p|}.}
+\]
+For a nonrelativistic free particle this gives
+\[
+ \omega=\frac{\hbar|\mathbf k|^2}{2m},
+\]
+which is a different dispersion relation from light
+in vacuum. The relation will motivate the evolution
+equation in Section 2.
+
+The Davisson--Germer electron diffraction experiments
+(1927) observed scattering patterns from crystals
+consistent with the de Broglie wavelength. In a simple
+diffraction interpretation, waves scattered by a periodic
+array can add constructively at certain angles and
+destructively at others. The positions of the intensity
+peaks therefore depend on the wavelength, hence on the
+electron momentum.
+
+A quantum theory must accommodate both aspects: a
+particle is detected at a localized position, yet its
+state can evolve by superposition and exhibit interference.
+The next chapter introduces a mathematical state
+description which associates a probability distribution
+with a complex wave function.
