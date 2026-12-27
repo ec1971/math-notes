@@ -1,188 +1,829 @@
 \section{Characteristics}
-\subsection{Cauchy data and well-posedness}
-A Cauchy problem specifies a PDE together with data for the unknown function (and possibly its derivatives) on a curve or surface. It is well-posed if a solution exists, is unique, and depends continuously on the data (in appropriate function spaces). The curve on which the data are given plays the role of the initial time for an ODE. Not every curve is suitable: for a first-order equation the data should determine one value on each characteristic, rather than prescribing many values on the same characteristic and none on neighbouring ones.
 
-\subsection{Characteristics of first-order PDEs}
-Consider the equation
+\subsection{Cauchy data and well-posedness}
+
+A PDE alone does not specify a unique solution. Just as an
+ODE is supplemented by initial or boundary conditions, we
+must prescribe suitable auxiliary data on a curve or surface.
+
+\begin{defi}
+A Cauchy problem consists of a PDE for an unknown function
+\(\phi\) and prescribed values of \(\phi\) (and, where appropriate,
+its derivatives) on a given curve or surface. It is well-posed
+if
+\begin{enumerate}
+ \item a solution exists;
+ \item the solution is unique;
+ \item the solution depends continuously on the prescribed
+       data, in appropriate function spaces.
+\end{enumerate}
+\end{defi}
+The last condition is important: even if a solution exists
+and is unique, small errors in the data should not produce
+arbitrarily large errors in the solution.
+
+For an ODE the data may be prescribed at one point and
+propagated along the independent variable. For a first-order
+PDE in two variables the corresponding construction propagates
+data along a family of curves, one starting at each point of
+the initial curve. The curves are determined by the PDE itself.
+
+\subsection{Method of characteristics}
+
+Let \(C\) be parametrized by \(\mathbf r(s)=(x(s),y(s))\)
+and let \(\phi\) be differentiable. By the chain rule,
 \[
-\alpha(x,y)\phi_x+\beta(x,y)\phi_y=\gamma(x,y),
-\qquad \phi(x_0(t),y_0(t))=f(t).
+ \frac{d}{ds}\phi(x(s),y(s))
+ =x'(s)\phi_x+y'(s)\phi_y
+ =\mathbf r'(s)\cdot\nabla\phi.
 \]
-The left-hand side is a directional derivative along the vector field $(\alpha,\beta)$. Introduce curves $(x(s,t),y(s,t))$ satisfying
-\[
-x_s=\alpha(x,y),\quad y_s=\beta(x,y),\qquad
-x(0,t)=x_0(t),\quad y(0,t)=y_0(t).
-\]
-The parameter $t$ labels the curve by its intersection with the initial curve; $s$ measures progress along it.
+This is the rate of change of \(\phi\) along \(C\). In
+particular, if \(\mathbf r'(s)\cdot\nabla\phi=0\) at every
+point of a connected curve, then \(\phi\) is constant on it.
+
 \begin{center}
-\begin{tikzpicture}[scale=.93]
-\draw[->] (-.35,0)--(5,0) node[right]{$x$};
-\draw[->] (0,-.2)--(0,3.2) node[above]{$y$};
-\draw[thick] (.45,.2)--(1.4,2.7) node[above]{$B$};
-\foreach \x/\y in {.64/.7,.83/1.2,1.02/1.7,1.21/2.2}{
-\draw[blue,->] (\x,\y) .. controls ({\x+1.0},{\y-.4}) and ({\x+2},{\y-.25}) .. ({\x+3},{\y+.15});
-\fill (\x,\y) circle(1.4pt);
-}
-\node[blue] at (3.1,2.65){$t=\text{constant}$};
-\node at (2.1,.25){$s$ increases};
+\begin{tikzpicture}[x=1.15cm,y=1cm,font=\small]
+\draw[->] (-.2,0)--(5.8,0) node[right]{$x$};
+\draw[->] (0,-.2)--(0,2.6) node[above]{$y$};
+\draw[thick,domain=.35:5.2,samples=70] plot(\x,{.45+.065*\x*\x});
+\coordinate (P) at (3,1.035);
+\fill (P) circle(1.6pt) node[below right]{$\mathbf r(s)$};
+\draw[blue,thick,->] (P)--(4.35,1.5615)
+ node[above]{$\mathbf r'(s)$};
+\draw[red,thick,->] (P)--(2.59,2.09)
+ node[above]{$\nabla\phi$};
+\node at (4.9,1.4){$C$};
 \end{tikzpicture}
 \end{center}
-The initial curve must be transverse to the vector field:
-\[
-\det\begin{pmatrix}\alpha&x_0'\\\beta&y_0'\end{pmatrix}\ne0.
-\]
-Indeed, at $s=0$ the two columns of the Jacobian of $(s,t)\mapsto(x,y)$ are the characteristic vector $(\alpha,\beta)$ and the tangent $(x_0',y_0')$ to the data curve. If they are independent, the map is locally invertible near $s=0$ by the inverse function theorem (assuming smooth coefficients and data). If the data curve is itself a characteristic, differentiating its prescribed value forces $f'$ to satisfy the PDE along that curve; even compatible data need not determine a solution away from it. Along a characteristic,
-\[
-\frac{d}{ds}\phi(x(s,t),y(s,t))
-=\alpha\phi_x+\beta\phi_y=\gamma(x(s,t),y(s,t)).
-\]
-Thus the PDE reduces to an ODE for each fixed label $t$:
-\[
-\boxed{\phi(x(s,t),y(s,t))=f(t)+\int_0^s\gamma(x(u,t),y(u,t))\,du.}
-\]
-In the homogeneous case the values are simply constant along the characteristics. The final step is to invert the coordinate map. A global solution may require restricting the domain to the region reached by the characteristics.
+Here the tangent and gradient are perpendicular: this
+illustrates a level curve of \(\phi\).
 
-\begin{eg}
-Solve $e^x\phi_x+\phi_y=0$, $\phi(x,0)=\cosh x$.
-The characteristic equations and data are
+Now consider a vector field
+\(\mathbf u(x,y)=(\alpha(x,y),\beta(x,y))\).
+An \emph{integral curve} of \(\mathbf u\) satisfies
 \[
-x_s=e^x,\quad y_s=1,\qquad x(0,t)=t,\quad y(0,t)=0.
+ \boxed{\frac{dx}{ds}=\alpha(x,y),\qquad
+        \frac{dy}{ds}=\beta(x,y).}
 \]
-Integrating $d(e^{-x})/ds=-1$ yields
-$e^{-x}=e^{-t}-s$, $y=s$. Along each curve $\phi=\cosh t$. Inverting,
+Where the field is \(C^1\), local existence and uniqueness
+for this system of ODEs give an integral curve through each
+point. Two distinct integral curves cannot intersect at a
+regular point: if they did, the same ODE with that initial
+point would have two different solutions (up to translation
+of \(s\)). At a zero of the field the integral curve is
+stationary; such a point needs separate treatment.
+
+\begin{center}
+\begin{tikzpicture}[scale=.95,font=\small]
+\draw[->] (-.2,0)--(5.6,0) node[right]{$x$};
+\draw[->] (0,-.2)--(0,3.35) node[above]{$y$};
+\foreach \h in {.25,.85,1.45,2.05}{
+ \draw[blue,thick,->,domain=.25:5.1,samples=65]
+      plot(\x,{\h+.038*(\x-1.5)*(\x-1.5)});
+}
+\draw[very thick] (1.5,.1)--(1.5,2.9) node[above]{$B$};
+\foreach \h in {.25,.85,1.45,2.05}
+ \fill (1.5,\h) circle(1.5pt);
+\draw[->,thick] (1.5,2.05)--(1.5,2.55) node[left]{$t$};
+\draw[->,thick] (2.1,1.464)--(3.15,1.56) node[above]{$s$};
+\node[blue] at (4.25,2.9){$t=\text{constant}$};
+\end{tikzpicture}
+\end{center}
+Choose an initial curve \(B\), parametrized by
+\(\mathbf r_0(t)=(x_0(t),y_0(t))\), transverse to the field:
+its tangent is nowhere parallel to \(\mathbf u\).
+Using \(t\) to label the initial point and \(s\) to measure
+progress along the integral curve, obtain the coordinates
 \[
-s=y,\qquad t=-\log(y+e^{-x}),\qquad
-\phi(x,y)=\cosh(\log(y+e^{-x})).
+\begin{aligned}
+ x_s&=\alpha(x,y),&x(0,t)&=x_0(t),\\
+ y_s&=\beta(x,y), &y(0,t)&=y_0(t).
+\end{aligned}
 \]
-The region $y+e^{-x}>0$ is precisely the region in which a real label $t$ on the initial line can be recovered. As a check, set $y=0$ to obtain $\cosh(-x)=\cosh x$; moreover $e^x\partial_x(y+e^{-x})+\partial_y(y+e^{-x})=0$, so every differentiable function of this characteristic invariant satisfies the PDE.
-\end{eg}
-\begin{eg}
-Solve $\phi_x+2\phi_y=ye^x$ with $\phi=\sin x$ on $y=x$.
-The characteristic equations $x_s=1$, $y_s=2$ with initial point $(t,t)$ give
-$x=s+t$, $y=2s+t$.
-Along them
+Each fixed \(t\) gives a curve in the original \((x,y)\)-plane.
+The pair \((s,t)\) identifies a point near the initial curve.
+
+\subsection{Characteristics of first-order PDEs}
+
+\begin{prop}[Characteristic solution]
+Consider
 \[
-\phi_s=(2s+t)e^{s+t},\qquad \phi(0,t)=\sin t.
+ \boxed{\alpha(x,y)\phi_x+\beta(x,y)\phi_y=\gamma(x,y)}
 \]
-Integration gives
+with Cauchy data
+\(\phi(x_0(t),y_0(t))=f(t)\).
+Suppose the coefficients and data are \(C^1\) near a
+regular initial curve and
 \[
-\phi(s,t)=\sin t+(2s+t-2)e^{s+t}-(t-2)e^t.
+ \boxed{J(0,t)=
+ \det\begin{pmatrix}
+  \alpha(x_0,y_0)&x_0'(t)\\
+  \beta(x_0,y_0)&y_0'(t)
+ \end{pmatrix}\ne0.}
 \]
-As $s=y-x$, $t=2x-y$, the solution is
+Then the characteristic construction gives the unique local
+\(C^1\) solution near each point of the curve:
 \[
-\phi(x,y)=(y-2)e^x+(y-2x+2)e^{2x-y}+\sin(2x-y).
+ \boxed{\phi(x(s,t),y(s,t))
+   =f(t)+\int_0^s\gamma(x(r,t),y(r,t))\,dr.}
 \]
-\end{eg}
+\end{prop}
+\begin{proof}
+First solve the characteristic ODEs with initial point
+\((x_0(t),y_0(t))\). Write
+\(\Phi(s,t)=\phi(x(s,t),y(s,t))\).
+The chain rule gives
+\[
+ \Phi_s=\phi_x x_s+\phi_y y_s
+       =\alpha\phi_x+\beta\phi_y
+       =\gamma(x(s,t),y(s,t)).
+\]
+At \(s=0\), \(\Phi(0,t)=f(t)\). Integrating this ODE while
+holding \(t\) fixed gives the proposed expression for
+\(\Phi(s,t)\).
+
+To recover a function of \(x,y\), we must invert the
+coordinate map. Its Jacobian is
+\[
+ J(s,t)=\det\frac{\partial(x,y)}{\partial(s,t)}
+       =x_s y_t-x_t y_s.
+\]
+At \(s=0\), the first column is the field \(\mathbf u\)
+and the second is the tangent to \(B\). The assumed
+transversality makes \(J(0,t)\ne0\); the inverse function
+theorem therefore supplies a local inverse \(s=s(x,y)\),
+\(t=t(x,y)\). Define
+\[
+ \phi(x,y)=\Phi(s(x,y),t(x,y)).
+\]
+It satisfies the PDE by the chain rule above and the initial
+data by construction. Conversely, every solution must have
+the same value of \(\Phi\) on every characteristic, by
+uniqueness of the scalar initial value problem for \(\Phi_s\).
+\end{proof}
+
+For the homogeneous equation (\(\gamma=0\)), the result
+simplifies to
+\[
+ \boxed{\phi(x,y)=f(t(x,y)).}
+\]
+Values are propagated unchanged along each characteristic.
+
+For an inhomogeneous equation the curves are exactly the
+same, since they depend only on \(\alpha,\beta\). But
+\(\phi\) now accumulates the source \(\gamma\) during its
+travel along the curve.
+
+\paragraph{The role of the Jacobian.}
+The determinant tests whether \(s,t\) are independent
+coordinates. In the \((s,t)\)-plane the data are on \(s=0\)
+and characteristics are parallel lines \(t=\text{constant}\).
+In the original plane the coordinate curves may be bent,
+but the local inverse permits these same two labels.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,scale=.9]
+\draw[->] (0,0)--(3.5,0) node[right]{$s$};
+\draw[->] (0,0)--(0,2.7) node[above]{$t$};
+\draw[very thick] (0,.2)--(0,2.35);
+\foreach \h in {.45,1.05,1.65,2.25}{
+ \draw[blue,->] (0,\h)--(3.1,\h);
+ \fill (0,\h) circle(1.5pt);}
+\node[below] at (.8,-.25){$s=0$ on $B$};
+\draw[->,thick] (3.8,1.5)--(5.1,1.5)
+ node[above,midway]{$(x,y)$};
+\begin{scope}[shift={(5.8,0)}]
+\draw[->] (-.15,0)--(4.1,0) node[right]{$x$};
+\draw[->] (0,-.1)--(0,3.0) node[above]{$y$};
+\draw[very thick] (.5,.2)--(1.45,2.65) node[above]{$B$};
+\foreach \x/\y in {.6/.45,.83/1.05,1.06/1.65,1.29/2.25}{
+ \draw[blue,->] (\x,\y) .. controls ({\x+.7},{\y-.35})
+ and ({\x+1.6},{\y-.25}) .. ({\x+2.4},{\y+.15});
+ \fill (\x,\y) circle(1.5pt);}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+There is also a useful formula for \(J\) along a
+characteristic. Put \(\mathbf p=(x_s,y_s)^T\),
+\(\mathbf q=(x_t,y_t)^T\), and \(M=D\mathbf u\).
+Differentiating the characteristic ODEs gives
+\[
+ \mathbf p_s=M\mathbf p,\qquad
+ \mathbf q_s=M\mathbf q.
+\]
+In two dimensions,
+\[
+\begin{aligned}
+ J_s
+ &=\det(M\mathbf p,\mathbf q)+\det(\mathbf p,M\mathbf q)\\
+ &=(\operatorname{tr}M)J
+   =(\alpha_x+\beta_y)J.
+\end{aligned}
+\]
+The middle equality follows by expanding the two
+determinants: the off-diagonal entries of \(M\) cancel.
+Consequently
+\[
+ J(s,t)=J(0,t)\exp\left(
+       \int_0^s(\alpha_x+\beta_y)(x(r,t),y(r,t))\,dr\right).
+\]
+Thus a regular characteristic starting transversely cannot
+lose local invertibility while the smooth flow exists.
+This does not imply global invertibility: distinct labels
+could describe the same orbit if the initial curve meets
+it more than once. Some points may also be unreachable
+from the data curve.
 
 \begin{eg}[Characteristic data]
-For $\phi_x+\phi_y=0$, the invariant is $y-x$ and any $\phi=F(y-x)$ is a solution. Data given on $y=x$ require $\phi(x,x)=F(0)$ to be constant. Nonconstant data there are incompatible; constant data fix only $F(0)$, leaving $F$ elsewhere arbitrary. In contrast, data on $y=0$ intersect each characteristic once and determine $F$.
+Consider \(\phi_x+\phi_y=0\). Along \(dy/dx=1\),
+\(y-x\) is constant. Equivalently use \(u=y-x,\ v=x\)
+so the equation becomes \(\Phi_v=0\). The general solution is
+\[
+ \phi(x,y)=F(y-x).
+\]
+On \(y=x\) all points lie on a single characteristic:
+the data \(\phi(t,t)=f(t)\) require \(F(0)=f(t)\).
+If \(f\) is nonconstant, there is no solution. If \(f\) is
+constant, there are infinitely many extensions \(F\).
+
+On the other hand, data \(\phi(t,0)=f(t)\) determine
+\(F(-t)=f(t)\), hence the unique solution
+\[
+ \phi(x,y)=f(x-y).
+\]
+For this data curve \(J(0,t)=-1\ne0\). In the supremum norm
+the difference of two solutions is bounded by the
+supremum norm of the difference in their data, so this
+problem also has continuous dependence.
+\begin{center}
+\begin{tikzpicture}[scale=.8,font=\small]
+\begin{scope}
+\draw[->] (-.1,0)--(3.4,0) node[right]{$x$};
+\draw[->] (0,-.1)--(0,3.2) node[above]{$y$};
+\draw[blue] (0,.8)--(2.2,3) (0,1.6)--(1.4,3)
+ (.8,0)--(3,2.2) (1.6,0)--(3,1.4);
+\draw[very thick] (0,0)--(3,3) node[above]{$B$};
+\node at (1.5,-.65){characteristic data};
+\end{scope}
+\begin{scope}[xshift=5.8cm]
+\draw[->] (-.1,0)--(3.4,0) node[right]{$x$};
+\draw[->] (0,-.1)--(0,3.2) node[above]{$y$};
+\foreach \a in {0,.6,1.2,1.8,2.4}{
+ \draw[blue] (\a,0)--(3,{3-\a});
+ \fill (\a,0) circle(1.5pt);}
+\draw[very thick] (0,0)--(3,0) node[below]{$B$};
+\node at (1.5,-.65){transverse data};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+More generally, on a characteristic initial curve, the
+derivative of the prescribed data is constrained by
+the PDE and cannot be chosen arbitrarily.
+\end{eg}
+
+\subsubsection{Homogeneous first-order example}
+
+\begin{eg}
+Solve \(e^x\phi_x+\phi_y=0\) with
+\(\phi(x,0)=\cosh x\).
+
+The initial curve is \((x_0(t),y_0(t))=(t,0)\), with
+\(J(0,t)=-1\). The characteristic equations are
+\[
+ x_s=e^x,\quad y_s=1,\qquad x(0,t)=t,\quad y(0,t)=0.
+\]
+To integrate \(x_s=e^x\), observe that
+\[
+ \frac{d}{ds}e^{-x}=-e^{-x}x_s=-1.
+\]
+With the initial values this yields
+\[
+ \boxed{e^{-x}=e^{-t}-s,\qquad y=s.}
+\]
+For each \(t\) the curve is defined while \(s<e^{-t}\),
+since \(e^{-x}>0\).
+The solution along it is \(\Phi(s,t)=\cosh t\).
+Invert the coordinate relations:
+\[
+ s=y,\qquad e^{-t}=y+e^{-x},
+ \qquad t=-\log(y+e^{-x}).
+\]
+Hence
+\[
+ \boxed{\phi(x,y)=\cosh[-\log(y+e^{-x})],\qquad
+        y+e^{-x}>0.}
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=1.15cm,font=\small]
+\fill[blue!8] (-2.15,-1.96)--(-2.15,2.4)--(2.7,2.4)
+ --(2.7,{-exp(-2.7)}) plot[domain=2.7:-.68,samples=90]
+ (\x,{-exp(-\x)})--(-2.15,-1.96)--cycle;
+\draw[->] (-2.3,0)--(3.05,0) node[right]{$x$};
+\draw[->] (0,-2)--(0,2.7) node[above]{$y$};
+\draw[blue,dashed,thick,domain=-.68:2.7,samples=90]
+ plot(\x,{-exp(-\x)});
+\foreach \a in {.4,1,1.8}{
+ \pgfmathsetmacro{\lo}{-ln(\a+1.85)}
+ \draw[thick,domain=\lo:2.65,samples=100] plot(\x,{\a-exp(-\x)});
+ \fill ({-ln(\a)},0) circle(1.4pt);}
+\node[blue] at (1,-1.45){$y=-e^{-x}$};
+\draw[blue,->] (1,-1.2)--(.6,-.57);
+\node at (1.7,2.12){$y+e^{-x}>0$};
+\end{tikzpicture}
+\end{center}
+The curves have invariant \(y+e^{-x}=e^{-t}>0\).
+The dashed curve bounds the region reached from the entire
+initial line. Outside that region the characteristics do not
+meet \(y=0\), so these data do not prescribe their values.
+
+For verification, let \(w=y+e^{-x}\). Then
+\[
+ e^x w_x+w_y=-1+1=0.
+\]
+Hence every differentiable function of \(w\) satisfies
+the PDE, and at \(y=0\) the formula reduces to \(\cosh x\).
+\end{eg}
+
+\subsubsection{Inhomogeneous first-order example}
+
+\begin{eg}
+Solve
+\[
+ \phi_x+2\phi_y=ye^x,\qquad
+ \phi(t,t)=\sin t.
+\]
+The initial curve is \((t,t)\), and
+\[
+ J(0,t)=\det\begin{pmatrix}1&1\\2&1\end{pmatrix}=-1.
+\]
+Solving \(x_s=1,\ y_s=2\) gives
+\[
+ x=s+t,\qquad y=2s+t.
+\]
+These are straight lines \(y-2x=-t\).
+Along them the PDE becomes
+\[
+ \Phi_s=(2s+t)e^{s+t},\qquad \Phi(0,t)=\sin t.
+\]
+Integration by parts gives
+\[
+\begin{aligned}
+ \int_0^s(2r+t)e^{r+t}\,dr
+ &=[(2r+t)e^{r+t}]_0^s-2[e^{r+t}]_0^s\\
+ &=(2s+t-2)e^{s+t}-(t-2)e^t.
+\end{aligned}
+\]
+Consequently
+\[
+ \Phi(s,t)=(2s+t-2)e^{s+t}-(t-2)e^t+\sin t.
+\]
+Inverting the linear coordinate map gives
+\(s=y-x,\ t=2x-y\). Substituting,
+\[
+ \boxed{\begin{aligned}
+ \phi(x,y)={}&(y-2)e^x\\
+ &+(y-2x+2)e^{2x-y}+\sin(2x-y).
+ \end{aligned}}
+\]
+At \(y=x\) the two exponential terms cancel, giving
+\(\sin x\). The last two terms together are a function
+of the characteristic invariant \(2x-y\), so satisfy the
+homogeneous equation. The first term satisfies
+\[
+ (\partial_x+2\partial_y)((y-2)e^x)=ye^x,
+\]
+providing a direct check.
 \end{eg}
 
 \subsection{Classification of second-order PDEs}
-Write a linear second-order PDE in the form
-\[
-a\phi_{xx}+2b\phi_{xy}+c\phi_{yy}+d\phi_x+e\phi_y+f\phi=g.
-\]
-Only its principal part (second derivatives) determines the type. Its associated quadratic form has matrix
-\[
-A=\begin{pmatrix}a&b\\b&c\end{pmatrix},\qquad
-\sigma(k_x,k_y)=ak_x^2+2bk_xk_y+ck_y^2.
-\]
-Since $A$ is real symmetric, its eigenvalues are real; their product is $ac-b^2$. Assuming the principal part is nonzero:
-\[
-\begin{array}{c|c|c}
-b^2-ac&\text{Type}&\text{Eigenvalues of }A\\\hline
-<0&\text{elliptic}&\text{same sign, nonzero}\\
->0&\text{hyperbolic}&\text{opposite signs}\\
-=0&\text{parabolic}&\text{one zero}
-\end{array}
-\]
-Laplace's equation is elliptic, the wave equation hyperbolic, and the heat equation parabolic. If the coefficients vary with position, the type can change across the domain.
 
-\subsubsection{Characteristic curves and canonical form}
-Write $\phi(x,y)=\Phi(u(x,y),v(x,y))$ with a nonsingular coordinate map. To display the principal terms, the chain rule gives
+Consider the linear second-order PDE
 \[
-\begin{aligned}
-\phi_{xx}&=u_x^2\Phi_{uu}+2u_xv_x\Phi_{uv}+v_x^2\Phi_{vv}
- +u_{xx}\Phi_u+v_{xx}\Phi_v,\\
-\phi_{xy}&=u_xu_y\Phi_{uu}+(u_xv_y+u_yv_x)\Phi_{uv}
- +v_xv_y\Phi_{vv}+u_{xy}\Phi_u+v_{xy}\Phi_v,\\
-\phi_{yy}&=u_y^2\Phi_{uu}+2u_yv_y\Phi_{uv}+v_y^2\Phi_{vv}
- +u_{yy}\Phi_u+v_{yy}\Phi_v.
-\end{aligned}
+ a\phi_{xx}+2b\phi_{xy}+c\phi_{yy}
+   +d\phi_x+e\phi_y+f\phi=g,
 \]
-Consequently the principal matrix in the new coordinates is
+where the coefficients may depend on \(x,y\). The
+\emph{principal part} consists of the second derivatives.
+Its symbol is the quadratic form
 \[
- \begin{pmatrix}\widetilde a&\widetilde b\\\widetilde b&\widetilde c\end{pmatrix}
- =J A J^T,\qquad
- J=\begin{pmatrix}u_x&u_y\\v_x&v_y\end{pmatrix}.
+ \sigma_p(x,y,\mathbf k)=\mathbf k^TA\mathbf k,\qquad
+ A=\begin{pmatrix}a&b\\b&c\end{pmatrix},
+ \quad \mathbf k=\begin{pmatrix}k_x\\k_y\end{pmatrix}.
 \]
-In particular $\widetilde a=a u_x^2+2b u_xu_y+c u_y^2$ and $\widetilde b^2-\widetilde a\widetilde c=(\det J)^2(b^2-ac)$. Thus the PDE type is invariant under nonsingular changes of coordinates. To simplify a hyperbolic principal part we seek coordinates for which the coefficients of both pure second derivatives vanish.
-A characteristic family $u=\text{constant}$ makes this coefficient vanish. Along a graph $y(x)$ in such a family, $u_x+u_y y'=0$, so
+In coordinates, \(\sigma_p=ak_x^2+2bk_xk_y+ck_y^2\).
+The real symmetric matrix \(A\) has two real eigenvalues.
+The characteristic polynomial is
 \[
-a(y')^2-2by'+c=0,\qquad
-\boxed{\frac{dy}{dx}=\frac{b\pm\sqrt{b^2-ac}}{a}}
+ \det(A-\lambda I)
+ =\lambda^2-(a+c)\lambda+(ac-b^2).
 \]
-when $a\ne0$ (use the implicit quadratic or reverse coordinates for vertical characteristics).
-
-There are two distinct real families in the hyperbolic case. Choose $u$ and $v$ constant along the two families respectively; then $\widetilde a=\widetilde c=0$. Since the principal matrix is nonsingular, $\widetilde b\ne0$, giving the canonical principal part $2\widetilde b\Phi_{uv}$.
-
-In the parabolic case, choose $u$ constant along the sole real characteristic family and any independent second coordinate $v$. Then $\widetilde a=0$; the principal matrix has determinant zero, so $\widetilde b=0$ and $\widetilde c\ne0$. Only $\Phi_{vv}$ remains.
-
-The elliptic case has no real characteristic families, since its principal form is definite. For constant coefficients, rotate to its orthogonal principal axes and rescale the coordinates to obtain a multiple of $\Phi_{uu}+\Phi_{vv}$. For variable coefficients this pointwise matrix observation is not by itself a construction of global canonical coordinates.
-
-\begin{eg}
-Reduce $-y\phi_{xx}+\phi_{yy}=0$ to canonical form for $y>0$.
-The discriminant is $y$, so the equation is hyperbolic above the axis, elliptic below and parabolic on it. For $y>0$,
-$dy/dx=\pm y^{-1/2}$, giving
+Hence
 \[
-u=\tfrac23 y^{3/2}+x,\qquad v=\tfrac23 y^{3/2}-x.
+ \lambda_\pm=\frac{a+c\pm\sqrt{(a-c)^2+4b^2}}2,
+ \qquad \lambda_+\lambda_-=ac-b^2.
 \]
-The chain rule gives
-\begin{align*}
-\phi_x&=\phi_u-\phi_v,\qquad \phi_y=\sqrt y(\phi_u+\phi_v),\\
-\phi_{xx}&=\phi_{uu}-2\phi_{uv}+\phi_{vv},\\
-\phi_{yy}&=y(\phi_{uu}+2\phi_{uv}+\phi_{vv})+
-\frac1{2\sqrt y}(\phi_u+\phi_v).
-\end{align*}
-Substitute and divide by $4y$:
-\[
-\phi_{uv}+\frac1{8y^{3/2}}(\phi_u+\phi_v)=0.
-\]
-Since $u+v=\frac43 y^{3/2}$, this is
-$\phi_{uv}+\frac1{6(u+v)}(\phi_u+\phi_v)=0$.
-\end{eg}
-
-\subsection{D'Alembert's solution}
-Consider the whole-line wave equation $\phi_{tt}-c^2\phi_{xx}=0$, with $\phi(x,0)=f(x)$, $\phi_t(x,0)=g(x)$.
-The characteristic slopes are $dx/dt=\pm c$. Put $u=x-ct$, $v=x+ct$. Since $\partial_t=-c\partial_u+c\partial_v$ and $\partial_x=\partial_u+\partial_v$,
-\[
-\phi_{tt}-c^2\phi_{xx}=-4c^2\phi_{uv}=0.
-\]
-Integrating in both variables gives $\phi=F(u)+G(v)$.
-The initial data imply
-\[
-F(x)+G(x)=f(x),\qquad -cF'(x)+cG'(x)=g(x).
-\]
-Differentiate the first equation and solve for the two derivatives:
-$F'=(f'-g/c)/2$, $G'=(f'+g/c)/2$. Integrating and combining with the initial displacement gives
-\[
-\boxed{\phi(x,t)=\tfrac12[f(x-ct)+f(x+ct)]
-+\frac1{2c}\int_{x-ct}^{x+ct}g(\xi)\,d\xi.}
-\]
-The integration constants are chosen so that $F+G=f$ at $t=0$; they cancel from the final expression.
+Thus the sign of \(b^2-ac\) determines the relative signs
+of the eigenvalues, provided the principal part is nonzero.
 
 \begin{center}
-\begin{tikzpicture}[x=1.1cm,y=1cm]
-\draw[->] (-3.1,0)--(3.3,0) node[right]{$x$};
-\draw[->] (-3.1,0)--(-3.1,2.6) node[above]{$t$};
-\fill[blue!9] (-2,0)--(2,0)--(0,2)--cycle;
-\draw[blue,thick] (-2,0)--(0,2)--(2,0);
-\draw[very thick] (-2,0)--(2,0);
-\fill (0,2) circle(2pt) node[above]{$(x,t)$};
-\node[below] at (-2,0){$x-ct$};\node[below] at (2,0){$x+ct$};
-\node at (0,.65){domain of dependence};
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{c|c|c}
+ \(b^2-ac\)&Type&Eigenvalues of \(A\)\\ \hline
+ \(<0\)&elliptic&same nonzero sign\\
+ \(>0\)&hyperbolic&opposite signs\\
+ \(=0\)&parabolic&one zero
+\end{tabular}
+\end{center}
+If \(a=b=c=0\) at a point, the second-order principal
+part vanishes entirely there; it is not the ordinary
+parabolic rank-one case.
+
+\begin{eg}[Three basic equations]
+In the variables \(t,x\), the wave and heat equations
+have principal matrices
+\[
+ A_{\rm wave}=\begin{pmatrix}1/c_0^2&0\\0&-1\end{pmatrix},
+ \qquad
+ A_{\rm heat}=\begin{pmatrix}0&0\\0&-D\end{pmatrix},
+\]
+where \(c_0,D>0\) and the heat equation is
+\(\phi_t-D\phi_{xx}=0\).
+The wave equation is hyperbolic, whereas the heat equation
+is parabolic. Laplace's equation in \(x,y\) has \(A=I\)
+and is elliptic.
+
+For variable coefficients, the discriminant is a function
+of position and the type may vary from region to region.
+\end{eg}
+
+\subsubsection{Principal part under coordinate changes}
+
+Let \(u=u(x,y),v=v(x,y)\) be new \(C^2\) coordinates with
+\[
+ J=\frac{\partial(u,v)}{\partial(x,y)}
+ =\begin{pmatrix}u_x&u_y\\v_x&v_y\end{pmatrix},
+ \qquad \det J\ne0.
+\]
+Write \(\phi(x,y)=\Phi(u(x,y),v(x,y))\). Applying the chain
+rule first gives
+\[
+ \phi_x=u_x\Phi_u+v_x\Phi_v,\qquad
+ \phi_y=u_y\Phi_u+v_y\Phi_v.
+\]
+Differentiating again,
+\[
+\begin{aligned}
+ \phi_{xx}={}&u_x^2\Phi_{uu}+2u_xv_x\Phi_{uv}
+     +v_x^2\Phi_{vv}+u_{xx}\Phi_u+v_{xx}\Phi_v,\\
+ \phi_{xy}={}&u_xu_y\Phi_{uu}+(u_xv_y+u_yv_x)\Phi_{uv}\\
+     &+v_xv_y\Phi_{vv}+u_{xy}\Phi_u+v_{xy}\Phi_v,\\
+ \phi_{yy}={}&u_y^2\Phi_{uu}+2u_yv_y\Phi_{uv}
+     +v_y^2\Phi_{vv}+u_{yy}\Phi_u+v_{yy}\Phi_v.
+\end{aligned}
+\]
+Collect terms of order two in the transformed PDE:
+\[
+ \widetilde a\Phi_{uu}
+       +2\widetilde b\Phi_{uv}+\widetilde c\Phi_{vv},
+\]
+where
+\[
+\begin{aligned}
+ \widetilde a&=a u_x^2+2b u_xu_y+c u_y^2,\\
+ \widetilde b&=a u_xv_x+b(u_xv_y+u_yv_x)+c u_yv_y,\\
+ \widetilde c&=a v_x^2+2b v_xv_y+c v_y^2.
+\end{aligned}
+\]
+Equivalently,
+\[
+ \boxed{\widetilde A=JAJ^T.}
+\]
+This is a congruence change of the quadratic form, not a
+similarity transformation. The eigenvalues need not be
+preserved. But
+\[
+ \det\widetilde A=(\det J)^2\det A,
+ \qquad
+ \widetilde b^2-\widetilde a\widetilde c
+        =(\det J)^2(b^2-ac).
+\]
+Therefore the type is invariant under nonsingular changes
+of coordinates. First derivatives of the coefficients of
+the coordinate change may generate additional lower-order
+terms, even when the original equation contains only
+second derivatives.
+
+\subsubsection{Characteristic curves and canonical forms}
+
+For a regular level curve \(u(x,y)=\text{constant}\),
+\(\nabla u\) is normal to the curve. We call the curve a
+characteristic of the second-order PDE if its normal
+annuls the principal symbol:
+\[
+ \boxed{a u_x^2+2b u_xu_y+c u_y^2=0.}
+\]
+The preceding calculation explains the definition: taking
+this level function as a coordinate makes the coefficient
+of \(\Phi_{uu}\) vanish. In the first-order case the
+analogous condition was \(\mathbf u\cdot\nabla u=0\).
+
+Along the curve \(y=y(x)\),
+\[
+ u_x+u_y\frac{dy}{dx}=0.
+\]
+Substitution into the characteristic condition (where
+\(u_y\ne0\)) gives
+\[
+ u_y^2\left(a\left(\frac{dy}{dx}\right)^2
+       -2b\frac{dy}{dx}+c\right)=0.
+\]
+Thus, for \(a\ne0\),
+\[
+ \boxed{\frac{dy}{dx}=\frac{b\pm\sqrt{b^2-ac}}{a}.}
+\]
+In general the tangent displacement \((dx,dy)\) obeys
+\[
+ a(dy)^2-2b\,dx\,dy+c(dx)^2=0.
+\]
+This form also includes vertical characteristics, for which
+\(dx=0\); when necessary use \(x=x(y)\). The ratio
+\(dy/dx\) alone may miss such a family.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,scale=.8]
+\begin{scope}
+\draw[->] (-1.4,0)--(1.5,0) node[right]{$dx$};
+\draw[->] (0,-1.1)--(0,1.3) node[above]{$dy$};
+\draw[blue,thick] (-1.15,-.85)--(1.15,.85);
+\draw[blue,thick] (-1.15,.85)--(1.15,-.85);
+\node at (0,-1.6){hyperbolic};
+\end{scope}
+\begin{scope}[xshift=4.2cm]
+\draw[->] (-1.4,0)--(1.5,0) node[right]{$dx$};
+\draw[->] (0,-1.1)--(0,1.3) node[above]{$dy$};
+\draw[blue,thick] (-1.15,-.85)--(1.15,.85);
+\node at (0,-1.6){parabolic};
+\end{scope}
+\begin{scope}[xshift=8.4cm]
+\draw[->] (-1.4,0)--(1.5,0) node[right]{$dx$};
+\draw[->] (0,-1.1)--(0,1.3) node[above]{$dy$};
+\fill (0,0) circle(1.5pt);
+\node at (0,-1.6){elliptic};
+\end{scope}
 \end{tikzpicture}
 \end{center}
-Only initial data in $[x-ct,x+ct]$ affect the solution at $(x,t)$. This finite propagation speed contrasts with diffusion.
+The sketches show the real characteristic directions at a
+point; in the elliptic case there is no nonzero such
+direction.
 
+\paragraph{Hyperbolic case.}
+There are two distinct real characteristic directions.
+Integrating the two ODEs for the families gives independent
+coordinate functions \(u,v\), locally constant on their
+respective families. Then
+\[
+ \widetilde a=\widetilde c=0,\qquad
+ \det\widetilde A=-\widetilde b^2\ne0.
+\]
+Dividing the equation by \(2\widetilde b\) reduces its
+principal part to \(\Phi_{uv}\). The canonical form is
+\[
+ \boxed{\Phi_{uv}+\text{lower-order terms}
+       =\text{transformed source}.}
+\]
+
+\paragraph{Parabolic case.}
+There is one real characteristic family. Choose \(u\)
+constant along that family and any independent coordinate
+\(v\). Then \(\widetilde a=0\), and
+\(\det\widetilde A=0\) implies \(\widetilde b=0\).
+The rank-one assumption gives \(\widetilde c\ne0\), so
+only \(\Phi_{vv}\) remains in the principal part.
+For the heat equation in the variables \(t,x\),
+the characteristic family is \(t=\text{constant}\);
+the second derivative is only in the independent spatial
+coordinate.
+
+\paragraph{Elliptic case.}
+There are no real characteristic families because the
+principal form is definite. For constant coefficients
+choose an orthogonal eigenbasis of \(A\), so after rotation
+the principal part is
+\(\lambda_1\Phi_{\hat u\hat u}+
+\lambda_2\Phi_{\hat v\hat v}\).
+The rescaling
+\[
+ u=\hat u/\sqrt{|\lambda_1|},\qquad
+ v=\hat v/\sqrt{|\lambda_2|}
+\]
+makes both coefficients equal to their common sign.
+Thus the canonical principal part is, up to sign,
+\(\Phi_{uu}+\Phi_{vv}\). For variable coefficients,
+pointwise diagonalization of \(A\) is not itself a
+construction of a coordinate system; integrability must
+also be checked.
+
+\subsubsection{Example with variable type}
+
+\begin{eg}
+Reduce \(-y\phi_{xx}+\phi_{yy}=0\) to canonical form
+in \(y>0\).
+
+Here \(a=-y,\ b=0,\ c=1\), so \(b^2-ac=y\).
+The equation is hyperbolic for \(y>0\), elliptic for
+\(y<0\), and parabolic on \(y=0\).
+For \(y>0\) the characteristic equation is
+\[
+ -y\left(\frac{dy}{dx}\right)^2+1=0,
+ \qquad \frac{dy}{dx}=\pm\frac1{\sqrt y}.
+\]
+Separating and integrating,
+\[
+ \sqrt y\,dy=\pm dx
+ \quad\Longrightarrow\quad
+ \frac23 y^{3/2}=\pm x+\text{constant}.
+\]
+Choose coordinates
+\[
+ \boxed{u=\frac23y^{3/2}+x,\qquad
+        v=\frac23y^{3/2}-x.}
+\]
+The inverse and Jacobian are
+\[
+ x=\frac{u-v}{2},\qquad
+ y=\left(\frac34(u+v)\right)^{2/3},
+ \qquad
+ \det\frac{\partial(u,v)}{\partial(x,y)}=2\sqrt y.
+\]
+Thus these are valid coordinates precisely in the region
+\(y>0\), mapped to \(u+v>0\).
+
+\begin{center}
+\begin{tikzpicture}[font=\small,scale=.87]
+\draw[->] (-2.6,0)--(2.7,0) node[right]{$x$};
+\draw[->] (0,-.3)--(0,2.75) node[above]{$y$};
+\foreach \a in {-1.6,-.5,.6,1.7}{
+ \draw[blue,domain=.03:1.25,samples=70]
+   plot({\a-.6667*\x^1.5},\x);
+ \draw[red,domain=.03:1.25,samples=70]
+   plot({\a+.6667*\x^1.5},\x);}
+\node[blue] at (-1.65,1.7){$u=\mathrm{const.}$};
+\node[red] at (1.6,1.7){$v=\mathrm{const.}$};
+\node at (1.7,-.4){$y>0$};
+\draw[->,thick] (3.0,1.25)--(4.3,1.25);
+\begin{scope}[xshift=6cm]
+\fill[blue!8] (-1.55,1.55)--(1.55,1.55)--(1.55,-1.55)--cycle;
+\draw[->] (-1.65,0)--(1.85,0) node[right]{$u$};
+\draw[->] (0,-1.65)--(0,1.85) node[above]{$v$};
+\draw[dashed,thick] (-1.55,1.55)--(1.55,-1.55);
+\foreach \a in {-.8,0,.8}{
+ \draw[blue] (\a,{-\a})--(\a,1.55);
+ \draw[red] ({-\a},\a)--(1.55,\a);}
+\node at (.85,1.9){$u+v>0$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+The two curved characteristic families become coordinate
+lines. The boundary \(y=0\) maps to \(u+v=0\), where the
+Jacobian degenerates.
+
+The first derivatives are
+\[
+ \phi_x=\Phi_u-\Phi_v,\qquad
+ \phi_y=\sqrt y(\Phi_u+\Phi_v).
+\]
+For the second derivatives,
+\[
+\begin{aligned}
+ \phi_{xx}&=\Phi_{uu}-2\Phi_{uv}+\Phi_{vv},\\
+ \phi_{yy}&=\sqrt y\frac{\partial}{\partial y}
+                       (\Phi_u+\Phi_v)
+         +\frac1{2\sqrt y}(\Phi_u+\Phi_v)\\
+ &=y(\Phi_{uu}+2\Phi_{uv}+\Phi_{vv})
+         +\frac1{2\sqrt y}(\Phi_u+\Phi_v).
+\end{aligned}
+\]
+Substitution cancels the pure second derivatives:
+\[
+ -y\phi_{xx}+\phi_{yy}
+       =4y\Phi_{uv}+\frac1{2\sqrt y}(\Phi_u+\Phi_v).
+\]
+Divide by \(4y\) and use \(u+v=\tfrac43y^{3/2}\).
+The canonical form is
+\[
+ \boxed{\Phi_{uv}+\frac{\Phi_u+\Phi_v}{6(u+v)}=0.}
+\]
+The lower-order term comes from differentiating \(\sqrt y\);
+it cannot be dropped.
+\end{eg}
+
+\subsection{D'Alembert's solution of the wave equation}
+
+Consider the whole-line Cauchy problem, with \(c>0\),
+\[
+ \phi_{tt}-c^2\phi_{xx}=0,\qquad
+ \phi(x,0)=f(x),\quad \phi_t(x,0)=g(x).
+\]
+The initial curve \(t=0\) meets both characteristic
+families transversely.
+
+With \(t,x\) as the independent variables, the characteristic
+equation gives \(dx/dt=\pm c\), hence
+\[
+ u=x-ct,\qquad v=x+ct.
+\]
+The inverse is \(x=(u+v)/2,\ t=(v-u)/(2c)\).
+The derivative operators become
+\[
+ \partial_t=-c\partial_u+c\partial_v,\qquad
+ \partial_x=\partial_u+\partial_v.
+\]
+Consequently
+\[
+\begin{aligned}
+ \partial_t^2&=c^2(\partial_u^2-2\partial_u\partial_v+
+                                      \partial_v^2),\\
+ c^2\partial_x^2&=c^2(\partial_u^2+2\partial_u\partial_v+
+                                      \partial_v^2).
+\end{aligned}
+\]
+Their difference is \(-4c^2\partial_u\partial_v\), so
+the wave equation is equivalent to \(\Phi_{uv}=0\).
+Integrate first with respect to \(u\):
+\(\Phi_v=H'(v)\), where the integration function depends
+only on \(v\). Integrating with respect to \(v\) gives
+\[
+ \Phi(u,v)=G(u)+H(v).
+\]
+Thus the general solution on the line is a superposition
+of right- and left-travelling waves:
+\[
+ \boxed{\phi(x,t)=G(x-ct)+H(x+ct).}
+\]
+
+\begin{thm}[D'Alembert's formula]
+For \(f\in C^2(\mathbb R)\), \(g\in C^1(\mathbb R)\),
+the unique classical solution of the above Cauchy problem is
+\[
+ \boxed{\begin{aligned}
+ \phi(x,t)={}&\frac{f(x-ct)+f(x+ct)}2\\
+ &+\frac1{2c}\int_{x-ct}^{x+ct}g(\xi)\,d\xi.
+ \end{aligned}}
+\]
+\end{thm}
+\begin{proof}
+The initial conditions determine
+\[
+ G(x)+H(x)=f(x),\qquad -cG'(x)+cH'(x)=g(x).
+\]
+Differentiate the first equality to obtain
+\(G'+H'=f'\), then solve the two linear equations:
+\[
+ G'=\frac12(f'-g/c),\qquad H'=\frac12(f'+g/c).
+\]
+Integrating from \(0\) to \(x\), for instance choose
+\[
+\begin{aligned}
+ H(x)&=\frac12(f(x)-f(0))+\frac1{2c}\int_0^xg(\xi)\,d\xi,\\
+ G(x)&=\frac12(f(x)+f(0))-\frac1{2c}\int_0^xg(\xi)\,d\xi.
+\end{aligned}
+\]
+These choices ensure \(G+H=f\); adding a constant to one
+and subtracting it from the other does not change \(\phi\).
+
+Substituting \(x-ct,x+ct\) into the two functions, the
+\(f(0)\) terms cancel and the difference of the integrals
+has limits \(x-ct,x+ct\). This is D'Alembert's formula.
+It satisfies the wave equation since each travelling term
+does, and the initial conditions by the construction.
+Conversely the canonical form forces every classical
+solution with these data to have this representation.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=1cm,font=\small]
+\draw[->] (-3.2,0)--(3.3,0) node[right]{$x$};
+\draw[->] (-3.2,0)--(-3.2,2.8) node[above]{$t$};
+\fill[blue!12] (-2.3,0)--(2.3,0)--(0,2.3)--cycle;
+\draw[blue,thick] (-2.3,0)--(0,2.3)--(2.3,0);
+\draw[very thick] (-2.3,0)--(2.3,0);
+\fill (0,2.3) circle(1.8pt) node[above]{$(x,t)$};
+\node[below] at (-2.3,0){$x-ct$};
+\node[below] at (2.3,0){$x+ct$};
+\node[blue,left] at (-1.35,.95){$u=x-ct$};
+\node[blue,right] at (1.35,.95){$v=x+ct$};
+\node at (0,.55){dependence};
+\end{tikzpicture}
+\end{center}
+Only the initial data on \([x-ct,x+ct]\) can influence
+the solution at \((x,t)\) for \(t\geq0\). More precisely,
+only the two endpoint values of \(f\) and the integral
+of \(g\) over this interval enter the formula.
+The propagation speed is finite, equal to \(c\).
+
+For \(g=0\), the initial displacement splits into two
+half-amplitude waves travelling in opposite directions.
+For \(f=0\), only the integral of the initial velocity
+remains; this will give the causal wave kernel in Section 10.
