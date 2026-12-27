@@ -1,162 +1,690 @@
 \section{Laplace's equation}
+
 \subsection{Boundary value problems}
-A harmonic function satisfies $\nabla^2\phi=0$. Examples include steady temperatures, source-free potentials and the velocity potential of incompressible irrotational flow. The equation is supplemented by boundary conditions:
-\begin{itemize}
-\item Dirichlet: specify $\phi$ on the boundary.
-\item Neumann: specify $\partial\phi/\partial n$ on the boundary.
-\end{itemize}
-Neumann data must satisfy $\int_{\partial V}\partial_n\phi\,dS=0$ by the divergence theorem. On a bounded connected domain, uniqueness follows from the energy identity: if $u$ is the difference of two harmonic solutions with the same boundary data, then
+
+The diffusion equation \(\theta_t=D\nabla^2\theta\) reduces in a
+steady state to
 \[
- \int_V |\nabla u|^2\,dV
- =\int_{\partial V}u\partial_nu\,dS
- -\int_V u\nabla^2u\,dV=0.
+  \boxed{\nabla^2\phi=0.}
 \]
-For homogeneous Dirichlet data the boundary factor $u$ vanishes; for homogeneous Neumann data $\partial_nu$ vanishes. Thus $u$ is constant. Dirichlet data fix that constant to zero, while Neumann data leave it arbitrary.
+A twice continuously differentiable solution of this equation is called
+\emph{harmonic}.
+The same equation arises in potential theory: if
+\(\mathbf F=-\nabla\phi\), then \(\nabla\cdot\mathbf F=-\nabla^2\phi\),
+so a source-free field has a harmonic potential. If a fluid is
+incompressible and has velocity potential \(\mathbf v=\nabla\phi\),
+the condition \(\nabla\cdot\mathbf v=0\) again gives Laplace's
+equation. With a prescribed source, the corresponding equation is
+Poisson's equation \(\nabla^2\phi=f\), with the sign of \(f\) depending
+on the convention for the potential.
+
+Unlike the wave and diffusion equations, Laplace's equation has no
+time variable. We seek a spatial field on a domain \(V\), subject to
+data on its boundary \(\partial V\).
+
+\begin{defi}[Boundary conditions]
+Write \(\mathbf n\) for the outward unit normal to \(\partial V\).
+\begin{itemize}
+\item Dirichlet: prescribe \(\phi|_{\partial V}=g\).
+\item Neumann: prescribe \(\partial_n\phi=\mathbf n\cdot\nabla\phi=h\)
+on \(\partial V\).
+\end{itemize}
+\end{defi}
+For steady heat conduction the first fixes temperature and the
+second fixes normal heat flux \(q_n=-k\partial_n\phi\).
+For Neumann data there is a necessary compatibility condition:
+by the divergence theorem,
+\[
+  \int_{\partial V}h\,dS=\int_V\nabla^2\phi\,dV=0.
+\]
+In particular, a steady temperature in a body without internal
+heat sources cannot have a net outward heat flow.
+
+\begin{prop}[Uniqueness]
+On a bounded connected domain with sufficiently smooth boundary,
+a classical solution of Laplace's equation with prescribed
+Dirichlet data is unique, if it exists. With prescribed Neumann
+data it is unique up to an additive constant.
+\end{prop}
+\begin{proof}
+If \(\phi_1,\phi_2\) satisfy the same problem, their difference
+\(u=\phi_1-\phi_2\) is harmonic with homogeneous boundary data.
+Apply the divergence theorem to \(u\nabla u\):
+\[
+ \nabla\cdot(u\nabla u)=|\nabla u|^2+u\nabla^2u.
+\]
+Thus
+\[
+ \int_V|\nabla u|^2\,dV
+ =\int_{\partial V}u\partial_nu\,dS-\int_Vu\nabla^2u\,dV=0.
+\]
+The volume term on the right vanishes by harmonicity; the
+boundary term vanishes because either \(u=0\) (Dirichlet) or
+\(\partial_nu=0\) (Neumann). The integrand on the left is
+continuous and nonnegative, so \(\nabla u=0\) throughout \(V\).
+Connectedness implies that \(u\) is constant. Dirichlet data fix
+that constant to zero, whereas adding a constant preserves all
+Neumann data.
+\end{proof}
+
+Uniqueness does not itself prove existence. On unbounded domains
+we must also control the solution at infinity. The maximum
+principle for harmonic functions, for example, yields uniqueness
+for the bounded Dirichlet solutions considered below when the
+difference tends uniformly to zero at infinity: apply the principle
+on truncated domains and let their outer boundaries recede.
+At discontinuities of boundary data (e.g.\ where a hot base meets
+a cold side), boundary values are imposed on the open faces rather
+than requiring continuity at an incompatible edge.
 
 \subsection{Cartesian coordinates}
-Substitute $\phi=XYZ$ in $\phi_{xx}+\phi_{yy}+\phi_{zz}=0$. Then
-\[
-\frac{X''}{X}+\frac{Y''}{Y}+\frac{Z''}{Z}=0.
-\]
-Choose $X''=-\lambda X$, $Y''=-\mu Y$, so $Z''=(\lambda+\mu)Z$. The separation constants are not three independent numbers.
 
-\begin{eg}[Semi-infinite rectangular bar]
-Let $0<x<a$, $0<y<b$, $z>0$. Hold the four long faces at zero temperature, the base $z=0$ at unit temperature, and impose decay as $z\to\infty$.
+In Cartesian coordinates,
+\[
+ \phi_{xx}+\phi_{yy}+\phi_{zz}=0.
+\]
+For a product solution \(\phi=X(x)Y(y)Z(z)\), substituting and
+dividing by \(XYZ\) where nonzero gives
+\[
+ \frac{X''}{X}=-\frac{Y''}{Y}-\frac{Z''}{Z}.
+\]
+The left side depends only on \(x\) and the right side only on
+\(y,z\), so both are constant, say \(-\lambda\). Then
+\(Y''/Y=\lambda-Z''/Z\) separates in the same way.
+The separated equations are
+\[
+ \boxed{X''=-\lambda X,\quad Y''=-\mu Y,\quad
+ Z''=(\lambda+\mu)Z.}
+\]
+Only two separation constants are independent. The sign of each
+constant, and hence the type of its ODE solution, is determined
+by the boundary conditions. When the conditions in \(x,y\)
+are homogeneous, solve their eigenvalue problems first. The
+remaining coordinate determines how each transverse mode varies
+in space; linearity then permits superposition.
+
+\begin{eg}[Steady heat conduction in a rectangular bar]
+Consider a semi-infinite bar \(0<x<a,\ 0<y<b,\ z>0\).
+The four long faces are kept at temperature zero, the base at
+unit temperature, and the temperature tends to zero as
+\(z\to\infty\).
 \begin{center}
-\begin{tikzpicture}[scale=.9]
-\draw[fill=blue!8] (0,0)--(2,0)--(2.8,.7)--(.8,.7)--cycle;
-\draw (0,0)--(0,2.25)--(2,2.25)--(2,0);
-\draw (2,2.25)--(2.8,2.95)--(2.8,.7) (0,2.25)--(.8,2.95)--(2.8,2.95);
-\draw[dashed] (.8,.7)--(.8,2.95);
-\draw[->] (3.1,.25)--(3.1,3) node[above]{$z$};
-\node[below] at (1,0){$a$};\node[right] at (2.45,.32){$b$};
-\node at (1,1.1){$\phi=0$};
-\node[below] at (1,-.35){base: $\phi=1$};
+\begin{tikzpicture}[scale=1.05,font=\small]
+\fill[black!15] (0,0)--(2,0)--(2.85,.65)--(.85,.65)--cycle;
+\draw[thick] (0,0)--(2,0)--(2.85,.65)--(2.85,2.9);
+\draw[thick] (0,0)--(0,2.25) (2,0)--(2,2.25);
+\draw[dashed] (.85,.65)--(.85,2.9) (0,0)--(.85,.65)--(2.85,.65);
+\draw (0,2.25)--(2,2.25)--(2.85,2.9)--(.85,2.9)--cycle;
+\draw[->] (3.2,.2)--(3.2,3.1) node[above]{$z$};
+\draw[<->] (0,-.2)--(2,-.2) node[midway,below]{$a$};
+\draw[<->] (2.15,-.08)--(3,.57) node[midway,right]{$b$};
+\node at (1,1.25){$\phi=0$};
+\node[below] at (1,-.58){$z=0:\ \phi=1$};
 \end{tikzpicture}
 \end{center}
-The transverse boundary conditions give $X_l=\sin(l\pi x/a)$, $Y_m=\sin(m\pi y/b)$, and $Z_{lm}=e^{-k_{lm}z}$, where
-$k_{lm}=\pi\sqrt{l^2/a^2+m^2/b^2}$. The growing exponential is excluded.
-At the base, expand the constant function in the double sine series:
+The homogeneous conditions in \(x\) give
 \[
-a_{lm}=\frac4{ab}\int_0^a\int_0^b
-\sin(l\pi x/a)\sin(m\pi y/b)\,dy\,dx
-=\begin{cases}16/(\pi^2lm),&l,m\text{ odd},\\0,&\text{otherwise}.\end{cases}
+ X''=-\lambda X,\qquad X(0)=X(a)=0.
 \]
-Therefore
+For \(\lambda=0\) the affine solution is trivial; for
+\(\lambda<0\) the two endpoint conditions also force the
+hyperbolic solution to vanish. Thus \(\lambda=k^2>0\).
+The condition at zero eliminates the cosine, and the other
+requires \(\sin ka=0\). Similarly in \(y\):
 \[
-\phi=\sum_{l,m\text{ odd}}\frac{16}{\pi^2lm}
-\sin\frac{l\pi x}{a}\sin\frac{m\pi y}{b}\,e^{-k_{lm}z}.
+ \begin{aligned}
+  \lambda_l&=(l\pi/a)^2,& X_l&=\sin(l\pi x/a),\\
+  \mu_m&=(m\pi/b)^2,& Y_m&=\sin(m\pi y/b),
+ \end{aligned}\qquad l,m\geq1.
 \]
-High spatial harmonics decay faster away from the base.
+Put \(k_{lm}=\pi\sqrt{l^2/a^2+m^2/b^2}\). For each pair,
+\[
+ Z''=k_{lm}^2Z,\qquad Z=C e^{k_{lm}z}+D e^{-k_{lm}z}.
+\]
+Decay excludes the growing exponential. The solution therefore
+has the form
+\[
+ \phi(x,y,z)=\sum_{l,m\geq1}a_{lm}
+ \sin\frac{l\pi x}{a}\sin\frac{m\pi y}{b}e^{-k_{lm}z}.
+\]
+At \(z=0\) the boundary condition is a two-dimensional sine
+expansion of the constant \(1\). To isolate \(a_{lm}\),
+multiply by \(X_lY_m\) and integrate over the cross-section.
+Orthogonality in each variable gives
+\[
+ \begin{aligned}
+ a_{lm}
+ &=\frac{4}{ab}\int_0^a\int_0^b
+      \sin\frac{l\pi x}{a}\sin\frac{m\pi y}{b}\,dy\,dx\\
+ &=\frac{4}{\pi^2lm}(1-(-1)^l)(1-(-1)^m)\\
+ &=\begin{cases}16/(\pi^2lm),&l,m\text{ odd},\\
+                  0,&\text{otherwise}.
+   \end{cases}
+ \end{aligned}
+\]
+Consequently
+\[
+ \boxed{\phi=\sum_{l,m\text{ odd}}\frac{16}{\pi^2lm}
+ \sin\frac{l\pi x}{a}\sin\frac{m\pi y}{b}\,e^{-k_{lm}z}.}
+\]
+The series and its derivatives converge locally uniformly for
+\(z>0\), since exponential decay dominates the polynomial
+factors introduced by differentiation. Hence it is harmonic
+there and satisfies the lateral and decay conditions. At the
+base the double sine series recovers \(1\) in the open rectangle.
+
+The largest decay length is \(1/k_{11}\). Well away from the
+base, the first mode dominates:
+\[
+ \phi\sim\frac{16}{\pi^2}\sin\frac{\pi x}{a}
+ \sin\frac{\pi y}{b}e^{-k_{11}z}
+ \quad (0<x<a,\ 0<y<b).
+\]
+Thus the fine spatial structure of the base data disappears
+first, just as high temporal diffusion modes decay fastest.
 \end{eg}
 
 \subsection{Plane polar coordinates}
-For $\phi(r,\theta)=R(r)H(\theta)$,
+
+On a circular domain the boundary \(r=a\) is a coordinate curve,
+so plane polar coordinates are preferable. Laplace's equation is
 \[
-\frac1r(r\phi_r)_r+\frac1{r^2}\phi_{\theta\theta}=0
-\quad\Longrightarrow\quad H''+m^2H=0,\quad r(rR')'-m^2R=0.
+ \frac1r(r\phi_r)_r+\frac1{r^2}\phi_{\theta\theta}=0.
 \]
-Periodicity of $H,H'$ gives $m\in\mathbb Z_{\geq0}$, with $H=A\cos m\theta+B\sin m\theta$ for $m>0$ and $H$ constant for $m=0$ (the linear angular solution is not periodic). The radial equation is equidimensional: $R=r^\beta$ gives $\beta^2=m^2$. For $m=0$, integrate $(rR')'=0$ to get $1,\log r$. Thus
+Substitute \(\phi=R(r)H(\theta)\), multiply by \(r^2/(RH)\)
+and separate:
 \[
-\begin{aligned}
+ \frac{r(rR')'}{R}=-\frac{H''}{H}=\mu.
+\]
+Hence
+\[
+ H''+\mu H=0,\qquad r(rR')'-\mu R=0.
+\]
+For a full circle, \(H,H'\) must be \(2\pi\)-periodic. The
+angular Sturm--Liouville problem from the circular membrane
+therefore has eigenvalues \(\mu=m^2\), \(m=0,1,\ldots\).
+For \(m>0\), \(H\) is a linear combination of \(\cos m\theta\)
+and \(\sin m\theta\). For \(m=0\), \(H=A+B\theta\), with
+periodicity forcing \(B=0\). Negative eigenvalues have no
+nonzero periodic solutions.
+
+For a fixed \(m\), the radial equation
+\[
+ r^2R''+rR'-m^2R=0
+\]
+is equidimensional. The trial \(R=r^\beta\) gives
+\[
+ \bigl(\beta(\beta-1)+\beta-m^2\bigr)r^\beta=0,
+ \qquad \beta^2=m^2.
+\]
+For \(m>0\), the two independent solutions are \(r^m,r^{-m}\).
+For \(m=0\) the roots coalesce; rather than obtaining two
+copies of \(1\), integrate \((rR')'=0\):
+\[
+ rR'=C,\qquad R=C\log r+D.
+\]
+Equivalently \(s=\log r\) converts the radial equation into
+\(R_{ss}-m^2R=0\), making both cases transparent.
+
+The resulting expansion in an annulus is
+\[
+\boxed{\begin{aligned}
 \phi(r,\theta)={}&\frac{a_0}{2}+c_0\log r\\
-&+\sum_{m\geq1}r^m(a_m\cos m\theta+b_m\sin m\theta)\\
-&+\sum_{m\geq1}r^{-m}(c_m\cos m\theta+d_m\sin m\theta).
-\end{aligned}
+ &+\sum_{m\geq1}r^m(a_m\cos m\theta+b_m\sin m\theta)\\
+ &+\sum_{m\geq1}r^{-m}(c_m\cos m\theta+d_m\sin m\theta).
+\end{aligned}}
 \]
-Inside a disc containing the origin, boundedness removes $\log r$ and negative powers. For an exterior domain with decay, the growing and constant terms are excluded.
+This can also be derived by Fourier expanding a harmonic field
+in \(\theta\) at each radius: each angular coefficient then
+satisfies exactly the radial ODE above.
+
+The geometry determines which radial solutions are admissible.
+\[
+\begin{array}{c|c|c}
+ &m=0&m\geq1\\ \hline
+ 0\le r<a\text{ (regular)}&1&r^m\\
+ a<r<b&1,\log r&r^m,r^{-m}\\
+ r>a\text{ (decay)}&\text{none}&r^{-m}
+\end{array}
+\]
+An exterior field that is merely bounded may also contain a
+constant. In two dimensions a decaying exterior harmonic
+solution on a circle can match only boundary data of zero
+angular mean: the zero mode has no decaying solution.
+For annular problems neither origin nor infinity belongs
+to the domain, so both radial branches may be needed.
 
 \begin{eg}[Soap film over a circular frame]
-Solve on the unit disc with $\phi(1,\theta)=f(\theta)$. By regularity,
+In the small-slope approximation to a soap film, the height
+above the plane is harmonic. Indeed, the area functional is
+approximately \(\int (1+|\nabla\phi|^2/2)\,dA\);
+its stationary height with fixed boundary values satisfies
+Laplace's equation. Consider the unit disc with prescribed
+rim height \(\phi(1,\theta)=f(\theta)\).
+Regularity at the centre eliminates \(\log r\) and all negative
+powers; in particular the constant term is retained:
 \[
-\phi(r,\theta)=\frac{a_0}{2}+
-\sum_{m\geq1}r^m(a_m\cos m\theta+b_m\sin m\theta).
+ \phi(r,\theta)=\frac{a_0}{2}
+ +\sum_{m\geq1}r^m(a_m\cos m\theta+b_m\sin m\theta).
 \]
-At $r=1$ this is precisely the Fourier series of $f$, with $a_m=\pi^{-1}\int_0^{2\pi} f\cos m\theta\,d\theta$ and the analogous $b_m$.
-The factor $r^m$ suppresses high angular frequencies toward the centre, not toward the boundary. For instance, a boundary profile $\cos(4\theta)$ extends as $r^4\cos(4\theta)$.
+At \(r=1\) this is the Fourier series of \(f\). Thus
+\[
+ \begin{aligned}
+ a_m&=\frac1\pi\int_0^{2\pi} f(\theta)\cos m\theta\,d\theta
+ \quad(m\geq0),\\
+ b_m&=\frac1\pi\int_0^{2\pi} f(\theta)\sin m\theta\,d\theta
+ \quad(m\geq1).
+ \end{aligned}
+\]
+For sufficiently regular boundary data this constructs the
+unique harmonic extension. The value at the centre is
+\(a_0/2=(2\pi)^{-1}\int_0^{2\pi}f(\theta)\,d\theta\),
+the mean of the rim height. Each \(m\)th harmonic is
+attenuated by \(r^m\); large \(m\) contributes mainly near
+the rim. For \(f(\theta)=\cos4\theta\), the extension
+is simply \(r^4\cos4\theta\).
+
+\begin{center}
+\begin{tikzpicture}[x=4.4cm,y=2.7cm,font=\footnotesize]
+\draw[->] (0,0)--(1.12,0) node[right]{$r$};
+\draw[->] (0,0)--(0,1.15) node[above]{$r^m$};
+\foreach \i/\style in {1/solid,2/dashed,4/dotted,10/dash dot}{
+ \draw[thick,\style,domain=0:1,samples=80] plot(\x,{\x^\i});
+}
+\draw[densely dashed,black!45] (0,1)--(1,1)--(1,0);
+\node[left] at (0,1){$1$}; \node[below] at (1,0){$1$};
+\draw (1.25,.92)--(1.4,.92) node[right]{$m=1$};
+\draw[dashed] (1.25,.79)--(1.4,.79) node[right]{$m=2$};
+\draw[dotted] (1.25,.66)--(1.4,.66) node[right]{$m=4$};
+\draw[dash dot] (1.25,.53)--(1.4,.53) node[right]{$m=10$};
+\end{tikzpicture}
+\end{center}
+\end{eg}
+
+\begin{eg}[An annulus with circularly symmetric data]
+If \(\phi(a)=T_a,\ \phi(b)=T_b\) with \(0<a<b\),
+only the zero angular mode is needed. Solving
+\(A+B\log a=T_a,\ A+B\log b=T_b\) yields
+\[
+ \phi(r)=T_a+(T_b-T_a)\frac{\log(r/a)}{\log(b/a)}.
+\]
+The temperature need not be affine in radius, even though
+the corresponding one-dimensional steady temperature is affine
+in a Cartesian coordinate. In fact \(r\phi_r\) is constant:
+the flux per unit circumference varies inversely with \(r\).
 \end{eg}
 
 \subsection{Cylindrical polar coordinates}
-In a cylinder the Laplacian also contains $\phi_{zz}$. Substituting $\phi=R(r)H(\theta)Z(z)$,
+
+For a cylinder, the longitudinal coordinate adds one term to the
+plane polar Laplacian:
+\[
+ \frac1r(r\phi_r)_r+\frac1{r^2}\phi_{\theta\theta}
+ +\phi_{zz}=0.
+\]
+Use \(\phi=R(r)H(\theta)Z(z)\) and first separate \(z\):
 \[
  \frac{R''+R'/r}{R}+\frac{H''}{r^2H}
- =-\frac{Z''}{Z}=-k^2.
+ =-\frac{Z''}{Z}=-\lambda.
 \]
-Multiplying by $r^2$ and separating the angular variable gives precisely the radial eigenproblem of the circular membrane. The equations are
+Multiplying by \(r^2\) and separating \(\theta\) gives
 \[
-H''+m^2H=0,\quad Z''=k^2Z,\quad
-r(rR')'+(k^2r^2-m^2)R=0.
+ -\frac{H''}{H}=\frac{r(rR')'}{R}+\lambda r^2=\mu.
 \]
-For a cylinder of radius $a$ with zero lateral boundary and regularity at the axis, the radial modes are $J_m(j_{mn}r/a)$. Requiring decay in the positive $z$ direction gives
+The angular boundary conditions are unchanged, so
 \[
-\phi=\sum_{m\geq0,n\geq1}
-(a_{mn}\cos m\theta+b_{mn}\sin m\theta)
-J_m(j_{mn}r/a)e^{-j_{mn}z/a}.
+ H''+m^2H=0,\quad
+ r(rR')'+(\lambda r^2-m^2)R=0,\quad Z''=\lambda Z.
 \]
-The end data at $z=0$ determine the coefficients by the Fourier--Bessel projection from Section 3.
-\begin{eg}
-For a constant end temperature $T_0$, only $m=0$ occurs. With $j=j_{0n}$ and $s=r/a$,
+
+Consider a semi-infinite circular cylinder of radius \(a\) with
+zero lateral data, regularity at the axis and decay as
+\(z\to+\infty\). The radial eigenproblem
 \[
-a_{0n}=\frac{2T_0}{J_1(j)^2}\int_0^1sJ_0(js)\,ds
-=\frac{2T_0}{jJ_1(j)}.
+ -(rR')'+\frac{m^2}{r}R=\lambda r R,\qquad R(a)=0
 \]
-Summing the axisymmetric modes yields the steady temperature.
+is exactly the circular membrane eigenproblem (Section 3).
+Multiplying by \(R\), integrating in \(r\) and using the
+vanishing boundary term \([rRR']_0^a=0\) for regular modes gives
+\[
+ \lambda\int_0^a rR^2\,dr
+ =\int_0^a \left(r(R')^2+\frac{m^2}{r}R^2\right)\,dr>0
+\]
+for a nonzero eigenfunction. For \(m=0\) the second term
+is absent, but the first can vanish only for a constant, which
+cannot satisfy the boundary condition nontrivially. Thus
+\(\lambda=k^2>0\). The change of variable \(s=kr\) yields
+\[
+ s^2R_{ss}+sR_s+(s^2-m^2)R=0.
+\]
+Of the Bessel solutions \(J_m(kr),Y_m(kr)\), only \(J_m\)
+is regular at zero. The other diverges (logarithmically for
+\(m=0\), as a negative power for \(m>0\)). Let \(j_{mn}\)
+be the \(n\)th positive zero of \(J_m\). Then
+\[
+ J_m(ka)=0\quad\Longrightarrow\quad k_{mn}=j_{mn}/a.
+\]
+The longitudinal ODE is \(Z''=k_{mn}^2Z\); keep the
+negative exponential to obtain
+\[
+ \boxed{\begin{aligned}
+ \phi(r,\theta,z)=\sum_{m\geq0}\sum_{n\geq1}
+ & (a_{mn}\cos m\theta+b_{mn}\sin m\theta)\\
+ &{}\times J_m(j_{mn}r/a)e^{-j_{mn}z/a}.
+ \end{aligned}}
+\]
+There is no sine mode for \(m=0\). The coefficients are
+determined by the Fourier--Bessel expansion of the data
+\(f(r,\theta)=\phi(r,\theta,0)\). In particular,
+\[
+ \int_0^a rJ_m(j_{mn}r/a)J_m(j_{mk}r/a)\,dr
+ =\frac{a^2}{2}J_{m+1}(j_{mn})^2\delta_{nk},
+\]
+obtained from Section 3 by rescaling \(r\) to \(r/a\).
+The cosine and sine norms on a full circle are \(\pi\)
+for \(m>0\), and the constant mode has norm squared \(2\pi\).
+For example, with \(C_m=2\pi\) if \(m=0\) and
+\(C_m=\pi\) otherwise,
+\[
+ a_{mn}=\frac{2\int_0^{2\pi}\int_0^a
+       f(r,\theta)J_m(j_{mn}r/a)\cos m\theta\,r\,dr\,d\theta}
+       {C_m a^2 J_{m+1}(j_{mn})^2}.
+\]
+The corresponding sine formula holds for \(m>0\).
+The same transverse eigenfunctions describe a vibrating
+membrane, but the longitudinal exponential here replaces the
+oscillating temporal factor there.
+
+\begin{eg}[Steady heat flow in a circular wire]
+Let \(\phi(a,\theta,z)=0,\ \phi(r,\theta,0)=T_0\),
+and \(\phi\to0\) as \(z\to\infty\).
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\fill[black!15] (0,0) ellipse (1.05 and .35);
+\draw[thick] (0,0) ellipse (1.05 and .35);
+\draw[thick] (-1.05,0)--(-1.05,2.45) (1.05,0)--(1.05,2.45);
+\draw (0,2.45) ellipse (1.05 and .35);
+\draw[->] (0,0)--(0,3.05) node[above]{$z$};
+\draw[->] (0,0)--(1.05,0) node[midway,below]{$a$};
+\node[right] at (1.15,1.5){$\phi=0$};
+\node[below] at (0,-.48){$\phi=T_0$};
+\end{tikzpicture}
+\end{center}
+The data are independent of \(\theta\), hence only \(m=0\)
+is present. Set \(s=r/a\) and \(j=j_{0n}\).
+At the base,
+\[
+ T_0=\sum_{n\geq1}a_{0n}J_0(j_{0n}s).
+\]
+Multiply by \(sJ_0(js)\) and integrate on \([0,1]\).
+The Bessel norm gives
+\[
+ a_{0n}=\frac{2T_0}{J_1(j)^2}\int_0^1sJ_0(js)\,ds.
+\]
+From the recurrence \((uJ_1(u))'=uJ_0(u)\),
+\[
+ \int_0^1sJ_0(js)\,ds=\frac1{j^2}[uJ_1(u)]_0^j
+ =\frac{J_1(j)}{j}.
+\]
+Thus
+\[
+ \boxed{\phi(r,z)=\sum_{n\geq1}\frac{2T_0}{j_{0n}J_1(j_{0n})}
+ J_0(j_{0n}r/a)e^{-j_{0n}z/a}.}
+\]
+As in the rectangular bar the higher transverse modes decay
+more rapidly along the wire.
 \end{eg}
 
 \subsection{Spherical polar coordinates}
-Use $x=r\sin\theta\cos\varphi$, $y=r\sin\theta\sin\varphi$, $z=r\cos\theta$. Then
+
+Use \(r\geq0,\ 0\leq\theta\leq\pi,\ 0\leq\varphi<2\pi\).
+Here \(\theta\) is measured from the positive \(z\)-axis and
+\(\varphi\) is the azimuthal angle:
 \[
-\nabla^2\Phi=\frac1{r^2}(r^2\Phi_r)_r+
-\frac1{r^2\sin\theta}(\sin\theta\,\Phi_\theta)_\theta+
-\frac{\Phi_{\varphi\varphi}}{r^2\sin^2\theta}.
+ x=r\sin\theta\cos\varphi,\quad
+ y=r\sin\theta\sin\varphi,\quad z=r\cos\theta,\qquad
+ dV=r^2\sin\theta\,dr\,d\theta\,d\varphi.
 \]
-In the axisymmetric case there is no $\varphi$ dependence. For $\Phi=RH$,
+\begin{center}
+\begin{tikzpicture}[scale=1.15,font=\small]
+\draw[->] (0,0)--(0,2.6) node[above]{$z$};
+\draw[->] (0,0)--(2.7,0) node[right]{$y$};
+\draw[->] (0,0)--(-1.5,-.8) node[left]{$x$};
+\draw[dashed] (0,0)--(1.45,-.6)--(1.45,1.85);
+\draw[->,thick] (0,0)--(1.45,1.85) node[above right]{$\mathbf r$};
+\draw (.0,.85) arc[start angle=90,end angle=51.91,radius=.85];
+\node at (.35,.99){$\theta$};
+\draw (-.62,-.33) .. controls (-.35,-.57) and (.35,-.68) .. (.73,-.3);
+\node at (.02,-.82){$\varphi$};
+\node[right] at (1.45,-.6){projection};
+\end{tikzpicture}
+\end{center}
+The Laplacian is
 \[
-(\sin\theta H')'+\lambda\sin\theta H=0,\qquad
-(r^2R')'-\lambda R=0.
+ \nabla^2\Phi=\frac1{r^2}(r^2\Phi_r)_r
+ +\frac1{r^2\sin\theta}(\sin\theta\,\Phi_\theta)_\theta
+ +\frac{\Phi_{\varphi\varphi}}{r^2\sin^2\theta}.
 \]
-Put $x=\cos\theta$ and regard $H$ as a function of $x$. Then
+
+\subsubsection{Axisymmetric solutions}
+
+Suppose the data are independent of \(\varphi\). On a rotationally
+symmetric domain, uniqueness of the Dirichlet solution implies
+the solution is also independent of \(\varphi\): rotating any
+solution about the \(z\)-axis produces another solution with the
+same data. In the axisymmetric problem substitute \(\Phi=RH\)
+and separate:
 \[
- \sin\theta\,H_\theta=-(1-x^2)H_x,\qquad
- \frac{1}{\sin\theta}(\sin\theta H_\theta)_\theta
- =\frac{d}{dx}((1-x^2)H_x).
+ \frac{(r^2R')'}{R}
+ =-\frac{(\sin\theta H')'}{H\sin\theta}=\lambda.
 \]
-Thus the angular equation reduces to
+Thus
 \[
-((1-x^2)H_x)_x+\lambda H=0.
+ (\sin\theta H')'+\lambda\sin\theta H=0,\qquad
+ (r^2R')'-\lambda R=0.
 \]
-Regularity at the poles therefore gives $\lambda=\ell(\ell+1)$ and angular modes $P_\ell(\cos\theta)$. The radial trial $r^\beta$ gives $\beta(\beta+1)=\ell(\ell+1)$, hence
+The polar equation is Legendre's equation in disguise.
+Put \(x=\cos\theta\) (a new one-dimensional variable) and
+write \(H(\theta)=h(x)\). Since \(dx/d\theta=-\sin\theta\),
 \[
-\boxed{\Phi(r,\theta)=\sum_{\ell\geq0}
-(a_\ell r^\ell+b_\ell r^{-\ell-1})P_\ell(\cos\theta).}
+ \sin\theta H'=-(1-x^2)h'(x),\qquad
+ \frac1{\sin\theta}(\sin\theta H')'
+ =\frac{d}{dx}\left((1-x^2)h'(x)\right).
 \]
-For the unit ball regularity eliminates $b_\ell$. Boundary data $f(\theta)=F(\cos\theta)$ give $a_\ell=(2\ell+1)\int_{-1}^1F(x)P_\ell(x)\,dx/2$.
-\begin{eg}
-If $f=\sin^2\theta=1-x^2=\frac23(1-P_2(x))$, then
-$\Phi=\frac23(1-r^2P_2(\cos\theta))$.
+Therefore
+\[
+ ((1-x^2)h')'+\lambda h=0,\qquad -1<x<1.
+\]
+Regularity at both poles (i.e.\ at \(x=\pm1\)) gives the
+Legendre eigenvalues and eigenfunctions from Section 2:
+\[
+ \lambda_\ell=\ell(\ell+1),\qquad
+ H_\ell(\theta)=P_\ell(\cos\theta),\qquad \ell\geq0.
+\]
+The angular orthogonality measure is \(\sin\theta\,d\theta\),
+which becomes \(dx\) after reversing the limits. Thus
+\[
+ \int_0^\pi P_\ell(\cos\theta)P_j(\cos\theta)
+ \sin\theta\,d\theta=\frac{2}{2\ell+1}\delta_{\ell j}.
+\]
+
+The radial equation is equidimensional:
+\[
+ r^2R''+2rR'-\ell(\ell+1)R=0.
+\]
+Substituting \(R=r^\beta\) yields
+\[
+ \beta(\beta+1)-\ell(\ell+1)
+ =(\beta-\ell)(\beta+\ell+1)=0.
+\]
+The roots \(\ell,-\ell-1\) are distinct even for \(\ell=0\).
+The two radial branches are \(r^\ell,r^{-\ell-1}\).
+Consequently a general axisymmetric harmonic expansion on
+a spherical shell is
+\[
+ \boxed{\Phi(r,\theta)=\sum_{\ell\geq0}
+ (a_\ell r^\ell+b_\ell r^{-\ell-1})P_\ell(\cos\theta).}
+\]
+For a ball, regularity at zero removes all \(b_\ell\).
+For a decaying exterior solution, all \(a_\ell\) vanish,
+including the constant \(\ell=0\) term. Unlike the plane
+polar case the exterior zero mode \(1/r\) does decay.
+On a shell both branches may be needed.
+
+\begin{eg}[Unit sphere]
+Let \(\Phi(1,\theta)=f(\theta)=F(\cos\theta)\).
+Only the regular radial branch occurs inside the ball.
+Expanding the boundary data gives
+\[
+ F(x)=\sum_{\ell\geq0}a_\ell P_\ell(x),\quad
+ a_\ell=\frac{2\ell+1}{2}\int_{-1}^1F(x)P_\ell(x)\,dx.
+\]
+Hence \(\Phi=\sum a_\ell r^\ell P_\ell(\cos\theta)\).
+For \(f=\sin^2\theta\), the expansion terminates: since
+\(P_2(x)=(3x^2-1)/2\),
+\[
+ 1-x^2=\frac23(1-P_2(x)).
+\]
+The desired solution is
+\[
+ \boxed{\Phi(r,\theta)=\frac23(1-r^2P_2(\cos\theta)).}
+\]
+At the origin its value \(2/3\) is the mean over the sphere.
+For a sphere of radius \(a\), replace \(r^\ell\) by
+\((r/a)^\ell\). The same boundary profile outside the sphere
+with decay has radial factors \((a/r)^{\ell+1}\) instead.
 \end{eg}
 
-\subsubsection{Generating function and multipoles}
-Place a point source at $\mathbf r_0=(0,0,1)$. Its potential (up to a constant factor) is
-\[
-\frac1{|\mathbf r-\mathbf r_0|}=\frac1{\sqrt{1-2r\cos\theta+r^2}}.
-\]
-It is harmonic and axisymmetric for $r<1$. The regular spherical expansion is therefore $\sum_\ell a_\ell r^\ell P_\ell(\cos\theta)$. At $\theta=0$, $P_\ell(1)=1$, and comparison with
-$(1-r)^{-1}=\sum_\ell r^\ell$ gives $a_\ell=1$. This proves the Legendre generating function.
+\subsubsection{Generating function for Legendre polynomials}
 
-More generally a source at distance $a$ along the axis has expansion
+Consider a unit point source at \(\mathbf r_0=\mathbf e_z\).
+Its potential, up to a physical constant, is
 \[
-\frac1{|\mathbf r-a\mathbf e_z|}=
-\sum_{\ell\geq0}\frac{a^\ell}{r^{\ell+1}}P_\ell(\cos\theta),\quad r>a.
+ \Phi(\mathbf r)=\frac1{|\mathbf r-\mathbf r_0|}.
 \]
-Superposing sources gives the multipole expansion: $\ell=0$ is the monopole term, $\ell=1$ the dipole term, $\ell=2$ the quadrupole, and higher terms decay faster with distance.
-\begin{eg}[Electric dipole]
-Place opposite charges $+q,-q$ on the axis at $z=a,-a$ respectively. Suppress the overall electrostatic constant. For $r>a$, the total potential is
+To verify harmonicity away from the source, use spherical
+coordinates centred at \(\mathbf r_0\). Writing
+\(s=|\mathbf r-\mathbf r_0|>0\), the function is radial,
+so
 \[
- \Phi=q\sum_{\ell\geq0}
- \frac{a^\ell}{r^{\ell+1}}
- \bigl(P_\ell(\cos\theta)-P_\ell(-\cos\theta)\bigr).
+ \nabla^2(1/s)=\frac1{s^2}\frac{d}{ds}
+                 \left(s^2\frac{d}{ds}\frac1s\right)
+ =\frac1{s^2}\frac{d}{ds}(-1)=0.
 \]
-By parity, all even orders cancel (including the monopole); the leading far-field term is $2qa\cos\theta/r^2$. This is the potential of a dipole with moment $2qa\mathbf e_z$, and the next correction is of order $r^{-4}$.
+In coordinates centred at the origin, the cosine rule gives
+\[
+ |\mathbf r-\mathbf e_z|^2
+ =r^2+1-2r\cos\theta.
+\]
+Inside the unit ball there is no singularity, so its regular
+axisymmetric expansion takes the form
+\[
+ \frac1{\sqrt{1-2rx+r^2}}=\sum_{\ell\geq0}
+ a_\ell r^\ell P_\ell(x),\qquad x=\cos\theta,\quad r<1.
+\]
+On the positive \(z\)-axis we have \(x=1\) and
+\(P_\ell(1)=1\). Thus
+\[
+ \frac1{1-r}=\sum_{\ell\geq0}a_\ell r^\ell.
+\]
+By uniqueness of the coefficients in a power series, comparison
+with the geometric series gives \(a_\ell=1\) for all \(\ell\).
+This establishes the generating function used in Section 2:
+\[
+ \boxed{\frac1{\sqrt{1-2xt+t^2}}
+ =\sum_{\ell=0}^\infty P_\ell(x)t^\ell,\quad
+ -1\leq x\leq1,\quad |t|<1.}
+\]
+The identity first follows for \(0\le t<1\); the negative
+values follow by parity \(P_\ell(-x)=(-1)^\ell P_\ell(x)\).
+Expanding the left side by the binomial theorem recovers the
+polynomials, and differentiating it yields the recurrences
+already developed in Section 2. The geometric proof explains
+why these polynomials are also the angular components of
+a point-source potential.
+
+\subsubsection{Electric multipoles}
+
+Move the source to \(a\mathbf e_z\) with \(a>0\). In the
+exterior \(r>a\) factor out \(r\), not \(a\):
+\[
+ \begin{aligned}
+ \frac1{|\mathbf r-a\mathbf e_z|}
+ &=\frac1r\left(1-2\frac ar\cos\theta+
+                      \frac{a^2}{r^2}\right)^{-1/2}\\
+ &=\sum_{\ell\geq0}\frac{a^\ell}{r^{\ell+1}}
+ P_\ell(\cos\theta).
+ \end{aligned}
+\]
+For \(r<a\) the corresponding interior expansion uses
+\(r^\ell/a^{\ell+1}\). More generally, by superposition,
+for point charges \(q_i\) at signed coordinates \(z_i\) on
+the axis, in the region \(r>\max_i|z_i|\),
+\[
+ \boxed{\Phi(r,\theta)=\sum_{\ell\geq0}
+ \frac{M_\ell}{r^{\ell+1}}P_\ell(\cos\theta),\qquad
+ M_\ell=\sum_i q_i z_i^\ell.}
+\]
+suppressing the common electrostatic constant.
+Using the first three Legendre polynomials gives
+\[
+ \frac{M_0}{r}+\frac{M_1\cos\theta}{r^2}
+ +\frac{M_2(3\cos^2\theta-1)}{2r^3}.
+\]
+They are called monopole, dipole and quadrupole respectively.
+At large \(r\) the first nonvanishing moment determines
+the leading potential.
+
+\begin{center}
+\begin{tikzpicture}[scale=.73,font=\footnotesize]
+\foreach \c/\l in {0/0,4.1/1,8.2/2}{
+ \begin{scope}[shift={(\c,0)}]
+ \draw[->,black!60] (0,-1.45)--(0,1.65) node[above]{$z$};
+ \draw[black!40] (-1.5,0)--(1.5,0);
+ \ifnum\l=0
+  \draw[thick] (0,0) circle(1.15);
+  \node at (.5,.55){$+$};\node at (-.5,-.55){$+$};
+ \else
+  \ifnum\l=1
+   \draw[thick,domain=0:360,samples=180,variable=\t]
+    plot ({abs(cos(\t))*sin(\t)},{abs(cos(\t))*cos(\t)});
+   \node[fill=white,inner sep=.4pt] at (0,.53){$+$};\node[fill=white,inner sep=.4pt] at (0,-.53){$-$};
+  \else
+   \draw[thick,domain=0:360,samples=180,variable=\t]
+    plot ({abs((3*cos(\t)^2-1)/2)*1.45*sin(\t)},
+          {abs((3*cos(\t)^2-1)/2)*1.45*cos(\t)});
+   \node[fill=white,inner sep=.4pt] at (0,.8){$+$};\node[fill=white,inner sep=.4pt] at (0,-.8){$+$};
+   \node[fill=white,inner sep=.4pt] at (.44,0){$-$};\node[fill=white,inner sep=.4pt] at (-.44,0){$-$};
+  \fi
+ \fi
+ \node[below] at (0,-1.7){$\ell=\l$};
+ \end{scope}
+}
+\end{tikzpicture}
+
+\small Polar plots of \(\lvert P_\ell(\cos\theta)\rvert\),
+with signs of the angular factor marked (not equipotentials).
+\end{center}
+
+\begin{eg}[Dipole and quadrupole]
+For charges \(+q,-q\) at \(z=a,-a\), respectively,
+\[
+ M_\ell=q a^\ell(1-(-1)^\ell).
+\]
+All even moments vanish. Thus
+\[
+ \Phi(r,\theta)=\frac{2qa\cos\theta}{r^2}
+  +\frac{2qa^3P_3(\cos\theta)}{r^4}+O(r^{-6}).
+\]
+The dipole moment is \(2qa\mathbf e_z\). Neutrality removes the
+monopole; opposite-charge symmetry removes the quadrupole.
+
+For charges \(+q\) at \(z=\pm a\) and \(-2q\) at the origin,
+the total charge and dipole moment are zero but
+\(M_2=2qa^2\). Therefore
+\[
+ \Phi(r,\theta)=\frac{qa^2(3\cos^2\theta-1)}{r^3}
+ +O(r^{-5}).
+\]
+Its leading angular factor changes sign at \(\cos\theta=\pm1/\sqrt3\).
 \end{eg}
-
