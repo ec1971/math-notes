@@ -7,11 +7,19 @@ Write a smooth one-parameter transformation along a curve as
 \[
  q^*(t)=Q(q(t),\dot q(t),t;s),\qquad Q(q,\dot q,t;0)=q.
 \]
-We allow dependence on velocity as well as position and time, with paths sufficiently differentiable. The infinitesimal change is
+We allow dependence on velocity as well as position and time, with paths sufficiently differentiable. The parameter $s$ labels transformations, not physical time. For each fixed $s$, the map sends a whole path $q(t)$ to another path $q^*(t)$, and $s=0$ is the identity. One must differentiate the transformed path, not transform its velocity as if it were independently specified. The infinitesimal change is
 \[
  \xi(q,\dot q,t)=\left.\frac{\partial Q}{\partial s}\right|_{s=0}.
 \]
 Along a curve, $q^*=q+s\xi+O(s^2)$ and $\dot q^*=\dot q+s\dot\xi+O(s^2)$, where $\dot\xi$ is the total time derivative, including the derivative through $\dot q$ if present.
+In components, the chain rule gives
+\[
+ \dot\xi_i=\sum_j\left(\frac{\partial\xi_i}{\partial q_j}\dot q_j
+ +\frac{\partial\xi_i}{\partial\dot q_j}\ddot q_j\right)
+ +\frac{\partial\xi_i}{\partial t}.
+\]
+In the usual position-only examples, $\xi$ is independent of $\dot q$ and the acceleration term is absent.
+
 A symmetry of the action means that $S[Q]=S[q]$ for arbitrary paths on arbitrary time intervals (not merely solutions of the equations of motion).
 
 In particular, if $L(q^*,\dot q^*,t)=L(q,\dot q,t)$ pointwise, the action is invariant. Action invariance is the condition used in the theorem; it will later be relaxed to invariance up to a boundary term.
@@ -31,6 +39,14 @@ Differentiate the symmetry equation at $s=0$ on an arbitrary interval $[a,b]$:
 \]
 On a physical trajectory the integral vanishes. As $a,b$ are arbitrary, $p\cdot\xi$ is constant.
 \end{proof}
+\paragraph{The local identity behind the proof.}
+Before assuming that $q$ satisfies the equations of motion, the infinitesimal change of the Lagrangian obeys
+\[
+ \left.\frac{\partial L(q^*,\dot q^*,t)}{\partial s}\right|_0
+ =\frac{d}{dt}(p\cdot\xi)+(L_q-\dot p)\cdot\xi.
+\]
+This follows directly from the product rule. Symmetry makes the left-hand side zero along arbitrary paths (differentiate the action invariance on every subinterval). The Euler--Lagrange equations make the last term on the right zero along physical paths. These are two independent ingredients: invariance is an identity for the Lagrangian, whereas conservation is a consequence for its solutions.
+
 Unlike the variation used to derive the equations of motion, a symmetry need not preserve endpoint configurations. Its boundary term is exactly the conserved quantity.
 \begin{eg}[Cyclic coordinate]
 If $L$ is independent of $q_j$, the translation $q_j\mapsto q_j+s$ is a symmetry. Here $\xi=e_j$, so Noether's theorem gives $p_j$ constant.
@@ -41,18 +57,44 @@ For particles $\mathbf r_a$ with translation-invariant potential, translate all 
  \mathbf n\cdot\sum_a m_a\dot{\mathbf r}_a.
 \]
 Since $\mathbf n$ is arbitrary, total momentum $\mathbf P$ is conserved.
-For translations, $\mathbf r_a^*-\mathbf r_b^*=\mathbf r_a-\mathbf r_b$ and velocities are unchanged. Thus the action is invariant for a potential depending only on relative positions.
+For clarity, for the ordinary mechanical Lagrangian $L=\sum_a m_a|\dot{\mathbf r}_a|^2/2-V$, the conjugate momentum to the position of particle $a$ is precisely $\mathbf p_a=m_a\dot{\mathbf r}_a$. Taking $\mathbf n$ successively along the three Cartesian axes yields three independent conserved components of $\mathbf P$. For translations, $\mathbf r_a^*-\mathbf r_b^*=\mathbf r_a-\mathbf r_b$ and velocities are unchanged. Thus the action is invariant for a potential depending only on relative positions.
 
-If the potential is rotationally invariant, use a rotation through angle $s$ about the unit axis $\mathbf n$. The infinitesimal rotation matrix satisfies $R(s)\mathbf r=\mathbf r+s(\mathbf n\times\mathbf r)+O(s^2)$, by the usual axis-angle formula. Since rotations preserve lengths, the kinetic energy and potential are unchanged. Infinitesimally,
+If the potential is rotationally invariant, use a rotation through angle $s$ about the unit axis $\mathbf n$. The infinitesimal rotation matrix satisfies $R(s)\mathbf r=\mathbf r+s(\mathbf n\times\mathbf r)+O(s^2)$, by the usual axis-angle formula. Since rotations preserve lengths, the kinetic energy and potential are unchanged. The infinitesimal generator can be obtained without memorizing the axis-angle formula. For example, about the $z$-axis,
+\[
+ R(s)=\begin{pmatrix}
+ \cos s&-\sin s&0\\
+ \sin s&\cos s&0\\0&0&1
+ \end{pmatrix},
+ \qquad R'(0)\mathbf r=(-y,x,0)=\mathbf e_z\times\mathbf r.
+\]
+For an arbitrary axis, differentiation of
+$R(s)\mathbf r=\mathbf r\cos s+(\mathbf n\times\mathbf r)\sin s
++\mathbf n(\mathbf n\cdot\mathbf r)(1-\cos s)$ gives the stated result.
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\draw[->] (-.4,0)--(3,0) node[right]{$x$};
+\draw[->] (0,-.4)--(0,2.5) node[above]{$y$};
+\draw[->,thick] (0,0)--(2.1,.8) node[below right]{$\mathbf r$};
+\draw[->,thick] (0,0)--(1.78,1.37) node[above left]{$R(s)\mathbf r$};
+\draw[->] (2.1,.8)--(1.86,1.43) node[right]{$s\,\mathbf e_z\times\mathbf r$};
+\draw[->] (.9,.343) arc[start angle=20.85,end angle=37.6,radius=.963];
+\node at (1.04,.57){$s$};\node[below left] at (0,0){$O$};
+\end{tikzpicture}
+\end{center}
+The displacement is perpendicular to $\mathbf r$ to first order. Infinitesimally,
 \[
  \xi_a=\mathbf n\times\mathbf r_a,\quad
  \sum_a\mathbf p_a\cdot\xi_a
  =\mathbf n\cdot\sum_a\mathbf r_a\times\mathbf p_a.
 \]
-Hence total angular momentum is conserved.
+Hence total angular momentum is conserved. A symmetry about only one fixed axis gives conservation of the component along that axis, not necessarily of the entire vector. In particular, the planar central-force problem of Section~8 is the axial case, with $p_\theta=mr^2\dot\theta$.
 \end{eg}
 \subsection{Symmetries up to a boundary term}
-The equations of motion do not change on adding a total time derivative to $L$. More generally if
+The equations of motion do not change on adding a total time derivative to $L$. Indeed, if $\widetilde L=L+dG(q,t)/dt$, then
+\[
+ \widetilde S[q]=S[q]+G(q(b),b)-G(q(a),a).
+\]
+The extra terms are fixed by the endpoint data, so $\delta\widetilde S=\delta S$ for the variations of Chapter~8. Thus strict equality of Lagrangians is stronger than is required for identical equations of motion. More generally if
 \[
  S[Q]-S[q]=s[K(q,\dot q,t)]_a^b+O(s^2),
 \]
@@ -60,7 +102,11 @@ the first-order change is a boundary difference. Along a solution the proof of N
 \[
  [p\cdot\xi]_a^b=\left.\frac{d}{ds}(S[Q]-S[q])\right|_{s=0}=[K]_a^b.
 \]
-Since the interval is arbitrary, $\boxed{p\cdot\xi-K=\text{constant}}$.
+Since the interval is arbitrary,
+\[
+ \boxed{p\cdot\xi-K=\text{constant}.}
+\]
+Equivalently, the symmetry criterion may be checked directly by verifying the infinitesimal identity $L_q\cdot\xi+p\cdot\dot\xi=dK/dt$ for all paths. The boundary correction must be subtracted from the ordinary Noether quantity.
 \begin{eg}[Galilean boosts]
 For particles whose potential depends only on relative positions, transform $\mathbf r_a\mapsto\mathbf r_a-s\mathbf n t$. The velocity transforms by $-s\mathbf n$, so
 \[
@@ -78,7 +124,11 @@ Noether's quantity is
  \mathbf n\cdot(M\mathbf R-t\mathbf P),\quad
  M=\sum_a m_a,\qquad \mathbf R=\frac{\sum_a m_a\mathbf r_a}{M}.
 \]
-It follows that the centre of mass moves with constant velocity $\mathbf P/M$.
+It follows that the centre of mass moves with constant velocity $\mathbf P/M$. Explicitly, translation invariance gives constant $\mathbf P$; the boost invariant gives $M\mathbf R-t\mathbf P=\mathbf C$. Hence
+\[
+ \mathbf R(t)=\mathbf R(0)+\frac{\mathbf P}{M}t.
+\]
+The transformation is a change to a frame moving with constant velocity $s\mathbf n$. It leaves relative positions unchanged but changes kinetic energy, so it is not a strict symmetry of $L$.
 \end{eg}
 \subsection{Time transformations}
 Transform $t$ to $t^*=t+s\tau(t)+O(s^2)$ while keeping the configuration at corresponding times the same: $q^*(t^*)=q(t)$. Then
@@ -86,11 +136,18 @@ Transform $t$ to $t^*=t+s\tau(t)+O(s^2)$ while keeping the configuration at corr
  dt^*=(1+s\dot\tau)\,dt+O(s^2),\qquad
  \frac{dq^*}{dt^*}=(1-s\dot\tau)\dot q+O(s^2).
 \]
+Here $q^*(t^*)=q(T^{-1}(t^*;s))$. The two paths trace the same configurations at corresponding times but generally have different velocities. In particular, at equal numerical times,
+\[
+ q^*(t)=q(t-s\tau(t))+O(s^2)
+ =q(t)-s\tau(t)\dot q(t)+O(s^2).
+\]
+The distinction between changing the time coordinate and changing the configuration at fixed time will account for the energy term in the conserved quantity.
+
 Assume $T(t;s)=t^*$ is increasing and invertible for small $s$. A time symmetry means that the transformed action, including transformed integration limits, equals the original for arbitrary curves and intervals. Change variables back to $t$:
 \[
  S^*=\int_a^b L\left(q,\frac{\dot q}{\partial T/\partial t},T\right)\frac{\partial T}{\partial t}\,dt.
 \]
-Taylor expansion of the integrand yields
+The three modifications of the integrand come from $t\mapsto T$, $\dot q\mapsto \dot q/(\partial T/\partial t)$, and the Jacobian $\partial T/\partial t$, respectively. Taylor expansion of the integrand yields
 \[
  L(q,\dot q,t)+s\bigl(\tau L_t-\dot\tau\,p\cdot\dot q+\dot\tau L\bigr)+O(s^2).
 \]
@@ -111,7 +168,27 @@ On solutions, $d(L-p\cdot\dot q)/dt=L_t$, hence
 \]
 If the transformation is a symmetry, the boundary difference vanishes on arbitrary intervals. Hence $\tau(L-p\cdot\dot q)$ is constant.
 \end{proof}
-For time translations $\tau=1$, action invariance follows from $L_t=0$ and the conserved quantity is the negative of energy $H$.
+For time translations $\tau=1$, action invariance follows from $L_t=0$ and the conserved quantity is the negative of energy $H$. Explicitly,
+\[
+ \begin{aligned}
+ S^*&=\int_{a+s}^{b+s} L(q(t^*-s),\dot q(t^*-s))\,dt^*\\
+ &=\int_a^b L(q(t),\dot q(t))\,dt=S[q].
+ \end{aligned}
+\]
+Both the integration limits and the path argument are shifted. If $L$ depends explicitly on time this equality need not hold, even though simply renaming the dummy integration variable always leaves an integral unchanged.
+
+\paragraph{Combined transformations (extension).}
+If $t^*=t+s\tau(t)$ and $q^*(t^*)=q(t)+s\xi(q,\dot q,t)+O(s^2)$, then
+$\dot q^*=\dot q+s(\dot\xi-\dot\tau\dot q)+O(s^2)$ at corresponding times. The first-order change of the action density including the Jacobian is
+\[
+ L_q\cdot\xi+p\cdot\dot\xi+\tau L_t-\dot\tau H.
+\]
+On solutions this is $d(p\cdot\xi-\tau H)/dt$, using $\dot H=-L_t$ along solutions (Section~8).
+If the action changes by $s[K]_a^b+O(s^2)$, the combined conserved quantity is
+\[
+ \boxed{p\cdot\xi-\tau H-K=\text{constant}.}
+\]
+The two versions above are the cases $\tau=0$ and $\xi=0$.
 
 \[
 \begin{array}{c|c}

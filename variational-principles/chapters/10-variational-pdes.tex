@@ -5,6 +5,8 @@ Let $y:\Omega\subseteq\mathbb R^n\to\mathbb R$ have prescribed boundary values, 
 \[
  I[y]=\int_\Omega f(y,\partial_1 y,\ldots,\partial_n y,x)\,d^nx.
 \]
+Here $\Omega$ is a bounded domain with sufficiently regular boundary, and $y,f$ are sufficiently smooth to justify differentiation under the integral and integration by parts. Unlike a curve with one independent variable, the gradient has several independent first-derivative arguments. For example, in two dimensions $f=f(y,y_x,y_z,x,z)$ and $f_{y_x}$ is the partial derivative with respect to the argument corresponding to $y_x$, not a spatial derivative.
+
 For $y_\epsilon=y+\epsilon\eta$ with $\eta=0$ on $\partial\Omega$, Taylor expansion gives the linear coefficient $f_y\eta+f_{\partial_i y}\partial_i\eta$. Set $F_i=f_{\partial_i y}$. The multidimensional integration by parts is the identity
 \[
  F_i\partial_i\eta=\partial_i(F_i\eta)-\eta\partial_iF_i,
@@ -19,22 +21,44 @@ by the divergence theorem. Hence the first variation is
  \int_\Omega(f_y-\partial_i f_{\partial_i y})\eta\,d^nx.
  \end{aligned}
 \]
-Repeated spatial indices are summed. The first term vanishes, and the multidimensional fundamental lemma gives
+Repeated spatial indices are summed. The first term vanishes. The multidimensional fundamental lemma is proved as in one dimension: if the continuous coefficient of $\eta$ is positive or negative at an interior point, choose a nonnegative smooth bump supported in a small ball where its sign is fixed. Thus the coefficient vanishes everywhere, giving
 \[
  \boxed{\sum_i\partial_i\frac{\partial f}{\partial(\partial_i y)}
  =\frac{\partial f}{\partial y}.}
 \]
 For multiple fields $y_a$, one equation holds for each $a$.
 
-For $\mathbf y:\Omega\subseteq\mathbb R^m\to\mathbb R^n$, the integrand depends on the Jacobian $J_{ai}=\partial_i y_a$. Independent variations of each $y_a$ give
+For $\mathbf y:\Omega\subseteq\mathbb R^m\to\mathbb R^n$, the integrand depends on the Jacobian $J_{ai}=\partial_i y_a$. In full, for $\mathbf y_\epsilon=\mathbf y+\epsilon\eta$ with $\eta_a=0$ on the boundary,
+\[
+ \begin{aligned}
+ \delta I&=\int_\Omega(f_{y_a}\eta_a+f_{J_{ai}}\partial_i\eta_a)\,d^mx\\
+ &=\int_{\partial\Omega} f_{J_{ai}}\eta_a n_i\,dS
+ +\int_\Omega(f_{y_a}-\partial_i f_{J_{ai}})\eta_a\,d^mx.
+ \end{aligned}
+\]
+The repeated field and spatial indices are summed separately. Independent variations of each $y_a$ give
 \[
  f_{y_a}-\sum_{i=1}^m\partial_i f_{J_{ai}}=0,
  \qquad a=1,\ldots,n.
 \]
 These are generally second-order PDEs. If the boundary value is free on a portion of $\partial\Omega$, the natural condition there is $n_i f_{\partial_i y}=0$.
 
+\begin{eg}[The Dirichlet energy]
+For $I[y]=\frac12\int_\Omega|\nabla y|^2\,d^nx$ with fixed boundary values, $f_y=0$ and $f_{\partial_i y}=\partial_i y$. Hence Euler--Lagrange gives $\nabla^2 y=0$.
+If $y_0$ is a harmonic function with the prescribed boundary data, then, for any $\eta=0$ on $\partial\Omega$,
+\[
+ \begin{aligned}
+ I[y_0+\eta]-I[y_0]
+ &=\int_\Omega\nabla y_0\cdot\nabla\eta\,d^nx
+ +\frac12\int_\Omega|\nabla\eta|^2\,d^nx\\
+ &=\frac12\int_\Omega|\nabla\eta|^2\,d^nx\ge0.
+ \end{aligned}
+\]
+The cross term vanishes by Green's first identity. On a connected bounded domain equality requires $\eta$ constant, hence zero. This illustrates both the field equation and a separate proof of global minimality.
+\end{eg}
+
 \subsection{Minimal surfaces}
-A minimal surface problem seeks a surface spanning a prescribed closed space curve. For a graph $z=h(x,y)$ over $D$, fixing the boundary curve fixes $h$ on $\partial D$. The parametrization $\mathbf r(x,y)=(x,y,h)$ has tangent vectors $(1,0,h_x)$ and $(0,1,h_y)$. Their cross product has norm $\sqrt{1+h_x^2+h_y^2}$, hence its area is
+A minimal surface problem seeks a surface spanning a prescribed closed space curve. For a graph $z=h(x,y)$ over $D$, fixing the boundary curve fixes $h$ on $\partial D$. The parametrization $\mathbf r(x,y)=(x,y,h)$ has tangent vectors $(1,0,h_x)$ and $(0,1,h_y)$. Their cross product is $(-h_x,-h_y,1)$: multiplying it by $dx\,dy$ gives the oriented area element (upward normal). Its norm is $\sqrt{1+h_x^2+h_y^2}$, hence its area is
 \[
  A[h]=\int_D\sqrt{1+h_x^2+h_y^2}\,dx\,dy.
 \]
@@ -62,21 +86,47 @@ For example, $\partial_x(h_x/D_h)=h_{xx}/D_h-h_x(h_xh_{xx}+h_yh_{xy})/D_h^3$. Ad
 \[
  \boxed{(1+h_y^2)h_{xx}+(1+h_x^2)h_{yy}-2h_xh_yh_{xy}=0.}
 \]
+The coefficient matrix of the second derivatives is
+\[
+ \begin{pmatrix}1+h_y^2&-h_xh_y\\-h_xh_y&1+h_x^2\end{pmatrix}.
+\]
+Its quadratic form at $(a,b)$ is $a^2+b^2+(h_ya-h_xb)^2>0$ for $(a,b)\ne(0,0)$, so the equation is elliptic. Its nonlinearity comes from the gradient-dependent coefficients, not from a nonlinear dependence on the second derivatives.
+
 For small slopes, neglect the terms quadratic in $h_x,h_y$; the equation reduces to Laplace's equation $h_{xx}+h_{yy}=0$. A planar graph is a solution of the exact equation.
 
 It satisfies the boundary conditions only when the boundary curve lies in that plane. In the small-slope regime the approximately linear equation is the same Laplace equation studied in Vector Calculus.
+
+\paragraph{Minimality within the graph class.}
+The integrand $F(v)=\sqrt{1+|v|^2}$ is strictly convex in $v\in\mathbb R^2$. In fact,
+\[
+ a^T D^2F(v)a
+ =\frac{(1+|v|^2)|a|^2-(v\cdot a)^2}{(1+|v|^2)^{3/2}}
+ \ge\frac{|a|^2}{(1+|v|^2)^{3/2}}.
+\]
+If $h_0$ satisfies the minimal surface equation with fixed boundary values, the tangent inequality integrated over $D$ gives
+\[
+ A[h_0+\eta]-A[h_0]\ge
+ \int_D\frac{\nabla h_0\cdot\nabla\eta}{\sqrt{1+|\nabla h_0|^2}}\,dx\,dy=0.
+\]
+This proves global minimality among graphs with those boundary values, but not among surfaces that cannot be represented as such graphs.
 
 \begin{eg}[Surface of revolution]
 For $z=z(r)$ between two circles, a radial strip has area $2\pi r\sqrt{1+z'^2}\,dr$. Thus
 \[
  A[z]=2\pi\int_{r_1}^{r_2}r\sqrt{1+z'^2}\,dr.
 \]
+The same area follows from polar coordinates in the planar domain: $dx\,dy=r\,dr\,d\theta$ and $|\nabla h|^2=z'^2$. This reduces a two-dimensional variation to a radial one.
+
 Since $z$ is cyclic, $rz'/\sqrt{1+z'^2}=a$. Equivalently
 \[
  rz''+z'+z'^3=0,\qquad
  z'=\frac{a}{\sqrt{r^2-a^2}}.
 \]
-For $a\ne0$ integration gives $z=c+a\,\operatorname{arcosh}(r/|a|)$. Inverting and continuing through the neck gives the catenoid $r=|a|\cosh((z-c)/a)$. For $a=0$ the graph is planar.
+For the differential equation one can differentiate $rz'/\sqrt{1+z'^2}$ and multiply by $(1+z'^2)^{3/2}$. Alternatively the minimal surface equation directly reduces to $z''+(1+z'^2)z'/r=0$: the Hessian of a radial graph has eigenvalues $z''$ in the radial direction and $z'/r$ in the orthogonal direction. To solve the first integral, square it to obtain $(r^2-a^2)z'^2=a^2$, and retain the sign of $a$ when taking the square root.
+
+For $a\ne0$ integration gives $z=c+a\,\operatorname{arcosh}(r/|a|)$. Inverting and continuing through the neck gives the catenoid $r=|a|\cosh((z-c)/a)$. For $a=0$ the graph is planar. The formula $z=c+a\operatorname{arcosh}(r/|a|)$ describes one branch; at $r=|a|$ the slope becomes unbounded, whereas $r(z)$ is smooth with $r'(c)=0$. This is why $r$ is not a suitable parameter for the whole catenoid.
+
+For two coaxial equal-radius rings at $z=\pm d$, radius $R$, a symmetric catenoid with neck radius $a>0$ must satisfy $R=a\cosh(d/a)$. Finding a stationary surface therefore includes solving a nonlinear equation for its neck; not all boundary configurations admit such a surface.
 \begin{center}
 \begin{tikzpicture}[scale=.85]
 \draw[dashed] (0,-2)--(0,2);
@@ -109,6 +159,8 @@ $\int_0^\ell(\sqrt{1+y_x^2}-1)\,dx\simeq\frac12\int_0^\ell y_x^2\,dx$, so its po
 \[
  S[y]=\frac12\int_{t_1}^{t_2}\int_0^\ell(\rho y_t^2-Ty_x^2)\,dx\,dt.
 \]
+Here $\rho\,dx$ is the mass of the small element in the unperturbed string; $y_t$ is its transverse velocity. The tension energy is tension times the additional length to quadratic order, assuming small slopes and negligible longitudinal motion. In particular it is the \emph{quadratic} approximation to the mechanical action that leads to the linear wave equation.
+
 The field equation is obtained by varying the action with fixed spatial endpoints and fixed configurations at the initial and final times. Explicitly,
 \[
  \begin{aligned}
@@ -116,7 +168,12 @@ The field equation is obtained by varying the action with fixed spatial endpoint
  &=\int_{t_1}^{t_2}\int_0^\ell(-\rho y_{tt}+Ty_{xx})\eta\,dx\,dt,
  \end{aligned}
 \]
-with the temporal and spatial boundary terms zero. Thus stationarity gives
+The boundary terms discarded in the two integrations by parts are
+\[
+ \left[\int_0^\ell\rho y_t\eta\,dx\right]_{t_1}^{t_2}
+ -\int_{t_1}^{t_2}[Ty_x\eta]_0^\ell\,dt=0.
+\]
+The first vanishes because the endpoint configurations in time are fixed, and the second because the string is held fixed in space. For a free spatial endpoint the natural condition would instead be $Ty_x=0$. Thus stationarity gives
 \[
  \boxed{\rho y_{tt}=Ty_{xx},\qquad c=\sqrt{T/\rho}.}
 \]
@@ -126,6 +183,14 @@ With $u=x-ct$, $v=x+ct$, the chain rule gives $\partial_t=-c\partial_u+c\partial
 \]
 The wave equation is $y_{uv}=0$, giving $y=F(x-ct)+G(x+ct)$, a sum of right- and left-moving waves. The endpoint conditions impose $F(-ct)+G(ct)=0$ and $F(\ell-ct)+G(\ell+ct)=0$. For instance the standing waves $\sin(n\pi x/\ell)\cos(n\pi ct/\ell)$ satisfy both conditions; the general mode expansion is developed in IB Methods.
 
+\paragraph{Energy and modes.}
+Multiply the wave equation by $y_t$ and integrate over $x$:
+\[
+ \frac{d}{dt}\left[\frac12\int_0^\ell
+ (\rho y_t^2+Ty_x^2)\,dx\right]=[Ty_ty_x]_0^\ell=0.
+\]
+This is conservation of kinetic plus elastic energy. More explicitly, separation $y=X(x)u(t)$ gives $X''+k^2X=0$, $u''+c^2k^2u=0$. The fixed ends give $k=n\pi/\ell$ and $X=\sin(n\pi x/\ell)$. Each spatial mode behaves as an oscillator of angular frequency $\omega_n=cn\pi/\ell$.
+
 \subsection{Maxwell's equations from an action}
 Two Maxwell equations are $\nabla\cdot\mathbf B=0$ and $\nabla\times\mathbf E=-\partial_t\mathbf B$. On $\mathbb R^3$ (with suitable regularity), the first allows a vector potential $\mathbf B=\nabla\times\mathbf A$. The second then gives
 $\nabla\times(\mathbf E+\partial_t\mathbf A)=0$, so the bracket is a negative gradient. Thus in terms of scalar and vector potentials $\phi,\mathbf A$,
@@ -133,7 +198,12 @@ $\nabla\times(\mathbf E+\partial_t\mathbf A)=0$, so the bracket is a negative gr
  \mathbf E=-\nabla\phi-\partial_t\mathbf A,\qquad
  \mathbf B=\nabla\times\mathbf A.
 \]
-The equations $\nabla\cdot\mathbf B=0$ and $\nabla\times\mathbf E=-\partial_t\mathbf B$ hold identically. The remaining two equations follow from stationarity of
+The vector identities $\nabla\cdot(\nabla\times\mathbf A)=0$ and $\nabla\times\nabla\phi=0$ imply
+\[
+ \nabla\times\mathbf E=-\partial_t(\nabla\times\mathbf A)
+ =-\partial_t\mathbf B.
+\]
+Thus the choice of potentials builds two of Maxwell's equations into the admissible fields. The equations $\nabla\cdot\mathbf B=0$ and $\nabla\times\mathbf E=-\partial_t\mathbf B$ hold identically. The remaining two equations follow from stationarity of
 \[
  S=\int dt\int d^3x\left(
  \tfrac{\varepsilon_0}{2}|\mathbf E|^2
@@ -158,6 +228,14 @@ For the scalar variation, use $-\mathbf E\cdot\nabla\delta\phi=-\nabla\cdot(\mat
 For $\delta\mathbf A$, $\delta\mathbf E=-\partial_t\delta\mathbf A$ and
 $\delta\mathbf B=\nabla\times\delta\mathbf A$.
 
+The magnetic term can be checked in index notation:
+\[
+ B_i\epsilon_{ijk}\partial_j\delta A_k
+ =\partial_j(B_i\epsilon_{ijk}\delta A_k)
+ -(\partial_j B_i)\epsilon_{ijk}\delta A_k.
+\]
+Since $\epsilon_{ijk}=-\epsilon_{kji}$, the second term is $(\nabla\times\mathbf B)_k\delta A_k$. This gives the curl with the correct sign after the spatial divergence is discarded.
+
 The electric term is
 $-\mathbf E\cdot\partial_t\delta\mathbf A=-\partial_t(\mathbf E\cdot\delta\mathbf A)+\partial_t\mathbf E\cdot\delta\mathbf A$. The first term integrates to zero at the time boundaries. Integrate by parts in time and use $\nabla\cdot(\delta\mathbf A\times\mathbf B)=\mathbf B\cdot\nabla\times\delta\mathbf A-\delta\mathbf A\cdot\nabla\times\mathbf B$:
 \[
@@ -170,5 +248,23 @@ The variations are independent; hence
  \boxed{\nabla\cdot\mathbf E=\frac{\rho}{\varepsilon_0},\qquad
  \nabla\times\mathbf B=\mu_0\mathbf j+\mu_0\varepsilon_0\partial_t\mathbf E.}
 \]
-Taking the divergence of the latter and using the former gives charge conservation $\partial_t\rho+\nabla\cdot\mathbf j=0$.
+Taking the divergence of the latter and using the former gives charge conservation:
+\[
+ 0=\mu_0\nabla\cdot\mathbf j+\mu_0\varepsilon_0\partial_t(\nabla\cdot\mathbf E)
+ =\mu_0(\nabla\cdot\mathbf j+\partial_t\rho).
+\]
+
+\paragraph{Gauge freedom (extension).}
+The potentials are not unique. For a smooth scalar $\chi$,
+\[
+ \mathbf A^*=\mathbf A+\nabla\chi,\qquad
+ \phi^*=\phi-\partial_t\chi
+\]
+leave $\mathbf E$ and $\mathbf B$ unchanged. The source part of the action changes by the integral of
+\[
+ \mathbf j\cdot\nabla\chi+\rho\partial_t\chi
+ =\nabla\cdot(\chi\mathbf j)+\partial_t(\chi\rho)
+ -\chi(\nabla\cdot\mathbf j+\partial_t\rho).
+\]
+For conserved sources this is a boundary term. This is another example of a symmetry of an action up to a divergence, now for a field rather than a finite-dimensional mechanical system.
 

@@ -6,6 +6,8 @@ We seek a sufficient criterion for positivity of
  Q[\eta]=\int_a^b(\rho\eta'^2+\sigma\eta^2)\,dx,\qquad \rho>0,
  \quad\eta(a)=\eta(b)=0.
 \]
+The Legendre condition controls the sign of the highest derivative term. Even if $\rho>0$, $\sigma$ may be negative, so the sign of $Q$ is not immediate. Section~11 resolved this through a spectral problem. Here the goal is to transform the entire integrand into a square by introducing an auxiliary function; its existence will be tested through a linear ODE.
+
 For any smooth $\phi$, $\int_a^b(\phi\eta^2)'\,dx=0$. Adding this integral to $Q$ gives
 \[
  \begin{aligned}
@@ -17,14 +19,19 @@ For any smooth $\phi$, $\int_a^b(\phi\eta^2)'\,dx=0$. Adding this integral to $Q
  \right]dx.
  \end{aligned}
 \]
-To eliminate the last term we require $\phi'+\sigma=\phi^2/\rho$, a Riccati equation. If a regular solution exists, the remaining integral is a square. It vanishes only when
+The added total derivative does not change the functional but introduces a mixed term $2\phi\eta\eta'$ that can be used in completing the square. A choice with $\sigma+\phi'-\phi^2/\rho\ge0$ already proves nonnegativity. To eliminate the last term we require $\phi'+\sigma=\phi^2/\rho$, a Riccati equation. If a regular solution exists, the remaining integral is a square. It vanishes only when
 \[
  \eta'+\frac\phi\rho\eta=0\quad\Longrightarrow\quad
  \eta(x)=C\exp\left(-\int_a^x\frac{\phi(t)}{\rho(t)}\,dt\right).
 \]
-The endpoint condition $\eta(a)=0$ forces $C=0$. The Riccati equation is nonlinear, but the logarithmic derivative substitution $\phi=-\rho u'/u$ replaces it by a linear equation, provided $u$ does not vanish:
+The endpoint condition $\eta(a)=0$ forces $C=0$. The endpoint condition can be applied to this explicit exponential because its coefficient is regular throughout the interval. A singular solution of the Riccati equation may invalidate that argument. The Riccati equation is nonlinear, but the logarithmic derivative substitution $\phi=-\rho u'/u$ replaces it by a linear equation, provided $u$ does not vanish:
 \[
  \phi'=-\frac{(\rho u')'}u+\rho\frac{u'^2}{u^2}.
+\]
+Substitute into $\phi'+\sigma=\phi^2/\rho$:
+\[
+ -\frac{(\rho u')'}u+\rho\frac{u'^2}{u^2}+\sigma
+ =\rho\frac{u'^2}{u^2}.
 \]
 Cancelling the quadratic terms yields the linear equation
 \[
@@ -32,12 +39,22 @@ Cancelling the quadratic terms yields the linear equation
 \]
 This is the Jacobi equation; it is precisely the Sturm--Liouville equation at eigenvalue zero, without prescribed endpoint conditions on $u$.
 
+Conversely, given a regular Riccati solution $\phi$, the first-order equation $u'/u=-\phi/\rho$ produces the nonvanishing function
+\[
+ u(x)=\exp\left(-\int_a^x\frac{\phi(t)}{\rho(t)}\,dt\right).
+\]
+It solves the Jacobi equation. Thus a regular Riccati solution and a nowhere-zero Jacobi solution are equivalent for $\rho>0$.
+
 It is also the equation for infinitesimal deformations of a stationary curve through nearby stationary curves. Indeed, linearize $f_y-(f_{y'})'=0$ at $y$ in direction $u$:
 \[
  f_{yy}u+f_{yy'}u'-\frac{d}{dx}(f_{y'y}u+f_{y'y'}u')
  =\sigma u-(\rho u')'=0.
 \]
-The mixed derivative terms cancel. This explains why the same coefficients arise in both the second variation and the linearized Euler--Lagrange equation.
+Indeed,
+\[
+ \frac{d}{dx}(f_{y'y}u)=(f_{y'y})'u+f_{y'y}u',
+\]
+so the $u'$ term cancels $f_{yy'}u'$ by symmetry of the Hessian. The mixed derivative terms cancel. This explains why the same coefficients arise in both the second variation and the linearized Euler--Lagrange equation.
 \begin{thm}[Jacobi sufficient condition]
 Suppose $\rho>0$ on the closed interval, the coefficients are regular, and the Jacobi equation has a solution $u$ with no zeros on $[a,b]$. Then $Q$ is positive and coercive on nonzero fixed-endpoint variations.
 \end{thm}
@@ -47,23 +64,89 @@ The preceding calculation gives
  Q[\eta]=\int_a^b \rho\left(\eta'-\frac{u'}u\eta\right)^2\,dx
  =\int_a^b \rho u^2\left(\frac{\eta}{u}\right)'^{\!2}\,dx.
 \]
-If the integral vanishes, $\eta/u$ is constant, hence zero by the endpoint conditions. More quantitatively, $\rho u^2$ has a positive lower bound. Poincaré's inequality applied to $\eta/u$, which vanishes at both endpoints, controls its $L^2$ norm by the derivative norm. Since $u,u'$ are bounded, this controls both $\int\eta^2$ and $\int\eta'^2$. Thus $Q$ is coercive.
+Equivalently put $\eta=uv$ (well-defined since $u\ne0$), so that $\eta'=u'v+uv'$ and the expression in the first square is just $uv'$. If the integral vanishes, $\eta/u$ is constant, hence zero by the endpoint conditions. For a uniform bound, set $m=\min_{[a,b]}\rho u^2>0$, $M=\max|u|$, $N=\max|u'|$ and $C=(b-a)^2/\pi^2$. Poincar\'e gives $\int v^2\le C\int v'^2$; then
+\[
+ \begin{aligned}
+ \int\eta^2&\le M^2 C\int v'^2,\\
+ \int\eta'^2&\le 2(N^2C+M^2)\int v'^2.
+ \end{aligned}
+\]
+Since $Q\ge m\int v'^2$, we have a uniform positive lower bound relative to $\int(\eta^2+\eta'^2)$. Thus $Q$ is coercive. By the local minimum criterion of Section~11 the stationary curve is a strict $C^1$ local minimiser.
 \end{proof}
+\newpage
 \begin{eg}
 For $I[y]=\tfrac12\int_0^\ell(y'^2-y^2)\,dx$, the Jacobi equation is $u''+u=0$. Its nonzero solutions are $u=A\sin(x-x_0)$. Consecutive zeros are $\pi$ apart, so a solution nonvanishing on the entire closed interval exists if and only if $\ell<\pi$.
 This recovers the positive second-variation case without computing the spectrum.
 
-For example, $u(x)=\cos(x-\ell/2)$ is strictly positive on $[0,\ell]$ when $\ell<\pi$. At $\ell=\pi$ every nonzero solution has a zero somewhere on the closed interval. The particular solution $u=\sin x$ vanishes at $0$ and $\pi$; this is a zero mode of the fixed-endpoint second variation. Such a second zero of a nontrivial Jacobi solution initially vanishing at the first endpoint is called a conjugate point. In this example it marks exactly the loss of strict positivity. Failure of the sufficient condition alone does not prove non-minimality; the negative direction for $\ell>\pi$ was established in the previous section.
+For example, $u(x)=\cos(x-\ell/2)$ is strictly positive on $[0,\ell]$ when $\ell<\pi$. The corresponding Riccati solution is $\phi=\tan(x-\ell/2)$, which remains finite on the closed interval. The square identity becomes
+\[
+ \int_0^\ell(\eta'^2-\eta^2)\,dx
+ =\int_0^\ell(\eta'+\tan(x-\ell/2)\eta)^2\,dx.
+\]
+The simple choice of phase centres the positive half-period on the interval. At $\ell=\pi$ every nonzero solution has a zero somewhere on the closed interval. The particular solution $u=\sin x$ vanishes at $0$ and $\pi$; this is a zero mode of the fixed-endpoint second variation. Such a second zero of a nontrivial Jacobi solution initially vanishing at the first endpoint is called a conjugate point. In this example it marks exactly the loss of strict positivity. Failure of the sufficient condition alone does not prove non-minimality; the negative direction for $\ell>\pi$ was established in the previous section.
 \begin{center}
 \begin{tikzpicture}[scale=.65]
 \draw[->] (-.4,0)--(4.5,0) node[right] {$x$};
 \draw[->] (0,-.4)--(0,1.5) node[above] {$u$};
-\draw[thick,domain=-.3:4,samples=70] plot (\x,{sin((\x+.3)*180/pi)});
-\draw[dashed] (2.3,0) node[below] {$\ell$}--(2.3,{sin(2.6*180/pi)});
-\fill (-.3,0) circle (1.4pt) ({pi-.3},0) circle (1.4pt);
-\draw[<->] (-.3,-.32)--({pi-.3},-.32) node[midway,below] {$\pi$};
+\draw[thick,domain=0:4,samples=70] plot (\x,{sin(\x*180/pi)});
+\draw[dashed] (2.3,0) node[below] {$\ell$}--(2.3,{sin(2.3*180/pi)});
+\fill (0,0) circle (1.4pt) ({pi},0) circle (1.4pt);
+\draw[<->] (0,-.32)--({pi},-.32) node[midway,below] {$\pi$};
 \end{tikzpicture}
 \end{center}
 
 \end{eg}
+
+\begin{eg}[A variable leading coefficient]
+On $[1,b]$, $b>1$, consider $I[y]=\frac12\int_1^b(x^2y'^2-\frac14y^2)\,dx$ with fixed endpoint values. Then $\rho=x^2$, $\sigma=-1/4$, and the simple sign criterion of Section~11 is unavailable. The Jacobi equation is
+\[
+ -(x^2u')'-\tfrac14u=0
+ \quad\Longleftrightarrow\quad x^2u''+2xu'+\tfrac14u=0.
+\]
+This is an equidimensional equation (IA Differential Equations). Trial $u=x^r$ gives $r(r-1)+2r+1/4=(r+1/2)^2=0$. Choose the positive solution $u=x^{-1/2}$. Then $\phi=-x^2u'/u=x/2$, and
+\[
+ \int_1^b\left(x^2\eta'^2-\tfrac14\eta^2\right)dx
+ =\int_1^b x^2\left(\eta'+\frac{\eta}{2x}\right)^2dx.
+\]
+The right-hand side is strictly positive for nonzero fixed-endpoint variations. The criterion proves strict minimality at a stationary curve despite the negative coefficient $\sigma$. In this quadratic example the exact change about stationarity is the second variation, so the minimum is global as well.
+\end{eg}
+
+\newpage
+\subsection{Conjugate points and nearby extremals}
+A useful way to investigate whether a Jacobi solution can remain nonzero is to solve the initial-value problem
+\[
+ -(\rho u')'+\sigma u=0,\qquad u(a)=0,\quad u'(a)=1.
+\]
+If $u(c)=0$ for some $c>a$, then $c$ is conjugate to $a$. The solution is nontrivial by its initial derivative. In a regular problem any zero is simple: otherwise uniqueness for the linear ODE with data $u(c)=u'(c)=0$ would force $u\equiv0$.
+
+\paragraph{Geometric interpretation.}
+Suppose $y(x;A)$ is a differentiable family of Euler--Lagrange solutions with fixed $y(a;A)$ and initial slope $y'(a;A)=A$. Differentiating the Euler--Lagrange equation with respect to $A$ shows that $u=\partial_A y$ is the Jacobi solution with the above initial data. Thus $u(c)=0$ means the endpoint value at $c$ is insensitive to the initial slope to first order.
+
+For $y''+y=0$ and $y(0)=y_0$, the family is $y(x;A)=y_0\cos x+A\sin x$, so $u=\sin x$. Every member of the family reaches the same value $-y_0$ at $x=\pi$, regardless of its initial slope.
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\draw[->] (-.3,0)--(4.1,0) node[right]{$x$};
+\draw[->] (0,-1.6)--(0,1.6) node[above]{$y$};
+\foreach \a in {-1.2,-.6,.6,1.2}{
+ \draw[thick,domain=0:3.14159,samples=50] plot (\x,{\a*sin(\x*180/pi)});
+}
+\fill (0,0) circle (1.4pt) node[below left]{$0$};
+\fill (pi,0) circle (1.4pt) node[below right]{$\pi$};
+\node[above] at (1.57,2.05){nearby extremals ($y_0=0$)};
+\end{tikzpicture}
+\end{center}
+
+For a regular problem with $\rho>0$, if this initial-value Jacobi solution has no further zero on $(a,b]$, it implies the sufficient condition of the preceding theorem. To see this, take an independent Jacobi solution $w$ with $w(a)=1$, $w'(a)=0$. Then $u>0$ on $(a,b]$ and $w>0$ near $a$. On a compact subinterval away from $a$, $u$ has a positive minimum while $w$ is bounded. Hence $u+\epsilon w>0$ on the whole of $[a,b]$ for sufficiently small positive $\epsilon$. This constructs a Jacobi solution without zeros, as required.
+
+\paragraph{Comparison of the tests.}
+\[
+ \begin{array}{ll}
+ \rho<0\text{ somewhere}&\text{not a minimum},\\
+ \rho>0,\ \sigma\ge0&\text{strict local minimum},\\
+ \rho>0,\ \lambda_1>0&\text{strict local minimum},\\
+ \rho>0,\ \lambda_1<0&\text{not a minimum},\\
+ \rho>0,\ u\ne0\text{ on }[a,b]&\text{strict local minimum}
+ \end{array}
+\]
+Here $\lambda_1$ is the lowest Dirichlet eigenvalue for the second-variation operator; $u$ in the last line solves the Jacobi equation, not necessarily the Dirichlet problem. The regularity and fixed-endpoint hypotheses of the preceding results are understood. A zero eigenvalue alone is inconclusive, as is simply failing a sufficient condition.
 
