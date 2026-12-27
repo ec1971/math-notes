@@ -1,159 +1,846 @@
 \section{Green's functions}
-\subsection{Static string and superposition}
-For a light string with fixed ends $0,1$, a downward concentrated load $mg$ at $\xi$ produces a piecewise straight shape (small slope). Let $h=y(\xi)<0$. The slopes are $h/\xi$ to the left and $-h/(1-\xi)$ to the right. At the load, the vertical components of the tensions are $-Th/\xi$ and $-Th/(1-\xi)$, both upwards. Balancing their sum with the weight,
+
+\subsection{Static forces on a string}
+
+In Section 2 we represented the inverse of a differential
+operator by an integral kernel, constructed from its eigenfunctions.
+The delta function gives another way to identify that kernel:
+first find the response to a unit point source, then superpose
+point-source responses to obtain the response to an arbitrary source.
+
+Consider a string of unit horizontal length, fixed at both ends,
+with constant tension \(T\) and mass per unit length \(\mu\).
+Take the vertical displacement \(y\) positive upwards. In the
+small-slope approximation, the vertical components of the tensions
+on an element \([x,x+dx]\) have resultant
 \[
--Ty(\xi)\left(\frac1\xi+\frac1{1-\xi}\right)=mg.
+ T\bigl(y'(x+dx)-y'(x)\bigr)\simeq Ty''(x)\,dx.
 \]
-Therefore $y(x)=-(mg/T)G(x,\xi)$, where
+The weight of the element is \(\mu g\,dx\), acting downwards.
+In static equilibrium,
 \[
-G(x,\xi)=\begin{cases}x(1-\xi),&x\leq\xi,\\
-\xi(1-x),&x\geq\xi.\end{cases}
+ Ty''-\mu g=0,\qquad y(0)=y(1)=0.
 \]
+Equivalently write
+\[
+ -y''=f(x),\qquad f(x)=-\frac{\mu g}{T}.
+\]
+For constant \(\mu\), direct integration gives
+\[
+ y(x)=\frac{\mu g}{2T}x^2+Ax+B.
+\]
+The endpoint conditions imply \(B=0,\ A=-\mu g/(2T)\), hence
+\[
+ \boxed{y(x)=-\frac{\mu g}{2T}x(1-x).}
+\]
+The solution is parabolic, with the largest downward deflection
+at the midpoint.
+
 \begin{center}
-\begin{tikzpicture}[x=6cm,y=3cm]
-\draw (0,0)--(1,0);
-\draw[thick,blue] (0,0)--(.4,-.24)--(1,0);
-\draw[dashed] (.4,0) node[above]{$\xi$}--(.4,-.24);
-\draw[->,thick] (.4,-.24)--(.4,-.4) node[below]{$mg$};
-\fill (0,0) circle(1.2pt) (1,0) circle(1.2pt);
-\node[above] at (0,0){$0$};\node[above] at (1,0){$1$};
+\begin{tikzpicture}[x=6cm,y=3.3cm,font=\small]
+\draw[->] (-.06,0)--(1.13,0) node[right]{$x$};
+\draw[->] (0,-.04)--(0,.25) node[above]{$y$};
+\draw[thick,domain=0:1,samples=90] plot(\x,{-1.13*\x*(1-\x)});
+\foreach \x in {.15,.35,.55,.75,.9}{
+ \draw[->,black!65] (\x,{-1.13*\x*(1-\x)})--++(0,-.14);}
+\fill (0,0) circle(1.4pt) (1,0) circle(1.4pt);
+\node[above] at (1,0){$1$}; \node[left] at (0,0){$0$};
+\node at (.5,-.52){distributed weight};
 \end{tikzpicture}
 \end{center}
-The kernel satisfies $-G_{xx}=\delta(x-\xi)$: its slopes are $1-\xi$ and $-\xi$, with jump $-1$. In the sign convention $-y''=f$, a downward point load has source $f=-(mg/T)\delta(x-\xi)$. For a distributed load, divide the string into small intervals of length $\Delta\xi_i$. The interval about $\xi_i$ contributes approximately $f(\xi_i)G(x,\xi_i)\Delta\xi_i$. By linearity, summing the displacements and passing to the integral gives
-\[
-y(x)=\int_0^1G(x,\xi)f(\xi)\,d\xi.
-\]
-For a massive string of uniform density $\mu$, $f=-\mu g/T$ is constant, and
-\[
-y(x)=-\frac{\mu g}{T}\left((1-x)\int_0^x\xi\,d\xi+x\int_x^1(1-\xi)\,d\xi\right)
-=-\frac{\mu g}{2T}x(1-x).
-\]
-This agrees with directly integrating the static equation.
 
-\subsection{Definition and construction for BVPs}
-Let $\mathcal L=\alpha(x)d^2/dx^2+\beta(x)d/dx+\gamma(x)$, $\alpha\ne0$, with smooth coefficients. Fix homogeneous boundary conditions at $a,b$ and assume the associated homogeneous problem has only the zero solution.
-\begin{defi}
-The Green's function is the solution of
+If \(\mu\) varies along the string, the equation can still be
+integrated for a given \(\mu(x)\). Instead, we seek a reusable
+formula which makes the linear dependence on the load explicit.
+
+\subsubsection{Response to a point mass}
+
+Replace the massive string by a light string carrying a mass
+\(m\) at horizontal position \(x=\xi\), \(0<\xi<1\). Away from the
+mass the vertical force density is zero; hence \(y''=0\) and the
+two sections of the string are straight. Writing
+\(h=y(\xi)<0\), their slopes are \(h/\xi\) and
+\(-h/(1-\xi)\).
+
+\begin{center}
+\begin{tikzpicture}[x=6.6cm,y=3.5cm,font=\small]
+\draw[black!50] (0,0)--(1,0);
+\draw[thick] (0,0)--(.42,-.25)--(1,0);
+\draw[dashed] (.42,0)--(.42,-.25);
+\draw[->,thick] (.42,-.25)--(.19,-.113) node[above left]{$T$};
+\draw[->,thick] (.42,-.25)--(.69,-.134) node[above right]{$T$};
+\draw[->,thick] (.42,-.25)--(.42,-.48) node[below]{$mg$};
+\fill (0,0) circle(1.5pt) (1,0) circle(1.5pt)
+ (.42,-.25) circle(1.5pt);
+\node[above] at (0,0){$0$};\node[above] at (1,0){$1$};
+\node[above] at (.42,0){$\xi$};
+\node[left] at (.39,-.32){$h$};
+\end{tikzpicture}
+\end{center}
+
+In the small-slope approximation the upward components of the
+two tensions at the mass are \(-Th/\xi\) and
+\(-Th/(1-\xi)\). Balancing them against the weight,
 \[
-\boxed{\mathcal L_xG(x,\xi)=\delta(x-\xi)}
+ -Th\left(\frac1\xi+\frac1{1-\xi}\right)=mg,
+ \qquad
+ h=-\frac{mg}{T}\xi(1-\xi).
 \]
-satisfying the homogeneous boundary conditions in its first variable.
+The displacement is determined everywhere by this height and the
+endpoint conditions:
+\[
+ y(x)=\begin{cases}
+ (h/\xi)x,&0\leq x\leq\xi,\\
+ (h/(1-\xi))(1-x),&\xi\leq x\leq1.
+ \end{cases}
+\]
+Substituting \(h\), we obtain \(y(x)=-(mg/T)G(x,\xi)\),
+where
+\[
+ \boxed{G(x,\xi)=
+ \begin{cases}
+ x(1-\xi),&x\leq\xi,\\
+ \xi(1-x),&x\geq\xi.
+ \end{cases}}
+\]
+The factor \(-mg/T\) carries all the dependence on the strength
+of the load. The function \(G\) depends only on the positions
+of the source and observation point, and on the fixed-end
+geometry. It is the response to a unit source for \(-d^2/dx^2\),
+rather than literally the displacement caused by a mass of one
+unit (which includes the physical factor \(-g/T\)).
+
+Indeed, \(G\) is continuous and has left and right slopes
+\(1-\xi\) and \(-\xi\). By the distributional jump formula of
+Section 6,
+\[
+ [G_x]_\xi=-1,\qquad -G_{xx}(x,\xi)=\delta(x-\xi).
+\]
+It also vanishes at both endpoints. Thus
+\(-y''=-(mg/T)\delta(x-\xi)\), as expected.
+
+\subsubsection{From point loads to distributed loads}
+
+Partition the interval into short pieces of length
+\(\Delta\xi_i\). Approximate the mass in piece \(i\) by a
+point mass \(\Delta m_i\simeq\mu(\xi_i)\Delta\xi_i\) at \(\xi_i\).
+The resulting solution is, by linearity,
+\[
+ y_N(x)=\sum_i\left(-\frac{g\Delta m_i}{T}\right)G(x,\xi_i)
+ \simeq\sum_i f(\xi_i)G(x,\xi_i)\Delta\xi_i,
+\quad f(\xi)=-\frac{\mu(\xi)g}{T}.
+\]
+In the continuum limit this becomes
+\[
+ \boxed{y(x)=\int_0^1G(x,\xi)f(\xi)\,d\xi.}
+\]
+In this expression \(x\) is fixed, while \(\xi\) ranges over
+all the possible source locations.
+
+For the uniform mass density, split the integral according as
+\(\xi<x\) or \(\xi>x\) (notice that \(\xi\), not \(x\), is now
+the integration variable):
+\[
+ \begin{aligned}
+ y(x)
+ &=-\frac{\mu g}{T}\left[
+ (1-x)\int_0^x\xi\,d\xi+x\int_x^1(1-\xi)\,d\xi\right]\\
+ &=-\frac{\mu g}{T}
+ \left[\frac{x^2(1-x)}2+\frac{x(1-x)^2}2\right]\\
+ &=-\frac{\mu g}{2T}x(1-x),
+ \end{aligned}
+\]
+recovering the direct solution. The same kernel works without
+change for any continuous \(f\); only the weighting of the
+point-source responses changes.
+
+\subsection{Green's functions for boundary value problems}
+
+Consider a second-order linear differential operator on
+\([a,b]\),
+\[
+ \mathcal L y=\alpha(x)y''+\beta(x)y'+\gamma(x)y,
+ \qquad \alpha(x)\ne0.
+\]
+Assume the coefficients are sufficiently smooth on \([a,b]\)
+and impose homogeneous Dirichlet data \(y(a)=y(b)=0\).
+More generally, the construction below works for separated
+linear homogeneous endpoint conditions.
+
+\begin{defi}[Green's function]
+For each \(\xi\in(a,b)\), a Green's function for
+\(\mathcal L\) and the given homogeneous boundary conditions
+is a function \(G(x,\xi)\) such that
+\[
+ \boxed{\mathcal L_xG(x,\xi)=\delta(x-\xi)}
+\]
+in the distributional sense, satisfying the boundary conditions
+in its first variable \(x\). The subscript on \(\mathcal L_x\)
+emphasises that \(\xi\) is held fixed.
 \end{defi}
-Then the solution of $\mathcal L y=f$ is
-\[
-\boxed{y(x)=\int_a^b G(x,\xi)f(\xi)\,d\xi.}
-\]
-Applying $\mathcal L_x$ under the integral and sampling gives $f(x)$; the boundary conditions hold by construction.
 
-For fixed $\xi$ in the interior, write $G=G_-$ on the left and $G_+$ on the right. Four conditions determine the kernel:
-\begin{enumerate}
-\item $\mathcal L G_\pm=0$ away from $\xi$.
-\item $G_-$ satisfies the left boundary condition, $G_+$ the right.
-\item $[G]_\xi=0$. A nonzero jump would produce $\alpha(\xi)[G]_\xi\delta'$ in $\mathcal L G$, absent from the forcing.
-\item $[G_x]_\xi=1/\alpha(\xi)$. After imposing continuity, the singular term is $\alpha(\xi)[G_x]_\xi\delta$. Equivalently, integrate across the source and shrink the interval.
-\end{enumerate}
+\begin{prop}[Integral representation of the solution]
+If the homogeneous boundary value problem has only the zero
+solution, and the Green's function exists, then for continuous
+\(f\) the solution of \(\mathcal L y=f\) with the prescribed
+homogeneous boundary conditions is
+\[
+ \boxed{y(x)=\int_a^bG(x,\xi)f(\xi)\,d\xi.}
+\]
+\end{prop}
+\begin{proof}
+The mechanism is the identity
+\(f(x)=\int_a^b \delta(x-\xi)f(\xi)\,d\xi\).
+By linearity, the response to this superposition of sources is
+the corresponding superposition of responses. Applying
+\(\mathcal L_x\) to the proposed solution under the integral,
+in the distributional sense, gives
+\[
+ \mathcal L y=\int_a^b\mathcal L_xG(x,\xi)f(\xi)\,d\xi
+ =\int_a^b\delta(x-\xi)f(\xi)\,d\xi=f(x).
+\]
+The boundary conditions hold because each \(G(\,\cdot\,,\xi)\)
+satisfies them. Uniqueness follows by subtracting any two
+solutions. A direct classical verification by differentiating
+the split integral is given below.
+\end{proof}
 
-\subsubsection{Wronskian formula}
-Let $y_-$ and $y_+$ be nonzero homogeneous solutions satisfying the left and right boundary conditions respectively. They are independent by the uniqueness assumption. Seek $G_-=Cy_-$, $G_+=Dy_+$. Matching gives
-\[
-Cy_-(\xi)=Dy_+(\xi),\qquad
-Dy_+'(\xi)-Cy_-'(\xi)=\frac1{\alpha(\xi)}.
-\]
-The unknown coefficients appear linearly:
-\[
- \begin{pmatrix}y_-&-y_+\\-y_-'&y_+'\end{pmatrix}_{x=\xi}
- \begin{pmatrix}C\\D\end{pmatrix}
- =\begin{pmatrix}0\\1/\alpha(\xi)\end{pmatrix}.
-\]
-The determinant is the Wronskian $W=y_-y_+'-y_-'y_+$. It does not vanish on the interval by independence and Abel's identity. Inverting the matrix gives
-\[
- C=\frac{y_+(\xi)}{\alpha(\xi)W(\xi)},\qquad
- D=\frac{y_-(\xi)}{\alpha(\xi)W(\xi)}.
-\]
-This derivation does not divide by either homogeneous solution, which may individually vanish at $\xi$. Hence
-\[
-\boxed{G(x,\xi)=
-\frac1{\alpha(\xi)W(\xi)}
-\begin{cases}y_-(x)y_+(\xi),&x\leq\xi,\\
-y_-(\xi)y_+(x),&x\geq\xi.\end{cases}}
-\]
-Thus
-\[
-y(x)=y_+(x)\int_a^x\frac{y_-(\xi)f(\xi)}{\alpha W}\,d\xi
-+y_-(x)\int_x^b\frac{y_+(\xi)f(\xi)}{\alpha W}\,d\xi.
-\]
-In the denominators $\alpha,W$ are evaluated at $\xi$. The split occurs at the observation point $x$.
+Thus \(\mathcal L^{-1}\) is an integral operator on the source,
+with kernel \(G\). It is the continuous analogue of a matrix
+inverse: the response to the unit source \(\delta(x-\xi)\)
+plays the role of a column of the inverse matrix. Importantly,
+the inverse depends not merely on the differential expression
+\(\mathcal L\), but also on the boundary conditions.
 
-Differentiating this expression illustrates the matching mechanism. If the two integrals are denoted $I_-(x),I_+(x)$, the terms from differentiating their limits in $y'=y_+'I_-+y_-'I_++y_+I_-'+y_-I_+'$ cancel by continuity of $G$. On differentiating again the extra term is
+\subsubsection{Matching conditions at the source}
+
+Since the right-hand side vanishes off \(\xi\), write
 \[
- y_+' I_-'+y_-' I_+'=\frac{(y_+'y_--y_-'y_+)f}{\alpha W}=\frac f\alpha.
+ G(x,\xi)=\begin{cases}
+ G_-(x,\xi),&a\leq x<\xi,\\
+ G_+(x,\xi),&\xi<x\leq b.
+ \end{cases}
 \]
-All remaining terms in $\mathcal Ly$ vanish because $\mathcal Ly_\pm=0$. Thus $\mathcal Ly=f$ also follows directly from the ordinary integral expression.
+The two pieces solve the ordinary homogeneous equation.
+For each fixed \(\xi\) we have four scalar conditions:
+the left endpoint condition, the right endpoint condition,
+and two matching conditions at the source.
 
-Abel's identity follows directly from the homogeneous ODE:
+\begin{prop}[Junction conditions]
+For the second-order operator above the required matching
+conditions are
 \[
-W'=y_-y_+''-y_-''y_+=-\frac{\beta}{\alpha}W.
+ \boxed{[G]_\xi=0,\qquad [G_x]_\xi=\frac1{\alpha(\xi)},}
 \]
-If the operator is in self-adjoint form ($\beta=\alpha'$), then
-$(\alpha W)'=\alpha'W+\alpha W'=0$. Consequently the denominator in the Wronskian formula is constant and its numerator is $y_-(\min(x,\xi))y_+(\max(x,\xi))$. Both are unchanged by interchanging $x$ and $\xi$, proving reciprocity $G(x,\xi)=G(\xi,x)$.
-
-For a general operator one instead has $\alpha(\xi)W(\xi)G(x,\xi)=\alpha(x)W(x)G(\xi,x)$. Transforming to self-adjoint form introduces the corresponding integrating factor; the kernel for the original differential equation need not itself be symmetric.
-
-\begin{eg}
-For $-y''=f$, $y(0)=y(1)=0$, choose $y_-=x$, $y_+=1-x$. Then $W=-1$ and $\alpha=-1$, recovering the triangular kernel of Section 7.1.
-\end{eg}
-\begin{eg}
-For $y''-y=f$, $y(0)=y(1)=0$, choose $y_-=\sinh x$, $y_+=\sinh(1-x)$. Then
+where \([G]_\xi=G(\xi^+,\xi)-G(\xi^-,\xi)\) and similarly
+for the derivative.
+\end{prop}
+\begin{proof}
+If \(G\) jumped at \(\xi\), its first distributional derivative
+would contain \([G]_\xi\delta\); its second would contain
+\([G]_\xi\delta'\). Using the jump formulas,
 \[
-W=-\sinh x\cosh(1-x)-\cosh x\sinh(1-x)=-\sinh1.
+ \begin{aligned}
+ G_x&=(G_x)_{\mathrm{pw}}+[G]_\xi\delta,\\
+ G_{xx}&=(G_{xx})_{\mathrm{pw}}+[G_x]_\xi\delta
+                          +[G]_\xi\delta'.
+ \end{aligned}
+\]
+Even with a variable leading coefficient, the coefficient of
+\(\delta'\) in \(\mathcal L G\) is
+\(\alpha(\xi)[G]_\xi\): the identity
+\(\alpha(x)\delta'(x-\xi)=\alpha(\xi)\delta'(x-\xi)
+-\alpha'(\xi)\delta(x-\xi)\) from Section 6 determines
+the accompanying delta term. The lower-order terms cannot
+cancel a \(\delta'\). Since the right-hand side has none,
+\(\alpha(\xi)[G]_\xi=0\), so \(G\) is continuous.
+The only remaining singular contribution is
+\(\alpha(\xi)[G_x]_\xi\delta(x-\xi)\). Matching the unit
+source gives the desired jump.
+\end{proof}
+
+The derivative condition can also be obtained by integrating the
+equation across the source. For sufficiently smooth coefficients,
+two integrations by parts give
+\[
+ \begin{aligned}
+ \int_{\xi-\epsilon}^{\xi+\epsilon}\mathcal L G\,dx
+ &=\bigl[\alpha G_x+(\beta-\alpha')G\bigr]
+                      _{\xi-\epsilon}^{\xi+\epsilon}\\
+ &\quad+\int_{\xi-\epsilon}^{\xi+\epsilon}
+           (\alpha''-\beta'+\gamma)G\,dx=1.
+ \end{aligned}
+\]
+The last integral tends to zero because \(G\) is bounded and
+the interval shrinks. By continuity of \(G,\alpha,\beta,\alpha'\),
+the second boundary contribution also tends to zero, leaving
+\(\alpha(\xi)[G_x]_\xi=1\). Thus the unit integral of the
+source forces a jump in the first derivative, not in \(G\).
+
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,x=1.05cm,y=.95cm]
+\begin{scope}
+\draw[->] (0,0)--(3.5,0) node[right]{$x$};
+\draw[dashed] (1.55,0) node[below]{$\xi$}--(1.55,1.65);
+\draw[thick] (.15,.3)--(1.55,.78);
+\draw[thick] (1.55,1.45)--(3.25,.4);
+\draw[dotted] (1.15,.78)--(1.55,.78) (1.15,1.45)--(1.55,1.45);
+\draw[<->] (1.15,.78)--(1.15,1.45) node[midway,left]{$[G]$};
+\node at (1.55,-.55){would create a \(\delta'\)};
+\end{scope}
+\begin{scope}[shift={(4.4,0)}]
+\draw[->] (0,0)--(3.5,0) node[right]{$x$};
+\draw[dashed] (1.55,0) node[below]{$\xi$}--(1.55,1.25);
+\draw[thick] (.15,.2)--(1.55,1.25)--(3.25,.75);
+\fill (1.55,1.25) circle(1.4pt);
+\node at (1.55,-.55){continuous; slope jumps};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+The right sketch illustrates a negative derivative jump;
+the actual jump can have either sign, set by \(\alpha(\xi)\).
+
+\subsubsection{Construction using the Wronskian}
+
+Find two nonzero homogeneous solutions \(y_-,y_+\) adapted to
+the endpoint conditions:
+\[
+ \mathcal L y_\pm=0,\qquad y_-(a)=0,\quad y_+(b)=0.
+\]
+For instance, if \(y_1,y_2\) form a basis of homogeneous
+solutions, then \(y_-=y_2(a)y_1-y_1(a)y_2\) satisfies the
+left condition. The analogous combination at \(b\) satisfies
+the right condition. Neither combination is identically zero,
+since the two basis functions cannot both vanish at the same
+point (their Wronskian would vanish).
+
+The left endpoint condition restricts the two-dimensional
+solution space to one dimension, spanned by \(y_-\).
+Similarly the right condition leaves the span of \(y_+\).
+Consequently seek
+\[
+ G_-(x,\xi)=C(\xi)y_-(x),\qquad
+ G_+(x,\xi)=D(\xi)y_+(x).
+\]
+The coefficients depend on the source position only.
+The junction conditions now read
+\[
+ \begin{aligned}
+ C y_-(\xi)-D y_+(\xi)&=0,\\
+ -C y_-'(\xi)+D y_+'(\xi)&=\frac1{\alpha(\xi)}.
+ \end{aligned}
+\]
+These form a two-by-two linear system with coefficient matrix
+\[
+ \begin{pmatrix}
+ y_-(\xi)&-y_+(\xi)\\
+ -y_-'(\xi)&y_+'(\xi)
+ \end{pmatrix}
+\]
+and determinant
+\[
+ W(\xi)=y_-(\xi)y_+'(\xi)-y_-'(\xi)y_+(\xi).
+\]
+
+\begin{prop}[Nonvanishing of the Wronskian]
+If the homogeneous boundary value problem has only the zero
+solution, then \(y_-,y_+\) are independent and \(W(x)\ne0\)
+for all \(x\in[a,b]\).
+\end{prop}
+\begin{proof}
+Dependence would mean that the same nonzero homogeneous
+solution satisfies both endpoint conditions, contrary to the
+assumption. If \(W(x_0)=0\), some nontrivial linear combination
+of \(y_-,y_+\) would have both value and derivative zero at
+\(x_0\). Uniqueness for the homogeneous initial value problem
+would make this combination identically zero, a contradiction.
+\end{proof}
+
+Thus the matching system is invertible. By Cramer's rule,
+\[
+ C(\xi)=\frac{y_+(\xi)}{\alpha(\xi)W(\xi)},\qquad
+ D(\xi)=\frac{y_-(\xi)}{\alpha(\xi)W(\xi)}.
+\]
+There is no need to divide by \(y_-(\xi)\) or \(y_+(\xi)\)
+individually; either may vanish at an interior point.
+We have proved the construction formula
+\[
+ \boxed{G(x,\xi)=\frac1{\alpha(\xi)W(\xi)}
+ \begin{cases}
+ y_-(x)y_+(\xi),&a\leq x\leq\xi,\\
+ y_-(\xi)y_+(x),&\xi\leq x\leq b.
+ \end{cases}}
+\]
+The formula is unchanged by rescaling either \(y_-\) or \(y_+\):
+the same constant multiplies its numerator and denominator.
+
+To apply the integral representation, fix \(x\) and integrate in
+\(\xi\). For \(\xi<x\) we use \(G_+\); for \(\xi>x\) we use
+\(G_-\). The split is illustrated below.
+
+\begin{center}
+\begin{tikzpicture}[x=6.4cm,y=1cm,font=\small]
+\draw[thick] (0,0)--(1,0);
+\fill (0,0) circle(1.3pt) (.43,0) circle(1.7pt) (1,0) circle(1.3pt);
+\node[below] at (0,0){$a$};\node[below] at (.43,0){$x$};
+\node[below] at (1,0){$b$};
+\draw[<->] (0,.34)--(.43,.34) node[midway,above]{$G_+$};
+\draw[<->] (.43,.34)--(1,.34) node[midway,above]{$G_-$};
+\node[below] at (.2,-.48){$\xi<x$};
+\node[below] at (.72,-.48){$\xi>x$};
+\end{tikzpicture}
+\end{center}
+Therefore
+\[
+ \boxed{\begin{aligned}
+ y(x)={}&y_+(x)\int_a^x
+ \frac{y_-(\xi)f(\xi)}{\alpha(\xi)W(\xi)}\,d\xi\\
+ &+y_-(x)\int_x^b
+ \frac{y_+(\xi)f(\xi)}{\alpha(\xi)W(\xi)}\,d\xi.
+ \end{aligned}}
+\]
+Compare variation of parameters: each integral supplies a
+coefficient of a complementary function, with its limits
+chosen to enforce the endpoint data.
+
+\paragraph{Classical verification.}
+Let the first and second integrals in this formula be \(I_-\)
+and \(I_+\), respectively. The fundamental theorem of calculus
+gives
+\[
+ I_-'=\frac{y_-f}{\alpha W},\qquad
+ I_+'=-\frac{y_+f}{\alpha W}.
+\]
+Consequently
+\[
+ y'=y_+'I_-+y_-'I_++\underbrace{y_+I_-'+y_-I_+'}_{=0}.
+\]
+The cancellation of moving-limit terms expresses continuity of
+the kernel at \(x=\xi\). Differentiating again,
+\[
+ \begin{aligned}
+ y''&=y_+''I_-+y_-''I_++y_+'I_-'+y_-'I_+'\\
+ &=y_+''I_-+y_-''I_+
+             +\frac{(y_-y_+'-y_-'y_+)f}{\alpha W}\\
+ &=y_+''I_-+y_-''I_++f/\alpha.
+ \end{aligned}
 \]
 Hence
 \[
-G(x,\xi)=-\frac{\sinh(\min(x,\xi))\sinh(1-\max(x,\xi))}{\sinh1}.
+ \mathcal L y=I_-\mathcal L y_++I_+\mathcal L y_-+f=f.
 \]
-The solution is
+At \(a\), \(I_-(a)=0\) and \(y_-(a)=0\); at \(b\),
+\(I_+(b)=0\) and \(y_+(b)=0\). This proves existence of
+the classical solution under the stated uniqueness assumption.
+
+\subsubsection{Reciprocity and self-adjointness}
+
+\begin{prop}[Abel's identity]
+For two solutions of the homogeneous equation,
 \[
-y=-\frac{\sinh(1-x)}{\sinh1}\int_0^x\sinh\xi f(\xi)\,d\xi
--\frac{\sinh x}{\sinh1}\int_x^1\sinh(1-\xi)f(\xi)\,d\xi.
+ W'=-\frac{\beta}{\alpha}W,\qquad
+ W(x)=W(x_0)\exp\left(-\int_{x_0}^x\frac{\beta(s)}{\alpha(s)}
+ \,ds\right).
 \]
+\end{prop}
+\begin{proof}
+Differentiate \(W=y_-y_+'-y_-'y_+\):
+\[
+ W'=y_-y_+''-y_-''y_+
+ =-\frac{\beta}{\alpha}(y_-y_+'-y_-'y_+).
+\]
+The terms proportional to \(\gamma\) cancel. Solving this
+first-order equation yields the stated identity.
+\end{proof}
+
+If \(\beta=\alpha'\), the operator is in formally self-adjoint
+form,
+\[
+ \mathcal L y=(\alpha y')'+\gamma y.
+\]
+By Abel's identity,
+\[
+ (\alpha W)'=\alpha'W+\alpha W'=(\alpha'-\beta)W=0.
+\]
+The denominator \(\alpha(\xi)W(\xi)\) in the kernel formula
+is therefore constant. Its numerator may be written
+\(y_-(\min(x,\xi))y_+(\max(x,\xi))\), which is unchanged by
+interchanging \(x,\xi\). Hence
+\[
+ \boxed{G(x,\xi)=G(\xi,x)}
+\]
+for the self-adjoint BVP with separated homogeneous boundary
+conditions. The displacement at \(x\) caused by a unit load
+at \(\xi\) equals the displacement at \(\xi\) caused by the
+same load at \(x\).
+
+For general coefficients, the corresponding identity is
+\[
+ \alpha(\xi)W(\xi)G(x,\xi)
+ =\alpha(x)W(x)G(\xi,x).
+\]
+If \(m(x)\) is a positive integrating factor satisfying
+\((m\alpha)'=m\beta\), then \(m\alpha W\) is constant,
+and the preceding relation becomes
+\[
+ m(x)G(x,\xi)=m(\xi)G(\xi,x).
+\]
+Indeed, the operator \(m\mathcal L\) is self-adjoint in
+differential form, and its Green's function is
+\(G(x,\xi)/m(\xi)\), not \(G(x,\xi)\). One must account for
+the factor multiplying the source as well as the operator.
+
+\begin{eg}[The fixed-end string by the Wronskian method]
+For \(-y''=f\), \(y(0)=y(1)=0\), the homogeneous basis is
+\(1,x\). Choose \(y_-=x\) and \(y_+=1-x\). Then
+\[
+ \alpha=-1,\quad W=x(-1)-(1-x)=-1,\quad \alpha W=1.
+\]
+Thus
+\[
+ G(x,\xi)=\begin{cases}
+ x(1-\xi),&x\leq\xi,\\
+ \xi(1-x),&x\geq\xi,
+ \end{cases}
+\]
+the same kernel obtained from the point-mass model and the
+eigenfunction expansion in Section 6.
 \end{eg}
 
-\subsubsection{Inhomogeneous boundary conditions and higher order}
-If the boundary conditions are inhomogeneous, first find a homogeneous-equation solution $y_b$ satisfying them. Then $v=y-y_b$ has homogeneous conditions and $\mathcal L v=f$. For the preceding example with $y(1)=1$ instead, add $\sinh x/\sinh1$.
+\begin{eg}[An inhomogeneous second-order BVP]
+Solve \(y''-y=f(x)\), \(y(0)=y(1)=0\).
+The characteristic roots are \(1,-1\), so choose the
+homogeneous basis functions
+\[
+ y_-(x)=\sinh x,\qquad y_+(x)=\sinh(1-x).
+\]
+These vanish at the respective endpoints.
+Direct matching gives
+\[
+ \begin{aligned}
+ C\sinh\xi&=D\sinh(1-\xi),\\
+ -D\cosh(1-\xi)-C\cosh\xi&=1.
+ \end{aligned}
+\]
+Eliminate \(C\) by multiplying the second equation by
+\(\sinh\xi\) and substituting the first:
+\[
+ -D\bigl[\cosh(1-\xi)\sinh\xi
+       +\sinh(1-\xi)\cosh\xi\bigr]=\sinh\xi.
+\]
+The bracket is \(\sinh1\) by the addition formula. Hence
+\[
+ C=-\frac{\sinh(1-\xi)}{\sinh1},\qquad
+ D=-\frac{\sinh\xi}{\sinh1}.
+\]
+Equivalently the Wronskian is
+\[
+ W=-\sinh x\cosh(1-x)-\cosh x\sinh(1-x)=-\sinh1.
+\]
+Both methods give
+\[
+ \boxed{G(x,\xi)=-\frac1{\sinh1}
+ \begin{cases}
+ \sinh x\,\sinh(1-\xi),&x\leq\xi,\\
+ \sinh\xi\,\sinh(1-x),&x\geq\xi.
+ \end{cases}}
+\]
+The kernel is negative inside the square \(0<x,\xi<1\).
+This sign is consistent with the solution of \(y''-y=1\)
+being negative in the interior.
 
-For an $n$th-order operator with leading coefficient $\alpha$, the matching conditions are continuity of $G,G',\ldots,G^{(n-2)}$, and $[G^{(n-1)}]=1/\alpha(\xi)$ (the first-order case requires only the jump). This eliminates all derivatives of the delta except the required delta itself.
+\begin{center}
+\begin{tikzpicture}[x=6.2cm,y=5cm,font=\footnotesize]
+\draw[->] (-.05,0)--(1.13,0) node[right]{$x$};
+\draw[->] (0,-.34)--(0,.13) node[above]{$G$};
+\foreach \s/\style in {.25/dashed,.5/solid,.75/dotted}{
+ \draw[thick,\style,domain=0:\s,samples=55]
+ plot(\x,{-sinh(\x)*sinh(1-\s)/sinh(1)});
+ \draw[thick,\style,domain=\s:1,samples=55]
+ plot(\x,{-sinh(\s)*sinh(1-\x)/sinh(1)});
+}
+\foreach \s in {.25,.5,.75}{\draw[black!45,dashed] (\s,0)--(\s,{-sinh(\s)*sinh(1-\s)/sinh(1)});}
+\node[above] at (.25,0){$.25$};\node[above] at (.5,0){$.5$};
+\node[above] at (.75,0){$.75$};\node[above] at (1,0){$1$};
+\end{tikzpicture}
+
+\small Kernels for three different source positions \(\xi\).
+Each satisfies the same endpoint conditions and unit slope jump.
+\end{center}
+
+The general solution of the BVP is
+\[
+ \begin{aligned}
+ y(x)=-\frac{\sinh(1-x)}{\sinh1}
+       &\int_0^x\sinh\xi\,f(\xi)\,d\xi\\
+       -\frac{\sinh x}{\sinh1}
+       &\int_x^1\sinh(1-\xi)f(\xi)\,d\xi.
+ \end{aligned}
+\]
+As a check, for \(f=1\) the integrals are
+\(\cosh x-1\) and \(\cosh(1-x)-1\). Using the hyperbolic
+addition identities,
+\[
+ y(x)=-1+\frac{\sinh(1-x)+\sinh x}{\sinh1}
+      =-1+\frac{\cosh(x-\tfrac12)}{\cosh(\tfrac12)}.
+\]
+This satisfies \(y''-y=1\) and both endpoint conditions.
+\end{eg}
+
+\subsubsection{Inhomogeneous boundary conditions}
+
+The Green's function incorporates homogeneous conditions.
+If the boundary data are \(y(a)=A,\ y(b)=B\), first find a
+homogeneous-equation solution \(y_b\) with those values.
+Then \(v=y-y_b\) satisfies
+\[
+ \mathcal L v=f,\qquad v(a)=v(b)=0.
+\]
+Consequently
+\[
+ \boxed{y(x)=y_b(x)+\int_a^bG(x,\xi)f(\xi)\,d\xi.}
+\]
+A homogeneous-equation solution with prescribed endpoint values
+exists under the uniqueness assumption: the linear map from
+the two-dimensional homogeneous solution space to its two
+endpoint values has trivial kernel, hence is bijective.
+Alternatively one may use any sufficiently smooth function
+\(w\) fitting the boundary data; the price is a modified
+source \(f-\mathcal L w\).
+
+\begin{eg}
+For \(y''-y=f\) with \(y(0)=0,\ y(1)=1\), the
+homogeneous-equation solution is \(y_b=\sinh x/\sinh1\):
+the condition at zero eliminates the cosine hyperbolic term,
+and the value at one fixes the remaining coefficient.
+Add \(y_b\) to the integral computed in the preceding example.
+There is no need to reconstruct \(G\).
+\end{eg}
+
+\subsubsection{Higher-order equations}
+
+For an \(n\)th-order linear operator with nonvanishing leading
+coefficient \(\alpha(x)\), the same approach constructs
+\(G\) out of two homogeneous solutions (each chosen from an
+\(n\)-dimensional solution space, not in general a single mode).
+Suppose appropriate separated homogeneous boundary conditions
+are imposed, with \(n\) conditions in total.
+
+\begin{prop}[Matching for an \(n\)th-order operator]
+The junction conditions for a unit delta source are
+\[
+ \boxed{\begin{aligned}
+ [G^{(j)}]_\xi&=0,\qquad 0\leq j\leq n-2,\\
+ [G^{(n-1)}]_\xi&=1/\alpha(\xi).
+ \end{aligned}}
+\]
+For \(n=1\) only the second condition remains.
+\end{prop}
+\begin{proof}
+Repeated application of the derivative formula in Section 6
+gives
+\[
+ D^nG=(G^{(n)})_{\mathrm{pw}}+
+ \sum_{j=0}^{n-1}[G^{(j)}]_\xi\delta^{(n-1-j)}(x-\xi).
+\]
+The highest delta derivative, \(\delta^{(n-1)}\), can come only
+from the leading term, so its coefficient
+\(\alpha(\xi)[G]_\xi\) must vanish if \(n>1\).
+Proceed successively down the derivative orders: each step
+forces the next jump \([G^{(j)}]_\xi\) to vanish, until only the
+coefficient of \(\delta\) remains.
+Matching it to one proves the last condition.
+\end{proof}
+The \(n\) junction conditions together with the \(n\) boundary
+conditions determine the \(2n\) constants of the two homogeneous
+pieces, provided the associated homogeneous BVP is invertible.
 
 \subsection{Eigenfunction representation}
-For $\mathcal L y_n=\lambda_n\omega y_n$ with $\lambda_n\ne0$, expand $G(x,\xi)=\sum A_n(\xi)y_n(x)$. Applying $\mathcal L$,
-\[
-\sum_n A_n\lambda_n\omega(x)y_n(x)
-=\delta(x-\xi)=\omega(x)\sum_n\frac{y_n(x)y_n(\xi)}{N_n}.
-\]
-Matching modes gives
-\[
-\boxed{G(x,\xi)=\sum_n\frac{y_n(x)y_n(\xi)}{\lambda_n N_n}
-=\sum_n\frac{Y_n(x)Y_n(\xi)}{\lambda_n}.}
-\]
-This is the same inverse kernel obtained in Section 2 without introducing the delta.
 
-\subsection{Initial value problems}
-Now solve $\mathcal Ly=f(t)$ for $t\geq a$, $y(a)=y'(a)=0$. For an impulse at $\tau>a$, the Green's function satisfies both initial conditions. By IVP uniqueness, $G=0$ for $t<\tau$. For $t>\tau$ solve the homogeneous equation with
+The direct construction requires homogeneous solutions of
+\(\mathcal L y=0\). If instead an orthogonal eigenbasis is
+known, Section 6 gives a way to construct the same inverse
+without solving a matching system.
+
+Suppose \(\mathcal L\) is in Sturm--Liouville form
+(with the prescribed homogeneous self-adjoint boundary conditions)
+and has a complete real eigenbasis satisfying
 \[
-G(\tau^+,\tau)=0,\qquad G_t(\tau^+,\tau)=1/\alpha(\tau).
+ \mathcal L y_n=\lambda_n\omega y_n,\qquad
+ N_n=\int_a^b\omega y_n^2\,dx,\quad
+ Y_n=y_n/\sqrt{N_n}.
 \]
-The source time acts as a new initial time. Unlike a BVP, both conditions are imposed on the same side of the source; there is no condition at the far end of the interval. If $y_+(t;\tau)$ is a homogeneous solution with $y_+(\tau;\tau)=0$ and nonzero derivative there,
+Assume all \(\lambda_n\ne0\). Expand \(G(x,\xi)\) in the
+\(x\)-variable as \(G=\sum_n A_n(\xi)y_n(x)\). Then
 \[
-G(t,\tau)=H(t-\tau)\frac{y_+(t;\tau)}{\alpha(\tau)y_+'(\tau;\tau)}.
+ \begin{aligned}
+ \mathcal L_xG
+ &=\omega(x)\sum_n A_n(\xi)\lambda_n y_n(x)\\
+ &=\delta(x-\xi)
+ =\omega(x)\sum_n\frac{y_n(\xi)y_n(x)}{N_n}.
+ \end{aligned}
 \]
-Equivalently, for independent $y_1,y_2$, the combination
-$y_1(\tau)y_2(t)-y_2(\tau)y_1(t)$ vanishes at $t=\tau$ and its derivative there is $W(\tau)=y_1(\tau)y_2'(\tau)-y_2(\tau)y_1'(\tau)$. Hence
+Projecting onto \(y_m\) (or equating the coefficients in the
+weighted orthogonal expansion) yields
 \[
-G(t,\tau)=H(t-\tau)\frac{y_1(\tau)y_2(t)-y_2(\tau)y_1(t)}
-{\alpha(\tau)W(\tau)}.
+ A_m(\xi)\lambda_m=\frac{y_m(\xi)}{N_m}.
 \]
-The solution $y(t)=\int_a^tG(t,\tau)f(\tau)\,d\tau$ involves only past forcing. Unlike the BVP kernel, this causal kernel is generally not symmetric.
-\begin{eg}
-For $y''-y=f(t)$ with zero initial data, $G(t,\tau)=H(t-\tau)\sinh(t-\tau)$. Hence
-$y(t)=\int_0^t\sinh(t-\tau)f(\tau)\,d\tau$.
+Hence
+\[
+ \boxed{G(x,\xi)=\sum_n
+       \frac{y_n(x)y_n(\xi)}{\lambda_n N_n}
+       =\sum_n\frac{Y_n(x)Y_n(\xi)}{\lambda_n}.}
+\]
+The series is interpreted in the convergence sense appropriate
+to the eigenfunction expansion; it is the kernel of the
+inverse developed in Section 2. In particular, it is symmetric.
+No factor of \(\omega(\xi)\) occurs here: the factor of
+\(\omega(x)\) on the right-hand side of the delta expansion
+cancels that in the eigenvalue equation.
+
+\paragraph{What if an eigenvalue vanishes?}
+If \(y_0\ne0\) is a homogeneous mode, \(\mathcal L y_0=0\),
+then the boundary value problem cannot be inverted on all
+sources. Self-adjointness and the boundary conditions imply
+\[
+ \int_a^b y_0 f\,dx
+ =\int_a^b y_0\mathcal L y\,dx
+ =\int_a^b(\mathcal L y_0)y\,dx=0.
+\]
+For a unit source at \(\xi\) this would require \(y_0(\xi)=0\).
+Thus a Green's function for arbitrary source points cannot
+exist in the ordinary sense. On compatible sources the
+zero modes remain arbitrary, and one can construct a restricted
+inverse by removing them and fixing a normalisation, as in
+Section 2.
+
+\begin{eg}[A shifted sine basis]
+For \(\mathcal L=-d^2/dx^2+1\) on \([0,1]\) with zero
+endpoint values, \(y_n=\sin(n\pi x)\),
+\(\lambda_n=(n\pi)^2+1\), \(N_n=1/2\). Hence
+\[
+ G(x,\xi)=2\sum_{n\geq1}
+ \frac{\sin(n\pi x)\sin(n\pi\xi)}{(n\pi)^2+1}.
+\]
+The operator is the negative of that in the hyperbolic BVP
+example, so its kernel is the negative of the previously
+computed kernel. In particular,
+\[
+ 2\sum_{n\geq1}\frac{\sin(n\pi x)\sin(n\pi\xi)}{(n\pi)^2+1}
+ =\frac{\sinh(\min(x,\xi))\sinh(1-\max(x,\xi))}{\sinh1}.
+\]
+This equality follows from uniqueness of the same inverse
+rather than from summing the series term by term.
 \end{eg}
 
+\subsection{Green's functions for initial value problems}
+
+Consider now
+\[
+ \mathcal L y=f(t),\qquad t\geq a,\qquad y(a)=y'(a)=0.
+\]
+The differential expression may be the same as for a boundary
+value problem, but the auxiliary data are different: both
+conditions are imposed at the initial time \(a\). For a source
+at \(\tau>a\), write \(G(t,\tau)\) for the solution of
+\[
+ \mathcal L_tG(t,\tau)=\delta(t-\tau),\qquad
+ G(a,\tau)=G_t(a,\tau)=0.
+\]
+
+Before the source acts, \(a\leq t<\tau\), the kernel satisfies
+the homogeneous equation with zero initial data. By uniqueness,
+\(G(t,\tau)=0\) there. To see the same fact algebraically, if
+\(G=Ay_1+By_2\) for independent homogeneous solutions, then
+\[
+ \begin{pmatrix}y_1(a)&y_2(a)\\y_1'(a)&y_2'(a)\end{pmatrix}
+ \begin{pmatrix}A\\B\end{pmatrix}
+ =\begin{pmatrix}0\\0\end{pmatrix}.
+\]
+The determinant is \(W(a)\ne0\), so \(A=B=0\).
+
+Across the source the matching conditions give
+\[
+ G(\tau^+,\tau)=0,\qquad
+ G_t(\tau^+,\tau)=\frac1{\alpha(\tau)}.
+\]
+For \(t>\tau\) we therefore solve a new homogeneous IVP
+with initial time \(\tau\). Let \(v(t;\tau)\) be a nonzero
+homogeneous solution vanishing at \(t=\tau\).
+Its derivative there cannot vanish by IVP uniqueness.
+The unique kernel is
+\[
+ \boxed{G(t,\tau)=H(t-\tau)
+       \frac{v(t;\tau)}{\alpha(\tau)v_t(\tau;\tau)}.}
+\]
+In particular, for any independent homogeneous solutions
+\(y_1,y_2\), take
+\[
+ v(t;\tau)=y_1(\tau)y_2(t)-y_2(\tau)y_1(t).
+\]
+This combination vanishes at \(\tau\), and its derivative
+there is \(W(\tau)=y_1(\tau)y_2'(\tau)-y_1'(\tau)y_2(\tau)\).
+Thus
+\[
+ \boxed{G(t,\tau)=H(t-\tau)
+ \frac{y_1(\tau)y_2(t)-y_2(\tau)y_1(t)}
+      {\alpha(\tau)W(\tau)}.}
+\]
+The solution is then
+\[
+ \boxed{y(t)=\int_a^tG(t,\tau)f(\tau)\,d\tau.}
+\]
+The upper limit is \(t\), not an independent endpoint \(b\):
+sources later than the observation time have no effect.
+This is causality built into the IVP. Differentiating the
+integral, the first moving-limit term is zero because
+\(G(t,t)=0\). On differentiating again it contributes
+\(G_t(t^+,t)f(t)=f(t)/\alpha(t)\), just the term needed to
+recover the source in \(\mathcal L y=f\).
+
+\begin{eg}[An impulse for \(y''-y=f\)]
+With zero initial data at \(t=0\), the left piece vanishes.
+After the source, take
+\(G_+(t,\tau)=A e^t+B e^{-t}\). Continuity at \(\tau\)
+requires \(Ae^\tau+Be^{-\tau}=0\), so equivalently write
+\(G_+=D\sinh(t-\tau)\). The derivative jump is
+\[
+ [G_t]_\tau=D\cosh0=D=1
+\]
+since \(\alpha=1\). Therefore
+\[
+ G(t,\tau)=H(t-\tau)\sinh(t-\tau),\qquad
+ \boxed{y(t)=\int_0^t\sinh(t-\tau)f(\tau)\,d\tau.}
+\]
+For a constant forcing \(f=1\) this gives
+\(y=\cosh t-1\), which directly satisfies the equation
+and the zero initial conditions.
+\end{eg}
+
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=1.2cm,font=\footnotesize]
+\draw[->] (0,0)--(3.8,0) node[right]{$t$};
+\draw[->] (0,0)--(0,2.05) node[above]{$G$};
+\draw[thick] (0,0)--(1.65,0);
+\draw[thick,domain=1.65:2.95,samples=80] plot(\x,{sinh(\x-1.65)});
+\draw[dashed] (1.65,0)--(1.65,1.7);
+\node[below] at (1.65,0){$\tau$};\node[below] at (0,0){$0$};
+\node at (.82,.3){$G=0$};
+\node[right] at (2.32,.8){$\sinh(t-\tau)$};
+\end{tikzpicture}
+\end{center}
+
+Notice the contrast with the BVP for the same operator:
+the fixed-end kernel is nonzero on both sides of the source,
+symmetric and negative; the zero-initial-data kernel is
+zero before the source, generally grows afterwards and
+is not symmetric. The operator alone does not determine the
+inverse. Nonzero initial data can be treated by adding
+the homogeneous IVP solution with the given initial values.
+
+When the coefficients of \(\mathcal L\) are constant,
+the response depends only on \(t-\tau\): write
+\(G(t,\tau)=R(t-\tau)\) with \(R(s)=0\) for \(s<0\).
+The integral then has the form of a convolution. In the next
+chapter the Fourier transform converts such convolutions into
+products, giving a second construction of response functions.
