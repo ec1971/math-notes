@@ -1,0 +1,277 @@
+% !TeX root = ../main.tex
+\section{Communicating Classes and Hitting Times}
+
+\subsection{Communicating classes}
+
+\begin{defi}
+For a Markov chain on $I$ with transition matrix $P$, a state $x$ leads to $y$, written $x\to y$, if
+\[
+ \mathbb P_x(X_n=y\text{ for some }n\ge0)>0.
+\]
+We say that $x$ and $y$ communicate, written $x\leftrightarrow y$, if $x\to y$ and $y\to x$.
+\end{defi}
+
+\begin{thm}
+The following are equivalent:
+\begin{enumerate}
+ \item $x\to y$.
+ \item There is a path $x=x_0,x_1,\ldots,x_k=y$ such that
+ \[
+ P(x_0,x_1)\cdots P(x_{k-1},x_k)>0.
+ \]
+ \item There exists $n\ge0$ such that $p_{xy}(n)>0$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+$(1)\iff(3)$ follows since
+\[
+ \{X_n=y\text{ for some }n\ge0\}=\bigcup_{n\ge0}\{X_n=y\},
+\]
+which has positive probability precisely when at least one event in the countable union has positive probability.
+
+$(2)\iff(3)$ follows from the path formula: for $n\ge1$,
+\[
+ p_{xy}(n)=\mathbb P_x(X_n=y)
+ =\sum_{x_1,\ldots,x_{n-1}}
+ P(x,x_1)\cdots P(x_{n-1},y).
+\]
+This non-negative sum is positive if and only if at least one term is positive. For $n=0$ the condition corresponds to the empty path from $x$ to itself.
+\end{proof}
+
+\begin{cor}
+Communication is an equivalence relation on $I$.
+\end{cor}
+\begin{proof}
+Reflexivity follows from $p_{xx}(0)=1$, and symmetry is immediate. For transitivity, if $x\leftrightarrow y$ and $y\leftrightarrow z$, concatenate positive-probability paths to obtain $x\to z$ and $z\to x$.
+\end{proof}
+
+\begin{defi}
+The equivalence classes under $\leftrightarrow$ are called \emph{communicating classes}.
+\begin{enumerate}
+ \item A class $C$ is closed if $x\in C$ and $x\to y$ imply $y\in C$.
+ \item The transition matrix $P$ is irreducible if there is a single communicating class, i.e. $x\leftrightarrow y$ for all $x,y\in I$.
+ \item A state $x$ is absorbing if $\{x\}$ is a closed class. A chain starting at $x$ then remains there forever.
+\end{enumerate}
+\end{defi}
+
+\subsection{First hitting times}
+
+\begin{defi}
+For $A\subseteq I$, the first hitting time of $A$ is
+\[
+ \boxed{\tau_A=\inf\{n\ge0:X_n\in A\},}
+\]
+where $\inf\varnothing=\infty$. The hitting probability and mean hitting time at $i$ are, respectively,
+\[
+ \boxed{h_i^A=\mathbb P_i(\tau_A<\infty),
+ \qquad k_i^A=\mathbb E_i[\tau_A].}
+\]
+\end{defi}
+Here $h_i^A\in[0,1]$ and $k_i^A\in[0,\infty]$, where
+\[
+ k_i^A=\sum_{n=1}^\infty n\mathbb P_i(\tau_A=n)
+       +\infty\cdot\mathbb P_i(\tau_A=\infty)
+\]
+with the convention $0\cdot\infty=0$.
+
+\begin{eg}
+Consider the chain on $\{1,2,3,4\}$ with $1,4$ absorbing and transitions from the two middle states as shown:
+\begin{center}
+\begin{tikzpicture}[>=stealth,auto,every node/.style={font=\small}]
+ \node[draw,circle,inner sep=3pt] (a) at (0,0) {$1$};
+ \node[draw,circle,inner sep=3pt] (b) at (2,0) {$2$};
+ \node[draw,circle,inner sep=3pt] (c) at (4,0) {$3$};
+ \node[draw,circle,inner sep=3pt] (d) at (6,0) {$4$};
+ \draw[-{Stealth}] (a) edge[loop left] node[left] {$1$} (a);
+ \draw[-{Stealth}] (d) edge[loop right] node[right] {$1$} (d);
+ \draw[-{Stealth}] (b) -- node[above] {$\tfrac12$} (a);
+ \draw[-{Stealth}] (b) edge[bend left=22] node[above] {$\tfrac12$} (c);
+ \draw[-{Stealth}] (c) edge[bend left=22] node[below] {$\tfrac12$} (b);
+ \draw[-{Stealth}] (c) -- node[above] {$\tfrac12$} (d);
+\end{tikzpicture}
+\end{center}
+Find $\mathbb P_2(\tau_{\{4\}}<\infty)$. Write $h_i=h_i^{\{4\}}$. Clearly $h_1=0$ and $h_4=1$. Conditioning on the first step gives
+\[
+ h_2=\tfrac12h_3+\tfrac12h_1,\qquad
+ h_3=\tfrac12h_4+\tfrac12h_2.
+\]
+Solving, $h_2=\tfrac13$.
+
+Now let $k_i=k_i^{\{1,4\}}$. We have $k_1=k_4=0$. Each step from state $2$ or $3$ takes one unit of time, so
+\[
+ k_2=1+\tfrac12k_1+\tfrac12k_3,\qquad
+ k_3=1+\tfrac12k_4+\tfrac12k_2.
+\]
+Thus $k_2=2$. In this chain absorption has probability $1/2$ at each step from a middle state, so these mean hitting times are finite.
+\end{eg}
+
+\subsection{Hitting probabilities}
+
+\begin{thm}
+For $A\subseteq I$, the hitting probability vector $h^A$ is the minimal non-negative solution to the system
+\[
+ \boxed{h_i^A=\begin{cases}
+ 1&i\in A,\\
+ \displaystyle\sum_{j\in I}P(i,j)h_j^A&i\notin A.
+ \end{cases}}
+\]
+Minimality means that if $(x_i:i\in I)$ is any other non-negative solution, then $h_i^A\le x_i$ for every $i$.
+\end{thm}
+\begin{proof}
+\emph{The system.} If $i\in A$, $\tau_A=0$ so $h_i^A=1$. Suppose $i\notin A$. The event $\{\tau_A<\infty\}$ is a disjoint union over possible first hitting times, giving
+\[
+ h_i^A=\mathbb P_i(X_1\in A)
+ +\sum_{n=2}^\infty\mathbb P_i(X_1\notin A,\ldots,X_{n-1}\notin A,X_n\in A).
+\]
+For $n\ge2$, condition on $X_1=j\notin A$ and apply the simple Markov property:
+\[
+ \begin{aligned}
+ &\mathbb P_i(X_1\notin A,\ldots,X_{n-1}\notin A,X_n\in A)\\
+ &=\sum_{j\notin A}P(i,j)
+ \mathbb P_j(X_1\notin A,\ldots,X_{n-2}\notin A,X_{n-1}\in A)\\
+ &=\sum_{j\notin A}P(i,j)\mathbb P_j(\tau_A=n-1).
+ \end{aligned}
+\]
+Substituting and interchanging the non-negative sums,
+\[
+ \begin{aligned}
+ h_i^A&=\sum_{j\in A}P(i,j)+\sum_{j\notin A}P(i,j)
+ \sum_{n=2}^\infty\mathbb P_j(\tau_A=n-1)\\
+ &=\sum_{j\in A}P(i,j)h_j^A+\sum_{j\notin A}P(i,j)h_j^A
+ =\sum_{j\in I}P(i,j)h_j^A.
+ \end{aligned}
+\]
+
+\emph{Minimality.} Let $(x_i)$ be a non-negative solution. For $i\in A$, $x_i=1=h_i^A$. For $i\notin A$, expanding the recursion twice gives
+\[
+ \begin{aligned}
+ x_i&=\sum_{j\in A}P(i,j)+\sum_{j\notin A}P(i,j)x_j\\
+ &=\sum_{j\in A}P(i,j)
+ +\sum_{\substack{j\notin A\\ k\in A}}P(i,j)P(j,k)
+ +\sum_{\substack{j\notin A\\ k\notin A}}P(i,j)P(j,k)x_k\\
+ &=\mathbb P_i(\tau_A=1)+\mathbb P_i(\tau_A=2)
+ +\sum_{\substack{j\notin A\\ k\notin A}}P(i,j)P(j,k)x_k.
+ \end{aligned}
+\]
+At each expansion the remaining terms are non-negative. Repeating for $n$ steps and discarding the remainder gives
+\[
+ x_i\ge\sum_{r=1}^n\mathbb P_i(\tau_A=r)
+ =\mathbb P_i(\tau_A\le n).
+\]
+Since $\{\tau_A\le n\}\uparrow\{\tau_A<\infty\}$ as $n\to\infty$, we obtain $x_i\ge h_i^A$.
+\end{proof}
+
+\subsubsection{Random walk on the non-negative integers}
+
+\begin{eg}
+Consider the random walk on $\mathbb Z_{\ge0}$ with $P(0,1)=1$ and, for $i\ge1$,
+\[
+ P(i,i+1)=p,\qquad P(i,i-1)=q=1-p,
+ \qquad 0<p<1.
+\]
+Let $h_i=\mathbb P_i(\tau_{\{0\}}<\infty)$. Then $h$ is the minimal non-negative solution of
+\[
+ h_0=1,\qquad h_i=ph_{i+1}+qh_{i-1}\quad(i\ge1).
+\]
+The recurrence has characteristic equation $pr^2-r+q=0$, with roots $1$ and $q/p$.
+\begin{enumerate}
+ \item If $p\ne q$, the general solution satisfying $h_0=1$ is
+ \[
+ h_i=a+(1-a)\left(\frac qp\right)^i.
+ \]
+ If $q>p$, non-negativity for all $i$ requires $a\le1$. The minimal solution is obtained at $a=1$, giving $h_i=1$.
+
+ If $q<p$, taking $i\to\infty$ shows that non-negativity requires $a\ge0$. The minimal solution is obtained at $a=0$, giving $h_i=(q/p)^i$.
+ \item If $p=q=\tfrac12$, the general solution with $h_0=1$ is $h_i=1+bi$. Non-negativity requires $b\ge0$, so minimality gives $b=0$.
+\end{enumerate}
+Thus
+\[
+ \boxed{h_i=\begin{cases}
+ 1&p\le q,\\
+ (q/p)^i&p>q.
+ \end{cases}}
+\]
+\end{eg}
+
+\subsubsection{Birth and death chains}
+
+\begin{eg}
+More generally, consider the chain on $\mathbb Z_{\ge0}$ with $P(0,0)=1$ and, for $i\ge1$,
+\[
+ P(i,i+1)=p_i,\qquad P(i,i-1)=q_i,
+ \qquad p_i+q_i=1,\quad p_i,q_i>0.
+\]
+Write $h_i=\mathbb P_i(\tau_{\{0\}}<\infty)$. Again
+\[
+ h_0=1,\qquad h_i=p_ih_{i+1}+q_ih_{i-1}.
+\]
+Since $p_i+q_i=1$, rearrange to
+\[
+ p_i(h_{i+1}-h_i)=q_i(h_i-h_{i-1}).
+\]
+Set $u_i=h_i-h_{i-1}$ for $i\ge1$. Then
+\[
+ u_{i+1}=\frac{q_i}{p_i}u_i
+ =u_1\prod_{k=1}^i\frac{q_k}{p_k},
+ \qquad u_1=h_1-1.
+\]
+Define $\gamma_0=1$ and $\gamma_j=\prod_{k=1}^j(q_k/p_k)$ for $j\ge1$. Summing the differences gives
+\[
+ \begin{aligned}
+ h_i&=1+\sum_{j=1}^i u_j
+ =1+(h_1-1)\sum_{j=1}^i\gamma_{j-1}\\
+ &=1-(1-h_1)\sum_{j=0}^{i-1}\gamma_j.
+ \end{aligned}
+\]
+Non-negativity for all $i$ requires
+\[
+ 1-h_1\le\frac{1}{\sum_{j=0}^\infty\gamma_j},
+\]
+where the right-hand side is zero if the series diverges. Minimality selects the least possible $h_1$, so equality holds. Therefore
+\[
+ \boxed{h_i=\begin{cases}
+ \displaystyle\frac{\sum_{j=i}^\infty\gamma_j}
+ {\sum_{j=0}^\infty\gamma_j}&\displaystyle\sum_{j=0}^\infty\gamma_j<\infty,\\[8pt]
+ 1&\displaystyle\sum_{j=0}^\infty\gamma_j=\infty.
+ \end{cases}}
+\]
+\end{eg}
+
+\subsection{Mean hitting times}
+
+\begin{thm}
+For $A\subseteq I$, the vector of mean hitting times $k^A$ is the minimal non-negative solution (allowing $+\infty$) to
+\[
+ \boxed{k_i^A=\begin{cases}
+ 0&i\in A,\\
+ \displaystyle 1+\sum_{j\notin A}P(i,j)k_j^A&i\notin A.
+ \end{cases}}
+\]
+\end{thm}
+\begin{proof}
+\emph{The system.} If $i\in A$, then $\tau_A=0$. For $i\notin A$, use the tail sum formula $k_i^A=\sum_{n=0}^\infty\mathbb P_i(\tau_A>n)$. Conditioning on the first step and applying the simple Markov property,
+\[
+ \begin{aligned}
+ k_i^A&=1+\sum_{n=1}^\infty\sum_{j\notin A}P(i,j)
+ \mathbb P_j(X_0\notin A,\ldots,X_{n-1}\notin A)\\
+ &=1+\sum_{j\notin A}P(i,j)
+ \sum_{n=0}^\infty\mathbb P_j(\tau_A>n)\\
+ &=1+\sum_{j\notin A}P(i,j)k_j^A.
+ \end{aligned}
+\]
+All terms are non-negative, so these exchanges of summation are valid even when some means are infinite.
+
+\emph{Minimality.} Let $(x_i)$ be a non-negative solution. If $i\in A$, then $x_i=k_i^A=0$. If $i\notin A$, expand the recursion:
+\[
+ \begin{aligned}
+ x_i&=1+\sum_{j\notin A}P(i,j)x_j\\
+ &=1+\mathbb P_i(\tau_A>1)
+ +\sum_{\substack{j\notin A\\ k\notin A}}P(i,j)P(j,k)x_k.
+ \end{aligned}
+\]
+Repeating, using non-negativity of the remainder, gives for every $n\ge0$,
+\[
+ x_i\ge\sum_{r=0}^n\mathbb P_i(\tau_A>r).
+\]
+Taking $n\to\infty$ yields $x_i\ge\mathbb E_i[\tau_A]=k_i^A$.
+\end{proof}

@@ -1,0 +1,265 @@
+% !TeX root = ../main.tex
+\section{Markov Chains and Transition Probabilities}
+
+\subsection{Introduction}
+
+A Markov chain is a sequence of random variables in which, conditional on the present state, the future is independent of the past. Markov introduced these chains in 1906, motivated by extending results such as the law of large numbers beyond independent identically distributed variables. In the 1930s Kolmogorov developed the theory of continuous-time Markov processes.
+
+Markov chains provide tractable models of random phenomena evolving in time, with applications to population growth, genetics, queueing networks and Monte Carlo simulation.
+
+\subsubsection{PageRank}
+
+Consider a simplified version of the PageRank algorithm formerly used to rank web pages. Model the web by a finite directed graph $G=(V,E)$, whose vertices are pages and whose directed edges are links. Let $L(i)$ be the number of links leaving page $i$ and $n=|V|$. Put
+\[
+ \widehat p_{ij}=\begin{cases}
+ 1/L(i)&L(i)>0,\ (i,j)\in E,\\
+ 0&L(i)>0,\ (i,j)\notin E,\\
+ 1/n&L(i)=0.
+ \end{cases}
+\]
+For $\alpha\in(0,1)$, define
+\[
+ p_{ij}=\alpha\widehat p_{ij}+(1-\alpha)\frac1n.
+\]
+A random surfer follows a link with probability $\alpha$ (or chooses a random page if there are no outgoing links) and otherwise jumps uniformly to a random page.
+
+The objective is to find an invariant distribution $\pi$ satisfying $\pi=\pi P$, where $P=(p_{ij})$. The long-run proportion of time spent at page $i$ is $\pi_i$; a page with a larger $\pi_i$ receives a higher rank. The theory justifying this interpretation will appear later.
+
+\subsection{Markov chains and transition matrices}
+
+Throughout, the state space $I$ is finite or countable and the underlying probability space is $(\Omega,\mathcal F,\mathbb P)$.
+
+\begin{defi}
+A stochastic process $(X_n)_{n\ge0}$ taking values in $I$ is a \emph{Markov chain} if, for all $n\ge0$ and $x_0,\ldots,x_{n+1}\in I$,
+\[
+ \boxed{\begin{aligned}
+ &\mathbb P(X_{n+1}=x_{n+1}\mid X_n=x_n,\ldots,X_0=x_0)\\
+ &\hspace{2em}=\mathbb P(X_{n+1}=x_{n+1}\mid X_n=x_n).
+ \end{aligned}}
+\]
+As usual, conditional probabilities are taken only on events of positive probability.
+\end{defi}
+
+The chain is \emph{time-homogeneous} if the one-step probabilities are independent of $n$. We consider only time-homogeneous chains in this course.
+
+\begin{defi}
+For a time-homogeneous chain, the \emph{transition matrix} $P$ has entries
+\[
+ P(i,j)=\mathbb P(X_{n+1}=j\mid X_n=i)\qquad(i,j\in I).
+\]
+A matrix is stochastic if its entries are non-negative and each row sums to $1$:
+\[
+ \sum_{j\in I}P(i,j)=1\qquad(i\in I).
+\]
+\end{defi}
+The transition matrix is stochastic, by the law of total probability. For states not reached at a given time, the transition probabilities are specified by the model rather than a conditional probability on a zero-probability event.
+
+\begin{defi}
+Write $X\sim\operatorname{Markov}(\lambda,P)$ if $X_0$ has distribution $\lambda$ and $X$ is a time-homogeneous Markov chain with transition matrix $P$. That is,
+\[
+ \begin{aligned}
+ \mathbb P(X_0=i)&=\lambda(i),\\
+ \mathbb P(X_{n+1}=x_{n+1}\mid X_0=x_0,\ldots,X_n=x_n)
+ &=P(x_n,x_{n+1}).
+ \end{aligned}
+\]
+\end{defi}
+We also write $p_{ij}=P(i,j)$.
+
+A transition matrix can be represented by a directed graph, with an edge $i\to j$ labelled $P(i,j)$ whenever $P(i,j)>0$.
+
+\begin{eg}
+For $\alpha,\beta\in(0,1)$,
+\[
+ P=\begin{pmatrix}\alpha&1-\alpha\\1-\beta&\beta\end{pmatrix}.
+\]
+\begin{center}
+\begin{tikzpicture}[>=stealth,auto,every node/.style={font=\small}]
+ \node[draw,circle,inner sep=3pt] (a) at (0,0) {$1$};
+ \node[draw,circle,inner sep=3pt] (b) at (3,0) {$2$};
+ \draw[-{Stealth}] (a) edge[loop left] node[left] {$\alpha$} (a);
+ \draw[-{Stealth}] (b) edge[loop right] node[right] {$\beta$} (b);
+ \draw[-{Stealth}] (a) edge[bend left=20] node[above] {$1-\alpha$} (b);
+ \draw[-{Stealth}] (b) edge[bend left=20] node[below] {$1-\beta$} (a);
+\end{tikzpicture}
+\end{center}
+For the three-state chain
+\[
+ P=\begin{pmatrix}\tfrac12&\tfrac12&0\\0&\tfrac13&\tfrac23\\1&0&0\end{pmatrix},
+\]
+the corresponding graph is
+\begin{center}
+\begin{tikzpicture}[>=stealth,auto,every node/.style={font=\small}]
+ \node[draw,circle,inner sep=3pt] (a) at (0,0) {$1$};
+ \node[draw,circle,inner sep=3pt] (b) at (1.5,1.6) {$2$};
+ \node[draw,circle,inner sep=3pt] (c) at (3,0) {$3$};
+ \draw[-{Stealth}] (a) edge[loop left] node[left] {$\tfrac12$} (a);
+ \draw[-{Stealth}] (b) edge[loop above] node[above] {$\tfrac13$} (b);
+ \draw[-{Stealth}] (a) -- node[left] {$\tfrac12$} (b);
+ \draw[-{Stealth}] (b) -- node[right] {$\tfrac23$} (c);
+ \draw[-{Stealth}] (c) -- node[below] {$1$} (a);
+\end{tikzpicture}
+\end{center}
+\end{eg}
+
+\begin{thm}
+$X\sim\operatorname{Markov}(\lambda,P)$ if and only if, for every $n\ge0$ and $x_0,\ldots,x_n\in I$,
+\[
+ \boxed{\mathbb P(X_0=x_0,\ldots,X_n=x_n)
+ =\lambda(x_0)\prod_{r=0}^{n-1}P(x_r,x_{r+1}).}
+\]
+\end{thm}
+\begin{proof}
+$(\Rightarrow)$ By the Markov property and the multiplication rule,
+\[
+ \begin{aligned}
+ \mathbb P(X_0=x_0,\ldots,X_n=x_n)
+ &=\mathbb P(X_0=x_0,\ldots,X_{n-1}=x_{n-1})\\
+ &\qquad\times P(x_{n-1},x_n).
+ \end{aligned}
+\]
+Iterating gives the stated expression (if the prefix has probability zero, both sides vanish).
+
+$(\Leftarrow)$ The case $n=0$ gives $X_0\sim\lambda$. For a past path of positive probability,
+\[
+ \begin{aligned}
+ &\mathbb P(X_n=x_n\mid X_0=x_0,\ldots,X_{n-1}=x_{n-1})\\
+ &=\frac{\lambda(x_0)P(x_0,x_1)\cdots P(x_{n-1},x_n)}
+ {\lambda(x_0)P(x_0,x_1)\cdots P(x_{n-2},x_{n-1})}\\
+ &=P(x_{n-1},x_n).
+ \end{aligned}
+\]
+Thus $X\sim\operatorname{Markov}(\lambda,P)$.
+\end{proof}
+
+\subsection{The simple Markov property}
+
+The point mass $\delta_i$ at state $i$ is the distribution
+\[
+ \delta_i(j)=\delta_{ij}=\begin{cases}1&i=j,\\0&i\ne j.\end{cases}
+\]
+
+Recall that discrete random variables $X_1,\ldots,X_n$ are independent if
+\[
+ \mathbb P(X_1=x_1,\ldots,X_n=x_n)=\prod_{j=1}^n\mathbb P(X_j=x_j)
+\]
+for every choice of $x_1,\ldots,x_n$. An infinite sequence is independent if every finite subfamily is independent. Two sequences $X=(X_n)$ and $Y=(Y_n)$ are independent if, for any events $A$ and $B$ prescribing finitely many coordinates of $X$ and $Y$ respectively,
+\[
+ \mathbb P(A\cap B)=\mathbb P(A)\mathbb P(B).
+\]
+
+\begin{thm}[Simple Markov property]
+Suppose $X\sim\operatorname{Markov}(\lambda,P)$, $m\ge0$ and $i\in I$. Conditional on $X_m=i$ (of positive probability), the process $(X_{m+n})_{n\ge0}$ is $\operatorname{Markov}(\delta_i,P)$ and is independent of $(X_0,\ldots,X_m)$ under this conditional distribution.
+\end{thm}
+\begin{proof}
+For $m=0$ the distribution statement follows from the path formula and independence is immediate. For $m\ge1$ and $x_0,\ldots,x_n\in I$, sum the joint path probabilities over the states preceding time $m$:
+\[
+ \begin{aligned}
+ &\mathbb P(X_m=x_0,\ldots,X_{m+n}=x_n)\\
+ &=\sum_{y_0,\ldots,y_{m-1}}
+ \lambda(y_0)P(y_0,y_1)\cdots P(y_{m-1},x_0)
+ \prod_{r=0}^{n-1}P(x_r,x_{r+1})\\
+ &=\mathbb P(X_m=x_0)\prod_{r=0}^{n-1}P(x_r,x_{r+1}).
+ \end{aligned}
+\]
+Consequently
+\[
+ \begin{aligned}
+ &\mathbb P(X_m=x_0,\ldots,X_{m+n}=x_n\mid X_m=i)\\
+ &=\delta_{ix_0}\prod_{r=0}^{n-1}P(x_r,x_{r+1}),
+ \end{aligned}
+\]
+which is the path law of $\operatorname{Markov}(\delta_i,P)$.
+
+For conditional independence, prescribe a past path $y_0,\ldots,y_m=i$ and a future path $x_0=i,x_1,\ldots,x_n$. Conditional on $X_m=i$, the joint probability of these two paths is
+\[
+ \frac{\lambda(y_0)\prod_{r=0}^{m-1}P(y_r,y_{r+1})}
+ {\mathbb P(X_m=i)}
+ \prod_{r=0}^{n-1}P(x_r,x_{r+1}).
+\]
+The first factor is the conditional probability of the past path, and the second is the conditional probability of the future path obtained above. Summing over unprescribed coordinates gives the required independence.
+\end{proof}
+
+\subsection{Multi-step transition probabilities}
+
+Use row vectors for distributions. From the path probability formula,
+\[
+ \begin{aligned}
+ \mathbb P(X_n=x)
+ &=\sum_{x_0,\ldots,x_{n-1}}
+ \lambda(x_0)P(x_0,x_1)\cdots P(x_{n-1},x)\\
+ &=(\lambda P^n)_x.
+ \end{aligned}
+\]
+By convention $P^0=I$ (the identity matrix on the state space).
+
+Conditional on $X_m=x$, the simple Markov property shows that the shifted process has initial distribution $\delta_x$. Therefore
+\[
+ \boxed{\mathbb P(X_{m+n}=y\mid X_m=x)
+ =(\delta_x P^n)_y=(P^n)_{xy}.}
+\]
+We write $p_{xy}(n)=(P^n)_{xy}$. For an event $A$ involving the chain, $\mathbb P_i(A)$ denotes the probability when the initial distribution is $\delta_i$ (equivalently $\mathbb P(A\mid X_0=i)$ when defined).
+
+\subsubsection{Computing powers of the transition matrix}
+
+\begin{eg}
+Consider the two-state chain
+\[
+ P=\begin{pmatrix}1-\alpha&\alpha\\\beta&1-\beta\end{pmatrix},
+ \qquad 0\le\alpha,\beta\le1.
+\]
+From $P^{n+1}=P^nP$ and $p_{11}(n)+p_{12}(n)=1$,
+\[
+ \begin{aligned}
+ p_{11}(n+1)&=(1-\alpha)p_{11}(n)+\beta p_{12}(n)\\
+ &=(1-\alpha-\beta)p_{11}(n)+\beta.
+ \end{aligned}
+\]
+With $p_{11}(0)=1$, solving this first-order recurrence gives
+\[
+ p_{11}(n)=\begin{cases}
+ \dfrac{\beta}{\alpha+\beta}
+ +\dfrac{\alpha}{\alpha+\beta}(1-\alpha-\beta)^n
+ &\alpha+\beta>0,\\[4pt]
+ 1&\alpha+\beta=0.
+ \end{cases}
+\]
+\end{eg}
+
+For a larger finite transition matrix $P$, it is often useful to use eigenvalues. If $P\in M_k(\mathbb R)$ has distinct eigenvalues $\lambda_1,\ldots,\lambda_k$, then it is diagonalisable over $\mathbb C$:
+\[
+ P=UDU^{-1}\implies P^n=UD^nU^{-1}.
+\]
+In particular,
+\[
+ p_{11}(n)=a_1\lambda_1^n+\cdots+a_k\lambda_k^n,
+\]
+where the constants can be found by computing $p_{11}(n)$ at the first few times $n=0,1,\ldots$.
+
+If a pair of eigenvalues is complex conjugate, $\lambda_{k-1}=re^{i\theta}$ and $\lambda_k=re^{-i\theta}$, the associated terms can be written in real form as
+\[
+ b_1r^n\cos(n\theta)+b_2r^n\sin(n\theta).
+\]
+A repeated nonzero eigenvalue $\lambda$ with a Jordan block of size $2$ contributes a term of the form $(a n+b)\lambda^n$; a zero eigenvalue must be handled using its nilpotent block directly.
+
+\begin{eg}
+Find $p_{11}(n)$ for
+\[
+ P=\begin{pmatrix}0&1&0\\0&\tfrac12&\tfrac12\\\tfrac12&0&\tfrac12\end{pmatrix}.
+\]
+The eigenvalues are $1,\tfrac i2,-\tfrac i2$. Hence
+\[
+ p_{11}(n)=a_1+\left(\tfrac12\right)^n
+ \left(a_2\cos\tfrac{n\pi}{2}+a_3\sin\tfrac{n\pi}{2}\right).
+\]
+Since $p_{11}(0)=1$, $p_{11}(1)=0$ and $p_{11}(2)=0$,
+\[
+ a_1+a_2=1,\qquad
+ a_1+\tfrac12a_3=0,\qquad a_1-\tfrac14a_2=0.
+\]
+Solving,
+\[
+ \boxed{p_{11}(n)=\tfrac15+\left(\tfrac12\right)^n
+ \left(\tfrac45\cos\tfrac{n\pi}{2}-\tfrac25\sin\tfrac{n\pi}{2}\right).}
+\]
+\end{eg}
