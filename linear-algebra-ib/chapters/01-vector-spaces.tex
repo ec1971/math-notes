@@ -1,0 +1,538 @@
+% !TeX root = ../main.tex
+\section{Vector Spaces}
+
+The theory developed in Part IA for vectors in $\mathbb R^n$ also applies to polynomials, functions, matrices and other objects for which addition and scalar multiplication are defined. We begin with the shared algebraic structure; coordinates will be introduced only after choosing a basis.
+
+\subsection{Vector spaces and subspaces}
+
+\begin{defi}
+Let $F$ be a field. A vector space $V$ over $F$ is an abelian group $(V,+)$ with a scalar multiplication $F\times V\to V$, $(\lambda,v)\mapsto\lambda v$, satisfying
+\[
+\begin{aligned}
+ \lambda(u+v)&=\lambda u+\lambda v,\
+ (\lambda+\mu)v&=\lambda v+\mu v,\
+ \lambda(\mu v)&=(\lambda\mu)v,\
+ 1_Fv&=v
+\end{aligned}
+\]
+for all $u,v\in V$ and $\lambda,\mu\in F$.
+\end{defi}
+
+In particular, addition in $V$ is associative and commutative, there is a zero vector $0_V$, and each $v$ has an additive inverse. The field specifies the admissible scalars, not necessarily the nature of the vectors. We usually take $F=\mathbb R$ or $\mathbb C$, but the same arguments work over finite fields.
+
+\begin{eg}
+\begin{enumerate}
+ \item $F^n$, with componentwise addition and scalar multiplication. Its vectors are columns $(x_1,\ldots,x_n)^T$.
+ \item For any set $X$, the collection $F^X$ of all functions $X\to F$, with pointwise operations:
+ \[
+ (f+g)(x)=f(x)+g(x),\qquad (\lambda f)(x)=\lambda f(x).
+ \]
+ For example, distributivity follows because at every $x$,
+ $\lambda(f+g)(x)=\lambda f(x)+\lambda g(x)$.
+ \item $M_{m,n}(F)$, the $m\times n$ matrices over $F$. Operations are entrywise, regardless of whether matrix multiplication is defined.
+ \item $\mathbb C$ is a vector space over either $\mathbb C$ or $\mathbb R$. These are different vector-space structures: in the second, only real scalars are allowed.
+\end{enumerate}
+\end{eg}
+
+The two zeros $0_F$ and $0_V$ are formally different. The axioms imply
+\[
+ 0_Fv=0_V,\qquad \lambda0_V=0_V,\qquad (-1_F)v=-v.
+\]
+For example, $0_Fv=(0_F+0_F)v=0_Fv+0_Fv$, so cancellation gives the first identity. The second follows similarly by distributing over $0_V+0_V$, and $(1_F+(-1_F))v=0_V$ gives the third. In particular,
+\[
+ \lambda v=0_V\quad\Longrightarrow\quad \lambda=0_F\ \text{or}\ v=0_V;
+\]
+if $\lambda\ne0_F$, multiply by its inverse in $F$.
+
+\begin{defi}
+A subset $U\subseteq V$ is a subspace, written $U\le V$, if it is a vector space under the operations inherited from $V$. Equivalently,
+\[
+ \boxed{0_V\in U,\quad
+ \lambda u+\mu v\in U
+ \quad(u,v\in U,\ \lambda,\mu\in F).}
+\]
+\end{defi}
+The combined closure condition gives closure under addition, scalar multiplication and inverses (take $\lambda=-1$); all the remaining axioms are inherited from $V$. The zero condition can be replaced by nonemptiness, since $0u=0_V$ for any $u\in U$. It cannot simply be omitted, since the empty set satisfies the closure condition vacuously.
+
+\begin{eg}[Function spaces]
+The continuous real-valued functions $C(\mathbb R)$ form a subspace of $\mathbb R^{\mathbb R}$, since zero is continuous and linear combinations of continuous functions are continuous. The real polynomials $\mathbb R[x]$ also form a subspace.
+
+For a fixed $a\in\mathbb R$, the functions in $C(\mathbb R)$ satisfying $f(a)=0$ form a subspace, but those satisfying $f(a)=1$ do not. Likewise, the functions that are positive everywhere do not form a subspace. Thus a property defining a collection of functions must be compatible with arbitrary scalar multiplication and addition.
+\end{eg}
+
+\begin{eg}[Homogeneous and inhomogeneous constraints]
+Consider
+\[
+ U_t=\{(x,y,z)^T\in\mathbb R^3:x+y+z=t\}.
+\]
+For $t=0$, if $u,v\in U_0$ then the sum of the entries of $\lambda u+\mu v$ is $\lambda\cdot0+\mu\cdot0=0$, and $0\in U_0$. Thus $U_0\le\mathbb R^3$. For $t\ne0$, the zero vector is absent. More precisely, $U_t=(t,0,0)^T+U_0$: it is a translate of a subspace, not a subspace itself.
+\end{eg}
+
+\subsubsection{Intersections, unions and sums}
+
+\begin{prop}
+If $U,W\le V$, then $U\cap W\le V$. More generally, an intersection of any family of subspaces of $V$ is a subspace.
+\end{prop}
+\begin{proof}
+The zero vector lies in each subspace. If $u,v$ lie in every subspace, so does $\lambda u+\mu v$, by closure in each one.
+\end{proof}
+
+A union is quite different. For the two coordinate axes $U=\mathbb R(1,0)$ and $W=\mathbb R(0,1)$, the vectors $(1,0)$ and $(0,1)$ lie in $U\cup W$ but their sum does not.
+
+In fact, $U\cup W$ is a subspace precisely when $U\subseteq W$ or $W\subseteq U$. If neither contains the other, take $u\in U\setminus W$, $w\in W\setminus U$. If $u+w\in U$, then $w=(u+w)-u\in U$, a contradiction; similarly $u+w\notin W$.
+
+\begin{defi}
+The sum of subspaces $U,W$ is
+\[
+ U+W=\{u+w:u\in U,\ w\in W\}.
+\]
+\end{defi}
+
+\begin{prop}
+$U+W$ is the smallest subspace of $V$ containing both $U$ and $W$.
+\end{prop}
+\begin{proof}
+Certainly $0=0+0\in U+W$. For $u_1,u_2\in U$ and $w_1,w_2\in W$,
+\[
+\begin{aligned}
+ \lambda(u_1+w_1)+\mu(u_2+w_2)
+ &= (\lambda u_1+\mu u_2)+(\lambda w_1+\mu w_2)\in U+W.
+\end{aligned}
+\]
+Thus $U+W$ is a subspace containing $U,W$, using $u=u+0$ and $w=0+w$. Any subspace $T$ containing both must contain every $u+w$, so $U+W\subseteq T$.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[scale=.88,font=\small]
+\begin{scope}
+ \draw[->] (-1.6,0)--(1.7,0) node[right]{$U$};
+ \draw[->] (0,-1.15)--(0,1.6) node[above]{$W$};
+ \draw[very thick] (0,0)--(1.1,0) node[below]{$u$};
+ \draw[very thick] (0,0)--(0,1.1) node[left]{$w$};
+ \node at (0,-1.6){$U\cup W$};
+\end{scope}
+\begin{scope}[xshift=5.1cm]
+ \fill[black!8] (-1.55,-1.1) rectangle (1.55,1.4);
+ \draw[->] (-1.6,0)--(1.7,0);
+ \draw[->] (0,-1.15)--(0,1.6);
+ \draw[->,thick] (0,0)--(1.1,0) node[below]{$u$};
+ \draw[->,thick] (1.1,0)--(1.1,1.1) node[midway,right]{$w$};
+ \draw[dashed] (0,1.1)--(1.1,1.1);
+ \draw[->,very thick] (0,0)--(1.1,1.1) node[above right]{$u+w$};
+ \node at (0,-1.6){$U+W=\mathbb R^2$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+The intersection is the part common to both subspaces; the sum allows combining directions from either. We shall quantify this distinction in the dimension formula.
+
+\subsection{Quotient spaces}
+
+Let $U\le V$. Since $(V,+)$ is abelian, its subgroup $(U,+)$ is normal, and the quotient group $V/U$ is defined. The additional structure is scalar multiplication on the quotient.
+
+\begin{defi}
+For $v\in V$, the coset $v+U=\{v+u:u\in U\}$ is an element of
+\[
+ V/U=\{v+U:v\in V\}.
+\]
+We have
+\[
+ \boxed{v+U=w+U\iff v-w\in U.}
+\]
+In particular, $v+U=U$ if and only if $v\in U$.
+\end{defi}
+Indeed, if $v-w\in U$, then $v+u=w+(v-w+u)\in w+U$ for all $u\in U$, and the reverse containment follows by interchanging $v,w$. Conversely, $v\in v+U=w+U$ implies $v-w\in U$.
+
+A quotient vector is a coset, not one of the representatives in the coset. All the vectors that differ by an element of $U$ are identified. In particular, the zero vector of $V/U$ is the entire coset $0_V+U=U$.
+
+\begin{prop}
+$V/U$ becomes a vector space over $F$ with operations
+\[
+ \boxed{(v+U)+(w+U)=(v+w)+U,\qquad
+ \lambda(v+U)=\lambda v+U.}
+\]
+\end{prop}
+\begin{proof}
+First check that the definitions are independent of the representatives. If $v+U=v'+U$ and $w+U=w'+U$ then $v-v',w-w'\in U$. Since $U$ is a subspace,
+\[
+ (v+w)-(v'+w')=(v-v')+(w-w')\in U,
+ \qquad \lambda(v-v')\in U.
+\]
+The proposed results therefore give the same cosets for either choice.
+
+The additive group laws are those of the quotient group. The scalar axioms descend from $V$: for example,
+\[
+ \begin{aligned}
+ \lambda((v+U)+(w+U))
+ &=\lambda(v+w)+U\\
+ &=(\lambda v+\lambda w)+U
+ =\lambda(v+U)+\lambda(w+U).
+ \end{aligned}
+\]
+The remaining scalar identities follow in exactly the same manner.
+\end{proof}
+
+\begin{eg}[Quotient by a line]
+Take $V=\mathbb R^2$ and $U=\mathbb R(1,0)$. Then
+\[
+ (a,b)+U=\{(a+t,b):t\in\mathbb R\}
+        =\{(x,b):x\in\mathbb R\}.
+\]
+The cosets are horizontal lines; they are parametrised by the height $b$. In the quotient, $(1,2)+U=(3,2)+U$, whereas $(1,2)+U\ne(1,3)+U$. Addition adds the heights and scalar multiplication scales the height. Thus the original two-dimensional plane has become a one-dimensional vector space.
+\begin{center}
+\begin{tikzpicture}[scale=.85,font=\small]
+ \draw[->] (-2.4,0)--(2.4,0) node[right]{$x$};
+ \draw[->] (0,-1.5)--(0,2.1) node[above]{$y$};
+ \draw[very thick] (-2.2,0)--(2.2,0);\node[below left] at (-1.6,0) {$U$};
+ \draw[thick] (-2.2,1.25)--(2.2,1.25);\node[below right] at (2.2,1.25) {$v+U$};
+ \fill (-1.35,1.25) circle (1.7pt) node[above]{$v$};
+ \fill (1.3,1.25) circle (1.7pt) node[above]{$w$};
+ \draw[dashed] (-2.2,-.8)--(2.2,-.8);
+ \draw[->] (2.95,1.25)--(4.15,1.25);
+ \draw[->] (4.7,-1.5)--(4.7,2.1) node[above]{$V/U$};
+ \fill (4.7,1.25) circle (1.7pt) node[right]{$v+U=w+U$};
+ \fill (4.7,0) circle (1.7pt) node[right]{$U$};
+ \fill (4.7,-.8) circle (1.7pt);
+\end{tikzpicture}
+\end{center}
+Every horizontal line has one representative on the vertical axis, but selecting that axis is an additional choice; the quotient itself is defined without choosing a complement.
+\end{eg}
+
+\begin{eg}[Polynomial quotient]
+Let $V=F[x]$ and $U=x^2F[x]$. Two polynomials lie in the same coset if their difference is a multiple of $x^2$. Every polynomial has the unique decomposition
+\[
+ p(x)=a_0+a_1x+x^2q(x).
+\]
+Hence $p+U=a_0+a_1x+U$. The quotient remembers only the constant and linear coefficients. This example also shows that a quotient of an infinite-dimensional space can be finite-dimensional.
+\end{eg}
+
+\subsection{Span, independence and bases}
+
+\begin{defi}
+For a subset $S$ of a vector space $V$, its span is
+\[
+ \langle S\rangle=\left\{\sum_{i=1}^{k}\lambda_i s_i:
+ k\ge0,\ \lambda_i\in F,\ s_i\in S\right\}.
+\]
+The empty sum is $0$, so $\langle\varnothing\rangle=\{0\}$.
+We say $S$ generates or spans $V$ when $\langle S\rangle=V$.
+\end{defi}
+Only finite sums occur, even if $S$ is infinite. By combining two finite sums, their linear combination is again a finite sum; hence $\langle S\rangle\le V$. Any subspace containing $S$ contains all its finite linear combinations. Thus the span is the smallest subspace containing $S$, or equivalently the intersection of all such subspaces.
+
+\begin{eg}
+\begin{enumerate}
+ \item In $\mathbb R^3$, take $v_1=(1,0,0)^T$, $v_2=(0,1,2)^T$, $v_3=(2,-2,-4)^T$. Since $v_3=2v_1-2v_2$, the third vector adds no new direction:
+ \[
+ \langle v_1,v_2,v_3\rangle=\langle v_1,v_2\rangle
+ =\{(a,b,2b)^T:a,b\in\mathbb R\}.
+ \]
+ \item For the standard unit vectors $e_i\in F^n$,
+ $v=\sum_{i=1}^n v_i e_i$, so $F^n=\langle e_1,\ldots,e_n\rangle$.
+ \item For any set $X$, define $S_x\in F^X$ by $S_x(y)=1$ if $y=x$ and $0$ otherwise. Then $\langle S_x:x\in X\rangle$ is precisely the set of functions of finite support. One inclusion follows because each finite linear combination vanishes outside the finitely many selected points. Conversely, if $f$ has finite support $J$, then $f=\sum_{x\in J}f(x)S_x$.
+\end{enumerate}
+\end{eg}
+
+A vector space is finite-dimensional if some finite family spans it. Write $P_n(F)$ for the polynomials of degree at most $n$ (including zero). Then
+\[
+ P_n(F)=\langle 1,x,\ldots,x^n\rangle.
+\]
+In contrast, $F[x]$ cannot have a finite generating family: given a finite list of polynomials, there is an upper bound $d$ on their degrees, so their span cannot contain $x^{d+1}$. The question is how to make a generating family as small as possible.
+
+\begin{defi}
+A finite list $(v_1,\ldots,v_n)$ is linearly independent (or free) if
+\[
+ \boxed{\sum_{i=1}^{n}\lambda_i v_i=0
+ \quad\Longrightarrow\quad \lambda_i=0\ \text{for all }i.}
+\]
+An arbitrary family is independent if every finite subfamily is independent.
+\end{defi}
+A dependence is a nontrivial linear relation. If $\sum_i\lambda_i v_i=0$ with $\lambda_j\ne0$, then
+\[
+ v_j=-\sum_{i\ne j}\frac{\lambda_i}{\lambda_j}v_i.
+\]
+Conversely, any such expression for one of the vectors produces a nontrivial relation. Thus dependence means that at least one vector can be removed without changing the span. In particular, a free list cannot contain a zero vector or two equal vectors.
+
+\begin{eg}
+For $v_1=(1,1,0)^T$, $v_2=(0,1,1)^T$, $v_3=(1,0,-1)^T$, notice $v_3=v_1-v_2$. The first two are independent (the first and third components of $av_1+bv_2=0$ give $a=b=0$), but the three are dependent despite being pairwise nonparallel. Their span is the plane $y=x+z$.
+\end{eg}
+
+\begin{defi}
+A basis of $V$ is an independent spanning family. For a finite ordered basis $B=(v_1,\ldots,v_n)$, its order is part of the coordinate convention.
+\end{defi}
+
+\begin{lemma}[Unique coordinates]
+A list $(v_1,\ldots,v_n)$ is a basis of $V$ if and only if each $v\in V$ has exactly one expression
+\[
+ v=\sum_{i=1}^n\lambda_i v_i,\qquad \lambda_i\in F.
+\]
+\end{lemma}
+\begin{proof}
+Spanning gives existence. If two expressions represent the same vector, subtraction gives $\sum_i(\lambda_i-\mu_i)v_i=0$, so independence gives $\lambda_i=\mu_i$. Conversely, existence for every $v$ is spanning, and uniqueness for $v=0$ rules out any nontrivial relation.
+\end{proof}
+
+We write $[v]_B=(\lambda_1,\ldots,\lambda_n)^T$. The coordinate column represents $v$ in the chosen basis; it should not be confused with the abstract vector. With the standard basis of $F^n$ they happen to be identical.
+
+\begin{eg}[Nonstandard coordinates]
+Take the ordered basis of $\mathbb R^2$ given by
+\[
+ B=((1,1)^T,(1,-1)^T).
+\]
+To express $(5,1)^T$ in $B$, solve
+\[
+ a+b=5,\qquad a-b=1,
+\]
+giving $a=3$, $b=2$. Thus $[(5,1)^T]_B=(3,2)^T$. The basis changes the coordinate column, not the vector.
+\end{eg}
+
+The standard unit vectors form a basis of $F^n$. The monomials $(1,x,x^2,\ldots)$ form a basis of $F[x]$ since polynomial coefficients are unique; each individual polynomial needs only finitely many monomials. As a real vector space, $\mathbb C$ has basis $(1,i)$, whereas over $\mathbb C$ it has basis $(1)$. The scalar field must therefore be specified.
+
+\begin{lemma}[Reduction of a spanning family]
+Every finite spanning list contains a basis.
+\end{lemma}
+\begin{proof}
+If the list is already independent, stop. Otherwise use a nontrivial relation to express one vector in terms of the others and remove it. The span is unchanged. This procedure strictly decreases the length of the list at each step, so eventually it terminates with an independent spanning list (possibly empty for $V=\{0\}$).
+\end{proof}
+
+\subsection{Steinitz exchange lemma and dimension}
+
+The existence of a basis does not yet show that different bases have the same size. The key is to compare an independent family with an arbitrary generating family, rather than comparing two bases directly.
+
+\begin{thm}[Steinitz exchange lemma]
+Suppose $(v_1,\ldots,v_m)$ is independent in $V$ and $(w_1,\ldots,w_n)$ spans $V$. Then $m\le n$, and after reordering the $w_i$,
+\[
+ V=\langle v_1,\ldots,v_m,w_{m+1},\ldots,w_n\rangle.
+\]
+\end{thm}
+\begin{proof}
+Inductively suppose the first $k$ independent vectors have been inserted into the generating list, so
+\[
+ V=\langle v_1,\ldots,v_k,w_{k+1},\ldots,w_n\rangle.
+\]
+This is true for $k=0$. If $k<m$, express the next vector in that list:
+\[
+ v_{k+1}=\sum_{i=1}^k a_i v_i+\sum_{j=k+1}^n b_j w_j.
+\]
+At least one $b_j$ is nonzero, since otherwise $v_{k+1}$ is in the span of the preceding $v_i$, contradicting independence. Thus $k<n$; reorder the remaining $w_j$ so that $b_{k+1}\ne0$. Rearranging,
+\[
+ w_{k+1}=\frac{1}{b_{k+1}}
+ \left(v_{k+1}-\sum_{i=1}^k a_i v_i
+       -\sum_{j=k+2}^n b_jw_j\right).
+\]
+The new list contains the entire old family in its span:
+\[
+ V=\langle v_1,\ldots,v_{k+1},w_{k+2},\ldots,w_n\rangle.
+\]
+This completes the exchange step.
+
+If $m>n$, the procedure would reach $k=n<m$, at which point no $w_j$ remain and independence of the next $v_{n+1}$ would be impossible. Therefore $m\le n$, and $m$ exchanges prove the claim.
+\end{proof}
+
+\begin{eg}[Two exchanges in $\mathbb R^3$]
+Start from the generating list $(e_1,e_2,e_3)$ and the independent vectors $v_1=e_1+e_2$, $v_2=e_2+e_3$. Replace $e_1$ by $v_1$ since $e_1=v_1-e_2$, giving $(v_1,e_2,e_3)$. Then replace $e_2$ by $v_2$ since $e_2=v_2-e_3$, giving $(v_1,v_2,e_3)$. All three lists span the same space. Notice that the exchange lemma need not prescribe a unique choice of which vector is removed.
+\end{eg}
+
+\begin{cor}
+All bases of a finite-dimensional $F$-vector space have the same finite size.
+\end{cor}
+\begin{proof}
+A finite spanning list bounds the size of any independent family, by applying the exchange lemma to each finite subfamily. Hence every basis is finite. If two bases have lengths $m,n$, the first is independent and the second spanning, so $m\le n$. Interchanging them gives $n\le m$.
+\end{proof}
+
+\begin{defi}
+The common size of a basis of a finite-dimensional $V$ is its dimension, $\dim_F V$. For the zero space the empty basis gives dimension $0$.
+\end{defi}
+
+\begin{cor}[Dimension tests and basis extension]
+If $\dim_F V=n<\infty$, then
+\begin{enumerate}
+ \item an independent list has length at most $n$, and can be extended to a basis;
+ \item a spanning list has length at least $n$, and can be reduced to a basis;
+ \item any independent list of length $n$, and any spanning list of length $n$, is already a basis.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+The length bounds follow from exchange with a basis. For extension, start from an independent list. If its span is proper, choose a vector outside that span. Adjoining it preserves independence, since a relation with a nonzero coefficient of the new vector would put it in the old span. Repeat: the length bound forces termination, necessarily at a spanning list. Reduction was proved above. The tests follow since no length greater than $n$ can be independent and no length less than $n$ can span.
+\end{proof}
+
+For $U\le V$ with $V$ finite-dimensional, any independent list in $U$ is independent in $V$. Starting from the empty list and adjoining vectors of $U$ outside the current span, one obtains a finite basis of $U$. Extending this basis to a basis of $V$ shows
+\[
+ \dim_F U\le\dim_F V,\qquad
+ U=V\iff\dim_F U=\dim_F V.
+\]
+Thus to prove equality of two finite-dimensional subspaces it is enough to prove containment and equality of dimensions. The containment cannot be omitted: different lines in a plane have the same dimension.
+
+\begin{eg}[Dimension calculations]
+$\dim_F F^n=n$ and $\dim_F P_n(F)=n+1$. Also $\dim_{\mathbb R}\mathbb C=2$ but $\dim_{\mathbb C}\mathbb C=1$.
+
+For $U=\{(x,y,z)^T:x+2y-z=0\}$, writing $x=z-2y$ gives
+\[
+ U=\langle(-2,1,0)^T,(1,0,1)^T\rangle.
+\]
+The second and third coordinates immediately prove independence, so $\dim U=2$. A dimension calculation of this kind requires both spanning and independence (or an applicable dimension theorem).
+\end{eg}
+
+\subsection{Dimension of sums and quotients}
+
+\begin{thm}[Dimension formula]
+If $U,W$ are finite-dimensional subspaces of $V$, then
+\[
+ \boxed{\dim(U+W)=\dim U+\dim W-\dim(U\cap W).}
+\]
+\end{thm}
+\begin{proof}
+Take a basis $(v_1,\ldots,v_k)$ of $U\cap W$, then extend it separately to bases
+\[
+ B_U=(v_1,\ldots,v_k,u_1,\ldots,u_l),\qquad
+ B_W=(v_1,\ldots,v_k,w_1,\ldots,w_m).
+\]
+The combined list $B=(v_1,\ldots,v_k,u_1,\ldots,u_l,w_1,\ldots,w_m)$ spans $U+W$ since it contains both bases.
+
+For independence, suppose
+\[
+ \sum_i a_iv_i+\sum_j b_ju_j+\sum_h c_hw_h=0.
+\]
+Then $\sum_h c_hw_h=-\sum_i a_iv_i-\sum_j b_ju_j\in U$ and it also lies in $W$. Hence $\sum_h c_hw_h\in U\cap W$, so for suitable $d_i$,
+ $\sum_h c_hw_h=\sum_i d_iv_i$. Independence of $B_W$ gives $c_h=d_i=0$. The original relation reduces to $\sum_i a_iv_i+\sum_j b_ju_j=0$; independence of $B_U$ gives $a_i=b_j=0$.
+
+Therefore $B$ is a basis of $U+W$. Counting,
+\[
+ \dim(U+W)=k+l+m=(k+l)+(k+m)-k.
+\]
+\end{proof}
+
+\begin{eg}
+Let $U=\langle e_1,e_2\rangle$ and $W=\langle e_2,e_3\rangle$ in $\mathbb R^3$. Their intersection is $\langle e_2\rangle$ and $U+W=\mathbb R^3$. Thus $3=2+2-1$. The common direction must be counted only once.
+\begin{center}
+\begin{tikzpicture}[scale=.85,font=\small]
+ \coordinate (o) at (0,0);
+ \coordinate (a) at (-2,-.9);
+ \coordinate (b) at (2,0);
+ \coordinate (c) at (0,1.75);
+ \fill[black!8] (-4,-.9)--(0,-.9)--(4,.9)--(0,.9)--cycle;
+ \draw[thin] (-4,-.9)--(0,-.9)--(4,.9)--(0,.9)--cycle;
+ \fill[black!15,opacity=.65] (-2,-.6)--(2.5,-.6)--(2.5,1.9)--(-2,1.9)--cycle;
+ \draw[thin] (-2,-.6)--(2.5,-.6)--(2.5,1.9)--(-2,1.9)--cycle;
+ \draw[->] (o)--(a) node[below left]{$e_1$};
+ \draw[->,very thick] (o)--(b) node[below]{$e_2$};
+ \draw[->] (o)--(c) node[above]{$e_3$};
+ \node at (-2.6,-.55) {$U$};
+ \node at (1.7,1.15) {$W$};
+\end{tikzpicture}
+\end{center}
+In $\mathbb R^4$, two two-dimensional subspaces need not have nontrivial intersection; in $\mathbb R^3$ they must, because $\dim(U\cap W)\ge2+2-3=1$.
+\end{eg}
+
+\begin{thm}[Dimension of a quotient]
+For $U\le V$ with $V$ finite-dimensional,
+\[
+ \boxed{\dim(V/U)=\dim V-\dim U.}
+\]
+\end{thm}
+\begin{proof}
+Choose a basis $(u_1,\ldots,u_k)$ of $U$ and extend it to a basis
+\[
+ (u_1,\ldots,u_k,w_{k+1},\ldots,w_n)
+\]
+of $V$. We show that
+\[
+ (w_{k+1}+U,\ldots,w_n+U)
+\]
+is a basis of $V/U$.
+
+Every $v\in V$ is a sum of an element of $U$ and $\sum_{i=k+1}^n\lambda_iw_i$. Consequently
+$v+U=\sum_{i=k+1}^n\lambda_i(w_i+U)$, proving spanning. For independence,
+\[
+ \sum_{i=k+1}^n\lambda_i(w_i+U)=U
+ \iff \sum_{i=k+1}^n\lambda_iw_i\in U.
+\]
+Expressing the right-hand side as a combination of the $u_j$ gives a relation in the extended basis of $V$, so all $\lambda_i=0$. The quotient therefore has dimension $n-k$.
+\end{proof}
+
+For the line quotient of $\mathbb R^2$ above, $\dim U=1$ and $\dim(V/U)=1$; $e_2+U$ is a basis of the quotient. The extreme cases are $V/\{0\}$, with the same dimension as $V$, and $V/V$, the zero space.
+
+\subsection{Direct sums and complements}
+
+\begin{defi}
+For $U,W\le V$, the notation $V=U\oplus W$ means that each $v\in V$ has a unique decomposition $v=u+w$ with $u\in U$, $w\in W$. In this case $W$ is a complement of $U$ in $V$.
+\end{defi}
+
+\begin{prop}
+Suppose $U,W$ are finite-dimensional. The following are equivalent:
+\begin{enumerate}
+ \item $V=U\oplus W$;
+ \item $V=U+W$ and $U\cap W=\{0\}$;
+ \item concatenating a basis of $U$ and a basis of $W$ gives a basis of $V$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(1)$\Rightarrow$(2): existence gives $V=U+W$. If $x\in U\cap W$, then $x=x+0=0+x$ are two decompositions, so uniqueness forces $x=0$.
+
+(2)$\Rightarrow$(1): existence follows from the sum condition. If $u+w=u'+w'$, then
+\[
+ u-u'=w'-w\in U\cap W=\{0\},
+\]
+so $u=u'$ and $w=w'$.
+
+(1)$\Rightarrow$(3): the concatenated basis spans $V$. In a zero relation, the part from $U$ plus the part from $W$ represents zero, so each part is zero by uniqueness. Independence of each separate basis forces all coefficients to vanish.
+
+(3)$\Rightarrow$(2): spanning gives $V=U+W$; a nonzero common vector would have expressions in both bases, and subtraction would produce a nontrivial relation in the concatenated list. Thus $U\cap W=\{0\}$.
+\end{proof}
+Here concatenation preserves order and repetitions. If the two bases have a common element, their concatenation contains that vector twice and cannot be independent; it is not an ordinary set union.
+
+In particular, in finite dimensions
+\[
+ V=U\oplus W\implies\dim V=\dim U+\dim W.
+\]
+Conversely, if $U\cap W=\{0\}$ and the dimensions add to $\dim V$, the dimension formula gives $U+W=V$.
+
+Every subspace $U$ of finite-dimensional $V$ has a complement: extend a basis of $U$ to a basis of $V$ and let $W$ be the span of the newly adjoined vectors. The complement is not unique.
+\begin{eg}
+In $\mathbb R^2$, $U=\mathbb R(1,0)$ has both $W_1=\mathbb R(0,1)$ and $W_2=\mathbb R(1,1)$ as complements. For $v=(a,b)^T$ the decompositions are
+\[
+ (a,b)^T=(a,0)^T+(0,b)^T
+          =(a-b,0)^T+(b,b)^T.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.8,font=\small]
+ \draw[->] (-1.5,0)--(3.8,0) node[right]{$U$};
+ \draw[thick] (0,-1)--(0,2.5) node[above]{$W_1$};
+ \draw[thick] (-1,-1)--(2.4,2.4) node[above]{$W_2$};
+ \fill (3,1.5) circle (1.7pt) node[right]{$v$};
+ \draw[dashed] (3,0)--(3,1.5)--(1.5,1.5);
+ \draw[->,very thick] (1.5,0)--(3,1.5);
+ \draw[->,very thick] (3,0)--(3,1.5);
+ \node[below] at (1.5,0) {$a-b$};
+ \node[below] at (3,0) {$a$};
+\end{tikzpicture}
+\end{center}
+The quotient coset associated with $v$ is the same regardless of which complement is used. Each complement supplies exactly one representative of each coset: if $v=u+w$, then $v+U=w+U$, and two such representatives in $W$ cannot differ by an element of $U$ except by zero.
+\end{eg}
+
+\newpage
+\subsubsection{Direct sums of more than two subspaces}
+For $V_1,\ldots,V_l\le V$ define
+\[
+ \sum_{i=1}^l V_i=\left\{\sum_{i=1}^l v_i:v_i\in V_i\right\}.
+\]
+The sum is direct, written $\bigoplus_{i=1}^lV_i$, when each vector of the sum admits a unique such decomposition. In that case
+\[
+ \sum_i v_i=0\implies v_i=0\ \text{for every }i.
+\]
+Indeed, subtract two decompositions to reduce uniqueness to uniqueness of the decomposition of zero.
+
+\begin{prop}
+For finite-dimensional subspaces $V_i$, the following are equivalent:
+\begin{enumerate}
+ \item $\sum_i V_i=\bigoplus_i V_i$;
+ \item $V_i\cap\sum_{j\ne i}V_j=\{0\}$ for every $i$;
+ \item concatenating a basis of each $V_i$ gives a basis of the sum.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+If the sum is direct and $v_i=\sum_{j\ne i}v_j$, subtract to obtain a zero sum, forcing $v_i=0$. Conversely, if $\sum_i v_i=0$ then $v_i=-\sum_{j\ne i}v_j$ lies in the stated intersection, hence vanishes. This proves uniqueness. Concatenated bases span the sum; independence of the concatenation is equivalent to the absence of a nontrivial zero decomposition, by grouping a relation according to the subspaces.
+\end{proof}
+Consequently $\dim(\bigoplus_i V_i)=\sum_i\dim V_i$. Pairwise zero intersection alone is not sufficient when $l\ge3$.
+
+\begin{eg}
+Take $V_1=\langle e_1\rangle$, $V_2=\langle e_2\rangle$, $V_3=\langle e_1+e_2\rangle$ in $F^2$. Their pairwise intersections are zero, but $(e_1+e_2)-e_1-e_2=0$ is a nontrivial decomposition of zero. Equivalently $V_3\subseteq V_1+V_2$.
+\end{eg}
+
+The next chapter describes maps between these spaces. The two key structural ideas already established are uniqueness of coordinates in a basis, and the quotient construction which identifies vectors differing by a specified subspace.
