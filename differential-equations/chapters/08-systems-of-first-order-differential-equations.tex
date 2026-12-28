@@ -299,65 +299,119 @@ are tangent to the slower eigenvector direction $v_2$ near the origin.
 
 \subsubsection{Complex conjugate eigenvalues}
 
-\begin{prop}[Spirals and centres]
-Let the eigenvalues be $\alpha\pm i\beta$, with $\beta>0$.
-The origin is a stable spiral when $\alpha<0$, an unstable
-spiral when $\alpha>0$, and a centre when $\alpha=0$.
-For a centre each nonzero trajectory is a closed ellipse.
-\end{prop}
-For a conjugate pair $\lambda=\alpha+i\beta$ and $\bar\lambda$, with
-eigenvectors $v$ and $\bar v$, the general real solution is
+\paragraph{Case 3: Complex conjugate pair.}
+Let $\lambda_1=\alpha+i\beta$ and $\lambda_2=\alpha-i\beta$,
+where $\beta>0$. Since $M$ is real, we may choose the corresponding
+eigenvectors to satisfy $v_2=\overline{v_1}$.
+The general solution is
 \[
- Y(t)=Cve^{\lambda t}+\overline{Cve^{\lambda t}}
-     =2e^{\alpha t}\operatorname{Re}(Cve^{i\beta t}).
+ \begin{aligned}
+ Y(t)&=C_1v_1e^{\lambda_1t}+C_2v_2e^{\lambda_2t}\\
+ &=e^{\alpha t}\bigl(C_1v_1e^{i\beta t}
+       +C_2\overline{v_1}e^{-i\beta t}\bigr).
+ \end{aligned}
 \]
-The oscillatory factor describes rotation while $e^{\alpha t}$
-determines growth or decay. When $\alpha=0$, the trajectories
-are periodic ellipses.
+For a real solution, take $C_2=\overline{C_1}$, so that the two
+terms are conjugates. Writing $C=C_1$, we obtain
+\[
+ \boxed{Y(t)=2e^{\alpha t}\operatorname{Re}(Cve^{i\beta t}),}
+ \qquad v=v_1.
+\]
+Writing $Cv=p+iq$, with $p,q$ real vectors, gives
+\[
+ Y(t)=2e^{\alpha t}(p\cos\beta t-q\sin\beta t).
+\]
+For a nonzero solution, $p,q$ are linearly independent since
+$v,\bar v$ are independent. The expression in parentheses traces
+an ellipse periodically, while $e^{\alpha t}$ scales it.
+Thus the imaginary part determines the oscillation frequency
+and the real part determines the growth or decay.
 
-To find the sense of rotation in the original $(y_1,y_2)$
-plane, evaluate the vector field at one point, for example
-\[
-  \left.\dot Y\right|_{Y=(1,0)^\top}=M\begin{pmatrix}1\\0\end{pmatrix}
-    =\begin{pmatrix}a\\c\end{pmatrix}.
-\]
-If $c>0$, the field points up at the positive $y_1$-axis and
-the rotation is anticlockwise; if $c<0$, it is clockwise.
-The real part of the eigenvalue determines growth or decay, not
-the sense of rotation.
+\paragraph{Case 3(i): $\alpha<0$.}
+The exponential factor tends to zero as $t\to+\infty$.
+The trajectories wind inwards towards the origin, which is a
+\emph{stable spiral}.
 
 \begin{center}
-\begin{tikzpicture}[x=1.20cm,y=1.13cm,>=stealth,scale=.88]
-  \foreach \sx/\captiontext in {0/Stable spiral,3/Unstable spiral,6/Centre}{
-    \begin{scope}[shift={(\sx,0)}]
-      \draw[gray,->] (-1.05,0)--(1.10,0);
-      \draw[gray,->] (0,-1.02)--(0,1.10);
-      \fill (0,0) circle (1pt);
-      \node[font=\small] at (0,-1.46) {\captiontext};
-    \end{scope}
-  }
-  \foreach \xpos/\arrowkind in {0/->,3/<-}{
-    \begin{scope}[shift={(\xpos,0)}]
-      \foreach \start in {0,180}{
-        \draw[\arrowkind,domain=0:2.05,samples=65,variable=\u]
-          plot ({.92*exp(-1.05*\u)*cos(\start+300*\u)},
-                {.92*exp(-1.05*\u)*sin(\start+300*\u)});
-      }
-    \end{scope}
-  }
-  \begin{scope}[shift={(6,0)}]
-    \foreach \rad in {.53,.91}{
-      \draw[domain=0:360,samples=66,variable=\ang]
-        plot ({\rad*cos(\ang)},{.83*\rad*sin(\ang)});
-      \draw[->,domain=19:65,samples=10,variable=\ang]
-        plot ({\rad*cos(\ang)},{.83*\rad*sin(\ang)});
+\begin{tikzpicture}[>=stealth,scale=1.15]
+  \draw[gray,->] (-2.45,0)--(2.55,0) node[right]{$y_1$};
+  \draw[gray,->] (0,-2.05)--(0,2.15) node[above]{$y_2$};
+  \begin{scope}[x={(1cm,.28cm)},y={(.25cm,.82cm)}]
+    \foreach \phase in {0,90,180,270}{
+      \draw[domain=0:3.3,samples=150,variable=\u]
+        plot ({2*exp(-.9*\u)*cos(\phase+270*\u)},
+              {2*exp(-.9*\u)*sin(\phase+270*\u)});
+      \draw[->,domain=.35:.52,samples=18,variable=\u]
+        plot ({2*exp(-.9*\u)*cos(\phase+270*\u)},
+              {2*exp(-.9*\u)*sin(\phase+270*\u)});
     }
   \end{scope}
+  \fill (0,0) circle(1.3pt);
 \end{tikzpicture}
 
-\small Representative trajectories and forward-time arrows. The spiral
-and centre drawings use one possible rotation sense.
+\small Stable spiral: trajectories wind towards the origin.
 \end{center}
+
+\paragraph{Case 3(ii): $\alpha>0$.}
+The exponential factor grows without bound as $t\to+\infty$.
+Every nonzero trajectory spirals outwards from the origin,
+which is an \emph{unstable spiral}.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=1.15]
+  \draw[gray,->] (-2.45,0)--(2.55,0) node[right]{$y_1$};
+  \draw[gray,->] (0,-2.05)--(0,2.15) node[above]{$y_2$};
+  \begin{scope}[x={(1cm,.28cm)},y={(.25cm,.82cm)}]
+    \foreach \phase in {0,90,180,270}{
+      \draw[domain=0:3.3,samples=150,variable=\u]
+        plot ({2*exp(-.9*\u)*cos(\phase+270*\u)},
+              {2*exp(-.9*\u)*sin(\phase+270*\u)});
+      \draw[<-,domain=.35:.52,samples=18,variable=\u]
+        plot ({2*exp(-.9*\u)*cos(\phase+270*\u)},
+              {2*exp(-.9*\u)*sin(\phase+270*\u)});
+    }
+  \end{scope}
+  \fill (0,0) circle(1.3pt);
+\end{tikzpicture}
+
+\small Unstable spiral: trajectories wind away from the origin.
+\end{center}
+
+\paragraph{Case 3(iii): $\alpha=0$.}
+There is no exponential growth or decay. The solution is periodic
+with period $2\pi/\beta$, and each nonzero trajectory is a closed
+ellipse around the origin. The origin is a \emph{centre}.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=1.15]
+  \draw[gray,->] (-2.45,0)--(2.55,0) node[right]{$y_1$};
+  \draw[gray,->] (0,-2.05)--(0,2.15) node[above]{$y_2$};
+  \begin{scope}[x={(1cm,.28cm)},y={(.25cm,.82cm)}]
+    \foreach \rad in {.5,1,1.5,2}{
+      \draw[domain=0:360,samples=100,variable=\ang]
+        plot ({\rad*cos(\ang)},{\rad*sin(\ang)});
+      \draw[->,domain=195:225,samples=15,variable=\ang]
+        plot ({\rad*cos(\ang)},{\rad*sin(\ang)});
+    }
+  \end{scope}
+  \fill (0,0) circle(1.3pt);
+\end{tikzpicture}
+
+\small Centre: closed elliptical trajectories.
+\end{center}
+
+\paragraph{Sense of rotation.}
+To determine the direction of rotation in the original phase plane,
+evaluate the vector field at a convenient point, for example
+\[
+  \left.\dot Y\right|_{Y=(1,0)^\top}
+    =M\begin{pmatrix}1\\0\end{pmatrix}
+    =\begin{pmatrix}a\\c\end{pmatrix}.
+\]
+If $c>0$, the field points upwards at the positive $y_1$-axis,
+so rotation is anticlockwise; if $c<0$, it is clockwise.
+The sign of $\alpha$ determines growth or decay, not the sense
+of rotation.
 
 \subsection{Nonlinear dynamical systems}
 
