@@ -310,60 +310,56 @@ The quadratic form detects the $x$-direction; the fourth-order term
 decides the sign in the null direction.
 \end{eg}
 
-\subsubsection{Leading principal minors}
+\subsubsection{Definiteness and signature}
 
-Let $H_k$ be the upper-left $k\times k$ block of $H$ and
-$\Delta_k=\det H_k$. The ordered signs of the $\Delta_k$ are called the
-\emph{signature} in these notes.
+The signature of the Hessian provides an alternative test for
+definiteness without computing eigenvalues.
 
-\begin{prop}[Sylvester's criterion]
+\begin{defi}[Signature]
+Let $H_k$ be the upper-left $k\times k$ block of $H$. The
+\emph{signature} of $H$ is the ordered list of signs of the
+leading principal determinants
+\[
+  \det H_1,\ \det H_2,\ \ldots,\ \det H_n=\det H.
+\]
+\end{defi}
+
+For $f(x_1,\ldots,x_n)$, these determinants are
 \[
   \begin{aligned}
-    H>0&\iff \Delta_k>0\quad(k=1,\ldots,n),\\
-    H<0&\iff (-1)^k\Delta_k>0\quad(k=1,\ldots,n),
+    \det H_1&=f_{x_1x_1},\\[2pt]
+    \det H_2&=\begin{vmatrix}
+       f_{x_1x_1}&f_{x_1x_2}\\
+       f_{x_2x_1}&f_{x_2x_2}
+     \end{vmatrix},\\
+    &\ \vdots\\
+    \det H_n&=\begin{vmatrix}
+      f_{x_1x_1}&\cdots&f_{x_1x_n}\\
+      \vdots&\ddots&\vdots\\
+      f_{x_nx_1}&\cdots&f_{x_nx_n}
+    \end{vmatrix}.
   \end{aligned}
 \]
-where $H>0$ and $H<0$ mean positive and negative definite.
-\end{prop}
-\begin{proof}
-If $H$ is positive definite, every leading block
-is positive definite by restricting the quadratic form to vectors
-supported in its coordinates. Each block therefore has positive
-determinant.
 
-Conversely, assume the leading determinants are positive. For $n=1$
-the claim is immediate. For the inductive step, write
+\begin{thm}[Sylvester's criterion]
+For a real symmetric matrix $H$,
 \[
- H=\begin{pmatrix}a&\mathbf b^\top\\\mathbf b&C\end{pmatrix},
- \qquad a=\Delta_1>0,\qquad K=C-\frac{\mathbf b\mathbf b^\top}{a}.
+  \begin{aligned}
+    H\text{ positive definite}
+      &\iff \text{signature }(+,+,\ldots,+),\\
+    H\text{ negative definite}
+      &\iff \text{signature }(-,+,-,\ldots,(-1)^n).
+  \end{aligned}
 \]
-Completing the square in the first coordinate gives
-\[
- \begin{pmatrix}x&\mathbf z^\top\end{pmatrix}
- H\binom{x}{\mathbf z}
- =a\left(x+\frac{\mathbf b^\top\mathbf z}{a}\right)^2
-   +\mathbf z^\top K\mathbf z .
-\]
-For a leading block of size $j+1$, restrict $\mathbf b$ to
-$\mathbf b_j$ and $C,K$ to their leading $j\times j$ blocks.
-Eliminating the first column below its pivot gives
-\[
- \Delta_{j+1}
- =\det\begin{pmatrix}a&\mathbf b_j^\top\\\mathbf b_j&C_j\end{pmatrix}
- =\det\begin{pmatrix}a&\mathbf b_j^\top\\0&K_j\end{pmatrix}
- =a\det K_j .
-\]
-Thus every $\det K_j>0$, so $K$ is positive definite by induction
-and the completed square proves $H>0$. Applying the same test to $-H$
-gives the criterion for negative definiteness.
-\end{proof}
+\end{thm}
 
-The weak versions of these leading-minor tests do not characterize
-semidefiniteness. For instance $\operatorname{diag}(0,-1)$ has
-both leading determinants zero but is not positive semidefinite.
-In two dimensions, for
-$H=\begin{pmatrix}a&b\\b&c\end{pmatrix}$ and $\Delta=ac-b^2$,
-the relevant signs are
+If every leading principal determinant is nonzero, any other
+signature implies that $H$ is indefinite. A zero in the signature
+requires care: for example, $\operatorname{diag}(1,0)$ is positive
+semidefinite, not indefinite.
+
+In two dimensions, writing $H=\begin{pmatrix}a&b\\b&c\end{pmatrix}$
+and $\Delta=\det H=ac-b^2$, the test reduces to
 \[
   \begin{array}{c|l}
     \Delta>0,\ a>0 & \text{positive definite}\\
@@ -372,9 +368,6 @@ the relevant signs are
     \Delta=0       & \text{singular; the stationary-point test is inconclusive}.
   \end{array}
 \]
-For $\Delta>0$ the eigenvalues have the same nonzero sign, and
-testing the quadratic form on $(1,0)$ gives that sign. For
-$\Delta<0$ their product is negative, giving opposite signs.
 
 \subsection{Contours near stationary points}
 
