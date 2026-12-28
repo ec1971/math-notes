@@ -1,0 +1,313 @@
+% !TeX root = ../main.tex
+\section{Invariant Distributions}
+
+\subsection{Invariant distributions}
+
+A probability distribution on $I$ is a row vector $\lambda=(\lambda_i:i\in I)$ with $\lambda_i\ge0$ and $\sum_{i\in I}\lambda_i=1$.
+
+\begin{eg}
+For the two-state chain with transition matrix
+\[
+ P=\begin{pmatrix}\tfrac12&\tfrac12\\\tfrac12&\tfrac12\end{pmatrix},
+\]
+we have $P^n=P$ for $n\ge1$. Thus the distribution of the chain converges to $(\tfrac12,\tfrac12)$, regardless of the initial distribution.
+\end{eg}
+
+We seek a distribution $\pi$ such that if $X_0\sim\pi$, then $X_n\sim\pi$ for every $n$. In particular,
+\[
+ \begin{aligned}
+ \mathbb P(X_1=j)
+ &=\sum_{i\in I}\mathbb P(X_0=i,X_1=j)\\
+ &=\sum_{i\in I}\pi_i P(i,j).
+ \end{aligned}
+\]
+Thus we require $\pi_j=\sum_{i\in I}\pi_i P(i,j)$ for all $j$.
+
+\begin{defi}
+A probability distribution $\pi$ is \emph{invariant} (or \emph{stationary}, or an \emph{equilibrium distribution}) for $P$ if
+\[
+ \boxed{\pi=\pi P.}
+\]
+\end{defi}
+
+\begin{thm}
+If $\pi$ is invariant and $X_0\sim\pi$, then $X_n\sim\pi$ for all $n\ge0$.
+\end{thm}
+\begin{proof}
+The result holds for $n=0$. Suppose $X_n\sim\pi$. Then
+\[
+ \begin{aligned}
+ \mathbb P(X_{n+1}=j)
+ &=\sum_{i\in I}\mathbb P(X_{n+1}=j\mid X_n=i)
+                         \mathbb P(X_n=i)\\
+ &=\sum_{i\in I}\pi_iP(i,j)=\pi_j.
+ \end{aligned}
+\]
+The result follows by induction.
+\end{proof}
+
+\begin{thm}
+Let $I$ be finite and suppose that for some $i\in I$,
+\[
+ p_{ij}(n)\longrightarrow\pi_j\quad\text{as }n\to\infty
+ \qquad\text{for every }j\in I.
+\]
+Then $\pi=(\pi_j:j\in I)$ is an invariant distribution.
+\end{thm}
+\begin{proof}
+Since $I$ is finite, we may interchange the limit and sum:
+\[
+ \sum_{j\in I}\pi_j
+ =\lim_{n\to\infty}\sum_{j\in I}p_{ij}(n)=1.
+\]
+Also $\pi_j\ge0$, so $\pi$ is a probability distribution. Using $P^n=P^{n-1}P$,
+\[
+ \begin{aligned}
+ \pi_j
+ &=\lim_{n\to\infty}\sum_{k\in I}p_{ik}(n-1)P(k,j)\\
+ &=\sum_{k\in I}\pi_kP(k,j).
+ \end{aligned}
+\]
+Hence $\pi=\pi P$.
+\end{proof}
+
+\begin{remark}
+Finiteness of $I$ is essential. For the simple random walk on $\mathbb Z$, $p_{00}(2n)\sim1/\sqrt{\pi n}\to0$. Similarly $p_{0x}(n)\to0$ for every fixed $x$ (the binomial probabilities are bounded by the central one). The pointwise limit is the zero vector, not a probability distribution.
+\end{remark}
+
+\begin{remark}
+For a finite stochastic matrix $P$, the vector of ones is a right eigenvector with eigenvalue $1$. If $P$ is irreducible, the Perron--Frobenius theorem ensures the existence of an invariant distribution.
+\end{remark}
+
+\subsection{Invariant measures and excursions}
+
+A non-negative vector $\lambda=(\lambda_i:i\in I)$ with finite entries is a measure on the discrete state space $I$; its total mass need not be $1$ or even finite. It is an \emph{invariant measure} if $\lambda=\lambda P$.
+
+\begin{defi}
+For $k\in I$, write
+\[
+ T_k=\inf\{n\ge1:X_n=k\}
+\]
+for the first return time to $k$ (starting at $k$). Define
+\[
+ \boxed{\nu_k(i)=\mathbb E_k\left[\sum_{l=0}^{T_k-1}
+                   \mathbf 1_{\{X_l=i\}}\right].}
+\]
+This is the expected number of visits to $i$ during an excursion from $k$, including the starting time but excluding the first return.
+\end{defi}
+When $T_k=\infty$, the sum runs over all $l\ge0$. In particular, $\nu_k(k)=1$.
+
+\begin{thm}
+If $P$ is irreducible and recurrent, then $\nu_k$ is an invariant measure satisfying
+\[
+ \boxed{\nu_k=\nu_kP,\qquad
+        0<\nu_k(i)<\infty\ (i\in I),\qquad\nu_k(k)=1.}
+\]
+\end{thm}
+\begin{proof}
+By recurrence, $T_k<\infty$ almost surely under $\mathbb P_k$, with $X_0=X_{T_k}=k$. Thus shifting the sum by one time step does not change the number of visits to any state:
+\[
+ \begin{aligned}
+ \nu_k(i)
+ &=\mathbb E_k\left[\sum_{l=1}^{T_k}\mathbf 1_{\{X_l=i\}}\right]\\
+ &=\sum_{l=1}^\infty\mathbb P_k(X_l=i,T_k\ge l)\\
+ &=\sum_{l=1}^\infty\sum_{j\in I}
+          \mathbb P_k(X_l=i,X_{l-1}=j,T_k\ge l).
+ \end{aligned}
+\]
+The event $\{T_k\ge l\}=\{T_k\le l-1\}^c$ depends only on the chain up to time $l-1$. By the Markov property,
+\[
+ \mathbb P_k(X_l=i\mid X_{l-1}=j,T_k\ge l)=P(j,i)
+\]
+whenever the conditioning event has positive probability. Hence
+\[
+ \begin{aligned}
+ \nu_k(i)
+ &=\sum_{j\in I}P(j,i)\sum_{l=1}^\infty
+          \mathbb P_k(X_{l-1}=j,T_k\ge l)\\
+ &=\sum_{j\in I}P(j,i)\mathbb E_k\left[
+             \sum_{l=0}^{T_k-1}\mathbf 1_{\{X_l=j\}}\right]\\
+ &=\sum_{j\in I}\nu_k(j)P(j,i).
+ \end{aligned}
+\]
+All terms before the exchange of sums are non-negative.
+
+It follows that $\nu_k=\nu_kP^m$ for every $m\ge1$. Since $\nu_k(k)=1$,
+\[
+ \nu_k(i)\ge \nu_k(k)p_{ki}(m)=p_{ki}(m).
+\]
+By irreducibility, there is an $m$ with $p_{ki}(m)>0$ (the case $i=k$ is immediate), so $\nu_k(i)>0$.
+
+Similarly,
+\[
+ 1=\nu_k(k)=\sum_{j\in I}\nu_k(j)p_{jk}(m)
+      \ge\nu_k(i)p_{ik}(m).
+\]
+Choosing $m$ such that $p_{ik}(m)>0$ gives $\nu_k(i)\le1/p_{ik}(m)<\infty$.
+\end{proof}
+
+\begin{thm}
+Suppose $P$ is irreducible and $\lambda$ is an invariant measure with $\lambda_k=1$. Then
+\[
+ \lambda_i\ge\nu_k(i)\qquad(i\in I).
+\]
+If $P$ is also recurrent, then $\lambda=\nu_k$.
+\end{thm}
+\begin{proof}
+The inequality holds with equality at $i=k$. For $i\ne k$, using invariance and $\lambda_k=1$,
+\[
+ \begin{aligned}
+ \lambda_i
+ &=P(k,i)+\sum_{j_1\ne k}\lambda_{j_1}P(j_1,i)\\
+ &=P(k,i)+\sum_{j_1\ne k}P(k,j_1)P(j_1,i)\\
+ &\quad+\sum_{j_1,j_2\ne k}\lambda_{j_2}P(j_2,j_1)P(j_1,i).
+ \end{aligned}
+\]
+Iterating the expansion and discarding the non-negative remainder yields
+\[
+ \begin{aligned}
+ \lambda_i
+ &\ge P(k,i)+\sum_{j_1\ne k}P(k,j_1)P(j_1,i)+\cdots\\
+ &\quad+\sum_{j_1,\ldots,j_{n-1}\ne k}
+        P(k,j_{n-1})\cdots P(j_1,i)\\
+ &=\sum_{l=1}^n\mathbb P_k(X_l=i,T_k>l).
+ \end{aligned}
+\]
+Here $i\ne k$, so none of the paths in the sum has returned to $k$. The $l=0$ term is zero, so letting $n\to\infty$ gives
+\[
+ \lambda_i\ge\mathbb E_k\left[
+     \sum_{l=0}^{T_k-1}\mathbf 1_{\{X_l=i\}}\right]=\nu_k(i).
+\]
+
+Now suppose $P$ is recurrent. Then $\nu_k$ is invariant. The vector $\mu=\lambda-\nu_k$ is non-negative and invariant, with $\mu_k=0$. For any $m\ge1$,
+\[
+ 0=\mu_k=\sum_{j\in I}\mu_jp_{jk}(m)\ge\mu_i p_{ik}(m).
+\]
+For $i\ne k$, choose $m$ with $p_{ik}(m)>0$ by irreducibility. Thus $\mu_i=0$ for all $i$, giving $\lambda=\nu_k$.
+\end{proof}
+
+\begin{remark}
+If $P$ is irreducible and recurrent, all non-zero invariant measures are multiples of $\nu_k$: their $k$-th component is positive by irreducibility and can be normalised to $1$.
+\end{remark}
+
+\subsection{Positive and null recurrence}
+
+When $P$ is irreducible and recurrent, an invariant distribution exists precisely when $\nu_k$ has finite total mass; in that case
+\[
+ \pi_i=\frac{\nu_k(i)}{\sum_{j\in I}\nu_k(j)}.
+\]
+To evaluate the denominator, observe that
+\[
+ \begin{aligned}
+ \sum_{i\in I}\nu_k(i)
+ &=\sum_{i\in I}\mathbb E_k\left[
+        \sum_{l=0}^{T_k-1}\mathbf 1_{\{X_l=i\}}\right]\\
+ &=\mathbb E_k\left[\sum_{l=0}^{T_k-1}
+            \sum_{i\in I}\mathbf 1_{\{X_l=i\}}\right]
+ =\mathbb E_k[T_k].
+ \end{aligned}
+\]
+The identity holds also for infinite expectations, without assuming recurrence.
+
+\begin{defi}
+A recurrent state $k$ is \emph{positive recurrent} if $\mathbb E_k[T_k]<\infty$, and \emph{null recurrent} if $\mathbb E_k[T_k]=\infty$.
+\end{defi}
+In the positive recurrent case,
+\[
+ \pi_k=\frac{\nu_k(k)}{\mathbb E_k[T_k]}=\frac1{\mathbb E_k[T_k]}.
+\]
+
+\begin{thm}
+Let $P$ be irreducible. The following are equivalent:
+\begin{enumerate}
+ \item Every state is positive recurrent.
+ \item Some state is positive recurrent.
+ \item There exists an invariant distribution $\pi$.
+\end{enumerate}
+If these conditions hold, the invariant distribution is unique, and
+\[
+ \boxed{\pi_k=\frac1{\mathbb E_k[T_k]}\qquad(k\in I).}
+\]
+\end{thm}
+\begin{proof}
+$(1)\Rightarrow(2)$ is immediate.
+
+$(2)\Rightarrow(3)$. Let $k$ be positive recurrent. Since recurrence is a class property and $P$ is irreducible, the chain is recurrent. Therefore $\nu_k$ is invariant and
+\[
+ \sum_{i\in I}\nu_k(i)=\mathbb E_k[T_k]<\infty.
+\]
+So $\pi_i=\nu_k(i)/\mathbb E_k[T_k]$ is an invariant distribution.
+
+$(3)\Rightarrow(1)$. Let $\pi$ be an invariant distribution and let $k\in I$. Choose $i$ with $\pi_i>0$. Irreducibility gives an $n\ge0$ with $p_{ik}(n)>0$. Since $\pi=\pi P^n$,
+\[
+ \pi_k=\sum_{j\in I}\pi_jp_{jk}(n)\ge\pi_i p_{ik}(n)>0.
+\]
+Define $\lambda_i=\pi_i/\pi_k$. This is an invariant measure with $\lambda_k=1$. By the preceding minimality theorem,
+\[
+ \mathbb E_k[T_k]=\sum_{i\in I}\nu_k(i)
+     \le\sum_{i\in I}\lambda_i=\frac1{\pi_k}<\infty.
+\]
+Thus $T_k<\infty$ almost surely and $k$ is positive recurrent.
+
+Finally, since the chain is now recurrent, $\lambda=\nu_k$. Summing this equality gives
+\[
+ \frac1{\pi_k}=\sum_{i\in I}\nu_k(i)=\mathbb E_k[T_k].
+\]
+Uniqueness also follows from uniqueness of the invariant measure up to a multiplicative constant.
+\end{proof}
+
+\begin{cor}
+If $P$ is irreducible with invariant distribution $\pi$, then for all $x,y\in I$,
+\[
+ \boxed{\nu_x(y)=\frac{\pi_y}{\pi_x}.}
+\]
+\end{cor}
+
+\subsection{Examples}
+
+\begin{eg}[Simple random walk on $\mathbb Z$]
+The chain is recurrent. The invariance equations are
+\[
+ \lambda_i=\tfrac12\lambda_{i-1}+\tfrac12\lambda_{i+1}.
+\]
+The constant measure $\lambda_i=1$ satisfies them. By recurrence and irreducibility, every invariant measure is proportional to this one. Its total mass is infinite, so there is no invariant distribution: the chain is null recurrent.
+\end{eg}
+
+\begin{eg}[Biased random walk on $\mathbb Z$]
+Let $P(i,i+1)=p$, $P(i,i-1)=q$, with $p+q=1$ and $0<q<p$. The invariance equations
+\[
+ \lambda_i=p\lambda_{i-1}+q\lambda_{i+1}
+\]
+have general solution
+\[
+ \lambda_i=a+b\left(\frac pq\right)^i.
+\]
+In particular $a,b\ge0$ give non-negative invariant measures. These are not unique up to a constant multiple, in contrast to the recurrent case. The walk is transient.
+\end{eg}
+
+\begin{eg}[Simple random walk on $\mathbb Z^3$]
+The chain is transient, but $\lambda_i=1$ for every $i\in\mathbb Z^3$ is an invariant measure. Existence of an invariant measure does not imply recurrence.
+\end{eg}
+
+\begin{eg}[Biased walk on the non-negative integers]
+Let $0<p<q$, with $p+q=1$, and
+\[
+ P(i,i+1)=p,\quad P(i,i-1)=q\quad(i\ge1),
+ \qquad P(0,1)=p,\quad P(0,0)=q.
+\]
+The invariance equations are
+\[
+ \pi_0=q\pi_1+q\pi_0,\qquad
+ \pi_i=p\pi_{i-1}+q\pi_{i+1}\quad(i\ge1).
+\]
+The first gives $\pi_1=(p/q)\pi_0$, and the recurrence then gives
+\[
+ \pi_i=\left(\frac pq\right)^i\pi_0\qquad(i\ge0).
+\]
+Since $p/q<1$, we can normalise the geometric series:
+\[
+ \boxed{\pi_i=\left(1-\frac pq\right)\left(\frac pq\right)^i
+        \qquad(i\ge0).}
+\]
+Thus the chain has an invariant distribution and is positive recurrent.
+\end{eg}

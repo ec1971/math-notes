@@ -1,0 +1,152 @@
+% !TeX root = ../main.tex
+\section{Time Reversibility}
+
+\subsection{Reversing a stationary Markov chain}
+
+\begin{prop}
+Let $P$ be irreducible with invariant distribution $\pi$, and suppose $X_0\sim\pi$. Fix $N\ge1$ and define $Y_n=X_{N-n}$ for $0\le n\le N$. Then $Y$ is a Markov chain with initial distribution $\pi$ and transition matrix
+\[
+ \boxed{\widehat P(x,y)=\frac{\pi_y}{\pi_x}P(y,x).}
+\]
+Moreover, $\widehat P$ is irreducible and has invariant distribution $\pi$.
+\end{prop}
+\begin{proof}
+Since $P$ is irreducible, $\pi_x>0$ for all $x$. Also,
+\[
+ \sum_{y\in I}\widehat P(x,y)
+ =\frac1{\pi_x}\sum_{y\in I}\pi_yP(y,x)=1
+\]
+by invariance, so $\widehat P$ is a transition matrix.
+
+For any $y_0,\ldots,y_N\in I$, the path probability is
+\[
+ \begin{aligned}
+ &\mathbb P(Y_0=y_0,\ldots,Y_N=y_N)\\
+ &=\mathbb P(X_0=y_N,\ldots,X_N=y_0)\\
+ &=\pi_{y_N}P(y_N,y_{N-1})\cdots P(y_1,y_0)\\
+ &=\pi_{y_0}\widehat P(y_0,y_1)\cdots\widehat P(y_{N-1},y_N).
+ \end{aligned}
+\]
+The last line follows by substituting $\pi_yP(y,x)=\pi_x\widehat P(x,y)$ successively. Hence $Y$ is $\operatorname{Markov}(\pi,\widehat P)$ on $0,\ldots,N$.
+
+Further,
+\[
+ \sum_{x\in I}\pi_x\widehat P(x,y)
+ =\pi_y\sum_{x\in I}P(y,x)=\pi_y,
+\]
+so $\pi$ is invariant for $\widehat P$.
+
+To prove irreducibility, choose $x,y\in I$ with $x\ne y$. Since $P$ is irreducible, there exists a path $x=x_0,\ldots,x_m=y$ with $\prod_{r=0}^{m-1}P(x_r,x_{r+1})>0$. Reversing it gives
+\[
+ \prod_{r=0}^{m-1}\widehat P(x_{r+1},x_r)
+ =\frac{\pi_x}{\pi_y}\prod_{r=0}^{m-1}P(x_r,x_{r+1})>0.
+\]
+Thus $y$ leads to $x$ under $\widehat P$. Since $x,y$ were arbitrary, $\widehat P$ is irreducible.
+\end{proof}
+
+\subsection{Detailed balance}
+
+\begin{defi}
+A chain with transition matrix $P$ and invariant distribution $\pi$ (positive on every state) is \emph{time reversible} if $\widehat P=P$. Equivalently,
+\[
+ \boxed{\pi_x P(x,y)=\pi_y P(y,x)
+        \qquad(x,y\in I).}
+\]
+These are the \emph{detailed balance equations}.
+\end{defi}
+Equivalently, when $X_0\sim\pi$, for every $N\ge1$,
+\[
+ (X_0,\ldots,X_N)\quad\text{and}\quad(X_N,\ldots,X_0)
+\]
+have the same distribution. In particular, $\pi_xP(x,y)=\mathbb P(X_0=x,X_1=y)$ is the probability of the transition from $x$ to $y$ at equilibrium.
+
+\begin{eg}[Biased walk on a cycle]
+On $\mathbb Z/n\mathbb Z$ with $n\ge3$, consider the chain
+\[
+ P(i,(i+1)\bmod n)=\tfrac23,\qquad
+ P(i,(i-1)\bmod n)=\tfrac13.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.95,every node/.style={font=\small}]
+ \draw (0,0) circle (1.25);
+ \foreach \angle in {90,15,165}
+ {\fill (\angle:1.25) circle (1.5pt);}
+ \node[above] at (90:1.25) {$0$};
+ \node[right] at (15:1.25) {$1$};
+ \node[left] at (165:1.25) {$n-1$};
+ \draw[-{Stealth}] (81:1.42) arc[start angle=81,end angle=24,radius=1.42]
+    node[pos=.5,above right] {$\tfrac23$};
+ \draw[-{Stealth}] (24:1.06) arc[start angle=24,end angle=81,radius=1.06]
+    node[pos=.5,below left] {$\tfrac13$};
+ \node at (0,-.83) {$\cdots$};
+\end{tikzpicture}
+\end{center}
+The uniform distribution $\pi_i=1/n$ is invariant, but
+\[
+ \pi_iP(i,i+1)=\frac{2}{3n}
+ \ne\frac{1}{3n}=\pi_{i+1}P(i+1,i),
+\]
+where indices are taken modulo $n$. The chain is not reversible.
+\end{eg}
+
+\begin{eg}[Biased walk on a finite interval]
+Consider $I=\{0,\ldots,n-1\}$, with probabilities $2/3$ of moving one step to the right and $1/3$ of moving one step to the left; at an endpoint a step out of $I$ is replaced by a stay.
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small}]
+ \node[draw,circle,inner sep=2pt] (a) at (0,0) {$0$};
+ \node[draw,circle,inner sep=2pt] (b) at (1.8,0) {$1$};
+ \node (c) at (3.2,0) {$\cdots$};
+ \node[draw,circle,inner sep=2pt] (d) at (4.7,0) {$n-2$};
+ \node[draw,circle,inner sep=2pt] (e) at (6.7,0) {$n-1$};
+ \draw[-{Stealth}] (a) edge[loop left] node[left] {$\tfrac13$} (a);
+ \draw[-{Stealth}] (e) edge[loop right] node[right] {$\tfrac23$} (e);
+ \draw[-{Stealth}] (a) edge[bend left=25] node[above] {$\tfrac23$} (b);
+ \draw[-{Stealth}] (b) edge[bend left=25] node[below] {$\tfrac13$} (a);
+ \draw[-{Stealth}] (d) edge[bend left=25] node[above] {$\tfrac23$} (e);
+ \draw[-{Stealth}] (e) edge[bend left=25] node[below] {$\tfrac13$} (d);
+\end{tikzpicture}
+\end{center}
+For $n\ge2$, the invariant measure is $\lambda_i=2^i$, so $\pi_i\propto2^i$. For adjacent states,
+\[
+ \pi_i\tfrac23=\pi_{i+1}\tfrac13.
+\]
+All other detailed balance equations are immediate, so the chain is reversible.
+\end{eg}
+
+\begin{lemma}
+If a probability distribution $\mu$ satisfies
+\[
+ \mu_xP(x,y)=\mu_yP(y,x)\qquad(x,y\in I),
+\]
+then $\mu$ is an invariant distribution.
+\end{lemma}
+\begin{proof}
+Summing the detailed balance equations over $x$,
+\[
+ (\mu P)_y=\sum_{x\in I}\mu_xP(x,y)
+ =\mu_y\sum_{x\in I}P(y,x)=\mu_y.
+\]
+Thus $\mu P=\mu$.
+\end{proof}
+
+Detailed balance therefore gives a useful way of finding an invariant distribution. If the equations have no probability distribution as a solution, any invariant distribution must fail detailed balance.
+
+\begin{eg}[Simple random walk on a graph]
+Let $G=(V,E)$ be a finite, connected, undirected graph with at least two vertices, and let $d(x)$ be the degree of $x$. The simple random walk has transition matrix
+\[
+ P(x,y)=\begin{cases}
+ 1/d(x)&(x,y)\in E,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+It is irreducible since $G$ is connected. For neighbouring vertices, detailed balance becomes
+\[
+ \frac{\pi_x}{d(x)}=\frac{\pi_y}{d(y)}.
+\]
+Thus take $\nu_x=d(x)$ and normalise:
+\[
+ \boxed{\pi_x=\frac{d(x)}{\sum_{y\in V}d(y)}
+              =\frac{d(x)}{2|E|}.}
+\]
+This satisfies detailed balance, hence is invariant and the walk is reversible.
+\end{eg}
