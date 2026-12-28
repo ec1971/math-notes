@@ -54,30 +54,43 @@ Hence $\psi(x,t)=f(x+ct)$.
 At time $t$, the profile $f$ has translated to the left by $ct$:
 a fixed feature initially at $x_0$ is now at $x=x_0-ct$.
 \begin{center}
-\begin{tikzpicture}[scale=.78,>=stealth]
-  \draw[->] (-1.7,0) -- (3.95,0) node[right] {$x$};
-  \draw[->] (0,-.1) -- (0,2.8) node[above] {$t$};
-  \draw[gray] (1,0) -- (-.65,2.2);
-  \draw[thick,->] (2.3,0) -- (.65,2.2);
-  \draw[gray] (3.6,0) -- (1.95,2.2);
-  \fill (2.3,0) circle (1.5pt) node[below] {$x_0$};
-  \node[anchor=west] at (2.32,1.45) {$x=x_0-ct$};
-  \begin{scope}[shift={(5.5,0)}]
-    \draw[->] (0,0)--(4.45,0) node[right] {$x$};
-    \draw[->] (0,0)--(0,2.15) node[above] {$\psi$};
-    \draw[thick,domain=0:4.2,samples=60,variable=\q]
-      plot ({\q},{1.17*exp(-4*(\q-3.2)*(\q-3.2))});
-    \draw[thick,dashed,domain=0:4.2,samples=60,variable=\q]
-      plot ({\q},{1.17*exp(-4*(\q-1.45)*(\q-1.45))});
-    \draw[->] (3.2,1.52)--(1.45,1.52)
-      node[midway,above,inner sep=1.8pt] {$ct_1$};
-    \node[below] at (3.2,0) {$t=0$};
-    \node[below] at (1.45,0) {$t=t_1$};
-  \end{scope}
+\begin{tikzpicture}[>=stealth,scale=1.15]
+  \draw[->] (-2.1,0)--(3.6,0) node[right] {$x$};
+  \draw[->] (0,-.1)--(0,2.9) node[above] {$t$};
+  \foreach \xzero in {-.5,.5,1.5,2.5,3.5}{
+    \draw[gray] (\xzero,0)--({\xzero-2},2.5);
+  }
+  \draw[thick,->] (2.5,0)--(.5,2.5);
+  \fill (2.5,0) circle(1.5pt) node[below] {$x_0$};
+  \node[right] at (1.7,1.7) {$x=x_0-ct$};
 \end{tikzpicture}
 
-\small Left: characteristic lines in spacetime. Right: spatial
-snapshots at times $0$ (solid) and $t_1>0$ (dashed).
+\small Characteristics in the $(x,t)$-plane: $\psi$ is constant
+along each line.
+\end{center}
+
+The characteristic diagram describes the motion of individual
+features of the wave. To see the motion of the entire profile,
+compare spatial cross-sections at successive times.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,x={(1cm,0cm)},y={(.72cm,.46cm)},z={(0cm,1cm)}]
+  \draw[->] (-2,0,0)--(4.1,0,0) node[right] {$x$};
+  \draw[->] (-2,0,0)--(-2,3.6,0) node[above] {$t$};
+  \draw[->] (-2,0,0)--(-2,0,1.8) node[above] {$\psi$};
+  \foreach \xzero in {0,1,2,3,4}{
+    \draw[gray] (\xzero,0,0)--({\xzero-1.8},3,0);
+  }
+  \foreach \time in {0,1.5,3}{
+    \draw[gray] (-2,\time,0)--(4,\time,0);
+    \draw[thick,domain=-2:4,samples=90,variable=\q]
+      plot ({\q},{\time},{1.35*exp(-3*(\q-2.5+.6*\time)^2)});
+  }
+  \draw[dashed] (2.5,0,1.35)--(.7,3,1.35);
+\end{tikzpicture}
+
+\small A left-moving wave: the profile retains its shape as it
+travels along the characteristics.
 \end{center}
 
 \begin{eg}[Unforced transport]
@@ -127,7 +140,8 @@ adds the same amount $1-e^{-t}$ on each characteristic.
 
 \subsection{The second-order wave equation}
 
-The second-order wave equation
+The first-order equation describes propagation in one direction.
+To allow propagation in both directions, consider the second-order wave equation
 \[
   \frac{\partial^2\psi}{\partial t^2}
     -c^2\frac{\partial^2\psi}{\partial x^2}=0,\qquad c>0,
@@ -145,8 +159,9 @@ By the preceding result,
  \underbrace{g(x-ct)}_{\text{right-moving}}&\in\ker(\partial_t+c\partial_x).
  \end{aligned}
 \]
-Both are solutions of the second-order equation. By linearity,
-so is their sum. To show that these are all the solutions, we use
+Both are solutions of the second-order equation: the commuting
+operators allow either factor to annihilate the corresponding term.
+By linearity, so is their sum. To show that these are all the solutions, we use
 the two characteristic labels as new coordinates.
 
 \begin{prop}[General solution on the line]
@@ -197,7 +212,6 @@ Here the second integration constant may depend on $\eta$.
 Returning to $(x,t)$ gives the desired form.
 \end{proof}
 
-\newpage
 For a second-order equation, both initial displacement and initial
 velocity are used to determine the two travelling profiles.
 
