@@ -33,20 +33,6 @@ B_2y_1&B_2y_2
 \]
 Unlike an initial value problem, this matrix may be singular. If so, the homogeneous problem with homogeneous boundary conditions has a nonzero solution. The inhomogeneous problem may then have no solution or infinitely many solutions.
 
-\begin{eg}[Neumann conditions]
-Solve $-y''=f$ on $[0,1]$ with $y'(0)=y'(1)=0$.
-Integrating over the interval,
-\[
-\int_0^1f(x)\,dx=-[y']_0^1=0.
-\]
-This is a necessary compatibility condition. Conversely, if the integral vanishes,
-\[
-y'(x)=-\int_0^x f(s)\,ds,\qquad
-y(x)=C-\int_0^x\int_0^t f(s)\,ds\,dt
-\]
-satisfies both conditions. The constant $C$ is undetermined. In particular, $f=1$ is not solvable, while $f=0$ has all constant functions as solutions.
-\end{eg}
-
 \subsubsection{The associated eigenvalue problem}
 To extend the Fourier method to variable-coefficient equations, we seek nonzero solutions of
 \[
@@ -175,28 +161,6 @@ If $\lambda_n\ne\lambda_m$, the inner product vanishes.
 \end{proof}
 \paragraph{Repeated eigenvalues.}
 The proof only gives orthogonality for \emph{distinct} eigenvalues. If an eigenspace has dimension greater than one, we may orthogonalise a basis within it. Every linear combination in the same eigenspace remains an eigenfunction.
-
-\begin{eg}[Fourier modes as eigenfunctions]
-For $A=-d^2/dx^2$ on $[-L,L]$, impose periodic conditions $y(-L)=y(L)$ and $y'(-L)=y'(L)$. With $k_n=n\pi/L$,
-\[
-A\cos k_nx=k_n^2\cos k_nx,\qquad
-A\sin k_nx=k_n^2\sin k_nx.
-\]
-Each $k_n^2$, $n\geq1$, has two independent modes, which are already orthogonal. There is also the constant eigenfunction with eigenvalue zero. In contrast, under Dirichlet conditions on $[0,L]$, only the sine modes occur and there is no zero eigenvalue.
-\end{eg}
-
-\paragraph{Sign of the eigenvalues.}
-Multiplying $\mathcal Ly=\lambda\omega y$ by $y^*$ and integrating once by parts gives the Rayleigh quotient
-\[
-\lambda=\frac{\int_a^b(p|y'|^2+q|y|^2)\,dx-[py^*y']_a^b}
- {\int_a^b\omega|y|^2\,dx}.
-\]
-For Dirichlet or Neumann conditions the endpoint term is zero; for periodic conditions its endpoint values cancel. If in addition $q\geq0$, then $\lambda\geq0$. For $q=0$, equality requires $y'=0$, so a zero mode exists for Neumann or periodic conditions but not for Dirichlet conditions.
-
-\begin{thm}[Completeness]
-For a regular Sturm--Liouville problem on a finite interval with standard self-adjoint boundary conditions, its eigenfunctions may be chosen to form a complete orthonormal system in the weighted $L^2$ space.
-\end{thm}
-We use completeness without proof. It is a separate assertion from reality and orthogonality: without completeness, some functions could have a component perpendicular to all the eigenfunctions. The standard singular problems considered below also admit complete expansions.
 
 \subsection{Eigenfunction expansions}
 Choose real eigenfunctions $y_n$ and put
@@ -333,14 +297,7 @@ y_{\rm even}&=c_0\left(1-\frac{\lambda}{2!}x^2
 y_{\rm odd}&=c_1\left(x+\frac{2-\lambda}{3!}x^3+\cdots\right).
 \end{aligned}
 \]
-A nonterminating subsequence has eventual coefficient ratio
-\[
- \frac{c_{n+2}}{c_n}
- =1-\frac{2}{n}+O(n^{-2}),\qquad
- \frac{(n+2)c_{n+2}}{nc_n}
- =1-\frac{\lambda}{n(n+1)}.
-\]
-Along either parity the product of the latter factors converges to a nonzero limit (the sum of their deviations from $1$ converges). Thus $nc_n$ tends to a nonzero constant and the terms have an eventual fixed sign for real initial coefficients. The series behaves like a harmonic series at $x=1$ and diverges logarithmically. The odd solution reverses sign at $-1$, so cancellation between even and odd divergences cannot make the solution bounded at both endpoints.
+Unless the series terminates, its coefficients on each parity subsequence behave asymptotically as a nonzero constant times $1/n$, giving a logarithmic divergence at an endpoint. A combination of the even and odd series cannot cancel the divergences at both endpoints.
 
 Bounded solutions require termination, i.e.
 \[
@@ -350,20 +307,9 @@ For $\lambda=\ell(\ell+1)$, the numerator vanishes at $n=\ell$, forcing $c_{\ell
 
 The eigenfunction is a polynomial $P_\ell(x)$ of degree $\ell$, normalised by $P_\ell(1)=1$; it has parity $(-1)^\ell$.
 
-\begin{eg}[First polynomials from the recurrence]
-\begin{itemize}
-\item $\ell=0$, $\lambda=0$: $c_2=0$, giving $P_0=1$.
-\item $\ell=1$, $\lambda=2$: $c_3=0$, giving $P_1=x$.
-\item $\ell=2$, $\lambda=6$: $c_2=-3c_0$ and $c_4=0$, so $y=c_0(1-3x^2)$. Normalising at one gives $c_0=-1/2$, hence $P_2=(3x^2-1)/2$.
-\item $\ell=3$, $\lambda=12$: $c_3=-5c_1/3$ and $c_5=0$, so $y=c_1(x-5x^3/3)$. Normalising gives $c_1=-3/2$, hence $P_3=(5x^3-3x)/2$.
-\end{itemize}
-\end{eg}
 
-There are exactly $\ell$ simple zeros in $(-1,1)$. To see this, let $r_1,\ldots,r_k$ be the zeros at which $P_\ell$ changes sign. If $k<\ell$, multiplying $P_\ell$ by $\prod_{j=1}^k(x-r_j)$ gives a nonzero function of constant sign on the interval. Its integral cannot vanish, contradicting orthogonality to every polynomial of degree below $\ell$ (spanned by $P_0,\ldots,P_{\ell-1}$).
-\[
-\begin{gathered}P_0=1,\quad P_1=x,\quad P_2=\tfrac12(3x^2-1),\\
-P_3=\tfrac12(5x^3-3x),\quad P_4=\tfrac18(35x^4-30x^2+3).\end{gathered}
-\]
+
+The polynomial $P_\ell$ has $\ell$ zeros in $(-1,1)$.
 
 \begin{center}
 \begin{tikzpicture}[x=3cm,y=1.25cm]
@@ -393,59 +339,13 @@ P_\ell(x)&=\frac1{2^\ell\ell!}\frac{d^\ell}{dx^\ell}(x^2-1)^\ell
 (2\ell+1)P_\ell&=P_{\ell+1}'-P_{\ell-1}'\qquad(\ell\geq1).
 \end{aligned}
 \]
-\paragraph{Rodrigues' formula.}
-Let $w=(x^2-1)^\ell$. It satisfies $(x^2-1)w'=2\ell xw$. Differentiate this identity $\ell+1$ times, using Leibniz's rule:
+The proof of Rodrigues' formula is an exercise (Example Sheet 2, Question 5). Expanding the generating function by the binomial theorem gives
 \[
- (x^2-1)w^{(\ell+2)}+2xw^{(\ell+1)}
- -\ell(\ell+1)w^{(\ell)}=0.
+ (1-2xt+t^2)^{-1/2}=1+xt+\tfrac12(3x^2-1)t^2+\cdots.
 \]
-Thus $w^{(\ell)}$ satisfies Legendre's equation. Since
-$w=(x-1)^\ell(x+1)^\ell$, its $\ell$th derivative at $1$ is $2^\ell\ell!$; the factor in Rodrigues' formula normalises it to one.
+The first few Legendre polynomials are $P_0=1$, $P_1=x$, $P_2=\frac12(3x^2-1)$, $P_3=\frac12(5x^3-3x)$.
 
-\paragraph{Generating function.}
-The identity
-\[
-S(x,t)=(1-2xt+t^2)^{-1/2}=\sum_{\ell\geq0} P_\ell(x)t^\ell
-\]
-provides another way to compute the polynomials. Apply the binomial expansion to $u=2xt-t^2$:
-\[
-(1-u)^{-1/2}=1+\frac u2+\frac{3u^2}8+\frac{5u^3}{16}
-+\frac{35u^4}{128}+O(u^5).
-\]
-Collect powers of $t$ rather than $u$:
-\begin{align*}
-S(x,t)={}&1+xt+\left(-\tfrac12+\tfrac32x^2\right)t^2\\
-&+\left(-\tfrac32x+\tfrac52x^3\right)t^3\\
-&+\left(\tfrac38-\tfrac{15}4x^2+\tfrac{35}8x^4\right)t^4+O(t^5).
-\end{align*}
-The coefficient of $t^\ell$ is $P_\ell(x)$, recovering $P_0$ through $P_4$ in a single calculation.
-
-\paragraph{Recurrences from the generating function.}
-Write $S=(1-2xt+t^2)^{-1/2}=\sum P_\ell(x)t^\ell$.
-The generating function is derived geometrically in the Laplace equation chapter. Differentiating with respect to $t$ gives
-\[
- (1-2xt+t^2)S_t=(x-t)S.
-\]
-Expand both sides:
-\[
-\begin{aligned}
-\sum_{j\geq1}jP_jt^{j-1}
--2x\sum_{j\geq1}jP_jt^j
-+\sum_{j\geq1}jP_jt^{j+1}
-&=x\sum_{j\geq0}P_jt^j
--\sum_{j\geq0}P_jt^{j+1}.
-\end{aligned}
-\]
-For $\ell\geq1$, equating coefficients of $t^\ell$,
-\[
-(\ell+1)P_{\ell+1}-2x\ell P_\ell+(\ell-1)P_{\ell-1}
-=xP_\ell-P_{\ell-1}.
-\]
-Rearranging yields the three-term recurrence. For the derivative recurrence, $S_x=t(1-2xt+t^2)^{-3/2}$ gives
-\[
- (t^{-1}-t)S_x=2tS_t+S.
-\]
-On the left the coefficient of $t^\ell$ is $P'_{\ell+1}-P'_{\ell-1}$; on the right it is $(2\ell+1)P_\ell$. This proves the derivative recurrence for $\ell\geq1$. In particular the polynomials can be generated successively from $P_0=1$ and $P_1=x$.
+\textit{Exercise.} Verify $P_3$ and find $P_4$ from the generating function.
 
 \subsubsection{Norm and expansion}
 Orthogonality follows from Sturm--Liouville theory. To compute the norm, Rodrigues' formula gives the leading coefficient $(2\ell)!/(2^\ell(\ell!)^2)$. Integrating by parts $\ell$ times,
@@ -466,16 +366,7 @@ Thus
 \boxed{f(x)=\sum_{\ell\geq0}a_\ell P_\ell(x),\quad
 a_\ell=\frac{2\ell+1}{2}\int_{-1}^1 f(x)P_\ell(x)\,dx.}
 \]
-\begin{eg}
-Expand $f(x)=\frac{15}{2}x^2-\frac32$ in Legendre polynomials. Since $f$ is even, the odd coefficients vanish. Since the polynomials $P_0,P_1,P_2$ span the space of polynomials of degree at most two, $a_\ell=0$ for $\ell>2$. The remaining coefficients are
-\begin{align*}
-a_0&=\frac12\int_{-1}^1\left(\frac{15}2x^2-\frac32\right)dx=1,\\
-a_2&=\frac52\int_{-1}^1\left(\frac{15}2x^2-\frac32\right)
-\frac{3x^2-1}{2}\,dx\\
-&=\frac58\int_{-1}^1(45x^4-24x^2+3)\,dx=5.
-\end{align*}
-Hence $f=P_0+5P_2$. For this polynomial we could alternatively recognise $x^2=(1+2P_2)/3$ directly.
-\end{eg}
+\textit{Exercise.} Verify that $\frac{15}{2}x^2-\frac32=P_0(x)+5P_2(x)$ by computing the expansion coefficients.
 
 \newpage
 \subsection{Inhomogeneous equations}
@@ -540,20 +431,3 @@ Under conditions justifying this interchange, we obtain
 G(x,\xi)=\sum_n\frac{y_n(x)y_n(\xi)}{\lambda_n N_n}.}
 \]
 The kernel $G$ represents the inverse of $\mathcal L$ with the specified boundary conditions. It depends on the operator and boundary conditions, not on the source $f$. For a real self-adjoint problem $G(x,\xi)=G(\xi,x)$, immediately from its eigenfunction expansion. In the complex case the second eigenfunction in the numerator is conjugated.
-
-\begin{eg}[The Dirichlet problem revisited]
-For $-y''=f$ on $[0,L]$ with $y(0)=y(L)=0$, we have $y_n=\sin(n\pi x/L)$, $N_n=L/2$ and $\lambda_n=(n\pi/L)^2$. Therefore
-\[
-G(x,\xi)=\frac{2L}{\pi^2}\sum_{n=1}^\infty
-\frac{\sin(n\pi x/L)\sin(n\pi\xi/L)}{n^2}.
-\]
-This series is absolutely and uniformly convergent. Inserting $f=1$ recovers the quadratic solution from Chapter 1. We will derive the same kernel directly in Section 7:
-\[
-G(x,\xi)=\begin{cases}
-x(L-\xi)/L,&x\leq\xi,\\
-\xi(L-x)/L,&x\geq\xi.
-\end{cases}
-\]
-For fixed $\xi$, this is a piecewise linear function vanishing at both endpoints. The eigenfunction representation and the piecewise expression describe the same inverse operator.
-\end{eg}
-

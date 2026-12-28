@@ -80,14 +80,6 @@ In particular, $a_0/2$ is the mean of $f$ over one period. Any interval of lengt
 \end{itemize}
 In either case the remaining integrands are even, and the integral reduces to twice the integral over $[0,L]$.
 
-\begin{eg}[A pure mode]
-For $f(x)=3+2\cos(2\pi x/L)-\sin(5\pi x/L)$, orthogonality immediately gives
-\[
-a_0=6,\quad a_2=2,\quad b_5=-1,
-\]
-with every other coefficient zero. In particular the mean is $3$, not $6$.
-\end{eg}
-
 \begin{eg}[Sawtooth]
 Extend $f(x)=x$ on $(-L,L)$ periodically. Since it is odd,
 \begin{align*}
@@ -127,6 +119,11 @@ These are sufficient rather than necessary conditions; we use the convergence th
 
 \paragraph{Scope of the theorem.}
 Unlike a Taylor series, which is built from derivatives at a point, a Fourier series uses integrals over a period and can represent a discontinuous function. The Dirichlet conditions exclude, for instance, periodic extensions of $1/x$ (unbounded), $\sin(1/x)$ (infinitely many oscillations near zero), and the indicator of the irrationals (discontinuous everywhere). Failure of the conditions does not itself imply failure of a Fourier expansion: the bounded function $\sin(1/x)$ still has a mean-square Fourier expansion.
+
+\begin{thm}[Smoothness and coefficient decay]
+If $f$ is piecewise $C^{p+1}$, with $f,\ldots,f^{(p-1)}$ continuous and periodic and finitely many jumps in $f^{(p)}$, then its Fourier coefficients are $O(n^{-p-1})$.
+\end{thm}
+We use this result without proof.
 
 \subsubsection{Examples: the effect of smoothness}
 Take $L=1$ throughout. In the following four examples the first discontinuity occurs in successively higher derivatives.
@@ -173,18 +170,14 @@ x(1-\xi),&0\leq x\leq\xi,\\
 \node[below] at (1,0){$1$};
 \end{tikzpicture}
 \end{center}
-Integration by parts, using $f(0)=f(1)=0$, gives
-\begin{align*}
-b_n&=\frac{2}{n\pi}\left((1-\xi)\int_0^\xi\cos(n\pi x)\,dx
--\xi\int_\xi^1\cos(n\pi x)\,dx\right)\\
-&=\frac{2\sin(n\pi\xi)}{(n\pi)^2}.
-\end{align*}
-Thus
+\textit{Exercise.} Show that the Fourier coefficients give the following expansion.
+
 \[
 \boxed{f(x)=2\sum_{n=1}^\infty
 \frac{\sin(n\pi\xi)\sin(n\pi x)}{(n\pi)^2}.}
 \]
-For $\xi=1/2$, $\sin(n\pi/2)$ vanishes for even $n$ and equals $(-1)^{m-1}$ for $n=2m-1$. Hence
+Then show that for $\xi=1/2$,
+
 \[
 f(x)=\frac{2}{\pi^2}\sum_{m=1}^\infty
 \frac{(-1)^{m-1}\sin((2m-1)\pi x)}{(2m-1)^2}.
@@ -193,12 +186,8 @@ The periodic function is continuous, but $f'$ jumps at $x=\pm\xi$.
 \end{eg}
 
 \begin{eg}[Piecewise quadratic]
-The odd periodic extension of $f(x)=x(1-x)/2$ on $[0,1]$ has $f''=-1$ on $(0,1)$. Integrating twice by parts gives
-\[
-b_n=-\frac{2}{(n\pi)^2}\int_0^1 f''(x)\sin(n\pi x)\,dx
-=\frac{2(1-(-1)^n)}{(n\pi)^3}.
-\]
-Consequently
+Take the odd periodic extension of $f(x)=x(1-x)/2$ on $[0,1]$. Show that
+
 \[
 f(x)=\frac4{\pi^3}\sum_{m=1}^\infty
 \frac{\sin((2m-1)\pi x)}{(2m-1)^3}.
@@ -217,53 +206,10 @@ On $(-1,0)$ the odd extension is $x(1+x)/2$, so its first derivative is $1/2+x$ 
 \end{center}
 \end{eg}
 \begin{eg}[Quartic profile]
-Let $f(x)=(1-x^2)^2$ on $[-1,1]$, extended periodically. It is even, so $b_n=0$, and
-\[
-a_0=2\int_0^1(1-2x^2+x^4)\,dx=\frac{16}{15}.
-\]
-For $k=n\pi$, integrate by parts repeatedly. Since $f'(0)=f'(1)=0$ and $\sin k=0$,
-\begin{align*}
-a_n&=2\int_0^1f\cos kx\,dx
-=-\frac{2}{k}\int_0^1f'\sin kx\,dx\\
-&=-\frac{2}{k^2}\int_0^1f''\cos kx\,dx
-=\frac{2}{k^3}\int_0^1f'''\sin kx\,dx.
-\end{align*}
-As $f'''=24x$,
-\[
-a_n=\frac{48}{k^3}\left[-\frac{x\cos kx}{k}
- +\frac{\sin kx}{k^2}\right]_0^1
-=\frac{48(-1)^{n+1}}{(n\pi)^4}.
-\]
-Thus
-\[
-(1-x^2)^2=\frac8{15}
-+\frac{48}{\pi^4}\sum_{n=1}^\infty\frac{(-1)^{n+1}\cos(n\pi x)}{n^4}.
-\]
+For the periodic extension of $f(x)=(1-x^2)^2$ on $[-1,1]$, $a_n=O(n^{-4})$.
+
 Here $f(\pm1)=f'(\pm1)=0$ and $f''(\pm1)=8$, but $f'''(1)=24$ and $f'''(-1)=-24$. The first discontinuity is in the third derivative of the periodic extension.
 \end{eg}
-
-\subsubsection{Coefficient decay}
-\begin{prop}[Smoothness and coefficient decay]
-Suppose that $f$ is piecewise $C^{p+1}$ on a period, with finite one-sided derivatives, and that $f,f',\ldots,f^{(p-1)}$ are continuous and periodic. If $f^{(p)}$ has finitely many jumps, the Fourier coefficients are $O(n^{-p-1})$.
-\end{prop}
-\begin{proof}
-For $k=n\pi/L\ne0$, consider $I_n=\int_{-L}^L f(x)e^{-ikx}\,dx$. Integrate by parts on each smooth piece. The endpoint terms cancel between adjacent pieces and across the periodic join whenever the derivative being integrated is continuous. After $p$ integrations,
-\[
-I_n=(ik)^{-p}\int_{-L}^L f^{(p)}(x)e^{-ikx}\,dx.
-\]
-One further integration by parts gives a factor $(ik)^{-1}$ multiplying a sum of finitely many jump contributions and an integral of $f^{(p+1)}$. Both are bounded independently of $k$, proving the estimate.
-\end{proof}
-The four examples exhibit precisely these rates:
-\[
-\begin{array}{c|c|c}
-f & \text{first discontinuous derivative} & \text{coefficient decay}\\ \hline
-\text{square wave} & f & O(n^{-1})\\
-\text{triangular wave} & f' & O(n^{-2})\\
-\text{piecewise quadratic} & f'' & O(n^{-3})\\
-\text{quartic} & f''' & O(n^{-4})
-\end{array}
-\]
-Cancellations can make individual coefficients vanish. For $p\geq1$ the estimate also implies absolute and uniform convergence of the Fourier series by comparison with $\sum n^{-p-1}$.
 
 \subsection{Integration and differentiation}
 Fourier series of square-integrable periodic functions converge in mean square. Consequently they may be integrated over a finite interval: if $S_N$ is a partial sum,
@@ -279,20 +225,6 @@ b_n\bigl((-1)^n-\cos k_n x\bigr)}{k_n}.
 \]
 Integration divides the $n$th coefficient by $k_n$, improving its decay. The primitive is periodic only if the mean $a_0/2$ vanishes.
 
-\begin{eg}[Integrating the square wave]
-On $[-1,1]$, $f(x)=\operatorname{sgn}(x)$ has primitive $|x|$ when the lower limit is zero. Thus
-\[
-|x|=\frac4{\pi^2}\sum_{m\geq1}
-\frac{1-\cos((2m-1)\pi x)}{(2m-1)^2}.
-\]
-The constant is the mean of $|x|$, namely $1/2$. Equivalently,
-\[
-|x|=\frac12-\frac4{\pi^2}\sum_{m\geq1}
-\frac{\cos((2m-1)\pi x)}{(2m-1)^2}.
-\]
-Integration turns the jump of the square wave into a corner of its primitive.
-\end{eg}
-
 Differentiation multiplies coefficients by $n\pi/L$. If $f$ is continuous, periodic and piecewise $C^1$, integration by parts shows that the differentiated series is the Fourier series of $f'$. It converges wherever $f'$ satisfies the Dirichlet conditions, with midpoint values at jumps. Continuity of the original function is important: differentiating the square wave produces impulses at its jumps rather than an ordinary function.
 
 More explicitly, for continuous periodic $f$,
@@ -304,21 +236,7 @@ b_n(f')&=\frac1L[f\sin k_nx]_{-L}^L-
 \end{align*}
 The constant coefficient of $f'$ is zero. Thus the Fourier series of $f'$ is precisely the termwise derivative of the Fourier series of $f$.
 
-\begin{eg}[Differentiating the triangular wave]
-For $\xi=1/2$, the derivative of the odd triangular profile is the even square wave
-\[
-f'(x)=\begin{cases}
-\tfrac12,& |x|<\tfrac12,\\
--\tfrac12,& \tfrac12<|x|<1.
-\end{cases}
-\]
-Termwise differentiation gives
-\[
-f'(x)=\frac2\pi\sum_{m=1}^\infty
-\frac{(-1)^{m-1}\cos((2m-1)\pi x)}{2m-1}.
-\]
-The coefficients now decay as $1/n$, and the value at the two corners is zero. This is also the square wave above shifted by half a unit and scaled by $1/2$: $f'(x)=\tfrac12\operatorname{sgn}(\sin\pi(x+1/2))$ away from the jumps.
-\end{eg}
+\textit{Exercise.} Differentiate the triangular profile with $\xi=1/2$ term by term to obtain the shifted square wave.
 
 \begin{eg}[Failure of termwise differentiation]
 For the square wave the formally differentiated sine series is $4\sum_{m\geq1}\cos((2m-1)\pi x)$ on a period of length $2$. At $x=0$ each term equals $4$, so the differentiated partial sums diverge there. In contrast, $f'=0$ on every open interval of continuity. The missing contribution is concentrated at the jumps; this motivates the distributional derivative in Section 6.
@@ -365,51 +283,6 @@ Given $f$ only on $[0,L]$, one may extend it to $[-L,L]$ either evenly or oddly,
 The choice will often be dictated by boundary conditions, rather than by the parity of the original function.
 
 For example, the sine basis vanishes at $x=0,L$, whereas each cosine mode has zero derivative there. The corresponding endpoint values for the extensions need not agree with arbitrarily assigned data at discontinuities. It is the expansion on the open interval, together with convergence and the desired boundary conditions, that matters.
-
-\begin{eg}[Two expansions of the same function]
-Let $f(x)=x$ on $[0,L]$. The odd extension is the sawtooth already considered. The even extension is $|x|$ on $[-L,L]$.
-
-\begin{center}
-\begin{tikzpicture}[x=1.85cm,y=1.05cm]
-\begin{scope}
-\draw[->] (-1.25,0)--(1.35,0) node[right]{$x/L$};
-\draw[->] (0,-1.15)--(0,1.22);
-\draw[thick,blue] (-1,-1)--(0,0);
-\draw[thick] (0,0)--(1,1);
-\draw[dashed] (-1,-1)--(-1,1) (1,-1)--(1,1);
-\node[below] at (1,0){$1$};\node[above] at (-1,0){$-1$};
-\node at (0,-1.5){Odd extension};
-\end{scope}
-\begin{scope}[xshift=6cm]
-\draw[->] (-1.25,0)--(1.35,0) node[right]{$x/L$};
-\draw[->] (0,-1.15)--(0,1.22);
-\draw[thick,blue] (-1,1)--(0,0);
-\draw[thick] (0,0)--(1,1);
-\node[below] at (-1,0){$-1$};\node[below] at (1,0){$1$};
-\node at (0,-1.5){Even extension};
-\end{scope}
-\end{tikzpicture}
-\end{center}
-The sine series is
-\[
-x=\frac{2L}{\pi}\sum_{n\geq1}
-\frac{(-1)^{n+1}\sin(n\pi x/L)}{n}\qquad(0<x<L).
-\]
-For the cosine series,
-\begin{align*}
-a_0&=\frac2L\int_0^L x\,dx=L,\\
-a_n&=\frac2L\left[\frac{x\sin k_nx}{k_n}
-+\frac{\cos k_nx}{k_n^2}\right]_0^L
-=\frac{2L((-1)^n-1)}{(n\pi)^2}.
-\end{align*}
-Hence
-\[
-x=\frac L2-\frac{4L}{\pi^2}\sum_{m\geq1}
-\frac{\cos((2m-1)\pi x/L)}{(2m-1)^2}
-\qquad(0\leq x\leq L).
-\]
-The sine series represents $x$ only on the open interval: at $x=L$ it converges to zero, the midpoint of the jump of the odd extension. The cosine series converges to $L$ there and has faster coefficient decay. Both represent the same function on $(0,L)$.
-\end{eg}
 
 \subsection{Complex form}
 Euler's formula gives, for $k_n=n\pi/L$,
@@ -515,4 +388,3 @@ We can check the result by direct integration: $y=-x^2/2+Ax+B$, and the boundary
 
 This is precisely the piecewise quadratic expansion above. The two differentiations are inverted by division by the eigenvalue; the extra factor $1/n^2$ also improves convergence. Here $y$ and $y'$ have uniformly convergent series, while the series for $-y''$ converges to $1$ in the interior (not at the endpoints). In general, termwise differentiation and endpoint conditions must be justified for the constructed series.
 \end{eg}
-

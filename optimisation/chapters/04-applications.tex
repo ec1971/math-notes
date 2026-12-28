@@ -309,16 +309,6 @@ Order the edges, and form a matrix $D$ with one row per vertex and one column pe
 \]
 The identity $\mathbf1^TD=0$ is the matrix form of cancellation of internal flows. For a weakly connected graph (connected after forgetting orientations), the only dependence between the rows is this one: $D^Tz=0$ means $z_i=z_j$ along every edge, hence $z$ is constant. Thus $\operatorname{rank}D=|V|-1$. Balance of total supply is necessary, not sufficient if there are capacity or connectivity restrictions.
 
-\begin{eg}[Transshipment]
-For edges $(1,2),(2,3),(1,3)$, with supplies $b=(6,0,-6)^T$, conservation gives
-\[
- \begin{pmatrix}1&0&1\\-1&1&0\\0&-1&-1\end{pmatrix}
- \begin{pmatrix}x_{12}\\x_{23}\\x_{13}\end{pmatrix}
- =\begin{pmatrix}6\\0\\-6\end{pmatrix}.
-\]
-In particular $x_{23}=x_{12}$ and $x_{13}=6-x_{12}$. Vertex 2 has zero external supply but may carry positive flow; conservation says its incoming flow equals its outgoing flow, not that both vanish.
-\end{eg}
-
 \subsubsection{The transport problem}
 
 There are $n$ suppliers with non-negative supplies $s_i$ and
@@ -415,33 +405,6 @@ conservation and lowers cost. To see the bound for a cycle-free flow, choose an 
 replaced by this bound without excluding all optimal solutions.
 Forbidden routes in a transport formulation are omitted (or fixed
 at zero), rather than treated as ordinary finite-cost routes.
-
-\begin{eg}[Converting a capacitated network]
-Use the three-edge network above, in edge order $(1,2),(2,3),(1,3)$, with
-\[
- b=(6,0,-6)^T,\quad
- \ell=(1,2,0)^T,\quad u=(5,4,3)^T,\quad C=(1,2,5)^T.
-\]
-Subtracting the lower bounds gives capacities $(4,2,3)^T$ and supplies
-\[
- \tilde b=b-D\ell=(5,-1,-4)^T.
-\]
-For the modified problem, the transport supplies are $4,2,3$ and the consumer demands are $4+3-5=2$, $2-(-1)=3$, and $0-(-4)=4$. Both totals are $9$. The cost table is
-\[
- \begin{array}{c|ccc|c}
- \text{edge supplier}&1&2&3&\text{supply}\\\hline
- (1,2)&0&1&-&4\\
- (2,3)&-&0&2&2\\
- (1,3)&0&-&5&3\\\hline
- \text{demand}&2&3&4&
- \end{array}
-\]
-where a dash denotes a forbidden route. For example, original flow $(4,4,2)^T$ becomes $\tilde x=(3,2,2)^T$. Its transport plan is
-\[
- \begin{pmatrix}1&3&0\\0&0&2\\1&0&2\end{pmatrix}.
-\]
-The row totals are $4,2,3$ and column totals $2,3,4$. Its cost is $3+4+10=17$, and restoring $C^T\ell=5$ gives the original cost $22$. In this small network one can also see optimality directly: writing $x_{12}=x_{23}=a$, $x_{13}=6-a$, the feasible interval is $3\le a\le4$ and the cost $30-2a$ is minimised at $a=4$.
-\end{eg}
 
 \subsubsection{Dual optimality conditions}
 
@@ -884,20 +847,6 @@ equality of the two optimal values.
 
 The proof constructs a minimum cut from a maximum flow, not by searching all subsets of vertices but by a reachability search in a residual graph. Conversely, if we find any feasible flow and any cut with equal values, both are optimal without having to run Ford--Fulkerson to completion.
 
-\paragraph{Connection with LP duality (supplementary).}
-The cut bound can also be read as a particular dual certificate for the flow LP. For a potential vector $y$ on the vertices, form the upper-bound Lagrangian for a maximisation problem:
-\[
- \begin{aligned}
- L(x,\delta,y)&=\delta+y^T(Dx-b\delta)\\
- &=(1-y_s+y_t)\delta+\sum_{(i,j)\in E}(y_i-y_j)x_{ij}.
- \end{aligned}
-\]
-The unconstrained $\delta$ has finite supremum only if $y_s-y_t=1$. Maximising each $x_{ij}$ over $[0,c_{ij}]$ then gives the dual bound
-\[
- \delta\le\sum_{(i,j)\in E}c_{ij}\max(y_i-y_j,0).
-\]
-In LP form, introduce variables $z_{ij}\ge0$ with $z_{ij}\ge y_i-y_j$ and minimise $\sum c_{ij}z_{ij}$ subject to $y_s-y_t=1$. Choosing $y_i=1$ on $S$ and $0$ on $T$ gives precisely $c(S)$. The residual-reachability proof shows that an optimal dual certificate can be chosen in this special binary-potential form, which is the additional graph-theoretic content of the theorem.
-
 \subsubsection{Ford--Fulkerson algorithm}
 
 Start with zero flow. Find an augmenting path in the residual
@@ -914,86 +863,3 @@ of edges (Edmonds--Karp) guarantees termination, a result not
 proved here.
 
 In implementation, search the residual graph rather than just the original unsaturated edges. At every iteration, the bottleneck is computed using residual capacities, and the original flows (not the capacities) are changed. After the update, recompute residual edges: a newly increased flow creates or enlarges a backward option, and a decrease restores forward capacity. The reachability search that fails to find the sink supplies the set $S$ for the final certificate.
-
-\begin{eg}[Reversing an earlier choice]
-All five edges in the following graph have capacity $1$:
-\begin{center}
-\begin{tikzpicture}[font=\small,x=1.5cm,y=1.2cm]
- \node[circle,draw] (s) at (0,0) {$s$};
- \node[circle,draw] (a) at (1.6,.85) {$a$};
- \node[circle,draw] (b) at (1.6,-.85) {$b$};
- \node[circle,draw] (t) at (3.2,0) {$t$};
- \draw[->] (s)--(a) node[midway,above] {$1$};
- \draw[->] (s)--(b) node[midway,below] {$1$};
- \draw[->] (a)--(b) node[midway,right] {$1$};
- \draw[->] (a)--(t) node[midway,above] {$1$};
- \draw[->] (b)--(t) node[midway,below] {$1$};
-\end{tikzpicture}
-\end{center}
-The path $s,a,b,t$ first gives a flow of value $1$, saturating its three edges. There is no further path consisting solely of unsaturated forward edges. However, the residual path $s,b,a,t$ is available: $b\to a$ is a backward edge because $x_{ab}=1$.
-
-\begin{center}
-\begin{tikzpicture}[font=\small,x=1.4cm,y=1.1cm]
- \node[circle,draw] (s) at (0,0) {$s$};
- \node[circle,draw] (a) at (1.5,.85) {$a$};
- \node[circle,draw] (b) at (1.5,-.85) {$b$};
- \node[circle,draw] (t) at (3,0) {$t$};
- \draw[->,dashed] (a)--(s);
- \draw[->,very thick] (s)--(b) node[midway,below] {$1$};
- \draw[->,very thick] (b)--(a) node[midway,right] {$1$};
- \draw[->,very thick] (a)--(t) node[midway,above] {$1$};
- \draw[->,dashed] (t)--(b);
- \node at (1.5,-1.6) {Residual graph after the first augmentation};
-\end{tikzpicture}
-\end{center}
-All displayed residual edges have capacity $1$; the thick ones form the second augmenting path. The bottleneck is $1$. Increasing along $s\to b$ and $a\to t$ and decreasing $x_{ab}$ by $1$ gives
-\[
- x_{sa}=x_{at}=x_{sb}=x_{bt}=1,\qquad x_{ab}=0.
-\]
-Now $\delta=2$ and the cut $S=\{s\}$ has capacity $2$.
-Hence the flow is optimal. Backward residual edges allow the
-algorithm to undo a poor earlier routing without losing feasibility.
-\end{eg}
-
-\begin{eg}[A flow and a nontrivial minimum cut]
-Consider the same graph shape but with capacities
-\[
- c_{sa}=4,\ c_{sb}=3,\ c_{ab}=2,\ c_{at}=2,\ c_{bt}=4.
-\]
-Starting from zero, augment along $s,a,t$ by $2$, then along $s,b,t$ by $3$. At value $5$, the residual capacities along $s,a,b,t$ are $2,2,1$, so augment along this path by $1$. The resulting original flows are
-\[
- \begin{array}{c|rrrrr}
- (i,j)&(s,a)&(s,b)&(a,b)&(a,t)&(b,t)\\\hline
- x_{ij}&3&3&1&2&4\\
- c_{ij}&4&3&2&2&4
- \end{array}
-\]
-and the value is $6$. The source can still reach $a$ and then $b$ in the residual network, but neither can reach $t$. Thus $S=\{s,a,b\}$, with cut capacity $c_{at}+c_{bt}=6$. Both outward edges are saturated. The source cut alone would give the weaker bound $4+3=7$.
-\begin{center}
-\begin{tikzpicture}[font=\small,x=1.5cm,y=1.15cm]
- \draw[dashed,rounded corners] (-.4,-1.25) rectangle (2.05,1.25);
- \node at (.35,1) {$S$};
- \node[circle,draw] (s) at (0,0) {$s$};
- \node[circle,draw] (a) at (1.5,.8) {$a$};
- \node[circle,draw] (b) at (1.5,-.8) {$b$};
- \node[circle,draw] (t) at (3.1,0) {$t$};
- \draw[->] (s)--(a) node[midway,above] {$3/4$};
- \draw[->] (s)--(b) node[midway,below] {$3/3$};
- \draw[->] (a)--(b) node[midway,left] {$1/2$};
- \draw[->,very thick] (a)--(t) node[midway,above] {$2/2$};
- \draw[->,very thick] (b)--(t) node[midway,below] {$4/4$};
-\end{tikzpicture}
-\end{center}
-The edge labels are flow/capacity. The minimum cut is found by residual reachability, not by choosing an arbitrary saturated edge.
-\end{eg}
-
-\paragraph{Unifying optimality certificates.}
-\[
- \begin{array}{c|c|c}
- \text{Problem}&\text{Feasible candidate}&\text{Optimality certificate}\\\hline
- \text{Zero-sum game}&p\in\Delta_m&q\in\Delta_n,\ \min A^Tp=\max Aq\\
- \text{Transport}&X\text{ feasible}&r\ge0,\quad r_{ij}x_{ij}=0\\
- \text{Maximum flow}&X\text{ feasible}&c(S)=\delta
- \end{array}
-\]
-In each application feasibility alone does not establish optimality. A matching bound or complementary-slackness certificate rules out every possible improvement. The algorithms exploit the structure of the constraints to construct such certificates.

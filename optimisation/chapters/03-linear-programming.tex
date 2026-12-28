@@ -69,35 +69,6 @@ minimum of the variable terms is zero, giving $g(\lambda)=b^T\lambda$.
 \paragraph{Reading the dual.}
 For a minimisation primal, every primal row produces one dual variable, and every primal variable produces one dual row. In particular, an equality row produces an unrestricted multiplier, whereas a free primal variable forces an equality in the dual. The vectors $b,c$ exchange roles, and the coefficient matrix is transposed. The signs here follow from the convention $L=c^Tx-\lambda^T(Ax-b)$ used in Section~2.
 
-\begin{eg}[Mixed signs]
-Consider
-\[
- \begin{aligned}
- \text{minimise}\quad &2x_1-3x_2+x_3\\
- \text{subject to}\quad &x_1+x_2+x_3\ge1,\\
- &2x_1-x_2+x_3\le4,\\
- &x_1-x_3=0,\qquad x_1\ge0,\ x_2\le0,\ x_3\in\mathbb R.
- \end{aligned}
-\]
-The rows respectively give $\lambda_1\ge0$, $\lambda_2\le0$, $\lambda_3$ free. Reading the columns of the constraint matrix gives
-\[
- \begin{aligned}
- \text{maximise}\quad &\lambda_1+4\lambda_2\\
- \text{subject to}\quad &\lambda_1+2\lambda_2+\lambda_3\le2,\\
- &\lambda_1-\lambda_2\ge-3,\\
- &\lambda_1+\lambda_2-\lambda_3=1,\\
- &\lambda_1\ge0,\quad \lambda_2\le0.
- \end{aligned}
-\]
-The third dual constraint is an equality precisely because $x_3$ is free in the primal, not because the third primal row is an equality.
-
-One feasible pair is
-\[
- x=(1/2,0,1/2)^T,\qquad \lambda=(3/2,0,1/2)^T.
-\]
-Substitution into each constraint verifies feasibility. Both objective values equal $3/2$. Hence by weak duality the pair certifies optimality without either problem having to be solved independently.
-\end{eg}
-
 We use the strong duality theorem for linear programming (stated
 without proof): if a linear program is feasible and bounded in its
 optimising direction, its optimum is attained, the dual optimum is
@@ -150,23 +121,6 @@ These complementary slackness equations link the support of one solution to the 
 \end{itemize}
 Neither implication can in general be reversed: a tight row may have zero multiplier, and a zero variable may have a tight dual inequality.
 
-\begin{eg}[Using complementary slackness to find a dual certificate]
-Consider the two-dimensional problem
-\[
- \begin{aligned}
- \text{minimise}\quad &-3x_1-2x_2\\
- \text{subject to}\quad &x_1+x_2\le4,\\
- &2x_1+x_2\le6,\qquad x_1,x_2\ge0.
- \end{aligned}
-\]
-Suppose we have identified the feasible intersection $x=(2,2)^T$. Its two positive coordinates force both dual constraints to be tight:
-\[
- \lambda_1+2\lambda_2=-3,\qquad
- \lambda_1+\lambda_2=-2.
-\]
-Thus $\lambda=(-1,-1)^T$. The required conditions $\lambda_i\le0$ hold, and both primal rows are tight. Both values are $-10$, so $x$ and $\lambda$ are optimal. This use of complementary slackness reduces finding a dual certificate to a small linear system; feasibility must still be checked.
-\end{eg}
-
 \subsection{Standard form}
 
 Any LP can be put in general form
@@ -201,18 +155,6 @@ The two common forms and their duals are
 \]
 with objectives $c^Tx$ and $b^T\lambda$, respectively.
 Applying the dual construction again recovers the primal. To track the sign explicitly, take the standard-form dual $\max b^T\lambda$ with $A^T\lambda\le c$ and unrestricted $\lambda$. Write it as $\min(-b)^T\lambda$ subject to the same inequalities. Its dual is $\max c^T\nu$ with $A\nu=-b$, $\nu\le0$. Substitute $\nu=-x$ and reverse the sign of the optimal value: this gives $\min c^Tx$ subject to $Ax=b$, $x\ge0$, the original problem.
-
-\begin{eg}[Standard form without redundant variables]
-The two-dimensional example above already has nonnegative decision variables. Add just two nonnegative slacks $x_3,x_4$:
-\[
- \begin{pmatrix}1&1&1&0\\2&1&0&1\end{pmatrix}
- \begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix}
- =\begin{pmatrix}4\\6\end{pmatrix},
- \qquad
- c=\begin{pmatrix}-3\\-2\\0\\0\end{pmatrix}.
-\]
-The augmented dual has $\lambda$ unrestricted initially but its third and fourth column constraints are $\lambda_1\le0$ and $\lambda_2\le0$. These are exactly the original dual sign conditions.
-\end{eg}
 
 \subsection{Extreme points and basic feasible solutions}
 
@@ -332,12 +274,6 @@ $A_1=(1,2)^T$, $A_2=(1,1)^T$, $A_3=(1,0)^T$, $A_4=(0,1)^T$. All six two-column s
 All unspecified coordinates are zero. For instance, for basis $(1,3)$ the equations are $x_1+x_3=4$, $2x_1=6$, giving $x_1=3,x_3=1$. For basis $(1,4)$, the solution instead violates $x_4\ge0$. The four feasible bases correspond exactly to the four vertices in the previous diagram.
 \end{eg}
 
-\begin{eg}[Degeneracy and dependence]
-The equations $x_1+x_2=1$, $x_3+x_4=0$, with $x\ge0$, have the extreme point $x=(1,0,0,0)^T$. Both bases $(1,3)$ and $(1,4)$ give that same point with one zero basic coordinate. Thus in a degenerate problem a point need not determine a unique basis.
-
-On the other hand, $(1/2,1/2,0,0)^T$ has two positive entries (here $m=2$), but their columns are identical, so it is not basic. It is the midpoint of two distinct feasible points.
-\end{eg}
-
 \begin{thm}
 The basic feasible solutions of $\{x:Ax=b,\ x\ge0\}$ are
 exactly its extreme points.
@@ -450,10 +386,6 @@ $x_B-tu$. For every $i$ with $u_i>0$ we require
 $t\le (x_B)_i/u_i$; coordinates with $u_i\le0$ do not
 restrict $t$. If no $u_i>0$, then the basic coordinates never decrease. The ray is feasible for every $t\ge0$ and the objective is unbounded below since $\bar c_j<0$. In particular a negative reduced cost alone does not tell us which variable leaves, or even whether there is a leaving variable.
 
-\begin{eg}[No leaving variable]
-For $\min(-x_2)$ subject to $x_1-x_2=1$, $x_1,x_2\ge0$, choose basis $(1)$. The initial point is $(1,0)$, $u=B^{-1}A_2=-1$ and $\bar c_2=-1$. Increasing $x_2=t$ gives $x_1=1+t$ and objective $-t$, so there is no finite optimum.
-\end{eg}
-
 Otherwise choose the maximal feasible step
 \[
  \boxed{t^*=\min_{i:u_i>0}\frac{(x_B)_i}{u_i}.}
@@ -469,59 +401,6 @@ basic coordinate vanishes. The cost strictly decreases and there
 are finitely many bases, so simplex terminates at an optimum or
 detects unboundedness. In degenerate problems $t^*$ can be zero;
 the basis can change without changing the point. Degenerate pivots can lead to cycling unless an anti-cycling rule is used (e.g.\ Bland's smallest-index rule for both entering and eligible leaving variables).
-
-\begin{eg}[A degenerate optimum with negative reduced cost]
-Let $x_1+x_2=0$, $x_2+x_3=1$, $x\ge0$, and minimise $-2x_2-x_1$. Necessarily $x_1=x_2=0$ and $x_3=1$; the unique feasible point is optimal. Start with basis $(1,3)$ and $c_B=(-1,0)^T$. Then $B=I$, $\bar c_2=-2-(-1)=-1$, and $u=A_2=(1,1)^T$.
-The ratio test gives $t^*=\min(0/1,1/1)=0$. The pivot changes the basis to $(2,3)$ without moving the feasible point. With the new basis the reduced cost of $x_1$ is $1$, so the new tableau certifies optimality. Thus a negative reduced cost at a degenerate basis does not by itself prove that the current \emph{point} is suboptimal.
-\end{eg}
-
-\subsubsection{A geometric simplex iteration}
-Return to the polygon example with slacks $x_3,x_4$.
-Initially $B=(A_3\ A_4)=I$ and the dictionary is
-\[
- \begin{aligned}
- x_3&=4-x_1-x_2,\qquad x_4=6-2x_1-x_2,\\
- z&=-3x_1-2x_2.
- \end{aligned}
-\]
-The starting vertex is $(0,0)$, and both original variables have negative reduced costs.
-
-\paragraph{First step.}
-Enter $x_1=t$, holding $x_2=0$. Here $u=(1,2)^T$ and $\bar c_1=-3$. The ratio test gives $t^*=\min(4,6/2)=3$: $x_4$ reaches zero and leaves. The new basis is $(3,1)$; solving for $x_3,x_1$ gives
-\[
- \begin{aligned}
- x_1&=3-\tfrac12x_2-\tfrac12x_4,\\
- x_3&=1-\tfrac12x_2+\tfrac12x_4,\\
- z&=-9-\tfrac12x_2+\tfrac32x_4.
- \end{aligned}
-\]
-The new vertex is $(3,0)$, with cost $-9$. Although $x_2$ originally had coefficient $-2$, its reduced cost is now $-1/2$: it must be increased while simultaneously adjusting the basic variables.
-
-\paragraph{Second step.}
-Enter $x_2=t$, holding $x_4=0$. From the dictionary both basic variables decrease by $t/2$. The ratio test gives $t^*=\min(1/(1/2),3/(1/2))=2$, so $x_3$ leaves. The resulting dictionary is
-\[
- \begin{aligned}
- x_2&=2-2x_3+x_4,\\
- x_1&=2+x_3-x_4,\\
- z&=-10+x_3+x_4.
- \end{aligned}
-\]
-The reduced costs are now positive, so $(2,2)$ is the unique optimum. This path through the polygon is
-\begin{center}
-\begin{tikzpicture}[scale=.83,font=\small]
-\fill[black!10] (0,0)--(3,0)--(2,2)--(0,4)--cycle;
-\draw[->] (-.35,0)--(4.0,0) node[right]{$x_1$};
-\draw[->] (0,-.3)--(0,4.65) node[above]{$x_2$};
-\draw (0,0)--(3,0)--(2,2)--(0,4)--cycle;
-\draw[->,very thick] (0,0)--(2.8,0) node[midway,below]{$x_1$ enters};
-\draw[->,very thick] (3,0)--(2.1,1.8) node[midway,right]{$x_2$ enters};
-\fill (0,0) circle (1.8pt) node[below left]{$0$};
-\fill (3,0) circle (1.8pt) node[below right]{$(3,0)$};
-\fill (2,2) circle (1.8pt) node[above right]{$(2,2)$};
-
-\end{tikzpicture}
-\end{center}
-A simplex step is not steepest descent in the Euclidean sense. It follows a feasible edge to its endpoint by freeing one nonbasic variable and making a different basic variable zero. The dictionary performs exactly this geometric operation without requiring a drawing.
 
 \subsubsection{Simplex tableau}
 
@@ -685,4 +564,3 @@ For context, if $Ax=b$ has no obvious feasible basis, reverse equality rows with
  \item Repeat, using an anti-cycling rule if degeneracy occurs. Read the solution by setting nonbasic coordinates to zero and reading basic coordinates from the right-hand side. Undo the standard-form substitutions to give the solution of the original problem.
 \end{enumerate}
 The cost row tests dual feasibility, the ratio test preserves primal feasibility, and the unit basic columns ensure complementary slackness at every candidate multiplier. When the algorithm terminates with a finite optimum, all three optimality conditions hold.
-

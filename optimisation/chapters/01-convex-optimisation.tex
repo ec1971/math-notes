@@ -29,14 +29,6 @@ as an equality by introducing \emph{slack variables}:
 \]
 The new variable $s=b-h(x)$ measures the unused allowance. The inequality $s\ge0$ is essential: without it the equality formulation would admit every $x\in\mathcal X$, even those violating the original bound. Equality constraints require no slack.
 
-\begin{eg}[Feasible set versus objective]
-Minimise $x_1^2+x_2^2$ subject to $x_1+x_2\ge2$ and $x_1,x_2\ge0$. The region $\mathcal X$ is the first quadrant and the functional constraint is $-x_1-x_2\le-2$. The feasible set is the part of the quadrant on or above the line $x_1+x_2=2$. Since
-\[
- x_1^2+x_2^2\ge\tfrac12(x_1+x_2)^2\ge2,
-\]
-with equality at $x_1=x_2=1$, the optimal solution is $(1,1)^T$ and the optimal value is $2$. The unconstrained minimiser $(0,0)^T$ is not feasible.
-\end{eg}
-
 Existence of an optimum is a separate question from its computation. For example $f(x)=x$ on $(0,1)$ has infimum $0$ but no minimiser; on $[0,1]$ the same value is attained. Continuity and a nonempty compact feasible set give attainment, but compactness is sufficient rather than necessary.
 
 \subsection{Convex sets and convex functions}
@@ -117,18 +109,6 @@ The function $\log x$ is concave on $(0,\infty)$.
 Every local minimum of a convex function on a convex set is global.
 If a strictly convex function has a minimum, it is unique.
 \end{prop}
-\begin{proof}
-If $x$ is a local minimum but $f(y)<f(x)$ for some $y\in S$, then
-for $0<t<1$,
-\[
- f(x+t(y-x))\le f(x)+t(f(y)-f(x))<f(x).
-\]
-Taking $t$ arbitrarily small contradicts local minimality.
-If $x\ne y$ are both minimisers of a strictly convex function,
-their midpoint has strictly smaller value.
-\end{proof}
-
-A strictly convex function has \emph{at most} one minimiser; strict convexity does not ensure attainment. For example $e^x$ is strictly convex on $\mathbb R$ but has no minimum.
 
 \subsubsection{First-order condition}
 
@@ -244,14 +224,6 @@ $f(x+tv)+f(x-tv)-2f(x)\ge0$. Dividing by $t^2$ and letting
 $t\to0$ gives $v^TH(x)v\ge0$ for every $v$.
 \end{proof}
 
-\begin{eg}
-For $f(x_1,x_2)=x_1^2+x_1x_2+x_2^2$, the Hessian is
-\[
- H=\begin{pmatrix}2&1\\1&2\end{pmatrix}.
-\]
-Its eigenvalues are $1,3$, so it is positive definite everywhere and $f$ is strictly convex. In general, a positive definite Hessian everywhere implies strict convexity by applying the one-dimensional test along each nonconstant segment. The converse does not hold: $f(x)=x^4$ is strictly convex even though $f''(0)=0$. A positive definite Hessian at one stationary point gives a strict local minimum, but is not by itself a statement of global convexity.
-\end{eg}
-
 \subsection{Gradient descent}
 
 Near $x$, the first-order approximation is
@@ -281,13 +253,6 @@ $v_t$ with $\nabla f(x_t)^Tv_t<0$, and set
 $x_{t+1}=x_t+\eta_t v_t$. Stop when a prescribed accuracy criterion
 is satisfied. Too large a step can overshoot the minimum (or
 diverge), whereas a very small step can converge slowly.
-
-\begin{eg}[Effect of the step size]
-For $f(x)=x^2/2$ and constant $\eta$, the iteration is
-$x_{t+1}=(1-\eta)x_t$. For $x_0\ne0$, convergence to zero occurs
-exactly when $0<\eta<2$. For $1<\eta<2$ the signs alternate;
-for $\eta=2$ the oscillation never decays.
-\end{eg}
 
 \begin{center}
 \begin{tikzpicture}[scale=.84,font=\small]
@@ -525,12 +490,6 @@ If $H$ is indefinite, the stationary point of $Q_t$ need not be
 a minimum. Even with positive definite Hessians, the full step
 need not decrease $f$ far from its minimiser.
 
-\begin{eg}
-For $f(x)=\frac12 x^THx+b^Tx+c$ with constant positive definite
-$H$, the Newton step gives $x_{t+1}=-H^{-1}b$ from any $x_t$.
-Here the Taylor model is exact, so one step suffices.
-\end{eg}
-
 \begin{defi}
 The induced Euclidean matrix norm is
 \[
@@ -556,35 +515,6 @@ $\ell>0$. For full Newton steps,
 In particular, if $\|\nabla f(x_0)\|<2\alpha^2/\ell$, the bound
 decreases doubly exponentially.
 \end{thm}
-\begin{proof}
-Write $g=\nabla f(x)$, $d=-H(x)^{-1}g$. Since $H(x)\succeq\alpha I$,
-$\|d\|\le\|g\|/\alpha$. The central estimate concerns the gradient at the next iterate, not the objective directly. Apply the fundamental theorem of calculus componentwise to $t\mapsto\nabla f(x+td)$; its derivative is $H(x+td)d$. The fundamental theorem of calculus gives
-\[
- \begin{aligned}
- \nabla f(x+d)
- &=g+H(x)d+\int_0^1[H(x+td)-H(x)]d\,dt\\
- &=\int_0^1[H(x+td)-H(x)]d\,dt.
- \end{aligned}
-\]
-The constant-Hessian contribution cancels because the Newton step solves $g+H(x)d=0$. The remaining integral measures the change in curvature along the step:
-\[
- \|\nabla f(x+d)\|\le\int_0^1\ell t\|d\|^2\,dt
- =\tfrac\ell2\|d\|^2.
-\]
-Therefore $\|\nabla f(x+d)\|\le\ell\|d\|^2/2
-\le\ell\|g\|^2/(2\alpha^2)$. With
-$r_k=\ell\|\nabla f(x_k)\|/(2\alpha^2)$, this is $r_{k+1}\le r_k^2$,
-so $r_k\le r_0^{2^k}$. The strong convexity error bound
-$f(x_k)-f(x^*)\le\|\nabla f(x_k)\|^2/(2\alpha)$ gives the result.
-\end{proof}
-
-If $0<r_0<1$, the bound is $C r_0^{2^{k+1}}$ with $C=2\alpha^3/\ell^2$. To reach $\epsilon<C$, it suffices that
-\[
- 2^{k+1}\ge\frac{\log(C/\epsilon)}{\log(1/r_0)}.
-\]
-The exponent doubles at every step, which is the mechanism behind the improvement over geometric convergence. If $r_0=0$, the starting point is already optimal. A constant Hessian is the separate one-step quadratic case.
-
-For $0<r_0<1$ the number of iterations to reach accuracy $\epsilon$
 is $O(\log\log(1/\epsilon))$. The improvement is local, and each
 step requires solving a generally dense linear system. Higher
 Taylor orders are more expensive and need not have a tractable
@@ -659,34 +589,3 @@ For any feasible $y$, convexity gives
 \]
 Thus $0\le f(x_t)-\inf_{y\text{ feasible}} f(y)\le m/t$.
 In particular $m/t$ provides an accuracy criterion for exact barrier minimisers. The quantities $1/(ts_i)$ anticipate the multipliers of Chapter~2 (with the opposite sign convention). Strict feasibility and existence of the subproblem minima are separate requirements.
-
-\begin{eg}[Central path in one dimension]
-Minimise $x^2/2$ subject to $x\ge1$. The optimal solution is $x^*=1$. For $x>1$ the barrier objective is
-\[
- F_t(x)=\tfrac t2 x^2-\log(x-1).
-\]
-Stationarity gives $tx-1/(x-1)=0$, hence
-\[
- x_t=\frac{1+\sqrt{1+4/t}}2>1.
-\]
-Since $F_t''=t+1/(x-1)^2>0$, this is the unique global minimiser of the barrier problem. As $t\to\infty$, $x_t\downarrow1$. The gap is
-\[
- \tfrac12(x_t^2-1)=\tfrac12(x_t-1)(x_t+1)
- =\frac{x_t+1}{2tx_t}\le\frac1t.
-\]
-\begin{center}
-\begin{tikzpicture}[x=3.2cm,y=1.25cm,font=\small]
-\draw[->] (.45,0)--(2.45,0) node[right]{$x$};
-\draw[very thick] (1,0)--(2.35,0);
-\fill (1,0) circle (1.7pt) node[below left]{$x^*=1$};
-\fill (1.618,0) circle (1.7pt);
-\fill (1.207,0) circle (1.7pt);
-\fill (1.059,0) circle (1.7pt);
-\draw (1.618,0)--(1.77,.28) node[above right]{$t=1$};
-\draw (1.207,0)--(1.23,.58) node[above right]{$t=4$};
-\draw (1.059,0)--(.8,.67) node[above left]{$t=16$};
-\draw[->] (2.13,.9)--(1.5,.9) node[midway,above]{increasing $t$};
-\end{tikzpicture}
-\end{center}
-The points $x_t$ trace the central path and approach the constrained optimum from the strictly feasible side.
-\end{eg}

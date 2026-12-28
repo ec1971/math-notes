@@ -171,10 +171,6 @@ The optimal value is $\boxed{-2\sqrt{10}}$.
 The objective contours are lines of slope $1/3$. Moving toward smaller objective values makes the last feasible contour tangent to the circle. The additional line constraint is inactive, in agreement with $\lambda_2=0$.
 \end{eg}
 
-\begin{eg}[An active constraint with zero multiplier]
-Minimise $x^2$ subject to $x\le0$. The optimum $x^*=0$ lies on the boundary, but stationarity of $L=x^2-\lambda x$ gives $\lambda=0$. Thus activity is not equivalent to a nonzero multiplier. The same optimum would occur even without the constraint.
-\end{eg}
-
 \subsection{Weak and strong duality}
 
 For the equality problem, define
@@ -191,18 +187,7 @@ $L_0$ and the extra restriction $\lambda\le0$.
 The dual function $g$ is concave, even when the original problem
 is not convex.
 \end{prop}
-\begin{proof}
-For $\lambda,\mu\in\Lambda$ and $0\le t\le1$, the Lagrangian is
-affine in its multiplier, so
-\[
- \begin{aligned}
- L(x,(1-t)\lambda+t\mu)
- &=(1-t)L(x,\lambda)+tL(x,\mu)\\
- &\ge (1-t)g(\lambda)+tg(\mu).
- \end{aligned}
-\]
-Taking the infimum over $x$ proves the inequality for $g$ and also shows $\Lambda$ is convex. Geometrically, $g$ is the lower envelope of affine functions $\lambda\mapsto L(x,\lambda)$, one for each $x$. Each affine function lies above $g$. This explains why the dual is a concave maximisation problem, even when the primal objective or feasible set is nonconvex.
-\end{proof}
+\textit{Exercise.} Show that the infimum of affine functions of $\lambda$ is concave, and hence that $g$ is concave.
 
 \begin{thm}[Weak duality]
 If $x$ is primal feasible and $\lambda$ dual feasible, then
@@ -231,15 +216,6 @@ For finite optimal values, $p^*-d^*$ is the \emph{duality gap}.
 \emph{Strong duality} holds when the gap is zero.
 A primal feasible point and a dual feasible multiplier giving equal values certify each other's optimality without having to solve either problem further.
 
-\begin{eg}[Solving the dual explicitly]
-Return to the first example of Section~2.1. The completed-square formula gives
-\[
- \Lambda=\{(\lambda_1,1):\lambda_1<0\},\qquad
- g(\lambda_1,1)=\frac2{\lambda_1}+4\lambda_1+1.
-\]
-Here $g'=4-2/\lambda_1^2$ and $g''=4/\lambda_1^3<0$. Thus the unique dual maximum occurs at $\lambda_1=-1/\sqrt2$, with value $1-4\sqrt2$, equal to the primal minimum found earlier. This illustrates obtaining the multiplier by maximising the lower bound rather than by directly imposing feasibility.
-\end{eg}
-
 \begin{prop}[Equality of values and Lagrange sufficiency]
 If the primal and dual optima are attained, the Lagrange
 multiplier method succeeds if and only if strong duality holds.
@@ -259,37 +235,6 @@ Both inequalities are equalities. The first shows that $x^*$
 minimises the Lagrangian for $\lambda^*$; for inequalities the
 second gives complementary slackness.
 \end{proof}
-
-\begin{eg}[Zero gap without dual attainment]
-Minimise $x$ subject to $x^2\le0$. The sole feasible point is $x=0$, with value zero. For $\lambda<0$,
-\[
- L=x-\lambda x^2=-\lambda\left(x-\frac1{2\lambda}\right)^2
- +\frac1{4\lambda},\qquad g(\lambda)=\frac1{4\lambda}<0.
-\]
-For $\lambda=0$ the infimum is $-\infty$. Hence $d^*=0=p^*$ by taking $\lambda\to-\infty$, but no finite multiplier attains it. Convexity holds; strict feasibility fails. There is no Lagrange certificate despite zero duality gap.
-\end{eg}
-
-\begin{eg}[A positive duality gap]
-Minimise $(x^2-1)^2$ subject to $x=0$. The primal value is $p^*=1$. For any equality multiplier $\lambda$,
-\[
- g(\lambda)=\inf_x((x^2-1)^2-\lambda x)
- \le\min\{-\lambda,\lambda\}=-|\lambda|,
-\]
-by testing $x=\pm1$. Since $g(0)=0$, the dual maximum is $0$, attained at $\lambda=0$. Thus the gap is $1$. This shows that the existence of both optima alone does not guarantee strong duality.
-\end{eg}
-
-\paragraph{Saddle-point characterisation.}
-For an equality problem, a feasible certificate is equivalent to
-\[
- L(x^*,\lambda)\le L(x^*,\lambda^*)\le L(x,\lambda^*)
- \quad(x\in\mathcal X,\ \lambda\in\mathbb R^m).
-\]
-The right inequality is global minimisation in $x$. The left implies feasibility because a nonzero constraint residual would allow $L(x^*,\lambda)$ to be made arbitrarily large by the unrestricted multiplier. For inequality constraints, restrict the left inequality to $\lambda\le0$; it then encodes feasibility and complementary slackness. Equivalently,
-\[
- p^*=\inf_x\sup_\lambda L(x,\lambda),\qquad
- d^*=\sup_\lambda\inf_x L(x,\lambda),
-\]
-where the multiplier ranges are as above. The inner supremum in the first expression equals $f(x)$ when feasible and $+\infty$ otherwise. Weak duality is the general inequality between these two orders of optimisation; at a saddle point the two orders agree.
 
 \subsection{The value function and supporting hyperplanes}
 
@@ -390,17 +335,6 @@ $\lambda\le0$. The supporting-hyperplane argument applies by
 including the slack variables in the equality formulation.
 The sensitivity interpretation is particularly clear for a single inequality. If $b$ is increased, the feasible set grows and $\phi$ cannot increase. A differentiable $\phi$ therefore has derivative $\phi'(b)=\lambda^*\le0$ wherever a supporting multiplier exists.
 
-\begin{eg}[Sensitivity to the right-hand side]
-Minimise $(x-2)^2$ subject to $x\le b$. The optimal solution is $x^*=\min(b,2)$ and
-\[
- \phi(b)=\begin{cases}(2-b)^2,&b<2,\\0,&b\ge2.\end{cases}
-\]
-For $b<2$ the constraint is active, and stationarity gives $\lambda^*=2(b-2)=\phi'(b)<0$. For $b\ge2$ the unconstrained minimum is feasible and $\lambda^*=0$. At $b=2$ the bound is tight but its relaxation has zero first-order value. This gives a concrete meaning to the multiplier as a marginal value of relaxing a constraint.
-\end{eg}
-
 At an interior point of the effective domain of a proper convex value function there is a supporting hyperplane (a standard convex analysis result). In particular a strictly feasible point and a finite primal optimal value give strong duality with an attained multiplier for the convex inequality problem (Slater's condition). To see the domain mechanism, if $h(x_0)<b$ componentwise then the same $x_0$ is feasible for all $c$ in a small neighbourhood of $b$. Thus $\phi(c)\le f(x_0)<\infty$ there. If $\phi(c)=-\infty$ at any feasible $c$, choosing a nearby feasible right-hand side on the other side of $b$ and using convexity would force $\phi(b)=-\infty$, a contradiction. Hence $\phi$ is proper and $b$ lies in the interior of its effective domain. The supporting hyperplane theorem applies; including the slack variables gives the required dual multiplier. For affine equalities together with inequalities there are related relative-interior conditions; strict feasibility here refers to the pure inequality formulation.
 
 Convexity alone, without a domain or regularity condition, does not guarantee an attained dual solution. The supporting-hyperplane proof also does not guarantee that a primal minimiser exists: the separate attainment requirement in Section~2.3 is still needed to recover a feasible minimising point.
-
-\paragraph{Summary.}
-For a minimisation problem, weak duality always supplies lower bounds. Equality of a primal feasible value and a dual feasible value certifies optimality. Zero gap between the optimal values is strong duality; when both optima are attained, it is equivalent to Lagrange sufficiency. The existence of a supporting hyperplane to the value function characterises equality with an attained dual value. Convexity and strict feasibility are a useful setting in which such a support is guaranteed.
