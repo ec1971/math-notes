@@ -7,13 +7,6 @@ A \emph{partial differential equation} (PDE) involves partial
 derivatives with respect to more than one independent variable.
 Here $\psi=\psi(x,t)$, where $x$ is position and $t$ is time.
 
-An ODE prescribes how an unknown function changes along one
-independent variable. A PDE may instead relate several rates.
-For the wave equations below, the central idea is to choose
-coordinates in which those rates combine into an ordinary derivative.
-The corresponding initial data are functions of position, not merely
-a finite set of numbers.
-
 \subsection{The first-order wave equation}
 
 Consider
@@ -56,11 +49,6 @@ by their position $x_0$ at $t=0$. Along each line,
 \]
 The characteristic through $(x,t)$ has label $x_0=x+ct$.
 Hence $\psi(x,t)=f(x+ct)$.
-
-Conversely, for any $f\in C^1$,
-\[
- \psi_t-c\psi_x=cf'(x+ct)-cf'(x+ct)=0.
-\]
 \end{proof}
 
 At time $t$, the profile $f$ has translated to the left by $ct$:
@@ -100,56 +88,8 @@ $f(x)=x^2-3$, so
 \]
 \end{eg}
 
-\subsubsection{Transport with a source}
-
-\begin{prop}
-Let $a$ be a constant, and let $Q(x,t)$ be continuously differentiable
-on the plane, with $u_0\in C^1(\mathbb R)$. The initial-value problem
-\[
- \psi_t+a\psi_x=Q(x,t),\qquad \psi(x,0)=u_0(x)
-\]
-has the unique $C^1$ solution
-\[
- \boxed{\psi(x,t)=u_0(x-at)+\int_0^t Q(x-a(t-s),s)\,ds.}
-\]
-\end{prop}
-\begin{proof}
-Along the characteristic $x(s)=x_0+as$, the chain rule yields
-\[
- \frac{d}{ds}\psi(x_0+as,s)=Q(x_0+as,s).
-\]
-Integrating from $0$ to $t$ gives
-\[
- \psi(x_0+at,t)=u_0(x_0)+\int_0^t Q(x_0+as,s)\,ds.
-\]
-For the characteristic through $(x,t)$ its label is $x_0=x-at$,
-giving the claimed expression. Every solution must satisfy this
-formula, and conversely it satisfies the equation by differentiation
-along the characteristic.
-\end{proof}
-The source is sampled along the past characteristic, not at a fixed
-spatial position. For $Q=0$ this is right-moving transport when
-$a>0$ and left-moving transport when $a<0$.
-
-\begin{center}
-\begin{minipage}{\linewidth}\centering
-\begin{tikzpicture}[x=1.05cm,y=.78cm,>=stealth]
- \draw[->] (-2,0)--(3.5,0) node[right]{$x$};
- \draw[->] (0,-.1)--(0,3.1) node[above]{$t$};
- \draw[thick,->] (-1.4,0)--(2,2.6);
- \draw[dashed,gray] (0,2.6)--(2,2.6)--(2,0);
- \fill (2,2.6) circle(1.3pt) node[above right]{$(x,t)$};
- \fill (-1.4,0) circle(1.3pt) node[below]{$x-at$};
- \fill (.43,1.4) circle(1.3pt) node[above left]{$(x-a(t-s),s)$};
- \draw[dotted] (0,1.4)--(.43,1.4);
- \node[left] at (0,2.6){$t$};
- \node[below] at (2,0){$x$};
-\end{tikzpicture}
-
-\small A right-moving characteristic ($a>0$) carries initial data
-and accumulates the source along its path.
-\end{minipage}
-\end{center}
+For a forced equation, the same characteristic construction reduces
+the PDE to an inhomogeneous ODE along each characteristic.
 
 \begin{eg}[Forced transport]
 Solve
@@ -197,12 +137,7 @@ commute for $\psi\in C^2$, the equation factors as
 \[
   (\partial_t-c\partial_x)(\partial_t+c\partial_x)\psi=0.
 \]
-Indeed, expanding their product gives
-\[
- (\partial_t-c\partial_x)(\partial_t+c\partial_x)\psi
- =\psi_{tt}+c\psi_{tx}-c\psi_{xt}-c^2\psi_{xx}.
-\]
-The mixed terms cancel. The two first-order operators commute.
+The two first-order operators commute.
 By the preceding result,
 \[
  \begin{aligned}
@@ -220,8 +155,7 @@ second-order wave equation is
 \[
   \boxed{\psi(x,t)=f(x+ct)+g(x-ct),}
 \]
-where $f,g$ are arbitrary $C^2$ functions. The same form holds
-locally on open domains.
+where $f,g$ are arbitrary $C^2$ functions.
 \end{prop}
 \begin{proof}
 Put
@@ -261,96 +195,11 @@ Integrating with respect to $\zeta$ gives
 \]
 Here the second integration constant may depend on $\eta$.
 Returning to $(x,t)$ gives the desired form.
-The two characteristic families are $\zeta=\text{constant}$ and
-$\eta=\text{constant}$. At fixed $\zeta$ we move along a left-moving
-characteristic, while at fixed $\eta$ we move along a right-moving
-one. The Jacobian of the coordinate transformation is
-\[
- \det\frac{\partial(\zeta,\eta)}{\partial(x,t)}
- =\det\begin{pmatrix}1&c\\1&-c\end{pmatrix}=-2c\ne0.
-\]
-Hence we have changed coordinates without losing any independent
-variable. The argument holds
-globally on the plane, or locally on a rectangle in the new
-coordinates.
 \end{proof}
 
-\subsubsection{Prescribing displacement and velocity}
-For a second-order equation, one initial profile is not sufficient:
-the two travelling components must be determined. Prescribe
-\[
- \psi(x,0)=u_0(x),\qquad \psi_t(x,0)=v_0(x).
-\]
-Writing $\psi=f(x+ct)+g(x-ct)$ as before gives
-\[
- f+g=u_0,\qquad c(f'-g')=v_0.
-\]
-Differentiating the first equation and adding or subtracting the
-second gives
-\[
- f'=\tfrac12 u_0'+\tfrac1{2c}v_0,\qquad
- g'=\tfrac12 u_0'-\tfrac1{2c}v_0 .
-\]
-
-\begin{prop}[Initial-value formula on the whole line (d'Alembert)]
-For $u_0\in C^2(\mathbb R)$, $v_0\in C^1(\mathbb R)$, the unique
-classical solution of the wave equation with these initial data is
-\[
- \boxed{\begin{aligned}
- \psi(x,t)={}&\frac{u_0(x+ct)+u_0(x-ct)}{2}\\
- &+\frac1{2c}\int_{x-ct}^{x+ct}v_0(s)\,ds .
- \end{aligned}}
-\]
-\end{prop}
-\begin{proof}
-Integrating the equations for $f'$ and $g'$ from a fixed base point
-$x_*$, and using $f+g=u_0$, gives
-\[
- \begin{aligned}
- f(q)&=\tfrac12u_0(q)+\tfrac1{2c}\int_{x_*}^q v_0(s)\,ds+A,\\
- g(q)&=\tfrac12u_0(q)-\tfrac1{2c}\int_{x_*}^q v_0(s)\,ds-A.
- \end{aligned}
-\]
-The constants cancel in $\psi$, as does the choice of $x_*$.
-Substitution and combination of the integrals gives the formula.
-It is a sum of two travelling waves and therefore solves the PDE.
-At $t=0$ the integral vanishes, giving the initial displacement;
-differentiating using the fundamental theorem of calculus,
-\[
- \psi_t(x,0)=\frac c2[u_0'(x)-u_0'(x)]
-             +\frac12[v_0(x)+v_0(x)]=v_0(x).
-\]
-Every solution has the travelling-wave form proved above; the two
-initial conditions determine its sum uniquely.
-\end{proof}
-
-For $t\ge0$ the data that influence $(x,t)$ are confined to the
-interval $[x-ct,x+ct]$ on the initial line. This is the
-\emph{domain of dependence}. The initial displacement contributes
-only at its endpoints, while the initial velocity contributes through
-the integral over the interval.
-\begin{center}
-\begin{tikzpicture}[x=1.15cm,y=.9cm,>=stealth]
- \draw[->] (-3,0)--(3.35,0) node[right]{$x$};
- \draw[->] (0,-.1)--(0,3.65) node[above]{$t$};
- \fill[blue!8] (-2.1,0)--(0,3)--(2.1,0)--cycle;
- \draw[thick,->] (-2.1,0)--(0,3);
- \draw[thick,->] (2.1,0)--(0,3);
- \draw[very thick,blue] (-2.1,0)--(2.1,0);
- \fill (0,3) circle(1.3pt) node[above right]{$(x,t)$};
- \node[below] at (-2.1,0){$x-ct$};
- \node[below] at (2.1,0){$x+ct$};
- \node[below] at (0,0){$x$};
- \node[rotate=53] at (-1.45,1.4){\small $\eta=x-ct$};
- \node[rotate=-53] at (1.47,1.4){\small $\zeta=x+ct$};
-\end{tikzpicture}
-
-\small The backward characteristic triangle for the point $(x,t)$.
-\end{center}
-In particular disturbances propagate at finite speed $c$.
-On a finite spatial interval boundary conditions would also be
-needed once a characteristic reaches the boundary; the formula
-here is for the whole line.
+\newpage
+For a second-order equation, both initial displacement and initial
+velocity are used to determine the two travelling profiles.
 
 \begin{eg}[An initial profile at rest]
 Take the initial data
@@ -378,8 +227,7 @@ In $f(x+ct)+g(x-ct)$ the constants cancel, leaving
     \frac1{1+(x+ct)^2}+\frac1{1+(x-ct)^2}
     \right].}
 \]
-The same result follows immediately from d'Alembert's formula
-with $v_0=0$. Thus zero initial velocity splits the initial displacement
+Thus zero initial velocity splits the initial displacement
 equally between a left-moving and a right-moving profile.
 \begin{center}
 \begin{tikzpicture}[x=.9cm,y=1.8cm,>=stealth]
@@ -395,22 +243,4 @@ equally between a left-moving and a right-moving profile.
  \node at (2.65,1.08) {$ct=2$ (dashed)};
 \end{tikzpicture}
 \end{center}
-\end{eg}
-
-
-\begin{eg}[Initial velocity without displacement]
-Let $u_0=0$ and $v_0(x)=e^{-x^2}$. The solution is
-\[
- \psi(x,t)=\frac1{2c}\int_{x-ct}^{x+ct}e^{-s^2}\,ds.
-\]
-No elementary antiderivative is needed. At fixed $x$, differentiation
-with respect to $t$ gives
-\[
- \psi_t(x,t)=\tfrac12
- \left[e^{-(x+ct)^2}+e^{-(x-ct)^2}\right].
-\]
-Thus the initial velocity profile splits into two translating
-profiles, even though $\psi$ itself is given by an integral.
-For small $t$, $\psi(x,t)=t e^{-x^2}+o(t)$, in agreement with
-the given initial velocity.
 \end{eg}
