@@ -1,0 +1,508 @@
+% !TeX root = ../main.tex
+\section{Inner Product Spaces and Spectral Theory}
+
+\subsection{Inner products}
+
+Positive definite forms give an intrinsic notion of length and orthogonality. Their infinite-dimensional generalisation leads to Hilbert spaces, studied in Part II Linear Analysis.
+
+\begin{defi}
+An \emph{inner product} on a real (respectively complex) vector space $V$ is a positive definite symmetric bilinear (respectively Hermitian sesquilinear) form. We denote it by $\langle u,v\rangle$. A space equipped with such a form is an inner product space.
+\end{defi}
+
+\begin{eg}
+\begin{enumerate}
+ \item On $\mathbb R^n$, the standard inner product is $\langle x,y\rangle=\sum_i x_i y_i$.
+ \item On $\mathbb C^n$, the standard inner product is $\langle x,y\rangle=\sum_i x_i\overline{y_i}$.
+ \item On $C([0,1],\mathbb C)$, the $L^2$ inner product is
+ \[
+ \langle f,g\rangle=\int_0^1 f(t)\overline{g(t)}\,dt.
+ \]
+\end{enumerate}
+Check that each is an inner product.
+\end{eg}
+
+\begin{defi}
+The norm associated to an inner product is
+\[
+ \boxed{\|v\|=\sqrt{\langle v,v\rangle}.}
+\]
+\end{defi}
+By positive definiteness, $\|v\|\ge0$ and $\|v\|=0\iff v=0$.
+
+\begin{lemma}[Cauchy--Schwarz inequality]
+For $u,v$ in an inner product space,
+\[
+ \boxed{|\langle u,v\rangle|\le\|u\|\,\|v\|,}
+\]
+with equality if and only if $u,v$ are linearly dependent.
+\end{lemma}
+\begin{proof}
+If $u=0$ the result is immediate. Otherwise for $t\in F$,
+\[
+ \begin{aligned}
+ 0\le\|tu-v\|^2
+ &=\langle tu-v,tu-v\rangle\\
+ &=|t|^2\|u\|^2-t\langle u,v\rangle
+ -\overline t\langle v,u\rangle+\|v\|^2\\
+ &=|t|^2\|u\|^2-2\operatorname{Re}(t\langle u,v\rangle)+\|v\|^2.
+ \end{aligned}
+\]
+Taking the minimising value $t=\langle v,u\rangle/\|u\|^2$ yields
+\[
+ \begin{aligned}
+ 0&\le\frac{|\langle u,v\rangle|^2}{\|u\|^2}
+ -2\frac{|\langle u,v\rangle|^2}{\|u\|^2}+\|v\|^2\\
+ &=\|v\|^2-\frac{|\langle u,v\rangle|^2}{\|u\|^2}.
+ \end{aligned}
+\]
+Hence $|\langle u,v\rangle|^2\le\|u\|^2\|v\|^2$.
+
+\textit{Exercise.} Check the equality condition.
+\end{proof}
+
+\begin{cor}[Triangle inequality]
+$\|u+v\|\le\|u\|+\|v\|$.
+\end{cor}
+\begin{proof}
+By Cauchy--Schwarz,
+\[
+ \begin{aligned}
+ \|u+v\|^2&=\|u\|^2+2\operatorname{Re}\langle u,v\rangle+\|v\|^2\\
+ &\le\|u\|^2+2\|u\|\|v\|+\|v\|^2
+ =(\|u\|+\|v\|)^2.
+ \end{aligned}
+\]
+\end{proof}
+This is the key inequality for showing that $\|\cdot\|$ is a norm.
+
+\subsection{Orthonormal bases and Gram--Schmidt}
+
+\begin{defi}
+A family $(e_1,\ldots,e_k)$ of vectors is orthogonal if $\langle e_i,e_j\rangle=0$ for $i\ne j$, and orthonormal if $\langle e_i,e_j\rangle=\delta_{ij}$.
+\end{defi}
+
+\begin{lemma}
+Let $(e_1,\ldots,e_k)$ be a family of nonzero orthogonal vectors.
+\begin{enumerate}
+ \item The family is linearly independent.
+ \item If $v=\sum_{j=1}^k\lambda_j e_j$, then
+ \[
+ \boxed{\lambda_j=\frac{\langle v,e_j\rangle}{\|e_j\|^2}.}
+ \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Taking the inner product of $\sum_j\lambda_je_j=0$ with $e_i$ gives
+\[
+ 0=\sum_j\lambda_j\langle e_j,e_i\rangle
+ =\lambda_i\|e_i\|^2\implies\lambda_i=0.
+\]
+Similarly, $\langle v,e_j\rangle=\lambda_j\|e_j\|^2$, giving the coefficient formula.
+\end{proof}
+
+\begin{lemma}[Parseval's identity]
+If $(e_1,\ldots,e_n)$ is an orthonormal basis of $V$, then
+\[
+ \boxed{\langle u,v\rangle=\sum_{i=1}^n
+ \langle u,e_i\rangle\overline{\langle v,e_i\rangle}.}
+\]
+In particular,
+\[
+ v=\sum_{i=1}^n\langle v,e_i\rangle e_i,
+ \qquad \|v\|^2=\sum_{i=1}^n|\langle v,e_i\rangle|^2.
+\]
+\end{lemma}
+\begin{proof}
+Use the coefficient formula and orthonormality:
+\[
+ \begin{aligned}
+ \langle u,v\rangle
+ &=\left\langle\sum_i\langle u,e_i\rangle e_i,
+ \sum_j\langle v,e_j\rangle e_j\right\rangle\\
+ &=\sum_{i,j}\langle u,e_i\rangle
+ \overline{\langle v,e_j\rangle}\delta_{ij}.
+ \end{aligned}
+\]
+\end{proof}
+
+\begin{thm}[Gram--Schmidt orthogonalisation]
+Let $(v_i)$ be a finite or countably infinite linearly independent sequence in an inner product space $V$. Then there is an orthonormal sequence $(e_i)$ such that, for each $k$ in the index range,
+\[
+ \langle v_1,\ldots,v_k\rangle=\langle e_1,\ldots,e_k\rangle.
+\]
+\end{thm}
+\begin{proof}
+Construct the vectors by induction. Set $e_1=v_1/\|v_1\|$. Suppose we have constructed $e_1,\ldots,e_k$ with the required property. Define
+\[
+ \boxed{e'_{k+1}=v_{k+1}-\sum_{i=1}^k\langle v_{k+1},e_i\rangle e_i.}
+\]
+This vector is nonzero: otherwise $v_{k+1}\in\langle e_1,\ldots,e_k\rangle=\langle v_1,\ldots,v_k\rangle$, contradicting independence.
+
+For $1\le j\le k$,
+\[
+ \begin{aligned}
+ \langle e'_{k+1},e_j\rangle
+ &=\langle v_{k+1},e_j\rangle
+ -\sum_{i=1}^k\langle v_{k+1},e_i\rangle\langle e_i,e_j\rangle\\
+ &=0.
+ \end{aligned}
+\]
+Moreover, $\langle e_1,\ldots,e_k,e'_{k+1}\rangle
+ =\langle v_1,\ldots,v_{k+1}\rangle$. Normalising, set
+\[
+ e_{k+1}=\frac{e'_{k+1}}{\|e'_{k+1}\|}.
+\]
+\end{proof}
+In particular every finite-dimensional inner product space has an orthonormal basis.
+
+\begin{cor}
+In a finite-dimensional inner product space, any orthonormal family can be extended to an orthonormal basis.
+\end{cor}
+\begin{proof}
+Extend the family $(e_1,\ldots,e_k)$ to a basis $(e_1,\ldots,e_k,v_{k+1},\ldots,v_n)$ by linear independence. Apply Gram--Schmidt, which leaves the first $k$ vectors unchanged.
+\end{proof}
+
+\subsubsection{Orthogonal and unitary matrices}
+
+A real square matrix $A$ has orthonormal columns precisely when $A^TA=I$; in the complex case the condition is $A^\dagger A=I$.
+
+\begin{defi}
+\begin{enumerate}
+ \item $A\in M_n(\mathbb R)$ is orthogonal if $A^TA=I$, equivalently $A^{-1}=A^T$.
+ \item $A\in M_n(\mathbb C)$ is unitary if $A^\dagger A=I$, equivalently $A^{-1}=A^\dagger$, where $A^\dagger=\overline A^T$.
+\end{enumerate}
+\end{defi}
+
+\begin{prop}
+Every real (respectively complex) square matrix $A$ can be written $A=RT$, where $R$ is orthogonal (respectively unitary) and $T$ is upper triangular.
+\end{prop}
+\textit{Exercise.} Apply Gram--Schmidt to the columns of $A$. If the columns are dependent, complete the orthonormal family as needed so that each successive column belongs to the span of the orthonormal vectors chosen so far.
+
+\subsection{Orthogonal complements and projections}
+
+\begin{defi}
+Let $V_1,V_2$ be subspaces of an inner product space $V$. We say
+\[
+ V=V_1\mathbin{\overset{\perp}{\oplus}}V_2
+\]
+if $V=V_1\oplus V_2$ and $\langle v_1,v_2\rangle=0$ for every $v_i\in V_i$.
+\end{defi}
+Orthogonality implies $V_1\cap V_2=\{0\}$, since $v\in V_1\cap V_2$ satisfies $\langle v,v\rangle=0$.
+
+\begin{defi}
+For a subspace $W\le V$, its orthogonal complement is
+\[
+ W^\perp=\{v\in V:\langle v,w\rangle=0\text{ for all }w\in W\}.
+\]
+\end{defi}
+In finite dimensions $V=W\mathbin{\overset{\perp}{\oplus}}W^\perp$, as follows from the next lemma.
+
+\begin{defi}
+If $V=U\oplus W$, the projection onto $W$ along $U$ is the map
+\[
+ \pi:V\to W,\qquad u+w\mapsto w.
+\]
+\end{defi}
+The map is linear and, viewed as an endomorphism of $V$, satisfies $\pi^2=\pi$. The complementary projection onto $U$ is $\mathrm{id}-\pi$.
+
+\begin{lemma}
+Let $W$ be a finite-dimensional subspace of an inner product space $V$ and $(e_1,\ldots,e_k)$ an orthonormal basis of $W$. Then
+\[
+ \boxed{V=W\mathbin{\overset{\perp}{\oplus}}W^\perp,
+ \qquad \pi(v)=\sum_{i=1}^k\langle v,e_i\rangle e_i,}
+\]
+where $\pi$ is the orthogonal projection onto $W$. For every $v\in V$, $w\in W$,
+\[
+ \|v-\pi(v)\|\le\|v-w\|,
+\]
+with equality if and only if $w=\pi(v)$.
+\end{lemma}
+Thus $\pi(v)$ is the unique point in $W$ closest to $v$. In a Hilbert space, the finite-dimensional hypothesis on $W$ may be replaced by closedness.
+
+\begin{proof}
+Define $\pi(v)$ by the displayed sum. Clearly $\pi(v)\in W$. For $1\le j\le k$,
+\[
+ \langle v-\pi(v),e_j\rangle
+ =\langle v,e_j\rangle-\sum_i\langle v,e_i\rangle
+ \langle e_i,e_j\rangle=0.
+\]
+Hence $v-\pi(v)\in W^\perp$, so
+\[
+ v=\underbrace{\pi(v)}_{\in W}
+ +\underbrace{v-\pi(v)}_{\in W^\perp}.
+\]
+The sum is direct since $W\cap W^\perp=\{0\}$; this gives the projection formula.
+
+For $w\in W$, the two terms in
+\[
+ v-w=(v-\pi(v))+(\pi(v)-w)
+\]
+are orthogonal. By expanding the squared norm,
+\[
+ \|v-w\|^2=\|v-\pi(v)\|^2+\|\pi(v)-w\|^2\ge\|v-\pi(v)\|^2.
+\]
+Equality holds exactly when $\pi(v)=w$.
+\end{proof}
+
+\subsection{Adjoint maps, self-adjoint maps and isometries}
+
+\begin{defi}
+Let $V,W$ be finite-dimensional inner product spaces over the same field, and $\alpha\in L(V,W)$. Its adjoint is the unique linear map $\alpha^*:W\to V$ such that
+\[
+ \boxed{\langle\alpha(v),w\rangle_W
+ =\langle v,\alpha^*(w)\rangle_V\qquad(v\in V,w\in W).}
+\]
+For orthonormal bases $B$ of $V$ and $C$ of $W$,
+\[
+ \boxed{[\alpha^*]_{C,B}=[\alpha]_{B,C}^\dagger.}
+\]
+Over $\mathbb R$, this is simply the transpose.
+\end{defi}
+\begin{proof}
+Let $B=(v_1,\ldots,v_n)$ and $C=(w_1,\ldots,w_m)$ be orthonormal bases, and set $A=[\alpha]_{B,C}=(a_{ij})$. Define $\alpha^*$ by its matrix $D=A^\dagger=(d_{ij})$, so $d_{ij}=\overline{a_{ji}}$. Write $v=\sum_i\lambda_i v_i$, $w=\sum_j\mu_j w_j$. Then
+\[
+ \begin{aligned}
+ \langle\alpha(v),w\rangle_W
+ &=\left\langle\sum_{i,k}\lambda_i a_{ki}w_k,
+ \sum_j\mu_j w_j\right\rangle_W\\
+ &=\sum_{i,j}\lambda_i a_{ji}\overline{\mu_j},\\
+ \langle v,\alpha^*(w)\rangle_V
+ &=\left\langle\sum_i\lambda_i v_i,
+ \sum_{j,k}\mu_j d_{kj}v_k\right\rangle_V\\
+ &=\sum_{i,j}\lambda_i\overline{\mu_j}\overline{d_{ij}}.
+ \end{aligned}
+\]
+These are equal because $\overline{d_{ij}}=a_{ji}$. This proves existence.
+
+\textit{Exercise.} Prove uniqueness by determining $\alpha^*(w_j)$ from the adjoint identity.
+\end{proof}
+
+\begin{remark}
+The notation $\alpha^*$ is also used for the dual map in Chapter 3. For real inner product spaces, define isomorphisms
+\[
+ \psi_V:V\longrightarrow V^*,\qquad v\mapsto\langle\cdot,v\rangle_V
+\]
+and similarly $\psi_W:W\to W^*$. The adjoint of $\alpha$ is the composite
+\[
+ W\xrightarrow{\psi_W}W^*
+ \xrightarrow{\text{dual map of }\alpha}V^*
+ \xrightarrow{\psi_V^{-1}}V.
+\]
+\end{remark}
+
+\begin{defi}
+For an endomorphism $\alpha$ of a finite-dimensional inner product space:
+\begin{enumerate}
+ \item $\alpha$ is self-adjoint if $\alpha=\alpha^*$, equivalently
+ \[
+ \langle\alpha v,w\rangle=\langle v,\alpha w\rangle
+ \quad(v,w\in V).
+ \]
+ \item $\alpha$ is an isometry if $\langle\alpha v,\alpha w\rangle=\langle v,w\rangle$ for all $v,w\in V$.
+\end{enumerate}
+An isometry is equivalently an invertible endomorphism satisfying $\alpha^*=\alpha^{-1}$.
+\end{defi}
+\begin{proof}[Proof of the isometry equivalence]
+If $\alpha$ preserves the inner product, then
+\[
+ \|\alpha v\|^2=\langle\alpha v,\alpha v\rangle=\|v\|^2.
+\]
+Thus $\ker\alpha=\{0\}$, and $\alpha$ is invertible since $V$ is finite-dimensional. For all $v,w$,
+\[
+ \langle v,\alpha^*w\rangle
+ =\langle\alpha v,w\rangle
+ =\langle\alpha v,\alpha(\alpha^{-1}w)\rangle
+ =\langle v,\alpha^{-1}w\rangle.
+\]
+Taking $v=\alpha^*w-\alpha^{-1}w$ gives $\alpha^*w=\alpha^{-1}w$.
+
+Conversely, if $\alpha^*=\alpha^{-1}$, then $\langle\alpha v,\alpha w\rangle=\langle v,\alpha^*\alpha w\rangle=\langle v,w\rangle$.
+\end{proof}
+By the polarisation identity, preserving the inner product and preserving the norm are equivalent for a linear map.
+
+\begin{lemma}
+Let $V$ be a finite-dimensional real (complex) inner product space.
+\begin{enumerate}
+ \item $\alpha\in L(V)$ is self-adjoint if and only if its matrix in any orthonormal basis is symmetric (Hermitian).
+ \item $\alpha$ is an isometry if and only if its matrix in any orthonormal basis is orthogonal (unitary).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For an orthonormal basis $B$, $[\alpha^*]_B=[\alpha]_B^\dagger$. Apply the identities $\alpha^*=\alpha$ and $\alpha^*=\alpha^{-1}$ respectively.
+\end{proof}
+
+\begin{defi}
+For a finite-dimensional real inner product space $V$, its orthogonal group is
+\[
+ O(V)=\{\alpha\in L(V):\alpha\text{ is an isometry}\}.
+\]
+For a finite-dimensional complex inner product space, the analogous group is the unitary group $U(V)$.
+\end{defi}
+Fixing an orthonormal basis $(e_1,\ldots,e_n)$ of $V$ gives a bijection between the isometries and the orthonormal bases of $V$, via $\alpha\mapsto(\alpha e_1,\ldots,\alpha e_n)$.
+
+\subsection{Spectral theory for self-adjoint maps}
+
+Spectral theory studies eigenvalues of operators. Its infinite-dimensional extensions are particularly important in quantum mechanics.
+
+\begin{lemma}
+Let $\alpha$ be a self-adjoint endomorphism of a finite-dimensional inner product space.
+\begin{enumerate}
+ \item All eigenvalues of $\alpha$ are real.
+ \item Eigenvectors corresponding to distinct eigenvalues are orthogonal.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If $\alpha v=\lambda v$ with $v\ne0$, then
+\[
+ \begin{aligned}
+ \lambda\|v\|^2&=\langle\alpha v,v\rangle
+ =\langle v,\alpha^*v\rangle
+ =\langle v,\alpha v\rangle
+ =\overline\lambda\|v\|^2.
+ \end{aligned}
+\]
+Since $\|v\|^2>0$, $\lambda=\overline\lambda$.
+
+If $\alpha v=\lambda v$ and $\alpha w=\mu w$ with $\lambda\ne\mu$, then as both eigenvalues are real,
+\[
+ \lambda\langle v,w\rangle=\langle\alpha v,w\rangle
+ =\langle v,\alpha w\rangle=\mu\langle v,w\rangle.
+\]
+Thus $(\lambda-\mu)\langle v,w\rangle=0$ and $\langle v,w\rangle=0$.
+\end{proof}
+
+\begin{thm}[Spectral theorem for self-adjoint maps]
+Let $\alpha$ be self-adjoint on a finite-dimensional real or complex inner product space $V$. Then $V$ has an orthonormal eigenbasis for $\alpha$.
+\end{thm}
+\begin{proof}
+Induct on $n=\dim V$. The cases $n=0,1$ are immediate. Choose an orthonormal basis and write $A=[\alpha]_B$; by the fundamental theorem of algebra, $\chi_A$ has a complex root. If $F=\mathbb R$, view the real symmetric matrix $A$ as a complex Hermitian matrix. Its complex eigenvalues are real by the lemma, and any real eigenvalue of a real matrix admits a nonzero real eigenvector. Thus in either field we may choose a unit eigenvector $v_1$ such that $\alpha v_1=\lambda v_1$ with $\lambda\in\mathbb R$.
+
+Put $U=\langle v_1\rangle^\perp$. The key observation is that $U$ is invariant under $\alpha$: if $u\in U$, then
+\[
+ \langle\alpha u,v_1\rangle=\langle u,\alpha^*v_1\rangle
+ =\langle u,\alpha v_1\rangle
+ =\lambda\langle u,v_1\rangle=0.
+\]
+So $\alpha u\in U$. The restriction $\alpha|_U$ is self-adjoint and $\dim U=n-1$. By induction, $U$ has an orthonormal basis of eigenvectors $(v_2,\ldots,v_n)$. Since $V=\langle v_1\rangle\mathbin{\overset{\perp}{\oplus}}U$, the combined basis $(v_1,\ldots,v_n)$ has the required property.
+\end{proof}
+
+\begin{remark}
+In matrix terms, the invariance of $U$ means that in an orthonormal basis of the form $(v_1,u_2,\ldots,u_n)$, with $u_i\in U$, the matrix of $\alpha$ takes the block form
+\[
+ \begin{pmatrix}\lambda&0\\0&\widetilde A\end{pmatrix}.
+\]
+\end{remark}
+
+\begin{cor}
+For self-adjoint $\alpha$, the eigenspaces form an orthogonal direct sum equal to $V$.
+\end{cor}
+
+\subsection{Spectral theory for unitary maps}
+
+\begin{lemma}
+Let $\alpha$ be a unitary endomorphism of a finite-dimensional complex inner product space.
+\begin{enumerate}
+ \item Every eigenvalue lies on the unit circle.
+ \item Eigenvectors associated to distinct eigenvalues are orthogonal.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If $\alpha v=\lambda v$ with $v\ne0$, then $\lambda\ne0$ since $\alpha$ is invertible. Using $\alpha^*=\alpha^{-1}$,
+\[
+ \begin{aligned}
+ \lambda\|v\|^2&=\langle\alpha v,v\rangle
+ =\langle v,\alpha^{-1}v\rangle
+ =\frac{1}{\overline\lambda}\|v\|^2.
+ \end{aligned}
+\]
+Thus $\lambda\overline\lambda=1$, i.e. $|\lambda|=1$.
+
+If $\alpha v=\lambda v$ and $\alpha w=\mu w$ with $\lambda\ne\mu$, then
+\[
+ \begin{aligned}
+ \lambda\langle v,w\rangle&=\langle\alpha v,w\rangle
+ =\langle v,\alpha^{-1}w\rangle\\
+ &=\frac1{\overline\mu}\langle v,w\rangle
+ =\mu\langle v,w\rangle,
+ \end{aligned}
+\]
+since $|\mu|=1$. Hence the eigenvectors are orthogonal.
+\end{proof}
+
+\begin{thm}[Spectral theorem for unitary maps]
+Let $V$ be a finite-dimensional complex inner product space and $\alpha$ unitary. Then $V$ has an orthonormal basis of eigenvectors of $\alpha$.
+\end{thm}
+\begin{proof}
+Induct on dimension. In positive dimension the characteristic polynomial has a complex root $\lambda$; choose a unit eigenvector $v_1$. Put $U=\langle v_1\rangle^\perp$. For $u\in U$,
+\[
+ \langle\alpha u,v_1\rangle=\langle u,\alpha^{-1}v_1\rangle
+ =\frac1{\overline\lambda}\langle u,v_1\rangle=0.
+\]
+Hence $\alpha(U)\subseteq U$. The restriction $\alpha|_U$ is an isometry of a finite-dimensional space, thus unitary. By induction it has an orthonormal eigenbasis $(v_2,\ldots,v_n)$. The combined basis $(v_1,\ldots,v_n)$ is an orthonormal eigenbasis of $V$.
+\end{proof}
+
+The use of $\mathbb C$ is essential: a real orthogonal matrix need not be diagonalisable over $\mathbb R$.
+
+\begin{eg}
+For the rotation
+\[
+ A=\begin{pmatrix}\cos\theta&-\sin\theta\\
+ \sin\theta&\cos\theta\end{pmatrix},
+ \qquad \chi_A(t)=(\cos\theta-t)^2+\sin^2\theta.
+\]
+Its eigenvalues are $e^{\pm i\theta}$. Thus it is diagonalisable over $\mathbb C$, but not over $\mathbb R$ when $\sin\theta\ne0$.
+\end{eg}
+
+\subsection{Applications to bilinear and Hermitian forms}
+
+\begin{cor}
+Let $A\in M_n(\mathbb R)$ (respectively $M_n(\mathbb C)$) be symmetric (respectively Hermitian). Then there is an orthogonal (respectively unitary) matrix $P$ such that
+\[
+ \boxed{P^TAP\quad\text{(respectively }P^\dagger AP\text{)}}
+\]
+is diagonal with real entries.
+\end{cor}
+\begin{proof}
+With the standard inner product on $F^n$, the matrix $A$ defines a self-adjoint endomorphism. Choose an orthonormal eigenbasis $(v_1,\ldots,v_n)$ by the spectral theorem. Then $P=(v_1\mid\cdots\mid v_n)$ is orthogonal or unitary, so
+\[
+ P^{-1}AP=P^\dagger AP=D,
+\]
+with real diagonal entries; over $\mathbb R$, $P^\dagger=P^T$.
+\end{proof}
+
+\begin{cor}
+Let $V$ be a finite-dimensional real (complex) inner product space and $\phi$ a symmetric bilinear (Hermitian sesquilinear) form. Then $V$ has an orthonormal basis in which $\phi$ is represented by a diagonal matrix.
+\end{cor}
+\begin{proof}
+Take any orthonormal basis $B$ of $V$ and write $A=[\phi]_B$. In the real case, choose $P$ orthogonal with $P^TAP=D$ diagonal. The columns of $P$ are the coordinates of an orthonormal basis $B'$ in which $[\phi]_{B'}=D$.
+
+In the complex case choose $P$ unitary with $P^\dagger AP=D$. With our first-argument-linear convention, take $\overline P$ as the change of basis matrix, so that
+\[
+ [\phi]_{B'}=(\overline P)^TA P=P^\dagger AP=D.
+\]
+The new basis is again orthonormal since $\overline P$ is unitary.
+\end{proof}
+The diagonal entries are the eigenvalues of $A$, counted with multiplicity. The signature of the form is
+\[
+ s(\phi)=\#\{\text{positive eigenvalues of }A\}
+ -\#\{\text{negative eigenvalues of }A\}.
+\]
+
+\begin{cor}[Simultaneous diagonalisation of forms]
+Let $\phi,\psi$ be both symmetric bilinear forms on a finite-dimensional real space, or both Hermitian forms on a finite-dimensional complex space. Suppose $\phi$ is positive definite. There exists a basis in which both forms are represented by diagonal matrices.
+\end{cor}
+\begin{proof}
+Equip $V$ with the inner product $\langle u,v\rangle=\phi(u,v)$. By the preceding corollary, there is an orthonormal basis $B=(v_1,\ldots,v_n)$ for this inner product in which $[\psi]_B$ is diagonal. But $\phi(v_i,v_j)=\delta_{ij}$, so $[\phi]_B=I_n$.
+\end{proof}
+
+\begin{cor}
+Let $A,B\in M_n(\mathbb R)$ (respectively $M_n(\mathbb C)$) be symmetric (respectively Hermitian). Suppose $x^TAx>0$ (respectively $x^\dagger Ax>0$) for every nonzero $x$. Then there is an invertible matrix $Q$ such that both
+\[
+ Q^TAQ,\quad Q^TBQ
+ \quad\text{(respectively }Q^\dagger AQ,\ Q^\dagger BQ\text{)}
+\]
+are diagonal.
+\end{cor}
+\begin{proof}
+This follows from simultaneous diagonalisation of the two forms, taking $Q$ as the change of basis matrix in the real case and its complex conjugate in the first-argument-linear complex convention.
+\end{proof}

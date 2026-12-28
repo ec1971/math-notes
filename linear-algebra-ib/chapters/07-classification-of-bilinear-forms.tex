@@ -1,0 +1,390 @@
+% !TeX root = ../main.tex
+\section{Classification of Bilinear Forms}
+
+\subsection{Symmetric bilinear forms and quadratic forms}
+
+Return to the bilinear forms of Chapter 3, now with both arguments in the same finite-dimensional space $V$. For a basis $B=(e_1,\ldots,e_n)$, write
+\[
+ [\phi]_B=[\phi]_{B,B}=(\phi(e_i,e_j))_{i,j=1}^n.
+\]
+
+\begin{lemma}
+If $B,B'$ are bases of $V$ and $P=[\mathrm{id}]_{B',B}$, then
+\[
+ \boxed{[\phi]_{B'}=P^T[\phi]_B P.}
+\]
+\end{lemma}
+\begin{proof}
+This is the special case of the change of basis formula in Chapter 3 in which both spaces and both changes of basis coincide.
+\end{proof}
+
+\begin{defi}
+Two matrices $A,B\in M_n(F)$ are \emph{congruent} if $A=P^TBP$ for some invertible $P$.
+\end{defi}
+Congruence is an equivalence relation.
+
+\begin{defi}
+A bilinear form $\phi:V\times V\to F$ is \emph{symmetric} if
+\[
+ \phi(u,v)=\phi(v,u)\qquad(u,v\in V).
+\]
+\end{defi}
+Equivalently, $[\phi]_B$ is symmetric in any basis $B$, i.e. $A=A^T$. If a bilinear form is represented by a diagonal matrix in some basis, it must be symmetric: $P^TAP=D$ implies $P^TA^TP=D^T=D$, hence $A=A^T$.
+
+\begin{defi}
+A map $Q:V\to F$ is a \emph{quadratic form} if there is a bilinear form $\phi$ such that $Q(u)=\phi(u,u)$ for every $u\in V$.
+\end{defi}
+If $u=\sum_i x_i e_i$, $x=[u]_B$ and $A=[\phi]_B=(a_{ij})$, then
+\[
+ \begin{aligned}
+ Q(u)&=\phi\left(\sum_i x_i e_i,\sum_j x_j e_j\right)\\
+ &=\sum_{i,j} x_ix_j\phi(e_i,e_j)
+ =\sum_{i,j}a_{ij}x_ix_j=x^TAx.
+ \end{aligned}
+\]
+From now on in the discussion of symmetric forms, assume that $F$ has characteristic different from $2$. Interchanging indices gives
+\[
+ x^TAx=\sum_{i,j}a_{ji}x_ix_j
+ \quad\Longrightarrow\quad
+ x^TAx=x^T\left(\frac{A+A^T}{2}\right)x,
+\]
+where $(A+A^T)/2$ is symmetric.
+
+\begin{prop}
+Every quadratic form $Q$ on $V$ arises from a unique symmetric bilinear form $\phi$ such that $Q(u)=\phi(u,u)$.
+\end{prop}
+\begin{proof}
+By definition, $Q(u)=\psi(u,u)$ for some bilinear form $\psi$. Set
+\[
+ \phi(u,v)=\frac{1}{2}\bigl(\psi(u,v)+\psi(v,u)\bigr).
+\]
+Then $\phi$ is symmetric and $\phi(u,u)=Q(u)$, proving existence.
+
+For uniqueness, any symmetric bilinear form with $\phi(u,u)=Q(u)$ satisfies
+\[
+ \begin{aligned}
+ Q(u+v)&=\phi(u+v,u+v)\\
+ &=\phi(u,u)+2\phi(u,v)+\phi(v,v)\\
+ &=Q(u)+2\phi(u,v)+Q(v).
+ \end{aligned}
+\]
+Hence $\phi$ is uniquely determined by the \emph{polarisation identity}:
+\[
+ \boxed{\phi(u,v)=\tfrac12\bigl(Q(u+v)-Q(u)-Q(v)\bigr).}
+\]
+\end{proof}
+
+\subsection{Diagonalisation of symmetric forms}
+
+\begin{thm}
+Let $\phi$ be a symmetric bilinear form on a finite-dimensional vector space over $F$, where $\operatorname{char}F\ne2$. Then there is a basis $B$ of $V$ in which $[\phi]_B$ is diagonal.
+\end{thm}
+\begin{proof}
+Induct on $n=\dim V$. The cases $n=0,1$ are immediate. If $\phi=0$, any basis will do. Otherwise the polarisation identity shows that there is some $e_1\in V$ with $\phi(e_1,e_1)\ne0$.
+
+Let
+\[
+ U=\langle e_1\rangle^\perp
+ =\{v\in V:\phi(e_1,v)=0\}=\ker\phi(e_1,\cdot).
+\]
+The linear form $\phi(e_1,\cdot)$ is nonzero, so by rank-nullity $\dim U=n-1$. Also, if $v=\lambda e_1\in U$, then
+\[
+ 0=\phi(e_1,v)=\lambda\phi(e_1,e_1)\implies\lambda=0.
+\]
+Thus $\langle e_1\rangle\cap U=\{0\}$, and counting dimensions gives
+\[
+ V=\langle e_1\rangle\oplus U.
+\]
+The restriction of $\phi$ to $U\times U$ is symmetric. By induction, choose a basis $(e_2,\ldots,e_n)$ of $U$ in which this restriction has diagonal matrix $D$. In the combined basis $B=(e_1,\ldots,e_n)$,
+\[
+ [\phi]_B=\begin{pmatrix}\phi(e_1,e_1)&0\\0&D\end{pmatrix}.
+\]
+The off-diagonal blocks vanish by the definition of $U$ and symmetry of $\phi$.
+\end{proof}
+
+\begin{eg}
+On $\mathbb R^3$, consider
+\[
+ \begin{aligned}
+ Q(x_1,x_2,x_3)&=x_1^2+x_2^2+2x_3^2+2x_1x_2+2x_1x_3-2x_2x_3\\
+ &=x^TAx,\qquad A=\begin{pmatrix}1&1&1\\1&1&-1\\1&-1&2\end{pmatrix}.
+ \end{aligned}
+\]
+One can diagonalise this form by following the proof above, or by completing the square:
+\[
+ \begin{aligned}
+ Q&=(x_1+x_2+x_3)^2+x_3^2-4x_2x_3\\
+ &=(x_1+x_2+x_3)^2+(x_3-2x_2)^2-(2x_2)^2\\
+ &=(x'_1)^2+(x'_2)^2-(x'_3)^2,
+ \end{aligned}
+\]
+where $x'=P^{-1}x$, with
+\[
+ \begin{pmatrix}x'_1\\x'_2\\x'_3\end{pmatrix}
+ =\underbrace{\begin{pmatrix}1&1&1\\0&-2&1\\0&2&0\end{pmatrix}}_{P^{-1}}
+ \begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}.
+\]
+Consequently $P^TAP=\operatorname{diag}(1,1,-1)$.
+\end{eg}
+
+\subsection{Sylvester's law of inertia}
+
+We now specialise to $F=\mathbb R$ or $\mathbb C$. After diagonalising a symmetric form, one can further simplify it by rescaling the basis vectors.
+
+\begin{cor}
+Let $V$ be finite-dimensional over $\mathbb C$ and $\phi$ a symmetric bilinear form. There is a basis $B$ such that
+\[
+ [\phi]_B=\begin{pmatrix}I_r&0\\0&0\end{pmatrix},
+ \qquad r=r(\phi).
+\]
+\end{cor}
+\begin{proof}
+Choose a basis $E=(e_1,\ldots,e_n)$ with $[\phi]_E=\operatorname{diag}(a_1,\ldots,a_n)$. Reorder $E$ so that $a_i\ne0$ for $i\le r$, and $a_i=0$ for $i>r$. For $i\le r$, choose a complex square root $\sqrt{a_i}$ and put $v_i=e_i/\sqrt{a_i}$. For $i>r$ put $v_i=e_i$. Then $B=(v_1,\ldots,v_n)$ is a basis, with diagonal entries $1$ for $i\le r$ and $0$ otherwise.
+\end{proof}
+
+\begin{cor}
+Every complex symmetric matrix is congruent to precisely one matrix of the form $\operatorname{diag}(I_r,0)$.
+\end{cor}
+
+Over $\mathbb R$, we cannot use complex square roots to rescale negative entries.
+
+\begin{cor}
+Let $V$ be finite-dimensional over $\mathbb R$ and $\phi$ a symmetric bilinear form. There is a basis $B$ such that
+\[
+ \boxed{[\phi]_B=\begin{pmatrix}
+ I_p&0&0\\0&-I_q&0\\0&0&0
+ \end{pmatrix},\qquad p+q=r(\phi).}
+\]
+\end{cor}
+\begin{proof}
+Diagonalise $\phi$ in a basis $E=(e_1,\ldots,e_n)$, with diagonal entries $a_i\in\mathbb R$. Reorder the basis so that
+\[
+ \begin{aligned}
+ a_i>0&\quad(1\le i\le p),\\
+ a_i<0&\quad(p+1\le i\le p+q),\\
+ a_i=0&\quad(p+q<i\le n).
+ \end{aligned}
+\]
+Define
+\[
+ v_i=\begin{cases}
+ e_i/\sqrt{|a_i|}&1\le i\le p+q,\\
+ e_i&p+q<i\le n.
+ \end{cases}
+\]
+Then $B=(v_1,\ldots,v_n)$ has the required matrix.
+\end{proof}
+
+\begin{defi}
+The \emph{signature} of a real symmetric bilinear form (or its associated quadratic form) is $s(\phi)=p-q$.
+\end{defi}
+The following theorem shows that this definition is independent of the choice of diagonalising basis.
+
+\begin{thm}[Sylvester's law of inertia]
+If a real symmetric bilinear form is represented in two bases by
+\[
+ \operatorname{diag}(I_p,-I_q,0)
+ \quad\text{and}\quad
+ \operatorname{diag}(I_{p'},-I_{q'},0),
+\]
+then $p=p'$ and $q=q'$.
+\end{thm}
+
+\begin{defi}
+A real symmetric bilinear form $\phi$ is
+\begin{enumerate}
+ \item positive definite if $\phi(u,u)>0$ for every $u\ne0$;
+ \item positive semi-definite if $\phi(u,u)\ge0$ for every $u$;
+ \item negative definite if $\phi(u,u)<0$ for every $u\ne0$;
+ \item negative semi-definite if $\phi(u,u)\le0$ for every $u$.
+\end{enumerate}
+\end{defi}
+
+\begin{eg}
+The form represented by $\operatorname{diag}(I_p,0)$ is positive semi-definite for $p\le n$ and positive definite if $p=n$.
+\end{eg}
+
+\begin{proof}[Proof of Sylvester's law]
+We show that $p$ is the greatest dimension of a subspace on which $\phi$ is positive definite. Choose $B=(v_1,\ldots,v_n)$ with matrix $\operatorname{diag}(I_p,-I_q,0)$.
+
+Let $X=\langle v_1,\ldots,v_p\rangle$. For $u=\sum_{i=1}^p\lambda_i v_i\in X$,
+\[
+ \phi(u,u)=\sum_{i,j=1}^p\lambda_i\lambda_j\phi(v_i,v_j)
+ =\sum_{i=1}^p\lambda_i^2>0\qquad(u\ne0).
+\]
+So $\phi$ is positive definite on a subspace of dimension $p$.
+
+Conversely, let $X'$ be any subspace on which $\phi$ is positive definite, and let $Y=\langle v_{p+1},\ldots,v_n\rangle$. The form is negative semi-definite on $Y$. Hence $Y\cap X'=\{0\}$: a nonzero vector in both would have both $\phi(u,u)\le0$ and $\phi(u,u)>0$. Therefore
+\[
+ \dim Y+\dim X'=\dim(Y\oplus X')\le n.
+\]
+As $\dim Y=n-p$, we have $\dim X'\le p$.
+
+Thus $p$ has a basis-independent characterisation. Applying the same argument to $-\phi$ proves uniqueness of $q$.
+\end{proof}
+In particular, $q$ is the greatest dimension of a subspace on which $\phi$ is negative definite.
+
+\begin{defi}
+The kernel of a bilinear form $\phi$ on $V$ is
+\[
+ K=\{v\in V:\phi(u,v)=0\text{ for all }u\in V\}.
+\]
+\end{defi}
+By rank-nullity, $\dim K+r(\phi)=n$.
+
+\begin{remark}
+For a real symmetric form with matrix $\operatorname{diag}(I_p,-I_q,0)$ in a basis $(v_1,\ldots,v_n)$, there is a subspace of dimension $n-(p+q)+\min(p,q)$ on which the form vanishes identically. For example, if $p\ge q$, take
+\[
+ T=\langle v_1+v_{p+1},\ldots,v_q+v_{p+q},
+ v_{p+q+1},\ldots,v_n\rangle.
+\]
+Check that $\phi|_{T\times T}=0$. One can show that this is the largest possible dimension of such a subspace.
+\end{remark}
+
+\subsection{Sesquilinear forms}
+
+The standard inner product on $\mathbb C^n$ is
+\[
+ \langle x,y\rangle=\sum_{i=1}^n x_i\overline{y_i},
+ \qquad \langle x,x\rangle=\sum_{i=1}^n|x_i|^2.
+\]
+Unlike the real dot product it is not bilinear over $\mathbb C$: for $\lambda\in\mathbb C$,
+\[
+ \langle\lambda x,y\rangle=\lambda\langle x,y\rangle,
+ \qquad \langle x,\lambda y\rangle=\overline\lambda\langle x,y\rangle.
+\]
+It is linear in the first argument and conjugate-linear in the second.
+
+\begin{defi}
+Let $V,W$ be complex vector spaces. A \emph{sesquilinear form} $\phi:V\times W\to\mathbb C$ satisfies
+\[
+ \begin{aligned}
+ \phi(\lambda_1v_1+\lambda_2v_2,w)
+ &=\lambda_1\phi(v_1,w)+\lambda_2\phi(v_2,w),\\
+ \phi(v,\lambda_1w_1+\lambda_2w_2)
+ &=\overline{\lambda_1}\phi(v,w_1)+\overline{\lambda_2}\phi(v,w_2).
+ \end{aligned}
+\]
+\end{defi}
+
+\begin{defi}
+For bases $B=(v_1,\ldots,v_m)$ of $V$ and $C=(w_1,\ldots,w_n)$ of $W$, the matrix of a sesquilinear form is
+\[
+ [\phi]_{B,C}=(\phi(v_i,w_j))_{1\le i\le m,\,1\le j\le n}.
+\]
+\end{defi}
+
+\begin{lemma}
+With the above convention,
+\[
+ \boxed{\phi(v,w)=[v]_B^T[\phi]_{B,C}\overline{[w]_C}.}
+\]
+\end{lemma}
+\textit{Proof.} Exercise.
+
+\begin{lemma}
+Let $B,B'$ be bases of $V$ and $C,C'$ bases of $W$. If $P=[\mathrm{id}]_{B',B}$ and $Q=[\mathrm{id}]_{C',C}$, then
+\[
+ \boxed{[\phi]_{B',C'}=P^T[\phi]_{B,C}\overline Q.}
+\]
+\end{lemma}
+\textit{Proof.} Exercise.
+
+\subsection{Hermitian forms}
+
+\begin{defi}
+A sesquilinear form $\phi:V\times V\to\mathbb C$ is \emph{Hermitian} if
+\[
+ \phi(u,v)=\overline{\phi(v,u)}\qquad(u,v\in V).
+\]
+\end{defi}
+In particular $\phi(u,u)=\overline{\phi(u,u)}\in\mathbb R$, so definiteness of Hermitian forms is defined as in the real symmetric case.
+
+\begin{lemma}
+A sesquilinear form is Hermitian if and only if its matrix $A$ in a basis of $V$ satisfies $A=A^\dagger$, where $A^\dagger=\overline A^T$.
+\end{lemma}
+\begin{proof}
+Let $B=(e_1,\ldots,e_n)$ and $a_{ij}=\phi(e_i,e_j)$. If $\phi$ is Hermitian, then $a_{ij}=\overline{a_{ji}}$. Conversely, suppose $a_{ij}=\overline{a_{ji}}$. For $u=\sum_i\lambda_i e_i$ and $v=\sum_j\mu_j e_j$,
+\[
+ \begin{aligned}
+ \overline{\phi(v,u)}
+ &=\sum_{i,j}\overline{\mu_i}\lambda_j\overline{a_{ij}}\\
+ &=\sum_{i,j}\lambda_i\overline{\mu_j}\overline{a_{ji}}
+ =\sum_{i,j}\lambda_i\overline{\mu_j}a_{ij}
+ =\phi(u,v).
+ \end{aligned}
+\]
+\end{proof}
+
+A Hermitian form is determined entirely by $Q(u)=\phi(u,u)\in\mathbb R$. The corresponding polarisation identity is
+\[
+ \boxed{\begin{aligned}
+ \phi(u,v)=\tfrac14\bigl(&Q(u+v)-Q(u-v)\\
+ &+iQ(u+iv)-iQ(u-iv)\bigr).
+ \end{aligned}}
+\]
+\textit{Exercise.} Verify this identity.
+
+\begin{thm}[Sylvester's law for Hermitian forms]
+A Hermitian form on a finite-dimensional complex vector space has a basis $B$ in which
+\[
+ [\phi]_B=\operatorname{diag}(I_p,-I_q,0),
+\]
+where $p,q$ depend only on $\phi$.
+\end{thm}
+\begin{proof}[Proof (sketch)]
+The proof is essentially the same as in the real case. If $\phi=0$ the result is immediate. Otherwise the polarisation identity gives $e_1$ with $\phi(e_1,e_1)\ne0$. Rescale to
+\[
+ v_1=\frac{e_1}{\sqrt{|\phi(e_1,e_1)|}},
+ \qquad\phi(v_1,v_1)=\pm1.
+\]
+Set $W=\{w\in V:\phi(v_1,w)=0\}$. As in the real case, $V=\langle v_1\rangle\oplus W$ and $\dim W=\dim V-1$. Induct on the dimension, applying the theorem to the Hermitian restriction to $W\times W$.
+
+For uniqueness, $p$ and $q$ are again the greatest dimensions of subspaces on which $\phi$ is positive and negative definite respectively.
+\end{proof}
+
+% Keep the classification theorem and its proof sketch together.
+\newpage
+\subsection{Skew-symmetric real bilinear forms}
+
+\begin{defi}
+A real bilinear form $\phi:V\times V\to\mathbb R$ is \emph{skew-symmetric} (or antisymmetric) if
+\[
+ \phi(u,v)=-\phi(v,u)\qquad(u,v\in V).
+\]
+\end{defi}
+Then $\phi(u,u)=0$ for all $u$, and $[\phi]_B=-[\phi]_B^T$ in every basis $B$. Recall that every real square matrix decomposes into symmetric and skew-symmetric parts:
+\[
+ A=\tfrac12(A+A^T)+\tfrac12(A-A^T).
+\]
+
+\begin{thm}
+Let $\phi$ be a skew-symmetric bilinear form on a finite-dimensional real space $V$. There is a basis
+\[
+ B=(v_1,w_1,\ldots,v_m,w_m,v_{2m+1},\ldots,v_n)
+\]
+such that
+\[
+ \boxed{[\phi]_B=\operatorname{diag}(J,\ldots,J,0),
+ \qquad J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},}
+\]
+with $m$ copies of $J$.
+\end{thm}
+
+\begin{cor}
+Every real skew-symmetric matrix has even rank.
+\end{cor}
+
+\begin{proof}[Proof of the theorem (sketch)]
+Induct on $\dim V$. If $\phi=0$, the result is immediate. Otherwise choose $v_1,w_1$ with $\phi(v_1,w_1)\ne0$, and rescale so that
+\[
+ \phi(v_1,w_1)=1,\qquad\phi(w_1,v_1)=-1.
+\]
+These vectors are linearly independent, since $\phi(v_1,\lambda v_1)=0$ for every $\lambda$. Let $U=\langle v_1,w_1\rangle$ and
+\[
+ W=\{v\in V:\phi(v_1,v)=\phi(w_1,v)=0\}.
+\]
+\textit{Exercise.} Show that $V=U\oplus W$.
+
+The matrix on $U$ is $J$, and the cross terms between $U$ and $W$ vanish. Apply the induction hypothesis to the skew-symmetric restriction to $W\times W$.
+\end{proof}
