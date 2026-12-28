@@ -1,0 +1,411 @@
+% !TeX root = ../main.tex
+\section{Dual Spaces and Bilinear Forms}
+
+\subsection{Dual spaces and dual bases}
+
+\begin{defi}
+Let $V$ be a vector space over $F$. Its \emph{dual space} is
+\[
+ V^*=L(V,F)=\{\alpha:V\to F:\alpha\text{ linear}\}.
+\]
+An element of $V^*$ is called a linear form.
+\end{defi}
+
+\begin{eg}
+\begin{enumerate}
+ \item The trace is a linear form on $M_{n,n}(F)$:
+ \[
+ \operatorname{Tr}:M_{n,n}(F)\longrightarrow F,\qquad
+ (a_{ij})\longmapsto\sum_{i=1}^n a_{ii}.
+ \]
+ \item A function $f:[0,1]\to\mathbb R$ (for which the integrals exist) defines a linear form on $C^\infty([0,1],\mathbb R)$ by
+ \[
+ T_f(\phi)=\int_0^1 f(x)\phi(x)\,dx.
+ \]
+ This way of associating a linear form to a function arises in quantum mechanics.
+\end{enumerate}
+\end{eg}
+
+\begin{lemma}[Dual basis]
+Let $B=(e_1,\ldots,e_n)$ be a basis of $V$. Then $V^*$ has a basis $B^*=(\varepsilon_1,\ldots,\varepsilon_n)$, the \emph{dual basis} of $B$, defined by
+\[
+ \boxed{\varepsilon_j\left(\sum_{i=1}^n a_i e_i\right)=a_j,
+ \qquad\text{or equivalently}\qquad
+ \varepsilon_j(e_i)=\delta_{ij}.}
+\]
+Here $\delta_{ij}$ is the Kronecker delta.
+\end{lemma}
+\begin{proof}
+\textit{Linear independence.} If $\sum_{j=1}^n\lambda_j\varepsilon_j=0$, evaluation at $e_i$ gives
+\[
+ 0=\sum_{j=1}^n\lambda_j\varepsilon_j(e_i)=\lambda_i
+ \qquad(1\le i\le n).
+\]
+
+\textit{Spanning.} Let $\alpha\in V^*$ and write $x=\sum_i x_i e_i$. Then
+\[
+ \alpha(x)=\sum_{i=1}^n x_i\alpha(e_i)
+ =\sum_{i=1}^n\alpha(e_i)\varepsilon_i(x).
+\]
+Since this holds for every $x\in V$,
+\[
+ \boxed{\alpha=\sum_{i=1}^n\alpha(e_i)\varepsilon_i.}
+\]
+Thus $B^*$ spans $V^*$.
+\end{proof}
+
+\begin{cor}
+If $V$ is finite-dimensional, then $\dim V^*=\dim V$.
+\end{cor}
+These results need not hold in infinite dimensions.
+
+\begin{remark}
+In coordinates, a linear form is naturally represented by a row vector. If $\alpha=\sum_i a_i\varepsilon_i$ and $x=\sum_j x_j e_j$, then
+\[
+ \begin{aligned}
+ \alpha(x)&=\sum_{i,j}a_ix_j\varepsilon_i(e_j)
+ =\sum_i a_ix_i\\
+ &=\begin{pmatrix}a_1&\cdots&a_n\end{pmatrix}
+ \begin{pmatrix}x_1\\\vdots\\x_n\end{pmatrix}.
+ \end{aligned}
+\]
+\end{remark}
+
+\subsection{Annihilators}
+
+\begin{defi}
+For a subspace $U\le V$, its \emph{annihilator} is
+\[
+ U^0=\{\alpha\in V^*: \alpha(u)=0\text{ for all }u\in U\}.
+\]
+\end{defi}
+
+\begin{lemma}
+\begin{enumerate}
+ \item $U^0$ is a subspace of $V^*$.
+ \item If $V$ is finite-dimensional, then
+ \[
+ \boxed{\dim U+\dim U^0=\dim V.}
+ \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\begin{enumerate}
+ \item $0\in U^0$, and if $\alpha,\beta\in U^0$, then for all $u\in U$,
+ \[
+ (\alpha+\beta)(u)=0,\qquad(\lambda\alpha)(u)=0
+ \quad(\lambda\in F).
+ \]
+ Thus $U^0\le V^*$.
+ \item Extend a basis $(e_1,\ldots,e_k)$ of $U$ to a basis $(e_1,\ldots,e_n)$ of $V$, with dual basis $(\varepsilon_1,\ldots,\varepsilon_n)$. We claim
+ \[
+ U^0=\langle\varepsilon_{k+1},\ldots,\varepsilon_n\rangle.
+ \]
+ Indeed, $\varepsilon_i(e_j)=0$ for $i>k$, $j\le k$, so each $\varepsilon_i$ with $i>k$ vanishes on $U$. This proves one inclusion.
+
+ Conversely, if $\alpha=\sum_i a_i\varepsilon_i\in U^0$, then $a_j=\alpha(e_j)=0$ for $j\le k$. Hence $\alpha=\sum_{i=k+1}^n a_i\varepsilon_i$, proving the other inclusion. Thus $\dim U^0=n-k$.
+\end{enumerate}
+\end{proof}
+
+\subsection{Dual maps}
+
+\begin{lemma}
+Let $\alpha\in L(V,W)$. The map
+\[
+ \boxed{\alpha^*:W^*\longrightarrow V^*,\qquad
+ \theta\longmapsto\theta\circ\alpha}
+\]
+is linear and is called the \emph{dual map} of $\alpha$.
+\end{lemma}
+Notice that the direction of the map reverses.
+\begin{proof}
+The composition $\theta\circ\alpha$ is linear from $V$ to $F$, hence belongs to $V^*$. Also,
+\[
+ \alpha^*(\theta_1+\theta_2)
+ =\theta_1\circ\alpha+\theta_2\circ\alpha
+ =\alpha^*(\theta_1)+\alpha^*(\theta_2).
+\]
+Similarly $\alpha^*(\lambda\theta)=\lambda\alpha^*(\theta)$.
+\end{proof}
+
+\begin{prop}[Matrix of a dual map]
+Let $B,C$ be bases of finite-dimensional spaces $V,W$, with dual bases $B^*,C^*$. Then
+\[
+ \boxed{[\alpha^*]_{C^*,B^*}=[\alpha]_{B,C}^T.}
+\]
+\end{prop}
+\begin{proof}
+Write
+\[
+ B=(b_1,\ldots,b_n),\qquad B^*=(\beta_1,\ldots,\beta_n),
+\]
+\[
+ C=(c_1,\ldots,c_m),\qquad C^*=(\gamma_1,\ldots,\gamma_m).
+\]
+Let $A=[\alpha]_{B,C}=(a_{ij})$. Then
+\[
+ \alpha^*(\gamma_r)(b_s)
+ =\gamma_r(\alpha(b_s))
+ =\gamma_r\left(\sum_t a_{ts}c_t\right)
+ =a_{rs}.
+\]
+If $M=[\alpha^*]_{C^*,B^*}=(m_{ij})$, then $\alpha^*(\gamma_r)=\sum_i m_{ir}\beta_i$, so evaluating at $b_s$ gives $m_{sr}$. Thus $m_{sr}=a_{rs}$, i.e. $M=A^T$.
+\end{proof}
+
+\subsubsection{Change of dual basis}
+
+\begin{lemma}
+Let $E,F'$ be two bases of $V$, and $P=[\mathrm{id}]_{F',E}$ the change of basis matrix from $F'$ to $E$. Then
+\[
+ \boxed{[\mathrm{id}]_{(F')^*,E^*}=(P^{-1})^T.}
+\]
+\end{lemma}
+\begin{proof}
+Apply the dual map formula to the identity with the bases in reverse order:
+\[
+ [\mathrm{id}]_{(F')^*,E^*}=[\mathrm{id}]_{E,F'}^T=(P^{-1})^T.
+\]
+\end{proof}
+
+\subsubsection{Kernel and image of the dual map}
+
+\begin{lemma}
+Let $\alpha\in L(V,W)$. Then
+\[
+ \boxed{\begin{aligned}
+ N(\alpha^*)&=(\operatorname{im}\alpha)^0,\\
+ \operatorname{im}\alpha^*&\le (N(\alpha))^0.
+ \end{aligned}}
+\]
+In particular $\alpha^*$ is injective if and only if $\alpha$ is surjective. If $V,W$ are finite-dimensional, the second inclusion is an equality, and $\alpha^*$ is surjective if and only if $\alpha$ is injective.
+\end{lemma}
+\begin{proof}
+For the first identity, let $\theta\in W^*$. Then
+\[
+ \begin{aligned}
+ \theta\in N(\alpha^*)&\iff\alpha^*(\theta)=0\\
+ &\iff\theta(\alpha(x))=0\quad\text{for all }x\in V\\
+ &\iff\theta\in(\operatorname{im}\alpha)^0.
+ \end{aligned}
+\]
+For the inclusion, let $\varepsilon\in\operatorname{im}\alpha^*$, so $\varepsilon=\theta\circ\alpha$ for some $\theta\in W^*$. For all $u\in N(\alpha)$,
+\[
+ \varepsilon(u)=\theta(\alpha(u))=0.
+\]
+Thus $\varepsilon\in(N(\alpha))^0$.
+
+In finite dimensions, a matrix and its transpose have the same rank. By the matrix formula for the dual map,
+\[
+ \begin{aligned}
+ \dim(\operatorname{im}\alpha^*)&=r(\alpha^*)=r(\alpha)\\
+ &=\dim V-\dim N(\alpha)\\
+ &=\dim(N(\alpha))^0.
+ \end{aligned}
+\]
+The inclusion is therefore an equality.
+\end{proof}
+In some problems, for instance in controllability, studying $\alpha^*$ is easier than studying $\alpha$ directly.
+
+\subsection{The double dual}
+
+\begin{defi}
+The \emph{double dual} of $V$ is $V^{**}=(V^*)^*=L(V^*,F)$.
+\end{defi}
+In general there is no distinguished identification of $V$ with its dual. There is, however, a natural map into its double dual. In functional analysis, important infinite-dimensional spaces are reflexive (isomorphic to their continuous double dual); for instance
+\[
+ L^p(\mathbb R)=\left\{f:\mathbb R\to\mathbb R:\int_{\mathbb R}|f(x)|^p\,dx<\infty\right\}
+\]
+(for $2<p<\infty$, with measurable functions identified almost everywhere). Here we use the algebraic dual.
+
+For $v\in V$, define
+\[
+ \widehat v:V^*\longrightarrow F,\qquad
+ \widehat v(\varepsilon)=\varepsilon(v).
+\]
+This is linear, since
+\[
+ \widehat v(\lambda\varepsilon+\mu\theta)
+ =\lambda\varepsilon(v)+\mu\theta(v)
+ =\lambda\widehat v(\varepsilon)+\mu\widehat v(\theta).
+\]
+Thus $\widehat v\in V^{**}$.
+
+\begin{thm}
+For finite-dimensional $V$, the map
+\[
+ \boxed{V\longrightarrow V^{**},\qquad v\longmapsto\widehat v}
+\]
+is an isomorphism.
+\end{thm}
+\begin{proof}
+The map is linear, since for every $\varepsilon\in V^*$,
+\[
+ \widehat{\lambda v+\mu w}(\varepsilon)
+ =\varepsilon(\lambda v+\mu w)
+ =\lambda\widehat v(\varepsilon)+\mu\widehat w(\varepsilon).
+\]
+To show injectivity, let $v\ne0$ and extend $(v)$ to a basis of $V$. The first element $\varepsilon_1$ of the corresponding dual basis satisfies $\widehat v(\varepsilon_1)=\varepsilon_1(v)=1$, so $\widehat v\ne0$.
+
+Finally, $\dim V^{**}=\dim V^*=\dim V$, so the map is also surjective.
+\end{proof}
+
+\begin{lemma}
+Let $V$ be finite-dimensional and $U\le V$. Under the canonical identification of $V$ with $V^{**}$,
+\[
+ \boxed{U^{00}=U.}
+\]
+\end{lemma}
+\begin{proof}
+If $u\in U$ and $\varepsilon\in U^0$, then $\widehat u(\varepsilon)=\varepsilon(u)=0$, hence $\widehat U\le U^{00}$. Also,
+\[
+ \dim U^{00}=\dim V^*-\dim U^0=\dim U.
+\]
+Hence $\widehat U=U^{00}$.
+\end{proof}
+
+For a subspace $T\le V^*$ we may accordingly write
+\[
+ T^0=\{v\in V:\theta(v)=0\text{ for all }\theta\in T\}.
+\]
+
+\begin{lemma}
+Let $V$ be finite-dimensional and $U_1,U_2\le V$. Then
+\[
+ \begin{aligned}
+ (U_1+U_2)^0&=U_1^0\cap U_2^0,\\
+ (U_1\cap U_2)^0&=U_1^0+U_2^0.
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+The first identity is an exercise. The second follows by applying the first to the annihilators and taking annihilators again, using $U^{00}=U$.
+\end{proof}
+
+\subsection{Bilinear forms}
+
+\begin{defi}
+Let $U,V$ be vector spaces over $F$. A map $\phi:U\times V\to F$ is a \emph{bilinear form} if it is linear in each argument separately: $\phi(u,\cdot)\in V^*$ for every $u\in U$, and $\phi(\cdot,v)\in U^*$ for every $v\in V$.
+\end{defi}
+
+\begin{eg}
+\begin{enumerate}
+ \item Evaluation: $V\times V^*\to F$, $(v,\theta)\mapsto\theta(v)$.
+ \item The usual dot product on $\mathbb R^n$.
+ \item On $U=V=C([0,1],\mathbb R)$,
+ \[
+ \phi(f,g)=\int_0^1 f(t)g(t)\,dt.
+ \]
+\end{enumerate}
+\end{eg}
+
+\begin{defi}
+Let $B=(e_1,\ldots,e_m)$ and $C=(f_1,\ldots,f_n)$ be bases of $U,V$. The matrix of a bilinear form $\phi:U\times V\to F$ with respect to $B,C$ is
+\[
+ [\phi]_{B,C}=(\phi(e_i,f_j))_{1\le i\le m,\,1\le j\le n}.
+\]
+\end{defi}
+\begin{lemma}
+\[
+ \boxed{\phi(u,v)=[u]_B^T[\phi]_{B,C}[v]_C.}
+\]
+\end{lemma}
+\begin{proof}
+If $u=\sum_i\lambda_i e_i$ and $v=\sum_j\mu_j f_j$, bilinearity gives
+\[
+ \phi(u,v)=\sum_{i=1}^m\sum_{j=1}^n\lambda_i\mu_j\phi(e_i,f_j)
+ =[u]_B^T[\phi]_{B,C}[v]_C.
+\]
+\end{proof}
+The matrix $[\phi]_{B,C}$ is the unique matrix satisfying this identity.
+
+\subsubsection{Left and right maps; non-degeneracy}
+
+A bilinear form $\phi:U\times V\to F$ determines two linear maps:
+\[
+ \begin{aligned}
+ \phi_L:U\longrightarrow V^*,&\qquad \phi_L(u)(v)=\phi(u,v),\\
+ \phi_R:V\longrightarrow U^*,&\qquad \phi_R(v)(u)=\phi(u,v).
+ \end{aligned}
+\]
+
+\begin{lemma}
+If $A=[\phi]_{B,C}$, then with respect to the corresponding dual bases,
+\[
+ \boxed{[\phi_R]_{C,B^*}=A,\qquad[\phi_L]_{B,C^*}=A^T.}
+\]
+\end{lemma}
+\begin{proof}
+Let $C^*=(\eta_1,\ldots,\eta_n)$. Since $\phi_L(e_i)(f_j)=\phi(e_i,f_j)=A_{ij}$,
+\[
+ \phi_L(e_i)=\sum_j A_{ij}\eta_j.
+\]
+Hence the $i$-th column of $[\phi_L]_{B,C^*}$ is the transpose of the $i$-th row of $A$. Similarly for $\phi_R$.
+\end{proof}
+
+\begin{defi}
+The spaces $\ker\phi_L$ and $\ker\phi_R$ are respectively the left and right kernels of $\phi$. The form is \emph{non-degenerate} if both kernels are zero; otherwise it is degenerate.
+\end{defi}
+
+\begin{lemma}
+For finite-dimensional $U,V$, a bilinear form $\phi$ is non-degenerate if and only if its matrix $A=[\phi]_{B,C}$ is invertible.
+\end{lemma}
+\begin{cor}
+If $\phi$ is non-degenerate and $U,V$ are finite-dimensional, then $\dim U=\dim V$.
+\end{cor}
+\begin{proof}[Proof of the lemma and corollary]
+By the preceding matrix identities and rank-nullity,
+\[
+ \begin{aligned}
+ \phi\text{ non-degenerate}
+ &\iff\ker\phi_L=\ker\phi_R=\{0\}\\
+ &\iff r(A^T)=\dim U,\quad r(A)=\dim V\\
+ &\iff A\text{ is square and invertible}.
+ \end{aligned}
+\]
+Here $r(A)=r(A^T)$, so $\dim U=\dim V$.
+\end{proof}
+
+The ordinary dot product on $\mathbb R^n$ is non-degenerate; its matrix in the standard basis is $I_n$.
+
+\begin{cor}
+For finite-dimensional $U,V$, choosing a non-degenerate bilinear form $\phi:U\times V\to F$ is equivalent to choosing an isomorphism $\phi_L:U\to V^*$.
+\end{cor}
+
+\begin{defi}
+For $T\subseteq U$ and $S\subseteq V$, define
+\[
+ \begin{aligned}
+ T^\perp&=\{v\in V:\phi(t,v)=0\text{ for all }t\in T\},\\
+ {}^\perp S&=\{u\in U:\phi(u,s)=0\text{ for all }s\in S\}.
+ \end{aligned}
+\]
+\end{defi}
+
+\subsubsection{Change of basis and rank}
+
+\begin{prop}
+Let $B,B'$ be bases of $U$ and $C,C'$ bases of $V$. Put $P=[\mathrm{id}]_{B',B}$ and $Q=[\mathrm{id}]_{C',C}$. Then
+\[
+ \boxed{[\phi]_{B',C'}=P^T[\phi]_{B,C}Q.}
+\]
+\end{prop}
+\begin{proof}
+Using $[u]_B=P[u]_{B'}$ and $[v]_C=Q[v]_{C'}$,
+\[
+ \begin{aligned}
+ \phi(u,v)&=[u]_B^T[\phi]_{B,C}[v]_C\\
+ &=(P[u]_{B'})^T[\phi]_{B,C}(Q[v]_{C'})\\
+ &=[u]_{B'}^T(P^T[\phi]_{B,C}Q)[v]_{C'}.
+ \end{aligned}
+\]
+The result follows by uniqueness of the representing matrix.
+\end{proof}
+
+\begin{defi}
+The rank $r(\phi)$ is the rank of any matrix representing $\phi$.
+\end{defi}
+This is well-defined because $r(P^TAQ)=r(A)$ for invertible $P,Q$. In particular,
+\[
+ r(\phi)=r(\phi_L)=r(\phi_R).
+\]
+We will return to bilinear forms when studying scalar products.
