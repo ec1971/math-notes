@@ -1,0 +1,229 @@
+% !TeX root = ../main.tex
+\section{Stopping Times, Recurrence and Transience}
+
+\subsection{Stopping times and the strong Markov property}
+
+The simple Markov property describes the chain after a fixed time $m$. We now allow $m$ to be chosen randomly, provided that the decision to stop depends only on the past and present.
+
+\begin{defi}
+A random variable $T:\Omega\to\{0,1,\ldots\}\cup\{\infty\}$ is a \emph{stopping time} if, for each $n\ge0$, the event $\{T=n\}$ depends only on $X_0,\ldots,X_n$.
+\end{defi}
+
+\begin{eg}
+The first hitting time $\tau_A=\inf\{n\ge0:X_n\in A\}$ is a stopping time, since
+\[
+ \{\tau_A=n\}=\{X_0\notin A,\ldots,X_{n-1}\notin A,X_n\in A\}.
+\]
+By contrast, the last hitting time
+\[
+ L_A=\sup\{n\le10:X_n\in A\}
+\]
+(with value $-1$ if there is no visit) is not in general a stopping time: deciding whether $L_A=5$ requires knowledge of $X_6,\ldots,X_{10}$.
+\end{eg}
+
+\begin{thm}[Strong Markov property]
+Let $X\sim\operatorname{Markov}(\lambda,P)$ and let $T$ be a stopping time. Conditional on $T<\infty$ and $X_T=i$ (an event of positive probability), the process $(X_{T+n})_{n\ge0}$ is $\operatorname{Markov}(\delta_i,P)$ and is independent of the stopped path $(X_0,\ldots,X_T)$.
+\end{thm}
+\begin{proof}
+Write $B=\{T<\infty,X_T=i\}$. Let $x_0,\ldots,x_n\in I$ and let $\omega=(y_0,\ldots,y_k)$ be a possible stopped path. The event
+\[
+ A=\{(X_0,\ldots,X_T)=\omega\}
+   =\{X_0=y_0,\ldots,X_k=y_k,T=k\}
+\]
+depends only on $X_0,\ldots,X_k$, since $T$ is a stopping time. On $A\cap B$ we have $T=k$ and $X_k=i$. By the simple Markov property, for $\mathbb P(A\cap B)>0$,
+\[
+ \begin{aligned}
+ &\mathbb P(X_T=x_0,\ldots,X_{T+n}=x_n\mid A\cap B)\\
+ &=\mathbb P(X_k=x_0,\ldots,X_{k+n}=x_n\mid X_k=i)\\
+ &=\delta_{ix_0}P(x_0,x_1)\cdots P(x_{n-1},x_n).
+ \end{aligned}
+\]
+Consequently,
+\[
+ \begin{aligned}
+ &\mathbb P(X_T=x_0,\ldots,X_{T+n}=x_n,A\mid B)\\
+ &=\delta_{ix_0}P(x_0,x_1)\cdots P(x_{n-1},x_n)
+    \mathbb P(A\mid B).
+ \end{aligned}
+\]
+This also holds when $\mathbb P(A\mid B)=0$. Summing over all possible stopped paths gives the path law of $\operatorname{Markov}(\delta_i,P)$; the factorisation gives independence.
+\end{proof}
+
+\begin{eg}
+Consider the symmetric random walk on $\mathbb Z_{\ge0}$ with $P(0,1)=1$ and
+\[
+ P(i,i+1)=P(i,i-1)=\tfrac12\qquad(i\ge1).
+\]
+Let $T_j=\inf\{n\ge0:X_n=j\}$ and $h_i=\mathbb P_i(T_0<\infty)$. Conditioning on the first step,
+\[
+ h_1=\tfrac12+\tfrac12h_2.
+\]
+To reach $0$ from $2$, the chain must first reach $1$. Hence
+\[
+ h_2=\mathbb P_2(T_0<\infty\mid T_1<\infty)
+       \mathbb P_2(T_1<\infty).
+\]
+By spatial translation up to the first hit of $1$, $\mathbb P_2(T_1<\infty)=h_1$.
+
+Conditional on $T_1<\infty$, the shifted chain $(X_{T_1+n})_{n\ge0}$ is $\operatorname{Markov}(\delta_1,P)$ by the strong Markov property. Thus $T_0=T_1+\widetilde T_0$, where $\widetilde T_0$ is independent of $T_1$ under this conditioning and has the law of $T_0$ under $\mathbb P_1$. Therefore
+\[
+ \mathbb P_2(T_0<\infty\mid T_1<\infty)
+ =\mathbb P_1(T_0<\infty)=h_1.
+\]
+It follows that
+\[
+ h_2=h_1^2,\qquad h_1=\tfrac12+\tfrac12h_1^2
+ \implies \boxed{h_1=1.}
+\]
+\end{eg}
+
+\subsection{Recurrence and transience}
+
+\begin{defi}
+A state $i$ is \emph{recurrent} if
+\[
+ \mathbb P_i(X_n=i\text{ for infinitely many }n)=1,
+\]
+and \emph{transient} if this probability is zero.
+\end{defi}
+
+Let $V_i$ be the total number of visits to $i$, and $T_i^{(r)}$ be the $r$-th return time to $i$:
+\[
+ V_i=\sum_{n=0}^\infty\mathbf 1_{\{X_n=i\}},\qquad
+ T_i^{(0)}=0,\quad
+ T_i^{(r)}=\inf\{n>T_i^{(r-1)}:X_n=i\}\quad(r\ge1).
+\]
+Write
+\[
+ f_i=\mathbb P_i(T_i^{(1)}<\infty)
+\]
+for the probability of ever returning to $i$ when starting at $i$.
+
+\begin{lemma}
+For every integer $r\ge0$,
+\[
+ \boxed{\mathbb P_i(V_i>r)=f_i^r.}
+\]
+In particular, for $f_i<1$, $V_i$ under $\mathbb P_i$ has a geometric distribution on $\{1,2,\ldots\}$.
+\end{lemma}
+\begin{proof}
+For $r=0$, the result holds since $X_0=i$. For $r\ge0$,
+\[
+ \begin{aligned}
+ \mathbb P_i(V_i>r+1)
+ &=\mathbb P_i(T_i^{(r+1)}<\infty)\\
+ &=\mathbb P_i(T_i^{(r+1)}<\infty\mid T_i^{(r)}<\infty)
+    \mathbb P_i(T_i^{(r)}<\infty).
+ \end{aligned}
+\]
+If the second factor is zero, the desired recursion is immediate. Otherwise, since $T_i^{(r)}$ is a stopping time and $X_{T_i^{(r)}}=i$ on $\{T_i^{(r)}<\infty\}$, the strong Markov property gives
+\[
+ \mathbb P_i(T_i^{(r+1)}<\infty\mid T_i^{(r)}<\infty)
+ =\mathbb P_i(T_i^{(1)}<\infty)=f_i.
+\]
+Hence $\mathbb P_i(V_i>r+1)=f_i\mathbb P_i(V_i>r)$, and the result follows by induction.
+\end{proof}
+
+\begin{thm}
+Every state $i$ is either recurrent or transient. More precisely,
+\[
+ \begin{array}{ccl}
+ f_i=1 &\iff i\text{ recurrent}&\iff\displaystyle\sum_{n\ge0}p_{ii}(n)=\infty,\\[8pt]
+ f_i<1 &\iff i\text{ transient}&\iff\displaystyle\sum_{n\ge0}p_{ii}(n)<\infty.
+ \end{array}
+\]
+\end{thm}
+\begin{proof}
+The expected number of visits is
+\[
+ \mathbb E_i[V_i]
+ =\mathbb E_i\left[\sum_{n=0}^\infty\mathbf 1_{\{X_n=i\}}\right]
+ =\sum_{n=0}^\infty p_{ii}(n).
+\]
+If $f_i=1$, the lemma gives $\mathbb P_i(V_i=\infty)=1$, so $i$ is recurrent and $\mathbb E_i[V_i]=\infty$.
+
+If $f_i<1$, then
+\[
+ \mathbb E_i[V_i]=\sum_{r=0}^\infty\mathbb P_i(V_i>r)
+ =\sum_{r=0}^\infty f_i^r=\frac1{1-f_i}<\infty.
+\]
+Thus $\mathbb P_i(V_i<\infty)=1$, so $i$ is transient.
+\end{proof}
+
+\subsection{Classification of communicating classes}
+
+\begin{thm}
+If $x$ and $y$ communicate, then either both are recurrent or both are transient.
+\end{thm}
+\begin{proof}
+Suppose $x$ is recurrent. Since $x\leftrightarrow y$, there exist $m,r\ge0$ such that $p_{xy}(m)>0$ and $p_{yx}(r)>0$. By considering paths from $y$ to $x$, then from $x$ back to $x$, and finally from $x$ to $y$,
+\[
+ p_{yy}(r+n+m)\ge p_{yx}(r)p_{xx}(n)p_{xy}(m).
+\]
+Therefore
+\[
+ \sum_{n\ge0}p_{yy}(r+n+m)
+ \ge p_{yx}(r)p_{xy}(m)\sum_{n\ge0}p_{xx}(n)=\infty.
+\]
+Thus $y$ is recurrent. Interchanging $x$ and $y$ gives the result.
+\end{proof}
+
+\begin{cor}
+All states in a communicating class are recurrent, or all are transient.
+\end{cor}
+
+\begin{thm}
+A recurrent communicating class is closed.
+\end{thm}
+\begin{proof}
+Suppose $x\in C$ and $x\to y$ for some $y\notin C$. Then $y\not\to x$ (otherwise $x\leftrightarrow y$), and there is an $m$ with $p_{xy}(m)>0$. On reaching $y$ at time $m$, the chain cannot visit $x$ thereafter. Hence
+\[
+ \mathbb P_x(V_x<\infty)\ge p_{xy}(m)>0,
+\]
+contradicting recurrence of $x$.
+\end{proof}
+
+\pagebreak[3]
+\begin{thm}
+A finite closed communicating class is recurrent.
+\end{thm}
+\begin{proof}
+Let $x\in C$. Since the chain stays in the finite set $C$, some state in $C$ must be visited infinitely often. Thus there is a $y\in C$ with
+\[
+ \mathbb P_x(X_n=y\text{ for infinitely many }n)>0.
+\]
+Choose $m$ such that $p_{yx}(m)>0$. By the simple Markov property,
+\[
+ \begin{aligned}
+ &\mathbb P_y(X_n=y\text{ for infinitely many }n)\\
+ &\quad\ge p_{yx}(m)\mathbb P_x(X_n=y\text{ for infinitely many }n)>0.
+ \end{aligned}
+\]
+The recurrence--transience dichotomy implies that $y$, and hence every state in $C$, is recurrent.
+\end{proof}
+
+\begin{thm}
+If $P$ is irreducible and recurrent, then for all $x,y\in I$,
+\[
+ \boxed{\mathbb P_x(\tau_{\{y\}}<\infty)=1.}
+\]
+\end{thm}
+\begin{proof}
+Write $T_y=\tau_{\{y\}}$. By the strong Markov property and recurrence of $y$,
+\[
+ \begin{aligned}
+ \mathbb P_x(V_y=\infty)
+ &=\mathbb P_x(T_y<\infty)\mathbb P_y(V_y=\infty)\\
+ &=\mathbb P_x(T_y<\infty).
+ \end{aligned}
+\]
+Suppose $\mathbb P_x(T_y=\infty)>0$. By irreducibility, choose $m$ with $p_{yx}(m)>0$ and define $\widetilde T_y=\inf\{n\ge m:X_n=y\}$. Then
+\[
+ \begin{aligned}
+ \mathbb P_y(V_y<\infty)
+ &\ge\mathbb P_y(X_m=x,\widetilde T_y=\infty)\\
+ &=p_{yx}(m)\mathbb P_x(T_y=\infty)>0.
+ \end{aligned}
+\]
+This contradicts recurrence of $y$.
+\end{proof}
