@@ -188,18 +188,118 @@ if $\lambda<0$, or moves away if $\lambda>0$.
 
 \subsubsection{Real eigenvalues}
 
-\begin{prop}[Saddles and nodes]
-For distinct nonzero real eigenvalues the origin is classified as follows.
-\begin{enumerate}
- \item If $\lambda_2<0<\lambda_1$, it is a \emph{saddle}.
- \item If both eigenvalues are positive, it is an \emph{unstable node}.
- \item If both eigenvalues are negative, it is a \emph{stable node}.
-\end{enumerate}
-\end{prop}
-When both eigenvalues are positive, with $\lambda_1>\lambda_2>0$,
-a trajectory with both components nonzero is tangent to $v_2$ near the
-origin: the $e^{\lambda_2t}$ component decays more slowly as
-$t\to-\infty$. For negative eigenvalues the arrows are reversed.
+Write $Y=\xi v_1+\zeta v_2$ in the eigenbasis, so that
+\[
+  \xi=C_1e^{\lambda_1t},\qquad \zeta=C_2e^{\lambda_2t}.
+\]
+The coefficients $C_1,C_2$ specify the initial state; the coordinate
+axes in this basis are the two eigenvector lines in the phase plane.
+
+\paragraph{Case 1: Opposite signs.}
+Suppose $\lambda_2<0<\lambda_1$. The $v_1$ line repels and the
+$v_2$ line attracts. For $C_1,C_2\ne0$, the $v_2$ component dominates
+as $t\to-\infty$, while the $v_1$ component dominates as $t\to+\infty$:
+\[
+  Y(t)\sim C_2v_2e^{\lambda_2t}\quad(t\to-\infty),
+  \qquad
+  Y(t)\sim C_1v_1e^{\lambda_1t}\quad(t\to+\infty).
+\]
+Eliminating time gives
+\[
+  \zeta=C_2\left(\frac{\xi}{C_1}\right)^{\lambda_2/\lambda_1}.
+\]
+The exponent is negative. In particular, if $\lambda_2=-\lambda_1$,
+then $\xi\zeta=C_1C_2$, a family of hyperbolas. More generally the
+trajectories have the two eigenvector lines as asymptotes. The origin
+is a \emph{saddle point}.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=.97]
+  \draw[gray,->] (-2.65,0)--(2.75,0) node[right]{$y_1$};
+  \draw[gray,->] (0,-2.00)--(0,2.08) node[above]{$y_2$};
+  \begin{scope}[x={(.92cm,.63cm)},y={(.76cm,-.72cm)}]
+    \draw[thick] (-2.35,0)--(2.35,0) node[above right]{$v_1$};
+    \draw[thick] (0,-2.35)--(0,2.35) node[below right]{$v_2$};
+    \foreach \sx in {-1,1}{
+      \draw[thick,->] ({.57*\sx},0)--({1.45*\sx},0);
+      \draw[thick,->] (0,{1.45*\sx})--(0,{.57*\sx});
+      \foreach \sy in {-1,1}{
+        \foreach \c in {.48,.90}{
+          \draw[domain={\c/2.02}:2.02,samples=60,variable=\u]
+             plot ({\sx*\u},{\sy*\c/\u});
+          \draw[->,domain=0.79:1.03,samples=12,variable=\u]
+             plot ({\sx*\u},{\sy*\c/\u});
+        }
+      }
+    }
+  \end{scope}
+  \fill (0,0) circle(1.3pt);
+\end{tikzpicture}
+
+\small Saddle (shown for $\lambda_1=-\lambda_2$): trajectories approach
+$v_1$ in forward time and $v_2$ in backward time.
+\end{center}
+
+\paragraph{Case 2: Same sign.}
+Suppose first that $\lambda_1>\lambda_2>0$. Both eigenvector lines repel;
+every nonzero trajectory diverges as $t\to+\infty$ and approaches the
+origin as $t\to-\infty$.
+For $C_1,C_2\ne0$, the ratio of the coordinates is
+\[
+  \frac{\xi}{\zeta}=\frac{C_1}{C_2}e^{(\lambda_1-\lambda_2)t}.
+\]
+As $t\to-\infty$, this ratio tends to zero, so trajectories are tangent
+to $v_2$ at the origin. As $t\to+\infty$, the $v_1$ component dominates.
+Eliminating time gives $\xi=C_1(\zeta/C_2)^{\lambda_1/\lambda_2}$,
+so the curves in eigenbasis coordinates are power laws with exponent
+$\lambda_1/\lambda_2>1$. This is an \emph{unstable node}.
+
+If $\lambda_1,\lambda_2<0$, choose $|\lambda_1|>|\lambda_2|$.
+The same shapes occur with the arrows reversed: solutions approach the
+origin tangent to the slower-decaying direction $v_2$ (unless already
+on the $v_1$ line). This is a \emph{stable node}.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=.86]
+  \foreach \dx/\dir/\lab in {0/1/Unstable node,5.5/-1/Stable node}{
+    \begin{scope}[shift={(\dx,0)}]
+      \draw[gray,->] (-2.32,0)--(2.43,0) node[right]{$y_1$};
+      \draw[gray,->] (0,-1.92)--(0,2.00) node[above]{$y_2$};
+      \begin{scope}[x={(.92cm,.63cm)},y={(.76cm,-.72cm)}]
+        \draw[thick] (-2.0,0)--(2.0,0) node[above right]{$v_1$};
+        \draw[thick] (0,-2.0)--(0,2.0) node[below right]{$v_2$};
+        \foreach \sx in {-1,1}{
+          \ifnum\dir=1
+            \draw[thick,->] ({.45*\sx},0)--({1.37*\sx},0);
+            \draw[thick,->] (0,{.45*\sx})--(0,{1.37*\sx});
+          \else
+            \draw[thick,<-] ({.45*\sx},0)--({1.37*\sx},0);
+            \draw[thick,<-] (0,{.45*\sx})--(0,{1.37*\sx});
+          \fi
+          \foreach \sy in {-1,1}{
+            \foreach \k in {.55,1.25}{
+              \draw[domain=.03:1.25,samples=45,variable=\u]
+                plot ({\sx*\k*\u*\u},{\sy*\u});
+              \ifnum\dir=1
+                \draw[->,domain=.76:.96,samples=12,variable=\u]
+                   plot ({\sx*\k*\u*\u},{\sy*\u});
+              \else
+                \draw[<-,domain=.76:.96,samples=12,variable=\u]
+                   plot ({\sx*\k*\u*\u},{\sy*\u});
+              \fi
+            }
+          }
+        }
+      \end{scope}
+      \fill (0,0) circle(1.3pt);
+      \node at (0,-2.30){\lab};
+    \end{scope}
+  }
+\end{tikzpicture}
+
+\small Nodes (shown for $|\lambda_1|=2|\lambda_2|$): generic trajectories
+are tangent to the slower eigenvector direction $v_2$ near the origin.
+\end{center}
 
 \subsubsection{Complex conjugate eigenvalues}
 
@@ -232,37 +332,16 @@ the sense of rotation.
 
 \begin{center}
 \begin{tikzpicture}[x=1.20cm,y=1.13cm,>=stealth,scale=.88]
-  \foreach \sx/\sy/\captiontext in {0/0/Saddle,3/0/Stable node,6/0/Unstable node,
-                             0/-3/Stable spiral,3/-3/Unstable spiral,6/-3/Centre}{
-    \begin{scope}[shift={(\sx,\sy)}]
+  \foreach \sx/\captiontext in {0/Stable spiral,3/Unstable spiral,6/Centre}{
+    \begin{scope}[shift={(\sx,0)}]
       \draw[gray,->] (-1.05,0)--(1.10,0);
       \draw[gray,->] (0,-1.02)--(0,1.10);
       \fill (0,0) circle (1pt);
       \node[font=\small] at (0,-1.46) {\captiontext};
     \end{scope}
   }
-  \foreach \sx in {-1,1}{
-    \draw[thick,->] ({.3*\sx},0)--({.93*\sx},0);
-    \draw[thick,->] (0,{.94*\sx})--(0,{.29*\sx});
-    \foreach \sy in {-1,1}{
-      \draw[->,domain=.24:.93,samples=22,variable=\u]
-        plot ({\sx*\u},{\sy*.20/\u});
-    }
-  }
-  \foreach \xpos/\arrowkind in {3/<-,6/->}{
-    \begin{scope}[shift={(\xpos,0)}]
-      \foreach \sgn in {-1,1}{
-        \draw[thick,\arrowkind] ({.3*\sgn},0)--({.93*\sgn},0);
-        \draw[thick,\arrowkind] (0,{.29*\sgn})--(0,{.94*\sgn});
-        \foreach \sgny in {-1,1}{
-          \draw[\arrowkind,domain=.32:.96,samples=22,variable=\u]
-            plot ({\sgn*.90*\u*\u},{\sgny*.84*\u});
-        }
-      }
-    \end{scope}
-  }
   \foreach \xpos/\arrowkind in {0/->,3/<-}{
-    \begin{scope}[shift={(\xpos,-3)}]
+    \begin{scope}[shift={(\xpos,0)}]
       \foreach \start in {0,180}{
         \draw[\arrowkind,domain=0:2.05,samples=65,variable=\u]
           plot ({.92*exp(-1.05*\u)*cos(\start+300*\u)},
@@ -270,7 +349,7 @@ the sense of rotation.
       }
     \end{scope}
   }
-  \begin{scope}[shift={(6,-3)}]
+  \begin{scope}[shift={(6,0)}]
     \foreach \rad in {.53,.91}{
       \draw[domain=0:360,samples=66,variable=\ang]
         plot ({\rad*cos(\ang)},{.83*\rad*sin(\ang)});
