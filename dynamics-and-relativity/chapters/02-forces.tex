@@ -14,7 +14,8 @@ A potential energy for this force is a function \(V\) satisfying
         V(x)=-\int_{x_*}^{x}F(\xi)\,d\xi.}
 \]
 \end{defi}
-Changing the reference point \(x_*\) adds a constant to \(V\)
+The integration variable $\xi$ is a dummy variable, not a
+derivative. Changing the reference point \(x_*\) adds a constant to \(V\)
 but does not change the force. The minus sign means that the
 force points in the direction of decreasing potential energy.
 Newton's equation becomes
@@ -203,7 +204,13 @@ initially at rest remains at rest. Equivalently,
 Equilibrium does not by itself imply stability. To investigate
 nearby motion, put \(x=x_0+\varepsilon\), where the displacement
 \(\varepsilon\) is small. Suppose \(V\) is twice continuously
-differentiable near \(x_0\). Since \(V'(x_0)=0\),
+differentiable near \(x_0\). Since \(V'(x_0)=0\), Taylor expansion
+of the potential gives
+\[
+ V(x_0+\varepsilon)=V(x_0)+\tfrac12V''(x_0)\varepsilon^2
+                     +o(\varepsilon^2).
+\]
+Expanding the force in Newton's equation,
 \[
  m\ddot\varepsilon=-V'(x_0+\varepsilon)
                    =-V''(x_0)\varepsilon+o(\varepsilon).
@@ -228,19 +235,11 @@ data, is \(m\ddot{\tilde\varepsilon}=-V''(x_0)\tilde\varepsilon\).
 \end{enumerate}
 If \(V''(x_0)=0\), higher-order terms are needed.
 \end{prop}
-\begin{proof}
-The linearised equations follow directly from the sign of
-\(V''(x_0)\). For stability of the exact equation at a strict
-minimum, choose a small interval around \(x_0\) on whose
-boundary \(V>V(x_0)\). Sufficiently small initial displacements
-and velocities give energy below both boundary values, so
-the motion cannot escape the interval. As the interval can
-be chosen arbitrarily small, this proves stability.
-For a nondegenerate maximum, the force points away from \(x_0\)
-on either side in a sufficiently small neighbourhood.
-Arbitrarily small displacements from rest therefore move away
-and leave a fixed such neighbourhood, proving instability.
-\end{proof}
+The two cases follow from the sign of $V''(x_0)$ in the
+linearised equation. At a strict minimum, nearby particles
+with sufficiently small energy remain trapped in the potential
+well. At a nondegenerate maximum, a small displacement from
+rest gives a force directed away from the equilibrium.
 
 \begin{center}
 \begin{tikzpicture}[scale=.92,font=\small,>=stealth]
@@ -272,8 +271,8 @@ the force \(F=-V'\).}
 A particle of mass \(m\) is attached to a light rigid rod of
 length \(\ell\), pivoted at a fixed point. Let \(\theta\) be the
 angle from the downward vertical. The tangential displacement
-is \(\ell\,d\theta\); tension acts radially and has no tangential
-component. Gravity has tangential component \(-mg\sin\theta\).
+is \(\ell\,d\theta\); the constraint force acts radially and has
+no tangential component. Gravity has tangential component \(-mg\sin\theta\).
 Hence
 \[
  m\ell\ddot\theta=-mg\sin\theta,\qquad
@@ -350,15 +349,11 @@ the positive square root and separate variables. By symmetry,
 In general this is an elliptic integral; the period depends
 on the amplitude.
 
-For small amplitude, use \(\sin u=u(1+O(\theta_0^2))\)
-uniformly for \(0\le u\le\theta_0\):
-\[
- 2(\cos\theta-\cos\theta_0)
- =2\int_{\theta}^{\theta_0}\sin u\,du
- =(\theta_0^2-\theta^2)(1+O(\theta_0^2)).
-\]
-This relative approximation remains valid near the turning point,
-where both sides vanish. The leading integral is
+For small amplitude, $\cos\theta\simeq1-\theta^2/2$, hence
+$2(\cos\theta-\cos\theta_0)\simeq\theta_0^2-\theta^2$.
+This approximation remains valid in relative terms near the
+turning point, since $\sin u/u\to1$ uniformly on
+$0<u\le\theta_0$. The leading integral is
 \[
  \int_0^{\theta_0}\frac{d\theta}{\sqrt{\theta_0^2-\theta^2}}
  =\left[\arcsin(\theta/\theta_0)\right]_0^{\theta_0}
@@ -405,13 +400,8 @@ By the vector product rule and chain rule,
        &=\dot{\mathbf x}\cdot(\mathbf F+\nabla V).
 \end{align*}
 If \(\mathbf F=-\nabla V\), this vanishes.
-Conversely, if \(\dot E=0\) for every solution, choose an
-arbitrary initial velocity \(\mathbf v\) at any point of \(D\).
-Then \(\mathbf v\cdot(\mathbf F+\nabla V)=0\) for every
-\(\mathbf v\), so \(\mathbf F+\nabla V=\mathbf0\).
+The converse is developed through work below.
 \end{proof}
-Conservation along just one trajectory is not enough to infer
-that a force is conservative.
 
 \subsubsection{Work and kinetic energy}
 
@@ -443,14 +433,21 @@ By Newton's equation,
 \]
 \end{proof}
 This theorem requires no assumption of conservativity.
-If \(\mathbf F=-\nabla V\), the fundamental theorem for line
-integrals gives
+If $E=T+V$ is conserved, the work along a trajectory is
 \[
  \boxed{\int_C\mathbf F\cdot d\mathbf x
        =V(\mathbf x(t_1))-V(\mathbf x(t_2)).}
 \]
-Thus the increase in kinetic energy equals the decrease in
-potential energy, giving another derivation of energy conservation.
+It depends only on the endpoints. In particular, if this holds
+for all trajectories, the instantaneous identity
+$\dot{\mathbf x}\cdot(\mathbf F+\nabla V)=0$ from the previous
+proof applies at any point with arbitrary initial velocity.
+It follows that $\mathbf F=-\nabla V$. Conservation along
+one trajectory alone would not suffice.
+
+Conversely, for a conservative force the displayed formula
+holds along every piecewise smooth path by the fundamental
+theorem for line integrals.
 
 \begin{center}
 \begin{tikzpicture}[scale=.94,font=\small,>=stealth]
@@ -478,23 +475,14 @@ open domain, the following are equivalent:
  piecewise smooth curve \(C\).
 \end{enumerate}
 \end{prop}
-\begin{proof}
-(i) implies (ii) by the fundamental theorem for line integrals;
-(ii) implies (iii) by taking equal endpoints.
-For (iii) implies (i), any two paths from a fixed point
-\(\mathbf x_*\) to \(\mathbf x\) form a closed curve when one
-is reversed. Hence
+These equivalences were established in Vector Calculus: if
+the closed-path integrals vanish, the formula
 \[
- V(\mathbf x)=-\int_{\mathbf x_*}^{\mathbf x}\mathbf F\cdot d\mathbf r
+ V(\mathbf x)=-\int_{\mathbf x_*}^{\mathbf x}
+                   \mathbf F\cdot d\mathbf r
 \]
-is well-defined. Extending the path by a short coordinate segment,
-\[
- V(\mathbf x+h\mathbf e_i)-V(\mathbf x)
- =-\int_0^h F_i(\mathbf x+s\mathbf e_i)\,ds.
-\]
-Dividing by \(h\) and taking the limit gives
-\(\partial_i V=-F_i\), by continuity.
-\end{proof}
+is independent of the path and defines the potential.
+
 A \(C^1\) conservative force is curl-free since
 \(\nabla\times\nabla V=\mathbf0\). The converse holds on
 simply connected open domains (see Vector Calculus), but not
@@ -510,11 +498,8 @@ For \(r=|\mathbf x|>0\), a spherically symmetric potential
         \widehat{\mathbf r}=\mathbf x/r.}
 \]
 \end{prop}
-\begin{proof}
-Since \(r^2=x_jx_j\), differentiation gives
-\(2r\partial_i r=2x_i\), hence \(\nabla r=\mathbf x/r\).
-The chain rule then gives \(\nabla V=V'(r)\nabla r\).
-\end{proof}
+Here $\nabla r=\mathbf x/r$, so $\nabla V=V'(r)\nabla r$ by
+the chain rule.
 For a centre at \(\mathbf x_0\), use \(\mathbf r=\mathbf x-\mathbf x_0\)
 in place of \(\mathbf x\).
 
@@ -607,17 +592,10 @@ Outside a spherical mass distribution of total mass \(M\),
 the gravitational potential is \(-GM/r\), as if all its mass
 were concentrated at the centre.
 \end{prop}
-\begin{proof}
-By spherical symmetry, the field is radial and has constant
-radial component \(g_r(r)\) on every sphere about the centre.
-For an enclosing sphere, Gauss's law for gravitation (Vector
-Calculus) gives
-\[
- 4\pi r^2g_r(r)=\int_{S_r}\mathbf g\cdot d\mathbf S=-4\pi GM.
-\]
-Thus \(g_r=-GM/r^2\). Integrating \(\phi'(r)=GM/r^2\)
-with \(\phi(\infty)=0\) gives \(\phi=-GM/r\).
-\end{proof}
+This is the result obtained from Gauss's law in Vector
+Calculus: spherical symmetry gives $g_r=-GM/r^2$, and
+integrating $\phi'(r)=GM/r^2$ with $\phi(\infty)=0$ yields
+the potential.
 The field inside generally depends on the mass enclosed by
 the sphere of radius \(r\).
 
@@ -637,14 +615,7 @@ Discarding the additive constant and higher-order terms gives
 This is the origin of the constant-gravity potential used in
 elementary mechanics. The force is approximately \(-mg\).
 
-\begin{eg}[Vertical fall]
-For a particle released from rest at height \(z_0\ll R\),
-neglecting air resistance, the constant-field approximation gives
-\[
- \ddot z=-g,\qquad \dot z=-gt,\qquad z=z_0-\tfrac12gt^2
-\]
-until impact.
-\end{eg}
+
 
 \subsubsection{Escape velocity}
 
@@ -670,8 +641,11 @@ At this speed the particle approaches zero speed at infinity.
 
 \begin{center}
 \begin{tikzpicture}[x=1.18cm,y=1.15cm,font=\small,>=stealth]
- \draw[->] (.55,0)--(5.1,0) node[right] {\(r/R\)};
- \draw[->] (.55,-1.23)--(.55,.76) node[above] {\(V/(GMm/R)\)};
+ \fill[black!12] (.0,-1.17) rectangle (1,0);
+ \draw[->] (0,0)--(5.1,0) node[right] {\(r/R\)};
+ \draw[->] (0,-1.23)--(0,.76) node[above] {\(V/(GMm/R)\)};
+ \node[rotate=90,font=\scriptsize] at (.48,-.58) {planet};
+ \draw[black!60] (1,-1.17)--(1,0);
  \draw[thick,domain=1:4.9,samples=70] plot(\x,{-1/\x});
  \draw[dotted] (1,-1)--(1,0);
  \draw[dashed] (1,-.4)--(4.85,-.4) node[right] {\(E<0\)};
@@ -699,8 +673,9 @@ Combining,
 Experimentally the ratio \(m_G/m_I\) is universal; with an
 appropriate normalisation \(m_G=m_I\). Hence all test particles
 in the same gravitational field have the same acceleration,
-independent of their mass. This universality of free fall
-underlies the equivalence principle.
+independent of their mass. Naylor quotes experimental agreement
+to about one part in $10^{13}$. This universality of free fall
+underlies the equivalence principle in general relativity.
 
 \subsection{Electromagnetism}
 
@@ -778,7 +753,7 @@ The component of velocity parallel to the field is constant;
 the two perpendicular components are coupled.
 
 \paragraph{Complex-variable method.}
-Combine the perpendicular equations by putting \(\xi=x+iy\):
+Put \(\xi=x+iy\) to combine the perpendicular equations:
 \[
  \ddot\xi=\omega(\dot y-i\dot x)=-i\omega\dot\xi.
 \]
@@ -832,23 +807,9 @@ the centre and the orbit is clockwise viewed along the negative
 \(z\)-direction.}
 \end{center}
 
-\paragraph{Real-component method.}
-Alternatively, differentiate the first component equation
-and use the second:
-\[
- \dddot x=\omega\ddot y=-\omega^2\dot x
- \quad\Longrightarrow\quad \ddot x+\omega^2 x=C_0.
-\]
-This is harmonic motion about \(x_c=C_0/\omega^2\).
-Substituting \(x=x_c+A\cos(\omega t+\varphi)\)
-into \(\dot y=\ddot x/\omega\) and integrating gives
-\[
- x=x_c+A\cos(\omega t+\varphi),\qquad
- y=y_c-A\sin(\omega t+\varphi).
-\]
-Together with \(z=z_0+v_z t\), these describe a helix when both
-\(v_\perp\) and \(v_z\) are nonzero, a circle when \(v_z=0\),
-and straight-line motion along the field when \(v_\perp=0\).
+If the initial velocity also has a component along $\mathbf B$,
+then $z=z_0+v_z t$; the orbit is a helix rather than a circle.
+Purely parallel motion is a straight line.
 
 \paragraph{Vector method.}
 The same structure can be obtained without choosing axes.
@@ -869,18 +830,11 @@ and use the vector triple-product identity:
                -|\mathbf B|^2\mathbf x\bigr)
        +q\mathbf C\times\mathbf B.
 \end{align*}
-Define \(\mathbf x_\perp=\mathbf x-
-(\mathbf x\cdot\widehat{\mathbf B})\widehat{\mathbf B}\);
-then \(\ddot{\mathbf x}\) has no parallel component, and
-\[
- \boxed{\ddot{\mathbf x}_\perp=-\omega^2(\mathbf x_\perp-
-       \mathbf x_c),\qquad
- \mathbf x_c=\frac{\mathbf C\times\mathbf B}{q|\mathbf B|^2}.}
-\]
-This is a harmonic equation in the plane perpendicular to
-the field. The original first-order relation between velocity
-and displacement fixes the circular (rather than an arbitrary
-elliptical) motion.
+Since $(\mathbf x\cdot\mathbf B)\mathbf B-|\mathbf B|^2\mathbf x
+=-|\mathbf B|^2\mathbf x_\perp$, where $\mathbf x_\perp$ is
+perpendicular to $\mathbf B$, this is harmonic motion in the plane
+normal to the field, about a constant centre. The integrated
+first-order equation fixes the circular motion.
 
 \subsection{Friction and drag}
 
@@ -906,14 +860,17 @@ up to a limiting magnitude.
 
 \begin{center}
 \begin{tikzpicture}[scale=.95,font=\small,>=stealth]
- \draw[thick] (-2.25,0)--(2.4,0);
- \foreach \x in {-2.2,-1.95,...,2.3}
-    \draw (\x,0)--++(-.16,-.16);
- \draw[thick,fill=black!5] (-.72,0) rectangle (.72,.85);
- \draw[->,thick] (0,.85)--(0,1.73) node[above] {\(R\)};
- \draw[->,thick] (0,.42)--(0,-.79) node[below] {\(mg\)};
- \draw[->,thick] (-.72,.42)--(-2.0,.42) node[left] {\(\mu R\)};
- \draw[->,thick] (.75,.95)--(1.85,.95) node[right] {\(\mathbf v\)};
+ \begin{scope}[rotate=34]
+  \draw[thick] (-2.65,0)--(2.65,0);
+  \foreach \x in {-2.6,-2.35,...,2.5}
+     \draw (\x,0)--++(-.16,-.16);
+  \draw[thick,fill=black!5] (-.65,0) rectangle (.65,.8);
+  \draw[->,thick] (0,.4)--(0,1.6) node[above] {$R$};
+  \draw[->,thick] (0,.4)--(1.7,.4) node[above right] {$\mu R$};
+  \draw[->] (-.77,.8)--(-1.6,.8) node[above left] {$\mathbf v$};
+  \coordinate (C) at (0,.4);
+ \end{scope}
+ \draw[->,thick] (C)--++(0,-1.3) node[below] {$mg$};
 \end{tikzpicture}
 \end{center}
 
@@ -932,24 +889,10 @@ Two common idealised laws are
 \]
 For a sphere of radius \(L\) in Stokes flow,
 \(\gamma=6\pi\zeta L\), where \(\zeta\) is the dynamic viscosity.
-For quadratic drag, a momentum-transfer model explains the
-two factors of speed:
-\begin{itemize}
- \item the mass of fluid encountered per unit time scales as
- \(\rho A|\mathbf v|\), where \(A\) is the cross-sectional area;
- \item the momentum transferred per unit mass scales as
- \(|\mathbf v|\).
-\end{itemize}
-Thus \(k\) scales as \(\rho A\) if other dimensionless parameters
-are held fixed. The dimensions are
-\[
- [\gamma]=MT^{-1},\qquad [k]=ML^{-1}.
-\]
-For a geometrically similar body of size \(L\), the ratio
-of the quadratic to linear force scales as
-\(\rho |\mathbf v|L/\zeta\), the Reynolds number (up to factors
-depending on geometry). The two laws are models appropriate
-to different flow regimes, not a universal interpolation formula.
+For quadratic drag, $k$ is typically proportional to $L^2$
+for geometrically similar bodies of size $L$: the momentum
+transferred per unit mass scales with speed, while the mass
+of fluid encountered per unit time scales with speed and area.
 
 In the rest frame of the fluid, the instantaneous power of
 each drag law is nonpositive:
@@ -969,7 +912,8 @@ of the particle decreases at this rate.
 A particle of constant mass \(m\) is projected from the
 origin with velocity \(\mathbf u\) into a stationary fluid.
 Take constant gravitational acceleration \(\mathbf g\) and
-linear drag with \(\gamma>0\). Newton's equation is
+linear drag with \(\gamma>0\), which has dimensions $MT^{-1}$.
+Newton's equation is
 \[
  m\ddot{\mathbf x}=m\mathbf g-\gamma\dot{\mathbf x}.
 \]
@@ -1025,6 +969,10 @@ the left of this limiting vertical line.
  \draw[thick,domain=0:4.7,samples=100]
      plot({2.5*(1-exp(-\x))},{2.5*(1-exp(-\x))-.98*\x});
  \draw[->,thick] (0,0)--(.87,.53) node[above left] {\(\mathbf u\)};
+ \coordinate (P) at ({2.5*(1-exp(-.65))},{2.5*(1-exp(-.65))-.98*.65});
+ \draw[->,thick] (P)--++(.65,.16) node[above right] {$\mathbf v$};
+ \draw[->,thick] (P)--++(0,-.85) node[below right] {$\mathbf g$};
+ \fill (P) circle(1.5pt);
  \fill (0,0) circle(1.6pt);
  \node at (1.52,-2.0) {\scriptsize with drag};
 \end{tikzpicture}
@@ -1032,106 +980,3 @@ the left of this limiting vertical line.
 vertical falling motion approaches uniform descent.}
 \end{center}
 \end{eg}
-
-\subsubsection{Terminal speed under quadratic drag}
-
-\begin{eg}
-For vertical fall from rest, use downward speed \(u\ge0\).
-Newton's equation under quadratic drag reads
-\[
- m\dot u=mg-ku^2,\qquad u(0)=0.
-\]
-The speed at which the net force is zero is
-\[
- \boxed{u_\infty=\sqrt{mg/k}.}
-\]
-For \(0\le u<u_\infty\), \(\dot u>0\), and uniqueness
-prevents the solution from crossing the equilibrium.
-To obtain the exact approach, define
-\[
- u=u_\infty U,\qquad t=t_*\sigma,\qquad
- t_*=\frac{u_\infty}{g}=\sqrt{\frac m{kg}}.
-\]
-Then
-\[
- \frac{dU}{d\sigma}=1-U^2,\qquad U(0)=0.
-\]
-Separating variables gives
-\[
- \int_0^U\frac{dw}{1-w^2}
- =\frac12\log\frac{1+U}{1-U}=\sigma,
- \qquad
- \boxed{u(t)=u_\infty\tanh(t/t_*).}
-\]
-The terminal speed is approached only as \(t\to\infty\).
-The time \(t_*\) is a characteristic approach time, not an
-arrival time. Its dependence on \(m,k,g\) can also be
-found by dimensional analysis (Chapter 3).
-\begin{center}
-\begin{tikzpicture}[x=1.1cm,y=1.8cm,font=\small,>=stealth]
- \draw[->] (0,0)--(3.94,0) node[right] {\(t/t_*\)};
- \draw[->] (0,0)--(0,1.25) node[above] {\(u/u_\infty\)};
- \draw[dashed] (0,1)--(3.85,1) node[right] {\(1\)};
- \draw[thick,domain=0:3.7,samples=70]
-     plot(\x,{(exp(2*\x)-1)/(exp(2*\x)+1)});
- \draw[dotted] (1,0)--(1,.76159);
- \node[below] at (1,0) {\(1\)};
- \node[below left] at (0,0) {\(0\)};
-\end{tikzpicture}
-\end{center}
-\end{eg}
-
-\subsubsection{Damped small oscillations}
-
-Near a stable nondegenerate equilibrium, the restoring force
-is approximately \(-m\omega_0^2 x\), where \(x\) denotes the
-displacement from equilibrium. Add a linear drag force
-\(-2m\alpha\dot x\), with \(\alpha>0\). The linearised motion satisfies
-\[
- \boxed{\ddot x+2\alpha\dot x+\omega_0^2x=0.}
-\]
-From Differential Equations, the characteristic roots are
-\[
- \lambda_\pm=-\alpha\pm\sqrt{\alpha^2-\omega_0^2}.
-\]
-The sign of the discriminant gives the three regimes:
-\[
- \begin{array}{c|c|l}
- &\text{Condition}&\text{General solution}\\ \hline
- \text{Underdamped}&\alpha<\omega_0&
-  e^{-\alpha t}(A\cos\Omega t+B\sin\Omega t)\\
- \text{Critical}&\alpha=\omega_0&(A+Bt)e^{-\alpha t}\\
- \text{Overdamped}&\alpha>\omega_0&Ae^{\lambda_+t}+Be^{\lambda_-t}
- \end{array}
-\]
-where \(\Omega=\sqrt{\omega_0^2-\alpha^2}\) in the first case.
-For overdamping, both real roots are negative. In all cases
-the displacement tends to zero.
-
-\begin{center}
-\begin{tikzpicture}[x=1.0cm,y=1.45cm,font=\small,>=stealth]
- \draw[->] (0,0)--(6.25,0) node[right] {\(t\)};
- \draw[->] (0,-.45)--(0,1.25) node[above] {\(x\)};
- \draw[thick,domain=0:6,samples=90]
-     plot(\x,{exp(-.32*\x)*(cos(deg(.9474*\x))+.33776*sin(deg(.9474*\x)))});
- \draw[thick,dashed,domain=0:6,samples=70] plot(\x,{(1+\x)*exp(-\x)});
- \draw[black!55,thick,domain=0:6,samples=70]
-     plot(\x,{1.17082*exp(-.381966*\x)-.17082*exp(-2.618034*\x)});
- \node[right] at (6,.14) {\scriptsize overdamped};
- \node[above] at (2.65,.33) {\scriptsize critical};
- \node[below] at (3.2,-.34) {\scriptsize underdamped};
-\end{tikzpicture}
-\par\smallskip{\small Example solutions with \(\omega_0=1\),
-\(x(0)=1,\dot x(0)=0\), and different damping coefficients.}
-\end{center}
-
-The energy of the linear oscillator satisfies
-\[
- E=\tfrac12m\dot x^2+\tfrac12m\omega_0^2x^2,\qquad
- \boxed{\dot E=-2m\alpha\dot x^2\le0.}
-\]
-Unlike a position-dependent conservative force, passive drag
-breaks time-reversal invariance: for \(y(t)=x(-t)\), the equation
-becomes \(\ddot y-2\alpha\dot y+\omega_0^2y=0\), with negative
-damping. The time reverse is not a solution of the same
-passively damped equation in general.
