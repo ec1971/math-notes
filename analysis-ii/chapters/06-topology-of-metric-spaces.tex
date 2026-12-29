@@ -1,0 +1,416 @@
+% !TeX root = ../main.tex
+% Primary: Daniel Naylor, Analysis and Topology, pp. 35--42.
+\section{Topology of metric spaces}
+\label{ana:ii-metric-topology}
+
+\subsection{Homeomorphisms}
+
+Different metrics can give the same notions of convergence
+and continuity. We now isolate the properties that do not
+depend on the particular choice of distance.
+
+\begin{defi}
+A homeomorphism between metric spaces \(X,Y\) is a continuous
+bijection \(f:X\to Y\) whose inverse is also continuous.
+If such a map exists, the spaces are homeomorphic.
+\end{defi}
+Homeomorphism defines an equivalence relation between spaces.
+
+\begin{eg}
+\begin{enumerate}
+ \item On \(\mathbb R^n\),
+ \[
+  d_\infty(x,y)\le d_1(x,y)\le n d_\infty(x,y).
+ \]
+ The identity map from \((\mathbb R^n,d_1)\) to
+ \((\mathbb R^n,d_\infty)\) and its inverse are continuous,
+ so it is a homeomorphism. Similarly the Euclidean metric
+ gives a space homeomorphic to both.
+ \item More generally, let \((X,d),(Y,e)\) be metric spaces
+ and \(f:X\to Y\) a bijection. If there exist constants
+ \(A,B>0\) such that for all \(x,y\in X\),
+ \[
+  e(f(x),f(y))\le A d(x,y),\qquad
+  d(x,y)\le B e(f(x),f(y)),
+ \]
+ then \(f\) and \(f^{-1}\) are continuous, so \(f\) is a
+ homeomorphism.
+ \item The map \(f:(-\pi/2,\pi/2)\to\mathbb R\),
+ \(f(x)=\tan x\), is a homeomorphism with the usual
+ metrics. However, no constant \(A\) satisfies
+ \[
+  |\tan x-\tan y|\le A|x-y|
+ \]
+ for all \(x,y\in(-\pi/2,\pi/2)\). The conditions in the
+ preceding example are sufficient, not necessary.
+\end{enumerate}
+\end{eg}
+
+\begin{prop}
+Let \(f:X\to V\) and \(g:Y\to W\) be homeomorphisms
+between metric spaces.
+\begin{enumerate}
+ \item \(x_n\to x\) in \(X\) if and only if
+ \(f(x_n)\to f(x)\) in \(V\).
+ \item For a map \(h:X\to Y\), continuity of \(h\) at
+ \(a\in X\) is equivalent to continuity of
+ \(g\circ h\circ f^{-1}\) at \(f(a)\in V\).
+\end{enumerate}
+\end{prop}
+\begin{proof}
+\begin{enumerate}
+ \item The forward implication follows from continuity
+ of \(f\), and the reverse from continuity of \(f^{-1}\):
+ \[
+  x_n=f^{-1}(f(x_n))\to f^{-1}(f(x))=x.
+ \]
+ \item If \(h\) is continuous at \(a\), continuity of
+ compositions gives continuity of \(g\circ h\circ f^{-1}\)
+ at \(f(a)\). Conversely write
+ \[
+  h=g^{-1}\circ(g\circ h\circ f^{-1})\circ f
+ \]
+ and apply the same reasoning.
+\end{enumerate}
+\end{proof}
+
+\subsection{Open balls, open sets and neighbourhoods}
+
+\begin{defi}
+For a metric space \((X,d)\), a point \(a\in X\) and
+\(\varepsilon>0\), the open ball of radius \(\varepsilon\)
+about \(a\) is
+\[
+ B_\varepsilon(a)=\{x\in X:d(x,a)<\varepsilon\}.
+\]
+\end{defi}
+
+For a map \(f:(X,d)\to(Y,e)\), continuity at \(a\) can
+be reformulated in terms of balls:
+\begin{align*}
+ &\forall\varepsilon>0\ \exists\delta>0,\quad
+   d(x,a)<\delta\implies e(f(x),f(a))<\varepsilon\\
+ \iff{}&\forall\varepsilon>0\ \exists\delta>0,\quad
+   x\in B_\delta(a)\implies f(x)\in B_\varepsilon(f(a))\\
+ \iff{}&\forall\varepsilon>0\ \exists\delta>0,\quad
+   f(B_\delta(a))\subseteq B_\varepsilon(f(a))\\
+ \iff{}&\forall\varepsilon>0\ \exists\delta>0,\quad
+   B_\delta(a)\subseteq f^{-1}(B_\varepsilon(f(a))).
+\end{align*}
+Here \(f^{-1}(S)\) denotes the preimage of a set, whether
+or not \(f\) is invertible. The radii still require a metric.
+
+\begin{defi}
+A subset \(G\) of a metric space \(X\) is open if
+\[
+ \forall x\in G\ \exists\varepsilon>0,\qquad
+ B_\varepsilon(x)\subseteq G.
+\]
+A subset \(N\subseteq X\) is a neighbourhood of \(a\in X\)
+if there is an open set \(G\) with \(a\in G\subseteq N\).
+\end{defi}
+
+\begin{remark}
+\begin{enumerate}
+ \item An open set contains all sufficiently nearby points
+ of each of its points. A neighbourhood of \(a\) contains
+ all sufficiently nearby points of \(a\).
+ \item Every open ball \(B_\varepsilon(a)\) is open:
+ if \(x\in B_\varepsilon(a)\), put \(\delta=d(x,a)<\varepsilon\).
+ By the triangle inequality,
+ \[
+  B_{\varepsilon-\delta}(x)\subseteq B_\varepsilon(a).
+ \]
+ \item Every open set containing \(a\) is a neighbourhood
+ of \(a\), but a neighbourhood need not itself be open.
+ In \(\mathbb R\), both \([-1,1]\) and
+ \([-1,1]\cup\{396\}\) are neighbourhoods of zero, since
+ they contain the open interval \((-1,1)\).
+ \item A set \(N\) is a neighbourhood of \(a\) if and only
+ if \(B_\varepsilon(a)\subseteq N\) for some \(\varepsilon>0\).
+ Indeed, an open ball is open and contains its centre;
+ conversely an open set \(G\) with \(a\in G\subseteq N\)
+ contains such a ball.
+ \item A set is open if and only if it is a neighbourhood
+ of each of its points.
+\end{enumerate}
+\end{remark}
+
+\subsection{Continuity in terms of open sets}
+
+\begin{prop}
+Let \(X,Y\) be metric spaces, and \(f:X\to Y\).
+\begin{enumerate}
+ \item \(f\) is continuous at \(a\in X\) if and only if
+ for every neighbourhood \(N\) of \(f(a)\), the preimage
+ \(f^{-1}(N)\) is a neighbourhood of \(a\).
+ \item \(f\) is continuous if and only if for every open
+ set \(G\subseteq Y\), the preimage \(f^{-1}(G)\) is open in \(X\).
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(i) \(\Rightarrow\): Let \(N\) be a neighbourhood of \(f(a)\).
+For some \(\varepsilon>0\), \(B_\varepsilon(f(a))\subseteq N\).
+By continuity at \(a\), there is \(\delta>0\) with
+\[
+ B_\delta(a)\subseteq f^{-1}(B_\varepsilon(f(a)))
+                  \subseteq f^{-1}(N).
+\]
+Thus \(f^{-1}(N)\) is a neighbourhood of \(a\).
+
+\(\Leftarrow\): Given \(\varepsilon>0\), the ball
+\(B_\varepsilon(f(a))\) is a neighbourhood of \(f(a)\).
+By assumption its preimage contains a ball \(B_\delta(a)\),
+which is precisely the continuity condition.
+
+(ii) \(\Rightarrow\): Let \(G\subseteq Y\) be open and
+\(a\in f^{-1}(G)\). Then \(G\) is a neighbourhood of
+\(f(a)\), hence by (i), \(f^{-1}(G)\) is a neighbourhood of
+\(a\). This holds for every point of \(f^{-1}(G)\), so
+\(f^{-1}(G)\) is open.
+
+\(\Leftarrow\): Given \(a\in X\), let \(N\) be a
+neighbourhood of \(f(a)\). Choose open \(G\) such that
+\(f(a)\in G\subseteq N\). Then
+\[
+ a\in f^{-1}(G)\subseteq f^{-1}(N),
+\]
+where \(f^{-1}(G)\) is open by assumption. Thus \(f^{-1}(N)\)
+is a neighbourhood of \(a\), and (i) gives continuity at
+\(a\). Since \(a\) was arbitrary, \(f\) is continuous.
+\end{proof}
+
+Continuity is therefore expressible entirely through open sets.
+In particular, a homeomorphism \(f:X\to Y\) preserves open
+sets in both directions:
+\[
+ G\subseteq X\text{ open}\iff f(G)\subseteq Y\text{ open}.
+\]
+Indeed \(f(G)=(f^{-1})^{-1}(G)\), and
+\(G=f^{-1}(f(G))\).
+
+\subsection{Topological properties}
+
+A property is topological if it is preserved by homeomorphisms.
+
+\paragraph{Sequential compactness.}
+Let \(f:X\to Y\) be a homeomorphism, and suppose \(X\) is
+sequentially compact. Given a sequence \((y_n)\) in \(Y\),
+the sequence \((f^{-1}(y_n))\) in \(X\) has a convergent
+subsequence, say \(f^{-1}(y_{n_j})\to x\in X\). By continuity,
+\[
+ y_{n_j}=f(f^{-1}(y_{n_j}))\longrightarrow f(x)\in Y.
+\]
+So \(Y\) is sequentially compact. Applying the argument
+to \(f^{-1}\) gives the converse. Thus sequential
+compactness is a topological property.
+
+\paragraph{Completeness.}
+The spaces \((0,1)\) and \(\mathbb R\), with their usual
+metrics, are homeomorphic (rescale the interval in the tangent
+example). But \(\mathbb R\) is complete whereas \((0,1)\)
+is not. Completeness is not a topological property: being
+Cauchy is not preserved by homeomorphisms.
+
+\begin{remark}
+For a sequence \((x_n)\) in a metric space \(X\), and
+\(x\in X\),
+\begin{align*}
+ x_n\to x
+ &\iff \forall\varepsilon>0\ \exists k\ \forall n\ge k,
+             \quad d(x_n,x)<\varepsilon\\
+ &\iff \forall\varepsilon>0\ \exists k\ \forall n\ge k,
+             \quad x_n\in B_\varepsilon(x)\\
+ &\iff \text{every neighbourhood of }x
+             \text{ contains all sufficiently late }x_n.
+\end{align*}
+Convergence is thus expressible solely in terms of
+neighbourhoods, unlike the Cauchy condition.
+\end{remark}
+
+\subsection{Compactness and open covers}
+
+Sequential compactness can already be described in terms
+of neighbourhoods via convergence. There is also a direct
+formulation using open sets.
+
+\begin{defi}
+An open cover of a metric space \(X\) is a collection
+\(\mathcal C\) of open subsets of \(X\) with
+\[
+ X=\bigcup_{G\in\mathcal C}G.
+\]
+A subcover is a subcollection that still covers \(X\).
+The space \(X\) is compact if every open cover has a
+finite subcover.
+\end{defi}
+
+\begin{eg}[Heine--Borel theorem]
+The interval \([0,1]\) with the usual metric is compact.
+\end{eg}
+\begin{proof}
+Let \(\mathcal C\) be an open cover of \([0,1]\). Set
+\[
+ A=\left\{x\in[0,1]:
+ \begin{array}{l}
+ \text{there is a finite }\mathcal B\subseteq\mathcal C
+ \text{ with }[0,x]\subseteq\displaystyle\bigcup_{G\in\mathcal B}G
+ \end{array}\right\}.
+\]
+Choose \(G\in\mathcal C\) containing zero; then \(0\in A\).
+As \(A\subseteq[0,1]\), it has a supremum \(\sigma\).
+Since \(G\) is open, \([0,\varepsilon)\subseteq G\) for
+some \(0<\varepsilon<1\), and \(\varepsilon/2\in A\).
+In particular \(\sigma>0\).
+
+Suppose \(\sigma<1\). Choose \(G'\in\mathcal C\) containing
+\(\sigma\), and \(\varepsilon>0\) small enough that
+\[
+ (\sigma-\varepsilon,\sigma+\varepsilon)\subseteq G',
+ \qquad 0<\sigma-\varepsilon<\sigma+\varepsilon<1.
+\]
+By definition of the supremum choose \(x\in A\) with
+\(\sigma-\varepsilon<x\le\sigma\).
+There is a finite \(\mathcal B\subseteq\mathcal C\)
+covering \([0,x]\). Now
+\[
+ [0,\sigma+\varepsilon/2]
+ \subseteq\bigcup_{H\in\mathcal B\cup\{G'\}}H.
+\]
+Thus \(\sigma+\varepsilon/2\in A\), a contradiction.
+Hence \(\sigma=1\).
+
+Finally choose \(G''\in\mathcal C\) containing \(1\).
+As \(G''\) is open in \([0,1]\), it contains
+\((1-\varepsilon,1]\) for some \(\varepsilon>0\).
+Choose \(x\in A\cap(1-\varepsilon,1]\) and a corresponding
+finite collection \(\mathcal B\) covering \([0,x]\).
+Then \(\mathcal B\cup\{G''\}\) is a finite subcover
+of \([0,1]\).
+\end{proof}
+
+\begin{thm}
+For any metric space \(X\), the following are equivalent:
+\begin{enumerate}
+ \item \(X\) is compact.
+ \item \(X\) is sequentially compact.
+ \item \(X\) is complete and totally bounded.
+\end{enumerate}
+If \(X\subseteq\mathbb R^n\) has the Euclidean metric, these
+are also equivalent to \(X\) being closed and bounded in
+\(\mathbb R^n\).
+\end{thm}
+\begin{proof}
+Chapter~\ref{ana:ii-sequential-compactness} establishes
+the equivalences involving sequential compactness, completeness
+and boundedness. It remains to show (i) \(\iff\) (ii).
+
+\paragraph{(i) implies (ii).}
+Suppose \(X\) is not sequentially compact. Take a sequence
+\((x_n)\) with no convergent subsequence. For every \(a\in X\)
+there must be an open neighbourhood \(G_a\) of \(a\)
+containing \(x_n\) for only finitely many indices \(n\).
+Otherwise, at some \(a\) each ball \(B_{1/j}(a)\) contains
+infinitely many terms, and we could choose increasing indices
+\(n_j\) with \(x_{n_j}\in B_{1/j}(a)\), giving
+\(x_{n_j}\to a\), a contradiction.
+
+The collection \(\{G_a:a\in X\}\) covers \(X\). But any
+finite subcollection covers \(x_n\) for only finitely many
+indices, so cannot cover \(X\). Hence \(X\) is not compact.
+
+\paragraph{(ii) implies (i).}
+Let \(X\) be sequentially compact and \(\mathcal C\) an
+open cover of \(X\). We first claim that there exists
+\(\delta>0\) such that
+\[
+ \forall a\in X\ \exists G\in\mathcal C,\qquad
+ B_\delta(a)\subseteq G.
+\]
+If not, for each \(n\ge1\) choose \(x_n\in X\) such that
+\(B_{1/n}(x_n)\) is contained in no member of \(\mathcal C\).
+Sequential compactness provides a subsequence
+\(x_{n_j}\to a\in X\). Choose \(G\in\mathcal C\)
+with \(a\in G\) and \(\varepsilon>0\) with
+\(B_\varepsilon(a)\subseteq G\).
+For sufficiently large \(j\),
+\[
+ d(x_{n_j},a)<\frac\varepsilon2,
+ \qquad \frac1{n_j}<\frac\varepsilon2.
+\]
+The triangle inequality then gives
+\[
+ B_{1/n_j}(x_{n_j})\subseteq B_\varepsilon(a)\subseteq G,
+\]
+a contradiction. This proves the claim.
+
+Take such a \(\delta\). By total boundedness, there is a
+finite set \(A\subseteq X\) such that
+\[
+ X=\bigcup_{a\in A}B_\delta(a).
+\]
+For each \(a\in A\) choose \(G_a\in\mathcal C\) with
+\(B_\delta(a)\subseteq G_a\). Then \(\{G_a:a\in A\}\)
+is a finite subcover, as required.
+\end{proof}
+
+\subsection{Properties of open sets}
+
+\begin{prop}
+Let \(X\) be a metric space and \(G\subseteq X\).
+Then \(G\) is open if and only if its complement
+\(F=X\setminus G\) is closed.
+\end{prop}
+\begin{proof}
+\(\Rightarrow\): If \(F\) is not closed, there is a sequence
+\((x_n)\) in \(F\) converging to \(x\in G\).
+Every neighbourhood of \(x\) contains all sufficiently
+late terms, whereas no term is in \(G\). Thus \(G\)
+cannot be a neighbourhood of \(x\), and is not open.
+
+\(\Leftarrow\): If \(G\) is not open, there is an \(x\in G\)
+such that \(B_\varepsilon(x)\cap F\ne\varnothing\) for all
+\(\varepsilon>0\). Choose \(x_n\in B_{1/n}(x)\cap F\).
+Then \(x_n\to x\notin F\), so \(F\) is not closed.
+\end{proof}
+
+\begin{prop}
+For a metric space \(X\), let
+\(\tau=\{G\subseteq X:G\text{ is open}\}\).
+Then
+\begin{enumerate}
+ \item \(\varnothing,X\in\tau\).
+ \item If \(\mathcal S\subseteq\tau\), then
+ \(\displaystyle\bigcup_{G\in\mathcal S}G\in\tau\).
+ \item If \(G_1,\ldots,G_n\in\tau\), then
+ \(\displaystyle\bigcap_{i=1}^nG_i\in\tau\).
+\end{enumerate}
+In other words, arbitrary unions and finite intersections of
+open sets are open.
+\end{prop}
+\begin{remark}
+Finiteness of the intersection is essential. Each
+\((-1/n,1/n)\) is open in \(\mathbb R\), but
+\[
+ \bigcap_{n=1}^\infty(-1/n,1/n)=\{0\}
+\]
+is not open.
+\end{remark}
+\begin{proof}
+(i) is immediate.
+
+(ii) Put \(H=\bigcup_{G\in\mathcal S}G\).
+For any \(a\in H\), there is a \(G\in\mathcal S\) containing
+\(a\). Since \(G\) is open and \(G\subseteq H\), the set
+\(H\) is a neighbourhood of \(a\). Thus \(H\) is open.
+
+(iii) Put \(J=\bigcap_{i=1}^nG_i\). If \(a\in J\),
+then for each \(i\) there exists \(\delta_i>0\) with
+\(B_{\delta_i}(a)\subseteq G_i\).
+Take \(\delta=\min_i\delta_i>0\). Then
+\[
+ B_\delta(a)=\bigcap_{i=1}^nB_{\delta_i}(a)
+           \subseteq\bigcap_{i=1}^nG_i=J.
+\]
+Thus \(J\) is open.
+\end{proof}
