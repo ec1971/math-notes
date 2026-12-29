@@ -31,8 +31,9 @@ the scalar angle alone.
 For an instantaneous rotation about a line through the origin,
 let \(\boldsymbol\omega=\omega\widehat{\mathbf n}\), where
 \(\omega\ge0\) is the angular speed and \(\widehat{\mathbf n}\)
-points along the rotation axis according to the right-hand rule.
-Then
+points along the rotation axis according to the right-hand rule
+(curl the fingers in the sense of rotation; the thumb gives
+\(\widehat{\mathbf n}\)). Then
 \[
  \boxed{\dot{\mathbf x}=\boldsymbol\omega\times\mathbf x.}
 \]
@@ -44,16 +45,16 @@ and sense of rotation. Its dimensions are \(T^{-1}\).
 \begin{tikzpicture}[scale=1.05,font=\small,>=stealth]
  \coordinate (O) at (0,0);
  \coordinate (C) at (0,1.45);
- \coordinate (P) at (1.35,1.87);
+ \coordinate (P) at ({1.50*cos(40)},{1.45+.56*sin(40)});
  \draw[->] (0,-.45)--(0,2.95) node[above] {\(\widehat{\mathbf n}\)};
  \draw[black!55] (C) ellipse (1.50 and .56);
  \draw[->,thick] (O)--(P) node[midway,below right] {\(\mathbf x\)};
  \draw[dashed] (C)--(P) node[midway,above left] {\(d\)};
- \draw[->,thick] (P)--++(-.72,.34) node[above right] {\(\dot{\mathbf x}\)};
+ \draw[->,thick] (P)--++({-1.1*sin(40)},{1.1*.56/1.50*cos(40)}) node[above right] {\(\dot{\mathbf x}\)};
  \draw[->,very thick] (0,2.0)--(0,2.7) node[right] {\(\boldsymbol\omega\)};
  \fill (O) circle(1.6pt) node[below left] {\(O\)};
  \fill (P) circle(1.6pt);
- \draw (0,.48) arc[start angle=90,end angle=54,radius=.48];
+ \draw (0,.48) arc[start angle=90,end angle=57.5,radius=.48];
  \node at (.20,.57) {\(\phi\)};
 \end{tikzpicture}
 \end{center}
@@ -64,10 +65,10 @@ The particle therefore has speed
 \[
  \boxed{|\dot{\mathbf x}|=\omega d.}
 \]
-Particles at different distances from the axis have different
-speeds, even though their angular velocity is identical.
+Its kinetic energy is \(T=\tfrac12 m\omega^2d^2\).
+Particles farther from the axis move faster.
 
-\subsubsection{Why one angular velocity describes the body}
+\paragraph{Rotation of a rigid body.}
 
 For pure rotation about an origin, all particles satisfy
 \(\dot{\mathbf x}_i=\boldsymbol\omega\times\mathbf x_i\)
@@ -82,31 +83,6 @@ rigidity:
      [\boldsymbol\omega\times(\mathbf x_i-\mathbf x_j)]=0.
  \end{aligned}
 \]
-
-\paragraph{Connection with rotation matrices.}
-For a body with an origin fixed in the body, write its
-relative position vectors as \(\mathbf y_i(t)=Q(t)\mathbf y_i(0)\),
-where \(Q(t)\) is a rotation matrix. Such a representation
-follows from rigidity: the relative scalar products are
-preserved, since distances are fixed. Differentiating
-\(QQ^\top=I\) shows
-\[
- \dot Q Q^\top+Q\dot Q^\top=0.
-\]
-Thus \(S=\dot Q Q^\top\) is skew-symmetric. Every real
-skew-symmetric \(3\times3\) matrix has the form
-\[
- S=\begin{pmatrix}
- 0&-\omega_3&\omega_2\\
- \omega_3&0&-\omega_1\\
- -\omega_2&\omega_1&0
- \end{pmatrix},\qquad S\mathbf y=\boldsymbol\omega\times\mathbf y.
-\]
-Since \(\dot{\mathbf y}_i=\dot Q Q^\top\mathbf y_i\),
-all particles obey
-\(\dot{\mathbf y}_i=\boldsymbol\omega\times\mathbf y_i\).
-This is the infinitesimal version of a rotation matrix,
-and explains why a common angular velocity exists.
 
 \subsection{Moment of inertia}
 
@@ -151,7 +127,7 @@ Then
           =I_{\widehat{\mathbf n}}\omega_\parallel.}
 \]
 If the axis passes through a fixed point in an inertial
-frame, the torque equation implies
+frame and the total internal torque vanishes, then
 \[
  \boxed{\tau_\parallel=I_{\widehat{\mathbf n}}\dot\omega_\parallel.}
 \]
@@ -197,7 +173,7 @@ Then
         =\int_{\mathcal B}|\widehat{\mathbf n}\times\mathbf x|^2
                           \rho\,dV.}
 \]
-For a thin two-dimensional body (a lamina), use
+For a lamina (a two-dimensional body), use
 \(dm=\rho\,dA\), where \(\rho\) is surface mass density.
 For a thin rod or hoop, use \(dm=\lambda\,ds\), where
 \(\lambda\) is linear mass density. In each case the
@@ -283,22 +259,36 @@ perpendicular axes through a common point,
  \boxed{I_z=I_x+I_y.}
 \]
 \end{thm}
+\begin{center}
+\begin{tikzpicture}[scale=1,font=\small,>=stealth]
+ \filldraw[fill=black!10] (-1.6,-.25)..controls (-1.3,-.82) and (-.3,-.72)..(.15,-.48)
+  ..controls (.95,-.82) and (1.65,-.4)..(1.45,.02)
+  ..controls (1.85,.5) and (.75,.8)..(.1,.48)
+  ..controls (-.55,.85) and (-1.7,.5)..(-1.6,-.25);
+ \draw[->] (-1.85,0)--(2.05,0) node[right] {\(x\)};
+ \draw[->] (-.85,-.52)--(1.3,.79) node[above right] {\(y\)};
+ \draw[->] (0,0)--(0,1.55) node[above] {\(z\)};
+ \fill (0,0) circle(1.3pt) node[below] {\(O\)};
+\end{tikzpicture}
+\end{center}
 \begin{proof}
-A mass element at \((x,y,0)\) has squared perpendicular
-distances \(y^2,\ x^2,\ x^2+y^2\) from the three axes.
-Hence
+For a mass element at \((x,y,0)\), the squared distances
+to the \(x\)-, \(y\)- and \(z\)-axes are respectively
+\(y^2\), \(x^2\) and \(x^2+y^2\). Hence
 \[
- I_x=\int y^2\,dm,\quad I_y=\int x^2\,dm,\quad
+ \begin{gathered}
+ I_x=\int y^2\,dm,\qquad I_y=\int x^2\,dm,\\
  I_z=\int(x^2+y^2)\,dm=I_x+I_y.
+ \end{gathered}
 \]
 \end{proof}
-This does not require uniform density or the common origin
-to be the centre of mass. The planar restriction is essential:
-for a three-dimensional body \(I_x+I_y-I_z=2\int z^2\,dm\).
+For a uniform disc, symmetry gives \(I_x=I_y\), so
+\(I_z=2I_x\), as in the preceding calculation.
 
 \begin{eg}[Solid uniform sphere]
-For a sphere of radius \(a\), density \(\rho=3M/(4\pi a^3)\),
-choose the central rotation axis along \(z\). In spherical
+Take a sphere of radius \(a\) and density
+\(\rho=3M/(4\pi a^3)\).
+Choose its central rotation axis along \(z\). In spherical
 polar coordinates \((r,\theta,\phi)\), with \(\theta\)
 the angle from the positive \(z\)-axis,
 \[
@@ -316,9 +306,11 @@ Therefore
     =\boxed{\frac25Ma^2}.
  \end{aligned}
 \]
-The angular integral follows from \(u=\cos\theta\):
-\(\int_0^\pi\sin^3\theta\,d\theta
-=\int_{-1}^{1}(1-u^2)\,du=4/3\).
+For the angular integral, substitute \(u=\cos\theta\):
+\[
+ \int_0^\pi\sin^3\theta\,d\theta
+ =\int_{-1}^{1}(1-u^2)\,du=\frac43.
+\]
 
 \begin{center}
 \begin{tikzpicture}[scale=1,font=\small,>=stealth]
@@ -349,6 +341,21 @@ has squared distance to the new axis
  d_\perp^2=(r\cos\theta-a)^2+(r\sin\theta)^2
           =r^2+a^2-2ar\cos\theta.
 \]
+\begin{center}
+\begin{tikzpicture}[scale=1.1,font=\small,>=stealth]
+ \draw[fill=black!8] (0,0) circle(1.25);
+ \coordinate (P) at (60:.9);
+ \coordinate (A) at (1.25,0);
+ \draw (0,0)--(A) node[midway,below] {\(a\)};
+ \draw[->] (0,0)--(P) node[midway,above left] {\(r\)};
+ \draw[dashed] (A)--(P) node[midway,above right] {\(d_\perp\)};
+ \draw (.32,0) arc[start angle=0,end angle=60,radius=.32];
+ \node at (.40,.23) {\(\theta\)};
+ \fill (0,0) circle(1.3pt) node[below left] {\(O\)};
+ \fill (P) circle(1.3pt);
+ \node[right] at (A) {\(\odot\) new axis};
+\end{tikzpicture}
+\end{center}
 Thus
 \[
  I=\rho\int_0^a\int_0^{2\pi}
@@ -416,24 +423,8 @@ Multiply by \(m_i\) and sum:
  \fill (P) circle(1.5pt);
 \end{tikzpicture}
 \end{center}
-For a fixed axis direction, the centre-of-mass axis minimises
-the inertia among parallel axes. To shift between two
-non-central parallel axes, apply the theorem to each relative
-to the central axis rather than treating one as central.
-
-\begin{eg}[Uniform thin rod]
-For a rod of length \(L\), mass \(m\), and an axis through one
-end perpendicular to the rod, the linear density is \(m/L\),
-so
-\[
- I_{\rm end}=\frac mL\int_0^L s^2\,ds=\frac13mL^2.
-\]
-For the parallel axis through the centre,
-\[
- \boxed{I_{\rm cm}=I_{\rm end}-m(L/2)^2=\frac1{12}mL^2.}
-\]
-These will be used for the swinging rod.
-\end{eg}
+For the disc about a perpendicular axis at its rim,
+the theorem immediately gives \(I=\tfrac12Ma^2+Ma^2=\tfrac32Ma^2\).
 
 \subsection{The inertia tensor (non-examinable)}
 
@@ -478,91 +469,18 @@ In components,
  \mathcal I_{ab}=\sum_i m_i
         (|\mathbf x_i|^2\delta_{ab}-(x_i)_a(x_i)_b).
 \]
-Similarly the vector triple-product identity gives
-\[
- \begin{aligned}
- \mathbf L
- &=\sum_i m_i\mathbf x_i\times(\boldsymbol\omega\times\mathbf x_i)\\
- &=\sum_i m_i\bigl[
-        |\mathbf x_i|^2\boldsymbol\omega
-                  -(\mathbf x_i\cdot\boldsymbol\omega)\mathbf x_i\bigr]\\
- &=\mathcal I\boldsymbol\omega.
- \end{aligned}
-\]
-Finally, setting \(\boldsymbol\omega=\omega\widehat{\mathbf n}\)
-and comparing the energy with \(\tfrac12I_{\widehat{\mathbf n}}\omega^2\)
+Setting \(\boldsymbol\omega=\omega\widehat{\mathbf n}\)
+and comparing with \(\tfrac12 I_{\widehat{\mathbf n}}\omega^2\)
 gives the scalar inertia formula.
+The vector triple-product identity gives
+\[
+ \mathbf L=\sum_i m_i\mathbf x_i\times
+ (\boldsymbol\omega\times\mathbf x_i)
+ =\mathcal I\boldsymbol\omega.
+\]
 \end{proof}
-Written as a matrix in Cartesian coordinates
-\(\mathbf x_i=(x_i,y_i,z_i)^\top\), the tensor is
-\[
- \mathcal I=\sum_i m_i
- \begin{pmatrix}
- y_i^2+z_i^2&-x_i y_i&-x_i z_i\\
- -y_i x_i&x_i^2+z_i^2&-y_i z_i\\
- -z_i x_i&-z_i y_i&x_i^2+y_i^2
- \end{pmatrix}.
-\]
-Its diagonal entries are the moments of inertia about the
-three coordinate axes. Off-diagonal entries encode couplings
-between different directions of rotation. Replace sums by
-mass integrals for continuous bodies.
-
-\subsubsection{Principal axes}
-
-Since \(\mathcal I\) is real symmetric, the spectral theorem
-(Vectors and Matrices) gives an orthonormal eigenbasis
-\(\mathbf e_1,\mathbf e_2,\mathbf e_3\). These directions
-are called the principal axes, and their eigenvalues
-\(I_1,I_2,I_3\) the principal moments of inertia.
-They are nonnegative because
-\[
- \boldsymbol\omega^\top\mathcal I\boldsymbol\omega
-   =\sum_i m_i|\boldsymbol\omega\times\mathbf x_i|^2\ge0.
-\]
-In principal-axis coordinates,
-\[
- \begin{pmatrix}L_1\\L_2\\L_3\end{pmatrix}
- =\begin{pmatrix}I_1&0&0\\0&I_2&0\\0&0&I_3\end{pmatrix}
-  \begin{pmatrix}\omega_1\\\omega_2\\\omega_3\end{pmatrix},
- \qquad
- T=\frac12\sum_{a=1}^3 I_a\omega_a^2.
-\]
-Thus \(\mathbf L\parallel\boldsymbol\omega\) when rotation
-is about a principal axis, but not in general.
-
-\begin{eg}[Uniform circular disc]
-In axes through the centre, with \(z\) perpendicular to
-the disc, symmetry makes the off-diagonal entries vanish.
-The earlier calculations give
-\[
- \mathcal I=\frac{Ma^2}{4}
- \begin{pmatrix}1&0&0\\0&1&0\\0&0&2\end{pmatrix}.
-\]
-For rotation about a direction making angle \(\beta\) with
-the perpendicular axis, take
-\(\widehat{\mathbf n}=(\sin\beta,0,\cos\beta)^\top\).
-Then
-\[
- I_{\widehat{\mathbf n}}=\frac{Ma^2}{4}
-                  (\sin^2\beta+2\cos^2\beta).
-\]
-For an oblique axis, \(\boldsymbol\omega=\omega\widehat{\mathbf n}\)
-but \(\mathbf L=(Ma^2\omega/4)(\sin\beta,0,2\cos\beta)^\top\);
-these are generally not parallel.
-\end{eg}
-The inertia tensor depends on the chosen origin. For a
-fixed origin attached to the body, its matrix in body-fixed
-axes is constant. If the body rotates by \(Q\) relative
-to fixed spatial axes, then
-\[
- \mathcal I_{\rm spatial}=Q\mathcal I_{\rm body}Q^\top.
-\]
-This follows by substituting \(\mathbf x_i=Q\mathbf y_i\)
-in the tensor definition. It is a change of matrix
-representation of the same geometric inertia map; one
-must not treat its spatial components as constant during
-a general rotation.
+In general \(\mathbf L=\mathcal I\boldsymbol\omega\) need
+not be parallel to \(\boldsymbol\omega\).
 
 \subsection{Motion of a rigid body}
 
@@ -579,26 +497,6 @@ Thus the velocity of any point of the body is
 In particular a body is not in general rotating about a fixed
 point in the laboratory frame even if its angular velocity
 is well-defined.
-
-\begin{center}
-\begin{tikzpicture}[scale=1,font=\small,>=stealth]
- \coordinate (R) at (0,0);
- \coordinate (P) at (1.0,.60);
- \draw[fill=black!8] (0,0) ellipse (1.5 and 1.0);
- \draw[->] (R)--(P) node[midway,below right] {\(\mathbf y_i\)};
- \draw[->,thick] (R)--++(1.12,0) node[below right] {\(\dot{\mathbf R}\)};
- \draw[->,thick] (P)--++(1.12,0) node[below right] {\(\dot{\mathbf R}\)};
- \draw[->,thick] (P)--++(-.42,.70)
-         node[above left] {\(\boldsymbol\omega\times\mathbf y_i\)};
- \draw[dashed] (2.12,.60)--(1.70,1.30)--(.58,1.30);
- \draw[->,very thick] (P)--(1.70,1.30)
-         node[above right] {\(\dot{\mathbf r}_i\)};
- \fill (R) circle(1.7pt) node[below left] {\(C\)};
- \fill (P) circle(1.7pt) node[above] {\(P\)};
-\end{tikzpicture}
-\par\smallskip{\small The laboratory velocity is the vector sum
-of the centre-of-mass velocity and the rotational velocity.}
-\end{center}
 
 \begin{prop}[Kinetic energy of a translating and rotating body]
 For a rigid body of mass \(M\),
@@ -620,38 +518,6 @@ The relative velocities are
 By the pure rotation result, the second term is
 \(\tfrac12 I_{\rm cm}\omega^2\).
 \end{proof}
-Equivalently the second term is
-\(\tfrac12\boldsymbol\omega^\top\mathcal I_{\rm cm}\boldsymbol\omega\).
-The angular momentum likewise separates as
-\(\mathbf L=\mathbf R\times M\dot{\mathbf R}
-+\mathcal I_{\rm cm}\boldsymbol\omega\).
-
-\paragraph{Equations of motion.}
-The results of Chapter 5 give the translational and rotational
-equations about the centre of mass,
-\[
- \boxed{M\ddot{\mathbf R}=\mathbf F_{\rm ext},\qquad
-        \dot{\mathbf L}_{\rm cm}=\boldsymbol\tau_{\rm cm}.}
-\]
-Here the torque is the sum of the moments of external forces
-about the centre of mass, assuming no net internal torque.
-For planar rotation about a fixed direction, these equations
-reduce to the familiar force law \(M\ddot x=F_x\) and scalar
-torque law \(I_{\rm cm}\ddot\theta=\tau_\parallel\).
-In general three-dimensional rotation, use the vector
-angular momentum law rather than replacing
-\(\dot{\mathbf L}_{\rm cm}\) by a scalar multiple of angular
-acceleration.
-
-In a uniform gravitational field, with upward coordinate \(z\),
-\[
- V=\sum_i m_i g z_i=g\sum_i m_i z_i
-  =\boxed{MgR_z}.
-\]
-Thus gravity contributes the same potential energy as if the
-body's total mass were placed at its centre of mass. Internal
-pair potentials depending only on fixed distances are constant.
-
 \subsubsection{Rotation with respect to another point}
 
 \begin{prop}
@@ -750,26 +616,10 @@ tangent to the circumference about \(C\). This gives
 \(v_P=2a\omega\) at the top and zero at \(A\), as expected.
 \end{eg}
 
-\paragraph{Why static friction need not dissipate energy.}
-In ideal rolling on a stationary surface, the contact force acts
-at a material point of zero instantaneous velocity, so its
-power is zero. Although static friction may be required to
-maintain the no-slip constraint, it does not do work on the
-body in this model.
-
-For example, on horizontal ground let \(x\) increase to the
-right and \(\theta\) increase clockwise, so \(\dot x=a\dot\theta\).
-If friction has signed rightward component \(-f\),
-its contributions to the translational and clockwise rotational
-equations are \(-f\) and \(af\). Its combined power is
-\[
- \underbrace{-f\dot x}_{\text{translation}}
- +\underbrace{af\dot\theta}_{\text{rotation}}=0.
-\]
-The individual contributions need not be zero: friction can
-redistribute energy between translation and rotation.
-This argument depends on no slip and stationary ground;
-sliding friction generally dissipates mechanical energy.
+In ideal rolling on stationary ground the point of contact
+has zero instantaneous velocity. Hence friction does no work
+and mechanical energy is conserved in the absence of other
+dissipative forces.
 
 \subsubsection{The physical pendulum}
 
@@ -790,22 +640,25 @@ vertical. Compare two ways of describing the same motion.
  \fill (O) circle(1.7pt) node[above] {pivot};
  \fill (C) circle(1.8pt) node[above right] {\(C\)};
  \draw[->,thick] (C)--++(0,-.94) node[below] {\(mg\)};
- \draw[dotted] (0,-.9025)--(C);
- \draw[<->] (0,-.76)--(.68,-.76) node[midway,above] {\(\frac L2\sin\theta\)};
+ \draw[<->] (.13,.10)--(.81,-.8025) node[midway,above right] {\(L/2\)};
  \draw[->] (C)--++(.64,.48) node[right] {\(\dot{\mathbf R}\)};
 \end{tikzpicture}
 \end{center}
 
 \begin{enumerate}
  \item \emph{Rotation about the pivot.}
- The pivot is fixed, and \(I_{\rm pivot}=\frac13mL^2\).
+ The pivot is fixed. With linear density \(m/L\),
+ \[
+ I_{\rm pivot}=\frac mL\int_0^L s^2\,ds=\frac13mL^2.
+ \]
  Thus
  \[
  T=\tfrac12 I_{\rm pivot}\dot\theta^2.
  \]
  \item \emph{Translation and rotation about the centre of mass.}
  The centre describes a circle of radius \(L/2\), and the
- central moment of inertia is \(I_{\rm cm}=\frac1{12}mL^2\).
+ central moment of inertia is
+ \(I_{\rm cm}=I_{\rm pivot}-m(L/2)^2=\frac1{12}mL^2\).
  Hence
  \[
  T=\frac12m\left(\frac L2\dot\theta\right)^2+
@@ -836,24 +689,9 @@ moment. Thus the equation of motion, valid also when
  \quad\Longrightarrow\quad
  \boxed{\ddot\theta=-\frac{3g}{2L}\sin\theta.}
 \]
-This has the same form as the simple pendulum equation with
-effective length \(2L/3\), rather than the full rod length \(L\).
-For small oscillations the linearised equation gives
-\[
- \boxed{P_{\rm small}=2\pi\sqrt{\frac{2L}{3g}}.}
-\]
+For comparison, the simple pendulum of length \(L\) satisfies
+\(\ddot\theta=-(g/L)\sin\theta\).
 \end{eg}
-
-More generally, a rigid body pivoted about a fixed horizontal
-axis, with centre of mass at perpendicular distance \(h>0\)
-from the pivot axis, obeys
-\[
- I_{\rm pivot}\ddot\theta=-Mgh\sin\theta.
-\]
-Here \(\theta\) measures the angular displacement of the centre
-of mass from its lowest position. This is the physical pendulum
-equation; the equivalent simple-pendulum length is
-\(I_{\rm pivot}/(Mh)\).
 
 \subsubsection{Rolling down an incline}
 
@@ -872,8 +710,8 @@ The moment of inertia is \(I_{\rm cm}=\frac12Ma^2\).
   \coordinate (C) at (0,.88);
   \draw[fill=black!6,thick] (C) circle(.88);
   \draw[->,thick] (C)--(1.1,.88) node[right] {\(\dot x\)};
-  \draw[->,thick] (A)--(0,.72) node[left] {\(N\)};
-  \draw[->,thick] (A)--(-1.05,0) node[above left] {\(f\)};
+  \draw[->] ({.95*cos(135)},{.88+.95*sin(135)}) arc[start angle=135,end angle=55,radius=.95]
+       node[above] {\(\omega\)};
   \draw[->] (1.28,-.20)--(2.60,-.20) node[right] {\(x\)};
   \fill (C) circle(1.6pt);
   \fill (A) circle(1.4pt) node[below] {\(A\)};
@@ -885,7 +723,7 @@ The moment of inertia is \(I_{\rm cm}=\frac12Ma^2\).
 \end{tikzpicture}
 \end{center}
 
-\paragraph{Method I: energy.}
+\paragraph{Energy.}
 By no slip, \(\omega=|\dot x|/a\). The kinetic energy is
 \[
  \begin{aligned}
@@ -908,147 +746,6 @@ For the disc,
  \boxed{\ddot x=\frac23g\sin\alpha.}
 \]
 
-\paragraph{Method II: force and torque.}
-Let \(f\) be the signed magnitude of the uphill friction force.
-The centre-of-mass and rotational equations are
-\[
- M\ddot x=Mg\sin\alpha-f,\qquad
- I_{\rm cm}\ddot\theta=af.
-\]
-The second follows because gravity and the normal reaction
-have zero torque about the centre, whereas friction has
-moment arm \(a\). Using \(a\ddot\theta=\ddot x\),
-\[
- f=\frac{I_{\rm cm}}{a^2}\ddot x.
-\]
-Substitute in the first equation to recover
-\[
- \boxed{\ddot x=\frac{g\sin\alpha}{1+I_{\rm cm}/(Ma^2)},\qquad
- f=\frac{I_{\rm cm}}{Ma^2+I_{\rm cm}}Mg\sin\alpha.}
-\]
-This derivation also holds at release from rest and identifies
-the friction required for the no-slip constraint.
-
-For the uniform disc, \(f=\frac13Mg\sin\alpha\).
-The normal reaction is \(N=Mg\cos\alpha\), so pure rolling
-is possible in this model only if
-\[
- |f|\le\mu_{\rm s}N
- \quad\Longleftrightarrow\quad
- \mu_{\rm s}\ge\frac13\tan\alpha
-\]
-for \(0\le\alpha<\pi/2\).
+The no-slip constraint is assumed throughout. At an isolated
+instant of zero speed the equation extends by continuity.
 \end{eg}
-
-\paragraph{Comparison of rolling bodies.}
-For any such body write \(I_{\rm cm}=\kappa Ma^2\).
-Then \(\ddot x=g\sin\alpha/(1+\kappa)\).
-\[
- \begin{array}{c|c|c}
- \text{Body}&\kappa&\text{Downslope acceleration}\\\hline
- \text{Thin hoop}&1&\tfrac12g\sin\alpha\\
- \text{Uniform disc}&\tfrac12&\tfrac23g\sin\alpha\\
- \text{Uniform solid sphere}&\tfrac25&\tfrac57g\sin\alpha
- \end{array}
-\]
-All three accelerations are independent of total mass and
-radius for geometrically similar bodies. More mass distributed
-far from the axis means greater rotational inertia and less
-translational acceleration. The comparison assumes rolling
-without slip, sufficient static friction, and no dissipative
-forces.
-
-\subsection{Supplement: contact forces and elastic reflection}
-
-\subsubsection{Normal and tangential contact forces}
-
-A stationary impenetrable surface exerts a normal reaction
-\(N\widehat{\mathbf n}\) on a supported body, where
-\(\widehat{\mathbf n}\) points away from the surface and
-\(N\ge0\). The reaction is determined by the constraint
-of remaining in contact; if the equations would require
-\(N<0\), contact cannot be maintained by a mere supporting surface.
-
-On a fixed flat incline of angle \(\alpha\), if weight and
-contact forces are the only external forces and the centre
-remains at a fixed perpendicular distance from the plane,
-\[
- N=Mg\cos\alpha,\qquad
- F_{\rm grav,down}=Mg\sin\alpha.
-\]
-Tangential contact force is determined separately. Recall
-the dry-friction model from Chapter 2:
-\[
- \begin{array}{c|l}
- \text{Sliding} & |f|=\mu_{\rm k}N,\ \text{opposite relative slip}\\
- \text{No slip} & |f|\le\mu_{\rm s}N,\ \text{adjusts to enforce constraint}
- \end{array}
-\]
-Static friction is not generally equal to \(\mu_{\rm s}N\);
-it takes the required value up to that bound.
-
-\begin{center}
-\begin{tikzpicture}[scale=1.07,font=\small,>=stealth]
- \begin{scope}[rotate=-26]
-  \draw (-1.30,0)--(1.72,0);
-  \draw[fill=black!7] (-.37,0) rectangle (.37,.45);
-  \draw[->,thick] (0,0)--(0,.98) node[above] {\(N\)};
-  \draw[->,thick] (0,0)--(-.86,0) node[above left] {\(f\)};
-  \draw[->] (.55,-.15)--(1.37,-.15) node[right] {slip};
-  \coordinate (mass) at (0,.225);
- \end{scope}
- \draw[->,thick] (mass)--++(0,-1.13) node[below] {\(Mg\)};
-\end{tikzpicture}
-\end{center}
-
-\subsubsection{Elastic reflection from a heavy smooth surface}
-
-A smooth surface exerts a normal impulse but no tangential
-impulse. Therefore the tangential component of the momentum
-of a colliding particle is unchanged.
-
-Consider an elastic collision of a particle of mass \(m\)
-with a massive body of mass \(M\), initially at rest, which
-can recoil in the normal direction. Let \(p,q\) be the signed
-normal momenta of the particle before and after the collision.
-Momentum conservation gives the final normal momentum of
-the heavy body as \(Q=p-q\). The tangential kinetic energy
-is unchanged, so conservation of kinetic energy gives
-\[
- \frac{p^2}{2m}=\frac{q^2}{2m}+\frac{(p-q)^2}{2M}.
-\]
-For a nonzero impulse, factor and cancel \(p-q\):
-\[
- \frac{p+q}{m}=\frac{p-q}{M}
- \quad\Longrightarrow\quad
- q=\frac{m-M}{m+M}p.
-\]
-When \(M/m\to\infty\), \(q\to-p\), and the heavy body's
-velocity and kinetic energy tend to zero.
-Thus for elastic reflection from an ideal immovable smooth wall,
-\[
- \boxed{v_{\perp,\rm out}=-v_{\perp,\rm in},\qquad
-        \mathbf v_{\parallel,\rm out}
-                       =\mathbf v_{\parallel,\rm in}.}
-\]
-
-\begin{center}
-\begin{tikzpicture}[scale=1,font=\small,>=stealth]
- \draw[very thick] (-2.3,0)--(2.3,0);
- \foreach \x in {-2.2,-1.9,...,2.2}
-     \draw (\x,0)--++(-.18,-.18);
- \draw[dashed] (0,0)--(0,2) node[above] {\(\widehat{\mathbf n}\)};
- \draw[->,thick] (-1.55,1.55)--(0,0)
-                         node[pos=.18,above left] {\(\mathbf v_{\rm in}\)};
- \draw[->,thick] (0,0)--(1.55,1.55)
-                         node[above right] {\(\mathbf v_{\rm out}\)};
- \draw (0,.58) arc[start angle=90,end angle=135,radius=.58];
- \draw (.41012,.41012) arc[start angle=45,end angle=90,radius=.58];
- \node at (-.28,.78) {\(\beta\)};
- \node at (.28,.78) {\(\beta\)};
- \fill (0,0) circle(1.6pt);
-\end{tikzpicture}
-\end{center}
-The angles of incidence and reflection, measured from the
-normal, are equal. The normal component reverses while the
-tangential component and speed are preserved.
