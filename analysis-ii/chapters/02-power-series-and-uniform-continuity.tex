@@ -1,0 +1,267 @@
+% !TeX root = ../main.tex
+% Primary: Daniel Naylor, Analysis and Topology, pp. 12--17 (from power series).
+\section{Power Series and Uniform Continuity}
+\label{ana:ii-power-series-uniform-continuity}
+
+\subsection{Series of functions and local uniform convergence}
+
+\begin{defi}
+A series of functions \(\sum_{n=0}^\infty f_n\) on \(X\)
+converges uniformly if its sequence of partial sums
+\[
+ F_m(x)=\sum_{n=0}^m f_n(x)
+\]
+converges uniformly.
+\end{defi}
+The preceding limit theorems apply to these partial sums: in
+particular, if the partial sums converge pointwise and their
+continuous derivatives converge uniformly, we may differentiate
+the series term by term.
+
+Recall from Analysis I that a real power series with radius of
+convergence \(R>0\) converges absolutely for \(|x|<R\).
+We would like to apply the limit theorems to the whole interval
+\((-R,R)\), but uniform convergence need not hold there.
+
+\begin{eg}
+Consider the geometric series
+\[
+ f(x)=\sum_{n=0}^\infty x^n=\frac1{1-x},\qquad -1<x<1.
+\]
+Its partial sum \(F_m(x)=\sum_{n=0}^m x^n\) satisfies
+\[
+ |F_m(x)|\le m+1\qquad(-1<x<1).
+\]
+For any fixed \(m\), choose \(x\) sufficiently close to \(1\)
+so that \(f(x)\ge m+2\). Then \(|f(x)-F_m(x)|\ge1\),
+showing that convergence is not uniform on \((-1,1)\).
+\end{eg}
+
+Rather than working on the entire interval of convergence, we
+work on any smaller interval \((-r,r)\), with \(0<r<R\).
+Each point in \((-R,R)\) belongs to such an interval.
+
+\begin{lemma}[Local uniform convergence of a power series]
+If \(\sum_{n=0}^\infty a_nx^n\) has radius of convergence \(R>0\),
+then it converges uniformly on \((-r,r)\) for each \(0<r<R\).
+\end{lemma}
+\begin{proof}
+Let \(f\) be the sum of the power series and
+\(f_m(x)=\sum_{n=0}^m a_nx^n\). For \(|x|<r\),
+\begin{align*}
+ |f(x)-f_m(x)|
+ &=\left|\sum_{n=m+1}^\infty a_nx^n\right|\\
+ &\le\sum_{n=m+1}^\infty |a_n||x|^n\\
+ &\le\sum_{n=m+1}^\infty |a_n|r^n.
+\end{align*}
+The last bound is independent of \(x\) and tends to zero
+by absolute convergence at \(r\). Taking the supremum yields
+\[
+ \sup_{|x|<r}|f(x)-f_m(x)|
+ \le\sum_{n=m+1}^\infty |a_n|r^n\longrightarrow0.
+\]
+\end{proof}
+
+\subsection{Continuity, integration and differentiation of power series}
+
+\begin{thm}
+Suppose \(f(x)=\sum_{n=0}^\infty a_nx^n\) has radius of
+convergence \(R>0\). Then
+\begin{enumerate}
+ \item \(f\) is continuous on \((-R,R)\);
+ \item for \(|x|<R\), \(f\) is integrable on the interval between
+ \(0\) and \(x\), with
+ \[
+ \boxed{\int_0^x f(y)\,dy=
+          \sum_{n=0}^\infty\frac{a_n}{n+1}x^{n+1}.}
+ \]
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Fix \(x\in(-R,R)\) and choose \(|x|<r<R\).
+The partial sums \(f_m(y)=\sum_{n=0}^m a_ny^n\) are
+polynomials and converge uniformly on \((-r,r)\) by the
+preceding lemma. Thus the uniform limit theorem for continuous
+functions shows that \(f\) is continuous on \((-r,r)\),
+in particular at \(x\).
+
+The interval between zero and \(x\) lies in \((-r,r)\),
+so the convergence there is also uniform. Integrability and
+the limit-of-integrals theorem now give
+\begin{align*}
+ \int_0^x f(y)\,dy
+ &=\lim_{m\to\infty}\int_0^x f_m(y)\,dy\\
+ &=\lim_{m\to\infty}\sum_{n=0}^m a_n\int_0^x y^n\,dy\\
+ &=\lim_{m\to\infty}\sum_{n=0}^m\frac{a_n}{n+1}x^{n+1}\\
+ &=\sum_{n=0}^\infty\frac{a_n}{n+1}x^{n+1}.
+\end{align*}
+\end{proof}
+
+For differentiation, we must first control the radius of
+convergence of the series of derivatives.
+
+\begin{lemma}
+If \(\sum_{n=0}^\infty a_nx^n\) has radius of convergence
+\(R>0\), then \(\sum_{n=1}^\infty na_nx^{n-1}\) has radius
+of convergence at least \(R\).
+\end{lemma}
+\begin{proof}
+Take \(0<|x|<w<R\). Absolute convergence of
+\(\sum_n a_nw^n\) implies \(a_nw^n\to0\), so there is a
+constant \(M\) with \(|a_nw^n|\le M\) for all \(n\).
+Writing \(\alpha=|x|/w<1\), we find
+\[
+ |na_nx^{n-1}|
+ =\frac{n}{|x|}|a_nw^n|\alpha^n
+ \le\frac M{|x|}n\alpha^n.
+\]
+The comparison series \(\sum_{n=1}^\infty n\alpha^n\) converges
+by the ratio test, since
+\[
+ \frac{(n+1)\alpha^{n+1}}{n\alpha^n}
+ =\left(1+\frac1n\right)\alpha\longrightarrow\alpha<1.
+\]
+Hence the derivative series converges absolutely for
+\(0<|x|<R\) (and trivially at zero).
+\end{proof}
+
+\begin{thm}[Termwise differentiation of power series]
+If \(f(x)=\sum_{n=0}^\infty a_nx^n\) has radius of convergence
+\(R>0\), then \(f\) is differentiable on \((-R,R)\) and
+\[
+ \boxed{f'(x)=\sum_{n=1}^\infty na_nx^{n-1},\qquad |x|<R.}
+\]
+\end{thm}
+\begin{proof}
+Fix \(|x|<R\) and choose \(|x|<r<R\).
+Both the original power series and the derivative series
+converge uniformly on \((-r,r)\), by the two lemmas.
+The partial sums
+\[
+ f_m(y)=\sum_{n=0}^m a_ny^n
+ \quad\text{have derivatives}\quad
+ f_m'(y)=\sum_{n=1}^m na_ny^{n-1}.
+\]
+In particular \(f_m\to f\) pointwise and
+\(f_m'\to g\) uniformly on \((-r,r)\), where
+\(g(y)=\sum_{n=1}^\infty na_ny^{n-1}\).
+The limit theorem for continuously differentiable functions
+gives \(f'=g\) there, hence at \(x\). Since \(x\) was
+arbitrary, this proves the formula on \((-R,R)\).
+\end{proof}
+
+\subsection{Uniform continuity}
+
+Let \(X\subseteq\mathbb R\) and \(f:X\to\mathbb R\).
+The distinction between continuity and uniform continuity is
+analogous to that between pointwise and uniform convergence.
+
+Ordinary continuity on \(X\) means
+\[
+ \forall\varepsilon>0\ \forall x\in X\ \exists\delta>0\
+ \ \forall y\in X,\quad
+ |x-y|<\delta\ \Longrightarrow\ |f(x)-f(y)|<\varepsilon.
+\]
+
+\begin{defi}[Uniform continuity]
+A function \(f:X\to\mathbb R\) is uniformly continuous if
+\[
+ \boxed{\begin{gathered}
+ \forall\varepsilon>0\ \exists\delta>0\ \forall x,y\in X,\\
+ |x-y|<\delta\ \Longrightarrow\ |f(x)-f(y)|<\varepsilon.
+ \end{gathered}}
+\]
+\end{defi}
+Here \(\delta\) must work for the whole domain, not just for
+a single base point. Uniform continuity implies continuity.
+
+\begin{eg}[A continuous function that is not uniformly continuous]
+Let \(f:\mathbb R\to\mathbb R\), \(f(x)=x^2\).
+For arbitrary \(\delta>0\), set \(y=x+\delta/2\); then
+\[
+ |y-x|=\delta/2<\delta,\qquad
+ f(y)-f(x)=\delta x+\frac{\delta^2}{4}\longrightarrow\infty
+ \quad(x\to\infty).
+\]
+Taking \(\varepsilon=1\), we see that no \(\delta\) can
+work uniformly in \(x\), even though \(f\) is continuous.
+\end{eg}
+
+\begin{eg}[A bounded domain is not enough]
+The function \(f:(0,1)\to\mathbb R\), \(f(x)=1/x\),
+is continuous but not uniformly continuous.
+Verifying the failure of uniform continuity is an exercise.
+\end{eg}
+
+\begin{thm}[Continuity on a closed bounded interval]
+Every continuous function \(f:[a,b]\to\mathbb R\) is uniformly
+continuous.
+\end{thm}
+\begin{proof}
+Suppose \(f\) is not uniformly continuous. Then there is an
+\(\varepsilon>0\) such that for every \(\delta>0\) we can
+find \(x,y\in[a,b]\) with \(|x-y|<\delta\) but
+\(|f(x)-f(y)|\ge\varepsilon\).
+Choosing \(\delta=1/n\) gives sequences satisfying
+\[
+ |x_n-y_n|<1/n,\qquad
+ |f(x_n)-f(y_n)|\ge\varepsilon.
+\]
+Since \((x_n)\) is bounded, Bolzano--Weierstrass gives a
+subsequence \(x_{n_j}\to x\), and because \([a,b]\) is closed,
+\(x\in[a,b]\). Also
+\[
+ |y_{n_j}-x|\le |y_{n_j}-x_{n_j}|+|x_{n_j}-x|\to0.
+\]
+By continuity at \(x\), for sufficiently large \(j\) both
+\(|f(x_{n_j})-f(x)|\) and \(|f(y_{n_j})-f(x)|\) are less than
+\(\varepsilon/2\). Hence
+\[
+ |f(x_{n_j})-f(y_{n_j})|
+ \le |f(x_{n_j})-f(x)|+|f(y_{n_j})-f(x)|
+ <\varepsilon,
+\]
+contradicting the choice of the sequences.
+\end{proof}
+
+\subsection{Consequences for Riemann integration}
+
+\begin{cor}
+A continuous function \(f:[a,b]\to\mathbb R\) is bounded.
+\end{cor}
+\begin{proof}
+By uniform continuity, choose \(\delta>0\) so that
+\(|f(x)-f(y)|<1\) whenever \(|x-y|<\delta\) on \([a,b]\).
+Fix an integer \(M>(b-a)/\delta\), \(M\ge1\). For any
+\(x\in[a,b]\), divide \([a,x]\) into \(M\) equal pieces with
+endpoints \(x_0=a,\ldots,x_M=x\), each of length less than
+\(\delta\). Telescoping gives
+\begin{align*}
+ |f(x)|&=\left|f(a)+\sum_{i=1}^M(f(x_i)-f(x_{i-1}))\right|\\
+ &\le |f(a)|+\sum_{i=1}^M|f(x_i)-f(x_{i-1})|\\
+ &\le |f(a)|+M.
+\end{align*}
+This bound is independent of \(x\).
+\end{proof}
+
+\begin{cor}
+A continuous function \(f:[a,b]\to\mathbb R\) is Riemann
+integrable.
+\end{cor}
+\begin{proof}
+The preceding corollary gives boundedness. Given \(\varepsilon>0\),
+choose \(\delta>0\) by uniform continuity so that
+\(|f(u)-f(v)|<\varepsilon\) whenever \(|u-v|<\delta\) on
+\([a,b]\). Take a dissection \(D=\{a=x_0<\cdots<x_k=b\}\)
+with \(x_i-x_{i-1}<\delta\) for all \(i\).
+On each subinterval \(I_i=[x_{i-1},x_i]\), therefore,
+\(\sup_{I_i}f-\inf_{I_i}f\le\varepsilon\). Thus
+\begin{align*}
+ S(f,D)-s(f,D)
+ &=\sum_{i=1}^k(x_i-x_{i-1})(\sup_{I_i}f-\inf_{I_i}f)\\
+ &\le\varepsilon\sum_{i=1}^k(x_i-x_{i-1})\\
+ &=\varepsilon(b-a).
+\end{align*}
+Since this can be made arbitrarily small, Riemann's criterion
+gives integrability.
+\end{proof}
