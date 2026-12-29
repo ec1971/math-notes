@@ -353,7 +353,7 @@ Take $w_i=\alpha(v_i)$ for $1\le i\le r$ and extend $(w_1,\ldots,w_r)$ to a basi
 The first $r$ matrix columns are the first $r$ standard unit columns in $F^m$, and the remaining ones are zero, proving the claimed form.
 \end{proof}
 
-The construction also gives another proof of rank-nullity: $r$ image basis vectors and $n-r$ kernel basis vectors together account for $n$ input basis vectors. Every $m\times n$ matrix of rank $r$ is equivalent to $J_r$.
+The construction also gives another proof of rank-nullity: $r=\dim\operatorname{im}\alpha$ and $n-r=\dim\ker\alpha$. Every $m\times n$ matrix of rank $r$ is equivalent to $J_r$.
 
 \begin{defi}
 For $A\in M_{m,n}(F)$, its column rank $r(A)$ is the dimension of the span of its columns in $F^m$. Its row rank is the dimension of the span of its rows (viewed as vectors in $F^n$), equivalently $r(A^T)$.
@@ -399,13 +399,23 @@ The elementary row operations are
 \end{enumerate}
 Elementary column operations are defined analogously.
 \end{defi}
-All three operations are invertible: the inverse is respectively the same swap, scaling by $\lambda^{-1}$, or adding the negative multiple. Scaling by zero would not be invertible, and is not an elementary operation.
+The inverse operations are respectively the same swap, scaling by $\lambda^{-1}$, and adding the negative multiple.
 
-An elementary matrix is obtained from a square identity matrix by a single elementary operation. With $E_{ij}$ denoting the matrix unit and $i\ne j$, the third type has a particularly useful algebraic form:
+An elementary matrix is obtained from the identity by one elementary
+operation. Its $(i,j)$ block is shown below; other coordinates are unchanged.
 \[
- T_{ij}(\lambda)=I+\lambda E_{ij}.
+ \begin{array}{c|c|c}
+ \text{swap }i,j&\text{scale }i&\text{add a multiple}\\[3pt]
+ S_{ij}:\begin{pmatrix}0&1\\1&0\end{pmatrix}&
+ D_i(\lambda):\begin{pmatrix}\lambda&0\\0&1\end{pmatrix}&
+ T_{ij}(\lambda):\begin{pmatrix}1&\lambda\\0&1\end{pmatrix}
+ \end{array}
 \]
-For swaps write $S_{ij}$ (the identity with rows $i,j$ interchanged); for scaling index $i$ by $\lambda$ write $D_i(\lambda)=I+(\lambda-1)E_{ii}$.
+In terms of matrix units,
+\[
+ D_i(\lambda)=I+(\lambda-1)E_{ii},\qquad
+ T_{ij}(\lambda)=I+\lambda E_{ij}\quad(i\ne j).
+\]
 
 \begin{prop}
 Left multiplication by an elementary $m\times m$ matrix performs the corresponding row operation on $A\in M_{m,n}(F)$. Right multiplication by an elementary $n\times n$ matrix performs a column operation.
@@ -414,8 +424,6 @@ Left multiplication by an elementary $m\times m$ matrix performs the correspondi
 In particular, $I+\lambda E_{ij}$ adds $\lambda$ times row $j$ to row $i$ on the left, and $\lambda$ times column $i$ to column $j$ on the right.
 
 \subsubsection{Constructive reduction to rank normal form}
-
-The rank normal form theorem was proved by selecting adapted bases. We can also obtain it directly by elementary operations, without knowing the kernel beforehand.
 
 \begin{prop}
 Every $A\in M_{m,n}(F)$ can be reduced to $J_r$ using elementary row and column operations.
@@ -433,7 +441,7 @@ Now subtract $b_j$ times column 1 from each subsequent column $j+1$, clearing th
 \[
  \begin{pmatrix}1&0\\0&D-cb^T\end{pmatrix}.
 \]
-Repeat on the remaining lower-right submatrix. Previously isolated pivots remain unchanged if only the unused rows and columns are operated on. Each step removes one row and column from consideration; hence the algorithm terminates in at most $\min(m,n)$ steps with $J_s$ for some $s$. Rank is invariant under all steps, so $s=r(A)$. Writing $R_i$ and $C_j$ for the row and column multipliers,
+Repeat on the remaining lower-right submatrix. Earlier pivots are unchanged: operate only on the remaining rows and columns. The procedure terminates in at most $\min(m,n)$ steps, yielding $J_r$ since rank is preserved. Writing $R_i,C_j$ for the row and column multipliers,
 \[
  J_r=R_p\cdots R_1 A C_1\cdots C_q.
 \]
@@ -447,12 +455,17 @@ For solving $Ax=b$ it is convenient to avoid changing the unknown coordinates, s
 \]
 In particular the same row operations must act on the right-hand side. Column operations generally change the coordinates of the unknown: $ACy=b$ with $C$ invertible describes $x=Cy$, not $x=y$.
 
-Using row operations only, choose the first available nonzero pivot, swap its row into place, scale it to $1$, clear the other entries in its column, then proceed to the next column. Skip a column if no pivot is available. This is Gauss' pivot algorithm, which reduces the system to row echelon form, for example
+Using row operations only, choose the first available nonzero pivot
+in the remaining rows, swap its row into place and scale it to $1$.
+Use this pivot to clear the entries below it, then move to the next
+column (skipping any column with no available pivot). This is
+Gauss' pivot algorithm. The resulting row echelon form has successive
+pivots strictly farther to the right, for example
 \[
  \begin{pmatrix}
- 1&*&*&*&*&*\\
- 0&0&1&*&*&*\\
- 0&0&0&0&1&*\\
+ \boxed{1}&*&*&*&*&*\\
+ 0&0&\boxed{1}&*&*&*\\
+ 0&0&0&0&\boxed{1}&*\\
  0&0&0&0&0&0
  \end{pmatrix}.
 \]
@@ -469,5 +482,7 @@ If the successive column multipliers are $E_1,\ldots,E_l$, then
 \[
  AE_1\cdots E_l=I_n\implies A^{-1}=E_1\cdots E_l.
 \]
-Thus $A=E_l^{-1}\cdots E_1^{-1}$ is a product of elementary matrices. The row version follows analogously.
+Thus we can compute $A^{-1}$ to solve $AX=F$. Moreover,
+$A=E_l^{-1}\cdots E_1^{-1}$ is a product of elementary matrices.
+The row version follows analogously.
 \end{proof}
