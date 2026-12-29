@@ -9,6 +9,10 @@ The previous chapters describe distributions through point masses.
 For a uniform real number in \([0,1]\), every individual point
 has probability zero, but intervals can have positive probability.
 We therefore describe general distributions by probabilities of intervals.
+Continuous models arise naturally from physical measurements and as
+limits of discrete models; they allow us to use calculus.
+Not every subset of \(\mathbb R\) is measurable in the usual
+measure-theoretic framework (see Part II Probability and Measure).
 
 \subsubsection{Cumulative distribution function}
 
@@ -277,6 +281,8 @@ then for \(t\ge0\),
  \longrightarrow e^{-\lambda t}.
 \]
 The limit follows from \(\log(1-p_n)\sim-p_n\).
+Exponential waiting times also arise between successive arrivals
+in a Poisson process (see Applied Probability).
 
 \begin{prop}[Memorylessness]
 A positive finite random variable \(T\) with
@@ -297,23 +303,8 @@ if and only if \(T\sim\operatorname{Exp}(\lambda)\) for some
  =e^{-\lambda t}.
 \]
 
-\medskip
-\noindent\((\Rightarrow)\) Put \(G(t)=\mathbb P(T\ge t)\).
-The memoryless identity is precisely
-\[
- G(s+t)=G(s)G(t).
-\]
-Since \(G(n)=G(1)^n\to0\) and \(G(1)>0\), write
-\(G(1)=e^{-\lambda}\) with \(\lambda>0\).
-For positive integers \(m,n\), the identity gives
-\[
- G(m/n)^n=G(m)=e^{-\lambda m}.
-\]
-Hence \(G(m/n)=e^{-\lambda m/n}\). Since \(G\) is nonincreasing,
-squeezing any \(t>0\) between rational sequences approaching
-\(t\) from below and above yields \(G(t)=e^{-\lambda t}\).
-Also \(G(0)=1\). The survival function determines the distribution,
-so \(T\sim\operatorname{Exp}(\lambda)\).
+The converse is an exercise: putting \(G(t)=\mathbb P(T\ge t)\),
+the memoryless property gives \(G(s+t)=G(s)G(t)\).
 \end{proof}
 Conditioning on having waited for time \(s\), the additional
 waiting time has its original law.
@@ -459,14 +450,9 @@ Differentiation (or substitution in the CDF integral) yields
 \(f_Y(y)=f_X(h(y))h'(y)\).
 
 \medskip
-\noindent\textit{(ii) Decreasing \(g\).} The inequality reverses:
-\[
- F_Y(y)=\mathbb P(X\ge h(y))=1-F_X(h(y)),
-\]
-since point probabilities vanish. Thus
-\(f_Y(y)=-f_X(h(y))h'(y)\).
-The two formulas agree with the stated result because \(h'\)
-has the corresponding sign. Substitution in the CDF integrals
+\noindent\textit{(ii) Decreasing \(g\).} Exercise: reverse the
+inequality in the event defining \(F_Y(y)\) to obtain the
+formula with \(|h'(y)|\). Substitution in the CDF integrals
 establishes the formulas almost everywhere even if \(f_X\) is
 not everywhere continuous. There is no mass outside \(J\).
 \end{proof}
@@ -614,6 +600,7 @@ Standardise the endpoints rather than integrating a new density:
  \Phi\left(\frac{b-\mu}{\sigma}\right)-
  \Phi\left(\frac{a-\mu}{\sigma}\right).}
 \]
+Values of \(\Phi\) can be obtained from tables or numerical software.
 By symmetry \(\Phi(-x)=1-\Phi(x)\). Thus for \(k>0\),
 \[
  \mathbb P(|X-\mu|\le k\sigma)=2\Phi(k)-1.
@@ -624,6 +611,10 @@ respectively.
 
 \begin{center}
 \begin{tikzpicture}[x=1.14cm,y=3cm,>=stealth,font=\small]
+ \fill[black!10] (-3.3,0)--plot[domain=-3.3:-2,samples=24]
+    (\x,{.398942*exp(-\x*\x/2)})--(-2,0)--cycle;
+ \fill[black!10] (2,0)--plot[domain=2:3.3,samples=24]
+    (\x,{.398942*exp(-\x*\x/2)})--(3.3,0)--cycle;
  \fill[black!18] (-2,0)--plot[domain=-2:2,samples=45]
     (\x,{.398942*exp(-\x*\x/2)})--(2,0)--cycle;
  \fill[black!32] (-1,0)--plot[domain=-1:1,samples=30]
@@ -636,7 +627,8 @@ respectively.
  }
 \end{tikzpicture}
 \par\smallskip{\small The shaded central bands represent
-\(|X-\mu|\le\sigma\) and \(|X-\mu|\le2\sigma\). Horizontal distances
+\(|X-\mu|\le\sigma\) and \(|X-\mu|\le2\sigma\); the light outer
+tails correspond to \(|X-\mu|>2\sigma\). Horizontal distances
 are in units of \(\sigma\).}
 \end{center}
 More generally \(aX+b\sim\mathrm N(a\mu+b,a^2\sigma^2)\)
@@ -653,6 +645,13 @@ For a continuous distribution, a median is any \(m\) with
  \mathbb P(X\le m)=\mathbb P(X\ge m)=1/2.
 \]
 \end{defi}
+For a variable with density, this means
+\[
+ \int_{-\infty}^{m} f_X(x)\,dx
+ =\int_m^\infty f_X(x)\,dx=\frac12.
+\]
+The median gives another measure of location, and deviations
+from it may also be useful.
 Existence follows from continuity and the limits at infinity;
 uniqueness need not hold if the CDF is constant on an interval
 at height \(1/2\).
@@ -868,7 +867,8 @@ by integration by parts \(n-1\) times.
 More generally the sum of \(n\) independent rate-\(\lambda\)
 exponentials is \(J(n,\lambda)\), as proved by moment generating
 functions below. Independent normals likewise add to a normal
-with means and variances added.
+with means and variances added. Checking the normal case directly
+by convolution is an exercise; a proof using MGFs follows below.
 
 \subsubsection{Conditional densities}
 
@@ -1222,26 +1222,12 @@ Suppose \(m_X\) is finite for \(|\theta|<\epsilon\) for some
 \]
 All these moments are finite.
 \end{prop}
-\begin{proof}
-The \(n\)th derivative of \(e^{\theta x}\) with respect to
-\(\theta\) is \(x^n e^{\theta x}\).
-Choose \(0<s<t<\epsilon\).
-Since \(u^n e^{-(t-s)u}\) is bounded for \(u\ge0\), for
-\(|\theta|\le s\) we have
+The idea is to differentiate \(e^{\theta x}\) repeatedly:
 \[
- |x^n e^{\theta x}|
- \le |x|^n e^{s|x|}
- \le C_n e^{t|x|}
- \le C_n(e^{tx}+e^{-tx}).
+ \frac{d^n}{d\theta^n}e^{\theta x}=x^n e^{\theta x}.
 \]
-Taking \(x=X\), the last expression is integrable by finiteness
-of \(m_X(\pm t)\). This justifies repeated differentiation
-under the expectation on a neighbourhood of zero, giving
-\[
- m_X^{(n)}(\theta)=\mathbb E[X^n e^{\theta X}].
-\]
-Setting \(\theta=0\) proves the claim.
-\end{proof}
+A full justification of differentiation under the expectation
+is omitted.
 In particular,
 \[
  \boxed{\mathbb E[X]=m_X'(0),\qquad
