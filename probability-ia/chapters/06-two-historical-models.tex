@@ -2,7 +2,7 @@
 % Primary reference: Daniel Naylor, Probability, printed pp. 86--89.
 \section{Two Historical Models}\label{pia:historical-models}
 
-\subsection{Bertrand's chord problem}\label{pia:bertrand-chord}
+\subsection{Bertrand's paradox (chord problem)}\label{pia:bertrand-chord}
 
 Consider a random chord \(AB\) of a circle of radius \(r\),
 with centre \(O\) and chord midpoint \(M\).
@@ -112,7 +112,7 @@ proportion to area. Hence
         =\frac{\pi(\varepsilon r)^2}{\pi r^2}=\varepsilon^2.}
 \]
 
-\begin{eg}[Chord longer than the side of an inscribed equilateral triangle]
+\begin{eg}[Supplementary: chord longer than the side of an inscribed equilateral triangle]
 The side of the triangle has length \(\sqrt3r\).
 By Pythagoras,
 \[
@@ -136,7 +136,20 @@ without a sampling rule.
 \subsubsection{Probability of crossing a line}
 
 Parallel lines are spaced \(L>0\) apart. A needle of length \(L\)
-is dropped at random. To model its position and orientation, let
+is dropped at random.
+
+\begin{center}
+\begin{tikzpicture}[x=.95cm,y=.95cm,font=\small,>=stealth]
+ \foreach \y in {0,1,2,3}{\draw[black!60] (0,\y)--(4.3,\y);}
+ \draw[very thick] (.55,.65)--(1.15,1.45);
+ \draw[very thick] (2.10,1.42)--(3.06,1.70);
+ \draw[very thick] (2.78,2.73)--(3.58,3.33);
+ \draw[<->] (4.02,0)--(4.02,1) node[midway,right] {\(L\)};
+\end{tikzpicture}
+\par\smallskip{\small Some drops cross a line; others stay in a strip.}
+\end{center}
+
+To model its position and orientation, let
 \begin{itemize}
  \item \(X\) be the perpendicular distance from its centre to
  the line on its left, measured modulo \(L\);
@@ -184,6 +197,10 @@ Hence the needle crosses a line precisely when
 \[
  \boxed{X\le (L/2)\sin\Theta
        \quad\text{or}\quad L-X\le (L/2)\sin\Theta.}
+\]
+Equivalently, a crossing occurs when
+\[
+ \min(X,L-X)\le (L/2)\sin\Theta.
 \]
 The two crossing regions are reflections in \(x=L/2\).
 They overlap only at the null event \(X=L/2,\Theta=\pi/2\).
@@ -256,36 +273,14 @@ indicators gives
 \]
 To transfer this fluctuation to the estimate of \(\pi\), use
 \(g(x)=2/x\). Its derivative at \(p\) is \(-2/p^2\).
-Writing \(h=\widehat p_n-p\),
-\begin{align*}
+Taylor expansion at \(p\) gives
+\[
  \widehat\pi_n-\pi
- &=\frac2{p+h}-\frac2p\\
- &=-\frac2{p^2}h+\frac{2h^2}{p^2(p+h)}.
-\end{align*}
-The first term is linear in the sampling error, and the
-second is quadratic. On the scale \(\sqrt n\), only the first
-term contributes to the limiting distribution.
-
-\begin{proof}[Control of the quadratic term]
-With probability tending to one,
-\(\widehat p_n\ge p/2\), by the weak law. On this event,
-\[
- \sqrt n\left|\frac{2h^2}{p^2(p+h)}\right|
- \le\frac4{p^3}\sqrt n h^2.
+ =-\frac{2}{p^2}(\widehat p_n-p)
+   +O((\widehat p_n-p)^2).
 \]
-Since \(\mathbb E[h^2]=p(1-p)/n\), Markov's inequality gives
-\[
- \mathbb P(\sqrt n h^2>\varepsilon)
- \le\frac{p(1-p)}{\varepsilon\sqrt n}\to0.
-\]
-Thus the scaled remainder tends to zero in probability.
-Adding such a remainder does not change a limit in distribution:
-for any fixed \(\delta>0\), the CDF of the sum is bounded by
-the CDF of the first term at \(x-\delta\) and \(x+\delta\),
-up to the probability that the remainder exceeds \(\delta\)
-in absolute value. Taking limits and then \(\delta\downarrow0\)
-gives the same limiting CDF at its continuity points.
-\end{proof}
+The quadratic remainder is negligible on the CLT scale
+\(n^{-1/2}\).
 
 Multiplying the CLT by \(-2/p^2\) and dropping the negligible
 remainder therefore gives
@@ -309,4 +304,7 @@ Reducing the typical error by a factor of ten requires about
 one hundred times as many drops. Thus an error of order
 \(10^{-k}\) calls for order \(10^{2k}\) drops; this is a scale
 estimate, not a guarantee of \(k\) correct decimal places.
+The experiment is historically interesting but computationally
+inefficient. The example sheet develops sampling-error estimates
+in other settings.
 % Naylor p.89: the final fluctuation denominator is sqrt(n), not n.

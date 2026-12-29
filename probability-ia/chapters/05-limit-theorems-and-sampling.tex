@@ -60,7 +60,7 @@ Suppose \(X_n\) equals \(0\) or \(1+1/n\), each with probability
  1,&x\ge1+1/n.
  \end{cases}
 \]
-For \(x<0\), \(0<x<1\), and \(x>1\), the CDFs are eventually
+For \(x<0\), \(0\le x<1\), and \(x>1\), the CDFs are eventually
 equal to \(F_X(x)\). At \(x=1\) they differ:
 \(F_{X_n}(1)=1/2\) but \(F_X(1)=1\). This is permitted because
 \(1\) is a discontinuity point of \(F_X\).
@@ -97,20 +97,6 @@ points of \(F_X\), then
 If \(F_X\) is continuous, this holds for all intervals, with
 infinite endpoints allowed.
 \end{prop}
-\begin{proof}
-For \(\delta>0\),
-\[
- F_{X_n}(b)-F_{X_n}(a)
- \le\mathbb P(a\le X_n\le b)
- \le F_{X_n}(b)-F_{X_n}(a-\delta).
-\]
-Take limits at continuity points, choosing \(a-\delta\) to be
-a continuity point as well. Such points exist arbitrarily close
-to \(a\) since a nondecreasing function has at most countably
-many discontinuities. Let \(\delta\downarrow0\); continuity at
-\(a\) gives the same limit for both bounds.
-For infinite endpoints, only one CDF bound is required.
-\end{proof}
 
 \subsubsection{Other modes of convergence}
 
@@ -139,34 +125,9 @@ only requires the probability of a deviation at time \(n\) to vanish.
  \quad\Longrightarrow\quad X_n\xrightarrow{d}X.}
 \]
 \end{prop}
-\begin{proof}
-\textit{(i) Almost sure convergence implies convergence in probability.}
-For fixed \(\varepsilon>0\), put
-\(A_n=\bigcap_{m\ge n}\{|X_m-X|\le\varepsilon\}\).
-Then \(A_n\uparrow\bigcup_n A_n\), and the union contains the
-event of almost sure convergence, so has probability one.
-By continuity from below, \(\mathbb P(A_n)\to1\).
-Since \(A_n\subseteq\{|X_n-X|\le\varepsilon\}\), the conclusion follows.
 
-\medskip
-\noindent\textit{(ii) Convergence in probability implies convergence in distribution.}
-For \(x\in\mathbb R\), the following inclusions hold:
-\[
- \{X\le x-\varepsilon\}\cap\{|X_n-X|\le\varepsilon\}
- \subseteq\{X_n\le x\}
- \subseteq\{X\le x+\varepsilon\}\cup\{|X_n-X|>\varepsilon\}.
-\]
-Taking probabilities,
-\begin{align*}
- F_X(x-\varepsilon)-\mathbb P(|X_n-X|>\varepsilon)
- &\le F_{X_n}(x)\\
- &\le F_X(x+\varepsilon)+\mathbb P(|X_n-X|>\varepsilon).
-\end{align*}
-Let \(n\to\infty\), then \(\varepsilon\downarrow0\) at a continuity
-point of \(F_X\). The bounds squeeze the CDF to \(F_X(x)\).
-\end{proof}
-
-The converse implications fail in general.
+The implications above are supplementary context; the converses
+fail in general.
 \begin{eg}
 \begin{enumerate}
  \item Let \(X\sim\operatorname{Bern}(1/2)\) and \(X_n=1-X\) for
@@ -188,16 +149,6 @@ For a constant \(c\),
  \boxed{X_n\xrightarrow{d}c\iff X_n\xrightarrow{\mathbb P}c.}
 \]
 \end{prop}
-\begin{proof}
-One direction follows from the previous proposition.
-For the other, the CDF of the constant \(c\) is \(0\) below \(c\)
-and \(1\) at and above \(c\). In particular \(c\pm\varepsilon\)
-are continuity points. Hence if \(X_n\xrightarrow{d}c\),
-\[
- \mathbb P(|X_n-c|>\varepsilon)
- \le F_{X_n}(c-\varepsilon)+1-F_{X_n}(c+\varepsilon)\to0.
-\]
-\end{proof}
 
 \subsection{Laws of large numbers and the central limit theorem}
 
@@ -232,31 +183,10 @@ Chebyshev's inequality gives
 Here \(\varepsilon\) is held fixed while \(n\to\infty\).
 \end{proof}
 The mean of the average is unchanged, but its variance shrinks
-like \(1/n\). This proof does not cover infinite variance.
+like \(1/n\).
 
-\begin{remark}[Extension to integrable variables]
-The finite-mean theorem follows by truncation. For \(K>0\), set
-\(Y_i=X_i1_{\{|X_i|\le K\}}\), \(R_i=X_i-Y_i\), and
-\(\mu_K=\mathbb E[Y_i]\). Then
-\[
- |\overline X_n-\mu|
- \le |\overline Y_n-\mu_K|+|\overline R_n|+|\mu_K-\mu|.
-\]
-Integrability gives \(\mathbb E|R_i|\to0\) as \(K\to\infty\)
-and \(|\mu_K-\mu|\le\mathbb E|R_i|\).
-Given \(\varepsilon>0\), choose \(K\) such that the latter term
-is less than \(\varepsilon/3\). Then
-\[
- \mathbb P(|\overline X_n-\mu|>\varepsilon)
- \le \mathbb P(|\overline Y_n-\mu_K|>\varepsilon/3)
-       +\frac{3\mathbb E|R_i|}{\varepsilon}.
-\]
-The first term tends to zero for fixed \(K\) by the
-finite-variance proof (the \(Y_i\) are bounded); the second comes
-from Markov's inequality and \(\mathbb E|\overline R_n|\le
-\mathbb E|R_i|\). Taking the upper limit in \(n\), then letting
-\(K\to\infty\), proves the general result.
-\end{remark}
+The finite-variance proof does not establish the full finite-mean
+version, whose proof is omitted.
 
 \subsubsection{Strong law of large numbers}
 
@@ -269,32 +199,6 @@ Under the same i.i.d.\ and finite absolute mean assumptions,
 This is stronger than the weak law: for almost every outcome,
 the sequence of averages itself converges. The general proof
 is beyond the course.
-
-\begin{proof}[Fourth-moment case (non-examinable)]
-Suppose \(\mathbb E|X_1|^4<\infty\). Let \(Y_i=X_i-\mu\)
-and \(T_n=\sum_iY_i\), so \(\mathbb E[Y_i]=0\).
-On expanding \(T_n^4\), every term containing an index exactly
-once has zero expectation. The remaining terms have either
-all four indices equal or two distinct indices each occurring twice.
-There are \(\binom n2\) pairs of distinct indices and
-\(4!/(2!2!)=6\) arrangements per pair. Hence
-\[
- \mathbb E[T_n^4]
- =n\mathbb E[Y_1^4]+6\binom n2(\mathbb E[Y_1^2])^2
- \le 3n^2\mathbb E[Y_1^4],
-\]
-using \((\mathbb E[Y_1^2])^2\le\mathbb E[Y_1^4]\).
-Consequently
-\[
- \mathbb E\left[\sum_{n\ge1}(T_n/n)^4\right]
- =\sum_{n\ge1}\frac{\mathbb E[T_n^4]}{n^4}
- \le 3\mathbb E[Y_1^4]\sum_{n\ge1}\frac1{n^2}<\infty.
-\]
-The exchange follows by monotone convergence for nonnegative
-terms. The random series is therefore finite almost surely,
-so its individual terms tend to zero. Thus \(T_n/n\to0\)
-almost surely.
-\end{proof}
 
 \subsubsection{Central limit theorem}
 
@@ -311,6 +215,9 @@ If \(0<\sigma^2=\operatorname{Var}(X_1)<\infty\), then
       \xrightarrow{d}N(0,1).}
 \]
 \end{thm}
+The weak law concentrates the sum around \(n\mu\); the CLT adds
+that its fluctuations have order \(\sqrt n\) and are asymptotically
+normal in shape.
 The standardised sum has mean zero and variance one for every \(n\).
 For large \(n\), its distribution is approximately standard normal,
 irrespective of the original common law. In contrast to the weak law,
@@ -352,7 +259,7 @@ For \(a=n\mu+\sigma\sqrt n\,z_a\) and
 \(b=n\mu+\sigma\sqrt n\,z_b\) with fixed \(z_a,z_b\), this is a
 convergence statement with limit \(\Phi(z_b)-\Phi(z_a)\).
 
-\begin{eg}[Binomial and Poisson normal approximations]
+\begin{eg}[Supplementary: normal approximations]
 \begin{enumerate}
  \item For fixed \(0<p<1\), \(S_n\sim\operatorname{Bin}(n,p)\)
  is a sum of i.i.d.\ Bernoulli variables. Since their mean is \(p\)
@@ -373,7 +280,7 @@ convergence statement with limit \(\Phi(z_b)-\Phi(z_a)\).
 \end{enumerate}
 \end{eg}
 
-\begin{eg}[Sampling error for a proportion]
+\begin{eg}[Supplementary: sampling error for a proportion]
 Let \(S_N\sim\operatorname{Bin}(N,p)\) count successes from
 independent trials, \(0<p<1\), and put \(\widehat p_N=S_N/N\).
 The strong law yields \(\widehat p_N\to p\) almost surely.
@@ -413,27 +320,12 @@ Then \(X_n\xrightarrow{d}X\).
 The proof belongs to Probability and Measure; here we use the
 theorem to prove limit laws under an additional MGF hypothesis.
 
-\begin{lemma}[MGF expansion near zero]
-If \(m_X\) is finite on a neighbourhood of zero, then
+For an MGF finite near zero, Taylor expansion at zero gives
 \[
  \boxed{m_X(t)=1+t\mathbb E[X]+\frac{t^2}{2}\mathbb E[X^2]
-                  +O(|t|^3)\qquad(t\to0).}
+                 +o(t^2)\qquad(t\to0).}
 \]
-\end{lemma}
-\begin{proof}
-Finiteness at \(\pm\delta\) for some \(\delta>0\) implies
-\(\mathbb E[e^{\delta|X|}]<\infty\), since
-\(e^{\delta|X|}\le e^{\delta X}+e^{-\delta X}\).
-Taylor's theorem gives
-\[
- |e^{tX}-1-tX-\tfrac12t^2X^2|
- \le \frac{|t|^3}{6}|X|^3 e^{|t||X|}.
-\]
-For \(|t|\le\delta/2\), the factor
-\(|X|^3e^{(\delta/2)|X|}\) is bounded by a constant times
-\(e^{\delta|X|}\), which is integrable. Taking expectations
-therefore gives the stated expansion.
-\end{proof}
+Here we used the moment identities from the preceding chapter.
 
 \subsubsection{Weak law via MGFs}
 
@@ -443,7 +335,7 @@ By independence and scaling, for fixed \(\theta\),
  m_{\overline X_n}(\theta)
  &=m_{S_n}(\theta/n)
  =\bigl[m_{X_1}(\theta/n)\bigr]^n\\
- &=\left[1+\frac{\mu\theta}{n}+O(n^{-2})\right]^n
+ &=\left[1+\frac{\mu\theta}{n}+o(n^{-1})\right]^n
  \longrightarrow e^{\mu\theta}.
 \end{align*}
 Use \((1+c/n+o(1/n))^n\to e^c\), obtained by taking logarithms.
@@ -465,14 +357,14 @@ Standardise the summands first:
 Then \(T_n/\sqrt n=(S_n-n\mu)/(\sigma\sqrt n)\).
 The MGF expansion gives
 \[
- m_{Y_1}(t)=1+\tfrac12t^2+O(|t|^3).
+ m_{Y_1}(t)=1+\tfrac12t^2+o(t^2).
 \]
 For fixed \(\theta\), use independence and scaling:
 \begin{align*}
  m_{T_n/\sqrt n}(\theta)
  &=\mathbb E\left[e^{(\theta/\sqrt n)T_n}\right]\\
  &=\prod_{i=1}^n m_{Y_i}(\theta/\sqrt n)\\
- &=\left[1+\frac{\theta^2}{2n}+O(n^{-3/2})\right]^n
+ &=\left[1+\frac{\theta^2}{2n}+o(n^{-1})\right]^n
  \longrightarrow e^{\theta^2/2}.
 \end{align*}
 The last limit is the MGF of \(N(0,1)\).
@@ -554,6 +446,24 @@ gives \(f(x)\ge f(y)+m(x-y)\).
 \end{proof}
 
 \begin{center}
+\begin{tikzpicture}[x=1.25cm,y=.85cm,>=stealth,font=\small]
+ \draw[->] (-.15,0)--(4.1,0) node[right] {\(x\)};
+ \draw[->] (0,0)--(0,3.05);
+ \draw[thick,domain=.2:3.9,samples=50] plot(\x,{.18*\x*\x+.2});
+ \draw[thick,dashed] (.65,.27605)--(2, .92)--(3.35,2.22005);
+ \foreach \x/\y/\l in {.65/.27605/x,2/.92/y,3.35/2.22005/z}{
+  \draw[dotted] (\x,0)--(\x,\y);
+  \fill (\x,\y) circle(1.4pt);
+  \node[below] at (\x,0) {\(\l\)};
+ }
+ \node[above left] at (1.35,.62) {left slope};
+ \node[above left] at (2.8,1.70) {right slope};
+\end{tikzpicture}
+\par\smallskip{\small The left secant slope is at most the right
+secant slope, for every \(x<y<z\).}
+\end{center}
+
+\begin{center}
 \begin{tikzpicture}[x=1.12cm,y=.84cm,>=stealth,font=\small]
  \draw[->] (-.15,0)--(4.15,0) node[right] {\(x\)};
  \draw[->] (0,0)--(0,3.35);
@@ -576,22 +486,26 @@ For a twice differentiable function on an open interval,
  f\text{ convex}\iff f''\ge0.
 \]
 \end{prop}
-\begin{proof}
-For convex \(f\), the supporting-line inequalities at two points
-\(x<y\) yield
-\[
- f'(x)\le\frac{f(y)-f(x)}{y-x}\le f'(y).
-\]
-Thus \(f'\) is nondecreasing, and \(f''\ge0\).
-Conversely if \(f''\ge0\), then \(f'\) is nondecreasing by
-the mean value theorem. Applying the mean value theorem on
-\([x,y]\) and \([y,z]\) for \(x<y<z\) yields the same ordering of
-secant slopes as in the lemma, which rearranges to convexity.
-\end{proof}
+
 For example, \(f(x)=1/x\) has \(f''(x)=2/x^3\), so is convex
 on \((0,\infty)\) and concave on \((-\infty,0)\).
 A positive second derivative implies strict convexity, but
 strict convexity does not require \(f''>0\) everywhere.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1.0cm,>=stealth,font=\small]
+ \draw[->] (-.1,0)--(4.4,0) node[right] {\(x\)};
+ \draw[->] (0,0)--(0,2.9);
+ \draw[thick,domain=.1:4,samples=55] plot(\x,{1.15*ln(\x+.5)+.9});
+ \draw[dashed,thick] (.45,.841)--(3.9,2.604);
+ \node[above] at (2.65,2.22) {\(f\)};
+ \node[below] at (2.4,1.84) {chord};
+\end{tikzpicture}
+\par\smallskip{\small For a concave function, chords lie below
+the graph (the convex inequality is reversed).}
+\end{minipage}
+\end{center}
 
 \begin{thm}[Jensen's inequality]
 Let \(X\) be integrable and \(f\) convex on an interval containing
@@ -623,6 +537,8 @@ points, a contradiction. Equality in Jensen requires
 surely. It follows that \(X=y\) almost surely. The converse
 is immediate.
 \end{proof}
+Jensen's inequality is a useful common principle behind many
+other inequalities.
 
 \begin{eg}[Arithmetic and geometric means]
 For positive numbers \(x_1,\ldots,x_n\), choose an index uniformly
@@ -693,7 +609,7 @@ also handles flat portions and jumps.
 Draw a height uniformly between \(0\) and \(1\); the CDF maps
 that height back to the sample value.
 
-\begin{eg}[Exponential samples]
+\begin{eg}[Supplementary: exponential samples]
 For \(F(x)=1-e^{-\lambda x}\) on \(x\ge0\),
 \[
  u=1-e^{-\lambda x}\iff x=-\frac1\lambda\log(1-u).
@@ -703,6 +619,26 @@ Since \(1-U\) is also uniform, equivalently use \(-\log U/\lambda\).
 \end{eg}
 
 \subsubsection{Rejection sampling on a region}
+
+Uniform samples on the unit cube are easy to produce by taking
+independent uniform coordinates. To sample uniformly on a subset,
+discard proposals outside it.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.65,font=\small,>=stealth]
+ \draw (0,0) rectangle (1,1);
+ \fill[black!17] (.22,.22)--(.32,.8)--(.77,.43)--cycle;
+ \draw[thick] (.22,.22)--(.32,.8)--(.77,.43)--cycle;
+ \node at (.43,.46) {\(A\)};
+ \fill (.4,.38) circle(.7pt);
+ \draw (.85,.78)--++(.035,.035) (.885,.78)--++(-.035,.035);
+ \node[below] at (0,0) {\(0\)};
+ \node[below] at (1,0) {\(1\)};
+ \node[left] at (0,1) {\(1\)};
+\end{tikzpicture}
+\par\smallskip{\small Accept points in \(A\), reject points in
+the rest of the square.}
+\end{center}
 
 \begin{prop}[Uniform distribution on a subset]
 Let \(U_1,U_2,\ldots\) be i.i.d.\ uniform on \([0,1]^d\),
@@ -801,7 +737,7 @@ The same construction works for bounded densities on
 \([-K,K]^d\): sample uniformly below the graph in dimension
 \(d+1\), and discard the last coordinate.
 
-\begin{eg}[Box--Muller transformation]
+\begin{eg}[Supplementary: Box--Muller transformation]
 Let \(U,V\) be independent uniform variables on \((0,1)\).
 We wish to generate independent standard normals. Recall from
 the polar-coordinate calculation in the previous chapter that
@@ -842,19 +778,13 @@ Independent normal variables have normal linear combinations:
 rescale each variable and multiply their MGFs. Normal marginals
 alone, however, do not imply this property.
 
-\begin{eg}[Normal marginals without joint normality]
-Let \(X\sim N(0,1)\), and let \(S\) be independent of \(X\),
-taking \(+1\) and \(-1\) each with probability \(1/2\).
-Set \(Y=SX\). By symmetry of the normal law, \(Y\sim N(0,1)\).
-But \(X+Y=(1+S)X\) is zero with probability \(1/2\), and
-with probability \(1/2\) has the law of \(2X\).
-It is neither a nondegenerate normal distribution nor a
-constant. Moreover,
-\[
- \operatorname{Cov}(X,Y)=\mathbb E[SX^2]=\mathbb E[S]\mathbb E[X^2]=0,
-\]
-although \(X,Y\) are dependent since \(|X|=|Y|\) almost surely.
-\end{eg}
+\paragraph{Exercise.}
+Find jointly distributed \(X,Y\) with normal marginal distributions
+such that \(X+Y\) is not normal. Hint: multiply a standard normal
+variable by an independent random sign.
+
+Can dependent normal variables nevertheless have normal linear
+combinations for every choice of coefficients?
 
 \subsubsection{Covariance matrix and Gaussian projections}
 
@@ -882,21 +812,12 @@ For a vector with finite second moments and a constant vector
 \]
 In particular \(V\) is symmetric positive semidefinite.
 \end{prop}
-\begin{proof}
-The first identity is linearity of expectation. For the second,
-write \(\mathbf Y=\mathbf X-\boldsymbol\mu\) and expand:
-\begin{align*}
- \operatorname{Var}(\mathbf u^\top\mathbf X)
- &=\mathbb E[(\mathbf u^\top\mathbf Y)^2]\\
- &=\mathbb E[\mathbf u^\top\mathbf Y\mathbf Y^\top\mathbf u]\\
- &=\mathbf u^\top\mathbb E[\mathbf Y\mathbf Y^\top]\mathbf u
-  =\mathbf u^\top V\mathbf u.
-\end{align*}
-Since variance is nonnegative for every \(\mathbf u\), the
-quadratic form is nonnegative. Symmetry follows from
-\(\operatorname{Cov}(X_i,X_j)=\operatorname{Cov}(X_j,X_i)\).
-\end{proof}
-For two coordinates this is the familiar formula
+
+For two coordinates,
+\[
+ \mathbb E[bX+cY]=b\mathbb E[X]+c\mathbb E[Y],
+\]
+and
 \[
  \operatorname{Var}(bX+cY)
  =b^2\operatorname{Var}(X)+2bc\operatorname{Cov}(X,Y)
@@ -922,14 +843,8 @@ where finite.
 \end{defi}
 The multivariate uniqueness theorem states that finiteness on
 a neighbourhood of the origin suffices to determine the joint law.
-As in one dimension, mixed differentiation at zero recovers
-moments: for distinct \(i,j\),
-\[
- \partial_i^r m_{\mathbf X}(\mathbf0)=\mathbb E[X_i^r],\qquad
- \partial_i^r\partial_j^s m_{\mathbf X}(\mathbf0)=\mathbb E[X_i^rX_j^s].
-\]
-Finiteness near zero justifies differentiation under expectation
-by the same exponential bounds as in one dimension.
+As in one dimension, mixed derivatives at zero recover mixed
+moments (when the MGF is finite near zero).
 
 \begin{prop}[Independence via joint MGFs]
 If the joint MGF is finite on a neighbourhood of zero, then
@@ -970,54 +885,20 @@ The mean and covariance generally do not determine a distribution,
 but for Gaussian vectors they specify every linear projection,
 and hence the entire law.
 
-\subsubsection{Affine transformations and the joint density}
+\subsubsection{Joint density}
 
-\begin{prop}
-If \(\mathbf X\) is Gaussian with mean \(\boldsymbol\mu\)
-and covariance \(V\), then for any real matrix \(A\) and
-constant vector \(\mathbf b\) of appropriate dimensions,
-\(A\mathbf X+\mathbf b\) is Gaussian with
+\begin{remark}[Supplementary: affine transformations and construction]
+If \(\mathbf X\) is Gaussian with parameters \(\boldsymbol\mu,V\),
+then for a real matrix \(A\) and constant vector \(\mathbf b\),
+\(A\mathbf X+\mathbf b\) is Gaussian with parameters
 \[
- \boxed{\boldsymbol\mu'=A\boldsymbol\mu+\mathbf b,\qquad
-        V'=AVA^\top.}
+ A\boldsymbol\mu+\mathbf b,\qquad AVA^\top.
 \]
-\end{prop}
-\begin{proof}
-For every vector \(\mathbf u\) of the appropriate dimension,
-\(\mathbf u^\top(A\mathbf X+\mathbf b)
-=(A^\top\mathbf u)^\top\mathbf X+\mathbf u^\top\mathbf b\),
-which is normal by joint Gaussianity. Linearity gives the mean,
-and the centred variable is \(A(\mathbf X-\boldsymbol\mu)\).
-Thus
-\[
- V'=\mathbb E[A(\mathbf X-\boldsymbol\mu)
-                 (\mathbf X-\boldsymbol\mu)^\top A^\top]
-   =AVA^\top.
-\]
-\end{proof}
-
-\begin{prop}[Construction of Gaussian vectors]
-For any mean \(\boldsymbol\mu\in\mathbb R^d\) and real symmetric
-positive semidefinite \(d\times d\) matrix \(V\), there exists a
-Gaussian vector with those parameters.
-\end{prop}
-\begin{proof}
-By the spectral theorem,
-\[
- V=Q\operatorname{diag}(\lambda_1,\ldots,\lambda_d)Q^\top,
- \qquad Q^\top Q=I,\qquad\lambda_i\ge0.
-\]
-Put \(B=Q\operatorname{diag}(\sqrt{\lambda_1},\ldots,
-\sqrt{\lambda_d})Q^\top\), so \(BB^\top=V\).
-If \(\mathbf Z\) has independent \(N(0,1)\) components,
-then \(\mathbf Z\) is Gaussian with mean \(\mathbf0\) and covariance
-\(I\). By the affine transformation rule,
-\[
- \boxed{\mathbf X=\boldsymbol\mu+B\mathbf Z}
-\]
-is Gaussian with mean \(\boldsymbol\mu\) and covariance
-\(BIB^\top=V\).
-\end{proof}
+For a symmetric positive semidefinite \(V=BB^\top\), one can
+construct a Gaussian with these parameters as
+\(\boldsymbol\mu+B\mathbf Z\), where \(\mathbf Z\) has independent
+standard-normal entries.
+\end{remark}
 
 \begin{thm}[Density of a nondegenerate Gaussian vector]
 If \(V\) is positive definite, the Gaussian law with parameters
@@ -1029,37 +910,8 @@ If \(V\) is positive definite, the Gaussian law with parameters
       {(2\pi)^{d/2}\sqrt{\det V}}.}
 \]
 \end{thm}
-\begin{proof}
-By the preceding construction and uniqueness, \(\mathbf X\)
-has the law of \(\boldsymbol\mu+B\mathbf Z\), where
-\(BB^\top=V\). Positive definiteness ensures that \(B\) is invertible.
-The joint density of \(\mathbf Z\) is
-\[
- f_{\mathbf Z}(\mathbf z)=(2\pi)^{-d/2}
-            \exp(-\tfrac12\mathbf z^\top\mathbf z).
-\]
-The inverse transformation
-\(\mathbf z=B^{-1}(\mathbf x-\boldsymbol\mu)\)
-has absolute Jacobian
-\[
- |\det B^{-1}|=\frac1{|\det B|}
- =\frac1{\sqrt{\det(BB^\top)}}=\frac1{\sqrt{\det V}}.
-\]
-Furthermore,
-\begin{align*}
- \mathbf z^\top\mathbf z
- &=(\mathbf x-\boldsymbol\mu)^\top
-    (B^{-1})^\top B^{-1}(\mathbf x-\boldsymbol\mu)\\
- &=(\mathbf x-\boldsymbol\mu)^\top
-    V^{-1}(\mathbf x-\boldsymbol\mu).
-\end{align*}
-Substitution into the change-of-variables formula gives the density.
-\end{proof}
-If \(V\) is singular, choose a nonzero vector \(\mathbf u\)
-with \(V\mathbf u=0\). Then
-\(\operatorname{Var}(\mathbf u^\top\mathbf X)=0\), so
-\(\mathbf u^\top\mathbf X=\mathbf u^\top\boldsymbol\mu\)
-almost surely. The law is supported on a lower-dimensional
+
+If \(V\) is singular, the law is supported on a lower-dimensional
 affine subspace and has no density with respect to \(d\)-dimensional
 volume.
 
@@ -1087,13 +939,19 @@ Thus the joint MGF factors as
 If \(V\) is diagonal, the last factor is one; the joint MGF
 criterion gives independence.
 \end{proof}
-This proof includes singular covariance matrices, e.g.\ constant
-components. Zero covariance does not in general imply
-independence, as shown by the normal-marginals counterexample.
+This includes singular covariance matrices, e.g.\ constant
+components. Zero covariance does not in general imply independence.
+
+For example, suppose two Gaussian parameters model height and
+one-kilometre running time. Independence is a meaningful question;
+under joint Gaussianity, estimating covariance provides a way to
+investigate it.
 % Naylor p.85: the mixed exponent for a pair is u_1 u_2 Cov(X_1,X_2).
 
-Covariance depends on the units of the variables: for example,
-\(\operatorname{Cov}(100X,Y)=100\operatorname{Cov}(X,Y)\).
+Covariance depends on the units of the variables:
+\[
+ \operatorname{Cov}(100X,Y)=100\operatorname{Cov}(X,Y).
+\]
 Correlation removes the scale.
 
 \begin{defi}[Correlation]
@@ -1104,22 +962,11 @@ For variables with positive finite variances,
           {\sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)}}.}
 \]
 \end{defi}
-The correlation is the covariance of the standardised variables.
-By Cauchy--Schwarz applied to the centred variables,
-\[
- |\operatorname{Cov}(X,Y)|\le
- \sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)},
- \qquad -1\le\rho\le1.
-\]
-At \(\rho=\pm1\), the standardised variables satisfy
-\[
- \mathbb E\left[\left(\frac{Y-\mathbb E[Y]}{\sigma_Y}
-         -\rho\,\frac{X-\mathbb E[X]}{\sigma_X}\right)^2\right]
- =1+\rho^2-2\rho^2=0.
-\]
-Thus they are equal up to sign almost surely.
+The correlation is the covariance of the standardised variables;
+it always lies in \([-1,1]\), by Cauchy--Schwarz. At \(\rho=\pm1\)
+the standardised variables coincide up to sign almost surely.
 
-\subsubsection{The bivariate normal distribution}
+\subsubsection{Supplementary: the bivariate normal distribution}
 
 Let \((X_1,X_2)\) be Gaussian with means \(\mu_i\), positive
 standard deviations \(\sigma_i\), and correlation \(\rho\).
@@ -1151,7 +998,6 @@ general density gives
       {2\pi\sigma_1\sigma_2\sqrt{1-\rho^2}}.}
 \]
 At \(\rho=\pm1\) the law is supported on a line.
-
 
 \begin{center}
 \begin{tikzpicture}[scale=.86,font=\small,>=stealth]
@@ -1198,7 +1044,7 @@ by the choice of \(a\). The Gaussian independence theorem gives
 the result.
 \end{proof}
 
-\begin{cor}[Conditional Gaussian distribution]
+\begin{cor}[Supplementary: conditional Gaussian distribution]
 For a Gaussian pair \((X_1,X_2)\) with positive variances
 \(\sigma_i^2\), means \(\mu_i\), and correlation \(\rho\),
 the conditional law of \(X_2\) given \(X_1=x\) is
@@ -1208,23 +1054,7 @@ the conditional law of \(X_2\) given \(X_1=x\) is
 \]
 At \(|\rho|=1\), interpret this as a point mass.
 \end{cor}
-\begin{proof}
-By the independent-residual result,
-\[
- X_2=aX_1+Z,\quad a=\rho\sigma_2/\sigma_1,\quad
- Z\text{ independent of }X_1.
-\]
-The residual has mean and variance
-\begin{align*}
- \mathbb E[Z]&=\mu_2-a\mu_1,\\
- \operatorname{Var}(Z)
- &=\sigma_2^2+a^2\sigma_1^2-2a\rho\sigma_1\sigma_2
- =\sigma_2^2(1-\rho^2).
-\end{align*}
-Conditional on \(X_1=x\), the independent residual retains its
-distribution, while the term \(aX_1\) becomes the constant \(ax\).
-Thus the conditional law has the stated parameters.
-\end{proof}
+
 In particular,
 \[
  \mathbb E[X_2\mid X_1]=\mu_2+\rho\frac{\sigma_2}{\sigma_1}(X_1-\mu_1),
