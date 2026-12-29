@@ -5,7 +5,7 @@ A function is periodic with period $2L$ if $f(x+2L)=f(x)$ for every $x$. A harmo
 1,\quad \cos\frac{n\pi x}{L},\quad \sin\frac{n\pi x}{L}
 \qquad (n=1,2,\ldots)
 \]
-are all periodic with period $2L$. The frequency $n\pi/L$ is the $n$th harmonic of the fundamental frequency $\pi/L$.
+are all periodic with period $2L$. The angular frequency $n\pi/L$ is $n$ times the fundamental angular frequency $\pi/L$.
 
 % Repeating a general profile, Naylor lecture 1.
 \begin{center}
@@ -48,13 +48,12 @@ Use the product-to-sum identities
 2\sin A\sin B&=\cos(A-B)-\cos(A+B),\\
 2\sin A\cos B&=\sin(A+B)+\sin(A-B).
 \end{align*}
-For an integer $k\ne0$,
+For the sine modes $h_n(x)=\sin(n\pi x/L)$,
 \[
-\int_{-L}^L\cos\frac{k\pi x}{L}\,dx=0,
-\qquad
-\int_{-L}^L\sin\frac{k\pi x}{L}\,dx=0.
+\langle h_n,h_m\rangle=\frac12\int_{-L}^L
+\left(\cos\frac{(n-m)\pi x}{L}-\cos\frac{(n+m)\pi x}{L}\right)dx.
 \]
-For $m\ne n$ both cosine terms in each of the first two identities integrate to zero. For $m=n$ the difference term is $1$, giving $2L/2=L$. The sine--cosine product is odd and integrates to zero for all $m,n$.
+If $n\ne m$, both terms integrate to zero over a period. For $n=m$, the difference term is $1$, so the integral is $L$. The remaining orthogonality relations follow by the other product-to-sum identities (exercise).
 \end{proof}
 The corresponding orthonormal system is
 \[
@@ -88,7 +87,7 @@ b_n&=\frac1L\int_{-L}^L f(x)\sin\frac{n\pi x}{L}\,dx,
 &&n\geq1.
 \end{aligned}}
 \]
-In particular, $a_0/2$ is the mean of $f$ over one period. Any interval of length $2L$ may replace $[-L,L]$.
+In particular, $a_0/2$ is the mean of $f$ over one period. Any interval of length $2L$ may replace $[-L,L]$. A pure mode such as $f(x)=\sin(3\pi x/L)$ has $b_3=1$ and all other coefficients zero.
 
 \paragraph{Parity.}
 \begin{itemize}
@@ -110,7 +109,7 @@ Thus for $-L<x<L$,
 x=\frac{2L}{\pi}\sum_{n=1}^{\infty}
 \frac{(-1)^{n+1}}n\sin\frac{n\pi x}{L}.
 \]
-At the discontinuity the series converges to zero.
+At the discontinuities the series converges to zero. The $1/n$ decay of the coefficients makes convergence slow.
 \begin{center}
 \begin{tikzpicture}[x=2.2cm,y=1.05cm]
 \draw[->] (-1.6,0)--(1.65,0) node[right]{$x/L$};
@@ -229,29 +228,18 @@ Here $f(\pm1)=f'(\pm1)=0$ and $f''(\pm1)=8$, but $f'''(1)=24$ and $f'''(-1)=-24$
 \end{eg}
 
 \subsection{Integration and differentiation}
-Fourier series of square-integrable periodic functions converge in mean square. Consequently they may be integrated over a finite interval: if $S_N$ is a partial sum,
-\[
-\left|\int_a^x(f-S_N)\,ds\right|
-\leq\sqrt{|x-a|}\left(\int_a^x|f-S_N|^2\,ds\right)^{1/2}\to0.
-\]
-Writing $k_n=n\pi/L$, the resulting primitive is
+For bounded, piecewise smooth functions, the Fourier series can be integrated term by term. Writing $k_n=n\pi/L$ gives
 \[
 \int_{-L}^x f(s)\,ds=\frac{a_0}{2}(x+L)
 +\sum_{n\geq1}\frac{a_n\sin k_n x+
 b_n\bigl((-1)^n-\cos k_n x\bigr)}{k_n}.
 \]
-Integration divides the $n$th coefficient by $k_n$, improving its decay. The primitive is periodic only if the mean $a_0/2$ vanishes.
+One justification is mean-square convergence, which implies convergence of the integrals on any finite interval by Cauchy--Schwarz. Integration improves coefficient decay; the primitive is periodic only if the mean vanishes.
 
-Differentiation multiplies coefficients by $n\pi/L$. If $f$ is continuous, periodic and piecewise $C^1$, integration by parts shows that the differentiated series is the Fourier series of $f'$. It converges wherever $f'$ satisfies the Dirichlet conditions, with midpoint values at jumps. Continuity of the original function is important: differentiating the square wave produces impulses at its jumps rather than an ordinary function.
-
-More explicitly, for continuous periodic $f$,
-\begin{align*}
-a_n(f')&=\frac1L[f\cos k_nx]_{-L}^L+
-\frac{k_n}{L}\int_{-L}^L f\sin k_nx\,dx=k_n b_n(f),\\
-b_n(f')&=\frac1L[f\sin k_nx]_{-L}^L-
-\frac{k_n}{L}\int_{-L}^L f\cos k_nx\,dx=-k_n a_n(f).
-\end{align*}
-The constant coefficient of $f'$ is zero. Thus the Fourier series of $f'$ is precisely the termwise derivative of the Fourier series of $f$.
+\begin{thm}
+If $f$ is continuous, periodic and piecewise $C^1$, and $f'$ satisfies the Dirichlet conditions, then the termwise differentiated Fourier series converges to $f'$ at its continuity points (and to the midpoint at jumps).
+\end{thm}
+We use this result without proof. Differentiation multiplies coefficients by $n\pi/L$, so it requires more care than integration.
 
 \textit{Exercise.} Differentiate the triangular profile with $\xi=1/2$ term by term to obtain the shifted square wave.
 
@@ -277,6 +265,8 @@ Writing $S_N=a_0/2+\sum_{n=1}^N(a_n\cos(n\pi x/L)+b_n\sin(n\pi x/L))$ and squari
 \]
 Every cross term is zero by orthogonality. Mean-square convergence gives $\|f-S_N\|\to0$, hence $\|S_N\|\to\|f\|$ by the triangle inequality. Divide by $L$ and let $N\to\infty$.
 \end{proof}
+With only a subset of the Fourier coefficients on the right-hand side, the equality becomes an inequality. This is why Parseval's identity is also called the completeness relation.
+
 \begin{eg}
 Apply the result to $f(x)=x$ on $[-L,L]$:
 \[
@@ -286,7 +276,6 @@ Apply the result to $f(x)=x$ on $[-L,L]$:
 \]
 \end{eg}
 
-\newpage
 \subsection{Half-range expansions}
 Given $f$ only on $[0,L]$, one may extend it to $[-L,L]$ either evenly or oddly, and then periodically. This gives two expansions on the original interval:
 \[
@@ -317,7 +306,7 @@ This combines positive and negative frequencies into a single series:
 \]
 Here $c_0=a_0/2$ and $c_{\pm n}=(a_n\mp ib_n)/2$ for $n>0$. For real $f$, $c_{-n}=c_n^*$.
 
-With the complex inner product $\langle f,g\rangle=\int_{-L}^L f^*g\,dx$,
+With the complex inner product $\langle f,g\rangle=\int_{-L}^L f^*g\,dx$ (conjugate-linear in the first argument, as in Naylor's Methods notes),
 \[
 \langle e^{im\pi x/L},e^{in\pi x/L}\rangle=2L\delta_{mn}.
 \]
@@ -331,35 +320,23 @@ For complex-valued $f$, no relation between $c_n$ and $c_{-n}$ is required. In e
 For real $f$, $|c_n|^2+|c_{-n}|^2=(a_n^2+b_n^2)/2$; multiplying by two recovers the real form.
 
 \subsection{Solving an equation by expansion in modes}
-Recall that a Hermitian matrix has an orthonormal eigenbasis $\{\mathbf v_n\}$ with real eigenvalues $\lambda_n$. To solve $A\mathbf x=\mathbf b$, write
+Recall the complex vector inner product $\langle\mathbf u,\mathbf v\rangle=\mathbf u^\dagger\mathbf v$, where $\mathbf u^\dagger=(\mathbf u^*)^T$. A matrix $A$ is Hermitian if $A=A^\dagger$, so
+\[
+\langle A\mathbf u,\mathbf v\rangle=\langle\mathbf u,A\mathbf v\rangle.
+\]
+A Hermitian matrix has an orthonormal eigenbasis $\{\mathbf v_n\}$ with real eigenvalues $\lambda_n$. To solve $A\mathbf x=\mathbf b$, write
 \[
 \mathbf b=\sum_n b_n\mathbf v_n,\quad
 \mathbf x=\sum_n x_n\mathbf v_n,\qquad x_n=\frac{b_n}{\lambda_n}
 \]
 if all eigenvalues are nonzero. If $\lambda_n=0$, solvability instead requires $b_n=0$, and $x_n$ is arbitrary.
 
-In matrix notation, if $P$ has the eigenvectors as its columns and $D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$, then $AP=PD$. Thus
+Substitution gives
 \[
-A\mathbf x=\mathbf b
-\quad\Longleftrightarrow\quad
-D(P^\dagger\mathbf x)=P^\dagger\mathbf b.
+A\mathbf x=\sum_n x_n\lambda_n\mathbf v_n
+=\sum_n b_n\mathbf v_n,
 \]
-The change of basis is what decouples the equation into independent scalar equations.
-
-\begin{eg}
-Let $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$. Its orthonormal eigenvectors are
-\[
-\mathbf v_+=\frac1{\sqrt2}\binom11,\quad
-\mathbf v_-=\frac1{\sqrt2}\binom1{-1},
-\qquad \lambda_+=3,\quad \lambda_-=1.
-\]
-For $\mathbf b=(4,2)^T$, projection gives $b_+=3\sqrt2$, $b_-=\sqrt2$. Thus
-\[
-\mathbf x=\frac{b_+}{3}\mathbf v_++b_-\mathbf v_-
-=\sqrt2\mathbf v_++\sqrt2\mathbf v_-=\binom20.
-\]
-If instead $A$ is replaced by $A-I$, the eigenvalue of $\mathbf v_-$ becomes zero. The same $\mathbf b$ is then not in the image, since $b_-\ne0$. A right-hand side parallel to $\mathbf v_+$ is solvable but the component along $\mathbf v_-$ is arbitrary.
-\end{eg}
+so orthogonality reduces the equation to independent scalar equations $\lambda_n x_n=b_n$.
 
 The same approach applies to differential operators: eigenfunctions replace eigenvectors, and Fourier coefficients replace the coordinates of a vector.
 \begin{eg}
@@ -368,15 +345,14 @@ First solve the associated homogeneous eigenvalue problem
 \[
 -y_n''=\lambda_n y_n,\qquad y_n(0)=y_n(L)=0.
 \]
-For $\lambda=0$, $y=A+Bx$ and the two conditions give $y=0$. For $\lambda=-k^2<0$, $y=A\cosh kx+B\sinh kx$ likewise gives only $y=0$. For $\lambda=k^2>0$,
-\[
-y=A\cos kx+B\sin kx.
-\]
-The left condition gives $A=0$; the right gives $B\sin kL=0$. A nonzero solution requires $kL=n\pi$ for $n\geq1$. Hence
+The eigenfunctions and eigenvalues are
 \[
 y_n(x)=\sin\frac{n\pi x}{L},\qquad
-\lambda_n=\left(\frac{n\pi}{L}\right)^2.
+\lambda_n=\left(\frac{n\pi}{L}\right)^2,
+\qquad n=1,2,\ldots.
 \]
+\textit{Exercise.} Verify these eigenpairs.
+
 Write
 \[
  f=\sum_{n\geq1} b_n\sin\frac{n\pi x}{L},\qquad
@@ -401,7 +377,5 @@ They are $4/(n\pi)$ for odd $n$, zero otherwise. Hence
 \[
 y(x)=\sum_{n\text{ odd}}\frac4{(n\pi)^3}\sin(n\pi x)=\frac{x(1-x)}2.
 \]
-We can check the result by direct integration: $y=-x^2/2+Ax+B$, and the boundary conditions give $B=0$, $A=1/2$. Any difference between two solutions is linear and vanishes at both endpoints, so the solution is unique.
-
-This is precisely the piecewise quadratic expansion above. The two differentiations are inverted by division by the eigenvalue; the extra factor $1/n^2$ also improves convergence. Here $y$ and $y'$ have uniformly convergent series, while the series for $-y''$ converges to $1$ in the interior (not at the endpoints). In general, termwise differentiation and endpoint conditions must be justified for the constructed series.
+This is precisely the piecewise quadratic expansion above. Division by the eigenvalue gives the extra factor $1/n^2$. In general, the convergence of the constructed series and its differentiability must be justified.
 \end{eg}

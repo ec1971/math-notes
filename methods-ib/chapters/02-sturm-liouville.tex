@@ -7,31 +7,12 @@ y=y_p+Ay_1+By_2.
 Two conditions are required to determine $A,B$.
 \begin{itemize}
 \item Initial conditions: specify $y(a)$ and $y'(a)$.
-\item Boundary conditions: specify $y(a),y(b)$ (Dirichlet), $y'(a),y'(b)$ (Neumann), or linear combinations of $y$ and $y'$ at the endpoints (Robin).
+\item Boundary conditions: specify $y(a),y(b)$ (Dirichlet), $y'(a),y'(b)$ (Neumann), or endpoint linear combinations of $y$ and $y'$ (Robin).
 \end{itemize}
 Homogeneous boundary conditions have zero right-hand sides. The admissible functions then form a vector space.
 
 \paragraph{Homogenising boundary conditions.}
-If the conditions are $y(a)=u$, $y(b)=v$, choose any sufficiently smooth $h$ with $h(a)=u,h(b)=v$, for instance
-\[
-h(x)=u\frac{b-x}{b-a}+v\frac{x-a}{b-a}.
-\]
-Then $z=y-h$ satisfies
-\[
-\mathcal Lz=f-\mathcal Lh,\qquad z(a)=z(b)=0.
-\]
-Thus we can reduce to homogeneous conditions, at the cost of modifying the forcing. If $h$ can be chosen from the complementary solutions, the forcing is unchanged.
-
-\subsubsection{Existence and uniqueness}
-For boundary operators $B_1,B_2$, imposing $B_i y=g_i$ on the general solution amounts to solving
-\[
-\begin{pmatrix}
-B_1y_1&B_1y_2\\
-B_2y_1&B_2y_2
-\end{pmatrix}
-\binom AB=\binom{g_1-B_1y_p}{g_2-B_2y_p}.
-\]
-Unlike an initial value problem, this matrix may be singular. If so, the homogeneous problem with homogeneous boundary conditions has a nonzero solution. The inhomogeneous problem may then have no solution or infinitely many solutions.
+When possible, add a complementary solution $Ay_1+By_2$ to make the endpoint values zero without changing the forcing. If this is not possible, subtract a sufficiently smooth function $h$ satisfying the prescribed endpoint values: $z=y-h$ satisfies homogeneous boundary conditions and $\mathcal Lz=f-\mathcal Lh$. Unlike initial conditions, boundary conditions do not always determine $A,B$ uniquely.
 
 \subsubsection{The associated eigenvalue problem}
 To extend the Fourier method to variable-coefficient equations, we seek nonzero solutions of
@@ -75,7 +56,7 @@ Here $\alpha=1$, $\beta=-2x$, $\gamma=0$, $\rho=1$, and
 \[
 F(x)=\exp\left(\int-2x\,dx\right)=e^{-x^2}.
 \]
-Thus $p=\omega=e^{-x^2}$, $q=0$ and $\lambda=2n$. Hermite polynomials of different degree are orthogonal with the Gaussian weight on the whole real line (for the appropriate decay conditions).
+Thus $p=\omega=e^{-x^2}$, $q=0$ and $\lambda=2n$.
 
 \end{eg}
 
@@ -84,32 +65,34 @@ A problem on a finite interval with positive $p,\omega$ also at the endpoints an
 \subsection{Self-adjointness}
 For complex-valued functions define
 \[
-\langle u,v\rangle_\omega=\int_a^b u^*v\,\omega\,dx.
+\langle u,v\rangle=\int_a^b u^*v\,dx,
+\qquad \|u\|^2=\langle u,u\rangle.
 \]
-The norm is $\|u\|_\omega^2=\langle u,u\rangle_\omega$. In particular the weight must be positive in the interior for this to define an inner product.
 \begin{defi}[Self-adjoint operator]
-In the course terminology, an operator $A$ with specified homogeneous boundary conditions is self-adjoint if
+In the course terminology, $\mathcal L$ is self-adjoint with specified homogeneous boundary conditions if
 \[
-\langle u,Av\rangle_\omega=\langle Au,v\rangle_\omega
+\langle u,\mathcal Lv\rangle=\langle\mathcal Lu,v\rangle
 \]
-for every admissible pair $u,v$. (For unbounded operators the full functional-analytic definition also compares domains.)
+for all admissible pairs $u,v$. (For unbounded operators the full functional-analytic definition also compares domains.)
 \end{defi}
-For a Sturm--Liouville problem it is $A=\omega^{-1}\mathcal L$ that acts diagonally on the weighted space. Equivalently $\mathcal L$ is symmetric in the unweighted inner product, since $\langle u,Av\rangle_\omega=\int_a^b u^*\mathcal Lv\,dx$. The boundary conditions are part of the assertion, not a consequence of the differential expression alone.
+The boundary conditions are part of this assertion, not a consequence of the differential expression alone.
 
 \begin{prop}[Boundary form]
 For sufficiently smooth $u,v$,
 \[
-\langle u,Av\rangle_\omega-\langle Au,v\rangle_\omega
+\langle u,\mathcal Lv\rangle-\langle\mathcal Lu,v\rangle
 =[p(u'^*v-u^*v')]_a^b.
 \]
 \end{prop}
 \begin{proof}
-The terms involving $q$ cancel. Integration by parts gives
+The $q$ terms cancel. By integration by parts,
 \[
+\begin{aligned}
 \int_a^b\left(-u^*(pv')'+(pu'^*)'v\right)dx
-=[-u^*pv'+pu'^*v]_a^b.
+&=\int_a^b\left(-(pu^*v')'+(pu'^*v)'\right)dx\\
+&=[-u^*pv'+pu'^*v]_a^b.
+\end{aligned}
 \]
-Indeed, after the first integration by parts the two interior terms are $\int p u'^*v'\,dx$ and $-\int p u'^*v'\,dx$. This leaves only the endpoint expression.
 \end{proof}
 
 The boundary form vanishes under the following conditions (imposed on both $u$ and $v$):
@@ -122,45 +105,36 @@ The boundary form vanishes under the following conditions (imposed on both $u$ a
 \end{itemize}
 For separated conditions the choice at $a$ need not be the same as at $b$.
 
-For example, if $B\ne0$ in the Robin condition at an endpoint, then
-\[
-pu'=-\frac ABu,\qquad pv'=-\frac ABv
-\quad\Longrightarrow\quad
-p(u'^*v-u^*v')=-\frac ABu^*v+\frac ABu^*v=0.
-\]
-If $B=0$, the condition reduces to Dirichlet. In the periodic case the bracket need not vanish at either endpoint separately; its values at the two endpoints are equal.
-
-\begin{eg}
-Let $A=-d^2/dx^2$ on $[0,L]$, with weight one. Green's identity reduces to
-\[
-\langle u,Av\rangle-\langle Au,v\rangle=[u'^*v-u^*v']_0^L.
-\]
-With $y(0)=0$ and $y'(L)=0$ the expression vanishes at each endpoint. But if we impose only $y(0)=0$, it need not vanish: take $u=x$, $v=x^2$, giving $[x^2-2x^2]_0^L=-L^2$.
-\end{eg}
-The same differential expression can therefore define different operators, depending on the boundary conditions.
+In the periodic case the bracket need not vanish at either endpoint separately: its endpoint values are equal.
 
 \subsection{Eigenvalues and orthogonality}
 \begin{thm}
-For a self-adjoint Sturm--Liouville problem, eigenvalues are real and eigenfunctions belonging to distinct eigenvalues are orthogonal in the weighted inner product.
+For a self-adjoint Sturm--Liouville problem, eigenvalues are real and eigenfunctions belonging to distinct eigenvalues are orthogonal with respect to the weight $\omega$.
 \end{thm}
 \begin{proof}
-Let $Ay_n=\lambda_n y_n$ with $y_n\ne0$. Then
+Let $\mathcal Ly_n=\lambda_n\omega y_n$ with $y_n\ne0$. Since $\mathcal L$ and $\omega$ are real, $\mathcal Ly_n^*=\lambda_n^*\omega y_n^*$. By self-adjointness,
 \[
-\lambda_n\langle y_n,y_n\rangle_\omega
-=\langle y_n,Ay_n\rangle_\omega
-=\langle Ay_n,y_n\rangle_\omega
-=\lambda_n^*\langle y_n,y_n\rangle_\omega.
+\begin{aligned}
+0&=\int_a^b \bigl(y_n^*\mathcal Ly_n-(\mathcal Ly_n)^*y_n\bigr)\,dx\\
+&=(\lambda_n-\lambda_n^*)\int_a^b \omega|y_n|^2\,dx.
+\end{aligned}
 \]
-The norm is positive, so $\lambda_n=\lambda_n^*$.
+The integral is positive, so $\lambda_n=\lambda_n^*$. Choose real eigenfunctions henceforth.
 
-For $Ay_m=\lambda_m y_m$, the same argument with two functions gives
+Now let $\mathcal Ly_m=\lambda_m\omega y_m$ with $\lambda_m\ne\lambda_n$. Again by self-adjointness,
 \[
-(\lambda_n-\lambda_m)\langle y_m,y_n\rangle_\omega=0.
+0=\int_a^b(y_m\mathcal Ly_n-y_n\mathcal Ly_m)\,dx
+=(\lambda_n-\lambda_m)\int_a^b\omega y_my_n\,dx.
 \]
-If $\lambda_n\ne\lambda_m$, the inner product vanishes.
+Thus $\int_a^b\omega y_my_n\,dx=0$.
 \end{proof}
-\paragraph{Repeated eigenvalues.}
-The proof only gives orthogonality for \emph{distinct} eigenvalues. If an eigenspace has dimension greater than one, we may orthogonalise a basis within it. Every linear combination in the same eigenspace remains an eigenfunction.
+
+Define the weighted inner product and norm:
+\[
+\boxed{\langle u,v\rangle_\omega=\int_a^b\omega u^*v\,dx,
+\qquad \|u\|_\omega^2=\langle u,u\rangle_\omega.}
+\]
+The orthogonality relation is $\langle y_m,y_n\rangle_\omega=0$ for distinct eigenvalues. For repeated eigenvalues choose an orthogonal basis within the eigenspace. Equivalently, $A=\omega^{-1}\mathcal L$ is the operator symmetric in this weighted inner product.
 
 \subsection{Eigenfunction expansions}
 Choose real eigenfunctions $y_n$ and put
@@ -172,7 +146,7 @@ Then $\langle Y_m,Y_n\rangle_\omega=\delta_{mn}$. To find the coefficient in an 
 \int_a^b\omega f y_m\,dx
 =\sum_n a_n\int_a^b\omega y_ny_m\,dx=a_m N_m.
 \]
-Completeness ensures the expansion recovers $f$ in mean square. Thus
+For regular problems, and the singular examples with a complete discrete eigenbasis considered here, we use completeness without proof: the expansion recovers square-integrable $f$ in the weighted mean-square norm. Thus
 \[
 \boxed{f=\sum_n a_n y_n,\qquad
 a_n=\frac1{N_n}\int_a^b\omega f y_n\,dx.}
@@ -187,64 +161,46 @@ a_n=\frac{2}{L}\int_0^L f(x)y_n(x)\,dx,
 \]
 as before.
 
+\subsubsection{Completeness and Parseval's identity}
+For real $f$ and the partial sum $S_N=\sum_{n=1}^N a_ny_n$, consider the mean-square error
+\[
+\begin{aligned}
+\varepsilon_N&=\int_a^b\omega(f-S_N)^2\,dx\\
+&=\int_a^b\omega\left(f^2-2f\sum_{n=1}^Na_ny_n
+ +\sum_{n=1}^Na_n^2y_n^2\right)dx
+\\
+&=\int_a^b\omega f^2\,dx-\sum_{n=1}^Na_n^2N_n.
+\end{aligned}
+\]
+In the expansion of the square, the cross terms integrate to zero by orthogonality. The last step uses $\int_a^b\omega fy_n\,dx=a_nN_n$.
+
+For a complete system $\varepsilon_N\to0$, giving Parseval's identity:
+\[
+\boxed{\int_a^b\omega f^2\,dx=\sum_{n=1}^\infty a_n^2N_n
+=\sum_{n=1}^\infty A_n^2,}
+\]
+where $A_n=a_n\sqrt{N_n}$ are the coefficients for the unit-norm eigenfunctions. Completeness refers to convergence in norm, not necessarily pointwise convergence.
+
+Without completeness, nonnegativity of $\varepsilon_N$ instead gives Bessel's inequality:
+\[
+\int_a^b\omega f^2\,dx\geq\sum_{n=1}^\infty A_n^2.
+\]
+
 \subsubsection{Best mean-square approximation}
-Suppose $f,y_n$ are real, and approximate $f$ by $\sum_{n=1}^N b_ny_n$. Consider the error
-\begin{align*}
-\varepsilon_N(b_1,\ldots,b_N)
-&=\int_a^b\omega\left(f-\sum_{n=1}^N b_ny_n\right)^2\,dx\\
-&=\|f\|_\omega^2-2\sum_{n=1}^N b_n\langle y_n,f\rangle_\omega
-+\sum_{n=1}^N b_n^2N_n.
-\end{align*}
-Orthogonality eliminates the cross terms in the square. Thus
+For arbitrary real coefficients $b_1,\ldots,b_N$, let
 \[
+\varepsilon_N(b_1,\ldots,b_N)=
+\int_a^b\omega\left(f-\sum_{n=1}^N b_ny_n\right)^2dx.
+\]
+Differentiate with respect to $b_m$ and use orthogonality:
+\[
+\begin{aligned}
 \frac{\partial\varepsilon_N}{\partial b_m}
-=-2\langle y_m,f\rangle_\omega+2b_mN_m=0
-\quad\Longrightarrow\quad b_m=a_m.
+&=-2\int_a^b\omega y_m\left(f-\sum_{n=1}^N b_ny_n\right)dx\\
+&=-2\int_a^b\omega fy_m\,dx+2b_mN_m.
+\end{aligned}
 \]
-The quadratic is strictly convex since every $N_m>0$. Hence the Fourier-type projection coefficients give the unique minimum, not merely one possible approximation.
-
-\paragraph{Geometric interpretation.}
-Let $S_N=\sum_{n=1}^N a_ny_n$. For $1\leq m\leq N$,
-\[
-\langle y_m,f-S_N\rangle_\omega=\langle y_m,f\rangle_\omega-a_mN_m=0.
-\] The residual is therefore perpendicular to every vector in the finite-dimensional span. For any $v$ in that span, $f-S_N$ is orthogonal to $S_N-v$, so
-\[
-\|f-v\|_\omega^2=\|f-S_N\|_\omega^2+\|S_N-v\|_\omega^2.
-\]
-In particular
-\[
-\|f-S_N\|_\omega^2=\|f\|_\omega^2-\sum_{n=1}^N|a_n|^2N_n.
-\]
-\begin{center}
-\begin{tikzpicture}[x=1.1cm,y=.85cm]
-\draw[->] (0,0)--(5.1,0) node[right]{$\operatorname{span}\{y_1,\ldots,y_N\}$};
-\fill (2.8,0) circle (1.3pt) node[below]{$S_N$};
-\fill (1.05,0) circle (1.3pt) node[below]{$v$};
-\fill (2.8,2.3) circle (1.3pt) node[above]{$f$};
-\draw[thick,blue] (1.05,0)--(2.8,2.3) node[midway,above left]{$f-v$};
-\draw[thick] (2.8,0)--(2.8,2.3) node[midway,right]{$f-S_N$};
-\draw (2.55,0)--(2.55,.25)--(2.8,.25);
-\end{tikzpicture}
-\end{center}
-
-\subsubsection{Bessel's inequality and Parseval's identity}
-Nonnegativity of the squared error gives
-\[
-\sum_{n=1}^N |a_n|^2N_n\leq\|f\|_\omega^2.
-\]
-Letting $N\to\infty$ yields Bessel's inequality, whether or not the system is complete. For a complete system the error tends to zero, hence
-\[
-\boxed{\int_a^b\omega|f|^2\,dx=\sum_n|a_n|^2N_n.}
-\]
-This is Parseval's identity in the weighted inner product. Completeness here means convergence in norm, not necessarily pointwise convergence.
-
-\begin{eg}
-For $f=1$ on $[0,1]$, the sine basis gives $a_n=4/(n\pi)$ for odd $n$ and zero otherwise, with $N_n=1/2$. The best approximation by the first sine alone is $S_1=(4/\pi)\sin\pi x$, with squared error
-\[
-\int_0^1 (1-S_1)^2\,dx=1-\frac{8}{\pi^2}.
-\]
-Adding more modes cannot increase the minimum error. Parseval's identity in the complete sine basis gives $\sum_{n\,\text{odd}}n^{-2}=\pi^2/8$.
-\end{eg}
+Hence the stationary point is $b_m=a_m$ for each $m$. Since every $N_m>0$, the error is a strictly convex quadratic, so these coefficients minimise the mean-square error.
 
 \subsection{Legendre's equation}
 Consider
@@ -297,7 +253,11 @@ y_{\rm even}&=c_0\left(1-\frac{\lambda}{2!}x^2
 y_{\rm odd}&=c_1\left(x+\frac{2-\lambda}{3!}x^3+\cdots\right).
 \end{aligned}
 \]
-Unless the series terminates, its coefficients on each parity subsequence behave asymptotically as a nonzero constant times $1/n$, giving a logarithmic divergence at an endpoint. A combination of the even and odd series cannot cancel the divergences at both endpoints.
+Unless a parity subsequence terminates, the recurrence gives
+\[
+\frac{(n+2)c_{n+2}}{nc_n}=1-\frac{\lambda}{n(n+1)}\qquad(n\geq1).
+\]
+The correction is summable, so along a nonzero, nonterminating subsequence $nc_n$ tends to a nonzero constant. Each such parity series therefore diverges logarithmically at $x=\pm1$. Since the odd series changes sign between the two endpoints and the even series does not, a combination cannot cancel the divergences at both endpoints.
 
 Bounded solutions require termination, i.e.
 \[
@@ -341,26 +301,25 @@ P_\ell(x)&=\frac1{2^\ell\ell!}\frac{d^\ell}{dx^\ell}(x^2-1)^\ell
 \]
 The proof of Rodrigues' formula is an exercise (Example Sheet 2, Question 5). Expanding the generating function by the binomial theorem gives
 \[
- (1-2xt+t^2)^{-1/2}=1+xt+\tfrac12(3x^2-1)t^2+\cdots.
+ \begin{aligned}
+(1-2xt+t^2)^{-1/2}
+&=1+\tfrac12(2xt-t^2)+\tfrac38(2xt-t^2)^2+\cdots\\
+&=1+xt+\tfrac12(3x^2-1)t^2+\cdots.
+\end{aligned}
 \]
 The first few Legendre polynomials are $P_0=1$, $P_1=x$, $P_2=\frac12(3x^2-1)$, $P_3=\frac12(5x^3-3x)$.
 
 \textit{Exercise.} Verify $P_3$ and find $P_4$ from the generating function.
 
 \subsubsection{Norm and expansion}
-Orthogonality follows from Sturm--Liouville theory. To compute the norm, Rodrigues' formula gives the leading coefficient $(2\ell)!/(2^\ell(\ell!)^2)$. Integrating by parts $\ell$ times,
+Orthogonality follows from Sturm--Liouville theory:
 \[
-\int_{-1}^1P_\ell^2\,dx
-=\frac{(2\ell)!}{2^{2\ell}(\ell!)^2}
-\int_{-1}^1(1-x^2)^\ell\,dx=\frac2{2\ell+1}.
+\int_{-1}^1P_\ell P_m\,dx=0\quad(\ell\ne m),
+\qquad
+\int_{-1}^1P_\ell^2\,dx=\frac2{2\ell+1}.
 \]
-The endpoint terms vanish because $(x^2-1)^\ell$ has zeros of order $\ell$ there. For $I_\ell=\int_{-1}^1(1-x^2)^\ell\,dx$, integrate by parts for $\ell\geq1$:
-\[
- I_\ell=2\ell\int_{-1}^1 x^2(1-x^2)^{\ell-1}\,dx
- =2\ell(I_{\ell-1}-I_\ell).
-\]
-Hence $I_\ell=2\ell I_{\ell-1}/(2\ell+1)$ and $I_0=2$, giving
-$I_\ell=2^{2\ell+1}(\ell!)^2/(2\ell+1)!$. This proves the claimed norm.
+\textit{Exercise.} Verify the norm using Rodrigues' formula.
+
 Thus
 \[
 \boxed{f(x)=\sum_{\ell\geq0}a_\ell P_\ell(x),\quad
@@ -395,24 +354,6 @@ For $(\mathcal L-\mu\omega)y=f$, the eigenfunctions are unchanged, and the proje
 (\lambda_n-\mu)c_n=a_n.
 \]
 Thus the denominator in the solution formula becomes $\lambda_n-\mu$. If $\mu$ is an eigenvalue, the forcing must be orthogonal (in the sense above) to its entire eigenspace.
-
-\begin{eg}[Inhomogeneous Legendre equation]
-Let $\mathcal L y=-((1-x^2)y')'$, with boundedness at both endpoints. Solve
-\[
-(\mathcal L-1)y=\frac{15}2x^2-\frac32=P_0+5P_2.
-\]
-Since $\lambda_0=0$ and $\lambda_2=6$,
-\[
-c_0=\frac1{0-1}=-1,\qquad c_2=\frac5{6-1}=1.
-\]
-All other coefficients are zero, and
-\[
-y=-P_0+P_2=\frac32(x^2-1).
-\]
-If the shift were $\mu=6$, the same forcing would not admit a bounded solution: the equation for the $P_2$ coefficient would read $0\cdot c_2=5$.
-
-For the unshifted operator, $\mathcal Ly=1$ is also incompatible (the $P_0$ component is nonzero). But $\mathcal Ly=P_2$ has the family $y=P_2/6+C$, because $\mathcal L P_0=0$.
-\end{eg}
 
 \subsubsection{Integral representation}
 
