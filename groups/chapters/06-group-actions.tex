@@ -6,42 +6,69 @@
 
 \subsection{An action and its associated homomorphism}
 
+It is often easier to understand a group through the objects it acts
+on, such as the vertices of a polygon or the elements of a set.
+
 \begin{defi}[Group action]
 Let $G$ be a group and $X$ a nonempty set. An \emph{action} of
 $G$ on $X$ is a map $\rho:G\times X\to X$, written
-$\rho(g,x)=g(x)$, such that
+$\rho(g,x)=g(x)$, such that for all $g,h\in G$ and $x\in X$,
 \[
-  (gh)(x)=g(h(x)),\qquad e(x)=x
-  \qquad(g,h\in G,\ x\in X).
+ (gh)(x)=g(h(x)),\qquad e(x)=x.
 \]
 \end{defi}
 
-\begin{eg}[Trivial action and permutation actions]
+\begin{eg}[Basic actions]
 \textup{(i)} The \emph{trivial action}: $g(x)=x$ for all $g,x$.
 
 \medskip
 
 \noindent\textup{(ii)} The natural action of $\operatorname{Sym}(X)$
 on $X$ is evaluation, $(\sigma,x)\mapsto\sigma(x)$.
-In particular $S_n$ acts on $\{1,\ldots,n\}$. Any action
-restricts to a subgroup, e.g.\ the isometries of $\mathbb C$
-act on $\mathbb C$.
+In particular $S_n$ acts on $\{1,\ldots,n\}$. For example in $S_3$,
+take $\sigma=(1,2)$ and $\tau=(1,3)$. Then
+\[
+ \tau\sigma=(1,3)(1,2)=(1,2,3),\qquad
+ (\tau\sigma)(1)=2=\tau(\sigma(1)).
+\]
+Subgroups of $S_n$ act on the same set by restriction.
 \end{eg}
 
 \begin{eg}[The same square symmetries acting on two sets]
 Let $D_8$ act on the edges of a square, labelled $a,b,c,d$
 clockwise starting at the top. Let $r$ be the clockwise
-quarter-turn and $t$ reflection across the horizontal line
+quarter-turn and $s$ reflection across the horizontal line
 through the centre. Then on edges,
 \[
-   r=(a,b,c,d),\qquad t=(a,c);
+   r=(a,b,c,d),\qquad s=(a,c);
 \]
 the reflection fixes the left and right edges $d,b$ as sets.
 On vertices labelled $1,2,3,4$ clockwise from the upper left,
 the same symmetries instead give
 \[
-   r=(1,2,3,4),\qquad t=(1,4)(2,3).
+   r=(1,2,3,4),\qquad s=(1,4)(2,3).
 \]
+\begin{center}
+\begin{tikzpicture}[scale=.88,>=stealth,baseline=(current bounding box.center)]
+ \draw[thick] (-1,-1) rectangle (1,1);
+ \draw[dashed] (-1.25,0)--(1.25,0) node[right] {$s$};
+ \draw[->] (.22,1.46) arc[start angle=80,end angle=25,radius=1.48];
+ \node at (1.24,1.35) {$r$};
+ \node[above] at (0,1) {$a$}; \node[right] at (1,.32) {$b$};
+ \node[below] at (0,-1) {$c$}; \node[left] at (-1,.32) {$d$};
+ \node[below,font=\small] at (0,-1.52) {Edges};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[scale=.88,>=stealth,baseline=(current bounding box.center)]
+ \draw[thick] (-1,-1) rectangle (1,1);
+ \draw[dashed] (-1.25,0)--(1.25,0) node[right] {$s$};
+ \draw[->] (0,1.55) arc[start angle=90,end angle=20,radius=1.55];
+ \node at (.62,1.67) {$r$};
+ \node[above left] at (-1,1) {$1$}; \node[above right] at (1,1) {$2$};
+ \node[below right] at (1,-1) {$3$}; \node[below left] at (-1,-1) {$4$};
+ \node[below,font=\small] at (0,-1.52) {Vertices};
+\end{tikzpicture}
+\end{center}
 Both are actions: a composition moves each edge or vertex in
 the same way as applying the symmetries successively.
 \end{eg}
@@ -68,12 +95,22 @@ normality makes conjugation restrict to an action on $N$.
 \end{eg}
 
 \begin{eg}[Left coset action]
-If $H\le G$, write $G/H$ here for the set of left cosets,
+If $H\le G$, write $(G:H)$ for the set of left cosets,
 not necessarily a quotient group. Define $g(kH)=(gk)H$.
 This does not require $H$ to be normal: if $kH=k'H$, left
 multiplication by $g$ carries the two equal sets to equal sets.
 We have $(gh)(kH)=g(h(kH))$ and $e(kH)=kH$.
 \end{eg}
+
+\begin{remark}
+A map $f:X\to X$ is a bijection if and only if it has a two-sided
+inverse. Indeed, $f\circ h=\operatorname{id}_X$ implies surjectivity,
+while $h\circ f=\operatorname{id}_X$ implies injectivity.
+
+Both conditions are needed: for $f:\mathbb Z\to\mathbb Z$, $f(x)=2x$,
+define $h(2x)=x$ and $h(2x+1)=0$. Then $h\circ f=\operatorname{id}$,
+but $f\circ h\ne\operatorname{id}$.
+\end{remark}
 
 Fixing $g\in G$ gives a map $\theta_g:X\to X$, $x\mapsto g(x)$.
 The action axioms supply its two-sided inverse, and identify
@@ -127,8 +164,8 @@ $\theta$ is injective.
 \end{defi}
 
 A faithful action embeds $G$ into $\operatorname{Sym}(X)$.
-If $|X|=n$ and $G$ is finite, faithfulness requires $|G|\mid n!$
-by Lagrange. An infinite group cannot act faithfully on a finite set.
+If $G$ and $X$ are finite, faithfulness requires $|G|\mid|X|!$
+by Lagrange.
 
 \begin{eg}[Kernels of the basic actions]
 \textup{(i)} The trivial action has kernel $G$. The natural
@@ -136,8 +173,7 @@ action of $S_n$ is faithful, as is the edge action of $D_8$:
 every nonidentity symmetry moves at least one edge.
 
 \textup{(ii)} For left multiplication, $gk=k$ for every $k$
-implies $g=e$ on taking $k=e$. The right regular action is
-faithful by the same argument.
+implies $g=e$ on taking $k=e$.
 
 \textup{(iii)} For conjugation on $G$,
 \[
@@ -248,8 +284,8 @@ of the generator fix $1$, hence
  \operatorname{Stab}_H(1)=\langle(3,4,5)\rangle
                          =\{e,(3,4,5),(3,5,4)\}.
 \]
-\textup{(iii)} For the edge action, $\operatorname{Stab}_{D_8}(b)=\{e,t\}$:
-the four images $r^j(b)$ are distinct, and $r^jt(b)=r^j(b)$.
+\textup{(iii)} For the edge action, $\operatorname{Stab}_{D_8}(b)=\{e,s\}$:
+the four images $r^j(b)$ are distinct, and $r^js(b)=r^j(b)$.
 
 \textup{(iv)} For left multiplication the stabiliser of $k$ is
 $\{e\}$ by cancellation. For conjugation,
@@ -258,20 +294,6 @@ $\{e\}$ by cancellation. For conjugation,
    =\{g:gk=kg\}=C_G(k),
 \]
 the \emph{centraliser} of $k$.
-\end{eg}
-
-\begin{eg}[The vertex orbit of a regular polygon]
-For $D_{2n}$ acting on the vertices of a regular $n$-gon, take
-the initial vertex to be $1$ in the complex plane. A rotation
-$r^j$ takes it to $e^{2\pi i j/n}$, and the reflection
-$s:z\mapsto\overline z$ fixes it. In the normal forms
-$r^j$ and $r^js$, $0\le j<n$, both images of $1$ are
-$e^{2\pi i j/n}$, which equals $1$ only for $j=0$. Thus
-\[
- \operatorname{Orb}_{D_{2n}}(1)=\{e^{2\pi i j/n}:0\le j<n\},
- \qquad \operatorname{Stab}_{D_{2n}}(1)=\{e,s\}.
-\]
-Orbit--stabiliser gives $|D_{2n}|=n\cdot 2$.
 \end{eg}
 
 \begin{lemma}
@@ -326,38 +348,53 @@ with the centre at the origin these are orthogonal transformations;
 rotations have determinant $1$. The action on vertices is faithful:
 four affinely independent points determine an isometry of $\mathbb R^3$.
 
-The five regular convex solids, up to similarity, are the
-\emph{Platonic solids}. Each has congruent regular polygonal
-faces, with the same number meeting at each vertex. Their face
-and vertex counts are
-\[
-  \begin{array}{c|c|r|r}
-     \text{solid}&\text{face shape}&\text{faces}&\text{vertices}\\\hline
-     \text{tetrahedron}&\text{triangle}&4&4\\
-     \text{cube}&\text{square}&6&8\\
-     \text{octahedron}&\text{triangle}&8&6\\
-     \text{dodecahedron}&\text{pentagon}&12&20\\
-     \text{icosahedron}&\text{triangle}&20&12
-  \end{array}
-\]
-The full group acts transitively on the faces, and the stabiliser
-of a face centre in a solid with regular $n$-gonal faces is
-dihedral of order $2n$. To form the dual, take the face centres
-as vertices and join the centres of adjacent faces. Symmetries
-preserve this construction, and dualising twice recovers the
-original solid up to scale; hence duals have isomorphic symmetry
-groups. The tetrahedron is self-dual; the cube and octahedron
-form one dual pair and the dodecahedron and icosahedron the other.
-
-In centred orthonormal coordinates $G\le O(3)$ and
-$G^+=\ker(\det|_G)$. Thus $[G:G^+]\le2$, with equality when
-the solid has an orientation-reversing symmetry. This explains
-the index-two relation in the examples below.
+The dual solid has vertices at the face centres of the original
+solid. Its symmetry group agrees with that of the original.
 
 \begin{eg}[Tetrahedron]
-The tetrahedron is self-dual. Label its vertices $1,2,3,4$.
+Label the four vertices $1,2,3,4$. It is self-dual.
 A rotation about the axis through vertex $1$ and the opposite
-face centre induces $(2,3,4)$ or $(2,4,3)$. There are four such
+face centre induces $(2,3,4)$ or $(2,4,3)$.
+\begin{center}
+\begin{tikzpicture}[scale=0.82,line join=round,baseline=(current bounding box.center)]
+ \draw[black!60] (0.2479,0.3431)--(-1.3923,-1.0139);
+ \draw[black!60] (0.2479,0.3431)--(1.3923,-0.8111);
+ \draw[black!60] (0.2479,0.3431)--(-0.2479,1.4820);
+ \draw[black!60] (-1.3923,-1.0139)--(1.3923,-0.8111);
+ \draw[black!60] (-1.3923,-1.0139)--(-0.2479,1.4820);
+ \draw[black!60] (1.3923,-0.8111)--(-0.2479,1.4820);
+ \draw[thick,dashed] (-0.40,-0.55)--(0.59,0.82);
+ \fill (0.2479,0.3431) circle (1.05pt);
+ \fill (-1.3923,-1.0139) circle (1.05pt);
+ \fill (1.3923,-0.8111) circle (1.05pt);
+ \fill (-0.2479,1.4820) circle (1.05pt);
+ \node[below right,xshift=1pt] at (0.2479,0.3431) {$1$};
+ \node[below left] at (-1.3923,-1.0139) {$2$};
+ \node[below right] at (1.3923,-0.8111) {$3$};
+ \node[above] at (-0.2479,1.4820) {$4$};
+\node[below,font=\small,align=center] at (current bounding box.south) {Vertex--face axis};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[scale=0.82,line join=round,baseline=(current bounding box.center)]
+ \draw[black!60] (0.2479,0.3431)--(-1.3923,-1.0139);
+ \draw[black!60] (0.2479,0.3431)--(1.3923,-0.8111);
+ \draw[black!60] (0.2479,0.3431)--(-0.2479,1.4820);
+ \draw[black!60] (-1.3923,-1.0139)--(1.3923,-0.8111);
+ \draw[black!60] (-1.3923,-1.0139)--(-0.2479,1.4820);
+ \draw[black!60] (1.3923,-0.8111)--(-0.2479,1.4820);
+ \draw[thick,dashed] (-1.30,-0.76)--(1.30,0.76);
+ \fill (0.2479,0.3431) circle (1.05pt);
+ \fill (-1.3923,-1.0139) circle (1.05pt);
+ \fill (1.3923,-0.8111) circle (1.05pt);
+ \fill (-0.2479,1.4820) circle (1.05pt);
+ \node[below right,xshift=1pt] at (0.2479,0.3431) {$1$};
+ \node[below left] at (-1.3923,-1.0139) {$2$};
+ \node[below right] at (1.3923,-0.8111) {$3$};
+ \node[above] at (-0.2479,1.4820) {$4$};
+\node[below,font=\small,align=center] at (current bounding box.south) {Opposite edge midpoints};
+\end{tikzpicture}
+\end{center}
+There are four such
 axes, each with two nonidentity rotations; the axis through
 opposite edge midpoints gives a half-turn interchanging two
 pairs of vertices, with three such axes. The determinant of an
@@ -380,7 +417,90 @@ includes a four-cycle: $(1,2,3,4)=(1,2)(2,3,4)$.
 \begin{eg}[Cube]
 The cube is dual to the octahedron, and their symmetries agree
 by passing between faces of one and vertices of the other.
-The rotation count for the cube is
+The four body diagonals are permuted by rotations.
+\begin{center}
+\begin{tikzpicture}[scale=0.85,line join=round,baseline=(current bounding box.center)]
+ \draw[black!65] (-0.2479,-0.3431)--(-0.2479,1.4820);
+ \draw[black!65] (-0.2479,-0.3431)--(1.3923,-0.8111);
+ \draw[black!65] (-0.2479,-0.3431)--(-1.3923,-1.0139);
+ \draw[black!65] (-0.2479,1.4820)--(1.3923,1.0139);
+ \draw[black!65] (-0.2479,1.4820)--(-1.3923,0.8111);
+ \draw[black!65] (1.3923,-0.8111)--(1.3923,1.0139);
+ \draw[black!65] (1.3923,-0.8111)--(0.2479,-1.4820);
+ \draw[black!65] (1.3923,1.0139)--(0.2479,0.3431);
+ \draw[black!65] (-1.3923,-1.0139)--(-1.3923,0.8111);
+ \draw[black!65] (-1.3923,-1.0139)--(0.2479,-1.4820);
+ \draw[black!65] (-1.3923,0.8111)--(0.2479,0.3431);
+ \draw[black!65] (0.2479,-1.4820)--(0.2479,0.3431);
+ \draw[thick,dashed] (-1.3923,-1.0139)--(1.3923,1.0139);
+ \draw[thick,dashed] (-1.3923,0.8111)--(1.3923,-0.8111);
+ \draw[thick,dashed] (0.2479,-1.4820)--(-0.2479,1.4820);
+ \draw[thick,dashed] (0.2479,0.3431)--(-0.2479,-0.3431);
+ \fill (-0.2479,-0.3431) circle (1.05pt);
+ \fill (-0.2479,1.4820) circle (1.05pt);
+ \fill (1.3923,-0.8111) circle (1.05pt);
+ \fill (1.3923,1.0139) circle (1.05pt);
+ \fill (-1.3923,-1.0139) circle (1.05pt);
+ \fill (-1.3923,0.8111) circle (1.05pt);
+ \fill (0.2479,-1.4820) circle (1.05pt);
+ \fill (0.2479,0.3431) circle (1.05pt);
+\node[below,font=\small,align=center] at (current bounding box.south) {Four body diagonals};
+\end{tikzpicture}
+\end{center}
+The rotation axes fall into three types.
+\begin{center}
+\begin{tikzpicture}[scale=0.66,line join=round,baseline=(current bounding box.center)]
+ \draw[black!65] (-0.2479,-0.3431)--(-0.2479,1.4820);
+ \draw[black!65] (-0.2479,-0.3431)--(1.3923,-0.8111);
+ \draw[black!65] (-0.2479,-0.3431)--(-1.3923,-1.0139);
+ \draw[black!65] (-0.2479,1.4820)--(1.3923,1.0139);
+ \draw[black!65] (-0.2479,1.4820)--(-1.3923,0.8111);
+ \draw[black!65] (1.3923,-0.8111)--(1.3923,1.0139);
+ \draw[black!65] (1.3923,-0.8111)--(0.2479,-1.4820);
+ \draw[black!65] (1.3923,1.0139)--(0.2479,0.3431);
+ \draw[black!65] (-1.3923,-1.0139)--(-1.3923,0.8111);
+ \draw[black!65] (-1.3923,-1.0139)--(0.2479,-1.4820);
+ \draw[black!65] (-1.3923,0.8111)--(0.2479,0.3431);
+ \draw[black!65] (0.2479,-1.4820)--(0.2479,0.3431);
+ \draw[very thick,->] (0.0000,-1.3232)--(0.0000,1.3232);
+\node[below,font=\small,align=center] at (current bounding box.south) {Face centres};
+\end{tikzpicture}
+\quad
+\begin{tikzpicture}[scale=0.66,line join=round,baseline=(current bounding box.center)]
+ \draw[black!65] (-0.2479,-0.3431)--(-0.2479,1.4820);
+ \draw[black!65] (-0.2479,-0.3431)--(1.3923,-0.8111);
+ \draw[black!65] (-0.2479,-0.3431)--(-1.3923,-1.0139);
+ \draw[black!65] (-0.2479,1.4820)--(1.3923,1.0139);
+ \draw[black!65] (-0.2479,1.4820)--(-1.3923,0.8111);
+ \draw[black!65] (1.3923,-0.8111)--(1.3923,1.0139);
+ \draw[black!65] (1.3923,-0.8111)--(0.2479,-1.4820);
+ \draw[black!65] (1.3923,1.0139)--(0.2479,0.3431);
+ \draw[black!65] (-1.3923,-1.0139)--(-1.3923,0.8111);
+ \draw[black!65] (-1.3923,-1.0139)--(0.2479,-1.4820);
+ \draw[black!65] (-1.3923,0.8111)--(0.2479,0.3431);
+ \draw[black!65] (0.2479,-1.4820)--(0.2479,0.3431);
+ \draw[very thick,->] (-0.3099,-0.4288)--(0.3099,0.4288);
+\node[below,font=\small,align=center] at (current bounding box.south) {Vertices};
+\end{tikzpicture}
+\quad
+\begin{tikzpicture}[scale=0.66,line join=round,baseline=(current bounding box.center)]
+ \draw[black!65] (-0.2479,-0.3431)--(-0.2479,1.4820);
+ \draw[black!65] (-0.2479,-0.3431)--(1.3923,-0.8111);
+ \draw[black!65] (-0.2479,-0.3431)--(-1.3923,-1.0139);
+ \draw[black!65] (-0.2479,1.4820)--(1.3923,1.0139);
+ \draw[black!65] (-0.2479,1.4820)--(-1.3923,0.8111);
+ \draw[black!65] (1.3923,-0.8111)--(1.3923,1.0139);
+ \draw[black!65] (1.3923,-0.8111)--(0.2479,-1.4820);
+ \draw[black!65] (1.3923,1.0139)--(0.2479,0.3431);
+ \draw[black!65] (-1.3923,-1.0139)--(-1.3923,0.8111);
+ \draw[black!65] (-1.3923,-1.0139)--(0.2479,-1.4820);
+ \draw[black!65] (-1.3923,0.8111)--(0.2479,0.3431);
+ \draw[black!65] (0.2479,-1.4820)--(0.2479,0.3431);
+ \draw[very thick,->] (0.8011,-0.8079)--(-0.8011,0.8079);
+\node[below,font=\small,align=center] at (current bounding box.south) {Edge midpoints};
+\end{tikzpicture}
+\end{center}
+The rotation count is
 \[
   \begin{array}{c|r|l}
     \text{axis through opposite}&\text{number of axes}
@@ -390,7 +510,10 @@ The rotation count for the cube is
     \text{edge midpoints}&6&6\text{ of order }2
   \end{array}
 \]
-Together with the identity these give $24$ rotations. Alternatively,
+Together with the identity these give $24$ rotations. In the
+diagonal action, the quarter-turns through face centres are
+$4$-cycles, the vertex rotations $3$-cycles, and the edge-axis
+half-turns transpositions. Alternatively,
 the vertex orbit has size $8$ and a vertex stabiliser has order $3$.
 
 The action of $G^+$ on the four body diagonals is faithful. If
@@ -402,13 +525,6 @@ not a rotation in three dimensions, so the rotation is $I$.
 Consequently $G^+\cong S_4$. The four diagonals form one orbit,
 and the stabiliser of a diagonal is isomorphic to $S_3$; it
 induces all permutations of the three remaining diagonals.
-One can also identify the half-turns about opposite edge
-midpoints: for the cube with vertices $(\pm1,\pm1,\pm1)$,
-$(x,y,z)\mapsto(y,x,-z)$ interchanges the diagonal lines of
-$(1,1,1)$ and $(1,1,-1)$ and fixes the other two. The six edge-axis
-half-turns are conjugate (rotate one edge axis to another),
-and their images are distinct by faithfulness. They therefore
-give all six transpositions on the four diagonals.
 
 The full symmetry group acts faithfully on the six faces, since
 the face centres span $\mathbb R^3$. The face stabiliser is $D_8$:
@@ -439,51 +555,65 @@ $|G^+|=12\cdot5=60$. The rotations other than the identity are
 about opposite face centres, opposite vertices and opposite
 edge midpoints, respectively.
 
-The five inscribed cubes obtained from face diagonals are permuted
-by $G^+$, giving a homomorphism
-\[
- \theta:G^+\to S_5.
-\]
+There are five cubes inscribed in the dodecahedron.
+\begin{center}
+\begin{tikzpicture}[scale=0.96,line join=round,baseline=(current bounding box.center)]
+ \draw[black!45] (-0.2479,-0.3431)--(-0.5069,-1.3319);
+ \draw[black!45] (-0.2479,-0.3431)--(-0.9734,0.5860);
+ \draw[black!45] (-0.2479,-0.3431)--(0.9258,-0.0212);
+ \draw[black!45] (-0.2479,1.4820)--(-0.5069,1.6211);
+ \draw[black!45] (-0.2479,1.4820)--(-0.9734,0.5860);
+ \draw[black!45] (-0.2479,1.4820)--(0.9258,1.1067);
+ \draw[black!45] (1.3923,-0.8111)--(0.5069,-1.6211);
+ \draw[black!45] (1.3923,-0.8111)--(1.6806,-0.1713);
+ \draw[black!45] (1.3923,-0.8111)--(0.9258,-0.0212);
+ \draw[black!45] (1.3923,1.0139)--(0.5069,1.3319);
+ \draw[black!45] (1.3923,1.0139)--(1.6806,-0.1713);
+ \draw[black!45] (1.3923,1.0139)--(0.9258,1.1067);
+ \draw[black!45] (-1.3923,-1.0139)--(-0.5069,-1.3319);
+ \draw[black!45] (-1.3923,-1.0139)--(-1.6806,0.1713);
+ \draw[black!45] (-1.3923,-1.0139)--(-0.9258,-1.1067);
+ \draw[black!45] (-1.3923,0.8111)--(-0.5069,1.6211);
+ \draw[black!45] (-1.3923,0.8111)--(-1.6806,0.1713);
+ \draw[black!45] (-1.3923,0.8111)--(-0.9258,0.0212);
+ \draw[black!45] (0.2479,-1.4820)--(0.5069,-1.6211);
+ \draw[black!45] (0.2479,-1.4820)--(0.9734,-0.5860);
+ \draw[black!45] (0.2479,-1.4820)--(-0.9258,-1.1067);
+ \draw[black!45] (0.2479,0.3431)--(0.5069,1.3319);
+ \draw[black!45] (0.2479,0.3431)--(0.9734,-0.5860);
+ \draw[black!45] (0.2479,0.3431)--(-0.9258,0.0212);
+ \draw[black!45] (-0.5069,-1.3319)--(0.5069,-1.6211);
+ \draw[black!45] (-0.5069,1.6211)--(0.5069,1.3319);
+ \draw[black!45] (-0.9734,0.5860)--(-1.6806,0.1713);
+ \draw[black!45] (1.6806,-0.1713)--(0.9734,-0.5860);
+ \draw[black!45] (0.9258,-0.0212)--(0.9258,1.1067);
+ \draw[black!45] (-0.9258,-1.1067)--(-0.9258,0.0212);
+ \draw[very thick] (-0.2479,-0.3431)--(-0.2479,1.4820);
+ \draw[very thick] (-0.2479,-0.3431)--(1.3923,-0.8111);
+ \draw[very thick] (-0.2479,-0.3431)--(-1.3923,-1.0139);
+ \draw[very thick] (-0.2479,1.4820)--(1.3923,1.0139);
+ \draw[very thick] (-0.2479,1.4820)--(-1.3923,0.8111);
+ \draw[very thick] (1.3923,-0.8111)--(1.3923,1.0139);
+ \draw[very thick] (1.3923,-0.8111)--(0.2479,-1.4820);
+ \draw[very thick] (1.3923,1.0139)--(0.2479,0.3431);
+ \draw[very thick] (-1.3923,-1.0139)--(-1.3923,0.8111);
+ \draw[very thick] (-1.3923,-1.0139)--(0.2479,-1.4820);
+ \draw[very thick] (-1.3923,0.8111)--(0.2479,0.3431);
+ \draw[very thick] (0.2479,-1.4820)--(0.2479,0.3431);
+\node[below,font=\small,align=center] at (current bounding box.south) {One of the five inscribed cubes};
+\end{tikzpicture}
+\end{center}
+The rotations act faithfully on these cubes (the geometric fact
+used here), giving an injective homomorphism $\theta:G^+\to S_5$.
+Its image has order $60$ and hence index two. It is $A_5$:
+all transpositions are conjugate and generate $S_5$, so in any
+quotient of order two they all map to the nonidentity element.
+Thus the kernel of that quotient is exactly the even permutations.
 
-\textit{Faithfulness.} Put $K=\ker\theta$. Since $K$ fixes every
-inscribed cube as a set, it lies in its rotation group. Thus
-\[
- |K|\mid24,\qquad |K|\mid60
- \implies |K|\mid12.
-\]
-In particular, $K$ contains no element of order $5$.
-The rotations act transitively on faces, and the face rotations
-are transitive on the edges and vertices of a face. Hence the
-rotations are transitive on vertex axes and on edge axes.
-
-If $K$ contains a rotation of order $3$, then normality forces
-it to contain a nonidentity rotation about each vertex axis;
-taking inverses gives all twenty. If $K$ contains a half-turn,
-normality similarly forces all fifteen edge half-turns into $K$.
-Both contradict $|K|\le12$. Therefore $K=\{e\}$.
-
-\textit{Image.} By faithfulness, $|\operatorname{Im}\theta|=60$;
-the image has index $2$ in $S_5$ and is $A_5$:
-in the quotient of order $2$ all transpositions have the same
-image, since they are conjugate, and that image is nontrivial
-since transpositions generate $S_5$. Hence even permutations
-are precisely the kernel of this quotient map. In the five-cube
-action the rotations of orders $5,3,2$ become $5$-cycles,
-$3$-cycles and double transpositions, respectively. In particular
-the twenty vertex-axis rotations give all twenty $3$-cycles
-in $A_5$. They generate $A_5$: the subgroup they generate is
-nontrivial and invariant under conjugation, so the simplicity
-proved below forces equality. This observation is not needed
-for faithfulness of the action.
-
-\textit{Full symmetry group (non-examinable).} central inversion preserves the dodecahedron, commutes with
-its rotations, and has determinant $-1$. Thus $[G:G^+]=2$,
-so $|G|=120$. The face stabiliser has order $120/12=10$;
-its restriction to the pentagonal face is faithful because three
-face vertices and the already fixed centre determine the isometry.
-Hence it is $D_{10}$. The direct-product argument for the cube gives
-$G\cong A_5\times C_2$, also the full symmetry group of the dual
-icosahedron.
+In the five-cube action, rotations about axes through opposite
+faces give $5$-cycles, those through opposite vertices give
+$3$-cycles, and those through opposite edges give double
+transpositions. Hence $G^+\cong A_5$.
 \end{eg}
 
 \begin{thm}[Cauchy's theorem]
@@ -528,23 +658,22 @@ for finite $G$,
 \[
  |\operatorname{ccl}_G(x)|=|G:C_G(x)|.
 \]
-Conjugates have the same order, since
-$(gxg^{-1})^m=gx^mg^{-1}$. Also
+In particular, the class size divides $|G|$. Conjugates have the
+same order: if $y=gxg^{-1}$, then
+\[
+ y^m=(gxg^{-1})^m=gx^mg^{-1}.
+\]
+For finite order this gives $\operatorname{ord}(y)\mid\operatorname{ord}(x)$,
+and the reverse follows by conjugating by $g^{-1}$. More generally,
+$y^m=e$ if and only if $x^m=e$, so infinite orders agree too. Also
 \[
   Z(G)=\bigcap_{x\in G} C_G(x)
       =\{z\in G:|\operatorname{ccl}_G(z)|=1\}.
 \]
 Thus $G$ is abelian if and only if $Z(G)=G$.
 
-\begin{prop}
-A subgroup $N\le G$ is normal if and only if it is a union
-of conjugacy classes of $G$.
-\end{prop}
-\begin{proof}
-By the conjugation criterion, normality is equivalent to
-$\operatorname{ccl}_G(n)\subseteq N$ for every $n\in N$.
-\end{proof}
-In particular $Z(G)\trianglelefteq G$.
+A subgroup $N\le G$ is normal if and only if it is a union of
+conjugacy classes (Sheet 3, Q3). In particular, the centre is normal.
 
 \begin{prop}[Centre of a nontrivial finite $p$-group]
 If $|G|=p^n$ for prime $p$ and $n\ge1$, then $p$ divides $|Z(G)|$.
@@ -571,16 +700,10 @@ $y$ commute, so $gh=hg$.
 \end{proof}
 
 \begin{cor}
-Every group of order $p^2$ is abelian, and the isomorphism types
-are $C_{p^2}$ and $C_p\times C_p$.
+Every group of order $p^2$ for a prime $p$ is abelian, and the
+isomorphism types are $C_{p^2}$ and $C_p\times C_p$.
 \end{cor}
-\begin{proof}
-The centre has order $p$ or $p^2$ by the preceding proposition
-and Lagrange. Thus $G/Z(G)$ has order $p$ or $1$, and is cyclic.
-The lemma gives that $G$ is abelian. If some element has order
-$p^2$, then $G\cong C_{p^2}$; otherwise the internal direct-product
-argument for order nine applies with $p$ in place of $3$.
-\end{proof}
+The proof is left to Sheet 3, Q10, using the preceding results.
 
 A group of order $p^n$ is a finite $p$-group. The term $p$-group
 also applies to groups all of whose elements have $p$-power order;
@@ -612,42 +735,30 @@ For example, with distinct $1,k,l$, the relabelling rule gives
  (1,l)(1,k)(1,l)^{-1}&=(l,k).
  \end{aligned}
 \]
-Conjugacy classes therefore correspond
-to partitions of $n$ into positive integers. With $k_l$ cycles
-of length $l$, the number of permutations of the type is
-\[
-  \frac{n!}{\prod_l l^{k_l}k_l!}.
-\]
-Arrange the $n$ entries in cycle slots and divide by the $l$
-cyclic starting points of each length-$l$ cycle and by the
-$k_l!$ reorderings of the same-length cycles.
-
-For $S_3$, there are three transpositions (one for each pair)
-and two $3$-cycles. The three class sizes are thus $1,3,2$,
-with centraliser orders $6,2,3$ respectively. In $S_4$, a
-double transposition is a partition of the four symbols into
-two unordered pairs, giving $\binom42/2=3$ possibilities.
-
-In $S_4$, class sizes, signs and centralisers are as follows.
+In $S_4$, the cycle types, class sizes, signs and centralisers are as follows.
 The centraliser order is $24$ divided by the class size.
+\begingroup
+\small\setlength{\arraycolsep}{3pt}
 \[
-\begin{array}{c|r|r|l}
- x&|\operatorname{ccl}_{S_4}(x)|&\operatorname{sgn}(x)&C_{S_4}(x)\\ \hline
- e&1&1&S_4\\
- (1,2)&6&-1&\langle(1,2),(3,4)\rangle\cong C_2\times C_2\\
- (1,2,3)&8&1&\langle(1,2,3)\rangle\cong C_3\\
- (1,2)(3,4)&3&1&\langle(1,3,2,4),(1,2)\rangle\cong D_8\\
- (1,2,3,4)&6&-1&\langle(1,2,3,4)\rangle\cong C_4
+\begin{array}{c|c|r|r|r|l}
+ x&\text{type}&\text{size}&\operatorname{sgn}(x)&|C(x)|&C_{S_4}(x)\\ \hline
+ e&(1,1,1,1)&1&1&24&S_4\\
+ (1,2)&(2,1,1)&6&-1&4&\langle(1,2),(3,4)\rangle\cong C_2\times C_2\\
+ (1,2,3)&(3,1)&8&1&3&\langle(1,2,3)\rangle\cong C_3\\
+ (1,2)(3,4)&(2,2)&3&1&8&\langle(1,3,2,4),(1,2)\rangle\cong D_8\\
+ (1,2,3,4)&(4)&6&-1&4&\langle(1,2,3,4)\rangle\cong C_4
 \end{array}
 \]
-For $(1,2)(3,4)$ the four-cycle $r=(1,3,2,4)$ satisfies
+\endgroup
+For $(1,2)(3,4)$, the four-cycle $r=(1,3,2,4)$ satisfies
 $r^2=(1,2)(3,4)$ and conjugation by $(1,2)$ inverts $r$.
-Thus the proposed subgroup centralises $r^2$ and has all eight
-elements required by the class size. Explicitly, they are
-\[
- \{e,(1,2)(3,4),(1,2),(3,4),(1,3)(2,4),(1,4)(2,3),
-       (1,4,2,3),(1,3,2,4)\}.
-\]
+The displayed dihedral group therefore centralises $r^2$
+and has the required order eight.
+
+\begin{cor}
+The number of conjugacy classes in $S_n$ is the number of partitions
+of $n$ into positive integers.
+\end{cor}
 
 \subsubsection{Splitting of classes in the alternating group}
 
@@ -672,57 +783,62 @@ $C_{A_n}(x)$ of index two. The ratio is $1$, so the class
 does not split.
 \end{proof}
 
-In the splitting case, if $\tau$ is any odd permutation then
-$\tau x\tau^{-1}$ represents the other class. Indeed, an even
-$\alpha$ with $\alpha x\alpha^{-1}=\tau x\tau^{-1}$ would make
-$\tau^{-1}\alpha$ an odd element of $C_{S_n}(x)$, contrary to
-the hypothesis.
-
 In $A_4$, the eight $3$-cycles split into two classes of size $4$.
 In particular $(1,2,3)$ and $(1,3,2)$ are not conjugate in $A_4$:
 a conjugator interchanging them preserves their support and
 reverses the cyclic order, so is an odd permutation on the three
 moved points and fixes the fourth. The class sizes and centralisers are
 \[
-\begin{array}{c|r|l}
- x&|\operatorname{ccl}_{A_4}(x)|&C_{A_4}(x)\\ \hline
- e&1&A_4\\
- (1,2,3)&4&\langle(1,2,3)\rangle\\
- (1,3,2)&4&\langle(1,3,2)\rangle\\
- (1,2)(3,4)&3&\{e,(1,2)(3,4),(1,3)(2,4),(1,4)(2,3)\}
+\begin{array}{c|c|r|l}
+ x&\text{type}&|\operatorname{ccl}_{A_4}(x)|&C_{A_4}(x)\\ \hline
+ e&(1,1,1,1)&1&A_4\\
+ (1,2,3)&(3,1)&4&\langle(1,2,3)\rangle\\
+ (1,3,2)&(3,1)&4&\langle(1,3,2)\rangle\\
+ (1,2)(3,4)&(2,2)&3&V_4
 \end{array}
 \]
-The last centraliser is a Klein four-group, a normal subgroup of
-$A_4$ since it consists of the identity and the entire class of
-double transpositions.
+Here $V_4=\{e,(1,2)(3,4),(1,3)(2,4),(1,4)(2,3)\}$ is a Klein
+four-group, normal in $A_4$ since it is a union of classes.
+
+With $k_l$ cycles of length $l$, the number of permutations of
+that type in $S_n$ is
+\[
+ \boxed{\frac{n!}{\prod_l l^{k_l} k_l!}.}
+\]
+Arrange the $n$ entries in cycle slots and divide by the $l$
+cyclic starting points of each length-$l$ cycle and by the $k_l!$
+reorderings of the same-length cycles. For example, in $S_5$ this
+gives $5!/(2!\,2^2)=15$ for $(2,2,1)$ and $5!/(3\cdot2)=20$
+for $(3,2)$.
 
 In $S_5$, the class-size formula and orbit--stabiliser give
+\begingroup
+\small\setlength{\arraycolsep}{3pt}
 \[
-\begin{array}{c|r|r|l}
- x&|\operatorname{ccl}_{S_5}(x)|&\operatorname{sgn}(x)&C_{S_5}(x)\\ \hline
- e&1&1&S_5\\
- (1,2)&10&-1&\langle(1,2)\rangle\times\operatorname{Sym}\{3,4,5\}\\
- (1,2)(3,4)&15&1&\langle(1,3,2,4),(1,2)\rangle\cong D_8\\
- (1,2,3)&20&1&\langle(1,2,3),(4,5)\rangle\cong C_6\\
- (1,2,3)(4,5)&20&-1&\langle(1,2,3),(4,5)\rangle\cong C_6\\
- (1,2,3,4)&30&-1&\langle(1,2,3,4)\rangle\cong C_4\\
- (1,2,3,4,5)&24&1&\langle(1,2,3,4,5)\rangle\cong C_5
+\begin{array}{c|c|r|r|r|l}
+ x&\text{type}&\text{size}&\operatorname{sgn}(x)&|C(x)|&C_{S_5}(x)\\ \hline
+ e&(1,1,1,1,1)&1&1&120&S_5\\
+ (1,2)&(2,1,1,1)&10&-1&12&\langle(1,2)\rangle\times\operatorname{Sym}\{3,4,5\}\\
+ (1,2)(3,4)&(2,2,1)&15&1&8&\langle(1,3,2,4),(1,2)\rangle\cong D_8\\
+ (1,2,3)&(3,1,1)&20&1&6&\langle(1,2,3),(4,5)\rangle\cong C_6\\
+ (1,2,3)(4,5)&(3,2)&20&-1&6&\langle(1,2,3),(4,5)\rangle\cong C_6\\
+ (1,2,3,4)&(4,1)&30&-1&4&\langle(1,2,3,4)\rangle\cong C_4\\
+ (1,2,3,4,5)&(5)&24&1&5&\langle(1,2,3,4,5)\rangle\cong C_5
 \end{array}
 \]
-For the two mixed types used in the source's count, the formula
-gives $5!/(2!2^2)=15$ for $(2,2,1)$ and $5!/(3\cdot2)=20$ for
-$(3,2)$. In $A_5$ the centraliser of a $3$-cycle loses the odd
+\endgroup
+In $A_5$ the centraliser of a $3$-cycle loses the odd
 factor $(4,5)$ and that of a double transposition loses half its
 elements, so neither class splits. The centraliser of a $5$-cycle
 is already even, so its class splits:
 \[
-\begin{array}{c|r|l}
- x&|\operatorname{ccl}_{A_5}(x)|&C_{A_5}(x)\\ \hline
- e&1&A_5\\
- (1,2)(3,4)&15&\langle(1,2)(3,4),(1,3)(2,4)\rangle\\
- (1,2,3)&20&\langle(1,2,3)\rangle\\
- (1,2,3,4,5)&12&\langle(1,2,3,4,5)\rangle\\
- (2,1,3,4,5)&12&\langle(2,1,3,4,5)\rangle
+\begin{array}{c|c|r|l}
+ x&\text{type}&|\operatorname{ccl}_{A_5}(x)|&C_{A_5}(x)\\ \hline
+ e&(1,1,1,1,1)&1&A_5\\
+ (1,2)(3,4)&(2,2,1)&15&\langle(1,2)(3,4),(1,3)(2,4)\rangle\\
+ (1,2,3)&(3,1,1)&20&\langle(1,2,3)\rangle\\
+ (1,2,3,4,5)&(5)&12&\langle(1,2,3,4,5)\rangle\\
+ (2,1,3,4,5)&(5)&12&\langle(2,1,3,4,5)\rangle
 \end{array}
 \]
 The last representatives are related by the odd conjugator $(1,2)$.
@@ -744,7 +860,8 @@ Hence no nontrivial proper normal subgroup exists.
 \end{proof}
 
 The group $A_5$ is the smallest nonabelian simple group, and
-$A_n$ is simple for every $n\ge5$ (stated without proof). The classification
+$A_n$ is simple for every $n\ge5$ (stated without proof), whereas
+$A_4$ is not simple. The classification
 of finite simple groups consists of the cyclic groups of prime order,
 the alternating groups $A_n$ for $n\ge5$, the finite simple groups
-of Lie type, and the $26$ sporadic groups.
+of Lie type, and the $26$ sporadic groups, including the Monster and Baby Monster.
