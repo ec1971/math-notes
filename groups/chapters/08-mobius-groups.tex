@@ -72,47 +72,28 @@ multiple gives the same transformation, including at the pole
 and at infinity.
 \end{proof}
 
-\paragraph{The stereographic coordinates.}
-On the unit sphere in $\mathbb R^3$, project from the north pole
-$N=(0,0,1)$ onto the equatorial plane. The line from $N$ to
-$(x,y,0)$ is $(\lambda x,\lambda y,1-\lambda)$.
-Its intersections with the sphere satisfy
-\[
- \lambda^2(x^2+y^2)+(1-\lambda)^2=1
- \iff \lambda\bigl[\lambda(1+x^2+y^2)-2\bigr]=0.
-\]
-Besides the north pole ($\lambda=0$), we obtain
-$\lambda=2/(1+x^2+y^2)$. Thus $z=x+iy$ corresponds to
-\[
- (X,Y,Z)=\left(\frac{2x}{1+|z|^2},\frac{2y}{1+|z|^2},
-                    \frac{|z|^2-1}{1+|z|^2}\right),
- \qquad z=\frac{X+iY}{1-Z}.
-\]
-As $|z|\to\infty$ the sphere point tends to $N$, which therefore
-corresponds to $\infty$.
-\subsection{Composition and the matrix quotients}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \fill[gray!9] (-2.4,-.55)--(1.8,-.55)--(2.4,.55)--(-1.8,.55)--cycle;
+  \draw[gray] (-2.4,-.55)--(1.8,-.55)--(2.4,.55)--(-1.8,.55)--cycle;
+  \draw (0,0) circle (1);
+  \draw[dashed,gray] (-1,0) arc (180:360:1 and .25);
+  \draw[gray] (-1,0) arc (180:0:1 and .25);
+  \coordinate (N) at (0,1);
+  \coordinate (z) at (1.7,0);
+  \coordinate (P) at (0.874,.486);
+  \draw (N)--(z);
+  \fill (N) circle (1.5pt) node[above] {$N=\infty$};
+  \fill (P) circle (1.5pt) node[above right] {$P$};
+  \fill (z) circle (1.5pt) node[below right] {$z$};
+  \node[below left] at (-1.8,-.35) {$\mathbb C$};
+\end{tikzpicture}
 
-Represent a point of $\mathbb C_\infty$ by a nonzero column
-$(u,v)^\top$, up to multiplication by a nonzero scalar:
-\[
- \binom uv\longleftrightarrow
- \begin{cases}
- u/v,&v\ne0,\\
- \infty,&v=0.
- \end{cases}
-\]
-In particular, $z\leftrightarrow(z,1)^\top$ and
-$\infty\leftrightarrow(1,0)^\top$. For
-$A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$,
-\[
- \binom uv\longmapsto A\binom uv
-    =\binom{au+bv}{cu+dv}
-\]
-induces the M\"obius transformation $f_A$. For finite $z$ this
-gives $(az+b,cz+d)^\top$; at infinity it gives $(a,c)^\top$.
-Invertibility guarantees that neither output column is zero.
-This representation handles poles and infinity without separate
-composition rules.
+\small Stereographic projection: the line from the north pole through
+$P$ meets the equatorial plane at $z$.
+\end{center}
+
+\subsection{Composition and the matrix quotients}
 
 \begin{thm}[The M\"obius group]
 The set $\mathcal M$ of M\"obius transformations on
@@ -120,31 +101,40 @@ $\mathbb C_\infty$ forms a subgroup of
 $\operatorname{Sym}(\mathbb C_\infty)$ under composition.
 \end{thm}
 \begin{proof}
-For $A,B\in\mathrm{GL}_2(\mathbb C)$, composition on representative
-columns satisfies
+Let $f(z)=(az+b)/(cz+d)$ and
+$g(z)=(\alpha z+\beta)/(\gamma z+\delta)$. At finite points
+where both expressions are defined,
 \[
- \binom uv\xmapsto{B}B\binom uv
-        \xmapsto{A}AB\binom uv
- \implies f_A\circ f_B=f_{AB}.
+ \begin{aligned}
+ (f\circ g)(z)
+ &=\frac{a(\alpha z+\beta)/(\gamma z+\delta)+b}
+         {c(\alpha z+\beta)/(\gamma z+\delta)+d}\\
+ &=\frac{(a\alpha+b\gamma)z+(a\beta+b\delta)}
+         {(c\alpha+d\gamma)z+(c\beta+d\delta)}.
+ \end{aligned}
 \]
-Since $AB$ is invertible, closure follows. The identity matrix
-gives the identity map and $f_{A^{-1}}$ is the two-sided inverse
-of $f_A$. Explicitly,
+The coefficients are those of the matrix product
 \[
-  f_A^{-1}(z)=\frac{dz-b}{-cz+a};
+ \begin{pmatrix}a&b\\c&d\end{pmatrix}
+ \begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix},
 \]
-the factor $1/\det A$ cancels from the matrix entries in this
-expression. Thus every map is a permutation of the extended
-plane. Associativity is that of function composition.
-\end{proof}
+whose determinant is $(ad-bc)(\alpha\delta-\beta\gamma)\ne0$.
+The formula holds also at the exceptional points, with the
+extended-plane conventions. For instance, if $\gamma\ne0$,
+$g(-\delta/\gamma)=\infty$; substitution into the final expression
+gives $a/c$ if $c\ne0$, and $\infty$ if $c=0$.
+The remaining cases follow by taking limits at the poles and
+at infinity.
 
-For example, if $g(z)=(\alpha z+\beta)/(\gamma z+\delta)$, then
-the expression for $f\circ g$ is
+The identity map is $z\mapsto z$, and the inverse is
 \[
- \frac{(a\alpha+b\gamma)z+(a\beta+b\delta)}
-      {(c\alpha+d\gamma)z+(c\beta+d\delta)}.
+ f^{-1}(z)=\frac{dz-b}{-cz+a}.
 \]
-Both the coefficients and their order are those of $AB$, not $BA$.
+Substitution (or the composition formula above) gives
+$f\circ f^{-1}=f^{-1}\circ f=\mathrm{id}$ on $\mathbb C_\infty$.
+Thus each map is a permutation, and associativity follows
+from composition of functions.
+\end{proof}
 
 \begin{thm}[Matrix descriptions of the M\"obius group]
 With $Z=\{\lambda I:\lambda\in\mathbb C^\times\}$,
@@ -296,25 +286,6 @@ with $\nu\ne0,1$ fixes only $0$ and $\infty$. The translation
 $z\mapsto z+1$ fixes only $\infty$.
 \end{proof}
 
-A finite fixed point can also be found directly from the coefficients:
-\[
- f(z)=z\quad\Longleftrightarrow\quad cz^2+(d-a)z-b=0
- \quad\text{away from the pole}.
-\]
-If $c\ne0$, the pole $-d/c$ is not a root (substitution gives
-$(ad-bc)/c$), and $\infty$ is not fixed. There are one or two
-distinct quadratic roots. If $c=0$, $\infty$ is fixed and the
-linear equation gives one further fixed point when $a\ne d$;
-if $a=d$ there is none for $b\ne0$, and $b=0$ is the identity.
-In particular, $z+1$ has only $\infty$, while $2z$ has $0,\infty$.
-
-Iteration is immediate in these conjugacy coordinates. If
-$gfg^{-1}(z)=\nu z$, then $gf^kg^{-1}(z)=\nu^k z$; if
-$gfg^{-1}(z)=z+1$, then $gf^kg^{-1}(z)=z+k$ for positive
-integers $k$. Hence a nonidentity map has finite order precisely
-in the scaling case with $\nu$ a root of unity, and its order is
-the order of $\nu$.
-
 \subsection{Circles in the extended plane}
 
 \begin{defi}[Generalized circle]
@@ -390,8 +361,35 @@ To distinguish the components, write $z=x+iy$ and compute
 By bijectivity, the upper half-plane maps onto $|w|<1$, and the
 lower half-plane onto $\{w\in\mathbb C:|w|>1\}\cup\{\infty\}$,
 with $f(-i)=\infty$.
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+ \fill[blue!12] (-1.65,0) rectangle (1.65,1.35);
+ \draw[->,gray] (-1.8,0)--(1.9,0);
+ \draw[->,gray] (0,-1.15)--(0,1.6);
+ \draw[thick] (-1.65,0)--(1.65,0);
+ \fill (0,1) circle (1.5pt) node[right] {$i$};
+ \fill (0,-1) circle (1.5pt) node[right] {$-i$};
+ \node[above] at (0,1.6) {$z$-plane};
+ \draw[->] (2.15,.3)--node[above] {$f$}(3.1,.3);
+ \begin{scope}[xshift=5.3cm]
+  \fill[blue!12] (0,0) circle (1);
+  \draw[->,gray] (-1.55,0)--(1.55,0);
+  \draw[->,gray] (0,-1.25)--(0,1.6);
+  \draw[thick] (0,0) circle (1);
+  \fill (0,0) circle (1.5pt) node[above right] {$0=f(i)$};
+  \fill (-1,0) circle (1.5pt) node[below left] {$-1$};
+  \fill (1,0) circle (1.5pt) node[below right] {$1$};
+  \fill (0,-1) circle (1.5pt) node[below right] {$-i$};
+  \node[above] at (0,1.6) {$w$-plane};
+ \end{scope}
+\end{tikzpicture}
+
+\small The real axis maps to the unit circle, and the shaded
+upper half-plane maps to its interior.
+\end{center}
 \end{eg}
 
+\newpage
 \subsection{Cross-ratios}
 
 \begin{defi}[Cross-ratio]
@@ -437,12 +435,8 @@ Substituting into the cross-ratio,
  &= [z_1,z_2,z_3,z_4].
  \end{aligned}
 \]
-For the infinity cases, use representative columns $(u_i,v_i)^\top$
-and write the ratio as $D_{13}D_{24}/(D_{12}D_{34})$, where
-$D_{ij}=u_i v_j-u_jv_i$. Finite points have representatives
-$(z_i,1)$ and infinity $(1,0)$, giving the formulas above.
-Under $f$ each $D_{ij}$ gains the common factor $\Delta$, which
-cancels from the ratio.
+The cases involving infinity follow by limits, cancelling the
+common factors as in the definition.
 
 $(\Leftarrow)$ Choose $g$ sending $z_1,z_2,z_4$ to
 $0,1,\infty$ and $h$ sending $w_1,w_2,w_4$ to the same points.
