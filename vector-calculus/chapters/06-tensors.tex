@@ -209,6 +209,13 @@ its input and output transform as vectors.
  disappear by orthogonality.
 \end{enumerate}
 
+Combining tensor product and contraction, a rank-$p$ tensor $P$
+and rank-$q$ tensor $Q$ (with $p,q\ge1$) give a rank-$(p+q-2)$ tensor:
+\[
+ P_{ik_1\ldots k_{p-1}}Q_{i\ell_1\ldots\ell_{q-1}}.
+\]
+The common index $i$ is summed; the remaining indices are free.
+
 \begin{eg}[Products followed by contractions]
 \begin{enumerate}
  \item The trace of a rank-two tensor:
@@ -367,8 +374,8 @@ transformation. Such a quantity is called an \emph{axial vector}.
 \subsubsection{Invariance under rotations}
 
 \begin{defi}[Isotropic tensor]
-A tensor is isotropic if its components are unchanged under every
-proper rotation, i.e. \(T'=T\) for all \(R\in SO(n)\).
+A tensor is \emph{isotropic} (or \emph{invariant}) if its
+components are unchanged under every proper rotation, i.e. \(T'=T\) for all \(R\in SO(n)\).
 \end{defi}
 
 Scalars and the Kronecker delta are isotropic. In three dimensions
@@ -409,8 +416,12 @@ We use half-turns and quarter-turns about the coordinate axes.
 
 \medskip
 \noindent\textit{(i) Rank one.}
-A half-turn about axis \(3\) changes \(v_1,v_2\) to their negatives.
-Invariance gives \(v_1=v_2=0\).
+A half-turn about axis $3$ is represented by
+\[
+ R=\begin{pmatrix}-1&0&0\\0&-1&0\\0&0&1\end{pmatrix}.
+\]
+It changes $v_1,v_2$ to their negatives. Invariance gives
+$v_1=v_2=0$.
 A half-turn about axis \(1\) similarly gives \(v_3=0\).
 
 \medskip
@@ -509,6 +520,9 @@ coefficient. There is no need to evaluate each component separately.
 \subsection{Tensor fields}\label{vc:tensor-fields}
 
 A rank-\(p\) tensor field assigns a rank-\(p\) tensor to each point.
+In a fixed basis in $\mathbb R^3$ it can be described as a map
+$\mathbb R^3\to\mathbb R^{3^p}$, listing its components (before
+any symmetry reductions).
 Under a constant orthogonal change of Cartesian axes,
 \[
  T'_{j_1\ldots j_p}(\mathbf x')
@@ -568,7 +582,8 @@ bases such as spherical polar unit vectors.
 
 \subsubsection{Conductivity tensor}
 For a linear conducting medium, the current density \(\mathbf J\)
-is related to the electric field \(\mathbf E\) by
+is related to the electric field \(\mathbf E\) by the tensor
+form of Ohm's law,
 \[
  J_i=\sigma_{ij}E_j.
 \]
@@ -590,30 +605,23 @@ By the classification of rank-two isotropic tensors,
 The current and field are collinear.
 
 \paragraph{(ii) Isotropic conductor in two dimensions.}
-The classification in three dimensions does not extend unchanged
-to two dimensions. Write
+In two dimensions (for example, a thin conducting sheet),
+the alternating tensor $\epsilon_{ij}$ is invariant under
+proper rotations. Write
 \[
- K=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
- \boldsymbol\sigma=\begin{pmatrix}a&b\\c&d\end{pmatrix}.
+ K=(\epsilon_{ij})=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
 \]
-Invariance under this quarter-turn requires
-\(K\boldsymbol\sigma K^\top=\boldsymbol\sigma\), or equivalently
-\(K\boldsymbol\sigma=\boldsymbol\sigma K\).
-Multiplying out,
-\[
- \begin{pmatrix}c&d\\-a&-b\end{pmatrix}
- =\begin{pmatrix}-b&a\\-d&c\end{pmatrix}
- \quad\Longrightarrow\quad c=-b,\quad d=a.
-\]
-Conversely, a matrix of this form commutes with every planar proper
-rotation \(R_\theta=\cos\theta\,I+\sin\theta\,K\).
-Thus the general rotationally invariant conductivity is
+The general rotationally invariant conductivity is
 \[
  \boxed{\boldsymbol\sigma=
    \begin{pmatrix}\sigma_{xx}&\sigma_{xy}\\
                    -\sigma_{xy}&\sigma_{xx}\end{pmatrix}
    =\sigma_{xx}I+\sigma_{xy}K.}
 \]
+Equivalently, $\sigma_{ij}=\sigma_{xx}\delta_{ij}
++\sigma_{xy}\epsilon_{ij}$. The form follows by requiring that
+$\boldsymbol\sigma$ commute with the quarter-turn $K$; it then
+commutes with every planar rotation.
 The first term gives a longitudinal current; the second produces
 a perpendicular current. The latter coefficient is the Hall
 conductivity. For example, for \(\mathbf E=(E,0)\),
@@ -759,8 +767,11 @@ Use cylindrical coordinates
                   \int_0^{2\pi}\cos\varphi\,d\varphi
                   \int_0^a r^2\,dr=0.
  \]
- Similarly \(I_{23}=0\) by the oddness in \(z\), and \(I_{12}=0\)
- since \(\int_0^{2\pi}\cos\varphi\sin\varphi\,d\varphi=0\).
+ Similarly, oddness in $z$ gives $I_{23}=0$.
+ For $I_{12}$, the angular integral vanishes:
+ \[
+  \int_0^{2\pi}\cos\varphi\sin\varphi\,d\varphi=0.
+ \]
  Symmetry gives the remaining entries.
 \end{enumerate}
 Therefore
@@ -788,6 +799,31 @@ The eigenvector directions are called \emph{principal axes};
 the corresponding eigenvalues \(I_1,I_2,I_3\) are the principal
 moments of inertia.
 
+\begin{center}
+\begin{tikzpicture}[scale=.94,>=stealth]
+ \fill[black!10] (-2.10,.47) .. controls (-2.62,1.15) and (-1.75,1.6) ..
+ (-1.15,1.13) .. controls (-.25,.58) and (.30,.86) ..
+ (1.17,1.18) .. controls (2.37,1.62) and (2.71,.67) ..
+ (2.20,-.12) .. controls (1.78,-.95) and (.72,-.51) ..
+ (.12,-.54) .. controls (-.75,-.55) and (-.92,-1.45) ..
+ (-1.61,-1.26) .. controls (-2.11,-1.07) and (-1.83,-.05) .. (-2.10,.47)--cycle;
+ \draw[thick] (-2.10,.47) .. controls (-2.62,1.15) and (-1.75,1.6) ..
+ (-1.15,1.13) .. controls (-.25,.58) and (.30,.86) ..
+ (1.17,1.18) .. controls (2.37,1.62) and (2.71,.67) ..
+ (2.20,-.12) .. controls (1.78,-.95) and (.72,-.51) ..
+ (.12,-.54) .. controls (-.75,-.55) and (-.92,-1.45) ..
+ (-1.61,-1.26) .. controls (-2.11,-1.07) and (-1.83,-.05) .. (-2.10,.47)--cycle;
+ \coordinate (O) at (0,0);
+ \draw[densely dashed] (O)--(1.95,0) (O)--(0,.81) (O)--(-1.05,-.98);
+ \draw[->,thick] (1.95,0)--(2.88,0) node[right] {$\mathbf e'_2$};
+ \draw[->,thick] (0,.81)--(0,1.93) node[above] {$\mathbf e'_3$};
+ \draw[->,thick] (-1.05,-.98)--(-1.63,-1.52) node[below left] {$\mathbf e'_1$};
+ \fill (O) circle(1.4pt) node[above right] {$O$};
+\end{tikzpicture}
+\par\smallskip{\small Schematic: a body has orthogonal principal axes
+through the chosen origin, even when its shape is not symmetric.}
+\end{center}
+
 In principal axes, the angular momentum is
 \[
  \begin{pmatrix}L'_1\\L'_2\\L'_3\end{pmatrix}
@@ -804,5 +840,6 @@ In principal axes, the angular momentum is
        its eigenspace is a principal direction.
 \end{itemize}
 Otherwise angular momentum and angular velocity are not collinear.
-This is the geometric reason the inertia tensor, rather than a
-single moment of inertia, is needed for general rigid-body rotation.
+This is why rotation away from principal axes can lead to
+wobbling (see Dynamics and Relativity). A single scalar moment
+of inertia is not enough for general rigid-body rotation.
