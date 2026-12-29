@@ -1,0 +1,264 @@
+% !TeX root = ../main.tex
+% Primary: Daniel Naylor, Analysis and Topology, pp. 80--83.
+\section{The second derivative}
+\label{ana:ii-second-derivative}
+
+\subsection{Equality of mixed partial derivatives}
+
+\begin{thm}[Symmetry of second partial derivatives]
+Let \(f:\mathbb R^n\to\mathbb R^m\) and \(a\in\mathbb R^n\).
+If \(D_iD_j f\) and \(D_jD_i f\) exist in a ball
+\(B_\varepsilon(a)\) and are continuous at \(a\), then
+\[
+ D_iD_jf(a)=D_jD_if(a).
+\]
+\end{thm}
+
+\begin{proof}
+It suffices to consider \(n=2,m=1\), \(a=(x,y)\) and
+\(i=1,j=2\), by taking components and fixing the remaining
+coordinates. Put
+\begin{align*}
+ \Delta_h
+ &=f(x+h,y+h)-f(x,y+h)-f(x+h,y)+f(x,y)\\
+ &=g(y+h)-g(y),
+\end{align*}
+where \(g(t)=f(x+h,t)-f(x,t)\).
+Take \(0<|h|<\varepsilon/\sqrt2\), so that the square of
+points involved lies in \(B_\varepsilon(a)\).
+By the mean value theorem twice,
+\begin{align*}
+ \Delta_h
+ &=h g'(y+\theta_h h)\\
+ &=h\bigl(D_2f(x+h,y+\theta_h h)-D_2f(x,y+\theta_h h)\bigr)\\
+ &=h^2 D_1D_2f(x+\phi_h h,y+\theta_h h),
+\end{align*}
+where \(\theta_h,\phi_h\in(0,1)\).
+Reversing the two coordinate directions similarly gives
+\[
+ \Delta_h=h^2 D_2D_1f(x+\zeta_h h,y+\xi_h h),
+ \qquad \zeta_h,\xi_h\in(0,1).
+\]
+Divide by \(h^2\), equate these expressions and take
+\(h\to0\). Continuity of the mixed partials at \((x,y)\)
+gives the result.
+\end{proof}
+
+\subsection{The derivative of the derivative}
+
+Let \(f:\mathbb R^n\to\mathbb R^m\) be differentiable
+in a neighbourhood of \(a\). We regard its derivative
+itself as a function:
+\[
+ F(x)=Df|_x\in L(\mathbb R^n,\mathbb R^m)
+                 \cong\mathbb R^{mn}.
+\]
+
+\begin{defi}
+If \(F\) is differentiable at \(a\), then \(f\) is twice
+differentiable at \(a\), with second derivative
+\[
+ D^2f|_a=DF|_a\in L(\mathbb R^n,L(\mathbb R^n,\mathbb R^m)).
+\]
+\end{defi}
+
+The space on the right can be identified naturally with
+the space of bilinear maps \(\mathbb R^n\times\mathbb R^n
+\to\mathbb R^m\): evaluate \(D^2f|_a(h)\) at \(k\) to
+obtain \(D^2f|_a(h,k)\). Thus twice differentiability means
+\[
+ Df|_{a+h}=Df|_a+D^2f|_a(h)+R(h),
+ \qquad \|R(h)\|=o(\|h\|),
+\]
+where every term is a linear map. Evaluating at \(k\),
+\[
+ \boxed{Df|_{a+h}(k)=Df|_a(k)+D^2f|_a(h,k)+R(h)(k).}
+\]
+The second-order term is bilinear in \(h,k\), and the
+remainder is \(o(\|h\|)\) for each fixed \(k\).
+
+\begin{eg}[Matrix cube]
+Let \(f:M_n\to M_n\), \(f(A)=A^3\). Expanding,
+\[
+ f(A+K)=A^3+A^2K+AKA+KA^2+o(\|K\|).
+\]
+All the terms omitted contain at least two factors of \(K\),
+so
+\[
+ Df|_A(K)=A^2K+AKA+KA^2.
+\]
+To differentiate once more, expand
+\begin{align*}
+ Df|_{A+H}(K)
+ &=(A+H)^2K+(A+H)K(A+H)+K(A+H)^2\\
+ &=\underbrace{A^2K+AKA+KA^2}_{Df|_A(K)}\\
+ &\quad+\underbrace{AHK+HAK+AKH+HKA+KAH+KHA}_{\text{bilinear in }H,K}\\
+ &\quad+H^2K+HKH+KH^2.
+\end{align*}
+The last three terms have norm bounded by
+\(3\|H\|^2\|K\|\), hence their operator norm as a linear map
+of \(K\) is \(o(\|H\|)\). It follows that
+\[
+ D^2f|_A(H,K)=AHK+HAK+AKH+HKA+KAH+KHA.
+\]
+\end{eg}
+
+\subsection{The Hessian and symmetry}
+
+Suppose \(f:\mathbb R^n\to\mathbb R\) is twice differentiable
+at \(a\). In the standard basis,
+\begin{align*}
+ \frac{D_j f(a+te_i)-D_j f(a)}t
+ &=\frac{D^2f|_a(te_i,e_j)+o(|t|)}t\\
+ &=D^2f|_a(e_i,e_j)+o(1)
+ \longrightarrow D^2f|_a(e_i,e_j).
+\end{align*}
+Consequently
+\[
+ D_iD_jf(a)=D^2f|_a(e_i,e_j).
+\]
+
+\begin{defi}
+The matrix of the bilinear form \(D^2f|_a\) is the Hessian
+matrix \(H\), with
+\[
+ H_{ij}=D_iD_jf(a),\qquad
+ D^2f|_a(h,k)=h^THk.
+\]
+\end{defi}
+For vector-valued \(f\), one may take the Hessian of each
+component, or regard the entries as vectors in \(\mathbb R^m\).
+
+\begin{defi}
+A function is continuously differentiable at \(a\) if the
+derivative exists at every point of some neighbourhood of
+\(a\) and \(x\mapsto Df|_x\) is continuous at \(a\).
+\end{defi}
+
+If \(f\) is twice differentiable at \(a\), its second
+derivative is symmetric, so the Hessian is symmetric.
+The preceding theorem proves equality of mixed partials
+when those partials are continuous at \(a\). Twice
+differentiability alone need not give that continuity;
+the symmetry nevertheless follows directly from the
+derivative expansion, as follows.
+
+% The source invokes its mixed-partials theorem here without
+% its continuity hypothesis. The short rectangle argument
+% below supplies the missing justification for the stated result.
+\begin{proof}[Justification of symmetry]
+Write \(B=D^2f|_a\). For fixed \(u,v\) and \(t>0\)
+small, apply the mean value theorem to
+\(s\mapsto f(a+tu+sv)-f(a+sv)\) on \([0,t]\).
+The rectangle increment
+\[
+ \Delta_t=f(a+tu+tv)-f(a+tu)-f(a+tv)+f(a)
+\]
+satisfies, for some \(s\in(0,t)\),
+\begin{align*}
+ \Delta_t
+ &=t\bigl(Df|_{a+tu+sv}(v)-Df|_{a+sv}(v)\bigr)\\
+ &=t^2 B(u,v)+o(t^2).
+\end{align*}
+Indeed both derivative remainders have operator norm \(o(t)\),
+since their arguments have norm \(O(t)\).
+Exchanging \(u,v\) gives \(\Delta_t=t^2B(v,u)+o(t^2)\).
+Divide by \(t^2\) and let \(t\to0\).
+\end{proof}
+
+\subsection{Local extrema}
+
+\begin{defi}
+Let \(f:\mathbb R^n\to\mathbb R\). A point \(a\) is a local
+maximum (respectively minimum) if for some \(\delta>0\),
+\[
+ f(x)\le f(a)\quad(\text{respectively }f(x)\ge f(a))
+ \qquad\text{for every }x\in B_\delta(a).
+\]
+\end{defi}
+
+\begin{prop}
+If \(f\) is differentiable at a local maximum or minimum
+\(a\), then \(Df|_a=0\).
+\end{prop}
+\begin{proof}
+Fix \(u\in\mathbb R^n\). By differentiability,
+\[
+ \frac{f(a+\lambda u)-f(a)}{\lambda}
+ \longrightarrow Df|_a(u)\qquad(\lambda\to0).
+\]
+Suppose \(a\) is a local maximum (otherwise apply the argument
+to \(-f\)). For sufficiently small nonzero \(\lambda\), the
+quotient is nonnegative when \(\lambda<0\) and nonpositive
+when \(\lambda>0\). Thus its limit is zero.
+Since \(u\) was arbitrary, \(Df|_a=0\).
+\end{proof}
+The converse fails: \(f(x)=x^3\) has derivative zero at the
+origin but neither a local maximum nor minimum there.
+
+\subsection{Second-order Taylor theorem}
+
+\begin{lemma}[Second-order Taylor theorem]
+If \(f:\mathbb R^n\to\mathbb R\) is twice differentiable
+at \(a\), then
+\[
+ \boxed{f(a+h)=f(a)+Df|_a(h)+\tfrac12 D^2f|_a(h,h)
+                   +o(\|h\|^2).}
+\]
+\end{lemma}
+\begin{proof}
+For \(h\) sufficiently small, define \(g:[0,1]\to\mathbb R\) by
+\[
+ g(t)=f(a+th)-f(a)-tDf|_a(h)-\frac{t^2}{2}D^2f|_a(h,h).
+\]
+Then \(g(0)=0\), \(g\) is continuous on \([0,1]\), and
+differentiable on \((0,1)\), where
+\[
+ g'(t)=Df|_{a+th}(h)-Df|_a(h)-tD^2f|_a(h,h).
+\]
+By the mean value theorem, \(g(1)=g'(t)\) for some
+\(t\in(0,1)\). By twice differentiability and bilinearity,
+\[
+ g'(t)=D^2f|_a(th,h)-tD^2f|_a(h,h)+R(th)(h)
+       =R(th)(h).
+\]
+Here \(\|R(th)\|=o(\|th\|)\), so
+\[
+ \frac{|g(1)|}{\|h\|^2}
+ \le\frac{\|R(th)\|}{\|th\|}\,t\to0
+ \qquad(h\to0).
+\]
+This proves the claimed expansion.
+\end{proof}
+
+\subsection{The second derivative test}
+
+\begin{thm}
+Suppose \(f:\mathbb R^n\to\mathbb R\) is twice differentiable
+at \(a\), and \(Df|_a=0\). Then
+\[
+ \begin{array}{rl}
+ D^2f|_a\text{ positive definite}&\implies a\text{ is a local minimum},\\
+ D^2f|_a\text{ negative definite}&\implies a\text{ is a local maximum}.
+ \end{array}
+\]
+\end{thm}
+\begin{proof}
+Suppose \(D^2f|_a\) is positive definite; for the negative
+definite case consider \(-f\).
+In an orthonormal eigenbasis the symmetric Hessian is diagonal
+with positive entries. Let \(\mu>0\) be its least eigenvalue.
+Then
+\[
+ D^2f|_a(h,h)\ge\mu\|h\|^2.
+\]
+Using the Taylor expansion and \(Df|_a=0\) gives
+\[
+ \frac{f(a+h)-f(a)}{\|h\|^2}
+ =\frac{D^2f|_a(h,h)}{2\|h\|^2}+o(1)
+ \ge\frac\mu2+o(1).
+\]
+The lower bound tends to \(\mu/2>0\) as \(h\to0\), hence
+\(f(a+h)>f(a)\) for sufficiently small nonzero \(h\).
+Thus \(a\) is a local minimum.
+\end{proof}

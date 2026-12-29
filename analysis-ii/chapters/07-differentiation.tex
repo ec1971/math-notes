@@ -1,0 +1,623 @@
+% !TeX root = ../main.tex
+% Primary: Daniel Naylor, Analysis and Topology, pp. 67--79.
+\section{Differentiation}
+\label{ana:ii-differentiation}
+
+\subsection{Partial derivatives and the derivative}
+
+For \(f:\mathbb R\to\mathbb R\), differentiability at \(a\)
+with derivative \(A\) means
+\[
+ \frac{f(a+h)-f(a)}{h}\to A\qquad(h\to0).
+\]
+The same definition works for \(f:\mathbb R\to\mathbb R^m\),
+but for \(f:\mathbb R^n\to\mathbb R^m\) with \(n>1\),
+division by a vector \(h\) makes no sense.
+
+\begin{defi}
+For \(f:\mathbb R^n\to\mathbb R^m\), the \(i\)-th partial
+derivative at \(a\) is
+\[
+ D_i f(a)=\lim_{t\to0}\frac{f(a+te_i)-f(a)}{t},
+\]
+when the limit exists, where \(e_1,\ldots,e_n\) is the standard
+basis of \(\mathbb R^n\).
+\end{defi}
+
+\begin{eg}
+Let \(f:\mathbb R^2\to\mathbb R\) be given by
+\[
+ f(x,y)=\begin{cases}
+ 0,&x=0\text{ or }y=0,\\
+ 1,&x\ne0\text{ and }y\ne0.
+ \end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.9,>=stealth,font=\small]
+ \draw[->] (-2,0)--(2,0) node[right] {$x$};
+ \draw[->] (0,-1.45)--(0,1.45) node[above] {$y$};
+ \foreach \x in {-1.25,1.25} {
+  \node[fill=white,inner sep=1.5pt] at (\x,0) {$0$};
+  \foreach \y in {-.85,.85} {\node at (\x,\y) {$1$};}
+ }
+ \foreach \y in {-.85,.85} {
+  \node[fill=white,inner sep=1.5pt] at (0,\y) {$0$};
+ }
+ \fill (0,0) circle (1.6pt) node[below left] {$0$};
+\end{tikzpicture}
+\end{center}
+Both partial derivatives at the origin are zero, since
+\(f\) is identically zero on each coordinate axis.
+Nevertheless \(f\) is not continuous at the origin.
+\end{eg}
+
+We return to the one-variable definition and rearrange it:
+\begin{align*}
+ f'(a)=A
+ &\iff \frac{f(a+h)-f(a)}h=A+\varepsilon(h)\\
+ &\iff f(a+h)=f(a)+Ah+\varepsilon(h)h,
+\end{align*}
+where \(\varepsilon(h)\to0\) as \(h\to0\).
+Small changes in the input give approximately linear changes
+in the output.
+
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=1.05cm,>=stealth,font=\small]
+ \draw[->] (-.15,0)--(3.7,0) node[right] {$x$};
+ \draw[->] (0,-.4)--(0,2.65) node[above] {$f(x)$};
+ \draw[thick,domain=.35:3.1,samples=60] plot (\x,{.55+.43*(\x-1)^2});
+ \draw[thin,domain=.5:3.3] plot (\x,{.98+.86*(\x-2)});
+ \draw[dashed] (2,0) node[below] {$a$} -- (2,.98);
+ \fill (2,.98) circle (1.6pt) node[above left] {$(a,f(a))$};
+ \node[above right] at (2.72,1.60) {tangent};
+\end{tikzpicture}
+\end{center}
+
+\begin{defi}
+A map \(f:\mathbb R^n\to\mathbb R^m\) is differentiable
+at \(a\in\mathbb R^n\) if there exists a linear map
+\(\alpha\in L(\mathbb R^n,\mathbb R^m)\) such that
+\[
+ \boxed{f(a+h)=f(a)+\alpha(h)+\varepsilon(h)\|h\|,}
+ \qquad \varepsilon(h)\to0\quad(h\to0).
+\]
+\end{defi}
+
+\begin{prop}
+The linear map \(\alpha\) in this definition is unique.
+\end{prop}
+\begin{proof}
+Suppose \(\alpha,\beta\) both satisfy the definition with
+error functions \(\varepsilon,\eta\), respectively. Then
+\[
+ \alpha(h)-\beta(h)=(\eta(h)-\varepsilon(h))\|h\|.
+\]
+Fix \(h\ne0\). For \(\lambda\ne0\), by linearity,
+\begin{align*}
+ \|\alpha(h)-\beta(h)\|
+ &=\frac{\|\alpha(\lambda h)-\beta(\lambda h)\|}{|\lambda|}\\
+ &=\|\eta(\lambda h)-\varepsilon(\lambda h)\|\|h\|
+ \to0\qquad(\lambda\to0).
+\end{align*}
+Thus \(\alpha(h)=\beta(h)\) for each \(h\ne0\), and
+also for \(h=0\).
+\end{proof}
+
+\begin{defi}
+The unique linear map is the derivative of \(f\) at \(a\),
+denoted \(Df|_a\). Equivalently,
+\[
+ f(a+h)=f(a)+Df|_a(h)+o(\|h\|).
+\]
+\end{defi}
+For \(f:\mathbb R\to\mathbb R^m\), this is the same as
+ordinary differentiability, with \(Df|_a(h)=hf'(a)\).
+
+Differentiability is local: it suffices that \(f\) be defined
+on a neighbourhood of \(a\), for instance a ball
+\(B_\delta(a)\), rather than on all of \(\mathbb R^n\).
+
+\paragraph{Choice of norm.}
+Recall the norms associated with the \(\ell^1\) and
+\(\ell^\infty\) metrics:
+\[
+ \|x\|_1=\sum_{i=1}^n|x_i|,\qquad
+ \|x\|_\infty=\max_i|x_i|.
+\]
+The \(\ell^1\) norm is nonnegative, vanishing only at zero,
+and satisfies
+\[
+ \|\lambda x\|_1=|\lambda|\|x\|_1,\qquad
+ \|x+y\|_1\le\|x\|_1+\|y\|_1,
+\]
+as does \(\|\cdot\|_\infty\). Also,
+\[
+ \|x\|_\infty\le\|x\|\le\sqrt n\|x\|_\infty,
+ \qquad
+ \|x\|_\infty\le\|x\|_1\le n\|x\|_\infty.
+\]
+Consequently replacing the Euclidean norm by either of
+these norms in the definition does not change differentiability.
+
+\subsection{The operator norm}
+
+The vector space \(L(\mathbb R^n,\mathbb R^m)\) is naturally
+isomorphic to \(\mathbb R^{mn}\), by representing each map
+by its matrix in the standard bases. For linear maps it is
+often more natural to measure how much they stretch vectors.
+
+\begin{defi}
+The operator norm of \(\alpha\in L(\mathbb R^n,\mathbb R^m)\)
+is
+\[
+ \boxed{\|\alpha\|=\sup_{\|x\|=1}\|\alpha x\|.}
+\]
+\end{defi}
+This is finite: a linear map is continuous, and the unit
+sphere in \(\mathbb R^n\) is compact. We write \(\|\cdot\|\)
+for the operator norm of a linear map and the Euclidean norm
+of a vector unless specified otherwise.
+
+\begin{prop}
+For linear maps \(\alpha,\beta\) of appropriate dimensions:
+\begin{enumerate}
+ \item \(\|\alpha\|\ge0\), with equality if and only if
+ \(\alpha=0\).
+ \item \(\|\lambda\alpha\|=|\lambda|\|\alpha\|\)
+ for \(\lambda\in\mathbb R\).
+ \item \(\|\alpha+\beta\|\le\|\alpha\|+\|\beta\|\).
+ \item \(\|\alpha x\|\le\|\alpha\|\|x\|\) for every \(x\).
+ \item \(\|\alpha\beta\|\le\|\alpha\|\|\beta\|\), where
+ \(\alpha\beta\) denotes composition.
+ \item If \(\|\cdot\|'\) is the Euclidean norm on
+ \(L(\mathbb R^n,\mathbb R^m)\cong\mathbb R^{mn}\), there are
+ constants \(c,d>0\) depending only on \(m,n\) such that
+ \[
+  c\|\alpha\|\le\|\alpha\|'\le d\|\alpha\|.
+ \]
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(i)--(iii) are exercises.
+
+(iv) If \(x=0\) this is immediate. Otherwise
+\[
+ \|\alpha x\|
+ =\|x\|\left\|\alpha\left(\frac{x}{\|x\|}\right)\right\|
+ \le\|x\|\|\alpha\|.
+\]
+
+(v) By (iv), for every unit vector \(x\),
+\[
+ \|\alpha\beta x\|\le\|\alpha\|\|\beta x\|
+ \le\|\alpha\|\|\beta\|.
+\]
+Taking the supremum gives the result.
+
+(vi) Let \(A\) be the \(m\times n\) matrix of \(\alpha\)
+in the standard bases. For a unit vector \(x\),
+\begin{align*}
+ \|\alpha x\|
+ &\le\sqrt m\max_{1\le i\le m}|(Ax)_i|\\
+ &\le\sqrt m\max_{1\le i\le m}\sum_{j=1}^n|A_{ij}||x_j|\\
+ &\le n\sqrt m\|\alpha\|'.
+\end{align*}
+Here \(|x_j|\le1\) and \(|A_{ij}|\le\|\alpha\|'\).
+So \(\|\alpha\|\le n\sqrt m\|\alpha\|'\).
+
+Conversely choose \(i,j\) maximizing \(|A_{ij}|\). Since
+\(e_j\) is a unit vector,
+\[
+ |A_{ij}|\le\|\alpha e_j\|\le\|\alpha\|,
+ \qquad
+ \|\alpha\|'\le\sqrt{mn}|A_{ij}|\le\sqrt{mn}\|\alpha\|.
+\]
+Thus we may take \(c=1/(n\sqrt m)\) and \(d=\sqrt{mn}\).
+\end{proof}
+
+\subsection{Elementary properties}
+
+\begin{prop}
+If \(f:\mathbb R^n\to\mathbb R^m\) is differentiable at
+\(a\), it is continuous at \(a\).
+\end{prop}
+\begin{proof}
+Write
+\[
+ f(a+h)=f(a)+Df|_a(h)+\varepsilon(h)\|h\|.
+\]
+The derivative is a continuous linear map, so
+\(Df|_a(h)\to0\) as \(h\to0\). Also
+\(\varepsilon(h)\|h\|\to0\); hence \(f(a+h)\to f(a)\).
+\end{proof}
+
+\begin{prop}[Sum and product rules]
+Let \(f,g:\mathbb R^n\to\mathbb R^m\) and
+\(\lambda:\mathbb R^n\to\mathbb R\) be differentiable at \(a\).
+Then \(f+g\) and \(\lambda f\) are differentiable at \(a\),
+with
+\[
+ D(f+g)|_a=Df|_a+Dg|_a,
+ \qquad
+ D(\lambda f)|_a(h)=\lambda(a)Df|_a(h)+D\lambda|_a(h)f(a).
+\]
+\end{prop}
+\begin{proof}
+Write \(\alpha=Df|_a,\ \beta=Dg|_a,\ \gamma=D\lambda|_a\).
+Then
+\begin{align*}
+ f(a+h)&=f(a)+\alpha(h)+\varepsilon(h)\|h\|,\\
+ g(a+h)&=g(a)+\beta(h)+\eta(h)\|h\|,\\
+ \lambda(a+h)&=\lambda(a)+\gamma(h)+\zeta(h)\|h\|,
+\end{align*}
+with all three error functions tending to zero.
+
+For the sum, adding directly gives the linear term
+\((\alpha+\beta)(h)\) and error
+\((\varepsilon(h)+\eta(h))\|h\|\).
+
+For the product, multiplying gives
+\[
+ (\lambda f)(a+h)=(\lambda f)(a)+
+ \lambda(a)\alpha(h)+\gamma(h)f(a)+\xi(h)\|h\|,
+\]
+where the displayed first-order terms are linear in \(h\),
+and
+\begin{align*}
+ \xi(h)={}&\zeta(h)f(a)+\lambda(a)\varepsilon(h)
+   +\frac{\gamma(h)\alpha(h)}{\|h\|}\\
+ &+\zeta(h)\alpha(h)+\gamma(h)\varepsilon(h)
+   +\zeta(h)\varepsilon(h)\|h\|.
+\end{align*}
+Every term tends to zero by continuity of the linear maps
+and the error functions tending to zero, except that the
+quotient requires the estimate
+\[
+ \frac{\|\gamma(h)\alpha(h)\|}{\|h\|}
+ \le\|\gamma\|\|\alpha\|\|h\|\to0.
+\]
+Hence \(\xi(h)\to0\) as required.
+\end{proof}
+
+\subsection{The Jacobian matrix}
+
+\begin{prop}
+Let \(f:\mathbb R^n\to\mathbb R^m\), with components
+\(f=(f_1,\ldots,f_m)^T\).
+\begin{enumerate}
+ \item \(f\) is differentiable at \(a\) if and only if
+ each \(f_i\) is differentiable there, in which case
+ \[
+  Df|_a=\begin{pmatrix}Df_1|_a\\\vdots\\Df_m|_a\end{pmatrix}.
+ \]
+ \item If \(f\) is differentiable at \(a\), all its partial
+ derivatives exist there and the matrix \(A\) of \(Df|_a\)
+ in the standard bases has entries
+ \[
+  A_{ij}=D_jf_i(a).
+ \]
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(i) If \(f\) is differentiable, its expansion gives for
+each component
+\[
+ f_i(a+h)=f_i(a)+(Df|_a)_i(h)+\varepsilon_i(h)\|h\|.
+\]
+The component of the derivative is linear, and
+\(|\varepsilon_i(h)|\le\|\varepsilon(h)\|\to0\).
+
+Conversely suppose each component is differentiable. Stack
+their expansions to obtain
+\[
+ f(a+h)=f(a)+\alpha(h)+\varepsilon(h)\|h\|,
+ \qquad
+ \alpha=\begin{pmatrix}Df_1|_a\\\vdots\\Df_m|_a\end{pmatrix}.
+\]
+The map \(\alpha\) is linear, and
+\(\|\varepsilon(h)\|=(\sum_i\varepsilon_i(h)^2)^{1/2}\to0\).
+
+(ii) Apply the derivative expansion to \(h=te_j\):
+\[
+ \frac{f(a+te_j)-f(a)}t
+ =Df|_a(e_j)+\frac{|t|}{t}\varepsilon(te_j)
+ \longrightarrow Df|_a(e_j).
+\]
+But \(Df|_a(e_j)\) is the \(j\)-th column of \(A\).
+Taking its \(i\)-th component gives \(A_{ij}=D_jf_i(a)\).
+\end{proof}
+
+\begin{defi}
+The matrix representing \(Df|_a\) in the standard bases is
+the Jacobian matrix of \(f\) at \(a\):
+\[
+ J_f(a)=\begin{pmatrix}
+ D_1f_1(a)&\cdots&D_nf_1(a)\\
+ \vdots&&\vdots\\
+ D_1f_m(a)&\cdots&D_nf_m(a)
+ \end{pmatrix}.
+\]
+\end{defi}
+
+\subsection{The chain rule}
+
+\begin{thm}[Chain rule]
+Let \(f:\mathbb R^p\to\mathbb R^n\) be differentiable at
+\(a\), and \(g:\mathbb R^n\to\mathbb R^m\) differentiable
+at \(f(a)\). Then \(g\circ f\) is differentiable at \(a\),
+with
+\[
+ \boxed{D(g\circ f)|_a=Dg|_{f(a)}\circ Df|_a.}
+\]
+\end{thm}
+
+The linear approximation to a composition is the composition
+of the linear approximations. The proof verifies that the
+error terms remain negligible.
+
+\begin{proof}
+Put \(\alpha=Df|_a\), \(\beta=Dg|_{f(a)}\). Write
+\begin{align*}
+ f(a+h)&=f(a)+\alpha(h)+\varepsilon(h)\|h\|,\\
+ g(f(a)+k)&=g(f(a))+\beta(k)+\eta(k)\|k\|,
+\end{align*}
+where \(\varepsilon(h)\to0\) and \(\eta(k)\to0\).
+Set \(k=\alpha(h)+\varepsilon(h)\|h\|\). Then
+\begin{align*}
+ g(f(a+h))
+ &=g(f(a))+\beta(\alpha(h)+\varepsilon(h)\|h\|)
+      +\eta(k)\|k\|\\
+ &=g(f(a))+\beta(\alpha(h))+\zeta(h)\|h\|,
+\end{align*}
+where
+\[
+ \zeta(h)=\beta(\varepsilon(h))
+  +\eta(k)\left\|\frac{\alpha(h)}{\|h\|}+\varepsilon(h)\right\|.
+\]
+Since \(\beta\) is continuous and linear,
+\(\beta(\varepsilon(h))\to0\). Similarly \(k\to0\), so
+\(\eta(k)\to0\) (set \(\eta(0)=0\)). Finally,
+\[
+ \left\|\frac{\alpha(h)}{\|h\|}+\varepsilon(h)\right\|
+ \le\|\alpha\|+\|\varepsilon(h)\|,
+\]
+which is bounded as \(h\to0\).
+Therefore \(\zeta(h)\to0\), and the linear term is
+\(\beta\circ\alpha\).
+\end{proof}
+
+\subsection{Examples of derivatives}
+
+\begin{eg}
+\begin{enumerate}
+ \item If \(f\) is constant, then
+ \(f(a+h)=f(a)+0+0\|h\|\), so \(Df|_a=0\) everywhere.
+ \item If \(f\) is linear, then
+ \(f(a+h)=f(a)+f(h)+0\|h\|\), so \(Df|_a=f\) everywhere.
+ \item For \(f:\mathbb R\to\mathbb R^m\), the derivative
+ is \(Df|_a(h)=hf'(a)\), as noted above.
+ \item Consider
+ \[
+  f:\mathbb R^2\to\mathbb R^2,\qquad
+  f(x,y)=\begin{pmatrix}e^{x+y}\\\cos(xy)\end{pmatrix}.
+ \]
+ The coordinate projections \(\pi_1(x,y)=x\),
+ \(\pi_2(x,y)=y\) are linear, hence differentiable.
+ The elementary rules and chain rule imply both
+ \(e^{\pi_1+\pi_2}\) and \(\cos(\pi_1\pi_2)\) are
+ differentiable. Thus \(f\) is differentiable with Jacobian
+ \[
+  J_f(x,y)=
+  \begin{pmatrix}
+   e^{x+y}&e^{x+y}\\
+   -y\sin(xy)&-x\sin(xy)
+  \end{pmatrix}.
+ \]
+\end{enumerate}
+\end{eg}
+
+Let \(M_n\) denote the vector space of real \(n\times n\)
+matrices, identified with \(\mathbb R^{n^2}\). By the norm
+comparison above we may use the operator norm on \(M_n\)
+when discussing differentiability.
+
+\begin{eg}[Matrix square]
+Set \(f:M_n\to M_n\), \(f(A)=A^2\). Then
+\[
+ f(A+H)=\underbrace{A^2}_{f(A)}
+ +\underbrace{AH+HA}_{\text{linear in }H}
+ +\underbrace{H^2}_{\text{higher order}}.
+\]
+Since
+\[
+ \frac{\|H^2\|}{\|H\|}\le\|H\|\to0,
+\]
+the derivative is
+\[
+ \boxed{Df|_A(H)=AH+HA.}
+\]
+\end{eg}
+
+\begin{eg}[Determinant]
+Consider \(\det:M_n\to\mathbb R\).
+At the identity, expand
+\[
+ \det(I+H)=
+ \begin{vmatrix}
+  1+H_{11}&H_{12}&\cdots&H_{1n}\\
+  H_{21}&1+H_{22}&\cdots&H_{2n}\\
+  \vdots&\vdots&\ddots&\vdots\\
+  H_{n1}&H_{n2}&\cdots&1+H_{nn}
+ \end{vmatrix}.
+\]
+The constant term is \(1\), the linear term is
+\(\operatorname{Tr}H\), and every other term is a product
+of at least two entries of \(H\). For the Euclidean matrix
+norm \(\|\cdot\|'\), for example,
+\[
+ \frac{|H_{ij}H_{kl}|}{\|H\|'}\le |H_{kl}|\to0.
+\]
+Thus the higher-order terms are \(o(\|H\|')\), equivalently
+\(o(\|H\|)\) for the operator norm. In particular,
+\[
+ D\det|_I(H)=\operatorname{Tr}H.
+\]
+If \(A\) is invertible, then
+\begin{align*}
+ \det(A+H)
+ &=\det A\,\det(I+A^{-1}H)\\
+ &=\det A+\det A\,\operatorname{Tr}(A^{-1}H)
+    +\det A\,\varepsilon(A^{-1}H)\|A^{-1}H\|,
+\end{align*}
+where \(\varepsilon(K)\to0\) as \(K\to0\). The last term
+divided in absolute value by \(\|H\|\) is bounded by
+\[
+ |\det A\,\varepsilon(A^{-1}H)|\,\|A^{-1}\|\to0.
+\]
+Hence at invertible \(A\),
+\[
+ \boxed{D\det|_A(H)=\det A\,\operatorname{Tr}(A^{-1}H).}
+\]
+\end{eg}
+
+\subsection{Mean value inequality}
+
+For a real-valued function of one variable, the mean value
+theorem shows that vanishing derivative everywhere on an
+interval implies constancy. The following inequality is
+the multivariable analogue used for that purpose.
+
+\begin{thm}[Mean value inequality]
+Let \(f:\mathbb R^n\to\mathbb R^m\) be differentiable
+on an open set \(X\subseteq\mathbb R^n\), and suppose
+\(a,b\in X\), \(a\ne b\), with
+\[
+ [a,b]=\{a+t(b-a):0\le t\le1\}\subseteq X.
+\]
+Then
+\[
+ \boxed{\|f(b)-f(a)\|
+ \le\|b-a\|\sup_{z\in(a,b)}\|Df|_z\|,}
+\]
+where \((a,b)=[a,b]\setminus\{a,b\}\).
+\end{thm}
+
+\begin{proof}
+Write \(v=f(b)-f(a)\). Define
+\[
+ \phi:[0,1]\to\mathbb R,\qquad
+ \phi(t)=f(a+t(b-a))\cdot v.
+\]
+This is the composition of \(\beta(t)=a+t(b-a)\), \(f\),
+and the linear map \(\alpha(x)=x\cdot v\). It is
+continuous on \([0,1]\). On \((0,1)\), the chain rule gives
+\begin{align*}
+ D\phi|_t(h)
+ &=D\alpha|_{f(\beta(t))}
+       \bigl(Df|_{\beta(t)}(D\beta|_t(h))\bigr)\\
+ &=h\,v\cdot Df|_{a+t(b-a)}(b-a),
+\end{align*}
+so \(\phi'(t)=v\cdot Df|_{a+t(b-a)}(b-a)\).
+By the ordinary mean value theorem, for some \(t\in(0,1)\),
+\begin{align*}
+ \|v\|^2&=\phi(1)-\phi(0)=\phi'(t)\\
+ &=v\cdot Df|_{a+t(b-a)}(b-a)\\
+ &\le\|v\|\,\|Df|_{a+t(b-a)}\|\,\|b-a\|.
+\end{align*}
+The last inequality uses Cauchy--Schwarz and the operator norm.
+If \(v=0\) the result is immediate; otherwise divide by
+\(\|v\|\).
+\end{proof}
+
+\begin{cor}
+Let \(X\subseteq\mathbb R^n\) be open and connected, and
+\(f:X\to\mathbb R^m\) differentiable with \(Df|_x=0\) for
+all \(x\in X\). Then \(f\) is constant on \(X\).
+\end{cor}
+Here connected means that the only subsets of \(X\) that are
+both open and closed in \(X\) are \(\varnothing\) and \(X\).
+\begin{proof}
+For each \(x\in X\), choose a ball \(B_\delta(x)\subseteq X\).
+Since balls are convex, the mean value inequality shows
+that \(f\) is constant on this ball. Thus \(f\) is locally
+constant.
+
+If \(X=\varnothing\) there is nothing to prove. Otherwise
+fix \(a\in X\) and let
+\[
+ U=\{x\in X:f(x)=f(a)\}.
+\]
+Then \(U\ne\varnothing\) since \(a\in U\).
+Local constancy makes \(U\) open in \(X\): around each
+\(b\in U\) there is a ball contained in \(U\).
+Likewise around each \(b\in X\setminus U\) there is a ball
+contained in \(X\setminus U\), so \(U\) is closed in \(X\).
+Connectedness now gives \(U=X\).
+\end{proof}
+
+\subsection{Continuous partial derivatives}
+
+Existence of the partial derivatives alone does not imply
+differentiability. Their continuity supplies a sufficient
+condition.
+
+\begin{thm}
+Let \(f:\mathbb R^n\to\mathbb R^m\) and \(a\in\mathbb R^n\).
+If all the partial derivatives \(D_i f\) exist in a
+neighbourhood of \(a\) and are continuous at \(a\), then
+\(f\) is differentiable at \(a\).
+\end{thm}
+
+\paragraph{An unsuccessful argument.}
+For \(f:\mathbb R^2\to\mathbb R\), one might write
+\begin{align*}
+ f(x+h,y+k)&=f(x+h,y)+kD_2f(x+h,y)+o(k),\\
+ f(x+h,y)&=f(x,y)+hD_1f(x,y)+o(h).
+\end{align*}
+Adding these and replacing \(D_2f(x+h,y)\) by
+\(D_2f(x,y)+o(1)\) seems to yield
+\[
+ f(x+h,y+k)=f(x,y)+hD_1f(x,y)+kD_2f(x,y)
+                +o(h)+o(k).
+\]
+The difficulty is that the first \(o(k)\) also depends on
+\(h\). Calling it \(r(h,k)\), we know that
+\(r(h,k)/k\to0\) as \(k\to0\) for each fixed \(h\).
+We cannot conclude that the quotient tends to zero as
+\((h,k)\to(0,0)\). Instead we use the mean value theorem.
+
+\begin{proof}
+We give the proof for \(n=2,m=1\), writing \(a=(x,y)\).
+For sufficiently small \(h,k\), the mean value theorem along
+each coordinate direction gives
+\begin{align*}
+ f(x+h,y+k)-f(x+h,y)&=kD_2f(x+h,y+\theta_{h,k}k),\\
+ f(x+h,y)-f(x,y)&=hD_1f(x+\phi_h h,y),
+\end{align*}
+for some \(\theta_{h,k},\phi_h\in(0,1)\) (the formula
+also holds when either increment is zero).
+By continuity of the partial derivatives at \((x,y)\),
+we may write
+\begin{align*}
+ D_2f(x+h,y+\theta_{h,k}k)&=D_2f(x,y)+\eta(h,k),\\
+ D_1f(x+\phi_h h,y)&=D_1f(x,y)+\zeta(h,k),
+\end{align*}
+where \(\eta,\zeta\to0\) as \((h,k)\to(0,0)\).
+Adding,
+\begin{align*}
+ f(x+h,y+k)-f(x,y)
+ &=hD_1f(x,y)+kD_2f(x,y)\\
+ &\quad+h\zeta(h,k)+k\eta(h,k).
+\end{align*}
+The first two terms give a linear map of \((h,k)\), and
+\[
+ \frac{|h\zeta(h,k)+k\eta(h,k)|}{\sqrt{h^2+k^2}}
+ \le|\zeta(h,k)|+|\eta(h,k)|\to0.
+\]
+Thus \(f\) is differentiable at \((x,y)\).
+
+The argument extends to \(n>2\) by applying the mean value
+theorem successively along the coordinate directions.
+The vector-valued case follows componentwise.
+\end{proof}
