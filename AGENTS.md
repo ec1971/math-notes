@@ -69,7 +69,7 @@ Recreate the classroom experience from the actual notes, in source order, as a s
 
 Use the latest permanent notes as the baseline, audit whole-course coverage against the primary lecture notes, and preserve useful personal additions. Reconstruct the mathematical inventory for a thorough rewrite rather than merely reformatting the previous outline. Do not change the permanent notebook or study-progress tracker unless requested.
 
-Maintain standalone sources in `outlines/<course-slug>.tex` and reading copies in `published/<course-slug>-outline.pdf`. Follow the reference family's compact layout, rather than imposing the permanent-note preamble. Apply the [reference-specific verification and publication checklist](COURSE_REFERENCE_GUIDE.md#13-verification-publication-and-acceptance).
+Maintain standalone sources in `outlines/<course-slug>.tex`; compile local reading copies in `outlines/build/` for verification. Follow the reference family's compact layout, rather than imposing the permanent-note preamble. Apply the [reference-specific verification and publication checklist](COURSE_REFERENCE_GUIDE.md#13-verification-publication-and-acceptance).
 
 ## Applying the workflow by subject
 
@@ -136,9 +136,10 @@ limit). Assume readers know Einstein summation: use repeated-index notation
 without routinely explaining the summation convention.
 
 Build changed subjects with `make <subject>` when a TeX distribution is present.
-Commit reading copies in `published/` using `make publish-pdfs` when updating
-notes for GitHub. Do not commit build-directory PDFs or auxiliary files. Avoid adding infrastructure
-that makes everyday studying harder.
+Use the resulting local PDF for verification. Commit sources only (including
+necessary source figures and assets), never generated reading PDFs or auxiliary
+files. Do not refresh existing historical copies in `published/`. Avoid adding
+infrastructure that makes everyday studying harder.
 
 ## Editing and synchronization
 
@@ -152,8 +153,8 @@ Repository: [`ec1971/math-notes`](https://github.com/ec1971/math-notes).
    points, and related remarks as needed.
 3. Apply the [handbook's verification and acceptance checks](PERMANENT_NOTES_GUIDE.md#12-verification-publication-and-acceptance) to permanent notes. Apply the [course-reference checks](COURSE_REFERENCE_GUIDE.md#13-verification-publication-and-acceptance) to standalone outlines. Build changed subjects or references as appropriate; explicitly report when compilation has not been verified.
 4. Always commit after requested tex/PDF-notebook edits and the relevant
-   verification/build. Commit the source changes and refreshed reading copies
-   in `published/`, not build-directory PDFs or auxiliary files. Include related py-notebook progress in the same commit
+   verification/build. Commit only the source changes, not generated PDFs or
+   auxiliary files. Include related py-notebook progress in the same commit
    when appropriate. Py-only learning edits do not require a separate commit;
    they may remain in the working tree until the next tex/PDF update.
    Commit requested repository-instruction changes as well. Always push

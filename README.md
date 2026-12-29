@@ -49,46 +49,46 @@ Coverage measures the breadth of the prepared notes, **not** the proportion of m
 
 #### Michaelmas — active study in progress (4/4 drafts prepared)
 
-| Subject | Prepared notes | Actual study (current pass) | Read | Outline |
+| Subject | Prepared notes | Actual study (current pass) | Source | Outline |
 | --- | --- | --- | --- | --- |
-| Numbers and Sets | `██████████` 100% | In progress | [PDF](published/numbers-and-sets.pdf) · [TeX](numbers-and-sets/main.tex) | [PDF](published/numbers-and-sets-outline.pdf) |
-| Differential Equations | `██████████` 100% | In progress | [PDF](published/differential-equations.pdf) · [TeX](differential-equations/main.tex) | [PDF](published/differential-equations-outline.pdf) |
-| Vectors and Matrices | `██████████` 100% | In progress | [PDF](published/vectors-and-matrices.pdf) · [TeX](vectors-and-matrices/main.tex) | [PDF](published/vectors-and-matrices-outline.pdf) |
-| Groups | `██████████` 100% | In progress | [PDF](published/groups.pdf) · [TeX](groups/main.tex) | [PDF](published/groups-outline.pdf) |
+| Numbers and Sets | `██████████` 100% | In progress | [TeX](numbers-and-sets/main.tex) | [TeX](outlines/numbers-and-sets.tex) |
+| Differential Equations | `██████████` 100% | In progress | [TeX](differential-equations/main.tex) | [TeX](outlines/differential-equations.tex) |
+| Vectors and Matrices | `██████████` 100% | In progress | [TeX](vectors-and-matrices/main.tex) | [TeX](outlines/vectors-and-matrices.tex) |
+| Groups | `██████████` 100% | In progress | [TeX](groups/main.tex) | [TeX](outlines/groups.tex) |
 
 #### Lent — prepared for the next study phase (4/4 drafts prepared)
 
-| Subject | Prepared notes | Actual study (current pass) | Read | Outline |
+| Subject | Prepared notes | Actual study (current pass) | Source | Outline |
 | --- | --- | --- | --- | --- |
-| Analysis I | `██████████` 100% | Pending | [PDF](published/analysis-ia.pdf) · [TeX](analysis-ia/main.tex) | [PDF](published/analysis-ia-outline.pdf) |
-| Probability | `██████████` 100% | Pending | [PDF](published/probability-ia.pdf) · [TeX](probability-ia/main.tex) | [PDF](published/probability-ia-outline.pdf) |
-| Vector Calculus | `██████████` 100% | Pending | [PDF](published/vector-calculus.pdf) · [TeX](vector-calculus/main.tex) | [PDF](published/vector-calculus-outline.pdf) |
-| Dynamics and Relativity | `██████████` 100% | Pending | [PDF](published/dynamics-and-relativity.pdf) · [TeX](dynamics-and-relativity/main.tex) | [PDF](published/dynamics-and-relativity-outline.pdf) |
+| Analysis I | `██████████` 100% | Pending | [TeX](analysis-ia/main.tex) | [TeX](outlines/analysis-ia.tex) |
+| Probability | `██████████` 100% | Pending | [TeX](probability-ia/main.tex) | [TeX](outlines/probability-ia.tex) |
+| Vector Calculus | `██████████` 100% | Pending | [TeX](vector-calculus/main.tex) | [TeX](outlines/vector-calculus.tex) |
+| Dynamics and Relativity | `██████████` 100% | Pending | [TeX](dynamics-and-relativity/main.tex) | [TeX](outlines/dynamics-and-relativity.tex) |
 
 ### Part IB — first pass
 
 <details>
 <summary>Michaelmas · ████░░░░░░ ~38% note coverage</summary>
 
-| Subject | Note coverage | Read |
+| Subject | Note coverage | Source |
 | --- | --- | --- |
-| Linear Algebra | `██████░░░░` ~60% | [PDF](published/linear-algebra.pdf) · [TeX](linear-algebra/main.tex) |
-| Analysis II | `██████████` 100% | [Course PDF](published/analysis-ii.pdf) · [TeX](analysis-ii/main.tex) (Ch. 1–10 draft complete) · [Related analysis notes](published/analysis.pdf) |
-| Methods | `█░░░░░░░░░` ~10% | [PDF](published/method.pdf) · [TeX](method/main.tex) |
+| Linear Algebra | `██████░░░░` ~60% | [TeX](linear-algebra/main.tex) |
+| Analysis II | `██████████` 100% | [TeX](analysis-ii/main.tex) (Ch. 1–10 draft complete) · [Related analysis notes](analysis/main.tex) |
+| Methods | `█░░░░░░░░░` ~10% | [TeX](method/main.tex) |
 | Quantum Mechanics | `░░░░░░░░░░` 0% | — |
-| Markov Chains | `██░░░░░░░░` ~20% | [PDF](published/markov-chains.pdf) · [TeX](markov-chains/main.tex) |
+| Markov Chains | `██░░░░░░░░` ~20% | [TeX](markov-chains/main.tex) |
 
 </details>
 
 <details>
 <summary>Lent · █░░░░░░░░░ ~8% note coverage</summary>
 
-| Subject | Note coverage | Read |
+| Subject | Note coverage | Source |
 | --- | --- | --- |
 | Groups, Rings and Modules | `░░░░░░░░░░` 0% | — |
 | Complex Analysis | `░░░░░░░░░░` 0% | — |
 | Complex Methods | `░░░░░░░░░░` 0% | — |
-| Topological Spaces | `██████░░░░` ~60% | [Related topology notes](published/topology.pdf) · [TeX](topology/main.tex) |
+| Topological Spaces | `██████░░░░` ~60% | [Related topology notes](topology/main.tex) |
 | Electromagnetism | `░░░░░░░░░░` 0% | — |
 | Fluid Dynamics | `░░░░░░░░░░` 0% | — |
 | Numerical Analysis | `░░░░░░░░░░` 0% | — |
@@ -99,7 +99,7 @@ Coverage measures the breadth of the prepared notes, **not** the proportion of m
 <details>
 <summary>Easter · ░░░░░░░░░░ 0% note coverage</summary>
 
-| Subject | Note coverage | Read |
+| Subject | Note coverage | Source |
 | --- | --- | --- |
 | Variational Principles | `░░░░░░░░░░` 0% | — |
 | Optimisation | `░░░░░░░░░░` 0% | — |
@@ -115,18 +115,18 @@ Textbook-based and supplementary course notes, listed roughly in order of how ex
 
 | Notes | Current scope |
 | --- | --- |
-| [AI and machine learning](published/ai.pdf) · [TeX](ai/main.tex) | Supervised learning, statistical inference, classification, clustering, optimization, SVMs |
-| [Analysis on manifolds](published/analysis.pdf) · [TeX](analysis/main.tex) | Multivariable differentiation, inverse and implicit function theorems, change of variables |
-| [Topology](published/topology.pdf) · [TeX](topology/main.tex) | Point-set foundations, connectedness, compactness |
-| [Fourier series](published/fourier-analysis.pdf) · [TeX](fourier-analysis/main.tex) | Orthogonality, coefficients, convergence, expansions |
-| [Measure theory — IMPA lectures](published/impa-measure-theory.pdf) · [TeX](impa-measure-theory/main.tex) | Measurable sets, set functions, Carathéodory's theorem |
-| [Neural networks and deep learning — Toronto](published/deep-learning-toronto.pdf) · [TeX](deep-learning-toronto/main.tex) | Regression, classification, multilayer perceptrons |
-| [Measure theory — Tao](published/measure-theory.pdf) · [TeX](measure-theory/main.tex) | Preliminary material and measure reference |
-| [Number theory](published/number-theory.pdf) · [TeX](number-theory/main.tex) | Divisibility |
-| [Probability — Shiryaev](published/probability.pdf) · [TeX](probability/main.tex) | Preliminaries |
-| [Putnam and Beyond](published/putnam.pdf) · [TeX](putnam/main.tex) | Problem collection; solutions pending |
+| [AI and machine learning](ai/main.tex) | Supervised learning, statistical inference, classification, clustering, optimization, SVMs |
+| [Analysis on manifolds](analysis/main.tex) | Multivariable differentiation, inverse and implicit function theorems, change of variables |
+| [Topology](topology/main.tex) | Point-set foundations, connectedness, compactness |
+| [Fourier series](fourier-analysis/main.tex) | Orthogonality, coefficients, convergence, expansions |
+| [Measure theory — IMPA lectures](impa-measure-theory/main.tex) | Measurable sets, set functions, Carathéodory's theorem |
+| [Neural networks and deep learning — Toronto](deep-learning-toronto/main.tex) | Regression, classification, multilayer perceptrons |
+| [Measure theory — Tao](measure-theory/main.tex) | Preliminary material and measure reference |
+| [Number theory](number-theory/main.tex) | Divisibility |
+| [Probability — Shiryaev](probability/main.tex) | Preliminaries |
+| [Putnam and Beyond](putnam/main.tex) | Problem collection; solutions pending |
 
-**Supplementary Cambridge material:** [Calculus](published/calculus.pdf) ([TeX](calculus/main.tex)) · [Part IA problem-solving notes](published/part-ia-problem-solving.pdf) ([TeX](part-ia-problem-solving/main.tex)). Linear Algebra, Markov Chains and Methods are linked in the tracker above.
+**Supplementary Cambridge material:** [Calculus](calculus/main.tex) · [Part IA problem-solving notes](part-ia-problem-solving/main.tex). Linear Algebra, Markov Chains and Methods are linked in the tracker above.
 
 ## References and attribution
 
@@ -145,10 +145,9 @@ make differential-equations  # build one subject
 make outlines                # build the standalone course outlines
 make                         # build all subjects and outlines
 make pdfs                    # collect links to existing PDFs
-make publish-pdfs            # build and refresh the checked-in reading copies
 make clean                   # remove auxiliary files; preserve PDFs
 ```
 
-Compiled subject PDFs live in `<subject>/build/main.pdf`; standalone outlines in `outlines/build/`. The `pdfs/` directory collects links to both. Checked-in reading copies live in `published/` and are linked above. Refresh them with `make publish-pdfs` after editing the notes; build auxiliary files remain untracked. Each subject has a `main.tex` entry point and chapter files; shared formatting lives in [preamble.tex](preamble.tex).
+Compiled subject PDFs live in `<subject>/build/main.pdf`; standalone outlines in `outlines/build/`. The `pdfs/` directory collects links to both. The LaTeX sources are the authoritative version. Compile PDFs locally when needed; do not commit generated PDFs or build artifacts. Existing files in `published/` are historical snapshots and are no longer refreshed. Each subject has a `main.tex` entry point and chapter files; shared formatting lives in [preamble.tex](preamble.tex).
 
 For collaboration and repository procedures, see [AGENTS.md](AGENTS.md). The [Permanent Notes Editorial Handbook](PERMANENT_NOTES_GUIDE.md) governs the mathematical exposition and quality of the permanent notes; the [Course Reference Editorial Handbook](COURSE_REFERENCE_GUIDE.md) governs the standalone operational references.

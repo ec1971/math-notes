@@ -101,7 +101,7 @@ Do not assume the old outline is faithful merely because it is long. A true rewr
 1. Fetch the latest [AGENTS.md](AGENTS.md) from the live repository. Read this handbook. Read the permanent handbook for how full notes are constructed and the distinction between artifacts; follow its mathematical/expository standards where applicable, not its permanent-note layout rules.
 2. Identify the actual task: new course, full rewrite, coverage audit, local update, formatting-only revision or source-alignment rewrite. Confirm the subject slug, intended scope, and output paths.
 3. Retrieve the latest subject root file (usually `<subject>/main.tex`), inspect its chapter inputs, and read the relevant chapter sources **in full**. For a whole-course reference, this means every chapter, not just their headings. Include supplementary remarks, diagrams, definitions and worked examples, and locate the user's personal contributions.
-4. Read the latest `outlines/<subject>.tex` if it exists. Inspect baseline PDF, previous structure, personal additions, formatting and the source edition stated on its first page. Verify whether it is already published. If the requested reference is genuinely new, do not invent an old version.
+4. Read the latest `outlines/<subject>.tex` if it exists. Inspect baseline PDF, previous structure, personal additions, formatting and the source edition stated on its first page. Verify whether the source is already present in the repository. If the requested reference is genuinely new, do not invent an old version.
 5. Read the complete intended primary lecture range if required by scope. Check title, lecturer/author if known, source version/date, printed page numbering and endpoint. Text extraction can lose symbols, superscripts, matrices, signs and figures: visually inspect suspicious pages and any important diagrams. Do not rely solely on keyword search or lecture bookmarks.
 6. Read two or three reference topics whose mathematical structure matches the target, and one complete established reference's preamble and title/navigation. Use the [corpus map in §14](#14-reference-corpus-and-calibration-exercises) to choose. A prose summary of the corpus is insufficient calibration.
 7. Consult the [supplementary Cambridge notes](https://academic.micfong.space/) or another established course source where useful for a specific gap, as permitted by AGENTS. Do not merge all proofs from several sources. Dexter Chua is an appropriate fallback where selected or required.
@@ -603,7 +603,7 @@ Default to concise source-page or section locators as appropriate to the existin
 
 ### 11.1 Preserve the established reference family
 
-The output is a standalone LaTeX course reference and its reading PDF, not another permanent chapter. In this repository the source lives under the outlines directory and the published PDF uses the outline suffix. Start with the current sibling reference whose structural demands are most similar; use its actual preamble, not an invented approximation of our permanent-note style.
+The output is a standalone LaTeX course reference and its reading PDF, not another permanent chapter. In this repository the source lives under the outlines directory and the compiled PDF lives in `outlines/build/`. Start with the current sibling reference whose structural demands are most similar; use its actual preamble, not an invented approximation of our permanent-note style.
 
 The existing family uses a compact, legible A4 article layout, restrained typography, monochrome-friendly mathematical displays, clear running headers, a short contents page/navigation and consistent local topic headings. It is intentionally denser than the permanent notes but should still be comfortable to read and annotate on paper. Do not arbitrarily change geometry, fonts, margins or the common permanent-note preamble. If a better reference layout is warranted, test it on representative dense and sparse pages before adopting it, document the reason, and do not silently restyle unrelated references.
 
@@ -661,7 +661,7 @@ Numerical page counts are a consequence of scope and readability. The eight Part
 
 Follow this workflow for a whole-course rewrite. For a local correction use the same checks at proportionate scale.
 
-1. **Identify the artifact.** Read AGENTS and both editorial handbook roles. Confirm course slug, current branch, exact source and published paths. A reference rewrite is not permission to alter the permanent notebook, example sheets, tracker or learning status.
+1. **Identify the artifact.** Read AGENTS and both editorial handbook roles. Confirm course slug, current branch, exact source and local build paths. A reference rewrite is not permission to alter the permanent notebook, example sheets, tracker or learning status.
 2. **Fetch current sources.** Read the current reference if present, the complete current permanent notes and original lecture material. Pull/fetch or use the repository connector rather than relying on an old generated PDF. Inspect relevant workflow files and the actual build instructions. If important current source material is inaccessible, disclose that and avoid calling an incomplete draft comprehensive.
 3. **Inventory.** For each permanent chapter, list results, definitions, conditions, exceptions, methods, proof mechanisms, substantive examples and source locators. Include end-of-course and short subsections. Mark what must appear and where. Compare with Naylor's scope to find omissions and supplement boundaries.
 4. **Design information architecture.** Decide the major topics, their ordering and any front lookup table. Preserve conceptual dependencies, but make related applications findable. Use an existing reference's source as a typesetting baseline without inheriting its mathematical structure blindly.
@@ -671,7 +671,7 @@ Follow this workflow for a whole-course rewrite. For a local correction use the 
 8. **Operational pass.** Test representative problems and proof questions. Evaluate if the reader can identify the technique, choose the correct branch and proceed. Add only missing decisive information.
 9. **Editorial pass.** Eliminate repeated statements, unnecessary narrative and labels; preserve mathematics. Check section order, title clarity, local source references, and consistency with siblings.
 10. **Build and inspect.** Produce the actual reference PDF from the final source. Inspect the compiler log; render the final PDF and inspect every page, not just the source. Fix any overflow, missing glyph, orphaned heading, poor table layout or unreadable math, then recompile and re-inspect affected pages.
-11. **Publish.** Update the correct repository source and published PDF; validate README links if they already refer to the reference. Keep unrelated changes and other build products out of the edit. Do not change course progress or claim the learner has completed new material.
+11. **Synchronize.** Commit the correct repository source only; keep compiled PDFs local and validate README source links if they already refer to the reference. Keep unrelated changes and other build products out of the edit. Do not change course progress or claim the learner has completed new material.
 12. **Report.** Give the exact changed paths or links, briefly summarise scope and notable editorial decisions, and disclose any missing or uncertain source, source correction, or build verification limitation.
 
 ### 12.1 Creating a new course reference
@@ -694,16 +694,15 @@ List concrete mathematical and editorial defects, fix only the necessary source 
 
 ### 13.1 Repository build and publication
 
-Read the current [Makefile](Makefile) before building. At the time this handbook was written, standalone outlines are discovered from `outlines/*.tex`. The full `make outlines` target builds references and provides their convenience links in the local PDF area. The `make publish-pdfs` target builds and refreshes all published course PDFs, including `published/<course-slug>-outline.pdf`. Prefer an appropriately scoped build when changing only one reference; do not commit unrelated regenerated PDFs.
+Read the current [Makefile](Makefile) before building. At the time this handbook was written, standalone outlines are discovered from `outlines/*.tex`. The full `make outlines` target builds references and provides their convenience links in the local PDF area. Prefer an appropriately scoped build when changing only one reference; commit only the edited source and necessary source assets. Generated PDFs remain local and historical PDFs in `published/` are not refreshed.
 
-For example, with the correct slug substituted, the target-specific equivalent is to build the LaTeX source with latexmk and then publish its resulting PDF to the exact established destination:
+For example, with the correct slug substituted, the target-specific equivalent is to build the LaTeX source locally with latexmk:
 
 ```bash
 slug=vector-calculus
 latexmk -pdf -interaction=nonstopmode -halt-on-error \
   -file-line-error -synctex=1 -outdir=outlines/build \
   "outlines/$slug.tex"
-cp "outlines/build/$slug.pdf" "published/$slug-outline.pdf"
 ```
 
 Check current paths and tool availability first. Build from the repository root so relative paths match. A stale existing PDF is not evidence of a successful build. Use the repository's established toolchain if the command or layout changes. Check the actual diff and avoid committing temporary logs, aux files or generated scratch renders.
@@ -738,7 +737,7 @@ If the user explicitly requests an alternate deliverable (e.g. only the PDF for 
 - [ ] Running headers, pagination and navigation sensible.
 
 **Repository integrity**
-- [ ] Current source and intended published PDF correspond.
+- [ ] Current source and locally built PDF correspond; no generated PDFs are committed.
 - [ ] Only authorized files changed; preserved concurrent user edits.
 - [ ] No unrelated tracker, permanent notes, template or build-artifact changes.
 - [ ] Publication / commit verified if requested; limitations disclosed.
@@ -749,18 +748,18 @@ The checklist is a quality gate, not a claim that an agent has achieved it by pr
 
 ### 14.1 Read the actual Part IA corpus
 
-Use these current sources and rendered PDFs as examples of our house style. Their purpose is calibration across mathematical subjects, not automatic mathematical authority for a new field. When starting a future course, compare at least a computation-heavy and a proof-heavy reference, plus the closest subject. Re-fetch the current versions.
+Use these current sources and locally rendered PDFs as examples of our house style. Their purpose is calibration across mathematical subjects, not automatic mathematical authority for a new field. When starting a future course, compare at least a computation-heavy and a proof-heavy reference, plus the closest subject. Re-fetch the current versions.
 
-| Course | LaTeX reference | Reading PDF | Calibrate against |
-| --- | --- | --- | --- |
-| Numbers and Sets | [Source](outlines/numbers-and-sets.tex) | [PDF](published/numbers-and-sets-outline.pdf) | Proof mechanisms, logical definitions, arithmetic procedures |
-| Differential Equations | [Source](outlines/differential-equations.tex) | [PDF](published/differential-equations-outline.pdf) | Method dispatch, resonance, jumps, special cases |
-| Vectors and Matrices | [Source](outlines/vectors-and-matrices.tex) | [PDF](published/vectors-and-matrices-outline.pdf) | Algebraic formulas plus geometric explanation |
-| Groups | [Source](outlines/groups.tex) | [PDF](published/groups-outline.pdf) | Structural proof patterns and criteria |
-| Analysis IA | [Source](outlines/analysis-ia.tex) | [PDF](published/analysis-ia-outline.pdf) | Quantifiers, compact proofs, theorem comparison |
-| Probability IA | [Source](outlines/probability-ia.tex) | [PDF](published/probability-ia-outline.pdf) | Distribution tables and conditioning |
-| Vector Calculus | [Source](outlines/vector-calculus.tex) | [PDF](published/vector-calculus-outline.pdf) | Integration elements, orientation, coordinate formulas |
-| Dynamics and Relativity | [Source](outlines/dynamics-and-relativity.tex) | [PDF](published/dynamics-and-relativity-outline.pdf) | Invariants, physical regimes, stability, conventions |
+| Course | LaTeX reference | Calibrate against |
+| --- | --- | --- |
+| Numbers and Sets | [Source](outlines/numbers-and-sets.tex) | Proof mechanisms, logical definitions, arithmetic procedures |
+| Differential Equations | [Source](outlines/differential-equations.tex) | Method dispatch, resonance, jumps, special cases |
+| Vectors and Matrices | [Source](outlines/vectors-and-matrices.tex) | Algebraic formulas plus geometric explanation |
+| Groups | [Source](outlines/groups.tex) | Structural proof patterns and criteria |
+| Analysis IA | [Source](outlines/analysis-ia.tex) | Quantifiers, compact proofs, theorem comparison |
+| Probability IA | [Source](outlines/probability-ia.tex) | Distribution tables and conditioning |
+| Vector Calculus | [Source](outlines/vector-calculus.tex) | Integration elements, orientation, coordinate formulas |
+| Dynamics and Relativity | [Source](outlines/dynamics-and-relativity.tex) | Invariants, physical regimes, stability, conventions |
 
 Read the [Permanent Notes Editorial Handbook](PERMANENT_NOTES_GUIDE.md) for the source notebook's standard and [AGENTS](AGENTS.md) for overall workflow. Naylor's original lecture PDFs supplied to the project are the primary external scope check. Examples in this handbook are written as adapted editorial specimens rather than literal quotations or complete replacements for any current course entry.
 

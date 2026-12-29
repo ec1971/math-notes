@@ -179,7 +179,7 @@ For an audit against existing notes only, use the old chapter as the inventory a
 
 ### Step 8 — Verify the actual PDF and synchronize
 
-Use the repository build/publication workflow in AGENTS. Read the compiled reading copy as a learner would; inspect the edited pages, not just the compiler exit status. Check relative links, equation/figure labels, chapter references and the contents page if affected. Commit and push source and required reading copies as instructed. Report what changed and what could not be verified. See §12.
+Use the repository build/publication workflow in AGENTS. Read the compiled reading copy as a learner would; inspect the edited pages, not just the compiler exit status. Check relative links, equation/figure labels, chapter references and the contents page if affected. Commit and push source only; keep the generated reading copies local. Report what changed and what could not be verified. See §12.
 
 ## 4. Choosing the right degree of detail
 
@@ -995,10 +995,9 @@ Follow AGENTS and the repository's current build system; verify actual subject t
 
 ~~~sh
 make <subject>
-make publish-pdfs
 ~~~
 
-The first command is schematic: replace the placeholder with the verified target name. Use the supported workflow for all changed subjects; do not adopt a new build system. When publishing, update only the relevant reading copies and preserve unrelated PDFs and existing concurrent edits. Verify the refreshed copies correspond to the intended source changes. Never commit build-directory PDFs, auxiliary files or environment-specific clutter. Do not manufacture a successful build claim when TeX or another prerequisite is missing.
+Replace the placeholder with the verified target name. Use the supported workflow for all changed subjects; do not adopt a new build system. Verify that the local compiled PDF corresponds to the intended source changes. Commit only source changes and necessary source assets; do not refresh historical copies in `published/` or commit generated PDFs, auxiliary files or environment-specific clutter. Do not manufacture a successful build claim when TeX or another prerequisite is missing.
 
 Inspect the compiler output for new errors, missing references, overfull displays/boxes and missing files. A zero exit code is not enough. Inspect the actual edited reading pages, including transitions from neighbouring chapters, tables, long proofs, matrices, and diagrams. Ensure no clipping, unintended blank gaps, incorrect references or unreadable figure labels. Check that the table of contents reflects structural changes. Iterate repairs and rebuild. If visual inspection is unavailable, say so.
 
@@ -1006,7 +1005,7 @@ If editing only Markdown workflow instructions, a course PDF rebuild is not need
 
 ### 12.5 Synchronize safely
 
-Read the latest files again or check the branch head before publishing. Preserve concurrent learner edits. Commit the requested changes and required reading PDFs following AGENTS; push to the existing branch without force. Update only intended paths. If a push is rejected or the head has changed, reconcile against the new head instead of overwriting. Report failures and limitations explicitly.
+Read the latest files again or check the branch head before publishing. Preserve concurrent learner edits. Commit the requested source changes following AGENTS; push to the existing branch without force. Update only intended paths. If a push is rejected or the head has changed, reconcile against the new head instead of overwriting. Report failures and limitations explicitly.
 
 The final change report should be brief but substantive:
 
