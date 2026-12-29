@@ -405,7 +405,7 @@ In particular conservative fields are irrotational, and fields
 of the form $\nabla\times\mathbf A$ are divergence-free.
 
 \begin{thm}[Scalar and vector potentials on $\mathbb R^3$]
-For a $C^1$ vector field $\mathbf F$ defined on all of $\mathbb R^3$,
+For a smooth vector field $\mathbf F$ defined on all of $\mathbb R^3$,
 \[
 \begin{aligned}
  \nabla\times\mathbf F=\mathbf0
@@ -414,15 +414,14 @@ For a $C^1$ vector field $\mathbf F$ defined on all of $\mathbb R^3$,
  &\iff \mathbf F=\nabla\times\mathbf A\text{ for a vector potential }\mathbf A.
 \end{aligned}
 \]
-Here the potentials are at least $C^1$.
+The potentials can be taken smooth.
 \end{thm}
-The implication from potential to vanishing derivative follows
-from the preceding identities. For a $C^1$ vector potential
-whose curl is $C^1$, the divergence identity also follows by
-commuting distributional derivatives; alternatively the classical
-proof above suffices when $\mathbf A$ is $C^2$.
+The implications from potential to vanishing derivative follow
+from the preceding identities.
+The first equivalence is a simple version of the Poincaré lemma.
 The scalar-potential converse will be established using Stokes'
-theorem. The vector-potential converse is stated without proof.
+theorem. The vector-potential converse is an optional question
+on Example Sheet 2 and is not proved here.
 Neither converse is valid on an arbitrary domain: the topology
 of the domain matters.
 
@@ -637,6 +636,39 @@ Thus
 \]
 At fixed $r,\theta$, changing $\varphi$ traces a circle of
 radius $r\sin\theta$, not $r$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=stealth,
+ x={(-.78cm,-.42cm)},y={(1cm,0cm)},z={(0cm,1cm)}]
+ \pgfmathsetmacro{\rr}{2.65}
+ \pgfmathsetmacro{\ttheta}{48}
+ \pgfmathsetmacro{\pphi}{65}
+ \pgfmathsetmacro{\px}{\rr*sin(\ttheta)*cos(\pphi)}
+ \pgfmathsetmacro{\py}{\rr*sin(\ttheta)*sin(\pphi)}
+ \pgfmathsetmacro{\pz}{\rr*cos(\ttheta)}
+ \coordinate (O) at (0,0,0);
+ \coordinate (P) at (\px,\py,\pz);
+ \coordinate (Q) at (\px,\py,0);
+ \draw[->,gray] (O)--(2.4,0,0) node[left] {$x$};
+ \draw[->,gray] (O)--(0,3.2,0) node[right] {$y$};
+ \draw[->,gray] (O)--(0,0,3.15) node[above] {$z$};
+ \draw[densely dashed] (O)--(Q)--(P);
+ \draw[thick,->] (O)--(P) node[pos=.73,above left] {$r$};
+ \draw[thin] plot[domain=0:\pphi,samples=30]
+   ({.82*cos(\x)},{.82*sin(\x)},0);
+ \node[below] at ({.98*cos(32.5)},{.98*sin(32.5)},0) {$\varphi$};
+ \draw[thin] plot[domain=0:\ttheta,samples=30]
+   ({.91*sin(\x)*cos(\pphi)},{.91*sin(\x)*sin(\pphi)},{.91*cos(\x)});
+ \node[above right] at ({.95*sin(24)*cos(\pphi)},{.95*sin(24)*sin(\pphi)},{.95*cos(24)}) {$\theta$};
+ \fill (P) circle(1.4pt);
+ \draw[->,thick] (P)--++({sin(\ttheta)*cos(\pphi)},{sin(\ttheta)*sin(\pphi)},{cos(\ttheta)}) node[above right] {$\mathbf e_r$};
+ \draw[->,thick] (P)--++({cos(\ttheta)*cos(\pphi)},{cos(\ttheta)*sin(\pphi)},{-sin(\ttheta)}) node[below right] {$\mathbf e_\theta$};
+ \draw[->,thick] (P)--++({-sin(\pphi)},{cos(\pphi)},0) node[right] {$\mathbf e_\varphi$};
+\end{tikzpicture}
+\par\smallskip{\small The three unit vectors point along increasing
+$r$, $\theta$ and $\varphi$, respectively.}
+\end{center}
+
 For inverse coordinates,
 \[
  r=\sqrt{x^2+y^2+z^2},\qquad \cos\theta=z/r,\qquad
@@ -708,34 +740,6 @@ For a $C^1$ vector field in smooth regular orthogonal coordinates,
  \end{aligned}}
 \]
 \end{prop}
-\begin{proof}
-Use the coordinate gradients to express each unit vector in
-terms of a cross product:
-\[
- \nabla v\times\nabla w
- =\frac{\mathbf e_v\times\mathbf e_w}{h_vh_w}
- =\frac{\mathbf e_u}{h_vh_w}.
-\]
-Set $A=h_vh_wF_u$, so $F_u\mathbf e_u
-=A(\nabla v\times\nabla w)$. By the cross-product divergence
-identity,
-\[
- \nabla\cdot(\nabla v\times\nabla w)
- =(\nabla\times\nabla v)\cdot\nabla w
-   -\nabla v\cdot(\nabla\times\nabla w)=0.
-\]
-Consequently
-\[
-\begin{aligned}
- \nabla\cdot(F_u\mathbf e_u)
- &=\nabla A\cdot(\nabla v\times\nabla w)\\
- &=\frac{\partial_u A}{h_u}\frac1{h_vh_w}
- =\frac1H\partial_u(h_vh_wF_u).
-\end{aligned}
-\]
-Only the $u$-component of $\nabla A$ survives. Cycling
-$u,v,w$ and adding the three contributions gives the formula.
-\end{proof}
 The factor $h_vh_w$ in the first term measures area normal
 to the $u$-direction; the denominator $H$ measures volume.
 This interpretation will also follow from Gauss' theorem.
@@ -752,44 +756,9 @@ In the same coordinates,
 \]
 The derivatives act on the products in the last row only.
 \end{prop}
-\begin{proof}
-Express the field using coordinate gradients:
-\[
- \mathbf F=(h_uF_u)\nabla u+(h_vF_v)\nabla v+(h_wF_w)\nabla w.
-\]
-Since $\nabla\times\nabla u=0$ (and similarly for $v,w$),
-the curl product rule gives
-\[
- \nabla\times\mathbf F=
- \nabla(h_uF_u)\times\nabla u+
- \nabla(h_vF_v)\times\nabla v+
- \nabla(h_wF_w)\times\nabla w.
-\]
-To obtain the $u$-component, the first term contributes zero;
-the relevant parts of the other two are
-\[
- \frac{\partial_w(h_vF_v)}{h_w h_v}
-       (\mathbf e_w\times\mathbf e_v),\qquad
- \frac{\partial_v(h_wF_w)}{h_v h_w}
-       (\mathbf e_v\times\mathbf e_w).
-\]
-Therefore
-\[
- (\nabla\times\mathbf F)_u
- =\frac{\partial_v(h_wF_w)-\partial_w(h_vF_v)}{h_vh_w}.
-\]
-The other two components follow by cyclic permutation:
-\[
-\begin{aligned}
- (\nabla\times\mathbf F)_v
- &=\frac{\partial_w(h_uF_u)-\partial_u(h_wF_w)}{h_wh_u},\\
- (\nabla\times\mathbf F)_w
- &=\frac{\partial_u(h_vF_v)-\partial_v(h_uF_u)}{h_uh_v}.
-\end{aligned}
-\]
-Expanding the determinant along the first row gives precisely
-these expressions.
-\end{proof}
+
+The divergence and curl formulas are stated without proof in
+the lectures.
 
 Applying the divergence formula to the gradient of a scalar
 field $f$ gives the general scalar Laplacian:

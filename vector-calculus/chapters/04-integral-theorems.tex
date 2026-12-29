@@ -17,6 +17,24 @@ $d\mathbf S=\mathbf n\,dS$ directed outwards,
 \]
 \end{thm}
 
+\begin{center}
+\begin{tikzpicture}[scale=.77,>=stealth]
+ \fill[black!9] (0,0) .. controls (-.8,1.1) and (-.2,2.3) .. (1.2,2.65)
+   .. controls (2.5,3.1) and (3.4,2.5) .. (3.15,1.45)
+   .. controls (2.9,.85) and (3.4,.3) .. (2.5,-.12)
+   .. controls (1.5,-.58) and (.4,-.43) .. (0,0);
+ \draw[thick] (0,0) .. controls (-.8,1.1) and (-.2,2.3) .. (1.2,2.65)
+   .. controls (2.5,3.1) and (3.4,2.5) .. (3.15,1.45)
+   .. controls (2.9,.85) and (3.4,.3) .. (2.5,-.12)
+   .. controls (1.5,-.58) and (.4,-.43) .. (0,0);
+ \node at (1.34,1.15) {$V$};
+ \node[right] at (3.27,.52) {$S=\partial V$};
+ \coordinate (P) at (2.75,2.56);
+ \fill (P) circle(1.3pt);
+ \draw[->,thick] (P)--++(.75,.82) node[above right] {$\mathbf n$};
+\end{tikzpicture}
+\end{center}
+
 \paragraph{Local interpretation.}
 Let $V_\varepsilon$ be a family of volumes shrinking to a point
 $\mathbf x$ (for instance balls centred at $\mathbf x$).
@@ -48,6 +66,25 @@ Magnetic flux has no local sources or sinks, whereas electric charge
 is a source or sink of electric flux according to its sign. The field
 is source-free in a region without charge. Zero divergence does not
 imply that individual field lines must be closed loops.
+
+\begin{center}
+\begin{tikzpicture}[scale=.78,>=stealth]
+ \foreach \h in {.85,1.65} {
+  \draw[thick] (-1.7,0) .. controls (-1.65,\h) and (-.65,\h) ..
+      (0,\h) .. controls (.65,\h) and (1.65,\h) .. (1.7,0);
+  \draw[thick] (-1.7,0) .. controls (-1.65,-\h) and (-.65,-\h) ..
+      (0,-\h) .. controls (.65,-\h) and (1.65,-\h) .. (1.7,0);
+  \draw[thick,->] (-.22,\h)--(.18,\h);
+  \draw[thick,->] (-.22,-\h)--(.18,-\h);
+ }
+ \draw[thick,->] (-1.7,0)--(0,0);
+ \draw[thick] (0,0)--(1.7,0);
+ \filldraw[fill=white] (-1.7,0) circle(.20) node {$+$};
+ \filldraw[fill=white] (1.7,0) circle(.20) node {$-$};
+\end{tikzpicture}
+\par\smallskip{\small Electric field lines originate at positive charge
+and terminate at negative charge.}
+\end{center}
 
 \begin{eg}[Flux through a solid hemisphere]
 Let
@@ -232,9 +269,34 @@ Any vertical boundary segment has $n_y=0$ and contributes
 nothing. Adding gives the result for $\mathbf F=F\mathbf e_y$.
 
 For more general regions, the vertical sections can be split into
-their component intervals. Equivalently, on subdividing into
-graph regions, fluxes across internal cuts cancel by opposite
-outward normals. Interchanging $x,y$ proves the result for
+their component intervals.
+
+\begin{center}
+\begin{tikzpicture}[scale=.84,>=stealth]
+ \def\outline{(3.1,2.35) .. controls (1.4,3.0) and (0,2.5) .. (0,1.4)
+   .. controls (0,.2) and (1.35,-.4) .. (3.1,.35)
+   .. controls (3.6,.6) and (3.55,1.0) .. (3.04,1.0)
+   --(1.75,1.0) .. controls (.95,1.0) and (.95,1.72) .. (1.75,1.72)
+   --(3.04,1.72) .. controls (3.55,1.72) and (3.6,2.1) .. (3.1,2.35)}
+ \fill[black!10] \outline--cycle;
+ \begin{scope}
+  \clip \outline--cycle;
+  \fill[blue!30] (2.40,-.4) rectangle (2.62,3.1);
+  \draw[blue!70!black,thick] (2.40,-.4)--(2.40,3.1) (2.62,-.4)--(2.62,3.1);
+ \end{scope}
+ \draw[thick] \outline--cycle;
+ \draw[densely dashed] (2.51,-.15)--(2.51,2.85);
+ \node[above] at (2.51,2.85) {$x$ fixed};
+ \node at (.56,1.32) {$D$};
+ \node[right] at (3.55,2.02) {\small upper interval};
+ \node[right] at (3.55,.65) {\small lower interval};
+\end{tikzpicture}
+\par\smallskip{\small A vertical strip through a nonconvex region can
+meet more than one interval.}
+\end{center}
+
+Equivalently, on subdividing into graph regions, fluxes across
+internal cuts cancel by opposite outward normals. Interchanging $x,y$ proves the result for
 fields of the form $G\mathbf e_x$, and linearity proves it
 for $\mathbf F=G\mathbf e_x+F\mathbf e_y$.
 \end{proof}
@@ -344,8 +406,8 @@ vectors inside the dot products are equal.
 \subsection{An application: conservation laws}
 \label{vc-conservation-laws}
 
-Many physical quantities (mass, charge, energy) are conserved
-locally: the amount in a fixed region can change only by
+Many physical quantities (mass, charge, energy, momentum and
+angular momentum) are conserved locally: the amount in a fixed region can change only by
 transport across the boundary. Let $\rho(\mathbf x,t)$ be
 the density of such a quantity and $\mathbf J(\mathbf x,t)$
 its current density, so $\mathbf J\cdot d\mathbf S$ represents
@@ -430,8 +492,9 @@ $T(\mathbf x,t)$ its temperature. Suppose
 \]
 where $c_v>0$ is constant heat capacity per unit volume and
 $\kappa>0$ is constant thermal conductivity. The first relation
-converts temperature to energy density; the second says that
-heat flows towards lower temperature.
+converts temperature to energy density. The second is the heat
+flux law (Fourier's law, called Fick's law in the source): heat
+flows towards lower temperature.
 Energy conservation then gives
 \[
  \partial_t\epsilon+\nabla\cdot\mathbf J=0
@@ -957,7 +1020,7 @@ and containing its cross-section, with upward normal.
   fixes the positive circulation on the rim.}
 \end{center}
 
-The positive boundary of the disk is parametrised by
+Parametrise the positive boundary of the disk by
 $\mathbf x(\varphi)=\rho(\cos\varphi,\sin\varphi,0)$,
 $0\le\varphi\le2\pi$. Thus
 \[
