@@ -18,6 +18,26 @@ In Cartesian coordinates the area element is $dA=dx\,dy$.
 Taking $\phi=1$ gives $\operatorname{area}(D)=\int_D dA$.
 
 \begin{center}
+\begin{tikzpicture}[scale=.78,>=stealth,font=\small]
+ \def\region{(0.4,.55) to[out=110,in=200] (1.2,2.0)
+   to[out=25,in=165] (3.6,2.2) to[out=-10,in=75] (4.1,1.1)
+   to[out=-115,in=-10] (2.4,.25) to[out=170,in=-20] (0.4,.55)}
+ \begin{scope}
+  \clip \region;
+  \draw[gray,step=.4] (0,0) grid (4.4,2.4);
+  \fill[black!28] (1.6,.8) rectangle (2,1.2);
+  \fill (1.8,1) circle(1.4pt);
+ \end{scope}
+ \draw[thick] \region;
+ \draw[->] (-.15,0)--(4.5,0) node[right] {$x$};
+ \draw[->] (0,-.15)--(0,2.65) node[above] {$y$};
+ \node[above] at (1.8,1.22) {$\Delta A_j$};
+ \draw[->] (2.6,.6) node[right] {$\mathbf x_j$}--(1.82,.97);
+ \node at (3.1,1.7) {$D$};
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
 \begin{tikzpicture}[scale=.83,>=stealth]
  \begin{scope}
   \fill[black!7] (0,0)--(3.6,0)--(0,2.5)--cycle;
@@ -29,6 +49,7 @@ Taking $\phi=1$ gives $\operatorname{area}(D)=\int_D dA$.
   \node[left] at (0,.75) {$y$};
   \node at (1.25,.75) {\scriptsize $dx$ first};
   \node[below] at (1.65,-.25) {Horizontal slice};
+  \node[above right] at (2.2,.97) {$x_2(y)$};
  \end{scope}
  \begin{scope}[xshift=5.4cm]
   \fill[black!7] (0,0)--(3.6,0)--(0,2.5)--cycle;
@@ -40,6 +61,7 @@ Taking $\phi=1$ gives $\operatorname{area}(D)=\int_D dA$.
   \node[below] at (1.12,0) {$x$};
   \node[rotate=90] at (1.12,.77) {\scriptsize $dy$ first};
   \node[below] at (1.65,-.25) {Vertical slice};
+  \node[above right] at (1.24,1.64) {$y_2(x)$};
  \end{scope}
 \end{tikzpicture}
 \end{center}
@@ -68,7 +90,7 @@ split the region or integrate over each interval separately.
 
 \begin{eg}
 Integrate $\phi(x,y)=x^2y$ over the triangle with vertices
-$(0,0),(2,0),(0,1)$. Its sloping edge has equation $x+2y=2$.
+$(0,0)$, $(2,0)$ and $(0,1)$. Its sloping edge has equation $x+2y=2$.
 
 Integrating first with respect to $x$ gives
 \[
@@ -118,6 +140,31 @@ each parameter with the other fixed. In particular,
   +o\left(\sqrt{(\delta u)^2+(\delta v)^2}\right).
 \]
 
+% Source p. 20: the curved coordinate mesh in the physical region.
+\begin{center}
+\begin{tikzpicture}[scale=.8,>=stealth,font=\small]
+ \begin{scope}
+  \draw[->] (-.2,0)--(3.3,0) node[right] {$x$};
+  \draw[->] (0,-.2)--(0,2.8) node[above] {$y$};
+  \begin{scope}
+   \clip (.35,.45) to[out=100,in=165] (1.6,2.45)
+    to[out=-5,in=110] (2.9,1.55) to[out=-70,in=0] (1.7,.3)
+    to[out=180,in=-20] (.35,.45);
+   \foreach \u in {.2,.8,1.4,2,2.6,3.2}
+     \draw[black!65,domain=0:2.8,samples=30] plot ({\u+.12*\x*\x},\x);
+   \foreach \v in {.3,.85,1.4,1.95,2.5}
+     \draw[black!65,dashed,domain=0:3.3,samples=30] plot (\x,{\v+.12*\x*\x});
+  \end{scope}
+  \draw[thick] (.35,.45) to[out=100,in=165] (1.6,2.45)
+    to[out=-5,in=110] (2.9,1.55) to[out=-70,in=0] (1.7,.3)
+    to[out=180,in=-20] (.35,.45);
+  \node at (1.5,1.35) {$D$};
+ \end{scope}
+ \draw[black!65] (3.9,2.1)--(4.5,2.1) node[right] {$u=\text{constant}$};
+ \draw[black!65,dashed] (3.9,1.45)--(4.5,1.45) node[right] {$v=\text{constant}$};
+\end{tikzpicture}
+\end{center}
+
 \begin{prop}[Planar change of variables]
 Suppose $\mathbf x:D'\to D$ is a smooth invertible coordinate change
 as above, and $\phi$ is integrable (in particular continuous on a
@@ -128,9 +175,8 @@ compact region with piecewise smooth boundary). Then
 \]
 \end{prop}
 \begin{proof}[Geometric derivation]
-A small rectangle in the parameter plane with side lengths
-$\delta u,\delta v$ maps, to first order, to a parallelogram
-whose sides are
+A parameter rectangle of sides $\delta u,\delta v$ maps to a
+parallelogram to first order, with sides
 \[
  \mathbf a=\mathbf x_u\,\delta u
    =\begin{pmatrix}x_u\\y_u\end{pmatrix}\delta u,\qquad
@@ -300,10 +346,39 @@ and $z_1,z_2$ are the lower and upper surfaces. In the second,
 $D(z)$ is the horizontal cross-section at height $z$.
 As before, split the region when necessary to describe the limits.
 
+% Source pp. 23--24: columns and horizontal slices.
+\begin{center}
+\begin{tikzpicture}[scale=.88,>=stealth,font=\small]
+ \begin{scope}
+  \draw[->] (0,0)--(3.2,0) node[right] {$y$};
+  \draw[->] (0,0)--(-.8,-.65) node[below] {$x$};
+  \draw[->] (0,0)--(0,3.15) node[above] {$z$};
+  \draw[thick] (1.45,1.75) ellipse (1.1 and 1.12);
+  \draw[dashed] (1.45,.15) ellipse (1.1 and .30);
+  \draw[densely dashed] (1.9,.15)--(1.9,.73);
+  \draw[very thick] (1.9,.73)--(1.9,2.77);
+  \node[right] at (1.9,2.77) {$z_2$};
+  \node[right] at (1.9,.73) {$z_1$};
+  \node at (1.3,.10) {$D$};
+ \end{scope}
+ \begin{scope}[xshift=5.0cm]
+  \draw[->] (0,0)--(3.2,0) node[right] {$y$};
+  \draw[->] (0,0)--(-.8,-.65) node[below] {$x$};
+  \draw[->] (0,0)--(0,3.15) node[above] {$z$};
+  \draw[thick] (1.45,1.75) ellipse (1.1 and 1.12);
+  \fill[black!15] (1.45,1.75) ellipse (1.1 and .28);
+  \draw (1.45,1.75) ellipse (1.1 and .28);
+  \draw[dotted] (0,1.75) node[left] {$z$}--(.35,1.75);
+  \node[right] at (2.55,1.75) {$D(z)$};
+ \end{scope}
+\end{tikzpicture}
+\par\smallskip{\small Left: integrate along vertical columns.
+Right: integrate over horizontal cross-sections.}
+\end{center}
+
 \begin{prop}[Change of variables in three dimensions]
-Let $\mathbf x(u,v,w)=(x,y,z)$ be an invertible smooth coordinate
-change with nonsingular derivative on the interior of $V'$, where
-$\mathbf x(V')=V$. Then
+Let $\mathbf x:V'\to V$ be a smooth invertible coordinate map with
+nonsingular derivative in the interior of $V'$. Then
 \[
  \boxed{\int_V\phi\,dV=\iiint_{V'}\phi(\mathbf x(u,v,w))
              |\det J|\,du\,dv\,dw,}
@@ -402,6 +477,21 @@ In cylindrical polars,
  (x,y,z)=(\rho\cos\varphi,\rho\sin\varphi,z),
  \qquad \rho\ge0,\quad 0\le\varphi<2\pi.
 \]
+\begin{center}
+\begin{tikzpicture}[scale=.76,>=stealth,font=\small]
+ \draw[->] (0,0)--(-1.8,-1) node[below] {$x$};
+ \draw[->] (0,0)--(2.7,-.35) node[right] {$y$};
+ \draw[->] (0,0)--(0,2.8) node[above] {$z$};
+ \coordinate (Q) at (1.8,-.6); \coordinate (P) at (1.8,1.8);
+ \draw[->,thick] (0,0)--(Q) node[midway,below] {$\rho$};
+ \draw[dashed] (Q)--(P) node[midway,right] {$z$};
+ \draw[dashed] (0,2.4)--(P);
+ \draw (-.54,-.30) to[out=-55,in=215] (.65,-.22);
+ \node at (.03,-.63) {$\varphi$};
+ \fill (P) circle(1.4pt) node[above right] {$(x,y,z)$};
+\end{tikzpicture}
+\end{center}
+
 Here the planar polar coordinates are used with $z$ unchanged:
 \[
  \det J=\begin{vmatrix}
@@ -513,6 +603,20 @@ components separately.
 
 \begin{eg}[Centre of mass of a solid hemisphere]
 Let the upper hemisphere $H$ have constant density $\rho$.
+% Source p. 27: upper hemisphere and symmetry axes.
+\begin{center}
+\begin{tikzpicture}[scale=.77,>=stealth,font=\small]
+ \draw[->] (0,0)--(-1.7,-1.0) node[below] {$x$};
+ \draw[->] (0,0)--(2.55,0) node[right] {$y$};
+ \draw[->] (0,0)--(0,2.5) node[above] {$z$};
+ \draw[thick] (-2,0) arc[start angle=180,end angle=0,radius=2];
+ \draw[thick] (-2,0) arc[start angle=180,end angle=360,x radius=2,y radius=.42];
+ \draw[dashed] (2,0) arc[start angle=0,end angle=180,x radius=2,y radius=.42];
+ \draw[densely dashed] (-.95,-.37) to[out=65,in=220] (0,2);
+ \node[below] at (1.6,0) {$R$};
+\end{tikzpicture}
+\end{center}
+
 Its mass is $M=2\pi\rho R^3/3$. By reflection symmetry the horizontal
 components of $\mathbf X$ vanish. Equivalently the $x$ and $y$
 integrals contain the factors
@@ -608,6 +712,31 @@ at the vertex, where there is no unique tangent plane.
 \end{enumerate}
 \end{eg}
 
+% Source p. 29: regular hyperboloid and its conical limit.
+\begin{center}
+\begin{tikzpicture}[scale=.75,>=stealth,font=\small]
+ \begin{scope}
+  \draw[->,gray] (0,-2.0)--(0,2.2) node[above] {$z$};
+  \draw[thick,domain=-1.65:1.65,samples=50] plot ({sqrt(.49+\x*\x)},\x);
+  \draw[thick,domain=-1.65:1.65,samples=50] plot ({-sqrt(.49+\x*\x)},\x);
+  \draw[dashed] (0,-1.65) ellipse (1.792 and .3);
+  \draw (0,1.65) ellipse (1.792 and .3);
+  \draw[dashed] (0,0) ellipse (.7 and .21);
+  \draw[->,thick] (.7,0)--(1.7,0) node[right] {$\mathbf n$};
+  \node[below] at (0,-2.15) {$R>0$};
+ \end{scope}
+ \begin{scope}[xshift=5.1cm]
+  \draw[->,gray] (0,-2.0)--(0,2.2) node[above] {$z$};
+  \draw[thick] (-1.65,1.65)--(1.65,-1.65) (-1.65,-1.65)--(1.65,1.65);
+  \draw (0,1.65) ellipse (1.65 and .3);
+  \draw[dashed] (0,-1.65) ellipse (1.65 and .3);
+  \fill (0,0) circle(2pt);
+  \draw[<-] (.07,.02)--(1.4,.38) node[right] {$\nabla F=0$};
+  \node[below] at (0,-2.15) {$R=0$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
 \begin{defi}[Boundary and orientation]
 For a smooth surface with boundary, $\partial S$ is its boundary,
 consisting of curves without endpoints. Symbolically,
@@ -628,8 +757,9 @@ curve. We restrict oriented surface integration to orientable surfaces.
 
 \subsection{Scalar surface integrals}
 
-Let $S$ be a regular surface patch parametrised by $\mathbf x(u,v)$
-for $(u,v)\in D$. The linear approximation at $(u,v)$ is
+Let $S$ be a regular surface patch parametrised one-to-one by
+$\mathbf x(u,v)$ for $(u,v)\in D$ (apart from possible boundary
+seams of zero surface area). The linear approximation at $(u,v)$ is
 \[
  \delta\mathbf x=\mathbf x_u\,\delta u+\mathbf x_v\,\delta v
        +o\left(\sqrt{(\delta u)^2+(\delta v)^2}\right).
@@ -838,7 +968,7 @@ If the parameter order gives the opposite normal, a minus sign is
 necessary. In particular, swapping $u$ and $v$ reverses the
 cross product.
 
-\begin{prop}[Orientation and reparametrisation]
+\begin{prop}[Invariance of flux]
 Flux is unchanged by reparametrisation provided the geometric
 orientation is unchanged. It changes sign under reversal of the
 orientation of the surface itself.
@@ -873,7 +1003,7 @@ $\Delta S$ sweeps a prism with displacement $\mathbf F\,\Delta t$.
   \coordinate (P) at (1.90,1.05);
   \coordinate (H) at (3.47,.91);
   \coordinate (T) at (3.61,1.57);
-  \draw[->] (P)--(2.92,.96) node[midway,below] {$\mathbf n$};
+  \draw[->] (P)--(2.92,.96) node[midway,below=4pt] {$\mathbf n$};
   \draw[dotted] (2.92,.96)--(H)--(T);
   \draw[->,thick] (P)--(T);
 \end{tikzpicture}
@@ -895,6 +1025,21 @@ A negative flux corresponds to net flow against the chosen normal.
 \begin{eg}[Flux through a spherical cap]
 Let $\mathbf F=(-x,0,z)$, and $S$ the outward-oriented spherical cap
 $r=R$, $0\le\theta\le\alpha$, $0\le\varphi<2\pi$.
+\begin{center}
+\begin{tikzpicture}[scale=.75,>=stealth,font=\small]
+ \draw[->,gray] (-2.35,0)--(2.5,0) node[right] {$x$};
+ \draw[->,gray] (0,-2.35)--(0,2.5) node[above] {$z$};
+ \foreach \x in {-1.7,-.85,0,.85,1.7}
+   \foreach \z in {-1.7,-.85,0,.85,1.7}{
+     \pgfmathsetmacro{\dx}{-.31*\x}
+     \pgfmathsetmacro{\dz}{.31*\z}
+     \draw[->,black!65] (\x,\z)--++(\dx,\dz);
+   }
+ \node[below right] at (0,0) {$0$};
+\end{tikzpicture}
+\par\smallskip{\small The field $\mathbf F=(-x,0,z)$ in the $xz$-plane.}
+\end{center}
+
 From the preceding example,
 \[
  d\mathbf S=R^2\sin\theta\,\mathbf e_r\,d\theta\,d\varphi.
@@ -927,13 +1072,30 @@ Using $\int_0^{2\pi}\cos^2\varphi\,d\varphi=\pi$,
 \]
 \end{eg}
 
-\subsection{Gaussian curvature and Gauss--Bonnet (non-examinable)}
+\subsection{Gaussian curvature and Gauss--Bonnet}
+\emph{This subsection is non-examinable.}
 
 \begin{defi}[Gaussian curvature]
 Fix a point of a smooth oriented surface with unit normal
 $\mathbf n$. A plane through the point containing $\mathbf n$
 cuts the surface along a normal section. Its signed curvature
 at the point varies as we rotate the plane about $\mathbf n$.
+
+% Source p. 35: a normal section obtained by cutting with a plane.
+\begin{center}
+\begin{tikzpicture}[scale=.85,>=stealth,font=\small]
+ \draw[gray] (-2,-.7) to[out=30,in=190] (1.9,-.25)
+            to[out=80,in=-45] (1.55,1.15)
+            to[out=170,in=25] (-2.25,.4)--cycle;
+ \fill[black!8] (-1.35,-.6)--(1.65,.15)--(1.65,2.1)--(-1.35,1.35)--cycle;
+ \draw[gray] (-1.35,-.6)--(1.65,.15)--(1.65,2.1)--(-1.35,1.35)--cycle;
+ \draw[thick] (-1.35,.15) to[out=-25,in=200] (0,0) to[out=20,in=-135] (1.65,.95);
+ \fill (0,0) circle(1.4pt);
+ \draw[->,thick] (0,0)--(0,1.5) node[above] {$\mathbf n$};
+ \node[right] at (1.5,.95) {$C$};
+ \node[left] at (-1.5,-.35) {$S$};
+\end{tikzpicture}
+\end{center}
 
 Let $\kappa_{\min},\kappa_{\max}$ be the smallest and largest
 normal curvatures, the \emph{principal curvatures}. The Gaussian
@@ -964,7 +1126,27 @@ For a sphere,
 independent of the radius, in agreement with $g=0$.
 
 A geodesic is locally length-minimising on sufficiently short
-segments. For example the great circles are geodesics on a sphere.
+segments. The following triangle is bounded by three such arcs. For example the great circles are geodesics on a sphere.
+
+% Source p. 36: triangle bounded by geodesic arcs.
+\begin{center}
+\begin{tikzpicture}[scale=.92,>=stealth,font=\small]
+ \draw[gray,fill=black!5] (-2,-.65) to[out=35,in=175] (1.9,-.45)
+   to[out=90,in=-15] (1.75,1.6) to[out=175,in=10] (-2,1.65)
+   to[out=-70,in=85] (-2,-.65);
+ \coordinate (A) at (-1.25,1.06);
+ \coordinate (B) at (1.10,1.18);
+ \coordinate (C) at (.62,-.13);
+ \fill[black!16] (A) to[bend left=12] (B) to[bend left=12] (C)
+      to[bend left=12] (A);
+ \draw[thick] (A) to[bend left=12] (B) to[bend left=12] (C)
+      to[bend left=12] (A);
+ \node[right] at (-1.12,.96) {$\theta_1$};
+ \node[below left] at (1.06,1.12) {$\theta_2$};
+ \node[above left] at (.62,-.10) {$\theta_3$};
+ \node at (.05,.59) {$\Delta$};
+\end{tikzpicture}
+\end{center}
 
 \begin{thm}[Gauss--Bonnet for geodesic triangles]
 If a geodesic triangle bounds a disk $\Delta$ and has interior

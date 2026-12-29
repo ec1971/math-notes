@@ -25,6 +25,17 @@ Eliminating $t=x/a$ gives
 \]
 a parabola in the $xy$-plane.
 
+\begin{center}
+\begin{tikzpicture}[scale=.72,>=stealth,font=\small]
+ \draw[->] (-2.3,0)--(2.5,0) node[right] {$x$};
+ \draw[->] (0,-.35)--(0,2.35) node[above] {$y$};
+ \draw[thick,domain=-1.9:1.9,samples=60] plot (\x,{.5*\x*\x});
+ \node[right] at (2.02,1.38) {$a^2y=bx^2$};
+ \node[below right] at (0,0) {$0$};
+\end{tikzpicture}
+\par\smallskip{\small The image for $b>0$, in the plane $z=0$.}
+\end{center}
+
 \item The map $\mathbf x(t)=(\cos t,\sin t,t)$ traces a helix
 of unit radius about the $z$-axis. The map
 \[
@@ -68,6 +79,12 @@ In particular, if $\dot{\mathbf x}$ exists,
 If $\mathbf x$ is twice continuously differentiable, the remainder
 is $O((\delta t)^2)$. We write $d\mathbf x=\dot{\mathbf x}\,dt$
 for the differential (the linear part of the increment).
+
+A curve with a continuously differentiable parametrisation is smooth
+in the sense used here. We use dot notation for derivatives in $t$;
+primes also denote derivatives when convenient. The notation
+$O((\delta t)^2)$ means a remainder bounded in magnitude by
+a constant times $(\delta t)^2$ near zero.
 
 Since the Cartesian basis vectors are constant,
 \[
@@ -194,8 +211,7 @@ Bending is therefore measured by the rate of change of the unit
 tangent per unit arc length.
 
 \begin{defi}[Curvature and principal normal]
-Let $\mathbf x(s)$ be a $C^2$ curve parametrised by arc length.
-Its curvature is
+Let $\mathbf x(s)$ be a unit-speed $C^2$ curve. Its curvature is
 \[
  \boxed{\kappa(s)=\left|\frac{d\mathbf t}{ds}\right|
  =\left|\frac{d^2\mathbf x}{ds^2}\right|.}
@@ -279,6 +295,20 @@ For a $C^3$ space curve with $\kappa>0$, define the binormal by
 The ordered frame $(\mathbf t,\mathbf n,\mathbf b)$ is orthonormal
 and right-handed.
 
+% Source p. 8: the moving orthonormal frame.
+\begin{center}
+\begin{tikzpicture}[scale=.87,>=stealth,font=\small]
+ \draw[thick,domain=-2.0:2.0,samples=55] plot (\x,{.28*\x*\x});
+ \fill (0,0) circle(1.4pt) node[below right] {$\mathbf x(s)$};
+ \draw[->,thick] (0,0)--(1.45,0) node[right] {$\mathbf t$};
+ \draw[->,thick] (0,0)--(0,1.5) node[above] {$\mathbf n$};
+ \draw[->,thick] (0,0)--(-.85,-.9) node[below left] {$\mathbf b$};
+ \node at (-1.65,1.55) {$C$};
+\end{tikzpicture}
+\par\smallskip{\small The tangent and normal lie in the osculating
+plane; the binormal points out of it (shown in projection).}
+\end{center}
+
 \begin{defi}[Torsion]
 The signed torsion $\tau(s)$ is defined by
 \[
@@ -357,6 +387,19 @@ the remaining difference is the constant initial displacement.
 Let $C$ be a regular curve parametrised by $\mathbf x(t)$,
 $t_a\le t\le t_b$, with $t_a<t_b$.
 
+% Source pp. 9--11: endpoints and orientation.
+\begin{center}
+\begin{tikzpicture}[scale=.85,>=stealth,font=\small]
+ \coordinate (A) at (0,0); \coordinate (B) at (5.5,1.5);
+ \draw[thick] (A) .. controls (1.1,1.65) and (2.0,.15) .. (2.9,.7)
+   .. controls (3.8,1.15) and (4.6,1.0) .. (B);
+ \draw[->,thick] (2.9,.7) .. controls (3.35,.925) and (3.8,.9875) .. (4.25,1.03125);
+ \fill (A) circle(1.4pt) node[below left] {$\mathbf x(s_a)=\mathbf a$};
+ \fill (B) circle(1.4pt) node[above right] {$\mathbf x(s_b)=\mathbf b$};
+ \node at (2.3,1.25) {$C$};
+\end{tikzpicture}
+\end{center}
+
 \begin{defi}[Line integral of a scalar field]
 For a continuous scalar field $\phi$ on $C$,
 \[
@@ -423,6 +466,17 @@ $C_1$ is the starting point of $C_2$, define
  =\int_{C_1}\mathbf F\cdot d\mathbf x+
    \int_{C_2}\mathbf F\cdot d\mathbf x.
 \]
+% Source p. 12: concatenation of oriented curves.
+\begin{center}
+\begin{tikzpicture}[scale=.78,>=stealth,font=\small]
+ \coordinate (A) at (0,0); \coordinate (B) at (2.8,1.8);
+ \coordinate (C) at (4.0,-.05);
+ \draw[thick,->] (A) to[out=65,in=200] node[midway,above left] {$C_1$} (B);
+ \draw[thick,->] (B) to[out=-60,in=85] node[midway,right] {$C_2$} (C);
+ \foreach \P in {A,B,C} \fill (\P) circle(1.4pt);
+\end{tikzpicture}
+\end{center}
+
 For closed $C$, the integral is called the \emph{circulation} and is
 denoted by $\oint_C\mathbf F\cdot d\mathbf x$.
 
@@ -634,8 +688,9 @@ partials gives
  =\partial_j\partial_i\phi=\partial_jF_i.
 \]
 \end{proof}
-This is a necessary condition. On all of $\mathbb R^3$ it is
-also sufficient, as follows later from Stokes' theorem
+This is a necessary condition. On all of $\mathbb R^n$ it is
+also sufficient (for $C^1$ fields); the three-dimensional case
+follows later from Stokes' theorem
 (Section~\ref{vc-stokes-theorem}). On more general domains, the
 topology of the domain matters.
 
