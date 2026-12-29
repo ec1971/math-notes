@@ -73,7 +73,7 @@ Coverage measures the breadth of the prepared notes, **not** the proportion of m
 | Subject | Note coverage | Read |
 | --- | --- | --- |
 | Linear Algebra | `██████░░░░` ~60% | [PDF](published/linear-algebra.pdf) · [TeX](linear-algebra/main.tex) |
-| Analysis II | `███░░░░░░░` ~30% | [Course PDF](published/analysis-ii.pdf) · [TeX](analysis-ii/main.tex) (Ch. 1–2 draft) · [Related analysis notes](published/analysis.pdf) |
+| Analysis II | `███░░░░░░░` ~30% | [Course PDF](published/analysis-ii.pdf) · [TeX](analysis-ii/main.tex) (Ch. 1–4 draft) · [Related analysis notes](published/analysis.pdf) |
 | Methods | `█░░░░░░░░░` ~10% | [PDF](published/method.pdf) · [TeX](method/main.tex) |
 | Quantum Mechanics | `░░░░░░░░░░` 0% | — |
 | Markov Chains | `██░░░░░░░░` ~20% | [PDF](published/markov-chains.pdf) · [TeX](markov-chains/main.tex) |

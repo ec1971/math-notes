@@ -1,0 +1,426 @@
+% !TeX root = ../main.tex
+% Primary: Daniel Naylor, Analysis and Topology, pp. 18--26 (before completeness).
+\section{Metric Spaces}
+\label{ana:ii-metric-spaces}
+
+\subsection{Metrics and subspaces}
+
+Convergence in \(\mathbb R\), \(\mathbb R^2\) and spaces of
+functions has been expressed using a measure of distance:
+\[
+ |x-y|,\qquad \|x-y\|,\qquad
+ \sup_{x\in Y}|f(x)-g(x)|
+\]
+(the last expression is finite when \(f-g\) is bounded).
+We now isolate the properties of distance used in those arguments.
+
+\begin{defi}[Metric space]
+A metric space is a pair \((X,d)\), where \(X\) is a set and
+\(d:X\times X\to\mathbb R\) satisfies, for all \(x,y,z\in X\),
+\begin{enumerate}
+ \item \(d(x,y)\ge0\), with equality if and only if \(x=y\);
+ \item \(d(x,y)=d(y,x)\);
+ \item \(d(x,z)\le d(x,y)+d(y,z)\) (triangle inequality).
+\end{enumerate}
+The function \(d\) is called a metric on \(X\).
+\end{defi}
+We often refer just to the space \(X\) when the choice of metric is clear.
+
+\subsubsection{Examples of metric spaces}
+
+\begin{eg}
+The usual metric on \(\mathbb R\) is \(d(x,y)=|x-y|\).
+On \(\mathbb R^n\), the Euclidean metric is
+\[
+ d_2(x,y)=\|x-y\|=\sqrt{\sum_{i=1}^n(x_i-y_i)^2}.
+\]
+\end{eg}
+
+\begin{eg}[The uniform metric on bounded functions]
+Let \(Y\subseteq\mathbb R\) be nonempty and define
+\[
+ B(Y)=\{f:Y\to\mathbb R:f\text{ is bounded}\}.
+\]
+For \(f,g\in B(Y)\), the uniform metric is
+\[
+ \boxed{d_\infty(f,g)=\sup_{x\in Y}|f(x)-g(x)|.}
+\]
+Boundedness ensures the supremum is finite. To verify the
+triangle inequality, take \(f,g,h\in B(Y)\). For every \(x\in Y\),
+\begin{align*}
+ |f(x)-h(x)|&\le |f(x)-g(x)|+|g(x)-h(x)|\\
+ &\le d_\infty(f,g)+d_\infty(g,h).
+\end{align*}
+Taking the supremum over \(x\) gives
+\(d_\infty(f,h)\le d_\infty(f,g)+d_\infty(g,h)\).
+\end{eg}
+
+\begin{defi}[Metric subspace]
+If \((X,d)\) is a metric space and \(Y\subseteq X\), then
+\(d|_{Y\times Y}\) is a metric on \(Y\). We call \(Y\) with
+this restricted metric a subspace of \(X\).
+\end{defi}
+
+\begin{eg}
+The sets \(\mathbb Q,\mathbb Z,\mathbb N,[0,1]\) are subspaces
+of \(\mathbb R\) with the usual distance. Also,
+\[
+ C([a,b])=\{f:[a,b]\to\mathbb R:f\text{ is continuous}\}
+\]
+is a subspace of \(B([a,b])\), since continuous functions on
+closed bounded intervals are bounded.
+
+The empty set equipped with the empty metric is a metric space.
+\end{eg}
+
+A single set can be equipped with several different metrics.
+
+\begin{eg}[Other metrics on \(\mathbb R^n\)]
+The \(\ell^1\) and \(\ell^\infty\) metrics are
+\[
+ \boxed{d_1(x,y)=\sum_{i=1}^n|x_i-y_i|,\qquad
+ d_\infty(x,y)=\max_{1\le i\le n}|x_i-y_i|.}
+\]
+For \(d_\infty\), the triangle inequality follows in the same
+way as for the uniform metric on functions.
+\end{eg}
+
+\begin{eg}[The \(L^1\) metric on continuous functions]
+On \(C([a,b])\), for \(a<b\), we can instead use
+\[
+ d_1(f,g)=\int_a^b |f(x)-g(x)|\,dx.
+\]
+\end{eg}
+
+\begin{eg}[Railway metric]
+On \(\mathbb C\), define
+\[
+ d(z,w)=\begin{cases}
+ 0,&z=w,\\
+ |z|+|w|,&z\ne w.
+ \end{cases}
+\]
+One can interpret travel between distinct points as going
+through a central station at the origin (London or Paris).
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,>=stealth,font=\small]
+ \draw[->] (-2.2,0)--(2.65,0) node[right] {\(\mathrm{Re}\)};
+ \draw[->] (0,-1.0)--(0,1.95) node[above] {\(\mathrm{Im}\)};
+ \coordinate (z) at (-1.35,1.35);
+ \coordinate (w) at (2.1,1.0);
+ \draw[thick,->] (z)--(0,0) node[midway,below left] {\(|z|\)};
+ \draw[thick,->] (0,0)--(w) node[midway,below right] {\(|w|\)};
+ \fill (z) circle (1.6pt) node[above left] {\(z\)};
+ \fill (w) circle (1.6pt) node[above right] {\(w\)};
+ \fill (0,0) circle (1.6pt) node[below right] {\(0\)};
+ \draw[dashed,gray] (z)--(w);
+\end{tikzpicture}
+\par\smallskip{\small The distance is measured along the two
+legs via the origin, not along the dashed straight segment.}
+\end{center}
+
+For the triangle inequality \(d(u,w)\le d(u,v)+d(v,w)\),
+if \(u=w\) the left-hand side is zero. If \(u=v\) or
+\(v=w\) the two sides are equal. Otherwise the three points
+are distinct, and
+\[
+ |u|+|w|\le |u|+2|v|+|w|=d(u,v)+d(v,w).
+\]
+% Naylor p.20: the intermediate term is 2|v| and equality can occur.
+\end{eg}
+
+\begin{eg}[Discrete metric]
+For any set \(X\), define
+\[
+ d(x,y)=\begin{cases}0,&x=y,\\1,&x\ne y.\end{cases}
+\]
+It is straightforward to check the metric axioms.
+\end{eg}
+
+\begin{eg}[The \(p\)-adic metric on \(\mathbb Z\)]
+Fix a prime \(p\). For distinct integers \(x,y\), write
+\(x-y=p^a m\), where \(a\ge0\) and \(p\nmid m\). Set
+\[
+ \boxed{d(x,y)=\begin{cases}
+ 0,&x=y,\\
+ p^{-a},&x-y=p^am,\quad p\nmid m.
+ \end{cases}}
+\]
+Integers are close when their difference has a large power of
+\(p\) as a factor.
+
+For the triangle inequality, the cases where two of \(x,y,z\)
+coincide are immediate. Otherwise write
+\(x-y=p^a m\), \(y-z=p^b n\), with \(p\nmid m,n\), and
+assume without loss of generality that \(a\le b\). Then
+\[
+ x-z=p^am+p^bn=p^a(m+p^{b-a}n).
+\]
+Hence \(p^a\mid x-z\), so
+\[
+ d(x,z)\le p^{-a}=d(x,y)\le d(x,y)+d(y,z).
+\]
+\end{eg}
+
+\subsection{Convergence in metric spaces}
+
+\begin{defi}
+A sequence \((x_n)\) in \((X,d)\) converges to \(x\in X\),
+written \(x_n\to x\), if
+\[
+ \forall\varepsilon>0\ \exists N\ \forall n\ge N,
+ \quad d(x_n,x)<\varepsilon.
+\]
+Equivalently, \(d(x_n,x)\to0\) in \(\mathbb R\).
+\end{defi}
+
+\begin{prop}[Uniqueness of limits]
+A convergent sequence in a metric space has a unique limit.
+\end{prop}
+\begin{proof}
+Suppose \(x_n\to x\) and \(x_n\to y\). Then
+\[
+ 0\le d(x,y)\le d(x,x_n)+d(x_n,y)\longrightarrow0.
+\]
+The constant \(d(x,y)\) must be zero, so \(x=y\).
+\end{proof}
+We may therefore write \(x=\lim_{n\to\infty}x_n\).
+
+Constant and eventually constant sequences always converge.
+If \(Y\) is a subspace of \(X\), convergence in \(Y\) implies
+convergence in \(X\) to the same limit. The converse can fail.
+
+\begin{eg}
+With the usual metric, \(1/n\to0\) in \(\mathbb R\). But the
+same sequence does not converge in the subspace
+\(\mathbb R\setminus\{0\}\): by uniqueness, any limit would
+have to be \(0\), which is not a point of that space.
+\end{eg}
+
+\subsubsection{Comparing metrics}
+
+\begin{eg}[Convergence in \(\mathbb R^n\)]
+As in \(\mathbb R^2\), convergence in the Euclidean metric is
+equivalent to convergence in every coordinate.
+Compare this metric with \(d_\infty\):
+\[
+ d_\infty(x,y)\le d_2(x,y)
+ =\sqrt{\sum_{i=1}^n(x_i-y_i)^2}
+ \le\sqrt n\,d_\infty(x,y).
+\]
+Thus \(d_2(x_m,x)\to0\) if and only if
+\(d_\infty(x_m,x)\to0\).
+Likewise,
+\[
+ d_\infty(x,y)\le d_1(x,y)\le n\,d_\infty(x,y).
+\]
+Consequently the three metrics \(d_1,d_2,d_\infty\) on
+\(\mathbb R^n\) give exactly the same convergent sequences
+(and the same limits).
+\end{eg}
+
+\begin{eg}[Convergence of continuous functions]
+On \(X=C([0,1])\) equipped with the uniform metric,
+\[
+ d_\infty(f_n,f)=\sup_{[0,1]}|f_n-f|.
+\]
+Convergence in this metric is precisely uniform convergence.
+Using instead the \(L^1\) metric, note that
+\[
+ d_1(f,g)=\int_0^1 |f-g|
+ \le\int_0^1 d_\infty(f,g)=d_\infty(f,g).
+\]
+Hence convergence in \(d_\infty\) implies convergence in
+\(d_1\).
+
+The converse fails. Take the continuous triangular functions
+\(f_n\) whose graphs join
+\[
+ (0,0),\qquad (1/(2n),1),\qquad (1/n,0),
+\]
+and which vanish on \([1/n,1]\).
+
+\begin{center}
+\begin{tikzpicture}[x=4.1cm,y=1.55cm,>=stealth,font=\small]
+ \draw[->] (-.04,0)--(1.17,0) node[right] {\(x\)};
+ \draw[->] (0,-.05)--(0,1.28);
+ \draw[dotted] (0,1)--(1,1);
+ \draw[thick] (0,0)--(.23,1)--(.46,0)--(1,0);
+ \draw[dotted] (.23,0)--(.23,1);
+ \node[left] at (0,1) {\(1\)};
+ \node[below] at (.23,0) {\(\frac1{2n}\)};
+ \node[below] at (.46,0) {\(\frac1n\)};
+ \node[below] at (1,0) {\(1\)};
+ \node[right] at (.30,.82) {\(f_n\)};
+\end{tikzpicture}
+\end{center}
+The area tends to zero but the height remains one:
+\[
+ d_1(f_n,0)=\frac1{2n}\to0,\qquad
+ d_\infty(f_n,0)=1.
+\]
+Since \(f_n\to0\) pointwise, there is no uniform limit other
+than zero. Thus \((f_n)\) does not converge in \(d_\infty\).
+\end{eg}
+
+\begin{eg}[Convergence in a discrete metric space]
+If \(x_n\to x\), take \(\varepsilon=1\) in the definition
+of convergence. For all sufficiently large \(n\),
+\(d(x_n,x)<1\), so \(d(x_n,x)=0\) and \(x_n=x\).
+Conversely, an eventually constant sequence converges.
+Thus in a discrete metric space a sequence converges if and
+only if it is eventually constant.
+\end{eg}
+
+\subsection{Continuity between metric spaces}
+
+Let \((X,d)\), \((Y,e)\) be metric spaces and \(f:X\to Y\).
+
+\begin{defi}[Limits and continuity of functions]
+\begin{enumerate}
+ \item For \(a\in X\), \(b\in Y\), write \(f(x)\to b\) as
+ \(x\to a\) if
+ \[
+ \forall\varepsilon>0\ \exists\delta>0\ \forall x\in X,
+ \quad 0<d(x,a)<\delta\ \Longrightarrow\ e(f(x),b)<\varepsilon.
+ \]
+ \item The function \(f\) is continuous at \(a\in X\) if
+ \[
+ \boxed{\begin{gathered}
+ \forall\varepsilon>0\ \exists\delta>0\ \forall x\in X,\\
+ d(x,a)<\delta\ \Longrightarrow\ e(f(x),f(a))<\varepsilon.
+ \end{gathered}}
+ \]
+ \item It is continuous if it is continuous at every point of \(X\).
+ \item It is uniformly continuous if
+ \[
+ \forall\varepsilon>0\ \exists\delta>0\ \forall x,y\in X,
+ \quad d(x,y)<\delta\ \Longrightarrow\ e(f(x),f(y))<\varepsilon.
+ \]
+ \item For \(W\subseteq X\), \(f\) is continuous (respectively
+ uniformly continuous) on \(W\) if the restriction
+ \(f|_W:W\to Y\) has that property, with the subspace metric
+ on \(W\).
+\end{enumerate}
+\end{defi}
+
+Unlike for a sequence, the informal notation
+\(e(f(x),b)\to0\) as \(d(x,a)\to0\) is not an ordinary
+real-variable limit in the distance alone: different \(x\)
+at the same distance can have different images. The quantified
+definition specifies precisely what is required.
+
+The punctured limit in (i) places no condition on \(f(a)\).
+For example,
+\[
+ f:\mathbb R\to\mathbb R,\qquad
+ f(x)=\begin{cases}1,&x=0,\\0,&x\ne0\end{cases}
+\]
+satisfies \(f(x)\to0\) as \(x\to0\) but is discontinuous at
+zero. When defining continuity, the puncture is unnecessary:
+if \(d(x,a)=0\), then \(x=a\), so \(e(f(x),f(a))=0\).
+
+Continuity on a subset is a statement purely about its points:
+\[
+ \forall a\in W\ \forall\varepsilon>0\ \exists\delta>0\
+ \ \forall x\in W,\quad
+ d(x,a)<\delta\ \Longrightarrow\ e(f(x),f(a))<\varepsilon.
+\]
+For instance, the function
+\[
+ f:\mathbb R\to\mathbb R,\qquad
+ f(x)=\begin{cases}1,&x\in[0,1],\\0,&x\notin[0,1]\end{cases}
+\]
+is continuous on \([0,1]\) as a subspace (its restriction is
+constant), but is not continuous at \(0\) or \(1\) as a
+function on \(\mathbb R\).
+
+\begin{prop}[Sequential criterion for continuity]
+A function \(f:X\to Y\) is continuous at \(a\in X\) if and
+only if for every sequence \((x_n)\) in \(X\),
+\[
+ \boxed{x_n\to a\quad\Longrightarrow\quad f(x_n)\to f(a).}
+\]
+\end{prop}
+\begin{proof}
+Suppose \(f\) is continuous at \(a\) and \(x_n\to a\).
+For \(\varepsilon>0\), choose \(\delta>0\) by continuity
+so that
+\[
+ d(x,a)<\delta\ \Longrightarrow\ e(f(x),f(a))<\varepsilon.
+\]
+Eventually \(d(x_n,a)<\delta\), so eventually
+\(e(f(x_n),f(a))<\varepsilon\).
+
+Conversely, if \(f\) is not continuous at \(a\), then for some
+\(\varepsilon>0\), every \(\delta>0\) admits an \(x\) with
+\(d(x,a)<\delta\) and \(e(f(x),f(a))\ge\varepsilon\).
+Taking \(\delta=1/n\) constructs a sequence with
+\[
+ d(x_n,a)<1/n,\qquad e(f(x_n),f(a))\ge\varepsilon.
+\]
+Thus \(x_n\to a\) but \(f(x_n)\not\to f(a)\).
+\end{proof}
+
+\begin{prop}[Composition of continuous functions]
+Let \(f:W\to X\), \(g:X\to Y\) be maps between metric
+spaces. If \(f\) is continuous at \(a\in W\) and \(g\) at
+\(f(a)\), then \(g\circ f\) is continuous at \(a\).
+\end{prop}
+\begin{proof}
+Given \(x_n\to a\) in \(W\), the sequential criterion yields
+\[
+ f(x_n)\to f(a)\quad\Longrightarrow\quad
+ g(f(x_n))\to g(f(a)).
+\]
+Apply the criterion again to \(g\circ f\).
+\end{proof}
+
+\subsubsection{Examples of continuous maps}
+
+\begin{eg}
+With the usual metrics on \(\mathbb R\), the definition
+recovers ordinary real continuity: polynomials, \(\sin\) and
+\(\exp\) are continuous. Constant maps between metric spaces
+and the identity map \(x\mapsto x\) on any metric space are
+continuous.
+\end{eg}
+
+\begin{eg}[Coordinate projections]
+The coordinate projections \(\pi_i:\mathbb R^n\to\mathbb R\),
+\(\pi_i(x)=x_i\), are continuous for the Euclidean metric.
+Indeed, writing a sequence in \(\mathbb R^n\) as \(x^{(m)}\)
+(to distinguish its sequence index from coordinate indices),
+\[
+ x^{(m)}\to x\quad\Longleftrightarrow\quad
+ x_i^{(m)}\to x_i\quad\text{for every }i.
+\]
+The sequential criterion proves continuity of each \(\pi_i\).
+Similarly, a map \(f:\mathbb R\to\mathbb R^n\) with
+components \(f_1,\ldots,f_n\) is continuous at a point if and
+only if every component is continuous there.
+
+For example, \(f:\mathbb R^3\to\mathbb R^2\) given by
+\[
+ f(x,y,z)=(e^{-x}\sin y,\ 2x\cos z)
+\]
+is continuous: each component is built from continuous
+projections and ordinary continuous real functions using
+compositions and products.
+\end{eg}
+
+\begin{eg}
+The three metrics \(d_1,d_2,d_\infty\) on \(\mathbb R^n\)
+have the same convergent sequences with the same limits.
+By the sequential criterion, the continuous maps
+\(X\to\mathbb R^n\) and \(\mathbb R^n\to Y\) are unchanged
+by switching among these metrics.
+\end{eg}
+
+\begin{eg}
+Every function from a discrete metric space \(X\) to an arbitrary
+metric space \(Y\) is continuous. If \(x_n\to a\) in \(X\),
+then eventually \(x_n=a\), so eventually \(f(x_n)=f(a)\)
+and hence \(f(x_n)\to f(a)\).
+\end{eg}
