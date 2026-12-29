@@ -1,0 +1,135 @@
+% !TeX root = ../main.tex
+% Primary: Daniel Naylor, Analysis and Topology, pp. 84--85.
+\section{Ordinary differential equations}
+\label{ana:ii-ordinary-differential-equations}
+
+\subsection{A complete space of continuous functions}
+
+\begin{lemma}
+Let \(A\subseteq\mathbb R^n\) be nonempty and compact, and
+\(B\subseteq\mathbb R^m\) closed. The space
+\[
+ C(A,B)=\{f:A\to B:f\text{ is continuous}\}
+\]
+is complete in the uniform metric
+\[
+ d(f,g)=\sup_{x\in A}\|f(x)-g(x)\|.
+\]
+\end{lemma}
+\begin{proof}
+Since \(A\) is compact, continuous functions on \(A\) are
+bounded, so \(d\) is well-defined. Let \((f_n)\) be a Cauchy
+sequence in \(C(A,B)\). It is uniformly Cauchy, so by the
+general principle of uniform convergence applied to each
+coordinate, \(f_n\to f\) uniformly for some
+\(f:A\to\mathbb R^m\).
+
+A uniform limit of continuous functions is continuous, so
+\(f\) is continuous. For each \(x\in A\), \(f_n(x)\to f(x)\),
+and since \(B\) is closed, \(f(x)\in B\).
+Thus \(f\in C(A,B)\), with \(d(f_n,f)\to0\).
+\end{proof}
+
+\subsection{The Picard--Lindel\"of theorem}
+
+When an ordinary differential equation has no closed-form
+solution, numerical methods and phase portraits may help
+us study it. But first we want to know that a solution exists
+and is unique.
+
+Consider a vector-valued unknown \(f(t)\in\mathbb R^n\)
+satisfying the initial value problem
+\[
+ f'(t)=\varphi(t,f(t)),\qquad f(t_0)=y_0.
+\]
+Here and below, the closed ball of radius \(\delta>0\)
+about \(a\in\mathbb R^n\) is denoted by
+\[
+ \overline B_\delta(a)=\{x\in\mathbb R^n:\|x-a\|\le\delta\}.
+\]
+
+\begin{thm}[Picard--Lindel\"of theorem]
+Let \(a,b\in\mathbb R\), \(a<b\), \(t_0\in(a,b)\),
+\(y_0\in\mathbb R^n\), and \(\delta>0\).
+Suppose \(\varphi:[a,b]\times\overline B_\delta(y_0)
+\to\mathbb R^n\) is continuous and there is a constant
+\(K>0\) such that
+\[
+ \|\varphi(t,y)-\varphi(t,z)\|\le K\|y-z\|
+\]
+for all \(t\in[a,b]\) and \(y,z\in\overline B_\delta(y_0)\).
+Then for some \(\varepsilon>0\) with
+\([t_0-\varepsilon,t_0+\varepsilon]\subseteq[a,b]\),
+the initial value problem
+\[
+ \boxed{f'(t)=\varphi(t,f(t)),\qquad f(t_0)=y_0}
+\]
+has a unique solution on \([t_0-\varepsilon,t_0+\varepsilon]\)
+taking values in \(\overline B_\delta(y_0)\).
+\end{thm}
+
+\begin{proof}
+Since \(\varphi\) is continuous on the compact set
+\([a,b]\times\overline B_\delta(y_0)\), choose \(M>0\)
+such that
+\[
+ \|\varphi(t,y)\|\le M
+ \qquad(t\in[a,b],\ y\in\overline B_\delta(y_0)).
+\]
+Take \(\varepsilon>0\) small enough that
+\(I=[t_0-\varepsilon,t_0+\varepsilon]\subseteq[a,b]\);
+we will further restrict \(\varepsilon\) below.
+The space \(X=C(I,\overline B_\delta(y_0))\) is complete
+by the preceding lemma and nonempty (it contains the
+constant function \(y_0\)).
+
+For \(g\in X\), define
+\[
+ (Tg)(t)=y_0+\int_{t_0}^t\varphi(s,g(s))\,ds.
+\]
+By the fundamental theorem of calculus, \(Tf=f\) if
+and only if \(f\) solves the initial value problem.
+We therefore seek a fixed point of \(T\).
+
+\paragraph{Check that \(T\) maps \(X\) into itself.}
+The function \(Tg\) is continuous and, for \(t\in I\),
+\begin{align*}
+ \|(Tg)(t)-y_0\|
+ &=\left\|\int_{t_0}^t\varphi(s,g(s))\,ds\right\|\\
+ &\le\int_{\min(t_0,t)}^{\max(t_0,t)}
+        \|\varphi(s,g(s))\|\,ds\\
+ &\le M|t-t_0|\le M\varepsilon.
+\end{align*}
+Thus if \(\varepsilon\le\delta/M\), then \(Tg\in X\).
+
+\paragraph{Check that \(T\) is a contraction.}
+For \(g,h\in X\), the Lipschitz condition gives
+\begin{align*}
+ \|(Tg)(t)-(Th)(t)\|
+ &\le\int_{\min(t_0,t)}^{\max(t_0,t)}
+        \|\varphi(s,g(s))-\varphi(s,h(s))\|\,ds\\
+ &\le K\int_{\min(t_0,t)}^{\max(t_0,t)}
+              \|g(s)-h(s)\|\,ds\\
+ &\le K\varepsilon d(g,h).
+\end{align*}
+Taking the supremum over \(t\in I\) gives
+\[
+ d(Tg,Th)\le K\varepsilon d(g,h).
+\]
+Choose
+\[
+ \varepsilon=\min\left\{
+ t_0-a,\ b-t_0,\ \frac{\delta}{M},\ \frac1{2K}
+ \right\}>0.
+\]
+Then \(T:X\to X\) is a contraction, so the contraction
+mapping theorem gives a unique fixed point, and hence
+a unique solution.
+\end{proof}
+
+\begin{remark}
+This theorem only guarantees a local solution; a global
+solution need not exist. Under suitable additional
+conditions local solutions can often be joined together.
+We do not pursue this here.
+\end{remark}
