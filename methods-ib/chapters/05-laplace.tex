@@ -32,50 +32,10 @@ on \(\partial V\).
 \end{defi}
 For steady heat conduction the first fixes temperature and the
 second fixes normal heat flux \(q_n=-k\partial_n\phi\).
-For Neumann data there is a necessary compatibility condition:
-by the divergence theorem,
-\[
-  \int_{\partial V}h\,dS=\int_V\nabla^2\phi\,dV=0.
-\]
-In particular, a steady temperature in a body without internal
-heat sources cannot have a net outward heat flow.
-
-\begin{prop}[Uniqueness]
-On a bounded connected domain with sufficiently smooth boundary,
-a classical solution of Laplace's equation with prescribed
-Dirichlet data is unique, if it exists. With prescribed Neumann
-data it is unique up to an additive constant.
-\end{prop}
-\begin{proof}
-If \(\phi_1,\phi_2\) satisfy the same problem, their difference
-\(u=\phi_1-\phi_2\) is harmonic with homogeneous boundary data.
-Apply the divergence theorem to \(u\nabla u\):
-\[
- \nabla\cdot(u\nabla u)=|\nabla u|^2+u\nabla^2u.
-\]
-Thus
-\[
- \int_V|\nabla u|^2\,dV
- =\int_{\partial V}u\partial_nu\,dS-\int_Vu\nabla^2u\,dV=0.
-\]
-The volume term on the right vanishes by harmonicity; the
-boundary term vanishes because either \(u=0\) (Dirichlet) or
-\(\partial_nu=0\) (Neumann). The integrand on the left is
-continuous and nonnegative, so \(\nabla u=0\) throughout \(V\).
-Connectedness implies that \(u\) is constant. Dirichlet data fix
-that constant to zero, whereas adding a constant preserves all
-Neumann data.
-\end{proof}
-
-Uniqueness does not itself prove existence. On unbounded domains
-we must also control the solution at infinity. The maximum
-principle for harmonic functions, for example, yields uniqueness
-for the bounded Dirichlet solutions considered below when the
-difference tends uniformly to zero at infinity: apply the principle
-on truncated domains and let their outer boundaries recede.
-At discontinuities of boundary data (e.g.\ where a hot base meets
-a cold side), boundary values are imposed on the open faces rather
-than requiring continuity at an incompatible edge.
+On a bounded connected domain the Dirichlet solution is unique
+and a Neumann solution is unique up to an additive constant
+(when solutions exist). In the unbounded examples below we also
+impose decay at infinity.
 
 \subsection{Cartesian coordinates}
 
@@ -96,12 +56,11 @@ The separated equations are
  \boxed{X''=-\lambda X,\quad Y''=-\mu Y,\quad
  Z''=(\lambda+\mu)Z.}
 \]
-Only two separation constants are independent. The sign of each
-constant, and hence the type of its ODE solution, is determined
-by the boundary conditions. When the conditions in \(x,y\)
-are homogeneous, solve their eigenvalue problems first. The
-remaining coordinate determines how each transverse mode varies
-in space; linearity then permits superposition.
+Only two separation constants are independent.
+Superpose the admissible separated modes to match the boundary data:
+\[
+ \phi(x,y,z)=\sum_{l,m,n}a_{lmn}X_l(x)Y_m(y)Z_n(z).
+\]
 
 \begin{eg}[Steady heat conduction in a rectangular bar]
 Consider a semi-infinite bar \(0<x<a,\ 0<y<b,\ z>0\).
@@ -126,14 +85,11 @@ The homogeneous conditions in \(x\) give
 \[
  X''=-\lambda X,\qquad X(0)=X(a)=0.
 \]
-For \(\lambda=0\) the affine solution is trivial; for
-\(\lambda<0\) the two endpoint conditions also force the
-hyperbolic solution to vanish. Thus \(\lambda=k^2>0\).
-The condition at zero eliminates the cosine, and the other
-requires \(\sin ka=0\). Similarly in \(y\):
+The nontrivial modes of this Dirichlet eigenproblem (and its
+analogue in \(y\)) are
 \[
  \begin{aligned}
-  \lambda_l&=(l\pi/a)^2,& X_l&=\sin(l\pi x/a),\\
+ \lambda_l&=(l\pi/a)^2,& X_l&=\sin(l\pi x/a),\\
   \mu_m&=(m\pi/b)^2,& Y_m&=\sin(m\pi y/b),
  \end{aligned}\qquad l,m\geq1.
 \]
@@ -167,21 +123,8 @@ Consequently
  \boxed{\phi=\sum_{l,m\text{ odd}}\frac{16}{\pi^2lm}
  \sin\frac{l\pi x}{a}\sin\frac{m\pi y}{b}\,e^{-k_{lm}z}.}
 \]
-The series and its derivatives converge locally uniformly for
-\(z>0\), since exponential decay dominates the polynomial
-factors introduced by differentiation. Hence it is harmonic
-there and satisfies the lateral and decay conditions. At the
-base the double sine series recovers \(1\) in the open rectangle.
-
-The largest decay length is \(1/k_{11}\). Well away from the
-base, the first mode dominates:
-\[
- \phi\sim\frac{16}{\pi^2}\sin\frac{\pi x}{a}
- \sin\frac{\pi y}{b}e^{-k_{11}z}
- \quad (0<x<a,\ 0<y<b).
-\]
-Thus the fine spatial structure of the base data disappears
-first, just as high temporal diffusion modes decay fastest.
+At \(z=0\) the sine series recovers \(1\) in the open rectangle;
+the conditions on the base and sides need not agree at their common edges.
 \end{eg}
 
 \subsection{Plane polar coordinates}
@@ -223,9 +166,6 @@ copies of \(1\), integrate \((rR')'=0\):
 \[
  rR'=C,\qquad R=C\log r+D.
 \]
-Equivalently \(s=\log r\) converts the radial equation into
-\(R_{ss}-m^2R=0\), making both cases transparent.
-
 The resulting expansion in an annulus is
 \[
 \boxed{\begin{aligned}
@@ -234,33 +174,14 @@ The resulting expansion in an annulus is
  &+\sum_{m\geq1}r^{-m}(c_m\cos m\theta+d_m\sin m\theta).
 \end{aligned}}
 \]
-This can also be derived by Fourier expanding a harmonic field
-in \(\theta\) at each radius: each angular coefficient then
-satisfies exactly the radial ODE above.
-
-The geometry determines which radial solutions are admissible.
-\[
-\begin{array}{c|c|c}
- &m=0&m\geq1\\ \hline
- 0\le r<a\text{ (regular)}&1&r^m\\
- a<r<b&1,\log r&r^m,r^{-m}\\
- r>a\text{ (decay)}&\text{none}&r^{-m}
-\end{array}
-\]
-An exterior field that is merely bounded may also contain a
-constant. In two dimensions a decaying exterior harmonic
-solution on a circle can match only boundary data of zero
-angular mean: the zero mode has no decaying solution.
-For annular problems neither origin nor infinity belongs
-to the domain, so both radial branches may be needed.
+Regularity at the origin excludes the logarithm and negative powers;
+decay at infinity instead excludes the constant, logarithm and positive
+powers. On an annulus both branches may be needed.
 
 \begin{eg}[Soap film over a circular frame]
-In the small-slope approximation to a soap film, the height
-above the plane is harmonic. Indeed, the area functional is
-approximately \(\int (1+|\nabla\phi|^2/2)\,dA\);
-its stationary height with fixed boundary values satisfies
-Laplace's equation. Consider the unit disc with prescribed
-rim height \(\phi(1,\theta)=f(\theta)\).
+The height of a soap film in the small-slope approximation is harmonic.
+Consider the unit disc with prescribed rim height
+\(\phi(1,\theta)=f(\theta)\).
 Regularity at the centre eliminates \(\log r\) and all negative
 powers; in particular the constant term is retained:
 \[
@@ -276,13 +197,9 @@ At \(r=1\) this is the Fourier series of \(f\). Thus
  \quad(m\geq1).
  \end{aligned}
 \]
-For sufficiently regular boundary data this constructs the
-unique harmonic extension. The value at the centre is
-\(a_0/2=(2\pi)^{-1}\int_0^{2\pi}f(\theta)\,d\theta\),
-the mean of the rim height. Each \(m\)th harmonic is
-attenuated by \(r^m\); large \(m\) contributes mainly near
-the rim. For \(f(\theta)=\cos4\theta\), the extension
-is simply \(r^4\cos4\theta\).
+Each \(m\)th harmonic is attenuated by \(r^m\); high harmonics
+contribute mainly near the rim, while the centre height is the mean
+\(a_0/2\) of the boundary data.
 
 \begin{center}
 \begin{tikzpicture}[x=4.4cm,y=2.7cm,font=\footnotesize]
@@ -331,16 +248,8 @@ zero lateral data, regularity at the axis and decay as
  -(rR')'+\frac{m^2}{r}R=\lambda r R,\qquad R(a)=0
 \]
 is exactly the circular membrane eigenproblem (Section 3).
-Multiplying by \(R\), integrating in \(r\) and using the
-vanishing boundary term \([rRR']_0^a=0\) for regular modes gives
-\[
- \lambda\int_0^a rR^2\,dr
- =\int_0^a \left(r(R')^2+\frac{m^2}{r}R^2\right)\,dr>0
-\]
-for a nonzero eigenfunction. For \(m=0\) the second term
-is absent, but the first can vanish only for a constant, which
-cannot satisfy the boundary condition nontrivially. Thus
-\(\lambda=k^2>0\). The change of variable \(s=kr\) yields
+Its eigenvalues are positive, so write \(\lambda=k^2\).
+The change of variable \(s=kr\) yields
 \[
  s^2R_{ss}+sR_s+(s^2-m^2)R=0.
 \]
@@ -362,25 +271,8 @@ negative exponential to obtain
 \]
 There is no sine mode for \(m=0\). The coefficients are
 determined by the Fourier--Bessel expansion of the data
-\(f(r,\theta)=\phi(r,\theta,0)\). In particular,
-\[
- \int_0^a rJ_m(j_{mn}r/a)J_m(j_{mk}r/a)\,dr
- =\frac{a^2}{2}J_{m+1}(j_{mn})^2\delta_{nk},
-\]
-obtained from Section 3 by rescaling \(r\) to \(r/a\).
-The cosine and sine norms on a full circle are \(\pi\)
-for \(m>0\), and the constant mode has norm squared \(2\pi\).
-For example, with \(C_m=2\pi\) if \(m=0\) and
-\(C_m=\pi\) otherwise,
-\[
- a_{mn}=\frac{2\int_0^{2\pi}\int_0^a
-       f(r,\theta)J_m(j_{mn}r/a)\cos m\theta\,r\,dr\,d\theta}
-       {C_m a^2 J_{m+1}(j_{mn})^2}.
-\]
-The corresponding sine formula holds for \(m>0\).
-The same transverse eigenfunctions describe a vibrating
-membrane, but the longitudinal exponential here replaces the
-oscillating temporal factor there.
+\(f(r,\theta)=\phi(r,\theta,0)\). Use the orthogonality and norms of the Bessel modes from Section 3,
+together with angular Fourier orthogonality.
 
 \textit{Exercise.} Find the steady temperature in a semi-infinite circular wire with $\Phi(a,\theta,z)=0$, $\Phi(r,\theta,0)=T_0$ and $\Phi\to0$ as $z\to\infty$. Show that
 \[
@@ -420,11 +312,8 @@ The Laplacian is
 
 \subsubsection{Axisymmetric solutions}
 
-Suppose the data are independent of \(\varphi\). On a rotationally
-symmetric domain, uniqueness of the Dirichlet solution implies
-the solution is also independent of \(\varphi\): rotating any
-solution about the \(z\)-axis produces another solution with the
-same data. In the axisymmetric problem substitute \(\Phi=RH\)
+Consider an axisymmetric solution, independent of \(\varphi\).
+Substitute \(\Phi=RH\)
 and separate:
 \[
  \frac{(r^2R')'}{R}
@@ -483,6 +372,16 @@ including the constant \(\ell=0\) term. Unlike the plane
 polar case the exterior zero mode \(1/r\) does decay.
 On a shell both branches may be needed.
 
+For the unit ball with \(\Phi(1,\theta)=f(\theta)=F(\cos\theta)\),
+regularity gives \(b_\ell=0\). Match the boundary condition by
+expanding \(F\) in Legendre polynomials:
+\[
+ \begin{aligned}
+ F(x)&=\sum_{\ell\geq0}a_\ell P_\ell(x),\qquad x=\cos\theta,\\
+ a_\ell&=\frac{2\ell+1}{2}\int_{-1}^1 F(x)P_\ell(x)\,dx.
+ \end{aligned}
+\]
+
 \textit{Exercise.} In the unit ball, show that boundary data $\Phi(1,\theta)=\sin^2\theta$ yield $\Phi(r,\theta)=\frac23(1-r^2P_2(\cos\theta))$.
 
 \subsubsection{Generating function for Legendre polynomials}
@@ -492,15 +391,9 @@ Its potential, up to a physical constant, is
 \[
  \Phi(\mathbf r)=\frac1{|\mathbf r-\mathbf r_0|}.
 \]
-To verify harmonicity away from the source, use spherical
-coordinates centred at \(\mathbf r_0\). Writing
-\(s=|\mathbf r-\mathbf r_0|>0\), the function is radial,
-so
-\[
- \nabla^2(1/s)=\frac1{s^2}\frac{d}{ds}
-                 \left(s^2\frac{d}{ds}\frac1s\right)
- =\frac1{s^2}\frac{d}{ds}(-1)=0.
-\]
+\textit{Exercise.} Verify that \(\nabla^2\Phi=0\) away from the charge
+using spherical coordinates centred at \(\mathbf r_0\).
+
 In coordinates centred at the origin, the cosine rule gives
 \[
  |\mathbf r-\mathbf e_z|^2
@@ -535,35 +428,8 @@ a point-source potential.
 
 \subsubsection{Electric multipoles}
 
-Move the source to \(a\mathbf e_z\) with \(a>0\). In the
-exterior \(r>a\) factor out \(r\), not \(a\):
-\[
- \begin{aligned}
- \frac1{|\mathbf r-a\mathbf e_z|}
- &=\frac1r\left(1-2\frac ar\cos\theta+
-                      \frac{a^2}{r^2}\right)^{-1/2}\\
- &=\sum_{\ell\geq0}\frac{a^\ell}{r^{\ell+1}}
- P_\ell(\cos\theta).
- \end{aligned}
-\]
-For \(r<a\) the corresponding interior expansion uses
-\(r^\ell/a^{\ell+1}\). More generally, by superposition,
-for point charges \(q_i\) at signed coordinates \(z_i\) on
-the axis, in the region \(r>\max_i|z_i|\),
-\[
- \boxed{\Phi(r,\theta)=\sum_{\ell\geq0}
- \frac{M_\ell}{r^{\ell+1}}P_\ell(\cos\theta),\qquad
- M_\ell=\sum_i q_i z_i^\ell.}
-\]
-suppressing the common electrostatic constant.
-Using the first three Legendre polynomials gives
-\[
- \frac{M_0}{r}+\frac{M_1\cos\theta}{r^2}
- +\frac{M_2(3\cos^2\theta-1)}{2r^3}.
-\]
-They are called monopole, dipole and quadrupole respectively.
-At large \(r\) the first nonvanishing moment determines
-the leading potential.
+The angular factors of the first few terms in the Legendre expansion
+describe the monopole, dipole and quadrupole patterns.
 
 \begin{center}
 \begin{tikzpicture}[scale=.73,font=\footnotesize]
@@ -595,26 +461,3 @@ the leading potential.
 \small Polar plots of \(\lvert P_\ell(\cos\theta)\rvert\),
 with signs of the angular factor marked (not equipotentials).
 \end{center}
-
-\begin{eg}[Dipole and quadrupole]
-For charges \(+q,-q\) at \(z=a,-a\), respectively,
-\[
- M_\ell=q a^\ell(1-(-1)^\ell).
-\]
-All even moments vanish. Thus
-\[
- \Phi(r,\theta)=\frac{2qa\cos\theta}{r^2}
-  +\frac{2qa^3P_3(\cos\theta)}{r^4}+O(r^{-6}).
-\]
-The dipole moment is \(2qa\mathbf e_z\). Neutrality removes the
-monopole; opposite-charge symmetry removes the quadrupole.
-
-For charges \(+q\) at \(z=\pm a\) and \(-2q\) at the origin,
-the total charge and dipole moment are zero but
-\(M_2=2qa^2\). Therefore
-\[
- \Phi(r,\theta)=\frac{qa^2(3\cos^2\theta-1)}{r^3}
- +O(r^{-5}).
-\]
-Its leading angular factor changes sign at \(\cos\theta=\pm1/\sqrt3\).
-\end{eg}
