@@ -1,0 +1,80 @@
+% Local presentation for the personal revision notebook only.
+% The shared preamble still supplies the fonts, mathematics, and metadata.
+\usepackage[a4paper,left=20mm,right=20mm,top=18mm,bottom=18mm,
+  includeheadfoot,headheight=14pt,headsep=7pt,footskip=19pt]{geometry}
+\setlength{\headwidth}{\textwidth}
+\let\section\stdsection % Allow review sections to flow on the same page.
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus .5pt}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\raggedbottom
+\fancypagestyle{reviewfirst}{
+  \fancyhf{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% Semantic fills and dark borders remain legible in grayscale.
+\definecolor{reviewRose}{HTML}{F5C3D5}
+\definecolor{reviewRoseEdge}{HTML}{75445B}
+\definecolor{reviewGreen}{HTML}{E0F3DB}
+\definecolor{reviewGreenEdge}{HTML}{4C7049}
+\definecolor{reviewAqua}{HTML}{BFECE8}
+\definecolor{reviewAquaEdge}{HTML}{326C69}
+\definecolor{reviewBlue}{HTML}{CEE6F5}
+\definecolor{reviewBlueEdge}{HTML}{476B82}
+\definecolor{reviewNeutral}{HTML}{F1F2F3}
+\definecolor{reviewNeutralEdge}{HTML}{686D73}
+\definecolor{reviewCream}{HTML}{FFF1CF}
+\definecolor{reviewCreamEdge}{HTML}{92723A}
+
+\tcbset{
+  review/base/.style={
+    enhanced,breakable,
+    colupper=black,coltext=black,
+    boxrule=.7pt,arc=2.5pt,auto outer arc,
+    boxsep=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt,
+    before skip=7pt,after skip=7pt,
+    before upper={},after upper={},
+  },
+  review/inside/.style={
+    left=7pt,right=7pt,top=5pt,bottom=5pt,
+    boxrule=.55pt,arc=2pt,before skip=5pt,after skip=1pt
+  }
+}
+
+\newcommand{\reviewlabel}[2]{%
+  \textbf{#1}\if\relax\detokenize{#2}\relax\else\ (#2)\fi.\enspace
+}
+\newtcolorbox{reviewformula}[1][]{
+  review/base,colback=reviewNeutral,colframe=reviewNeutralEdge,
+  before upper={\if\relax\detokenize{#1}\relax\else\textbf{#1.}\enspace\fi}
+}
+\newtcolorbox{reviewprop}[1][]{
+  review/base,colback=reviewRose,colframe=reviewRoseEdge,
+  before upper={\reviewlabel{Proposition}{#1}}
+}
+\newtcolorbox{reviewtheorem}[1][]{
+  review/base,colback=reviewAqua,colframe=reviewAquaEdge,
+  before upper={\reviewlabel{Theorem}{#1}}
+}
+\newtcolorbox{reviewdef}[1][]{
+  review/base,colback=reviewBlue,colframe=reviewBlueEdge,
+  before upper={\reviewlabel{Definition}{#1}}
+}
+% Proof boxes may be nested in a result or used on their own;
+% keep a long proof separate if it needs to span multiple pages.
+\newtcolorbox{reviewproof}{
+  review/base,review/inside,colback=reviewGreen,colframe=reviewGreenEdge,
+  before upper={\pushQED{\qed}\textbf{Proof.}\enspace},
+  after upper={\popQED}
+}
+\newtcolorbox{reviewkey}{
+  review/base,review/inside,colback=reviewCream,colframe=reviewCreamEdge,
+  after skip=4pt,
+  borderline west={2.1pt}{0pt}{reviewCreamEdge},
+  before upper={\textbf{Key step.}\enspace}
+}
