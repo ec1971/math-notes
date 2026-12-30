@@ -258,3 +258,168 @@ equally between a left-moving and a right-moving profile.
 \end{tikzpicture}
 \end{center}
 \end{eg}
+
+
+% Supplementary sources: Dexter Chua, IA Differential Equations, section 9.3;
+% Simmons, IA Differential Equations, section 6.6.3 (supplied excerpts).
+\subsection{The diffusion equation}
+
+The temperature $T(x,t)$ in a uniform one-dimensional rod obeys
+the \emph{diffusion equation} (or heat equation)
+\[
+  \boxed{\frac{\partial T}{\partial t}
+          =\kappa\frac{\partial^2 T}{\partial x^2},
+          \qquad \kappa>0,}
+\]
+where $\kappa$ is the thermal diffusivity. This is a parabolic PDE.
+Unlike the wave equation, it is the first time derivative, rather
+than the second, that is proportional to the spatial curvature.
+Thus a region with $T_{xx}<0$ cools, while one with $T_{xx}>0$
+warms: diffusion tends to smooth out spatial variations.
+
+\subsubsection{Similarity solutions}
+
+From the diffusion equation, the dimensions of $\kappa$ are
+\[
+  [\kappa]=\frac{[\text{length}]^2}{[\text{time}]}.
+\]
+Hence $\sqrt{\kappa t}$ is a natural length scale. In problems with
+no other characteristic length, this suggests looking for solutions
+whose spatial profile depends on the dimensionless ratio
+$x/\sqrt{\kappa t}$. We choose
+\[
+  \boxed{T(x,t)=\theta(\eta),\qquad
+         \eta=\frac{x}{2\sqrt{\kappa t}},\qquad t>0.}
+\]
+The factor $2$ simplifies the resulting ODE. This is a
+\emph{similarity solution}: the same profile $\theta$ is stretched
+in space as time increases, rather than translated as in a travelling
+wave. The ansatz seeks a particular class of solutions, not the
+general solution of the PDE.
+
+\paragraph{Reduction to an ODE.}
+Since
+\[
+  \frac{\partial\eta}{\partial x}=\frac{1}{2\sqrt{\kappa t}},
+  \qquad
+  \frac{\partial\eta}{\partial t}=-\frac{\eta}{2t},
+\]
+the chain rule gives (primes denote differentiation with respect
+to $\eta$)
+\[
+  \begin{aligned}
+    \frac{\partial T}{\partial x}
+      &=\frac{1}{2\sqrt{\kappa t}}\theta'(\eta),\\
+    \frac{\partial^2 T}{\partial x^2}
+      &=\frac{1}{2\sqrt{\kappa t}}\theta''(\eta)
+                       \frac{\partial\eta}{\partial x}
+       =\frac{1}{4\kappa t}\theta''(\eta),\\
+    \frac{\partial T}{\partial t}
+      &=-\frac{\eta}{2t}\theta'(\eta).
+  \end{aligned}
+\]
+In the second derivative the prefactor is independent of $x$.
+Substituting into the diffusion equation,
+\[
+  -\frac{\eta}{2t}\theta'=\frac{1}{4t}\theta''
+  \quad\implies\quad
+  \boxed{\theta''+2\eta\theta'=0.}
+\]
+This is a first-order linear ODE for $\theta'$ with integrating
+factor $\exp(\int 2\eta\,d\eta)=e^{\eta^2}$. Hence
+\[
+  (e^{\eta^2}\theta')'=0
+  \quad\implies\quad
+  \theta'=Ae^{-\eta^2}.
+\]
+Integrating once more gives
+\[
+  \theta(\eta)=A\int_0^\eta e^{-u^2}\,du+B.
+\]
+The integral has no elementary antiderivative.
+
+\begin{defi}[Error function]
+The error function and its complement are defined by
+\[
+  \operatorname{erf}(z)=\frac{2}{\sqrt{\pi}}\int_0^z e^{-u^2}\,du,
+  \qquad
+  \operatorname{erfc}(z)=1-\operatorname{erf}(z).
+\]
+Since $\int_0^\infty e^{-u^2}\,du=\sqrt{\pi}/2$,
+\[
+  \operatorname{erf}(0)=0,\qquad
+  \lim_{z\to\infty}\operatorname{erf}(z)=1.
+\]
+\end{defi}
+
+The general solution of the reduced ODE can therefore be written as
+\[
+  \boxed{\theta(\eta)=C\operatorname{erf}(\eta)+B,}
+  \qquad C=\frac{\sqrt{\pi}}{2}A.
+\]
+
+\begin{eg}[Heating a semi-infinite rod]
+A rod occupies $x\geq 0$ and is initially at temperature zero.
+At $t=0$ its end is suddenly raised to temperature $1$ and held
+there. The initial and boundary conditions are
+\[
+  \begin{aligned}
+    T(x,0)&=0 &&(x>0),\\
+    T(0,t)&=1 &&(t>0),\\
+    T(x,t)&\to0 &&(x\to\infty,\ t>0\text{ fixed}).
+  \end{aligned}
+\]
+The end temperature can be represented by the Heaviside function
+$H(t)$; no continuity is imposed at the corner $(0,0)$.
+
+Under the similarity substitution, at $x=0$ we have $\eta=0$.
+For fixed $x>0$, $\eta\to\infty$ as $t\to0^+$; likewise
+$\eta\to\infty$ as $x\to\infty$ for fixed $t>0$. Thus the
+conditions reduce to
+\[
+  \theta(0)=1,\qquad \lim_{\eta\to\infty}\theta(\eta)=0.
+\]
+Applying these to $\theta=C\operatorname{erf}(\eta)+B$ gives
+$B=1$ and $C+B=0$. Hence
+\[
+  \boxed{
+    T(x,t)=1-\operatorname{erf}\left(\frac{x}{2\sqrt{\kappa t}}\right)
+          =\operatorname{erfc}\left(\frac{x}{2\sqrt{\kappa t}}\right).
+  }
+\]
+At each fixed $x>0$, the temperature increases towards $1$ as
+$t\to\infty$. The convergence is pointwise, not uniform on the
+semi-infinite rod, since at every finite time the temperature still
+tends to zero as $x\to\infty$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=3cm,>=stealth]
+  \draw[->] (0,0)--(6.4,0) node[right] {$x$};
+  \draw[->] (0,0)--(0,1.13) node[above] {$T$};
+  \draw (-.08,1)--(.08,1) node[left,xshift=-.15cm] {$1$};
+  \draw[gray,dashed] (0,1)--(6,1);
+  \draw[thick] plot[smooth] coordinates {
+    (0.000,1.00000) (0.167,0.81366) (0.333,0.63735) (0.500,0.47950) (0.667,0.34578) (0.833,0.23859) (1.000,0.15730) (1.167,0.09896) (1.333,0.05935) (1.500,0.03389) (1.667,0.01842) (1.833,0.00952)
+    (2.000,0.00468) (2.167,0.00218) (2.333,0.00097) (2.500,0.00041) (2.667,0.00016) (2.833,0.00006) (3.000,0.00002) (3.167,0.00001) (3.333,0.00000) (3.500,0.00000) (3.667,0.00000) (3.833,0.00000)
+    (4.000,0.00000) (4.167,0.00000) (4.333,0.00000) (4.500,0.00000) (4.667,0.00000) (4.833,0.00000) (5.000,0.00000) (5.167,0.00000) (5.333,0.00000) (5.500,0.00000) (5.667,0.00000) (5.833,0.00000) (6.000,0.00000)
+  };
+  \draw[thick,dashed] plot[smooth] coordinates {
+    (0.000,1.00000) (0.167,0.90619) (0.333,0.81366) (0.500,0.72367) (0.667,0.63735) (0.833,0.55569) (1.000,0.47950) (1.167,0.40940) (1.333,0.34578) (1.500,0.28884) (1.667,0.23859) (1.833,0.19485)
+    (2.000,0.15730) (2.167,0.12551) (2.333,0.09896) (2.500,0.07710) (2.667,0.05935) (2.833,0.04513) (3.000,0.03389) (3.167,0.02514) (3.333,0.01842) (3.500,0.01333) (3.667,0.00952) (3.833,0.00672)
+    (4.000,0.00468) (4.167,0.00322) (4.333,0.00218) (4.500,0.00146) (4.667,0.00097) (4.833,0.00063) (5.000,0.00041) (5.167,0.00026) (5.333,0.00016) (5.500,0.00010) (5.667,0.00006) (5.833,0.00004) (6.000,0.00002)
+  };
+  \draw[thick,densely dotted] plot[smooth] coordinates {
+    (0.000,1.00000) (0.167,0.95301) (0.333,0.90619) (0.500,0.85968) (0.667,0.81366) (0.833,0.76828) (1.000,0.72367) (1.167,0.67999) (1.333,0.63735) (1.500,0.59588) (1.667,0.55569) (1.833,0.51687)
+    (2.000,0.47950) (2.167,0.44366) (2.333,0.40940) (2.500,0.37676) (2.667,0.34578) (2.833,0.31647) (3.000,0.28884) (3.167,0.26289) (3.333,0.23859) (3.500,0.21592) (3.667,0.19485) (3.833,0.17533)
+    (4.000,0.15730) (4.167,0.14071) (4.333,0.12551) (4.500,0.11161) (4.667,0.09896) (4.833,0.08748) (5.000,0.07710) (5.167,0.06775) (5.333,0.05935) (5.500,0.05183) (5.667,0.04513) (5.833,0.03917) (6.000,0.03389)
+  };
+  \node[anchor=west] at (3.6,.86) {$t=4$ (dotted)};
+  \node[anchor=west] at (3.6,.72) {$t=1$ (dashed)};
+  \node[anchor=west] at (3.6,.58) {$t=1/4$ (solid)};
+\end{tikzpicture}
+
+\small Temperature profiles for $\kappa=1$ at increasing times.
+The distance over which the rod is appreciably heated grows
+proportionally to $\sqrt{t}$.
+\end{center}
+\end{eg}
