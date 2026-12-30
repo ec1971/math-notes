@@ -47,9 +47,6 @@ This holds for every fixed region $V$; if the continuous integrand were nonzero 
 \]
 The thermal diffusivity $D$ has units of length squared per time. Likewise Fick's law and conservation of concentration give $C_t=D\nabla^2 C$ for constant $D$.
 
-\paragraph{Data for the heat equation.}
-The equation is first order in time, so only one initial temperature profile is needed. Common boundary conditions are prescribed temperature (Dirichlet) and insulation (Neumann: $\mathbf q\cdot\mathbf n=-k\partial_n\theta=0$). For an insulated region, $dQ/dt=0$ by the conservation law even though the temperature may change locally.
-
 \subsection{Random walks}
 The same equation governs the density of a particle undergoing many independent small random displacements. Let $\xi$ denote a displacement during a time step $\Delta t$, with density $p(\xi)$ and moments
 \[
@@ -80,25 +77,8 @@ Taking the small-step limit yields
 \]
 The approximation requires the integrated Taylor remainder to be $o(\Delta t)$, as occurs for bounded suitably scaled increments and smooth densities. It is not an exact PDE for a fixed finite-step process.
 
-\paragraph{Characteristic diffusion length.}
-For $N$ independent steps $\xi_1,\ldots,\xi_N$ starting at zero, the position is $X_N=\sum_i\xi_i$. Since the cross terms have zero expectation,
-\[
-\mathbb E X_N^2=\sum_{i=1}^N\mathbb E\xi_i^2
-=N\cdot2D\Delta t=2Dt.
-\]
-Thus the root mean square displacement is $\sqrt{2Dt}$. Diffusion spreads over distances of order $\sqrt{Dt}$, in contrast to wave propagation over distances of order $ct$. This suggests a different change of variables from the travelling waves of Chapter 3.
-
 \subsection{Similarity solutions}
-Consider the heat equation on the whole line,
-\[
-\theta_t=D\theta_{xx}.
-\]
-If $\theta(x,t)$ solves the equation, so does $\tilde\theta(x,t)=\theta(ax,a^2t)$ for any $a>0$, since
-\[
-\tilde\theta_t=a^2\theta_t(ax,a^2t),\qquad
-\tilde\theta_{xx}=a^2\theta_{xx}(ax,a^2t).
-\]
-Step initial data on the whole line are invariant under positive spatial rescaling. This suggests a profile with a fixed shape when measured in units of $\sqrt{Dt}$. The ratio $x/\sqrt{Dt}$ is dimensionless and invariant under this rescaling.
+The random walk has variance $2Dt$ after time $t$, since variances of independent steps add. This suggests seeking a profile depending on the dimensionless ratio $x/\sqrt{Dt}$ for the one-dimensional heat equation $\theta_t=D\theta_{xx}$.
 
 \subsubsection{Reduction to an ODE}
 Seek a solution $\theta(x,t)=F(\eta)$ for $t>0$, where
@@ -172,11 +152,7 @@ For the unit step $H$ ($\theta_-=0$, $\theta_+=1$), this is
 \end{center}
 The curves illustrate the broadening transition as time grows (solid, dashed, then dotted). The initial step is shown by the vertical join. At $x=0$ the temperature is the midpoint of the two initial levels for every $t>0$. The limiting initial value away from $0$ is recovered as $t\downarrow0$; at the jump we obtain the midpoint.
 
-Differentiating the unit-step solution gives
-\[
-\theta_x(x,t)=\frac1{2\sqrt{\pi Dt}}e^{-x^2/(4Dt)}.
-\]
-The transition becomes less steep, with slope at the origin proportional to $t^{-1/2}$ and width proportional to $\sqrt t$. Unlike a travelling-wave front, the level sets $\theta=\mathrm{constant}$ move with $x\propto\sqrt t$.
+The temperature transition spreads over distances of order $\sqrt{Dt}$.
 
 \subsection{Finite bar: inhomogeneous boundary conditions}
 Consider a bar of length $2L$ with initial temperature $\theta(x,0)=H(x)$ and its ends maintained at different temperatures:
@@ -304,7 +280,7 @@ The natural diffusion time for a distance $L$ is $L^2/D$. If $t\ll L^2/D$, diffu
 \theta(x,t)\simeq\frac{x+L}{2L}
 +\frac1\pi\sin\frac{\pi x}{L}\,e^{-D\pi^2t/L^2}.
 \]
-Its decay time is $L^2/(D\pi^2)$; higher modes decay $n^2$ times as fast. In a general (not odd) residual the even mode with wavenumber $\pi/(2L)$ could instead dominate.
+Higher modes decay $n^2$ times as fast.
 
 \begin{center}
 \begin{tikzpicture}[x=3cm,y=3.1cm]
@@ -328,27 +304,6 @@ Its decay time is $L^2/(D\pi^2)$; higher modes decay $n^2$ times as fast. In a g
 \end{tikzpicture}
 \end{center}
 
-For $D=L=1$, the finite-bar solution is shown from early to late times. The early infinite-line approximation agrees closely near the centre; the linear steady profile is approached as $t$ grows.
+For $D=L=1$, the finite-bar solution is shown from early to late times. The early infinite-line approximation $\frac12(1+\operatorname{erf}(x/(2\sqrt{Dt})))$ agrees closely near the centre (in Naylor's example, for $t\lesssim0.1$); the linear steady profile is approached as $t$ grows.
 
-\subsection{Decay of the temperature perturbation}
-For a solution $v$ of the heat equation with homogeneous Dirichlet conditions, multiply by $v$ and integrate:
-\begin{align*}
-\frac{d}{dt}\frac12\int_{-L}^L v^2\,dx
-&=D\int_{-L}^L v v_{xx}\,dx\\
-&=D[vv_x]_{-L}^L-D\int_{-L}^L v_x^2\,dx
-=-D\int_{-L}^L v_x^2\,dx\leq0.
-\end{align*}
-This is decay of the squared $L^2$ norm of the temperature perturbation, not decay of the total thermal energy of an insulated body. For two solutions with the same initial and boundary conditions, the difference has zero initial norm; the inequality shows that it stays zero, proving uniqueness for sufficiently regular solutions.
 
-\begin{remark}[Comparison with the wave equation]
-For homogeneous fixed-end data, the two equations lead to the same spatial eigenproblem $-X''=\lambda X$, but different temporal equations:
-\[
-\begin{array}{c|c|c}
-&\text{time equation}&\text{temporal factors}\\ \hline
-\text{wave}&T''+c^2\lambda T=0&
-\cos(c\sqrt\lambda t),\ \sin(c\sqrt\lambda t)\\
-\text{heat}&T'+D\lambda T=0&e^{-D\lambda t}
-\end{array}
-\]
-The wave equation requires both displacement and velocity and conserves energy; the heat equation requires only the initial temperature, and modes with $\lambda>0$ decay. In an insulated bar the constant mode has $\lambda=0$ and is preserved, in agreement with conservation of total heat.
-\end{remark}
