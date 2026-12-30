@@ -65,13 +65,9 @@ An \emph{integral curve} of \(\mathbf u\) satisfies
  \boxed{\frac{dx}{ds}=\alpha(x,y),\qquad
         \frac{dy}{ds}=\beta(x,y).}
 \]
-Where the field is \(C^1\), local existence and uniqueness
-for this system of ODEs give an integral curve through each
-point. Two distinct integral curves cannot intersect at a
-regular point: if they did, the same ODE with that initial
-point would have two different solutions (up to translation
-of \(s\)). At a zero of the field the integral curve is
-stationary; such a point needs separate treatment.
+For a smooth field, local ODE existence and uniqueness give
+integral curves through each point. Distinct integral curves do not
+intersect; zeros of the field give stationary curves.
 
 \begin{center}
 \begin{tikzpicture}[scale=.95,font=\small]
@@ -105,74 +101,41 @@ The pair \((s,t)\) identifies a point near the initial curve.
 
 \subsection{Characteristics of first-order PDEs}
 
-\begin{prop}[Characteristic solution]
-Consider
+Consider the homogeneous first-order PDE with Cauchy data on \(B\):
 \[
- \boxed{\alpha(x,y)\phi_x+\beta(x,y)\phi_y=\gamma(x,y)}
+ \alpha(x,y)\phi_x+\beta(x,y)\phi_y=0,
+ \qquad \phi(x_0(t),y_0(t))=f(t).
 \]
-with Cauchy data
-\(\phi(x_0(t),y_0(t))=f(t)\).
-Suppose the coefficients and data are \(C^1\) near a
-regular initial curve and
+Along a characteristic, write
+\(\Phi(s,t)=\phi(x(s,t),y(s,t))\). The chain rule gives
 \[
- \boxed{J(0,t)=
- \det\begin{pmatrix}
-  \alpha(x_0,y_0)&x_0'(t)\\
-  \beta(x_0,y_0)&y_0'(t)
- \end{pmatrix}\ne0.}
+ \frac{\partial\Phi}{\partial s}
+ =\phi_x x_s+\phi_y y_s=\alpha\phi_x+\beta\phi_y=0.
 \]
-Then the characteristic construction gives the unique local
-\(C^1\) solution near each point of the curve:
-\[
- \boxed{\phi(x(s,t),y(s,t))
-   =f(t)+\int_0^s\gamma(x(r,t),y(r,t))\,dr.}
-\]
-\end{prop}
-\begin{proof}
-First solve the characteristic ODEs with initial point
-\((x_0(t),y_0(t))\). Write
-\(\Phi(s,t)=\phi(x(s,t),y(s,t))\).
-The chain rule gives
-\[
- \Phi_s=\phi_x x_s+\phi_y y_s
-       =\alpha\phi_x+\beta\phi_y
-       =\gamma(x(s,t),y(s,t)).
-\]
-At \(s=0\), \(\Phi(0,t)=f(t)\). Integrating this ODE while
-holding \(t\) fixed gives the proposed expression for
-\(\Phi(s,t)\).
-
-To recover a function of \(x,y\), we must invert the
-coordinate map. Its Jacobian is
+Thus \(\Phi(s,t)=f(t)\): the data are propagated unchanged
+along each characteristic. To recover \(\phi(x,y)\), invert the
+coordinate map where the Jacobian
 \[
  J(s,t)=\det\frac{\partial(x,y)}{\partial(s,t)}
-       =x_s y_t-x_t y_s.
+       =x_s y_t-x_t y_s
 \]
-At \(s=0\), the first column is the field \(\mathbf u\)
-and the second is the tangent to \(B\). The assumed
-transversality makes \(J(0,t)\ne0\); the inverse function
-theorem therefore supplies a local inverse \(s=s(x,y)\),
-\(t=t(x,y)\). Define
-\[
- \phi(x,y)=\Phi(s(x,y),t(x,y)).
-\]
-It satisfies the PDE by the chain rule above and the initial
-data by construction. Conversely, every solution must have
-the same value of \(\Phi\) on every characteristic, by
-uniqueness of the scalar initial value problem for \(\Phi_s\).
-\end{proof}
-
-For the homogeneous equation (\(\gamma=0\)), the result
-simplifies to
+is nonzero. The transversality of \(B\) ensures this locally at
+\(s=0\). For smooth coefficients and data, the construction gives
+the unique local solution
 \[
  \boxed{\phi(x,y)=f(t(x,y)).}
 \]
-Values are propagated unchanged along each characteristic.
 
-For an inhomogeneous equation the curves are exactly the
-same, since they depend only on \(\alpha,\beta\). But
-\(\phi\) now accumulates the source \(\gamma\) during its
-travel along the curve.
+\textbf{Procedure.}
+\begin{enumerate}
+ \item Form \(x_s=\alpha\), \(y_s=\beta\).
+ \item Parametrize the data curve by \((x_0(t),y_0(t))\).
+ \item Solve the characteristic equations with
+       \(x(0,t)=x_0(t)\), \(y(0,t)=y_0(t)\).
+ \item Solve the ODE for \(\Phi(s,t)\), using \(\Phi(0,t)=f(t)\).
+ \item Invert the coordinate map to find \(s(x,y),t(x,y)\).
+ \item Substitute in \(\Phi\) to obtain \(\phi(x,y)\).
+\end{enumerate}
 
 \paragraph{The role of the Jacobian.}
 The determinant tests whether \(s,t\) are independent
@@ -204,36 +167,8 @@ but the local inverse permits these same two labels.
 \end{tikzpicture}
 \end{center}
 
-There is also a useful formula for \(J\) along a
-characteristic. Put \(\mathbf p=(x_s,y_s)^T\),
-\(\mathbf q=(x_t,y_t)^T\), and \(M=D\mathbf u\).
-Differentiating the characteristic ODEs gives
-\[
- \mathbf p_s=M\mathbf p,\qquad
- \mathbf q_s=M\mathbf q.
-\]
-In two dimensions,
-\[
-\begin{aligned}
- J_s
- &=\det(M\mathbf p,\mathbf q)+\det(\mathbf p,M\mathbf q)\\
- &=(\operatorname{tr}M)J
-   =(\alpha_x+\beta_y)J.
-\end{aligned}
-\]
-The middle equality follows by expanding the two
-determinants: the off-diagonal entries of \(M\) cancel.
-Consequently
-\[
- J(s,t)=J(0,t)\exp\left(
-       \int_0^s(\alpha_x+\beta_y)(x(r,t),y(r,t))\,dr\right).
-\]
-Thus a regular characteristic starting transversely cannot
-lose local invertibility while the smooth flow exists.
-This does not imply global invertibility: distinct labels
-could describe the same orbit if the initial curve meets
-it more than once. Some points may also be unreachable
-from the data curve.
+The construction applies where the coordinates are invertible
+and the characteristics meet the data curve without ambiguity.
 
 \subsubsection{Homogeneous first-order example}
 
@@ -291,15 +226,24 @@ The dashed curve bounds the region reached from the entire
 initial line. Outside that region the characteristics do not
 meet \(y=0\), so these data do not prescribe their values.
 
-For verification, let \(w=y+e^{-x}\). Then
-\[
- e^x w_x+w_y=-1+1=0.
-\]
-Hence every differentiable function of \(w\) satisfies
-the PDE, and at \(y=0\) the formula reduces to \(\cosh x\).
 \end{eg}
 
-\subsubsection{Inhomogeneous first-order example}
+\subsubsection{Inhomogeneous first-order equations}
+
+Now consider
+\[
+ \alpha\phi_x+\beta\phi_y=\gamma(x,y),\qquad
+ \phi(x_0(t),y_0(t))=f(t).
+\]
+The characteristic equations are unchanged, but step 4 becomes
+\[
+ \Phi_s=\gamma(x(s,t),y(s,t)).
+\]
+Integrate along each characteristic:
+\[
+ \boxed{\Phi(s,t)=f(t)+\int_0^s\gamma(x(r,t),y(r,t))\,dr.}
+\]
+Then invert the coordinates as before.
 
 \begin{eg}
 Solve
@@ -340,14 +284,8 @@ Inverting the linear coordinate map gives
  &+(y-2x+2)e^{2x-y}+\sin(2x-y).
  \end{aligned}}
 \]
-At \(y=x\) the two exponential terms cancel, giving
-\(\sin x\). The last two terms together are a function
-of the characteristic invariant \(2x-y\), so satisfy the
-homogeneous equation. The first term satisfies
-\[
- (\partial_x+2\partial_y)((y-2)e^x)=ye^x,
-\]
-providing a direct check.
+At \(y=x\) the two exponential terms cancel, giving the prescribed
+\(\sin x\).
 \end{eg}
 
 \subsection{Classification of second-order PDEs}
@@ -366,19 +304,9 @@ Its symbol is the quadratic form
  \quad \mathbf k=\begin{pmatrix}k_x\\k_y\end{pmatrix}.
 \]
 In coordinates, \(\sigma_p=ak_x^2+2bk_xk_y+ck_y^2\).
-The real symmetric matrix \(A\) has two real eigenvalues.
-The characteristic polynomial is
-\[
- \det(A-\lambda I)
- =\lambda^2-(a+c)\lambda+(ac-b^2).
-\]
-Hence
-\[
- \lambda_\pm=\frac{a+c\pm\sqrt{(a-c)^2+4b^2}}2,
- \qquad \lambda_+\lambda_-=ac-b^2.
-\]
-Thus the sign of \(b^2-ac\) determines the relative signs
-of the eigenvalues, provided the principal part is nonzero.
+The real symmetric matrix \(A\) has real eigenvalues.
+Their product is \(ac-b^2\), giving the following classification
+when the principal part is nonzero.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.35}
@@ -393,6 +321,10 @@ If \(a=b=c=0\) at a point, the second-order principal
 part vanishes entirely there; it is not the ordinary
 parabolic rank-one case.
 
+\textit{Exercise.} Derive the classification from the characteristic
+polynomial of $A$, using
+$\lambda_\pm=\tfrac12(\operatorname{tr}A\pm\sqrt{(\operatorname{tr}A)^2-4\det A})$.
+
 \begin{eg}[Wave, heat and Laplace equations]
 In the coordinates \((t,x)\), the wave equation
 \(c_0^{-2}\phi_{tt}-\phi_{xx}=0\) has
@@ -405,62 +337,15 @@ For Laplace's equation \(\phi_{xx}+\phi_{yy}=0\) in \((x,y)\),
 the triple is \((1,0,1)\) and \(b^2-ac=-1\), so it is elliptic.
 \end{eg}
 
-\subsubsection{Principal part under coordinate changes}
-
-Let \(u=u(x,y),v=v(x,y)\) be new \(C^2\) coordinates with
+Under a nonsingular change of variables, write
+\(\phi(x,y)=\Phi(u(x,y),v(x,y))\). If \(J\) is the Jacobian
+matrix of the change, the chain rule gives the transformed
+principal matrix \(JAJ^T\).
+In particular the coefficient of \(\Phi_{uu}\) is
 \[
- J=\frac{\partial(u,v)}{\partial(x,y)}
- =\begin{pmatrix}u_x&u_y\\v_x&v_y\end{pmatrix},
- \qquad \det J\ne0.
+ a u_x^2+2b u_xu_y+c u_y^2.
 \]
-Write \(\phi(x,y)=\Phi(u(x,y),v(x,y))\). Applying the chain
-rule first gives
-\[
- \phi_x=u_x\Phi_u+v_x\Phi_v,\qquad
- \phi_y=u_y\Phi_u+v_y\Phi_v.
-\]
-Differentiating again,
-\[
-\begin{aligned}
- \phi_{xx}={}&u_x^2\Phi_{uu}+2u_xv_x\Phi_{uv}
-     +v_x^2\Phi_{vv}+u_{xx}\Phi_u+v_{xx}\Phi_v,\\
- \phi_{xy}={}&u_xu_y\Phi_{uu}+(u_xv_y+u_yv_x)\Phi_{uv}\\
-     &+v_xv_y\Phi_{vv}+u_{xy}\Phi_u+v_{xy}\Phi_v,\\
- \phi_{yy}={}&u_y^2\Phi_{uu}+2u_yv_y\Phi_{uv}
-     +v_y^2\Phi_{vv}+u_{yy}\Phi_u+v_{yy}\Phi_v.
-\end{aligned}
-\]
-Collect terms of order two in the transformed PDE:
-\[
- \widetilde a\Phi_{uu}
-       +2\widetilde b\Phi_{uv}+\widetilde c\Phi_{vv},
-\]
-where
-\[
-\begin{aligned}
- \widetilde a&=a u_x^2+2b u_xu_y+c u_y^2,\\
- \widetilde b&=a u_xv_x+b(u_xv_y+u_yv_x)+c u_yv_y,\\
- \widetilde c&=a v_x^2+2b v_xv_y+c v_y^2.
-\end{aligned}
-\]
-Equivalently,
-\[
- \boxed{\widetilde A=JAJ^T.}
-\]
-This is a congruence change of the quadratic form, not a
-similarity transformation. The eigenvalues need not be
-preserved. But
-\[
- \det\widetilde A=(\det J)^2\det A,
- \qquad
- \widetilde b^2-\widetilde a\widetilde c
-        =(\det J)^2(b^2-ac).
-\]
-Therefore the type is invariant under nonsingular changes
-of coordinates. First derivatives of the coefficients of
-the coordinate change may generate additional lower-order
-terms, even when the original equation contains only
-second derivatives.
+This explains the characteristic condition below.
 
 \subsubsection{Characteristic curves and canonical forms}
 
@@ -480,13 +365,10 @@ Along the curve \(y=y(x)\),
 \[
  u_x+u_y\frac{dy}{dx}=0.
 \]
-Substitution into the characteristic condition (where
-\(u_y\ne0\)) gives
-\[
- u_y^2\left(a\left(\frac{dy}{dx}\right)^2
-       -2b\frac{dy}{dx}+c\right)=0.
-\]
-Thus, for \(a\ne0\),
+Hence \(u_x/u_y=-dy/dx\) where \(u_y\ne0\).
+
+\textit{Exercise.} Substitute this into the characteristic condition
+to obtain, for \(a\ne0\),
 \[
  \boxed{\frac{dy}{dx}=\frac{b\pm\sqrt{b^2-ac}}{a}.}
 \]
@@ -525,52 +407,16 @@ The sketches show the real characteristic directions at a
 point; in the elliptic case there is no nonzero such
 direction.
 
-\paragraph{Hyperbolic case.}
-There are two distinct real characteristic directions.
-Integrating the two ODEs for the families gives independent
-coordinate functions \(u,v\), locally constant on their
-respective families. Then
+For a hyperbolic equation there are two distinct characteristic
+families. Choosing \(u,v\) constant on the respective families
+makes both pure second-derivative coefficients vanish. Since
+\(JAJ^T\) is nonsingular, the mixed coefficient is nonzero.
+Dividing by it gives the canonical form
 \[
- \widetilde a=\widetilde c=0,\qquad
- \det\widetilde A=-\widetilde b^2\ne0.
+ \boxed{\Phi_{uv}+\text{lower-order terms}=\text{source}.}
 \]
-Dividing the equation by \(2\widetilde b\) reduces its
-principal part to \(\Phi_{uv}\). The canonical form is
-\[
- \boxed{\Phi_{uv}+\text{lower-order terms}
-       =\text{transformed source}.}
-\]
-
-\paragraph{Parabolic case.}
-There is one real characteristic family. Choose \(u\)
-constant along that family and any independent coordinate
-\(v\). Then \(\widetilde a=0\), and
-\(\det\widetilde A=0\) implies \(\widetilde b=0\).
-The rank-one assumption gives \(\widetilde c\ne0\), so
-only \(\Phi_{vv}\) remains in the principal part.
-For the heat equation in the variables \(t,x\),
-the characteristic family is \(t=\text{constant}\);
-the second derivative is only in the independent spatial
-coordinate.
-
-\paragraph{Elliptic case.}
-There are no real characteristic families because the
-principal form is definite. For constant coefficients
-choose an orthogonal eigenbasis of \(A\), so after rotation
-the principal part is
-\(\lambda_1\Phi_{\hat u\hat u}+
-\lambda_2\Phi_{\hat v\hat v}\).
-The rescaling
-\[
- u=\hat u/\sqrt{|\lambda_1|},\qquad
- v=\hat v/\sqrt{|\lambda_2|}
-\]
-makes both coefficients equal to their common sign.
-Thus the canonical principal part is, up to sign,
-\(\Phi_{uu}+\Phi_{vv}\). For variable coefficients,
-pointwise diagonalization of \(A\) is not itself a
-construction of a coordinate system; integrability must
-also be checked.
+For a parabolic equation there is one real characteristic family;
+for an elliptic equation there are none.
 
 \subsubsection{Example with variable type}
 
