@@ -40,19 +40,22 @@ Let
  f(x)=\frac1{\sigma\sqrt\pi}e^{-x^2/\sigma^2},
  \qquad \sigma>0.
 \]
-Since \(xf(x)=-(\sigma^2/2)f'(x)\), differentiation
-under the integral (justified by the Gaussian decay) gives
+The imaginary part of the transform integral vanishes by oddness:
 \[
-\begin{aligned}
- \frac{d\widetilde f}{dk}
- &= -i\int_{\mathbb R}xf(x)e^{-ikx}\,dx\\
- &= \frac{i\sigma^2}{2}
-       \int_{\mathbb R}f'(x)e^{-ikx}\,dx\\
- &= \frac{i\sigma^2}{2}
-       \left([f(x)e^{-ikx}]_{-\infty}^{\infty}
-                   +ik\widetilde f(k)\right)\\
- &= -\frac{\sigma^2k}{2}\widetilde f(k).
-\end{aligned}
+ \widetilde f(k)=\frac1{\sigma\sqrt\pi}
+       \int_{\mathbb R}e^{-x^2/\sigma^2}\cos kx\,dx.
+\]
+Differentiate with respect to \(k\) and integrate by parts in \(x\):
+\[
+ \begin{aligned}
+ \widetilde f'(k)
+ &=-\frac1{\sigma\sqrt\pi}\int_{\mathbb R}
+             xe^{-x^2/\sigma^2}\sin kx\,dx\\
+ &=\frac1{\sigma\sqrt\pi}
+      \left[\frac{\sigma^2}{2}e^{-x^2/\sigma^2}\sin kx\right]_{-\infty}^{\infty}\\
+ &\quad-\frac{k\sigma^2}{2}\widetilde f(k)
+ =-\frac{k\sigma^2}{2}\widetilde f(k).
+ \end{aligned}
 \]
 The boundary term vanishes. Also, the Gaussian integral gives
 \[
@@ -65,17 +68,9 @@ Solving the first-order ODE,
    \frac{e^{-x^2/\sigma^2}}{\sigma\sqrt\pi}\right](k)
      =e^{-\sigma^2k^2/4}.}
 \]
-The inverse can be checked directly using the same transform
-pair with scale \(2/\sigma\):
-\[
-\begin{aligned}
- \frac1{2\pi}\int_{\mathbb R} e^{-\sigma^2k^2/4}e^{ikx}\,dk
- &=\frac1{\sigma\sqrt\pi}
-  \int_{\mathbb R}\frac{\sigma}{2\sqrt\pi}
-          e^{-\sigma^2k^2/4}e^{ikx}\,dk\\
- &=\frac1{\sigma\sqrt\pi}e^{-x^2/\sigma^2}.
-\end{aligned}
-\]
+\textit{Exercise.} Verify the inverse transform of
+\(e^{-\sigma^2 k^2/4}\).
+
 The respective width parameters are \(\sigma\) and \(2/\sigma\):
 a narrow function in position has a broad transform.
 \begin{center}
@@ -132,27 +127,6 @@ This explains the coefficient \(1/(2\pi)\) in inversion.
 The derivation is formal: replacing an infinite sum by an
 integral requires convergence conditions.
 
-For one justification, take \(f\) continuous, bounded and
-integrable, with integrable transform. Insert a Gaussian
-cutoff \(e^{-\epsilon k^2}\) in the inverse integral:
-\[
-\begin{aligned}
- I_\epsilon(x)
- &=\frac1{2\pi}\int_{\mathbb R}
-       e^{-\epsilon k^2}\widetilde f(k)e^{ikx}\,dk\\
- &=\int_{\mathbb R} f(u)
-    \left(\frac1{2\pi}\int_{\mathbb R}
-       e^{-\epsilon k^2}e^{ik(x-u)}\,dk\right)du\\
- &=\int_{\mathbb R} f(u)
-    \frac{e^{-(x-u)^2/(4\epsilon)}}{\sqrt{4\pi\epsilon}}\,du.
-\end{aligned}
-\]
-Absolute integrability justifies interchanging the integrals,
-and the last equality is the Gaussian pair above. The
-normalized Gaussian is a delta sequence (Section 6).
-Hence \(I_\epsilon(x)\to f(x)\). But dominated convergence in
-the first integral gives the claimed inverse as \(\epsilon\to0\).
-
 \subsection{Transform rules}
 
 \begin{center}
@@ -180,22 +154,9 @@ Putting \(u=x-a\) gives
  =\int_{\mathbb R}f(u)e^{-ik(u+a)}\,du
  =e^{-ika}\widetilde f(k).
 \]
-Translation changes the phase, not the magnitude, of the
-transform. Conversely,
-\[
- \mathcal F[e^{iax}f(x)](k)
- =\int_{\mathbb R}f(x)e^{-i(k-a)x}\,dx
- =\widetilde f(k-a).
-\]
-For \(a\ne0\), substitution \(u=ax\) gives
-\[
- \mathcal F[f(ax)](k)=\frac1{|a|}
-    \int_{\mathbb R}f(u)e^{-i(k/a)u}\,du
- =\frac1{|a|}\widetilde f(k/a).
-\]
-The absolute value comes from reversing the integration
-limits when \(a<0\). In particular,
-\(\mathcal F[f(-x)](k)=\widetilde f(-k)\).
+Translation changes the phase, not the magnitude, of the transform.
+For modulation and scaling, use the defining integral; for negative
+scale factors the limits reverse, giving the absolute value.
 
 \paragraph{Differentiation and multiplication.}
 Integrating by parts,
@@ -232,15 +193,6 @@ Evaluate inversion at \(-k\):
 \]
 Thus \(\mathcal F^2f(x)=2\pi f(-x)\), and
 \(\mathcal F^4f(x)=4\pi^2 f(x)\).
-
-\paragraph{Reality and parity.}
-Conjugating the integral gives
-\(\mathcal F[f^*](k)=\widetilde f(-k)^*\).
-In particular a real \(f\) satisfies
-\(\widetilde f(-k)=\widetilde f(k)^*\).
-Using \(e^{-ikx}=\cos kx-i\sin kx\), a real even function
-has a real even transform and a real odd function has a
-purely imaginary odd transform.
 
 \textit{Exercise.} Verify the Fourier transform rules above.
 
@@ -286,21 +238,9 @@ Using oddness in \(a\), including the case \(a=0\), we obtain
  \boxed{\int_0^\infty \frac{\sin ak}{k}\,dk
        =\frac\pi2\operatorname{sgn}(a).}
 \]
-This also recovers the whole top hat by inversion:
-\[
-\begin{aligned}
- \frac1{2\pi}\int_{\mathbb R}
-         \frac{2\sin ak}{k}e^{ikx}\,dk
- &=\frac2\pi\int_0^\infty
-           \frac{\sin ak\cos kx}{k}\,dk\\
- &=\frac1\pi\int_0^\infty
-       \frac{\sin((a+x)k)+\sin((a-x)k)}{k}\,dk\\
- &=\tfrac12\bigl(\operatorname{sgn}(a+x)
-                      +\operatorname{sgn}(a-x)\bigr).
-\end{aligned}
-\]
-This is \(1\) for \(|x|<a\), \(0\) for \(|x|>a\), and
-\(1/2\) at the endpoints, as expected from midpoint inversion.
+For general \(x\), inversion gives the top hat with value \(1/2\)
+at \(x=\pm a\).
+
 \end{eg}
 
 \subsection{Convolution and Parseval's theorem}
@@ -327,32 +267,22 @@ Under suitable integrability conditions,
 \]
 \end{thm}
 \begin{proof}
-For \(f,g\in L^1\), the integral of
-\(|f(u)g(x-u)|\) over both variables is
-\(\|f\|_1\|g\|_1\), so Fubini's theorem applies.
+For sufficiently regular integrable functions, put
+\(h=\mathcal F^{-1}[\widetilde f\widetilde g]\). By inversion
+and interchange of integrals,
 \[
-\begin{aligned}
- \mathcal F[f*g](k)
- &=\int_{\mathbb R}\int_{\mathbb R}
-           f(u)g(x-u)e^{-ikx}\,du\,dx\\
- &=\int_{\mathbb R} f(u)e^{-iku}
-       \left(\int_{\mathbb R}g(x-u)e^{-ik(x-u)}\,dx\right)du\\
- &=\widetilde f(k)\widetilde g(k).
-\end{aligned}
-\]
-For the second identity insert the inverse formula for \(g\);
-for example \(f,\widetilde g\in L^1\) suffice for the exchange
-of integrals when inversion holds:
-\[
-\begin{aligned}
- \mathcal F[fg](k)
+ \begin{aligned}
+ h(x)
  &=\frac1{2\pi}\int_{\mathbb R}
-    \widetilde g(q)\left(\int_{\mathbb R}
-             f(x)e^{-i(k-q)x}\,dx\right)dq\\
- &=\frac1{2\pi}\int_{\mathbb R}
-            \widetilde g(q)\widetilde f(k-q)\,dq.
-\end{aligned}
+     \left(\int_{\mathbb R}f(u)e^{-iku}\,du\right)
+     \widetilde g(k)e^{ikx}\,dk\\
+ &=\int_{\mathbb R} f(u)
+      \left[\frac1{2\pi}\int_{\mathbb R}\widetilde g(k)
+                      e^{ik(x-u)}\,dk\right]du\\
+ &=\int_{\mathbb R}f(u)g(x-u)\,du.
+ \end{aligned}
 \]
+The second identity follows by duality.
 \end{proof}
 
 \begin{thm}[Parseval]
@@ -391,15 +321,6 @@ Taking \(g=f\) gives the norm identity. The result extends
 to \(L^2\) by density (the norm identity makes the Fourier
 transform, with its normalization, continuous in \(L^2\)).
 \end{proof}
-For example, applying Parseval to the top hat gives
-\[
- 2a=\frac1{2\pi}\int_{\mathbb R}
-                 \frac{4\sin^2 ak}{k^2}\,dk
- \quad\Longrightarrow\quad
- \int_0^\infty\frac{\sin^2 ak}{k^2}\,dk=\frac{\pi a}{2}
- \quad(a>0).
-\]
-
 \subsection{Generalized functions}
 
 A constant or a sinusoid is not integrable on the real line.
@@ -407,30 +328,27 @@ Nevertheless, their spectra have precise meanings as
 distributions. As in Section 6, equalities involving deltas
 are understood after integration against test functions;
 for Fourier transformations one may use smooth rapidly
-decreasing test functions. The duality convention is
-\[
- \langle\mathcal F[T],\varphi\rangle
-       =\langle T,\mathcal F[\varphi]\rangle,
-\]
-with no complex conjugation in the distribution pairing.
-
+decreasing test functions.
 \subsubsection{The delta function and pure frequencies}
-Sampling gives
+Write the inversion formula as
 \[
- \mathcal F[\delta(x-a)](k)=e^{-ika}.
+ \begin{aligned}
+ f(x)&=\frac1{2\pi}\int_{\mathbb R}
+       \left(\int_{\mathbb R}f(u)e^{-iku}\,du\right)e^{ikx}\,dk\\
+ &=\int_{\mathbb R}f(u)
+       \left[\frac1{2\pi}\int_{\mathbb R}e^{ik(x-u)}\,dk\right]du.
+ \end{aligned}
 \]
-In particular \(\mathcal F[\delta(x)]=1\). Inverting, we get
-the useful representation
+The bracket acts as a delta distribution, so formally
 \[
- \boxed{\delta(x-a)=\frac1{2\pi}\int_{\mathbb R}
-                  e^{ik(x-a)}\,dk.}
+ \boxed{\delta(x-u)=\frac1{2\pi}\int_{\mathbb R}e^{ik(x-u)}\,dk.}
 \]
-For instance the symmetric cutoff \(|k|\leq K\) of this
-integral equals \(\sin(K(x-a))/(\pi(x-a))\), a delta
-sequence in the distributional sense. Indeed testing the
-cutoff against a rapidly decreasing \(\varphi\) gives
-\((2\pi)^{-1}\int_{-K}^K e^{-ika}\widetilde\varphi(-k)\,dk
-\to\varphi(a)\) by inversion.
+The inner integral is understood distributionally, not as an
+ordinary improper integral. Equivalently, sampling gives
+\[
+ \mathcal F[\delta(x-a)](k)=e^{-ika},\qquad
+ \mathcal F[\delta(x)](k)=1.
+\]
 
 Applying duality to the transform of the delta gives
 \(\mathcal F[1](k)=2\pi\delta(k)\). Modulation then yields
@@ -472,6 +390,8 @@ weights:
 \end{center}
 The arrow labels are delta weights, not finite heights.
 
+\textit{Exercise.} Find the inverse Fourier transforms of \(\sin\omega k\) and \(\cos\omega k\) using duality.
+
 \subsubsection{The Heaviside step function}
 
 Since \(H'(x)=\delta(x)\), the differentiation rule gives
@@ -491,14 +411,6 @@ But multiplication by \(k\) annihilates any multiple of
 \[
  \widetilde H(k)=\operatorname{pv}\frac1{ik}+C\delta(k).
 \]
-To see that this is the entire ambiguity, if \(kT=0\),
-choose a smooth compactly supported \(\chi\) with \(\chi(0)=1\).
-Every test function can be written as
-\(\varphi(k)=\varphi(0)\chi(k)+k\psi(k)\), where \(\psi\)
-is smooth and rapidly decreasing. Thus
-\(\langle T,\varphi\rangle=\varphi(0)\langle T,\chi\rangle\),
-so \(T\) is a multiple of the delta.
-
 Now \(H(x)+H(-x)=1\) almost everywhere. Transforming,
 \[
  \widetilde H(k)+\widetilde H(-k)=2\pi\delta(k).
@@ -509,10 +421,16 @@ is even. Hence \(2C=2\pi\), giving
  \boxed{\mathcal F[H](k)=\pi\delta(k)
                          +\operatorname{pv}\frac1{ik}.}
 \]
-Since \(\operatorname{sgn}x=2H(x)-1\),
+Since \(\tfrac12\operatorname{sgn}x=H(x)-\tfrac12\),
 \[
- \mathcal F[\operatorname{sgn}x](k)
-       =2\operatorname{pv}\frac1{ik}.
+ \mathcal F[\tfrac12\operatorname{sgn}x](k)
+       =\operatorname{pv}\frac1{ik}.
+\]
+
+Equivalently, the Dirichlet integral gives
+\[
+ \tfrac12\operatorname{sgn}x
+ =\frac1{2\pi}\operatorname{pv}\int_{\mathbb R}\frac{e^{ikx}}{ik}\,dk.
 \]
 
 \subsection{Applications to ODEs}
@@ -543,23 +461,9 @@ By the convolution theorem,
 Thus the whole-line Green's function is
 \(G(x,u)=R(x-u)=-\tfrac12 e^{-|x-u|}\).
 
-We can also construct it by the method of Section 7. For
-\(x\ne u\), \(G_{xx}-G=0\). Decay at the two infinities
-requires the two pieces
-\[
- G(x,u)=
- \begin{cases}
-   A e^{x-u},&x<u,\\
-   B e^{-(x-u)},&x>u.
- \end{cases}
-\]
-Continuity gives \(A=B\), while the normalized derivative
-jump is
-\[
- G_x(u^+,u)-G_x(u^-,u)=-B-A=1.
-\]
-Hence \(A=B=-1/2\), exactly the kernel obtained by Fourier
-transformation.
+\textit{Exercise.} Verify this by constructing the Green's function
+directly as in Section 7.
+
 \begin{center}
 \begin{tikzpicture}[x=1.12cm,y=2.2cm,font=\small]
 \draw[->] (-4,0)--(4,0) node[right]{$x$};
@@ -578,14 +482,6 @@ Writing the convolution as two integrals,
      e^{-x}\int_{-\infty}^{x}e^u f(u)\,du
      +e^x\int_x^\infty e^{-u}f(u)\,du\right).
 \]
-Differentiating verifies the ODE: the boundary contributions
-from the two integrals cancel in \(y'\), and contribute
-\(f(x)\) in \(y''\). The convolution with the decaying
-kernel also tends to zero at both infinities for integrable
-\(f\) (by dominated convergence). Uniqueness follows since
-no nonzero combination of \(e^x\) and \(e^{-x}\) decays
-at both infinities.
-
 \subsubsection{Transfer and response functions}
 
 Let a linear time-invariant system have input \(J(t)\) and
@@ -658,20 +554,12 @@ formula gives
 Suppose all characteristic roots \(c_j\) of \(P\) satisfy
 \(\operatorname{Re}c_j<0\); then the causal response
 decays and its ordinary Fourier transform exists.
-If the roots are simple,
+Factor \(P(z)=a_n\prod_j(z-c_j)^{k_j}\), where
+\(\sum_j k_j=n\). The inverse transform of a simple pole is
 \[
- \frac1{P(z)}=\sum_j\frac{\Gamma_j}{z-c_j},
- \qquad
- \Gamma_j=\lim_{z\to c_j}\frac{z-c_j}{P(z)}
-          =\frac1{P'(c_j)}.
+ \mathcal F^{-1}\left[\frac1{i\omega-c_j}\right](t)
+    =H(t)e^{c_jt}.
 \]
-Since
-\(
- \mathcal F[H(t)e^{ct}](\omega)
- =\int_0^\infty e^{(c-i\omega)t}\,dt=(i\omega-c)^{-1}
-\)
-for \(\operatorname{Re}c<0\), the response is
-\(R(t)=H(t)\sum_j\Gamma_je^{c_jt}\).
 
 For a root \(c_j\) of multiplicity \(k_j\), the partial
 fraction expansion has higher poles:
@@ -700,52 +588,31 @@ homogeneous ODE; the factor \(H(t)\) and the partial
 fraction coefficients impose causality and the unit impulse
 normalization.
 
-The stability condition matters. For instance \(D^2-1\)
-has a growing causal response \(H(t)\sinh t\), whose
-ordinary Fourier transform does not exist. The decaying
-two-sided whole-line Green's function found above is not
-causal, despite solving the same differential equation.
+The stability hypothesis ensures that the causal inverse used here
+has an ordinary Fourier transform.
 
 \begin{eg}[Damped oscillator]
 Solve, for \(p,q>0\),
 \[
  y''+2py'+(p^2+q^2)y=f(t),\qquad y(0)=y'(0)=0.
 \]
-The roots are \(-p\pm iq\). The transfer function is
+The Fourier-transformed equation gives
 \[
-\begin{aligned}
- \widetilde R(\omega)
- &=\frac1{(i\omega+p)^2+q^2}\\
- &=\frac1{2iq}\left(
-    \frac1{i\omega+p-iq}-\frac1{i\omega+p+iq}\right).
-\end{aligned}
+ \widetilde y(\omega)=\frac{\widetilde f(\omega)}
+               {p^2+q^2+2ip\omega-\omega^2}
+             =\widetilde R(\omega)\widetilde f(\omega).
 \]
-Inverting the two terms gives
+By the convolution theorem,
 \[
- R(t)=\frac{H(t)}{2iq}
-       \bigl(e^{(-p+iq)t}-e^{(-p-iq)t}\bigr)
-      =H(t)e^{-pt}\frac{\sin qt}{q}.
+ y(t)=\int_0^t R(t-\tau)f(\tau)\,d\tau,
 \]
-Convolving with the forcing,
+where
 \[
- \boxed{y(t)=\frac1q\int_0^t e^{-p(t-\tau)}
-               \sin(q(t-\tau))f(\tau)\,d\tau.}
+ R(t-\tau)=\frac1{2\pi}\int_{\mathbb R}
+ \frac{e^{i\omega(t-\tau)}}{p^2+q^2+2ip\omega-\omega^2}\,d\omega.
 \]
-To verify the kernel directly, let \(r(t)=e^{-pt}\sin(qt)/q\).
-Then \(r\) satisfies the homogeneous equation and
-\(r(0)=0,\ r'(0)=1\). Distributional differentiation gives
-\[
- (Hr)'=Hr',\qquad (Hr)''=Hr''+\delta,
-\]
-so
-\[
- (D^2+2pD+p^2+q^2)R
-    =H(r''+2pr'+(p^2+q^2)r)+\delta=\delta.
-\]
-This is exactly the causal Green's function condition.
-For critical damping (\(q=0\)), the double pole
-\((i\omega+p)^{-2}\) instead gives \(R(t)=H(t)te^{-pt}\),
-also the limit of the sine formula.
+\textit{Exercise.} Verify \(\mathcal L_t R(t-\tau)=\delta(t-\tau)\)
+using \(\mathcal F[\delta]=1\).
 \end{eg}
 
 \subsection{Sampling and discrete Fourier transforms}
@@ -783,18 +650,12 @@ has samples
  A\cos(2\pi f_ct_n+\phi)=A(-1)^n\cos\phi.
 \]
 Only the product \(A\cos\phi\) is known; the sine component
-is lost completely. Also the frequencies \(f_c+\delta f\)
-and \(f_c-\delta f\) give identical samples with opposite
-phases:
+is lost completely. \textit{Exercise.} For \(0<\delta f<f_c\), show that
 \[
-\begin{aligned}
  \cos(2\pi(f_c+\delta f)n\Delta+\phi)
- &=(-1)^n\cos(2\pi\delta f n\Delta+\phi)\\
- &=\cos(2\pi(f_c-\delta f)n\Delta-\phi).
-\end{aligned}
+ =\cos(2\pi(f_c-\delta f)n\Delta-\phi).
 \]
-This misidentification of a frequency from its samples is
-called \emph{aliasing}.
+This misidentification from discrete samples is called \emph{aliasing}.
 \begin{center}
 \begin{tikzpicture}[x=.95cm,y=.8cm,font=\small]
 \draw[->] (0,0)--(7.7,0) node[right]{$t/\Delta$};
@@ -857,7 +718,9 @@ Hence on the band,
                                       g_ne^{-in\pi\omega/\Omega}.
 \]
 Outside the band the actual transform is zero, not the
-periodic extension represented by the Fourier series.
+periodic extension represented by the Fourier series. Multiply that
+periodic extension by the top hat on \([-\Omega,\Omega]\) to recover
+the original spectrum.
 
 Substitute this expansion into the inverse transform:
 \[
@@ -876,18 +739,9 @@ For \(s\ne0\), the integral is
 \]
 at zero it is \(1\). Taking \(s=t-n\Delta\) gives the result.
 
-To justify substitution, let \(S_M\) be the partial Fourier
-series of the spectrum for \(|n|\le M\). Completeness of
-the Fourier modes gives \(S_M\to\widetilde g\) in \(L^2\)
-on the band. The error in the inverse integral is bounded by
-\[
- \frac1{2\pi}\left|\int_{-\Omega}^{\Omega}
-           (\widetilde g-S_M)e^{i\omega t}\,d\omega\right|
- \leq\frac{\sqrt{2\Omega}}{2\pi}
-                 \|\widetilde g-S_M\|_2\to0,
-\]
-independently of \(t\). Thus the symmetric partial sums
-converge uniformly to \(g\).
+The partial Fourier series converges in \(L^2\) on the band;
+Cauchy--Schwarz then gives convergence of the inverse integrals
+uniformly in \(t\).
 \end{proof}
 
 The reconstruction uses shifted copies of the sinc function,
@@ -984,49 +838,30 @@ The approximation to the continuous transform is
 \(\widetilde h(\omega_n)\simeq\Delta H_n\), subject to
 the quadrature and truncation assumptions.
 
-\paragraph{Proof of the inverse.}
-For \(0\le m,l<N\), the finite orthogonality relation is
-\[
- \sum_{n=0}^{N-1}e^{2\pi i(m-l)n/N}=N\delta_{ml}.
-\]
-If \(m=l\), all terms are one. Otherwise put
-\(z=e^{2\pi i(m-l)/N}\), so \(z\ne1\) and \(z^N=1\).
-The geometric sum is \((1-z^N)/(1-z)=0\).
-Substituting the forward transform into the proposed inverse,
-\[
-\begin{aligned}
- \frac1N\sum_{n=0}^{N-1}H_ne^{2\pi imn/N}
- &=\frac1N\sum_{l=0}^{N-1}h_l
-                 \sum_{n=0}^{N-1}e^{2\pi i(m-l)n/N}\\
- &=\sum_{l=0}^{N-1}h_l\delta_{ml}=h_m.
-\end{aligned}
-\]
-Equivalently, view \(H=Dh\) as a matrix equation with
-\(D_{nm}=e^{-2\pi inm/N}\). Orthogonality says
+The matrix of the DFT is \(D_{nm}=e^{-2\pi inm/N}\).
+By orthogonality of the roots of unity,
 \[
  (D^\dagger D)_{ml}
-     =\sum_{n=0}^{N-1}D_{nm}^*D_{nl}=N\delta_{ml}.
+ =\sum_{n=0}^{N-1}e^{2\pi i(m-l)n/N}=N\delta_{ml}.
 \]
-Thus \(D^{-1}=D^\dagger/N\), so the normalized DFT
-matrix \(D/\sqrt N\) is unitary.
+Thus \(D^{-1}=D^\dagger/N\). For example, for \(N=4\) the
+primitive root is \(-i\), and
+\[
+ D=\begin{pmatrix}
+ 1&1&1&1\\
+ 1&-i&-1&i\\
+ 1&-1&1&-1\\
+ 1&i&-1&-i
+ \end{pmatrix}.
+\]
 
-\paragraph{Frequency bins and real data.}
+\paragraph{Frequency bins.}
 Since \(e^{2\pi i m}=1\) for integer \(m\), the DFT is
 periodic in \(n\) with period \(N\). The modes \(n>N/2\)
 are equivalently negative frequencies
 \((n-N)/(N\Delta)\). When \(N\) is even there is just one
 Nyquist bin, \(n=N/2\), representing either sign of the
-Nyquist frequency. For example,
-\[
-\begin{array}{c|rrrrrrrr}
- n\ (N=8)&0&1&2&3&4&5&6&7\\ \hline
- N\Delta f&0&1&2&3&\pm4&-3&-2&-1
-\end{array}
-\]
-For real samples, conjugating the DFT sum gives
-\(H_{(-n)\bmod N}=H_n^*\). In particular \(H_0\) and,
-for even \(N\), \(H_{N/2}\) are real.
-
+Nyquist frequency.
 The inverse formula constructs a trigonometric interpolant,
 \[
  p(t)=\frac1N\sum_{n=0}^{N-1}H_ne^{2\pi int/(N\Delta)},
@@ -1039,4 +874,13 @@ real interpolant. Such a finite interpolant is periodic
 with period \(N\Delta\); it need not coincide with the
 original continuous signal between samples.
 
-\textit{Exercise.} Establish Parseval’s identity for the discrete Fourier transform.
+\textit{Exercise.} Establish Parseval's identity:
+\[
+ \boxed{\sum_{m=0}^{N-1}|h_m|^2=\frac1N\sum_{n=0}^{N-1}|H_n|^2.}
+\]
+The discrete convolution theorem (indices taken modulo \(N\)) is
+\[
+ \boxed{c_k=\sum_{m=0}^{N-1}g_mh_{(k-m)\bmod N}
+ \quad\Longleftrightarrow\quad C_n=G_nH_n,}
+\]
+where \(C_n,G_n,H_n\) are the respective DFTs.

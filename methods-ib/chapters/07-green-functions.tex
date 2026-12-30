@@ -103,21 +103,9 @@ where
  \xi(1-x),&x\geq\xi.
  \end{cases}}
 \]
-The factor \(-mg/T\) carries all the dependence on the strength
-of the load. The function \(G\) depends only on the positions
-of the source and observation point, and on the fixed-end
-geometry. It is the response to a unit source for \(-d^2/dx^2\),
-rather than literally the displacement caused by a mass of one
-unit (which includes the physical factor \(-g/T\)).
-
-Indeed, \(G\) is continuous and has left and right slopes
-\(1-\xi\) and \(-\xi\). By the distributional jump formula of
-Section 6,
-\[
- [G_x]_\xi=-1,\qquad -G_{xx}(x,\xi)=\delta(x-\xi).
-\]
-It also vanishes at both endpoints. Thus
-\(-y''=-(mg/T)\delta(x-\xi)\), as expected.
+The factor \(-mg/T\) is the source strength. The kernel \(G\)
+is the response to a unit source for \(-d^2/dx^2\): it vanishes at
+both endpoints, is continuous at \(\xi\), and has slope jump \(-1\).
 
 \subsubsection{From point loads to distributed loads}
 
@@ -164,8 +152,8 @@ Consider a second-order linear differential operator on
 \]
 Assume the coefficients are sufficiently smooth on \([a,b]\)
 and impose homogeneous Dirichlet data \(y(a)=y(b)=0\).
-More generally, the construction below works for separated
-linear homogeneous endpoint conditions.
+Assume the associated homogeneous boundary value problem has only the
+zero solution.
 
 \begin{defi}[Green's function]
 For each \(\xi\in(a,b)\), a Green's function for
@@ -189,28 +177,15 @@ homogeneous boundary conditions is
 \]
 \end{prop}
 \begin{proof}
-The mechanism is the identity
-\(f(x)=\int_a^b \delta(x-\xi)f(\xi)\,d\xi\).
-By linearity, the response to this superposition of sources is
-the corresponding superposition of responses. Applying
-\(\mathcal L_x\) to the proposed solution under the integral,
-in the distributional sense, gives
+Apply the operator under the integral:
 \[
  \mathcal L y=\int_a^b\mathcal L_xG(x,\xi)f(\xi)\,d\xi
  =\int_a^b\delta(x-\xi)f(\xi)\,d\xi=f(x).
 \]
 The boundary conditions hold because each \(G(\,\cdot\,,\xi)\)
-satisfies them. Uniqueness follows by subtracting any two
-solutions. A direct classical verification by differentiating
-the split integral is given below.
+satisfies them. Uniqueness follows by subtracting two solutions.
 \end{proof}
-
-Thus \(\mathcal L^{-1}\) is an integral operator on the source,
-with kernel \(G\). It is the continuous analogue of a matrix
-inverse: the response to the unit source \(\delta(x-\xi)\)
-plays the role of a column of the inverse matrix. Importantly,
-the inverse depends not merely on the differential expression
-\(\mathcal L\), but also on the boundary conditions.
+Thus \(\mathcal L^{-1}\) is an integral operator with kernel \(G\).
 
 \subsubsection{Matching conditions at the source}
 
@@ -236,30 +211,13 @@ where \([G]_\xi=G(\xi^+,\xi)-G(\xi^-,\xi)\) and similarly
 for the derivative.
 \end{prop}
 \begin{proof}
-If \(G\) jumped at \(\xi\), its first distributional derivative
-would contain \([G]_\xi\delta\); its second would contain
-\([G]_\xi\delta'\). Using the jump formulas,
-\[
- \begin{aligned}
- G_x&=(G_x)_{\mathrm{pw}}+[G]_\xi\delta,\\
- G_{xx}&=(G_{xx})_{\mathrm{pw}}+[G_x]_\xi\delta
-                          +[G]_\xi\delta'.
- \end{aligned}
-\]
-Even with a variable leading coefficient, the coefficient of
-\(\delta'\) in \(\mathcal L G\) is
-\(\alpha(\xi)[G]_\xi\): the identity
-\(\alpha(x)\delta'(x-\xi)=\alpha(\xi)\delta'(x-\xi)
--\alpha'(\xi)\delta(x-\xi)\) from Section 6 determines
-the accompanying delta term. The lower-order terms cannot
-cancel a \(\delta'\). Since the right-hand side has none,
-\(\alpha(\xi)[G]_\xi=0\), so \(G\) is continuous.
-The only remaining singular contribution is
-\(\alpha(\xi)[G_x]_\xi\delta(x-\xi)\). Matching the unit
-source gives the desired jump.
-\end{proof}
+If \(G\) jumped at \(\xi\), then \(G_x\) would contain
+\([G]_\xi\delta\) and \(G_{xx}\) would contain \([G]_\xi\delta'\).
+The coefficient of \(\delta'\) in \(\mathcal L G\) would be
+\(\alpha(\xi)[G]_\xi\), which must vanish since the right-hand
+side contains only a delta. Thus \(G\) is continuous.
 
-The derivative condition can also be obtained by integrating the
+To determine the derivative jump, integrate the
 equation across the source. For sufficiently smooth coefficients,
 two integrations by parts give
 \[
@@ -276,6 +234,7 @@ the interval shrinks. By continuity of \(G,\alpha,\beta,\alpha'\),
 the second boundary contribution also tends to zero, leaving
 \(\alpha(\xi)[G_x]_\xi=1\). Thus the unit integral of the
 source forces a jump in the first derivative, not in \(G\).
+\end{proof}
 
 \begin{center}
 \begin{tikzpicture}[font=\footnotesize,x=1.05cm,y=.95cm]
@@ -307,16 +266,9 @@ the endpoint conditions:
 \[
  \mathcal L y_\pm=0,\qquad y_-(a)=0,\quad y_+(b)=0.
 \]
-For instance, if \(y_1,y_2\) form a basis of homogeneous
-solutions, then \(y_-=y_2(a)y_1-y_1(a)y_2\) satisfies the
-left condition. The analogous combination at \(b\) satisfies
-the right condition. Neither combination is identically zero,
-since the two basis functions cannot both vanish at the same
-point (their Wronskian would vanish).
-
-The left endpoint condition restricts the two-dimensional
-solution space to one dimension, spanned by \(y_-\).
-Similarly the right condition leaves the span of \(y_+\).
+Choose these as suitable linear combinations of any two independent
+homogeneous solutions. Each endpoint condition leaves a one-dimensional
+space of solutions.
 Consequently seek
 \[
  G_-(x,\xi)=C(\xi)y_-(x),\qquad
@@ -342,19 +294,9 @@ and determinant
  W(\xi)=y_-(\xi)y_+'(\xi)-y_-'(\xi)y_+(\xi).
 \]
 
-\begin{prop}[Nonvanishing of the Wronskian]
-If the homogeneous boundary value problem has only the zero
-solution, then \(y_-,y_+\) are independent and \(W(x)\ne0\)
-for all \(x\in[a,b]\).
-\end{prop}
-\begin{proof}
-Dependence would mean that the same nonzero homogeneous
-solution satisfies both endpoint conditions, contrary to the
-assumption. If \(W(x_0)=0\), some nontrivial linear combination
-of \(y_-,y_+\) would have both value and derivative zero at
-\(x_0\). Uniqueness for the homogeneous initial value problem
-would make this combination identically zero, a contradiction.
-\end{proof}
+The solutions \(y_-,y_+\) are independent; otherwise a nonzero
+homogeneous solution would satisfy both endpoint conditions.
+Their Wronskian is therefore nonzero.
 
 Thus the matching system is invertible. By Cramer's rule,
 \[
@@ -402,36 +344,6 @@ Therefore
 Compare variation of parameters: each integral supplies a
 coefficient of a complementary function, with its limits
 chosen to enforce the endpoint data.
-
-\paragraph{Classical verification.}
-Let the first and second integrals in this formula be \(I_-\)
-and \(I_+\), respectively. The fundamental theorem of calculus
-gives
-\[
- I_-'=\frac{y_-f}{\alpha W},\qquad
- I_+'=-\frac{y_+f}{\alpha W}.
-\]
-Consequently
-\[
- y'=y_+'I_-+y_-'I_++\underbrace{y_+I_-'+y_-I_+'}_{=0}.
-\]
-The cancellation of moving-limit terms expresses continuity of
-the kernel at \(x=\xi\). Differentiating again,
-\[
- \begin{aligned}
- y''&=y_+''I_-+y_-''I_++y_+'I_-'+y_-'I_+'\\
- &=y_+''I_-+y_-''I_+
-             +\frac{(y_-y_+'-y_-'y_+)f}{\alpha W}\\
- &=y_+''I_-+y_-''I_++f/\alpha.
- \end{aligned}
-\]
-Hence
-\[
- \mathcal L y=I_-\mathcal L y_++I_+\mathcal L y_-+f=f.
-\]
-At \(a\), \(I_-(a)=0\) and \(y_-(a)=0\); at \(b\),
-\(I_+(b)=0\) and \(y_+(b)=0\). This proves existence of
-the classical solution under the stated uniqueness assumption.
 
 \subsubsection{Reciprocity and self-adjointness}
 
@@ -494,11 +406,7 @@ The bracket is \(\sinh1\) by the addition formula. Hence
  C=-\frac{\sinh(1-\xi)}{\sinh1},\qquad
  D=-\frac{\sinh\xi}{\sinh1}.
 \]
-Equivalently the Wronskian is
-\[
- W=-\sinh x\cosh(1-x)-\cosh x\sinh(1-x)=-\sinh1.
-\]
-Both methods give
+Hence
 \[
  \boxed{G(x,\xi)=-\frac1{\sinh1}
  \begin{cases}
@@ -506,9 +414,6 @@ Both methods give
  \sinh\xi\,\sinh(1-x),&x\geq\xi.
  \end{cases}}
 \]
-The kernel is negative inside the square \(0<x,\xi<1\).
-This sign is consistent with the solution of \(y''-y=1\)
-being negative in the interior.
 
 \begin{center}
 \begin{tikzpicture}[x=6.2cm,y=5cm,font=\footnotesize]
@@ -529,7 +434,7 @@ being negative in the interior.
 Each satisfies the same endpoint conditions and unit slope jump.
 \end{center}
 
-The general solution of the BVP is
+The solution of the BVP is
 \[
  \begin{aligned}
  y(x)=-\frac{\sinh(1-x)}{\sinh1}
@@ -538,14 +443,6 @@ The general solution of the BVP is
        &\int_x^1\sinh(1-\xi)f(\xi)\,d\xi.
  \end{aligned}
 \]
-As a check, for \(f=1\) the integrals are
-\(\cosh x-1\) and \(\cosh(1-x)-1\). Using the hyperbolic
-addition identities,
-\[
- y(x)=-1+\frac{\sinh(1-x)+\sinh x}{\sinh1}
-      =-1+\frac{\cosh(x-\tfrac12)}{\cosh(\tfrac12)}.
-\]
-This satisfies \(y''-y=1\) and both endpoint conditions.
 \end{eg}
 
 \subsubsection{Inhomogeneous boundary conditions}
@@ -561,14 +458,6 @@ Consequently
 \[
  \boxed{y(x)=y_b(x)+\int_a^bG(x,\xi)f(\xi)\,d\xi.}
 \]
-A homogeneous-equation solution with prescribed endpoint values
-exists under the uniqueness assumption: the linear map from
-the two-dimensional homogeneous solution space to its two
-endpoint values has trivial kernel, hence is bijective.
-Alternatively one may use any sufficiently smooth function
-\(w\) fitting the boundary data; the price is a modified
-source \(f-\mathcal L w\).
-
 \begin{eg}
 For \(y''-y=f\) with \(y(0)=0,\ y(1)=1\), the
 homogeneous-equation solution is \(y_b=\sinh x/\sinh1\):
@@ -597,21 +486,6 @@ The junction conditions for a unit delta source are
 \]
 For \(n=1\) only the second condition remains.
 \end{prop}
-\begin{proof}
-Repeated application of the derivative formula in Section 6
-gives
-\[
- D^nG=(G^{(n)})_{\mathrm{pw}}+
- \sum_{j=0}^{n-1}[G^{(j)}]_\xi\delta^{(n-1-j)}(x-\xi).
-\]
-The highest delta derivative, \(\delta^{(n-1)}\), can come only
-from the leading term, so its coefficient
-\(\alpha(\xi)[G]_\xi\) must vanish if \(n>1\).
-Proceed successively down the derivative orders: each step
-forces the next jump \([G^{(j)}]_\xi\) to vanish, until only the
-coefficient of \(\delta\) remains.
-Matching it to one proves the last condition.
-\end{proof}
 The \(n\) junction conditions together with the \(n\) boundary
 conditions determine the \(2n\) constants of the two homogeneous
 pieces, provided the associated homogeneous BVP is invertible.
@@ -699,30 +573,13 @@ The unique kernel is
  \boxed{G(t,\tau)=H(t-\tau)
        \frac{v(t;\tau)}{\alpha(\tau)v_t(\tau;\tau)}.}
 \]
-In particular, for any independent homogeneous solutions
-\(y_1,y_2\), take
-\[
- v(t;\tau)=y_1(\tau)y_2(t)-y_2(\tau)y_1(t).
-\]
-This combination vanishes at \(\tau\), and its derivative
-there is \(W(\tau)=y_1(\tau)y_2'(\tau)-y_1'(\tau)y_2(\tau)\).
-Thus
-\[
- \boxed{G(t,\tau)=H(t-\tau)
- \frac{y_1(\tau)y_2(t)-y_2(\tau)y_1(t)}
-      {\alpha(\tau)W(\tau)}.}
-\]
 The solution is then
 \[
  \boxed{y(t)=\int_a^tG(t,\tau)f(\tau)\,d\tau.}
 \]
 The upper limit is \(t\), not an independent endpoint \(b\):
 sources later than the observation time have no effect.
-This is causality built into the IVP. Differentiating the
-integral, the first moving-limit term is zero because
-\(G(t,t)=0\). On differentiating again it contributes
-\(G_t(t^+,t)f(t)=f(t)/\alpha(t)\), just the term needed to
-recover the source in \(\mathcal L y=f\).
+This is causality built into the IVP.
 
 \begin{eg}[An impulse for \(y''-y=f\)]
 With zero initial data at \(t=0\), the left piece vanishes.
@@ -738,9 +595,6 @@ since \(\alpha=1\). Therefore
  G(t,\tau)=H(t-\tau)\sinh(t-\tau),\qquad
  \boxed{y(t)=\int_0^t\sinh(t-\tau)f(\tau)\,d\tau.}
 \]
-For a constant forcing \(f=1\) this gives
-\(y=\cosh t-1\), which directly satisfies the equation
-and the zero initial conditions.
 \end{eg}
 
 \begin{center}
@@ -755,14 +609,6 @@ and the zero initial conditions.
 \node[right] at (2.32,.8){$\sinh(t-\tau)$};
 \end{tikzpicture}
 \end{center}
-
-Notice the contrast with the BVP for the same operator:
-the fixed-end kernel is nonzero on both sides of the source,
-symmetric and negative; the zero-initial-data kernel is
-zero before the source, generally grows afterwards and
-is not symmetric. The operator alone does not determine the
-inverse. Nonzero initial data can be treated by adding
-the homogeneous IVP solution with the given initial values.
 
 When the coefficients of \(\mathcal L\) are constant,
 the response depends only on \(t-\tau\): write
