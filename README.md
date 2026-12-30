@@ -56,6 +56,8 @@ Coverage measures the breadth of the prepared notes, **not** the proportion of m
 | Vectors and Matrices | `██████████` 100% | In progress | [TeX](vectors-and-matrices/main.tex) | [TeX](outlines/vectors-and-matrices.tex) |
 | Groups | `██████████` 100% | In progress | [TeX](groups/main.tex) | [TeX](outlines/groups.tex) |
 
+**[Vector & Matrix Review](vectors-and-matrices-review/main.tex)** — a separate notebook for handwritten revision notes. Build it with `make vectors-and-matrices-review`.
+
 #### Lent — prepared for the next study phase (4/4 drafts prepared)
 
 | Subject | Prepared notes | Actual study (current pass) | Source | Outline |
