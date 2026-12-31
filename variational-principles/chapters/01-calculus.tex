@@ -4,25 +4,14 @@
 
 \subsection{Motivation: shortest paths}
 
-The shortest path between two points in the plane is a straight line;
-on a sphere it is a shorter arc of a great circle (not unique for
-antipodal points). On a general surface the corresponding problem is
-to determine a curve of least length among curves lying on the surface.
-
-For a differentiable parametrized curve $\mathbf r(t)$, $a\le t\le b$,
-the local displacement is $\mathbf r'(t)\,dt$. Thus its length is
+How does the shortest path between two points change when the
+points lie in the plane, on a sphere, or on a general curved surface?
+For a plane curve given by $\mathbf r(x)=(x,y(x))$ with fixed endpoints
+at $x=a,b$, its length is
 \[
- L[\mathbf r]=\int_a^b|\mathbf r'(t)|\,dt.
+ \boxed{L[y]=\int_a^b|\mathbf r'(x)|\,dx
+            =\int_a^b\sqrt{1+y'(x)^2}\,dx.}
 \]
-In the plane, a curve which is a graph can be parametrized by its
-horizontal coordinate, $\mathbf r(x)=(x,y(x))$. Then
-\[
- \boxed{L[y]=\int_a^b\sqrt{1+y'(x)^2}\,dx.}
-\]
-The endpoint conditions are $y(a)=A$ and $y(b)=B$ for the two
-prescribed endpoints. Each choice of the entire function $y$ produces
-one real number $L[y]$.
-
 \begin{defi}
 A \emph{functional} is a map from a class of functions to the real
 numbers. In an extremum problem the admissible class incorporates
@@ -55,16 +44,9 @@ $y_0$ minimizes length among them.
 \subsection{Review of stationary points}
 
 Let $f:U\subseteq\mathbb R^n\to\mathbb R$, with $U$ open.
-The first-order information at $\mathbf a$ is encoded by the
-gradient. In a direction $h\in\mathbb R^n$, the chain rule gives
-\[
- \left.\frac{d}{dt}f(\mathbf a+th)\right|_{t=0}
- =\nabla f(\mathbf a)\cdot h.
-\]
-At a local extremum in the interior of $U$, the one-variable
-restriction $t\mapsto f(\mathbf a+th)$ has an extremum at $0$,
-so its derivative vanishes for every $h$. Taking the coordinate
-directions (or $h=\nabla f(\mathbf a)$) gives $\nabla f(\mathbf a)=0$.
+At an interior local extremum $\mathbf a$, each restriction
+$t\mapsto f(\mathbf a+th)$ has derivative
+$\nabla f(\mathbf a)\cdot h=0$ at $t=0$. Hence $\nabla f(\mathbf a)=0$.
 
 \begin{defi}
 A point $\mathbf a\in U$ is \emph{stationary} if
@@ -80,12 +62,15 @@ first remaining terms of the Taylor expansion.
 
 \subsection{Classification by the Hessian}
 
-Suppose $f\in C^2(U)$. The Hessian matrix is
+Suppose $f\in C^3(U)$. Its Hessian is
 \[
  H(\mathbf a)_{ij}=\frac{\partial^2f}
  {\partial x_i\partial x_j}(\mathbf a).
 \]
-At a stationary point, Taylor expansion gives\[ f(\mathbf a+h)-f(\mathbf a)=\tfrac12 h^TH(\mathbf a)h+O(|h|^3), \qquad f\in C^3(U).\]
+At a stationary point the linear term vanishes, so Taylor expansion gives
+\[
+ f(\mathbf a+h)-f(\mathbf a)=\tfrac12 h^TH(\mathbf a)h+O(|h|^3).
+\]
 
 At a stationary point, translate the coordinate origin to $\mathbf a$.
 Then with $h=\mathbf x-\mathbf a$ the quadratic term is
@@ -95,7 +80,6 @@ orthonormal eigenvectors of $H(\mathbf a)$:
 \[
  H'=R^THR=\operatorname{diag}(\lambda_1,\ldots,\lambda_n).
 \]
-If desired, changing the sign of one eigenvector ensures $\det R=1$.
 Writing $h=Rh'$ in components gives
 \[
  \begin{aligned}
@@ -108,10 +92,9 @@ Writing $h=Rh'$ in components gives
 Since $|h|=|h'|$, the local increment in principal-axis coordinates is
 \[
  f(\mathbf a+Rh')-f(\mathbf a)
- =\tfrac12\sum_{k=1}^n\lambda_k(h'_k)^2+o(|h'|^2).
+ =\tfrac12\sum_{k=1}^n\lambda_k(h'_k)^2+O(|h'|^3).
 \]
-The eigenvectors give the independent directions of curvature
-and the eigenvalues give the curvature along those directions.
+Along a unit eigenvector, the corresponding eigenvalue is the second directional derivative.
 
 \begin{prop}[Classification of stationary points]
 At a stationary point $\mathbf a$, let $\lambda_1,\ldots,\lambda_n$
@@ -122,7 +105,7 @@ be the eigenvalues of $H(\mathbf a)$.
  \item If there are eigenvalues of both signs, then $\mathbf a$ is a saddle.
 \end{enumerate}
 If there is a zero eigenvalue and no eigenvalues of opposite signs,
-the test is in general inconclusive.
+higher-order terms may be needed.
 \end{prop}
 
 \begin{center}
@@ -181,7 +164,10 @@ Thus no explicit diagonalization is needed for classification:
 The directions of increase and decrease, however, are
 particularly transparent in the eigenbasis.
 
-\subsubsection{Degenerate stationary points} If an eigenvalue is zero and the remaining eigenvalues do not have opposite signs, higher-order terms may be needed.
+A local minimum compares the values of $f$ only in some neighbourhood
+of $\mathbf a$, whereas a global minimum compares them throughout the
+domain. If attained, a global minimum lies either at an interior
+stationary point or at an included boundary point.
 
 \begin{eg}[Classifying all stationary points]
 Let $f(x,y)=x^3+y^3-3xy$. The stationarity equations are
@@ -212,12 +198,3 @@ Nevertheless along $y=0$ the function is $x^3$, which is
 unbounded both above and below. There is neither a global minimum
 nor a global maximum.
 \end{eg}
-
-\subsection{Local versus global extrema}
-
-A local minimum compares the values of $f$ only in some neighbourhood
-of $\mathbf a$, whereas a global minimum compares them throughout the
-domain. The global minimum, if attained, lies either at an interior
-stationary point or on the boundary (if included). On a compact
-domain continuity ensures existence of both global extrema, but
-the derivative condition need not hold at a boundary extremum.

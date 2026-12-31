@@ -17,10 +17,6 @@ A set $U\subseteq\mathbb R^n$ is convex if
 \]
 Thus the entire segment joining any two points of $U$ lies in $U$.
 \end{defi}
-The requirement concerns segments, not the existence of some
-continuous path between the points. For example a ball, an affine
-subspace and a half-space are convex, whereas an annulus is not.
-
 \begin{center}
 \begin{tikzpicture}[scale=.9]
  \fill[gray!15] (0,0) ellipse (1.65 and 1.05);
@@ -59,7 +55,7 @@ A chord is the segment connecting the graph points $(x,f(x))$
 and $(y,f(y))$ in $\mathbb R^{n+1}$. At
 $z=(1-t)x+ty$, the height of this chord is
 $(1-t)f(x)+tf(y)$. Convexity says that the graph point $(z,f(z))$
-lies on or below the chord. It says nothing about the sign of $f$.
+lies on or below the chord.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.02,>=stealth]
@@ -81,14 +77,6 @@ lies on or below the chord. It says nothing about the sign of $f$.
    {\scriptsize $(1-t)f(x)+tf(y)$};
 \end{tikzpicture}
 \end{center}
-A useful equivalent point of view is to restrict $f$ to segments:
-for every $x,y\in U$, the one-variable function
-$g(t)=f(x+t(y-x))$ is convex on $[0,1]$ if and only if $f$ is convex
-on $U$. To see the forward implication, apply the chord inequality
-to the two points on the same segment corresponding to arbitrary
-parameters $t_1,t_2$. Conversely, the chord inequality for $g$
-between $0$ and $1$ is the defining inequality for $f$.
-
 \begin{eg}
 For $f(x)=x^2$,
 \[
@@ -218,57 +206,19 @@ $\theta\in(0,1)$,
 is nonnegative for a differentiable convex function.
 \end{center}
 
-\subsubsection{Global minimization and uniqueness}
-
-\begin{cor}[Global minima of differentiable convex functions]
-On an open convex domain, a stationary point of a differentiable
-convex function is a global minimum. If $f$ is strictly convex,
-the minimum is unique whenever it exists.
+\begin{cor}
+A stationary point of a differentiable convex function on an open
+convex domain is a global minimum.
 \end{cor}
 \begin{proof}
-At a stationary point $a$, the first-order inequality becomes
-\[
- f(y)\ge f(a)+\underbrace{\nabla f(a)}_{=0}\cdot(y-a)=f(a)
- \qquad(y\in U).
-\]
-If two distinct points $a,b$ achieved the same minimum $m$,
-strict convexity would give
-\[
- f\bigl(\tfrac12(a+b)\bigr)<\tfrac12 f(a)+\tfrac12 f(b)=m,
-\]
-a contradiction.
+If $\nabla f(a)=0$, the tangent inequality gives $f(y)\ge f(a)$ for every $y\in U$.
 \end{proof}
-The converse to the first statement follows from ordinary calculus:
-an interior global minimum is stationary for a differentiable
-function. Thus on such a domain, for convex functions the
-stationarity equation is both necessary and sufficient.
-Existence is separate: $e^x$ on $\mathbb R$ is strictly convex
-but has only an unattained infimum $0$.
 
-Even without differentiability, a local minimum of a convex function
-on a convex domain is global. Indeed, if $f(y)<f(a)$ at some $y$,
-then all points $a+t(y-a)$ with sufficiently small $t>0$ satisfy
-\[
- f(a+t(y-a))\le (1-t)f(a)+tf(y)<f(a),
-\]
-contradicting local minimality. This argument also applies at
-included boundary points.
-
-\paragraph{Strict convexity.}
-For a differentiable strictly convex $f$, the tangent inequality
-is strict for $x\ne y$. Otherwise, if equality held at $y$,
-the chord would coincide with the tangent plane along the segment.
-At an interior point $z$ of that segment, strict convexity would
-put $f(z)$ below the tangent plane, a contradiction.
-Adding the two strict tangent inequalities gives
-\[
- (\nabla f(y)-\nabla f(x))\cdot(y-x)>0\qquad(x\ne y).
-\]
-In particular $\nabla f(y)\ne\nabla f(x)$ for distinct points:
-the gradient of a differentiable strictly convex function is
-injective. This fact will be useful in the Legendre transform,
-where a conjugate variable is defined by $p=\nabla f(x)$.
-The result does not say that every $p$ occurs.
+In one dimension gradient monotonicity says that $f'$ is non-decreasing.
+For strictly convex $f$, the tangent inequality is strict at distinct points:
+equality at $y\ne x$ would put the chord on the tangent plane, so strict
+convexity would put the graph below that plane in the interior of the
+segment. This strict inequality is used in the Legendre transform.
 
 \subsection{Second-order characterisation}
 
@@ -303,46 +253,18 @@ allows sufficiently small displacements in any direction.
 Equivalently, if $h$ were an eigenvector of negative eigenvalue,
 the leading term would be negative and dominate the remainder.
 
-$(\Leftarrow)$ Take $x,y\in U$, put $d=y-x$, and differentiate
-the gradient along the segment:
+$(\Leftarrow)$ In one dimension, $f''\ge0$ implies that $f'$ is
+non-decreasing by integrating $f''$ between two points.
+The first-order theorem then gives convexity. For a segment in $U$,
+put $g(t)=f(x+t(y-x))$. Its second derivative is
 \[
- \frac{d}{dt}\nabla f(x+td)=H_f(x+td)d.
+ g''(t)=(y-x)^TH_f(x+t(y-x))(y-x).
 \]
-Integrating gives
-\[
- \begin{aligned}
- d\cdot[\nabla f(y)-\nabla f(x)]
- &=\int_0^1d^TH_f(x+td)d\,dt\ge0.
- \end{aligned}
-\]
-Thus the gradient is monotone and the first-order theorem yields
-convexity. This proves the implication in arbitrary dimension,
-extending the lecture's one-dimensional argument.
-
-If $H_f$ is positive definite everywhere, then for distinct
-$x,y$ the restriction $g(t)=f(x+td)$ satisfies
-\[
- g''(t)=d^TH_f(x+td)d>0.
-\]
-For $0<t<1$, the mean value theorem applied to $[0,t]$ and
-$[t,1]$ gives
-\[
- \frac{g(t)-g(0)}{t}<\frac{g(1)-g(t)}{1-t}
-\]
-since $g'$ is strictly increasing. Rearranging gives the strict
-chord inequality.
+The one-dimensional argument gives the chord inequality along the
+segment. If $H_f$ is positive definite and $x\ne y$, then $g''>0$,
+so the slopes on either side of any interior point are strictly
+ordered and the chord inequality is strict.
 \end{proof}
-
-The second-order tangent remainder can also be written exactly:
-\[
- \boxed{\begin{aligned}
- f(y)-f(x)-\nabla f(x)\cdot d
- =\int_0^1(1-t)d^TH_f(x+td)d\,dt .
- \end{aligned}}
-\]
-This is the integral Taylor formula from Chapter 1 along the
-segment $d=y-x$. Unlike the approximation using $H_f(x)$
-at one endpoint, it captures the curvature along the entire segment.
 
 \begin{eg}[Checking the domain as well as the Hessian]
 On the convex domain $U=\{(x,y):x>0,\ y>0\}$, let
@@ -361,13 +283,7 @@ The determinant and trace are
  \operatorname{tr}H_f=\frac2{x^3y}+\frac2{xy^3}>0.
 \]
 Both eigenvalues are therefore positive throughout $U$, proving
-strict convexity. Alternatively, the quadratic form is
-\[
- h^TH_fh=\frac1{xy}
- \left[\left(\frac{h_1}{x}+\frac{h_2}{y}\right)^2
-       +\frac{h_1^2}{x^2}+\frac{h_2^2}{y^2}\right]>0
- \qquad(h\ne0).
-\]
+strict convexity.
 The larger set $\{(x,y):xy>0\}$ is not convex: the segment
 between $(1,1)$ and $(-1,-1)$ passes through the excluded origin.
 Although the Hessian is positive definite on each of its two
