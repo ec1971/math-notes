@@ -1,34 +1,12 @@
 % !TeX root = ../main.tex
 \section[Variational PDEs]{Variational problems and partial differential equations}
 \subsection{Euler--Lagrange equations for fields}
-Let $y:\Omega\subseteq\mathbb R^n\to\mathbb R$ have prescribed boundary values, and consider
+Let $\mathbf y:\Omega\subseteq\mathbb R^m\to\mathbb R^n$ and consider
 \[
- I[y]=\int_\Omega f(y,\partial_1 y,\ldots,\partial_n y,x)\,d^nx.
+ I[\mathbf y]=\int_\Omega f(\mathbf y,J,\mathbf x)\,d^mx,
+ \qquad J_{ai}=\partial_i y_a.
 \]
-Here $\Omega$ is a bounded domain with sufficiently regular boundary, and $y,f$ are sufficiently smooth to justify differentiation under the integral and integration by parts. Unlike a curve with one independent variable, the gradient has several independent first-derivative arguments. For example, in two dimensions $f=f(y,y_x,y_z,x,z)$ and $f_{y_x}$ is the partial derivative with respect to the argument corresponding to $y_x$, not a spatial derivative.
-
-For $y_\epsilon=y+\epsilon\eta$ with $\eta=0$ on $\partial\Omega$, Taylor expansion gives the linear coefficient $f_y\eta+f_{\partial_i y}\partial_i\eta$. Set $F_i=f_{\partial_i y}$. The multidimensional integration by parts is the identity
-\[
- F_i\partial_i\eta=\partial_i(F_i\eta)-\eta\partial_iF_i,
-\qquad
- \int_\Omega\partial_i(F_i\eta)\,d^nx=\int_{\partial\Omega}F_i\eta n_i\,dS,
-\]
-by the divergence theorem. Hence the first variation is
-\[
- \begin{aligned}
- \delta I&=\int_\Omega(f_y\eta+f_{\partial_i y}\partial_i\eta)\,d^nx\\
- &=\int_{\partial\Omega}\eta f_{\partial_i y}n_i\,dS+
- \int_\Omega(f_y-\partial_i f_{\partial_i y})\eta\,d^nx.
- \end{aligned}
-\]
-Repeated spatial indices are summed. The first term vanishes. The multidimensional fundamental lemma is proved as in one dimension: if the continuous coefficient of $\eta$ is positive or negative at an interior point, choose a nonnegative smooth bump supported in a small ball where its sign is fixed. Thus the coefficient vanishes everywhere, giving
-\[
- \boxed{\sum_i\partial_i\frac{\partial f}{\partial(\partial_i y)}
- =\frac{\partial f}{\partial y}.}
-\]
-For multiple fields $y_a$, one equation holds for each $a$.
-
-For $\mathbf y:\Omega\subseteq\mathbb R^m\to\mathbb R^n$, the integrand depends on the Jacobian $J_{ai}=\partial_i y_a$. In full, for $\mathbf y_\epsilon=\mathbf y+\epsilon\eta$ with $\eta_a=0$ on the boundary,
+Here $J$ is the $n\times m$ Jacobian of $\mathbf y$. For a variation $\mathbf y+\epsilon\eta$, with $\eta=0$ on $\partial\Omega$, the first-order change is
 \[
  \begin{aligned}
  \delta I&=\int_\Omega(f_{y_a}\eta_a+f_{J_{ai}}\partial_i\eta_a)\,d^mx\\
@@ -36,13 +14,11 @@ For $\mathbf y:\Omega\subseteq\mathbb R^m\to\mathbb R^n$, the integrand depends 
  +\int_\Omega(f_{y_a}-\partial_i f_{J_{ai}})\eta_a\,d^mx.
  \end{aligned}
 \]
-The repeated field and spatial indices are summed separately. Independent variations of each $y_a$ give
+Here $n_i$ are the components of the outward unit normal; repeated field and spatial indices are summed. Integration by parts uses the product rule and divergence theorem. The boundary term vanishes by the fixed boundary values; independent variations of each component give the generalised Euler--Lagrange equations
 \[
- f_{y_a}-\sum_{i=1}^m\partial_i f_{J_{ai}}=0,
- \qquad a=1,\ldots,n.
+ \boxed{f_{y_a}-\sum_{i=1}^m\partial_i f_{J_{ai}}=0,\qquad a=1,\ldots,n.}
 \]
-These are generally second-order PDEs. If the boundary value is free on a portion of $\partial\Omega$, the natural condition there is $n_i f_{\partial_i y}=0$.
-
+These are generally second-order PDEs.
 \subsection{Minimal surfaces}
 A minimal surface problem seeks a surface spanning a prescribed closed space curve. For a graph $z=h(x,y)$ over $D$, fixing the boundary curve fixes $h$ on $\partial D$. The parametrization $\mathbf r(x,y)=(x,y,h)$ has tangent vectors $(1,0,h_x)$ and $(0,1,h_y)$. Their cross product is $(-h_x,-h_y,1)$: multiplying it by $dx\,dy$ gives the oriented area element (upward normal). Its norm is $\sqrt{1+h_x^2+h_y^2}$, hence its area is
 \[
@@ -74,9 +50,7 @@ The Euler--Lagrange equation for a fixed boundary is
 \]
 This is a nonlinear second-order PDE.
 
-For small slopes, neglect the terms quadratic in $h_x,h_y$; the equation reduces to Laplace's equation $h_{xx}+h_{yy}=0$. A planar graph is a solution of the exact equation.
-
-It satisfies the boundary conditions only when the boundary curve lies in that plane. In the small-slope regime the approximately linear equation is the same Laplace equation studied in Vector Calculus.
+For small slopes, neglect the terms quadratic in $h_x,h_y$; the equation reduces to Laplace's equation $h_{xx}+h_{yy}=0$. A planar graph $h=ax+by+c$ solves the exact equation, but satisfies the boundary conditions only if the boundary curve lies in that plane.
 
 For a surface of revolution $h(x,y)=z(r)$, $r=\sqrt{x^2+y^2}$, the equation reduces to $rz^{\prime\prime}+z^{\prime}+(z^{\prime})^3=0$. Alternatively, $A[z]=2\pi\int r\sqrt{1+z^{\prime 2}}\,dr$, whose integrand is independent of $z$. The first integral is left for Example Sheet 1, Question 8.
 
@@ -99,8 +73,6 @@ $\int_0^\ell(\sqrt{1+y_x^2}-1)\,dx\simeq\frac12\int_0^\ell y_x^2\,dx$, so its po
 \[
  S[y]=\frac12\int_{t_1}^{t_2}\int_0^\ell(\rho y_t^2-Ty_x^2)\,dx\,dt.
 \]
-Here $\rho\,dx$ is the mass of the small element in the unperturbed string; $y_t$ is its transverse velocity. The tension energy is tension times the additional length to quadratic order, assuming small slopes and negligible longitudinal motion. In particular it is the \emph{quadratic} approximation to the mechanical action that leads to the linear wave equation.
-
 The field equation is obtained by varying the action with fixed spatial endpoints and fixed configurations at the initial and final times. Explicitly,
 \[
  \begin{aligned}
@@ -108,34 +80,19 @@ The field equation is obtained by varying the action with fixed spatial endpoint
  &=\int_{t_1}^{t_2}\int_0^\ell(-\rho y_{tt}+Ty_{xx})\eta\,dx\,dt,
  \end{aligned}
 \]
-The boundary terms discarded in the two integrations by parts are
-\[
- \left[\int_0^\ell\rho y_t\eta\,dx\right]_{t_1}^{t_2}
- -\int_{t_1}^{t_2}[Ty_x\eta]_0^\ell\,dt=0.
-\]
-The first vanishes because the endpoint configurations in time are fixed, and the second because the string is held fixed in space. For a free spatial endpoint the natural condition would instead be $Ty_x=0$. Thus stationarity gives
+Both boundary terms vanish because the endpoints in space and configurations at the initial and final times are fixed. Thus stationarity gives the wave equation
 \[
  \boxed{\rho y_{tt}=Ty_{xx},\qquad c=\sqrt{T/\rho}.}
 \]
-With $u=x-ct$, $v=x+ct$, the chain rule gives $\partial_t=-c\partial_u+c\partial_v$ and $\partial_x=\partial_u+\partial_v$. Thus
-\[
- \partial_t^2-c^2\partial_x^2=-4c^2\partial_u\partial_v.
-\]
-The wave equation is $y_{uv}=0$, giving $y=F(x-ct)+G(x+ct)$, a sum of right- and left-moving waves. The endpoint conditions impose $F(-ct)+G(ct)=0$ and $F(\ell-ct)+G(\ell+ct)=0$. For instance the standing waves $\sin(n\pi x/\ell)\cos(n\pi ct/\ell)$ satisfy both conditions; the general mode expansion is developed in IB Methods.
-
+Its general solution before imposing boundary conditions is $y=F(x-ct)+G(x+ct)$, a sum of right- and left-moving waves, obtained by changing variables to $u=x-ct$, $v=x+ct$ (see IA Differential Equations). The endpoint conditions restrict $F$ and $G$.
 \subsection{Maxwell's equations from an action}
-Two Maxwell equations are $\nabla\cdot\mathbf B=0$ and $\nabla\times\mathbf E=-\partial_t\mathbf B$. On $\mathbb R^3$ (with suitable regularity), the first allows a vector potential $\mathbf B=\nabla\times\mathbf A$. The second then gives
+Two Maxwell equations are $\nabla\cdot\mathbf B=0$ and $\nabla\times\mathbf E=-\partial_t\mathbf B$. On $\mathbb R^3$ (with suitable regularity and decay), the first allows a vector potential $\mathbf B=\nabla\times\mathbf A$. The second then gives
 $\nabla\times(\mathbf E+\partial_t\mathbf A)=0$, so the bracket is a negative gradient. Thus in terms of scalar and vector potentials $\phi,\mathbf A$,
 \[
  \mathbf E=-\nabla\phi-\partial_t\mathbf A,\qquad
  \mathbf B=\nabla\times\mathbf A.
 \]
-The vector identities $\nabla\cdot(\nabla\times\mathbf A)=0$ and $\nabla\times\nabla\phi=0$ imply
-\[
- \nabla\times\mathbf E=-\partial_t(\nabla\times\mathbf A)
- =-\partial_t\mathbf B.
-\]
-Thus the choice of potentials builds two of Maxwell's equations into the admissible fields. The equations $\nabla\cdot\mathbf B=0$ and $\nabla\times\mathbf E=-\partial_t\mathbf B$ hold identically. The remaining two equations follow from stationarity of
+Thus two of Maxwell's equations hold identically for these potentials. The remaining two equations follow from stationarity of
 \[
  S=\int dt\int d^3x\left(
  \tfrac{\varepsilon_0}{2}|\mathbf E|^2
@@ -143,7 +100,7 @@ Thus the choice of potentials builds two of Maxwell's equations into the admissi
  \right),
 \]
 where $\rho,\mathbf j$ are prescribed charge and current densities.
-Take smooth variations vanishing at the space-time boundary (or compactly supported in space). The variations of the fields are
+Take smooth variations vanishing at the space-time boundary (or compactly supported in space), with fixed configurations at the initial and final times. The variations of the fields are
 \[
  \delta\mathbf E=-\nabla\delta\phi-\partial_t\delta\mathbf A,
  \qquad \delta\mathbf B=\nabla\times\delta\mathbf A.
@@ -157,9 +114,6 @@ For the scalar variation, use $-\mathbf E\cdot\nabla\delta\phi=-\nabla\cdot(\mat
 \[
  \delta_\phi S=\int(\varepsilon_0\nabla\cdot\mathbf E-\rho)\delta\phi\,d^3x\,dt.
 \]
-For $\delta\mathbf A$, $\delta\mathbf E=-\partial_t\delta\mathbf A$ and
-$\delta\mathbf B=\nabla\times\delta\mathbf A$.
-
 The magnetic term can be checked in index notation:
 \[
  B_i\epsilon_{ijk}\partial_j\delta A_k
@@ -168,8 +122,7 @@ The magnetic term can be checked in index notation:
 \]
 Since $\epsilon_{ijk}=-\epsilon_{kji}$, the second term is $(\nabla\times\mathbf B)_k\delta A_k$. This gives the curl with the correct sign after the spatial divergence is discarded.
 
-The electric term is
-$-\mathbf E\cdot\partial_t\delta\mathbf A=-\partial_t(\mathbf E\cdot\delta\mathbf A)+\partial_t\mathbf E\cdot\delta\mathbf A$. The first term integrates to zero at the time boundaries. Integrate by parts in time and use $\nabla\cdot(\delta\mathbf A\times\mathbf B)=\mathbf B\cdot\nabla\times\delta\mathbf A-\delta\mathbf A\cdot\nabla\times\mathbf B$:
+For the electric term, integrate $-\mathbf E\cdot\partial_t\delta\mathbf A$ by parts in time. Discarding the boundary terms as before,
 \[
  \delta_{\mathbf A}S=\int\left(
  \varepsilon_0\partial_t\mathbf E-\frac1{\mu_0}\nabla\times\mathbf B+\mathbf j
@@ -180,8 +133,4 @@ The variations are independent; hence
  \boxed{\nabla\cdot\mathbf E=\frac{\rho}{\varepsilon_0},\qquad
  \nabla\times\mathbf B=\mu_0\mathbf j+\mu_0\varepsilon_0\partial_t\mathbf E.}
 \]
-Taking the divergence of the latter and using the former gives charge conservation:
-\[
- 0=\mu_0\nabla\cdot\mathbf j+\mu_0\varepsilon_0\partial_t(\nabla\cdot\mathbf E)
- =\mu_0(\nabla\cdot\mathbf j+\partial_t\rho).
-\]
+These are the other two Maxwell equations; hence the action principle recovers all four.
