@@ -1,35 +1,47 @@
 % !TeX root = ../main.tex
 \section{Constrained variation of functionals}
 \subsection{Integral constraints}
-Suppose $I[y]$ is to be made stationary subject to $J[y]=c$, with fixed endpoint conditions. If $\delta J[y;\cdot]$ is not the zero functional, then at a constrained stationary point there is a constant $\lambda$ such that
-\[
- \delta I[y;\eta]=\lambda\delta J[y;\eta]\quad\text{for every }\eta.
-\]
-
-Introduce the augmented functional
+To make $I[y]$ stationary subject to $J[y]=c$, introduce a constant Lagrange multiplier $\lambda$ and the augmented functional
 \[
  \Phi[y,\lambda]=I[y]-\lambda(J[y]-c).
 \]
-Stationarity with respect to $y$ gives $\delta I/\delta y-\lambda\delta J/\delta y=0$; stationarity with respect to $\lambda$ gives $J[y]=c$. Thus if $I=\int f\,dx$ and $J=\int g\,dx$, solve the Euler--Lagrange equation for $f-\lambda g$, together with the original constraint. Here $\lambda$ is one number because there is one scalar constraint. With several scalar constraints $J_1=c_1,\ldots,J_m=c_m$, introduce one constant multiplier per constraint provided their first variations are linearly independent. At a singular constraint the multiplier rule in this form need not apply.
-
-The augmented problem finds stationary pairs, not necessarily extrema of $\Phi$ jointly in $(y,\lambda)$: varying $\lambda$ is a way of imposing feasibility.
-\begin{eg}
-Minimise $\frac12\int_0^1 y'^2\,dx$ subject to $y(0)=y(1)=0$ and $\int_0^1 y\,dx=1$. The augmented integrand $\frac12 y'^2-\lambda y$ gives
+Assuming the first variation of $J$ is not identically zero, stationarity requires
 \[
- y''=-\lambda,\quad y=\frac{\lambda}{2}x(1-x).
+ \begin{aligned}
+ \text{w.r.t. }y:&\qquad \frac{\delta I}{\delta y}-\lambda\frac{\delta J}{\delta y}=0,\\
+ \text{w.r.t. }\lambda:&\qquad J[y]-c=0.
+ \end{aligned}
 \]
-In detail, $y''=-\lambda$ integrates to $y=-\lambda x^2/2+Ax+B$. The endpoint conditions give $B=0$, $A=\lambda/2$, and
+Thus if $I=\int f\,dx$ and $J=\int g\,dx$, solve Euler--Lagrange for $f-\lambda g$ with the original boundary conditions and constraint. There is one constant multiplier because there is one scalar constraint; stationarity of the augmented functional does not imply joint minimality.
+\begin{eg}
+Minimise $\frac12\int_0^1 y'^2\,dx$ subject to $y(0)=y(1)=0$ and $\int_0^1 y\,dx=1$. The augmented integrand $f=\frac12 y'^2-\lambda y$ gives
+\[
+ y''=-\lambda,\qquad y=-\frac{\lambda}{2}x^2+Ax+B.
+\]
+The endpoint conditions give $B=0$, $A=\lambda/2$, and the constraint gives
 \[
  1=\frac{\lambda}{2}\int_0^1(x-x^2)\,dx=\frac{\lambda}{12}.
 \]
-The integral constraint gives $\lambda=12$, hence $y=6x(1-x)$. For any feasible perturbation $\eta$,
+Hence $\lambda=12$ and $y=6x(1-x)$. For any feasible perturbation $\eta$,
 \[
  I[y+\eta]-I[y]=\int_0^1 y'\eta'\,dx+\frac12\int_0^1\eta'^2\,dx
  =\frac12\int_0^1\eta'^2\,dx,
 \]
 since the cross term is $\lambda\int_0^1\eta=0$. Thus this is the unique global minimiser.
 \end{eg}
-\begin{eg}[Isoperimetric problems]\textit{Example Sheet 1:} Dido’s problem is to maximise the area enclosed by a straight wall and a fence of fixed length. \textit{Example Sheet 2:} find the closed curve of a given length enclosing the largest area.\end{eg}
+\begin{eg}[Isoperimetric problems]
+\textit{Example Sheet 1:} Dido's problem is to maximise the area enclosed by a straight wall and a fence of fixed length $L$.
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\draw[fill=gray!12,draw=none] (-2,0) .. controls (-1.8,2.0) and (1.8,2.0) .. (2,0)--cycle;
+\draw[thick] (-2.5,0)--(2.5,0) node[right] {wall};
+\draw[thick] (-2,0) .. controls (-1.8,2.0) and (1.8,2.0) .. (2,0);
+\node at (0,1.8) {fence of length $L$};
+\node at (0,.65) {area};
+\end{tikzpicture}
+\end{center}
+\textit{Example Sheet 2:} find the closed curve of a given length enclosing the largest area.
+\end{eg}
 
 \subsection{Sturm--Liouville problems}
 Let $\rho,w>0$ on $[a,b]$, and consider
@@ -46,74 +58,46 @@ Consequently the augmented Euler--Lagrange equation is
 \[
  \boxed{Ly:=-(\rho y')'+\sigma y=\lambda w y.}
 \]
+This is a \emph{Sturm--Liouville problem}: for regular coefficients, nonzero solutions satisfying the boundary conditions exist only for a discrete set of eigenvalues $\lambda$. The function $w$ is called the weight function.
+
 Multiplying by $y$ and integrating by parts,
 \[
- \lambda\int_a^b w y^2\,dx=\int_a^b(\rho y'^2+\sigma y^2)\,dx.
+ I[y]=\int_a^b yLy\,dx+[\rho yy']_a^b
+ =\lambda\int_a^b wy^2\,dx=\lambda,
 \]
-The integration by parts uses $\int -y(\rho y')'=-[y\rho y']_a^b+\int\rho y'^2$, and the displayed boundary term is zero by the Dirichlet conditions. The eigenvalue is the constrained stationary value of $I$. The Rayleigh quotient for a nonzero function is
-\[
- R[y]=\frac{\int_a^b(\rho y'^2+\sigma y^2)\,dx}{\int_a^b w y^2\,dx}.
-\]
-The quotient is invariant under nonzero scalar multiplication of $y$. Differentiating,
-\[
- \delta R=\frac{1}{J}(\delta I-R\,\delta J)
- =\frac{2}{J}\int_a^b\bigl(Ly-Rwy\bigr)\eta\,dx.
-\]
-Thus its stationary points satisfy the same eigenvalue equation, with $\lambda=R[y]$.
+since the boundary term vanishes and $J[y]=1$. The constrained minimum is therefore the lowest eigenvalue, attained by the corresponding normalised eigenfunction (see IB Methods for the spectral theory).
 
-For a regular Sturm--Liouville problem, the eigenfunctions form a complete orthonormal basis for the weighted inner product
-$\langle u,v\rangle_w=\int_a^b wuv\,dx$ (the spectral theorem is developed in IB Methods). Write $y=\sum_n c_n y_n$, with $\langle y_n,y_m\rangle_w=\delta_{nm}$ and eigenvalues $\lambda_1\le\lambda_2\le\cdots$. For functions in the operator domain, Parseval's identity and the eigenvalue equations give
-\[
- J[y]=\sum_n c_n^2,\qquad I[y]=\int_a^b yLy\,dx=\sum_n\lambda_n c_n^2.
-\]
-Hence
-\[
- \boxed{R[y]=\frac{\sum_n\lambda_n c_n^2}{\sum_n c_n^2}\ge\lambda_1.}
-\]
-Equality holds for a lowest eigenfunction (or an element of its eigenspace). This is the infinite-dimensional counterpart of the Rayleigh quotient argument for symmetric matrices in Section~4.
+\textit{Exercise.} Check that the argument also works with homogeneous Neumann conditions at both endpoints, or with mixed homogeneous Dirichlet and Neumann conditions.
 
-\paragraph{Why the weight is needed.}
-The operator in the eigenvalue problem is $A=w^{-1}L$, not $L$ alone. For functions satisfying the homogeneous boundary conditions,
+Equivalently, for nonzero $y$, consider the Rayleigh quotient
 \[
- \langle u,Av\rangle_w=\int_a^b uLv\,dx
- =\int_a^b(\rho u'v'+\sigma uv)\,dx
- =\langle Au,v\rangle_w.
+ R[y]=\frac{I[y]}{J[y]}.
 \]
-Thus $A$ is symmetric in the weighted inner product. Distinct eigenvalues have orthogonal eigenfunctions with respect to weight $w$. Indeed,
+Its functional derivative is
 \[
- \begin{aligned}
- (\lambda_i-\lambda_j)\int_a^b w y_i y_j\,dx
- &=\int_a^b(y_j Ly_i-y_i Ly_j)\,dx\\
- &=[-\rho(y_j y_i'-y_i y_j')]_a^b=0.
- \end{aligned}
+ \frac{\delta R}{\delta y}
+ =\frac{1}{J}\left(\frac{\delta I}{\delta y}-R\frac{\delta J}{\delta y}\right)
+ =\frac{2}{J}(Ly-Rwy).
 \]
-\textit{Exercise.} Verify that the variational argument also works with homogeneous Neumann conditions at both endpoints, or with mixed homogeneous Dirichlet and Neumann conditions.
+Thus stationarity again gives the eigenvalue equation, with $\lambda=R[y]$, and the minimum is the lowest eigenvalue.
 
-\begin{eg}
-Take $\rho=w=1$, $\sigma=0$ on $[0,\ell]$. Then $-y''=\lambda y$, with zero endpoint values. Multiplication by $y$ shows $\lambda=\int y'^2/\int y^2>0$ for a nonzero eigenfunction. The conditions select $y_n=\sin(n\pi x/\ell)$ and $\lambda_n=(n\pi/\ell)^2$. Therefore
+For later use, taking $\rho=w=1$, $\sigma=0$ on $[0,\ell]$ gives $-y''=\lambda y$ with zero endpoints. The lowest eigenvalue is $(\pi/\ell)^2$, with eigenfunction $\sin(\pi x/\ell)$, so
 \[
- \int_0^\ell y'^2\,dx\ge\frac{\pi^2}{\ell^2}\int_0^\ell y^2\,dx,
+ \int_0^\ell y'^2\,dx\ge\frac{\pi^2}{\ell^2}\int_0^\ell y^2\,dx.
 \]
-with equality precisely for multiples of $\sin(\pi x/\ell)$. Normalising gives $\widehat y_n=\sqrt{2/\ell}\sin(n\pi x/\ell)$ since $\int_0^\ell\sin^2(n\pi x/\ell)dx=\ell/2$. The $n=0$ solution is excluded: at $\lambda=0$, $y=Ax+B$ with zero endpoints implies $y=0$. The positivity argument already excludes $\lambda<0$.
-This is the sharp fixed-endpoint Poincar\'e inequality and will be useful in the second-variation test.
-\end{eg}
+This is the fixed-endpoint Poincar\'e inequality.
+
 \subsection{Pointwise constraints: geodesics on surfaces}
-Let $\mathbf r(t)$ be restricted to a smooth surface $g(\mathbf r)=0$, with $\nabla g\ne0$. This is a constraint at every $t$, so the multiplier is a function $\lambda(t)$, rather than a constant. For length,
+Let $\mathbf r(t)$, $0\le t\le1$, join two fixed points on a smooth surface $g(\mathbf r)=0$, with $\nabla g\ne0$. We seek stationary curves of the length functional subject to $g(\mathbf r(t))=0$ at every $t$. Thus the multiplier is a function $\lambda(t)$ rather than a constant:
 \[
- I[\mathbf r,\lambda]=\int\bigl(|\dot{\mathbf r}|-\lambda(t)g(\mathbf r)\bigr)\,dt.
+ \Phi[\mathbf r,\lambda]=\int_0^1\bigl(|\dot{\mathbf r}|-\lambda(t)g(\mathbf r)\bigr)\,dt.
 \]
-Write $v=|\dot{\mathbf r}|>0$. Variation in $\lambda$ enforces $g=0$, while variation in $\mathbf r$ gives
+Write $v=|\dot{\mathbf r}|>0$. Varying $\lambda$ and $\mathbf r$ independently gives
 \[
+ g(\mathbf r)=0,\qquad
  \frac{d}{dt}\left(\frac{\dot{\mathbf r}}v\right)=-\lambda\nabla g.
 \]
-The rate of change of the unit tangent is normal to the surface. This can also be seen directly from the allowable variations: differentiating $g(\mathbf r+\epsilon\eta+O(\epsilon^2))=0$ gives $\nabla g\cdot\eta=0$. At a regular point these are precisely tangent vectors, and a smooth tangent field along the curve can be realised by varying the curve in local surface coordinates.
-
-For fixed endpoints, the first variation of length is
-\[
- \delta I=-\int \frac{d}{dt}\left(\frac{\dot{\mathbf r}}v\right)
- \cdot\eta\,dt.
-\]
-It vanishes for all tangent fields if and only if the tangent-plane component of $d(\dot{\mathbf r}/v)/dt$ vanishes. This gives the geometric meaning of the multiplier equation, including its converse for regular curves.
+The rate of change of the unit tangent is normal to the surface.
 
 \begin{center}
 \begin{tikzpicture}[scale=.85]
@@ -126,7 +110,7 @@ It vanishes for all tangent fields if and only if the tangent-plane component of
 \draw[->] (0,-.25)--(0,-1.1) node[below] {$d\mathbf T/ds$};
 \end{tikzpicture}
 \end{center}
-The acceleration $d\mathbf T/ds$ has no component in the tangent plane. The picture represents the tangent plane at the point, not the entire curved surface. Differentiating $(\dot{\mathbf r}/v)\cdot\nabla g=0$ gives
+The acceleration $d\mathbf T/ds$ has no component in the tangent plane. The picture represents the tangent plane at the point, not the entire curved surface. Differentiating the constraint $g(\mathbf r)=0$ gives $\dot{\mathbf r}\cdot\nabla g=0$. Dividing by $v$ and differentiating again (write $H_g$ for the Hessian of $g$) yields
 \[
  -\lambda|\nabla g|^2+\frac{\dot{\mathbf r}^TH_g\dot{\mathbf r}}v=0.
 \]
@@ -139,21 +123,7 @@ Dividing the tangent equation by $v$ and substituting the multiplier, we obtain
 \[
  \boxed{\mathbf r''=-\frac{\mathbf r'^TH_g\mathbf r'}{|\nabla g|^2}\nabla g.}
 \]
+This equation must be solved together with $g(\mathbf r)=0$.
 \begin{eg}
-For $g=z$, $H_g=0$, so geodesics are straight lines. For the sphere $g=|\mathbf r|^2-R^2$, $\nabla g=2\mathbf r$, $H_g=2I$ and $|\mathbf r'|=1$. Hence
-\[
- \mathbf r''=-\frac{\mathbf r}{R^2},\qquad
- \mathbf r(s)=\mathbf a\cos(s/R)+\mathbf b\sin(s/R).
-\]
-Indeed $\mathbf a=\mathbf r(0)$ and $\mathbf b=R\mathbf r'(0)$; the conditions $|\mathbf r(0)|=R$, $|\mathbf r'(0)|=1$, and $\mathbf r(0)\cdot\mathbf r'(0)=0$ follow from the sphere equation and arc-length parametrisation. The initial conditions require $\mathbf a,\mathbf b$ to be orthogonal and of length $R$. The geodesic therefore lies on a great circle. Both short and long arcs are stationary; their minimality is investigated later.
-
-\begin{center}
-\begin{tikzpicture}[scale=.85]
-\draw (0,0) circle (1.55);\draw[dashed] (-1.55,0) arc (180:360:1.55 and .49);
-\draw (-1.55,0) arc (180:0:1.55 and .49);
-\begin{scope}[rotate=36]\draw[thick] (-1.55,0) arc (180:360:1.55 and .52);\draw[thick,dashed] (-1.55,0) arc (180:0:1.55 and .52);\end{scope}
-\fill (0,0) circle (1.4pt) node[below] {$O$};
-\node[right] at (1.55,1.25) {great circle};
-\end{tikzpicture}
-\end{center}
+For the plane $g=z$, we have $\nabla g=(0,0,1)$ and $H_g=0$. Hence $\mathbf r''=0$, so the geodesics are straight lines.
 \end{eg}
