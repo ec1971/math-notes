@@ -22,11 +22,36 @@ is $\operatorname{dom} f^*=\{p\in\mathbb R^n:f^*(p)<\infty\}$.
 For fixed $p$, the expression $p\cdot x-f(x)$ is a function of $x$;
 only after optimizing over $x$ is the result a function of $p$.
 
-Equivalently put $F_p(x)=f(x)-p\cdot x$. Then
-$f^*(p)=-\inf_{x\in U}F_p(x)$. By Chapter 2, subtracting a linear
-function preserves convexity and strict convexity. Thus the
-computation of $f^*(p)$ for convex $f$ is a convex minimization
-problem.
+\begin{prop}[Convexity of the transform]
+If $\operatorname{dom}f^*$ is nonempty, it is a convex set
+and $f^*$ is convex on it, even when $f$ is not convex.
+\end{prop}
+\begin{proof}
+For $p,q\in\operatorname{dom}f^*$, $t\in[0,1]$, and any $x\in U$,
+\[
+ \begin{aligned}
+ ((1-t)p+tq)\cdot x-f(x)
+ &=(1-t)(p\cdot x-f(x))+t(q\cdot x-f(x))\\
+ &\le(1-t)f^*(p)+tf^*(q).
+ \end{aligned}
+\]
+The right-hand side is finite and independent of $x$.
+Taking the supremum over $x$ gives
+\[
+ f^*((1-t)p+tq)\le(1-t)f^*(p)+tf^*(q).
+\]
+Finiteness shows that the effective domain contains the segment;
+the inequality proves convexity.
+\end{proof}
+Thus the operation turns a family of affine functions of $p$
+into a convex function by taking their pointwise supremum.
+
+For fixed $p$, put $F_p(x)=f(x)-p\cdot x$, so that
+$f^*(p)=-\inf_x F_p(x)$. Subtracting the linear term preserves
+convexity (and strict convexity), since the chord inequality gives
+\[
+ F_p((1-t)x+ty)\le (1-t)F_p(x)+tF_p(y).
+\]
 
 \begin{prop}[Computing the transform by stationarity]
 Suppose $f$ is differentiable and convex on an open convex domain.
@@ -110,13 +135,6 @@ the equation $f'(x)=p$ gives $x(p)=p/a$. Therefore
  f^*(p)=p\frac pa-\frac a2\left(\frac pa\right)^2
        =\frac{p^2}{2a},\qquad p\in\mathbb R.
 \]
-Equivalently, completing the square shows directly that
-\[
- px-\tfrac12ax^2
- =\frac{p^2}{2a}-\frac a2\left(x-\frac pa\right)^2.
-\]
-The last term is nonpositive and vanishes at $x=p/a$.
-Thus the transform interchanges the two curvatures $a$ and $1/a$.
 \end{eg}
 
 \begin{eg}[Lower semicircle]
@@ -153,125 +171,43 @@ is unbounded above in one direction. Thus the effective domain
 is the singleton $\{c\}$.
 \end{eg}
 
-\subsection{Properties and inverse transformation}
-
-\begin{prop}[Convexity of the transform]
-If $\operatorname{dom}f^*$ is nonempty, it is a convex set
-and $f^*$ is convex on it, even when $f$ is not convex.
-\end{prop}
-\begin{proof}
-For $p,q\in\operatorname{dom}f^*$, $t\in[0,1]$, and any $x\in U$,
-\[
- \begin{aligned}
- ((1-t)p+tq)\cdot x-f(x)
- &=(1-t)(p\cdot x-f(x))+t(q\cdot x-f(x))\\
- &\le(1-t)f^*(p)+tf^*(q).
- \end{aligned}
-\]
-The right-hand side is finite and independent of $x$.
-Taking the supremum over $x$ gives
-\[
- f^*((1-t)p+tq)\le(1-t)f^*(p)+tf^*(q).
-\]
-Finiteness shows that the effective domain contains the segment;
-the inequality proves convexity.
-\end{proof}
-Thus the operation turns a family of affine functions of $p$
-into a convex function by taking their pointwise supremum.
-
-\subsubsection{The double transform}
-
-The definition implies the inequality, valid for any $x\in U$
-and $p\in\operatorname{dom}f^*$,
-\[
- \boxed{p\cdot x\le f(x)+f^*(p).}
-\]
-This is the Fenchel--Young inequality. Equality means precisely
-that $x$ attains the supremum defining $f^*(p)$; for differentiable
-convex $f$ on an open convex set it holds if and only if
-$p=\nabla f(x)$.
+\subsection{Inverse transformation}
 
 \begin{thm}[Involutivity]
-If $f:\mathbb R^n\to\mathbb R$ is differentiable and convex,
-then
+Suppose $f:\mathbb R^n\to\mathbb R$ is strictly convex and $C^2$,
+with everywhere positive definite Hessian, and $\nabla f$ is
+bijective onto $\operatorname{dom}f^*$. Then
 \[
- \boxed{(f^*)^*(x)=f(x).}
+ \boxed{f^{**}=f.}
 \]
-The second transform is taken over the effective domain of $f^*$.
 \end{thm}
 \begin{proof}
-The preceding inequality implies $p\cdot x-f^*(p)\le f(x)$
-for every admissible $p$. Therefore
-\[
- f^{**}(x)=\sup_{p\in\operatorname{dom}f^*}
-       \{p\cdot x-f^*(p)\}\le f(x).
-\]
-Choose $p=\nabla f(x)$. By the stationarity proposition this
-$p$ belongs to the effective domain, and
-$f^*(p)=p\cdot x-f(x)$. Thus the supremum in the second
-transform is at least $f(x)$, proving equality.
-\end{proof}
-The same proof gives equality for $x$ in an open convex domain
-when $f$ is differentiable and convex there. In particular the
-identity needs neither strict convexity nor an invertible Hessian.
-For $f(x)=cx$ the second transform is over the singleton $\{c\}$,
-so $f^{**}(x)=cx-0=f(x)$, even though there is no inverse slope map.
-
-In general $f^{**}$, when proper, is a lower semicontinuous
-convex function no greater than $f$ on its original domain.
-It represents the closed convex envelope (extending $f$ by
-$+\infty$ outside that domain); this more general result is
-stated here without proof. If $f$ is nonconvex, one cannot expect
-to recover its nonconvex portions by the double transform.
-
-\subsubsection{Derivatives of the transform}
-
-The stronger hypotheses in the lecture---strict convexity,
-$C^2$ regularity, positive definite Hessian and a gradient map
-onto the effective domain---permit the transform to be treated
-as a differentiable change of variables. To see the mechanism,
-suppose the maximizing point $x=x(p)$ is differentiable in an
-open region of $p$-space. Then
-\[
- f^*(p)=p\cdot x(p)-f(x(p)).
-\]
-Taking the total differential, including the change in $x$,
-\[
- \begin{aligned}
- df^*&=x\cdot dp+p\cdot dx-\nabla f(x)\cdot dx\\
-     &=x\cdot dp+(p-\nabla f(x))\cdot dx=x\cdot dp.
- \end{aligned}
-\]
-The last cancellation is the stationarity equation used to choose
-$x(p)$. In components it reads
+Write $x=x(p)$ for the inverse of $p=\nabla f(x)$.
+The positive definite Hessian makes the gradient locally invertible
+with a differentiable inverse. Differentiating
+$f^*(p)=p\cdot x(p)-f(x(p))$ gives
 \[
  \frac{\partial f^*}{\partial p_i}
- =x_i+\underbrace{\left(p_j-\frac{\partial f}{\partial x_j}\right)}_{=0}
-                    \frac{\partial x_j}{\partial p_i}=x_i.
+ = x_i+\underbrace{\left(p_j-\frac{\partial f}{\partial x_j}\right)}_{=0}
+            \frac{\partial x_j}{\partial p_i}=x_i.
 \]
-Consequently
+Thus
 \[
  \boxed{p=\nabla f(x),\qquad x=\nabla f^*(p).}
 \]
-The two gradient maps are inverse to one another on the regions
-where this change of variables is defined. In particular
-transforming twice recovers $x\cdot p-f^*(p)=f(x)$, in
-agreement with the supremum proof.
+Since $f^*$ is convex, solving $\nabla f^*(p)=x$ finds a global
+maximizer in the second transform. This gives $p=p(x)$ and
+\[
+ f^{**}(x)=x\cdot p(x)-f^*(p(x))
+ =x\cdot p(x)-[p(x)\cdot x-f(x)]=f(x).
+\]
+\end{proof}
 
-If $H_f(x)$ is nonsingular, the inverse function theorem supplies
-a local differentiable inverse of $p=\nabla f(x)$. Differentiating
-the inverse relation gives
-\[
- dp=H_f(x)\,dx,\qquad dx=H_{f^*}(p)\,dp .
-\]
-Hence $H_f(x)H_{f^*}(p)=I$, or
-\[
- \boxed{H_{f^*}(p)=H_f(x)^{-1}.}
-\]
-In particular $f^*{}''(p)=1/f''(x(p))$ in one dimension.
-Positive definite Hessians imply strict convexity and global
-injectivity of the gradient on a convex domain. Surjectivity
-onto the effective domain remains a separate hypothesis.
+The hypotheses can be weakened. In particular, for $f(x)=cx$
+the effective domain of $f^*$ is $\{c\}$, with $f^*(c)=0$, so
+$f^{**}(x)=cx$. Convexity is necessary, since every Legendre
+transform is convex. More generally, the double transform,
+when proper, gives the closed convex envelope of $f$.
 
 \subsection{Thermodynamic potentials}
 
@@ -310,12 +246,7 @@ thermodynamic potentials are the \emph{negatives} of these
 transforms, so their signs are opposite to the mathematical
 definition of $f^*$.
 
-The calculations below assume a smooth stable regime where the
-required convex minimization problems have interior solutions.
-For differentiable identities in the new variables we also assume
-that the corresponding equations of state are locally invertible;
-at phase coexistence or other degeneracies a single smooth branch
-need not exist.
+Assume a smooth stable regime with the required convexity and interior solutions of the equations of state.
 
 \subsubsection{Helmholtz free energy}
 
@@ -399,20 +330,7 @@ Thus
  \boxed{S=-\left(\frac{\partial G}{\partial T}\right)_P,\qquad
  V=\left(\frac{\partial G}{\partial P}\right)_T.}
 \]
-The transform of both variables can also be done successively.
-For instance,
-\[
- \begin{aligned}
- G(T,P)
- &=\inf_{S,V}\{E(S,V)-TS+PV\}\\
- &=\inf_V\left\{\inf_S[E(S,V)-TS]+PV\right\}\\
- &=\inf_V\{F(T,V)+PV\}.
- \end{aligned}
-\]
-Reversing the order of the two infima gives
-$G=\inf_S\{H(S,P)-TS\}$. In a smooth regime these agree with
-the expressions obtained by solving the equations of state.
-Gibbs free energy is thus adapted to fixed temperature and pressure.
+The transform can also be performed successively, giving $G=\inf_V(F+PV)=\inf_S(H-TS)$ over the respective admissible variables. Gibbs free energy is adapted to fixed temperature and pressure.
 
 \begin{center}
 \begin{tikzpicture}[>=stealth,scale=.93]
