@@ -28,7 +28,7 @@ For every feasible $x$,
 \]
 \end{proof}
 
-An equivalent view is a lower-bound certificate: for every $\lambda$, $\inf_{x\in\mathcal X}L(x,\lambda)$ is a lower bound on the constrained optimum. If we find a feasible point attaining this lower bound, no feasible point can do better. No convexity hypothesis is needed for this sufficient condition.
+No convexity hypothesis is needed for this sufficient condition.
 
 The method is to minimise $L(\cdot,\lambda)$ over the regional
 constraint for fixed multipliers, then choose $\lambda$ so that a
@@ -37,7 +37,7 @@ minimiser is feasible for the original problem. Stationarity of $L$ alone is not
  \nabla_x L(x,\lambda)=\nabla f(x)-Dh(x)^T\lambda=0,
  \qquad h(x)=b.
 \]
-These are the usual equality-constrained multiplier equations from Variational Principles, but here we must check global minimisation of $L(\cdot,\lambda)$ as well. If $L$ is convex on a convex regional set, the first-order condition of Section~1 is sufficient; on a boundary do not impose $\nabla_x L=0$ when the derivative in a forbidden direction need not vanish.
+These are the usual equality-constrained multiplier equations from Variational Principles, but here we must check global minimisation of $L(\cdot,\lambda)$ as well. If $L$ is convex on $\mathbb R^n$, stationarity is sufficient. On a regional boundary the gradient need not vanish.
 
 \begin{eg}
 Minimise $-x_1-x_2+x_3$ subject to
@@ -72,7 +72,6 @@ Thus $\lambda_1=-1/\sqrt2$ and
 \]
 The choice of multiplier makes $x^*$ a global minimiser of $L$ and feasible, so sufficiency applies. Notice that the original feasible set is not convex, although the chosen Lagrangian is convex in $x$.
 
-For a geometric check, eliminate $x_3=1-x_1-x_2$. On the circle $x_1^2+x_2^2=4$ the objective is $1-2(x_1+x_2)$. Its minimum occurs when $x_1+x_2$ is largest, i.e. at $(\sqrt2,\sqrt2)$ by Cauchy--Schwarz. The other stationary point $(-\sqrt2,-\sqrt2)$ is a maximum, not a global minimiser of its associated Lagrangian.
 \end{eg}
 
 \subsection{Inequality constraints and complementary slackness}
@@ -103,11 +102,7 @@ Here $L=f-\lambda^T(h-b)$, hence $\lambda\le0$ for $h\le b$. In the common alter
 Equivalently, one may minimise $L_0(x,\lambda)=f(x)-\lambda^T(h(x)-b)$
 over $\mathcal X$ for $\lambda\le0$. If $x^*$ is such a minimiser,
 is feasible, and satisfies $\lambda_i(h_i(x^*)-b_i)=0$,
-then it solves the original problem by Lagrange sufficiency. Directly, for any feasible $x$,
-\[
- f(x)\ge L_0(x,\lambda)\ge L_0(x^*,\lambda)=f(x^*).
-\]
-In the first inequality both $\lambda_i$ and $h_i(x)-b_i$ are nonpositive; the final equality uses complementary slackness. In particular the certificate consists of primal feasibility, multiplier feasibility, complementary slackness, and global minimisation of $L_0$. For a differentiable convex problem on $\mathbb R^n$ the latter is equivalent to stationarity. This is the sufficiency direction of the usual KKT conditions; necessity needs further hypotheses.
+then it solves the original problem by Lagrange sufficiency. 
 
 \paragraph{Finding the multipliers.}
 For a differentiable Lagrangian on $\mathcal X=\mathbb R^n$, solve
@@ -130,11 +125,9 @@ $x_1+x_2\le2$. The Lagrangian without the slack terms is
  +(1-\lambda_2)x_1+(-3-\lambda_2)x_2
  +4\lambda_1+2\lambda_2.
 \]
-Both multipliers must be non-positive. If $\lambda_1=0$ the
-two linear coefficients cannot vanish simultaneously, so $L_0$
-is unbounded below. Hence $\lambda_1<0$ and the circle is tight.
+Both multipliers must be non-positive. There are four cases corresponding to $\lambda_i<0$ or $\lambda_i=0$ for each $i$. Consider first the case $\lambda_1,\lambda_2<0$, when both constraints are tight.
 
-If $\lambda_2<0$, the line is also tight, and the intersections
+The intersections
 are $(0,2)$ and $(2,0)$. Stationarity requires
 \[
  -2\lambda_1x_1+1-\lambda_2=0,\qquad
@@ -142,33 +135,7 @@ are $(0,2)$ and $(2,0)$. Stationarity requires
 \]
 At $(0,2)$ the first equation gives $\lambda_2=1$, then the second gives $\lambda_1=-1$. At $(2,0)$ the second gives $\lambda_2=-3$, then the first gives $\lambda_1=1$. Both violate the sign restrictions.
 
-If $\lambda_2=0$, stationarity gives
-$x_1=1/(2\lambda_1)$ and $x_2=-3/(2\lambda_1)$.
-The circle constraint yields $\lambda_1=-\sqrt{10}/4$, so
-\[
- x^*=\frac{2}{\sqrt{10}}(-1,3)^T.
-\]
-Here $x_1+x_2=4/\sqrt{10}<2$, as required.
-Since the Hessian of $L_0$ is $-2\lambda_1 I\succ0$,
-this point minimises $L_0$, with complementary slackness.
-The optimal value is $\boxed{-2\sqrt{10}}$.
-\begin{center}
-\begin{tikzpicture}[scale=.9,font=\small]
-\begin{scope}
-\clip (0,0) circle (2);
-\fill[black!12] (-3,-3)--(3,-3)--(3,-1)--(-1,3)--(-3,3)--cycle;
-\end{scope}
-\draw[->] (-2.4,0)--(2.65,0) node[right]{$x_1$};
-\draw[->] (0,-2.4)--(0,2.6) node[above]{$x_2$};
-\draw (0,0) circle (2);
-\draw[dashed] (-.5,2.5)--(2.5,-.5) node[right]{$x_1+x_2=2$};
-\draw[thick,domain=-1.8:.8] plot (\x,{(\x+2*sqrt(10))/3});
-\fill ({-2/sqrt(10)},{6/sqrt(10)}) circle (1.7pt) node[above left]{$x^*$};
-\draw[->,thick] (0,0)--(-.42,1.26) node[midway,left]{$-\nabla f$};
-\node at (-1.0,-.9){feasible set};
-\end{tikzpicture}
-\end{center}
-The objective contours are lines of slope $1/3$. Moving toward smaller objective values makes the last feasible contour tangent to the circle. The additional line constraint is inactive, in agreement with $\lambda_2=0$.
+The other three cases can be checked similarly (exercise).
 \end{eg}
 
 \subsection{Weak and strong duality}
@@ -203,14 +170,6 @@ For inequalities, $\lambda\le0$ and $h(x)-b\le0$, hence
 $g(\lambda)\le L_0(x,\lambda)\le f(x)$. Taking the supremum
 over $\lambda$ and infimum over $x$ yields the result.
 \end{proof}
-
-For a feasible $x$ and an admissible multiplier $\lambda$, the entire computable gap decomposes as
-\[
- f(x)-g(\lambda)
- =\underbrace{f(x)-L(x,\lambda)}_{\text{slack contribution}}
- +\underbrace{L(x,\lambda)-g(\lambda)}_{\text{inner minimisation gap}}.
-\]
-Both terms are nonnegative (the first is zero for equalities), and the first equals $-\lambda^Ts$ for inequalities. This decomposition gives the certificate conditions again. It also gives an error bound: $0\le f(x)-p^*\le f(x)-g(\lambda)$.
 
 For finite optimal values, $p^*-d^*$ is the \emph{duality gap}.
 \emph{Strong duality} holds when the gap is zero.
@@ -292,20 +251,6 @@ If the primal infimum is attained, the existence of a supporting
 hyperplane is therefore exactly the condition for a Lagrange
 certificate. The multiplier describes a supporting linear approximation to the optimal value as the constraint is varied. This is a global lower bound, not just a stationary tangent to an arbitrary value function.
 
-For example, in the positive-gap example above, allowing $x=c$ gives $\phi(c)=(c^2-1)^2$. At $b=0$ the graph has no support: any line through $(0,1)$ lies above at least one of $(1,0)$ and $(-1,0)$. This geometric obstruction is exactly the obstruction encountered in the dual calculation.
-\begin{center}
-\begin{tikzpicture}[x=1.3cm,y=1.25cm,font=\small]
-\draw[->] (-1.6,0)--(1.6,0) node[right]{$c$};
-\draw[->] (0,-.15)--(0,2) node[above]{$\phi$};
-\draw[thick,domain=-1.35:1.35,samples=70] plot (\x,{(\x*\x-1)^2});
-\draw[dashed,domain=-1.35:1.35] plot (\x,{1+.45*\x});
-\fill (0,1) circle (1.5pt) node[above left]{$(0,1)$};
-\fill (-1,0) circle (1.5pt) node[below]{$-1$};
-\fill (1,0) circle (1.5pt) node[below]{$1$};
-\node[right] at (1.1,1.45){trial line};
-\end{tikzpicture}
-\end{center}
-
 \begin{prop}[Convex value functions]
 Suppose $f,h_1,\ldots,h_m$ are convex on the convex set
 $\mathcal X$. The inequality value function
@@ -315,26 +260,10 @@ $\mathcal X$. The inequality value function
 is convex wherever it has finite values (in the extended-value
 sense if it never takes the value $-\infty$).
 \end{prop}
-\begin{proof}
-For $h(x)\le c$ and $h(y)\le d$, put $z=(1-t)x+ty$.
-Then $z\in\mathcal X$ and componentwise convexity gives
-\[
- h(z)\le (1-t)h(x)+th(y)\le (1-t)c+td.
-\]
-Consequently
-\[
- \phi((1-t)c+td)\le f(z)\le(1-t)f(x)+tf(y).
-\]
-Taking feasible $x,y$ with objectives arbitrarily close to
-$\phi(c),\phi(d)$ gives the result.
-\end{proof}
-
 For inequality constraints, $\phi$ is also non-increasing in each
 coordinate. A supporting slope $\lambda$ must therefore satisfy
 $\lambda\le0$. The supporting-hyperplane argument applies by
 including the slack variables in the equality formulation.
-The sensitivity interpretation is particularly clear for a single inequality. If $b$ is increased, the feasible set grows and $\phi$ cannot increase. A differentiable $\phi$ therefore has derivative $\phi'(b)=\lambda^*\le0$ wherever a supporting multiplier exists.
 
-At an interior point of the effective domain of a proper convex value function there is a supporting hyperplane (a standard convex analysis result). In particular a strictly feasible point and a finite primal optimal value give strong duality with an attained multiplier for the convex inequality problem (Slater's condition). To see the domain mechanism, if $h(x_0)<b$ componentwise then the same $x_0$ is feasible for all $c$ in a small neighbourhood of $b$. Thus $\phi(c)\le f(x_0)<\infty$ there. If $\phi(c)=-\infty$ at any feasible $c$, choosing a nearby feasible right-hand side on the other side of $b$ and using convexity would force $\phi(b)=-\infty$, a contradiction. Hence $\phi$ is proper and $b$ lies in the interior of its effective domain. The supporting hyperplane theorem applies; including the slack variables gives the required dual multiplier. For affine equalities together with inequalities there are related relative-interior conditions; strict feasibility here refers to the pure inequality formulation.
 
-Convexity alone, without a domain or regularity condition, does not guarantee an attained dual solution. The supporting-hyperplane proof also does not guarantee that a primal minimiser exists: the separate attainment requirement in Section~2.3 is still needed to recover a feasible minimising point.
+This gives a large class of problems in which strong duality holds, provided the value function has a supporting hyperplane at the given right-hand side. Convexity alone, without a domain or regularity condition, does not guarantee an attained dual solution. The supporting-hyperplane proof also does not guarantee that a primal minimiser exists: the separate attainment requirement in Section~2.3 is still needed to recover a feasible minimising point.

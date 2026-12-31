@@ -29,8 +29,6 @@ as an equality by introducing \emph{slack variables}:
 \]
 The new variable $s=b-h(x)$ measures the unused allowance. The inequality $s\ge0$ is essential: without it the equality formulation would admit every $x\in\mathcal X$, even those violating the original bound. Equality constraints require no slack.
 
-Existence of an optimum is a separate question from its computation. For example $f(x)=x$ on $(0,1)$ has infimum $0$ but no minimiser; on $[0,1]$ the same value is attained. Continuity and a nonempty compact feasible set give attainment, but compactness is sufficient rather than necessary.
-
 \subsection{Convex sets and convex functions}
 
 \begin{defi}
@@ -42,8 +40,7 @@ A function $f:S\to\mathbb R$ on a convex set is convex if
 \[
   f((1-t)x+ty)\le (1-t)f(x)+tf(y)
 \]
-for all $x,y\in S$ and $t\in[0,1]$. It is strictly convex if the
-inequality is strict when $x\ne y$ and $0<t<1$.
+for all $x,y\in S$ and $t\in[0,1]$.
 It is concave if $-f$ is convex.
 \end{defi}
 
@@ -72,43 +69,13 @@ of its points; the graph of a convex function lies below its chords.
 \end{tikzpicture}
 \end{center}
 
-\paragraph{Convex feasibility.}
-Intersections of convex sets are convex: if $x,y$ belong to every member of the intersection, their connecting segment belongs to every member. If $h_i$ is convex, its sublevel set $\{x:h_i(x)\le b_i\}$ is convex since
-\[
- h_i((1-t)x+ty)\le(1-t)h_i(x)+th_i(y)\le b_i.
-\]
-An affine equality $Ax=b$ also defines a convex set, because $A((1-t)x+ty)=b$ whenever $Ax=Ay=b$. An equality involving a nonlinear convex function need not be convex: $x^2=1$ gives the disconnected set $\{-1,1\}$. Thus a convex optimisation problem consists of a convex objective on a convex feasible set, not merely a convex objective.
-
-\begin{center}
-\begin{tikzpicture}[scale=.8,font=\small]
-\begin{scope}
-\draw[fill=black!10] (0,0) circle (1.25);
-\draw[thick] (-1,0)--(1,.45);
-\fill (-1,0) circle (1.5pt) (1,.45) circle (1.5pt);
-\node[below] at (0,-1.35){$\|x\|^2\le1$};
-\end{scope}
-\begin{scope}[xshift=4cm]
-\draw[thick] (0,0) circle (1.25);
-\draw[dashed] (-1.25,0)--(1.25,0);
-\fill (-1.25,0) circle (1.5pt) (1.25,0) circle (1.5pt);
-\node[below] at (0,-1.35){$\|x\|^2=1$};
-\end{scope}
-\end{tikzpicture}
-\end{center}
-The disk contains every chord; the circle does not.
-
 \begin{eg}
-The function $x^2$ is strictly convex on $\mathbb R$:
+The function $x^2$ is convex on $\mathbb R$:
 \[
  (1-t)x^2+ty^2-((1-t)x+ty)^2=t(1-t)(x-y)^2.
 \]
 The function $\log x$ is concave on $(0,\infty)$.
 \end{eg}
-
-\begin{prop}
-Every local minimum of a convex function on a convex set is global.
-If a strictly convex function has a minimum, it is unique.
-\end{prop}
 
 \subsubsection{First-order condition}
 
@@ -162,20 +129,6 @@ convex function is a global minimiser.
 \end{tikzpicture}
 \end{center}
 
-\paragraph{Minimisation on a convex set.}
-For a differentiable convex function on a convex feasible set $S$, the correct analogue of $\nabla f(x^*)=0$ is
-\[
- \boxed{\nabla f(x^*)^T(y-x^*)\ge0\quad\text{for all }y\in S.}
-\]
-Necessity follows by considering $g(t)=f(x^*+t(y-x^*))$ for $0\le t\le1$: minimality at $t=0$ implies $g'(0^+)\ge0$. Sufficiency follows from the first-order convexity inequality. When $x^*$ is an interior point, both signs of every direction are admissible, forcing $\nabla f(x^*)=0$. On a boundary, the gradient need not vanish. For example, $f(x)=(x-2)^2$ on $x\le1$ is minimised at $x^*=1$, with $f'(1)=-2$; indeed $-2(y-1)\ge0$ for every feasible $y$.
-
-\paragraph{Monotone gradient.}
-Applying the tangent inequality first at $x$ and then at $y$ and adding gives
-\[
- (\nabla f(y)-\nabla f(x))^T(y-x)\ge0.
-\]
-This generalises the fact that the derivative of a convex differentiable function in one dimension is nondecreasing.
-
 \subsubsection{Second-order condition}
 
 For $f\in C^2(\mathbb R^n)$, denote its Hessian by
@@ -189,26 +142,12 @@ $g(t)=f(x+t(y-x))$. Writing $d=y-x$,
  g'(t)=\nabla f(x+td)^Td,\qquad
  g''(t)=d^TH(x+td)d.
 \]
-In index notation $g'(t)=\sum_i f_{x_i}(x+td)d_i$. Differentiating again, with each $d_i$ constant, gives
-\[
- g''(t)=\sum_{i,j} f_{x_ix_j}(x+td)d_id_j.
-\]
 Apply Taylor's theorem for $g$ between $t=0$ and $t=1$. Consequently, for some $z$ on the segment from $x$ to $y$,
 \[
  f(y)=f(x)+\nabla f(x)^Td+\frac12 d^TH(z)d.
 \]
-For the local expansion about $x$ we may instead use $H(x)$ and an error term:
-\[
- f(x+d)=f(x)+\nabla f(x)^Td+\tfrac12d^TH(x)d+o(\|d\|^2).
-\]
-The formula with $H(z)$ is an exact remainder identity; the formula with $H(x)$ is the approximation used by Newton's method.
-
 For a symmetric matrix, $A\succeq0$ means $v^TAv\ge0$ for all $v$ (all eigenvalues are non-negative).
-Write $A\preceq B$ if $B-A\succeq0$. Equivalently, $v^TAv\le v^TBv$ for all $v$, not an entrywise comparison. To see the spectral criterion, orthogonally diagonalise $A=UDU^T$ and put $w=U^Tv$. Then
-\[
- v^TAv=\sum_i\lambda_i w_i^2.
-\]
-If all eigenvalues are nonnegative, the form is nonnegative. Conversely take $v$ to be an eigenvector for any negative eigenvalue. Replacing nonnegative by positive for all nonzero $v$ defines positive definiteness, denoted $A\succ0$.
+Write $A\preceq B$ if $B-A\succeq0$. Equivalently, $v^TAv\le v^TBv$ for all $v$, not an entrywise comparison. Positive definiteness, denoted $A\succ0$, means $v^TAv>0$ for all nonzero $v$.
 
 \begin{thm}[Second-order characterisation]
 For $f\in C^2(\mathbb R^n)$,
@@ -219,9 +158,7 @@ For $f\in C^2(\mathbb R^n)$,
 \end{thm}
 \begin{proof}
 If $H(z)\succeq0$ everywhere, the Taylor formula gives the
-first-order condition. Conversely, convexity implies
-$f(x+tv)+f(x-tv)-2f(x)\ge0$. Dividing by $t^2$ and letting
-$t\to0$ gives $v^TH(x)v\ge0$ for every $v$.
+first-order condition. Only this implication is proved here.
 \end{proof}
 
 \subsection{Gradient descent}
@@ -240,7 +177,7 @@ Taking $d=-\eta\nabla f(x)$ gives
 \[
   f(x+d)=f(x)-\eta\|\nabla f(x)\|^2+o(\eta).
 \]
-The term $o(\eta)$ means that for fixed $x$ with nonzero gradient the magnitude of the remainder divided by $\eta$ tends to zero. For sufficiently small $\eta>0$, this decreases $f$ whenever
+For sufficiently small $\eta>0$, this decreases $f$ whenever
 $\nabla f(x)\ne0$.
 
 \paragraph{Gradient descent.}
@@ -248,10 +185,9 @@ Starting from $x_0$, generate
 \[
  \boxed{x_{t+1}=x_t-\eta_t\nabla f(x_t),\qquad \eta_t>0.}
 \]
-More generally one may use any descent direction
-$v_t$ with $\nabla f(x_t)^Tv_t<0$, and set
-$x_{t+1}=x_t+\eta_t v_t$. Stop when a prescribed accuracy criterion
-is satisfied. Too large a step can overshoot the minimum (or
+More generally, choose a descent direction $v_t$ with
+$\nabla f(x_t)^Tv_t<0$ and update $x_{t+1}=x_t+\eta_t v_t$.
+Stop when a prescribed accuracy criterion is satisfied. Too large a step can overshoot the minimum (or
 diverge), whereas a very small step can converge slowly.
 
 \begin{center}
@@ -259,24 +195,24 @@ diverge), whereas a very small step can converge slowly.
 \begin{scope}
 \draw[->] (-1.6,0)--(1.7,0) node[right]{$x$};
 \draw[->] (0,-.2)--(0,1.7);
-\draw[domain=-1.5:1.5,samples=40] plot (\x,{.65*\x*\x});
+\draw[domain=-1.5:1.5,samples=40] plot (\x,{.5*\x*\x});
 \foreach \x/\y in {1.2/.78,.78/.51,.51/.33}{
- \draw[->,thick] (\x,{.65*\x*\x})--(\y,{.65*\y*\y});
+ \draw[->,thick] (\x,{.5*\x*\x})--(\y,{.5*\y*\y});
 }
 \node[below] at (0,-.2){$0<\eta<1$};
 \end{scope}
 \begin{scope}[xshift=4.5cm]
 \draw[->] (-1.6,0)--(1.7,0) node[right]{$x$};
 \draw[->] (0,-.2)--(0,1.7);
-\draw[domain=-1.5:1.5,samples=40] plot (\x,{.65*\x*\x});
-\draw[->,thick] (1.2,{.65*1.2*1.2})--(-.84,{.65*.84*.84});
-\draw[->,thick] (-.84,{.65*.84*.84})--(.588,{.65*.588*.588});
-\draw[->,thick] (.588,{.65*.588*.588})--(-.412,{.65*.412*.412});
-\node[below] at (0,-.2){$1<\eta<2$};
+\draw[domain=-1.5:1.5,samples=40] plot (\x,{.5*\x*\x});
+\draw[->,thick] (.65,{.5*.65*.65})--(-.78,{.5*.78*.78});
+\draw[->,thick] (-.78,{.5*.78*.78})--(.936,{.5*.936*.936});
+\draw[->,thick] (.936,{.5*.936*.936})--(-1.1232,{.5*1.1232*1.1232});
+\node[below] at (0,-.2){$\eta>2$};
 \end{scope}
 \end{tikzpicture}
 \end{center}
-For the scalar quadratic, $0<\eta<1$ approaches the minimum from the same side; $1<\eta<2$ overshoots but still converges. At $\eta=1$ one step suffices. If $\eta>2$, successive distances grow. For a general objective a stationary point need not be a minimum unless, for example, the objective is convex.
+For the scalar quadratic $f(x)=x^2/2$, $0<\eta<1$ approaches the minimum from the same side; $1<\eta<2$ overshoots but still converges. At $\eta=1$ one step suffices. If $\eta>2$, successive distances grow. For a general objective a stationary point need not be a minimum unless, for example, the objective is convex.
 
 \subsubsection{Smoothness and strong convexity}
 
@@ -288,12 +224,7 @@ eigenvalues lie in $[0,\beta]$; with both conditions they lie
 in $[\alpha,\beta]$.
 \end{defi}
 
-Under the lecture convention, $\beta$-smoothness bounds the Hessian only \emph{above}. If $f$ is also convex, then $0\preceq H\preceq\beta I$ and its gradient is $\beta$-Lipschitz: by the fundamental theorem of calculus,
-\[
- \nabla f(y)-\nabla f(x)=\int_0^1H(x+td)d\,dt,
- \qquad d=y-x.
-\]
-The eigenvalue bound gives $\|H(x+td)d\|\le\beta\|d\|$, hence $\|\nabla f(y)-\nabla f(x)\|\le\beta\|d\|$. Without convexity or a lower Hessian bound, an upper bound alone need not imply this two-sided Lipschitz estimate.
+Here smoothness bounds the Hessian above; it need not imply a two-sided Lipschitz bound on the gradient unless $f$ is also convex.
 
 \begin{prop}[Quadratic bounds]
 If $f$ is $\beta$-smooth, then
@@ -349,11 +280,7 @@ Write $g=\nabla f(x)$. The upper quadratic in $d=y-x$ is
 It is minimised at $d=-g/\beta$, giving the bound.
 \end{proof}
 
-Thus $\eta=1/\beta$ is a step size with a guaranteed decrease. More generally substituting $d=-\eta g$ directly into the quadratic upper bound gives
-\[
- f(x-\eta g)\le f(x)-\eta(1-\beta\eta/2)\|g\|^2.
-\]
-Strict decrease is guaranteed for $g\ne0$ and $0<\eta<2/\beta$. The coefficient $\eta-\beta\eta^2/2$ is maximised at $1/\beta$. This choice minimises the upper quadratic model, not necessarily $f$ itself along the descent direction.
+Thus $\eta=1/\beta$ minimises the upper quadratic model, ensuring a decrease unless the gradient vanishes.
 
 \begin{cor}[Gradient bound on suboptimality]
 If $f$ is $\alpha$-strongly convex, it has a unique minimiser
@@ -366,7 +293,7 @@ $x^*$ and
 \begin{proof}
 The lower quadratic at any fixed point tends to infinity as
 $\|y\|\to\infty$, so continuity gives attainment of the minimum.
-Strong convexity implies strict convexity and hence uniqueness.
+If two distinct minimisers existed, the lower quadratic bound at one (where the gradient vanishes) would give a strictly larger value at the other.
 Completing the square in the lower bound at $x$,
 \[
  f(y)\ge f(x)-\frac{\|\nabla f(x)\|^2}{2\alpha}
@@ -375,12 +302,6 @@ Completing the square in the lower bound at $x$,
 \]
 Set $y=x^*$ and discard the non-negative final term.
 \end{proof}
-
-Strong convexity also gives, by putting $x=x^*$ in the lower quadratic bound and using $\nabla f(x^*)=0$,
-\[
- f(x)-f(x^*)\ge\tfrac\alpha2\|x-x^*\|^2.
-\]
-Thus an objective error bound controls distance to the optimum. Combining with the gradient bound gives $\|x-x^*\|\le\|\nabla f(x)\|/\alpha$. When both curvature bounds hold, guaranteed decrease and optimality also imply $f(x)-f(x^*)\ge\|\nabla f(x)\|^2/(2\beta)$. The two inequalities bracket the unknown objective gap using the computable gradient norm.
 
 A stopping criterion is therefore $\|\nabla f(x)\|^2\le2\alpha\epsilon$,
 which guarantees objective error at most $\epsilon$.
@@ -414,14 +335,6 @@ For $0<\epsilon<E_0$, it suffices to take
 \]
 The iteration count is $O(\log(1/\epsilon))$ for fixed problem data. The condition number $\kappa=\beta/\alpha\ge1$ measures the disparity in curvature. The estimate is a worst-case bound on objective error, not an exact ratio for every iteration. If $\kappa=1$, the Hessian is $\alpha I$ everywhere, and one step reaches the minimiser.
 
-\paragraph{Quadratics in eigenvector coordinates.}
-For a positive definite quadratic $f(x)=\tfrac12 x^THx+b^Tx+c$, $x^*=-H^{-1}b$. With $e_t=x_t-x^*$ and $H=UDU^T$,
-\[
- e_{t+1}=(I-\eta H)e_t,\qquad
- (U^Te_{t+1})_i=(1-\eta\lambda_i)(U^Te_t)_i.
-\]
-Each eigenvector direction follows the scalar gradient-descent iteration. A single step size must be stable in the direction of greatest curvature. The error and objective gap are related by $E_t=\frac12 e_t^THe_t$. At $\eta=1/\beta$, the shallowest component decays only by $1-\alpha/\beta$ per step.
-
 \begin{eg}
 For $f(x)=\frac12(x_1^2+100x_2^2)$, the Hessian is
 $\operatorname{diag}(1,100)$. We may take $\alpha=1$, $\beta=100$.
@@ -447,10 +360,9 @@ The second coordinate reaches zero immediately, but the first decays by a factor
 The elongated contours are level sets of the quadratic (vertical scale enlarged for readability). The first step eliminates the steep component; subsequent movement along the shallow axis is slow (the last arrow represents several steps).
 \end{eg}
 
-\newpage
 \subsection{Newton's method}
 
-Instead of using a uniform upper bound on the Hessian, approximate
+To account for different curvatures in different directions, instead of using a uniform upper bound on the Hessian, approximate
 $f$ by its own second-order Taylor polynomial at $x_t$:
 \[
  Q_t(d)=f(x_t)+\nabla f(x_t)^Td+\tfrac12d^TH(x_t)d.
@@ -480,27 +392,18 @@ In one dimension this is the Newton--Raphson method for the equation $f'(x)=0$: 
 \end{tikzpicture}
 \end{center} In practice one solves the linear system
 $H(x_t)d=-\nabla f(x_t)$ rather than forming the inverse.
-The direction can also be obtained by linearising the equation $\nabla f(x+d)=0$ as $\nabla f(x)+H(x)d=0$. For positive definite $H$, it is a descent direction since
-\[
- \nabla f(x)^Td=-\nabla f(x)^TH(x)^{-1}\nabla f(x)<0
-\]
-when the gradient is nonzero. In the Hessian eigenbasis the Newton displacement has components $-g_i/\lambda_i$, rather than applying one common factor $-\eta$ to all gradient components.
-
 If $H$ is indefinite, the stationary point of $Q_t$ need not be
 a minimum. Even with positive definite Hessians, the full step
 need not decrease $f$ far from its minimiser.
 
 \begin{defi}
-The induced Euclidean matrix norm is
+For a vector, $\|v\|=\sqrt{\sum_i v_i^2}$. The induced Euclidean matrix norm is
 \[
  \|A\|=\sup_{\|v\|=1}\|Av\|.
 \]
 It is the least constant $a$ such that $\|Av\|\le a\|v\|$.
-For a symmetric positive semidefinite matrix it equals the largest eigenvalue. Indeed, for a symmetric matrix $A=UDU^T$ and $\|v\|=1$, writing $w=U^Tv$ gives
-\[
- \|Av\|^2=\sum_i\lambda_i^2w_i^2\le\max_i|\lambda_i|^2,
-\]
-with equality at a corresponding unit eigenvector. In particular, $H\succeq\alpha I$ implies $\|H^{-1}\|\le1/\alpha$. A Hessian is $\ell$-Lipschitz if
+For a symmetric positive semidefinite matrix it equals the largest eigenvalue. 
+A Hessian is $\ell$-Lipschitz if
 $\|H(x)-H(y)\|\le\ell\|x-y\|$ for all $x,y$.
 \end{defi}
 
@@ -515,8 +418,8 @@ $\ell>0$. For full Newton steps,
 In particular, if $\|\nabla f(x_0)\|<2\alpha^2/\ell$, the bound
 decreases doubly exponentially.
 \end{thm}
-is $O(\log\log(1/\epsilon))$. The improvement is local, and each
-step requires solving a generally dense linear system. Higher
+Locally, $O(\log\log(1/\epsilon))$ iterations suffice for error $\epsilon$.
+Each step requires solving a generally dense linear system. Higher
 Taylor orders are more expensive and need not have a tractable
 minimisation step.
 
@@ -571,13 +474,6 @@ For $t>0$ define
 \[
  F_t(x)=tf(x)-\sum_{i=1}^m\log(b_i-a_i^Tx),\qquad x\in D.
 \]
-With $s_i=b_i-a_i^Tx$,
-\[
- \nabla F_t=t\nabla f+\sum_i\frac{a_i}{s_i},\qquad
- \nabla^2 F_t=tH+\sum_i\frac{a_i a_i^T}{s_i^2}.
-\]
-Indeed the derivative of $-\log s_i$ is $a_i/s_i$ since $\nabla s_i=-a_i$; differentiating once more gives the rank-one matrix $a_i a_i^T/s_i^2$. For any $v$ its quadratic form is $(a_i^Tv)^2/s_i^2\ge0$. If $f$ is convex then $F_t$ is convex on $D$. The barrier Hessian becomes large in directions normal to nearly active constraints.
-
 \paragraph{Barrier algorithm.}
 \begin{enumerate}
  \item Find a strictly feasible point, and choose $t>0$ and $\gamma>1$.
@@ -587,23 +483,4 @@ Indeed the derivative of $-\log s_i$ is $a_i/s_i$ since $\nabla s_i=-a_i$; diffe
        Repeat until the required accuracy is reached.
 \end{enumerate}
 
-For a trial Newton direction $d$ at a strictly feasible $x$, feasibility of $x+\eta d$ requires
-\[
- s_i-\eta a_i^Td>0\quad(1\le i\le m).
-\]
-Only indices with $a_i^Td>0$ impose an upper bound $\eta<s_i/(a_i^Td)$. Start with a step strictly below the smallest such bound (and at most one), then reduce it if necessary to ensure descent of the barrier objective.
-
-The relative weight of the barrier decreases as $t$ increases.
-For convex differentiable $f$, whenever an interior minimiser $x_t$
-of $F_t$ exists, the following calculation makes this precise.
-Stationarity gives $\nabla f(x_t)=-\sum_i a_i/(ts_i)$.
-For any feasible $y$, convexity gives
-\[
- \begin{aligned}
- f(y)&\ge f(x_t)+\nabla f(x_t)^T(y-x_t)\\
- &\ge f(x_t)-\sum_i \frac{b_i-a_i^Tx_t}{ts_i}
- = f(x_t)-\frac{m}{t}.
- \end{aligned}
-\]
-Thus $0\le f(x_t)-\inf_{y\text{ feasible}} f(y)\le m/t$.
-In particular $m/t$ provides an accuracy criterion for exact barrier minimisers. The quantities $1/(ts_i)$ anticipate the multipliers of Chapter~2 (with the opposite sign convention). Strict feasibility and existence of the subproblem minima are separate requirements.
+The relative weight of the barrier decreases as $t$ increases. Strict feasibility and existence of the subproblem minima are separate requirements.
