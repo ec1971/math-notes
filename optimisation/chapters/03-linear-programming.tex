@@ -21,8 +21,6 @@ $m\times n$ matrix with rows $a_i^T$ and columns $A_j$. Thus $a_i^Tx$ is the lef
 \]
 The primal variables index the columns of $A$; the primal constraints index its rows. This reversal of roles is central to the dual construction.
 
-The feasible set is convex because each linear equality or inequality defines an affine hyperplane or half-space. A linear objective is both convex and concave. However, its gradient is the constant vector $c$, usually nonzero; an optimum can occur on the boundary without being a stationary point in the unconstrained sense.
-
 \begin{thm}[Dual of a linear program]
 The dual of the above minimisation problem is to maximise
 $b^T\lambda$ subject to
@@ -72,20 +70,7 @@ For a minimisation primal, every primal row produces one dual variable, and ever
 We use the strong duality theorem for linear programming (stated
 without proof): if a linear program is feasible and bounded in its
 optimising direction, its optimum is attained, the dual optimum is
-also attained, and the two values coincide. Thus if both problems
-are feasible, weak duality bounds both and strong duality applies.
-If either problem is unbounded, the other is infeasible; if a problem is infeasible, its dual may be either infeasible or unbounded.
-
-\[
- \begin{array}{c|ccc}
- &\multicolumn{3}{c}{\text{Dual status}}\\
- \text{Primal status}&\text{finite optimum}&\text{unbounded}&\text{infeasible}\\\hline
- \text{finite optimum}&\text{yes}&-&-\\
- \text{unbounded}&-&-&\text{yes}\\
- \text{infeasible}&-&\text{yes}&\text{yes}
- \end{array}
-\]
-Here unbounded means $-\infty$ for the primal minimisation, $+\infty$ for the dual maximisation; an unbounded feasible set is not the same thing as an unbounded objective. For instance, $\min(-x)$ subject only to $x\ge0$ is unbounded, while $\min x$ on the same set attains its optimum at zero. To see that both problems can be infeasible, consider $\min(-x_2)$ with $x_1=-1$ and $x_1,x_2\ge0$: it is infeasible, and its dual contains the impossible constraint $0\le-1$ from the second primal column.
+also attained, and the two values coincide.
 
 \subsection{Optimality conditions}
 
@@ -136,7 +121,7 @@ as $x_j=x_j^+-x_j^-$ and add a slack to each inequality:
  &x^+,x^-,s\ge0.
  \end{aligned}
 \]
-In this transformation each free coordinate has a nonunique representation as a difference of two nonnegative ones. For a given $x$, one may choose $x_j^+=\max(x_j,0)$, $x_j^-=\max(-x_j,0)$. The slacks $s=b-Ax$ are then uniquely determined by the original point. Conversely, every feasible transformed point gives a feasible original point $x=x^+-x^-$ with the same objective. Thus this is equivalence of feasibility and optimum values, not necessarily a bijection of points.
+Every feasible transformed point gives a feasible original point $x=x^+-x^-$ with the same objective, and conversely every original feasible point admits such a representation.
 
 In practice, keep existing nonnegative variables, negate existing nonpositive variables, and split only genuinely free variables. Already present equality rows may be retained, avoiding unnecessary slacks.
 
@@ -154,8 +139,6 @@ The two common forms and their duals are
  \end{array}
 \]
 with objectives $c^Tx$ and $b^T\lambda$, respectively.
-Applying the dual construction again recovers the primal. To track the sign explicitly, take the standard-form dual $\max b^T\lambda$ with $A^T\lambda\le c$ and unrestricted $\lambda$. Write it as $\min(-b)^T\lambda$ subject to the same inequalities. Its dual is $\max c^T\nu$ with $A\nu=-b$, $\nu\le0$. Substitute $\nu=-x$ and reverse the sign of the optimal value: this gives $\min c^Tx$ subject to $Ax=b$, $x\ge0$, the original problem.
-
 \subsection{Extreme points and basic feasible solutions}
 
 The feasible set of an LP is a polyhedron, an intersection of
@@ -200,32 +183,7 @@ Repeated convexity gives
 The largest value among the vertices is itself attained in $C$.
 \end{proof}
 
-In particular a linear objective on a nonempty polytope has both a maximum and minimum at vertices. Indeed, $c^Tx$ is a weighted average of the vertex values, not merely bounded above by their maximum. It can attain the minimum along an entire edge or face: if two vertices have the same optimal value, every point on the segment joining them also has that value.
-
-\begin{eg}[Geometry of the two-dimensional example]
-The feasible polygon for $x_1+x_2\le4$, $2x_1+x_2\le6$, $x_1,x_2\ge0$ has vertices $(0,0)$, $(3,0)$, $(2,2)$ and $(0,4)$. The level lines of the objective are $3x_1+2x_2=k$. Increasing $k$ decreases the objective; the last line meeting the polygon passes through $(2,2)$.
-\begin{center}
-\begin{tikzpicture}[scale=.85,font=\small]
-\fill[black!10] (0,0)--(3,0)--(2,2)--(0,4)--cycle;
-\draw[->] (-.4,0)--(4.4,0) node[right]{$x_1$};
-\draw[->] (0,-.4)--(0,4.9) node[above]{$x_2$};
-\draw[thick] (0,0)--(3,0)--(2,2)--(0,4)--cycle;
-\draw[dashed] (2,2)--(4,0);
-\draw[dashed] (.85,4.3)--(3,0);
-\draw[thick,domain=.55:3.35] plot (\x,{5-1.5*\x});
-\foreach \x/\y/\pos in {0/0/below left,3/0/below,2/2/above right,0/4/left}
- \fill (\x,\y) circle (1.5pt) node[\pos] {$ (\x,\y) $};
-\draw[->,thick] (.8,1.2)--(1.55,1.7) node[midway,above left]{$-c$};
-\draw[thin] (1.1,3.35)--(2.15,3.65);
-\node[right] at (2.15,3.65){$3x_1+2x_2=10$};
-\end{tikzpicture}
-\end{center}
-The objective values at the four vertices are $0,-9,-10,-8$. The geometric optimum agrees with the complementary-slackness certificate. Later, simplex will reach this vertex without having to enumerate them all.
-\end{eg}
-
-For an unbounded
-polyhedron, boundedness of the objective alone does not imply
-the feasible set is a polytope.
+Minimising $c^Tx$ is equivalent to maximising the convex function $-c^Tx$. Thus on a nonempty bounded feasible set it suffices to check the extreme points.
 
 \subsubsection{Bases}
 
@@ -238,41 +196,17 @@ indices $B(1),\ldots,B(m)$, and write
  x_B=(x_{B(1)},\ldots,x_{B(m)})^T.
 \]
 The associated \emph{basic solution} is obtained by setting all
-nonbasic coordinates to zero:
+nonbasic coordinates (indexed by the complementary set $N$) to zero:
 \[
  Ax=b\iff Bx_B=b,\qquad \boxed{x_B=B^{-1}b,\quad x_N=0.}
 \]
 It is \emph{basic feasible} if $x_B\ge0$ and \emph{nondegenerate} if all $m$ basic coordinates are strictly positive.
 
-The equality $Ax=b$ can equivalently be written as the column decomposition
-\[
- b=\sum_{i=1}^m A_{B(i)}x_{B(i)}+\sum_{j\in N}A_jx_j
-   =Bx_B+A_Nx_N.
-\]
-A basis thus chooses coordinate axes in the space of constraints, and $B^{-1}b$ is the coordinate vector of $b$ in those axes. Basic does not mean positive: these coordinates may have negative entries. Nonbasic coordinates are zero by construction; in a degenerate basic feasible solution, some basic coordinates are zero as well.
+Here $x_B$ gives the coordinates of $b$ relative to the basic columns; those coordinates need not be non-negative. In a degenerate basic feasible solution some basic coordinates vanish.
 
-The lecture adopts the simplifying assumptions that every $m$
-columns are independent and every basic feasible solution is
-nondegenerate. Under the first assumption any solution with at most
+The lecture assumes full row rank, every $m$ columns independent, and every basic feasible solution nondegenerate. Under the column-independence assumption any solution with at most
 $m$ nonzero coordinates is basic. We use the independent-basis
 definition, which remains valid without that assumption. In particular, having at most $m$ positive entries is not sufficient when their columns are dependent.
-
-\begin{eg}[Enumerating the bases of the polygon]
-For the standard-form matrix of the two-dimensional example,
-$A_1=(1,2)^T$, $A_2=(1,1)^T$, $A_3=(1,0)^T$, $A_4=(0,1)^T$. All six two-column sets are independent. Solving $Bx_B=b$ for each gives
-\[
- \begin{array}{c|c|c|c}
- \text{basis indices}&x_B& (x_1,x_2)&\text{feasible?}\\\hline
- (1,2)&(2,2)&(2,2)&\text{yes}\\
- (1,3)&(3,1)&(3,0)&\text{yes}\\
- (1,4)&(4,-2)&(4,0)&\text{no}\\
- (2,3)&(6,-2)&(0,6)&\text{no}\\
- (2,4)&(4,2)&(0,4)&\text{yes}\\
- (3,4)&(4,6)&(0,0)&\text{yes}
- \end{array}
-\]
-All unspecified coordinates are zero. For instance, for basis $(1,3)$ the equations are $x_1+x_3=4$, $2x_1=6$, giving $x_1=3,x_3=1$. For basis $(1,4)$, the solution instead violates $x_4\ge0$. The four feasible bases correspond exactly to the four vertices in the previous diagram.
-\end{eg}
 
 \begin{thm}
 The basic feasible solutions of $\{x:Ax=b,\ x\ge0\}$ are
@@ -302,21 +236,7 @@ using full row rank. This extension is possible because the full collection of c
 is a basic feasible solution.
 \end{proof}
 
-Even for an unbounded standard-form feasible set, a finite
-attained optimum can be chosen basic feasible. Indeed, among
-optimal points choose one with the fewest positive entries.
-If their columns are dependent, the vector $w$ constructed in
-the proof allows both small positive and negative steps, so
-optimality forces $c^Tw=0$. Choose its sign to make some coordinate negative, and take the step
-\[
- t=\min_{j:w_j<0}\frac{x_j}{-w_j}>0.
-\]
-There is no change outside the support, and at this step at least one of the previously positive coordinates vanishes. The new point $x+tw$ is feasible. This preserves the optimal value
-but reduces the support, a contradiction.
-
-A direct search would examine at most $\binom nm$ bases, reject infeasible ones and compare objectives. For instance, already with $m=10,n=20$ there are $184756$ possible column sets. The existence theorem gives a finite search, but not an efficient method. The simplex algorithm
-instead moves from one feasible basis to another, seeking to decrease
-the objective.
+A direct search would enumerate at most $\binom nm$ bases, reject infeasible ones and compare their objectives. Instead, simplex moves from one feasible basis to another, seeking to decrease the objective.
 
 \subsection{Reduced costs and the simplex algorithm}
 
@@ -331,7 +251,7 @@ If $x_B>0$, complementary slackness forces
 \[
  B^T\lambda=c_B,\qquad \lambda^T=c_B^TB^{-1}.
 \]
-This identifies the only possible optimal multiplier associated with that nondegenerate basis. It is defined even when the current point is not optimal, and even for a degenerate basis, but in the latter case optimality need not force every basic reduced cost to vanish for every optimal multiplier.
+This gives the candidate multiplier for testing optimality of a nondegenerate basic feasible solution.
 
 \begin{defi}
 The vector of reduced costs for a basis $B$ is
@@ -343,22 +263,7 @@ $\lambda=B^{-T}c_B$ is dual feasible and the basic feasible
 solution is optimal (also for a degenerate basis).
 \end{defi}
 
-This criterion also follows directly: for any feasible $y$,
-\[
- c^Ty=c_B^TB^{-1}Ay+\bar c^Ty
- =c_B^TB^{-1}b+\bar c^Ty.
-\]
-The first term equals the current basic cost. If all reduced costs are non-negative no feasible point can improve it. This identity holds for \emph{every} feasible point $y$, not just a perturbation of the current point. The reduced costs measure the difference between the actual coefficients and the implicit costs of satisfying the equality constraints.
-
-\paragraph{Dictionary form.}
-Let $N$ denote the complementary index set. Solving the equality for the basic variables gives
-\[
- \boxed{x_B=B^{-1}b-B^{-1}A_Nx_N,\qquad
- c^Tx=c_B^TB^{-1}b+\bar c_N^Tx_N.}
-\]
-The constraints on $x_N$ are $x_N\ge0$ and $x_B\ge0$. At the current basic point $x_N=0$. The transformed constraint coefficients tell us how each basic variable changes when a nonbasic variable increases; the reduced cost tells us whether that change is desirable. This is the algebra that the tableau stores.
-
-If $\bar c\ge0$ and all nonbasic reduced costs are strictly positive, every optimal feasible point must have $x_N=0$, hence the current point is the unique optimum. A zero nonbasic reduced cost can allow another optimum if that variable can be increased by a positive feasible amount. Degeneracy may prevent a positive step even when its reduced cost is zero.
+The reduced costs compare the true objective coefficients with those implied by the candidate dual multiplier.
 
 \subsubsection{Entering and leaving variables}
 
@@ -392,15 +297,12 @@ Otherwise choose the maximal feasible step
 \]
 The ratio test looks for the first basic coordinate to reach zero as we advance along the feasible direction. Taking a larger step would make at least one basic variable negative; taking a smaller step would ordinarily leave both the entering variable and all $m$ previous basic variables positive, so we would not yet be at a vertex. If $r$ attains this minimum, the basic variable with index $B(r)$
 becomes zero and leaves the basis, while $x_j$ enters.
-The new column set is independent: in coordinates relative to
-$B$ it is the identity with its $r$th column replaced by $u$,
-whose determinant is $u_r\neq0$: all terms in the replacement column except its $r$th entry give a repeated identity column. More explicitly, $B_{\mathrm{new}}=BE$ for this replacement matrix $E$, so $\det B_{\mathrm{new}}=\det B\,u_r$. Hence the new point is basic feasible.
+The new basis is invertible: relative to $B$, its columns form the identity with column $r$ replaced by $u$, and $u_r\ne0$. The new point is therefore basic feasible.
 
-For a nondegenerate problem the step is positive and exactly one
+Under nondegeneracy the step is positive and exactly one
 basic coordinate vanishes. The cost strictly decreases and there
 are finitely many bases, so simplex terminates at an optimum or
-detects unboundedness. In degenerate problems $t^*$ can be zero;
-the basis can change without changing the point. Degenerate pivots can lead to cycling unless an anti-cycling rule is used (e.g.\ Bland's smallest-index rule for both entering and eligible leaving variables).
+detects unboundedness. Degeneracy requires additional pivot rules, outside the scope of the lectures.
 
 \subsubsection{Simplex tableau}
 
@@ -435,10 +337,6 @@ minimum ratio test. Divide the leaving row by its pivot entry,
 then subtract multiples of that row from all other rows,
 including the cost row, to turn column $j$ into a unit column.
 Only the normalised pivot row is used to eliminate the entries of the pivot column. This leaves other basic columns unchanged except the outgoing column, which becomes nonbasic. The operation also transforms the right-hand sides, so the new basic values and the new cost appear automatically.
-
-Indeed, if the old constraint rows are $B^{-1}A$ and $B^{-1}b$, the row-operation matrix $P$ takes their new selected basic columns to $I$. Hence $PB^{-1}B_{\mathrm{new}}=I$, so $PB^{-1}=B_{\mathrm{new}}^{-1}$. This is precisely the change of basis above: the transformed
-constraint rows are $B_{\rm new}^{-1}A$, and the zero basic
-entries in the cost row uniquely determine the new reduced costs. The cost-row operations add multiples of constraint equations to the objective equation, preserving $z=c^Tx$ on the feasible set.
 
 For an old pivot entry $u_r>0$, first divide the pivot row $R_r$ by $u_r$. Then $R_i\leftarrow R_i-u_iR_r$ for each other constraint row, and $R_0\leftarrow R_0-\bar c_jR_r$ for the cost row (using the normalised $R_r$). The latter changes its leftmost entry from $-z_0$ to $-z_0-\bar c_j t^*$, precisely the negative of the new cost $z_0+\bar c_jt^*$.
 
@@ -477,12 +375,7 @@ Any of $x_1,x_2,x_3$ can enter. Choose $x_1$, with $\bar c_1=-1$ and $u=(1,2,2)^
 \[
  10/1=10,\qquad 10/2=5,\qquad 20/2=10.
 \]
-Thus $t^*=5$, $x_5$ leaves and the pivot entry is $2$ in $R_2$. Before doing row operations, the new values can already be predicted:
-\[
- (x_4,x_5,x_6)^T=(10,10,20)^T-5(1,2,2)^T=(5,0,10)^T,
- \qquad z=0-5=-5.
-\]
-Also $x_1=5$ and $x_2=x_3=0$. Apply the row operations in order (each use of $R_2$ after the first means the normalised row):
+Thus $t^*=5$, $x_5$ leaves and the pivot entry is $2$ in $R_2$. Apply the row operations in order (each use of $R_2$ after the first means the normalised row):
 \[
  R_2\leftarrow\tfrac12 R_2,\quad
  R_0\leftarrow R_0+R_2,\quad
@@ -529,23 +422,8 @@ variables to zero gives
 \]
 The first two inequalities are tight; the third has slack $20/3$. The full standard-form solution is $(10/3,10/3,0,0,0,20/3)^T$, with basis indices $(2,1,6)$.
 
-\paragraph{Dual certificate.}
-The slack columns are $e_1,e_2,e_3$ and have zero cost, so their reduced costs are $-\lambda_1,-\lambda_2,-\lambda_3$. The final slack reduced costs are $(1/3,1/3,0)$, hence the original inequality dual certificate is
-$\lambda=(-1/3,-1/3,0)^T$. Alternatively, solve $B^T\lambda=c_B$:
-\[
- \begin{pmatrix}2&1&2\\1&2&2\\0&0&1\end{pmatrix}
- \lambda=\begin{pmatrix}-1\\-1\\0\end{pmatrix}.
-\]
-The two positive original variables have tight dual constraints; the third has $A_3^T\lambda=-4/3\le-1$ and is zero. Also the third primal slack is positive, so its multiplier is zero. The dual value $b^T\lambda=-20/3$ proves optimality independently of the pivot arithmetic.
-
-In fact the final objective dictionary is
-\[
- z=-\frac{20}{3}+\frac13(x_3+x_4+x_5).
-\]
-All nonbasic reduced costs are strictly positive. Therefore any optimal feasible solution must have $x_3=x_4=x_5=0$, and the final basis fixes the remaining variables uniquely.
 \end{eg}
 
-\newpage
 \paragraph{Initial basic feasible solution.}
 For $Ax\le b$, $x\ge0$, $b\ge0$, the added slack columns form
 the identity and $(x,s)=(0,b)$ is basic feasible. For general
@@ -553,14 +431,12 @@ standard form this need not be possible. A phase-I auxiliary
 linear program can find a feasible basis or prove infeasibility;
 the two-phase simplex method is outside the present course.
 
-For context, if $Ax=b$ has no obvious feasible basis, reverse equality rows with negative right-hand sides and introduce artificial variables $a\ge0$ so that $Ax+a=b$ has the initial artificial basic solution $(x,a)=(0,b)$. Phase I minimises $\sum_i a_i$. A zero optimum gives a feasible point for the original equations; a strictly positive optimum proves infeasibility. Phase II removes the artificial variables (and adjusts the basis if necessary) and uses the original objective. The standard-form feasible-set and reduced-cost arguments above are unchanged.
-
 \paragraph{Algorithm summary.}
 \begin{enumerate}
  \item Convert to standard form and find a feasible basis. Form $B^{-1}b$, $B^{-1}A$ and the reduced-cost row (including the negative current objective).
  \item If all reduced costs are nonnegative, stop: the current basic feasible point is optimal. Otherwise choose a nonbasic column $j$ with $\bar c_j<0$.
  \item Inspect the entries of the entering column below the cost row. If none is positive, stop: the primal objective is unbounded below. Otherwise take the minimum of the right-hand side divided by the positive column entry.
  \item Pivot on the selected entry: replace the leaving variable by the entering variable, normalise the pivot row, then eliminate the entering column from every other row including the cost row.
- \item Repeat, using an anti-cycling rule if degeneracy occurs. Read the solution by setting nonbasic coordinates to zero and reading basic coordinates from the right-hand side. Undo the standard-form substitutions to give the solution of the original problem.
+ \item Repeat under the nondegeneracy assumption. Read the solution by setting nonbasic coordinates to zero and reading basic coordinates from the right-hand side. Undo the standard-form substitutions to give the solution of the original problem.
 \end{enumerate}
 The cost row tests dual feasibility, the ratio test preserves primal feasibility, and the unit basic columns ensure complementary slackness at every candidate multiplier. When the algorithm terminates with a finite optimum, all three optimality conditions hold.
