@@ -6,7 +6,7 @@ We seek a sufficient criterion for positivity of
  Q[\eta]=\int_a^b(\rho\eta'^2+\sigma\eta^2)\,dx,\qquad \rho>0,
  \quad\eta(a)=\eta(b)=0.
 \]
-The Legendre condition controls the sign of the highest derivative term. Even if $\rho>0$, $\sigma$ may be negative, so the sign of $Q$ is not immediate. Section~11 resolved this through a spectral problem. Here the goal is to transform the entire integrand into a square by introducing an auxiliary function; its existence will be tested through a linear ODE.
+Even if $\rho>0$, $\sigma$ may be negative. We seek to write $Q=2\delta^2 I$ as a square.
 
 For any smooth $\phi$, $\int_a^b(\phi\eta^2)'\,dx=0$. Adding this integral to $Q$ gives
 \[
@@ -19,33 +19,25 @@ For any smooth $\phi$, $\int_a^b(\phi\eta^2)'\,dx=0$. Adding this integral to $Q
  \right]dx.
  \end{aligned}
 \]
-The added total derivative does not change the functional but introduces a mixed term $2\phi\eta\eta'$ that can be used in completing the square. A choice with $\sigma+\phi'-\phi^2/\rho\ge0$ already proves nonnegativity. To eliminate the last term we require $\phi'+\sigma=\phi^2/\rho$, a Riccati equation. If a regular solution exists, the remaining integral is a square. It vanishes only when
+To eliminate the final term, require
+\[
+ \phi'+\sigma=\frac{\phi^2}{\rho},
+\]
+a Riccati equation. If a regular solution exists on $[a,b]$, the integral is a square. It vanishes only when
 \[
  \eta'+\frac\phi\rho\eta=0\quad\Longrightarrow\quad
  \eta(x)=C\exp\left(-\int_a^x\frac{\phi(t)}{\rho(t)}\,dt\right).
 \]
-The endpoint condition $\eta(a)=0$ forces $C=0$. The endpoint condition can be applied to this explicit exponential because its coefficient is regular throughout the interval. A singular solution of the Riccati equation may invalidate that argument. The Riccati equation is nonlinear, but the logarithmic derivative substitution $\phi=-\rho u'/u$ replaces it by a linear equation, provided $u$ does not vanish:
-\[
- \phi'=-\frac{(\rho u')'}u+\rho\frac{u'^2}{u^2}.
-\]
-Substitute into $\phi'+\sigma=\phi^2/\rho$:
+Since $\eta(a)=0$, we have $C=0$. Thus $Q>0$ for nonzero variations. The Riccati equation is nonlinear, but the substitution $\phi=-\rho u'/u$ with $u\ne0$ gives
 \[
  -\frac{(\rho u')'}u+\rho\frac{u'^2}{u^2}+\sigma
  =\rho\frac{u'^2}{u^2}.
 \]
-Cancelling the quadratic terms yields the linear equation
+Cancelling the quadratic terms yields the linear Jacobi accessory equation
 \[
  \boxed{-(\rho u')'+\sigma u=0.}
 \]
-This is the Jacobi equation; it is precisely the Sturm--Liouville equation at eigenvalue zero, without prescribed endpoint conditions on $u$.
-
-Conversely, given a regular Riccati solution $\phi$, the first-order equation $u'/u=-\phi/\rho$ produces the nonvanishing function
-\[
- u(x)=\exp\left(-\int_a^x\frac{\phi(t)}{\rho(t)}\,dt\right).
-\]
-It solves the Jacobi equation. Thus a regular Riccati solution and a nowhere-zero Jacobi solution are equivalent for $\rho>0$.
-
-
+It is the Sturm--Liouville equation at eigenvalue zero, with no prescribed endpoint conditions on $u$. We need a solution nonvanishing on the entire closed interval so that $\phi$ is regular.
 
 \begin{thm}[Jacobi sufficient condition]
 Suppose $\rho>0$ on the closed interval, the coefficients are regular, and the Jacobi equation has a solution $u$ with no zeros on $[a,b]$. Then $Q$ is positive and coercive on nonzero fixed-endpoint variations.
@@ -56,10 +48,8 @@ The preceding calculation gives
  Q[\eta]=\int_a^b \rho\left(\eta'-\frac{u'}u\eta\right)^2\,dx
  =\int_a^b \rho u^2\left(\frac{\eta}{u}\right)'^{\!2}\,dx.
 \]
-If the integral vanishes, $\eta/u$ is constant and hence zero by the endpoint conditions. Since $u$ is nonvanishing and $\rho>0$ on the closed interval, the regular fixed-endpoint problem also has a uniform quadratic lower bound. The stationary curve is therefore a strict local minimum.
-
+Set $z=\eta/u$, which vanishes at the endpoints. Since $\rho u^2$ has positive minimum on the closed interval, $Q$ controls $\int z'^2\,dx$ and by Poincar\'e also $\int z^2\,dx$. As $\eta=uz$ and $\eta'=u'z+uz'$, boundedness of $u,u'$ gives $Q[\eta]\ge c\int_a^b(\eta^2+\eta'^2)\,dx$ for some $c>0$. Hence the stationary curve is a strict local minimum.
 \end{proof}
-\newpage
 \begin{eg}
 For $I[y]=\tfrac12\int_0^\ell(y'^2-y^2)\,dx$, the Jacobi equation is $u''+u=0$. Its nonzero solutions are $u=A\sin(x-x_0)$. Consecutive zeros are $\pi$ apart, so a solution nonvanishing on the entire closed interval exists if and only if $\ell<\pi$.
 This recovers the positive second-variation case without computing the spectrum.
@@ -67,15 +57,14 @@ This recovers the positive second-variation case without computing the spectrum.
 The criterion therefore proves local minimality for $\ell<\pi$. It does not by itself prove non-minimality when $\ell>\pi$.
 
 \begin{center}
-\begin{tikzpicture}[scale=.65]
-\draw[->] (-.4,0)--(4.5,0) node[right] {$x$};
-\draw[->] (0,-.4)--(0,1.5) node[above] {$u$};
-\draw[thick,domain=0:4,samples=70] plot (\x,{sin(\x*180/pi)});
-\draw[dashed] (2.3,0) node[below] {$\ell$}--(2.3,{sin(2.3*180/pi)});
-\fill (0,0) circle (1.4pt) ({pi},0) circle (1.4pt);
-\draw[<->] (0,-.32)--({pi},-.32) node[midway,below] {$\pi$};
+\begin{tikzpicture}[scale=.7]
+\draw[->] (-.8,0)--(3.6,0) node[right] {$x$};
+\draw[->] (0,-.45)--(0,1.4) node[above] {$u$};
+\draw[thick,domain=-.65:3.1,samples=80] plot (\x,{sin((\x+.35)*180/pi)});
+\draw[dashed] (2.3,0) node[below] {$\ell$}--(2.3,{sin((2.3+.35)*180/pi)});
+\fill (-.35,0) circle (1.4pt) ({pi-.35},0) circle (1.4pt);
+\draw[<->] (-.35,-.58)--({pi-.35},-.58) node[midway,below] {$\pi$};
+\node[below right] at (0,0) {$0$};
 \end{tikzpicture}
 \end{center}
-
 \end{eg}
-
