@@ -58,6 +58,8 @@ Coverage measures the breadth of the prepared notes, **not** the proportion of m
 
 **[Vector & Matrix Review](vectors-and-matrices-review/main.tex)** — a separate notebook for handwritten revision notes. Build it with `make vectors-and-matrices-review`.
 
+**[Differential Equations Review](differential-equations-review/main.tex)** — a separate notebook for handwritten revision notes. Build it with `make differential-equations-review`.
+
 #### Lent — prepared for the next study phase (4/4 drafts prepared)
 
 | Subject | Prepared notes | Actual study (current pass) | Source | Outline |
